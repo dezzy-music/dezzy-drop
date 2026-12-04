@@ -114,7 +114,7 @@ private fun ScriptWarningContent(
             Column(Modifier.weight(1f)) {
                 Text(
                     stringResource(if (isCodeModule) R.string.module_script_warn_code_title else R.string.module_script_warn_title),
-                    color = Color.White, fontFamily = InterFontFamily, fontWeight = FontWeight.Bold, fontSize = 20.sp,
+                    color = SearchColors.Primary, fontFamily = InterFontFamily, fontWeight = FontWeight.Bold, fontSize = 20.sp,
                 )
                 Text(
                     targetName, color = SearchColors.Secondary, fontFamily = InterFontFamily, fontSize = 13.sp, maxLines = 1,
@@ -140,7 +140,7 @@ private fun ScriptWarningContent(
             title = stringResource(R.string.module_script_risks_title),
             body = stringResource(R.string.module_script_risks_body),
             fill = LabColors.Card,
-            titleColor = Color.White,
+            titleColor = LabColors.Primary,
         )
 
         if (scan != null && scan.scriptNames.isNotEmpty()) {
@@ -149,7 +149,7 @@ private fun ScriptWarningContent(
                 title = stringResource(R.string.module_script_files_title),
                 body = scan.scriptNames.joinToString("\n") { "• $it" },
                 fill = LabColors.Card,
-                titleColor = Color.White,
+                titleColor = LabColors.Primary,
             )
         }
 
@@ -239,6 +239,6 @@ private fun SecurityInfoCard(title: String, body: String, fill: Color, titleColo
             .padding(16.dp),
     ) {
         Text(title, color = titleColor, fontFamily = InterFontFamily, fontWeight = FontWeight.Bold, fontSize = 14.sp)
-        Text(body, color = Color.White.copy(alpha = 0.78f), fontFamily = InterFontFamily, fontSize = 13.sp, lineHeight = 18.sp)
+        Text(body, color = LabColors.Primary.copy(alpha = 0.78f), fontFamily = InterFontFamily, fontSize = 13.sp, lineHeight = 18.sp)
     }
 }

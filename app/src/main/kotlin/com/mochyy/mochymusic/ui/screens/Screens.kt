@@ -37,8 +37,8 @@ sealed class Screens(
 
     object Settings : Screens(
         titleId = R.string.settings,
-        iconIdInactive = R.drawable.nav_mochy_outline,
-        iconIdActive = R.drawable.nav_mochy_filled,
+        iconIdInactive = R.drawable.nav_d_outline,
+        iconIdActive = R.drawable.nav_d_filled,
         route = "settings"
     )
 

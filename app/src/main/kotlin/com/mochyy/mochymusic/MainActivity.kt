@@ -196,6 +196,7 @@ import com.mochyy.mochymusic.ui.menu.YouTubeSongMenu
 import com.mochyy.mochymusic.ui.player.BottomSheetPlayer
 import com.mochyy.mochymusic.ui.screens.Screens
 import com.mochyy.mochymusic.ui.screens.search.requestSearchFocus
+import com.mochyy.mochymusic.recognition.RecognizeIntents
 import com.mochyy.mochymusic.ui.screens.search.searchRoute
 import com.mochyy.mochymusic.ui.screens.navigationBuilder
 import com.mochyy.mochymusic.ui.screens.DarkMode
@@ -328,6 +329,7 @@ class MainActivity : ComponentActivity() {
         }
 
         override fun onServiceDisconnected(name: ComponentName?) {
+            com.mochyy.mochymusic.connect.DezzyConnectSession.bind(null)
             com.mochyy.mochymusic.link.LinkPlayer.release(playerConnection)
             playerConnection?.dispose()
             playerConnection = null
@@ -345,6 +347,7 @@ class MainActivity : ComponentActivity() {
         }
         com.mochyy.mochymusic.link.LinkPlayer.release(previous)
         previous?.dispose()
+        com.mochyy.mochymusic.connect.DezzyConnectSession.bind(playerConnection)
     }
 
     override fun onStart() {
@@ -381,6 +384,23 @@ class MainActivity : ComponentActivity() {
         super.onStop()
     }
 
+    // leaving Dezzy during a video call keeps the other person's picture in a small floating window
+    override fun onUserLeaveHint() {
+        super.onUserLeaveHint()
+        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O && com.mochyy.mochymusic.calls.CallPip.ready) {
+            runCatching {
+                enterPictureInPictureMode(
+                    android.app.PictureInPictureParams.Builder().setAspectRatio(android.util.Rational(9, 16)).build(),
+                )
+            }
+        }
+    }
+
+    override fun onPictureInPictureModeChanged(isInPictureInPictureMode: Boolean, newConfig: android.content.res.Configuration) {
+        super.onPictureInPictureModeChanged(isInPictureInPictureMode, newConfig)
+        com.mochyy.mochymusic.calls.CallPip.inPip.value = isInPictureInPictureMode
+    }
+
     override fun onDestroy() {
         super.onDestroy()
         systemScaleObserver?.let { contentResolver.unregisterContentObserver(it) }
@@ -396,6 +416,7 @@ class MainActivity : ComponentActivity() {
         rootGlassState?.discard()
         rootGlassState = null
         // the service outlives us, so take our listener off its player or a recreate leaves the old one firing
+        com.mochyy.mochymusic.connect.DezzyConnectSession.bind(null)
         com.mochyy.mochymusic.link.LinkPlayer.release(playerConnection)
         playerConnection?.dispose()
         playerConnection = null
@@ -457,6 +478,8 @@ class MainActivity : ComponentActivity() {
             finish()
             return
         }
+        // Dezzy Connect: other Dezzy devices in this group on the home network (the network only opens when needed)
+        com.mochyy.mochymusic.connect.DezzyConnectSession.init(this)
         introRequested = savedInstanceState == null && intent?.action == Intent.ACTION_MAIN
         if (introRequested) LaunchGate.begin() else LaunchGate.skip()
         // kept in step with the icon in use, in case it was switched some way other than customisation
@@ -584,7 +607,9 @@ class MainActivity : ComponentActivity() {
             }
         }
 
-        val useDarkTheme = ForceDarkTheme
+        val useDarkTheme = com.mochyy.mochymusic.ui.theme.rememberUseDarkTheme()
+        val warmPaper by rememberPreference(com.mochyy.mochymusic.constants.LightWarmPaperKey, defaultValue = true)
+        val cardBorder by rememberPreference(com.mochyy.mochymusic.constants.LightCardBorderKey, defaultValue = true)
 
         LaunchedEffect(useDarkTheme) {
             setSystemBarAppearance(useDarkTheme)
@@ -655,6 +680,8 @@ class MainActivity : ComponentActivity() {
         MochyTheme(
             darkTheme = useDarkTheme,
             pureBlack = pureBlack,
+            warmPaper = warmPaper,
+            cardBorder = cardBorder,
         ) {
             BoxWithConstraints(
                 modifier = Modifier
@@ -905,6 +932,9 @@ class MainActivity : ComponentActivity() {
                     onDispose { removeOnNewIntentListener(listener) }
                 }
 
+                // a call that rings or starts from outside the app opens its screen
+                com.mochyy.mochymusic.ui.screens.calls.CallRouter(navController)
+
                 val currentTitleRes = remember(navBackStackEntry) {
                     when (navBackStackEntry?.destination?.route) {
                         Screens.Home.route -> R.string.music
@@ -975,6 +1005,7 @@ class MainActivity : ComponentActivity() {
                     // a phone paired before android 17 can't reach its devices until it's allowed on the wi-fi again
                     val linkPaired = remember { !isTelevision() && com.mochyy.mochymusic.link.phone.PhoneLinkHost.hasPairedDevices(this@MainActivity) }
                     com.mochyy.mochymusic.link.AskForLocalNetwork(wanted = linkPaired, onGranted = { phoneLink.get().advertiseAgain() })
+                    com.mochyy.mochymusic.ui.screens.connect.ConnectLinkOpener(navController)
                     com.mochyy.mochymusic.ui.screens.update.UpdateNotificationOpener(
                         requests = openUpdateRequests,
                         onOpenDevSpace = { personIndex ->
@@ -1091,8 +1122,9 @@ class MainActivity : ComponentActivity() {
                                 if (currentRoute != "wrapped" && currentRoute != "update") {
 
                                     val detailAccent = LocalDetailAccentColor.current.value
+                                    val pageBg = com.mochyy.mochymusic.ui.theme.AppThemeState.palette.page
                                     val navScrimTint by androidx.compose.animation.animateColorAsState(
-                                        targetValue = detailAccent ?: Color.Black,
+                                        targetValue = detailAccent ?: pageBg,
                                         animationSpec = tween(500),
                                         label = "navScrimTint"
                                     )
@@ -1589,8 +1621,40 @@ class MainActivity : ComponentActivity() {
                 }
             }
             com.mochyy.mochymusic.ui.component.TopToaster.show(
-                if (done == 0) "Couldn't import that" else "Imported $done song${if (done != 1) "s" else ""} to Mochy",
+                if (done == 0) "Couldn't import that" else "Imported $done song${if (done != 1) "s" else ""} to Dezzy",
             )
+        }
+        return true
+    }
+
+    // the recognition notification, bubble and permission prompt: open a result, play it, or show the microphone permission screen
+    private fun handleRecognitionIntent(intent: Intent, navController: NavHostController): Boolean {
+        val id = intent.getLongExtra(RecognizeIntents.ExtraId, -1L)
+        val screen = intent.getStringExtra(RecognizeIntents.ExtraScreen)
+        val playVideo = intent.getStringExtra(RecognizeIntents.ExtraPlayVideo)
+        val playQuery = intent.getStringExtra(RecognizeIntents.ExtraPlayQuery)
+        if (id < 0 && screen == null && playVideo == null && playQuery == null) return false
+        // taken off so a rotation or a later launch doesn't repeat it
+        intent.removeExtra(RecognizeIntents.ExtraId)
+        intent.removeExtra(RecognizeIntents.ExtraScreen)
+        intent.removeExtra(RecognizeIntents.ExtraPlayVideo)
+        intent.removeExtra(RecognizeIntents.ExtraPlayQuery)
+        when {
+            playVideo != null -> lifecycle.coroutineScope.launch(Dispatchers.IO) {
+                YouTube.queue(listOf(playVideo), null).onSuccess { queue ->
+                    withContext(Dispatchers.Main) {
+                        playerConnection?.playQueue(
+                            YouTubeQueue(
+                                WatchEndpoint(videoId = queue.firstOrNull()?.id),
+                                queue.firstOrNull()?.toMediaMetadata(),
+                            ),
+                        )
+                    }
+                }.onFailure { reportException(it) }
+            }
+            playQuery != null -> navController.navigate(searchRoute(playQuery))
+            screen == RecognizeIntents.ScreenPermission -> navController.navigate("recognize")
+            id >= 0 -> navController.navigate("recognize/result/$id")
         }
         return true
     }
@@ -1602,8 +1666,58 @@ class MainActivity : ComponentActivity() {
             openDevicesRequests++
             return
         }
+        // a call notice opens the call screen (Answer, or Call back from a missed call), or the call settings
+        if (intent.action == com.mochyy.mochymusic.calls.CallNotifications.ActionOpenCall) {
+            val id = intent.getStringExtra(com.mochyy.mochymusic.calls.CallNotifications.ExtraCallId)?.takeIf { it.matches(Regex("[0-9A-Za-z-]{1,64}")) }
+            val answer = intent.getBooleanExtra(com.mochyy.mochymusic.calls.CallNotifications.ExtraAnswer, false)
+            val peer = intent.getStringExtra(com.mochyy.mochymusic.calls.CallNotifications.ExtraPeer)?.lowercase()?.takeIf { it.matches(Regex("[0-9a-f]{64}")) }
+            intent.action = null
+            intent.removeExtra(com.mochyy.mochymusic.calls.CallNotifications.ExtraCallId)
+            intent.removeExtra(com.mochyy.mochymusic.calls.CallNotifications.ExtraPeer)
+            when {
+                id != null -> navController.navigate("call/$id?answer=$answer")
+                peer != null -> navController.navigate("call/new?peer=$peer")
+            }
+            return
+        }
+        if (intent.action == com.mochyy.mochymusic.calls.CallNotifications.ActionOpenCallSettings) {
+            intent.action = null
+            navController.navigate("social/settings/calls")
+            return
+        }
+        // a likes / comments notice opens Activity
+        if (intent.action == com.mochyy.mochymusic.social.ChatNotifier.ActionOpenActivity) {
+            intent.action = null
+            navController.navigate("social/activity")
+            return
+        }
+        // a chat notification opens that chat (or the chats list for requests and the group)
+        if (intent.action == com.mochyy.mochymusic.social.ChatNotifier.ActionOpenChat || intent.action == com.mochyy.mochymusic.social.ChatNotifier.ActionOpenChats) {
+            val peer = intent.getStringExtra(com.mochyy.mochymusic.social.ChatNotifier.ExtraPeer)?.lowercase()
+            val toChat = intent.action == com.mochyy.mochymusic.social.ChatNotifier.ActionOpenChat && peer?.matches(Regex("[0-9a-f]{64}")) == true
+            intent.action = null
+            intent.removeExtra(com.mochyy.mochymusic.social.ChatNotifier.ExtraPeer)
+            navController.navigate(if (toChat) "social/chat/$peer" else "social/chats")
+            return
+        }
+        if (handleRecognitionIntent(intent, navController)) return
         if (importSharedAudio(intent)) return
         val uri = intent.data ?: intent.extras?.getString(Intent.EXTRA_TEXT)?.toUri() ?: return
+        // dezzy://loops-callback is the answer of the Loops sign-in; the sign-in page checks it against the login that was started
+        if (uri.scheme == "dezzy" && uri.host == "loops-callback") {
+            intent.data = null
+            intent.removeExtra(Intent.EXTRA_TEXT)
+            com.mochyy.mochymusic.clips.loops.LoopsCallback.offer(uri)
+            navController.navigate("clips/loops-login") { launchSingleTop = true }
+            return
+        }
+        // dezzy://link?c=CODE only hands the code to the linking screen; nothing is linked without the person confirming
+        if (uri.scheme == "dezzy" && uri.host == "link") {
+            intent.data = null
+            intent.removeExtra(Intent.EXTRA_TEXT)
+            com.mochyy.mochymusic.connect.link.DesktopLink.offerCode(uri.toString())
+            return
+        }
         intent.data = null
         intent.removeExtra(Intent.EXTRA_TEXT)
         val coroutineScope = lifecycle.coroutineScope

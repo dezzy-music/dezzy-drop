@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dezzy_author_of">Author of Dezzy</string>
+    <string name="dezzy_author_role">Author and lead developer</string>
+    <string name="dezzy_support_dezzy">Support Dezzy</string>
+    <string name="dezzy_support_paypal">Support us with PayPal</string>
+    <string name="dezzy_support_creators">Support the creators of Mochy Music</string>
+    <string name="dezzy_welcome">Welcome</string>
+</resources>

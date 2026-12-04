@@ -152,8 +152,9 @@ fun DecayGraph(
                 drawPath(line(3), TrebleColor.copy(alpha = 0.85f), style = Stroke(1.5.dp.toPx(), cap = StrokeCap.Round))
                 drawPath(whole, accent, style = Stroke(2.2.dp.toPx(), cap = StrokeCap.Round))
                 val knobs = latestValues()
-                if (preKnob >= 0) handle(xOfSeconds(knobs[preKnob] / 1000f, t.seconds, w), h, accent, solid = false)
-                if (decayKnob >= 0) handle(xOfSeconds(decaySeconds(kind, knobs, decayKnob), t.seconds, w), h, accent, solid = true)
+                val knobBg = LabColors.Stage
+                if (preKnob >= 0) handle(xOfSeconds(knobs[preKnob] / 1000f, t.seconds, w), h, accent, solid = false, bg = knobBg)
+                if (decayKnob >= 0) handle(xOfSeconds(decaySeconds(kind, knobs, decayKnob), t.seconds, w), h, accent, solid = true, bg = knobBg)
             }
         }
         Spacer(Modifier.height(8.dp))
@@ -181,11 +182,11 @@ private fun DecayLabel(name: String, seconds: Float?, color: Color) {
     }
 }
 
-private fun androidx.compose.ui.graphics.drawscope.DrawScope.handle(x: Float, height: Float, color: Color, solid: Boolean) {
+private fun androidx.compose.ui.graphics.drawscope.DrawScope.handle(x: Float, height: Float, color: Color, solid: Boolean, bg: Color) {
     drawLine(color.copy(alpha = 0.45f), Offset(x, 0f), Offset(x, height), strokeWidth = 1.dp.toPx())
     val r = 7.dp.toPx()
     val at = Offset(x.coerceIn(r, size.width - r), r + 2.dp.toPx())
-    drawCircle(Color(0xFF0E0E10), r, at)
+    drawCircle(bg, r, at)
     drawCircle(color, r, at, style = Stroke(2.dp.toPx()))
     if (solid) drawCircle(color, r * 0.45f, at)
 }

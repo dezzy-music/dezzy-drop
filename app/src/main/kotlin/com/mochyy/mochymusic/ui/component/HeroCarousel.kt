@@ -377,10 +377,12 @@ internal fun heroCarouselItems(
     showGacha: Boolean,
     speedDial: SpeedDialHeroItem? = null,
     rewrap: RewrapHeroItem? = null,
+    dj: DjHeroItem? = null,
 ): List<HeroCarouselItem> = buildList {
     // while the year's story is out it leads the hero
     rewrap?.let(::add)
     lastPlayedSong?.let { add(KeepListeningItem(it, isLastPlayed = true)) }
+    dj?.let(::add)
 
     // speed dial and the gacha follow the first card; buried behind the picks, most people never got that far
     speedDial?.let(::add)
@@ -415,7 +417,7 @@ internal fun heroCarouselItems(
 }
 
 // the gacha and speed dial cards aren't picks, so they don't count toward the hero's five
-private val HeroCarouselItem.isSpecialCard: Boolean get() = this is GachaItem || this is SpeedDialHeroItem || this is RewrapHeroItem
+private val HeroCarouselItem.isSpecialCard: Boolean get() = this is GachaItem || this is SpeedDialHeroItem || this is RewrapHeroItem || this is DjHeroItem
 
 /**
  * the extra cards, one per related row (its first song, else its first anything) plus a song on
@@ -469,6 +471,21 @@ data object GachaItem : HeroCarouselItem {
     override val artistName: String? = null
     override val albumTitle: String? = null
     override fun onPlay(playerConnection: PlayerConnection, navController: NavController) = Unit
+}
+
+/** the "Your DJ" card: its pill opens the DJ page; the cover is one the hero already shows */
+@Immutable
+data class DjHeroItem(val title: String, override val thumbnailUrl: String?) : HeroCarouselItem {
+    override fun label(isPlaying: Boolean): HeroLabel = HeroLabel("Your DJ", textRes = R.string.dj_hero_label)
+    override val mainText: String = title
+    override val subText: String = ""
+    override val mediaId: String? = null
+    override val songTitle: String? = null
+    override val artistName: String? = null
+    override val albumTitle: String? = null
+    override fun onPlay(playerConnection: PlayerConnection, navController: NavController) {
+        navController.navigate("dj")
+    }
 }
 
 /**
@@ -615,8 +632,19 @@ fun HeroCarousel(
         onRepeat?.firstOrNull()?.id,
         forgottenFavorites?.firstOrNull()?.id,
     ) { extraHeroPicks(similarRecommendations, onRepeat, forgottenFavorites) }
-    val carouselItems = remember(keepListening, lastPlayedSong, dailyDiscover, showGacha, starterItems, playlistPicks, extras, speedDial, rewrapItem) {
-        heroCarouselItems(lastPlayedSong, dailyDiscover, extras, playlistPicks, keepListening, starterItems, showGacha, speedDial, rewrapItem)
+    val djTitle = stringResource(
+        when (java.time.LocalTime.now().hour) {
+            in 6..11 -> R.string.dj_hero_morning
+            in 12..19 -> R.string.dj_hero_afternoon
+            else -> R.string.dj_hero_night
+        },
+    )
+    val djCover = lastPlayedSong?.thumbnailUrl
+        ?: starterItems.firstNotNullOfOrNull { it.thumbnailUrl }
+        ?: dailyDiscover?.firstOrNull()?.recommendation?.thumbnail
+    val djItem = remember(djTitle, djCover) { DjHeroItem(djTitle, djCover) }
+    val carouselItems = remember(keepListening, lastPlayedSong, dailyDiscover, showGacha, starterItems, playlistPicks, extras, speedDial, rewrapItem, djItem) {
+        heroCarouselItems(lastPlayedSong, dailyDiscover, extras, playlistPicks, keepListening, starterItems, showGacha, speedDial, rewrapItem, djItem)
     }
 
     val heroHeight = heroHeight()
@@ -949,6 +977,7 @@ private fun HeroPage(
                 label = item.label(isThisPlaying),
                 title = if (item.subText.isNotEmpty()) "${item.mainText} - ${item.subText}" else item.mainText,
                 pill = when {
+                    item is DjHeroItem -> HeroPillKind.Start
                     item.opensPage -> HeroPillKind.View
                     isThisPlaying -> HeroPillKind.Pause
                     else -> HeroPillKind.Play
@@ -1058,8 +1087,9 @@ private fun HeroMedia(
 
         // on a tv the words sit on the wash beside the cover, and a band there would only blur the cover's lower half
         if (edgeBlur && !isTvLayout()) {
-            HeroBlurBand(mediaLayer, atTop = true, heightFraction = 0.46f, radius = 22f)
-            HeroBlurBand(mediaLayer, atTop = false, heightFraction = 0.5f, radius = 30f)
+            val isDark = com.mochyy.mochymusic.ui.theme.AppThemeState.palette.isDark
+            HeroBlurBand(mediaLayer, atTop = true, heightFraction = if (isDark) 0.46f else 0.34f, radius = 22f)
+            HeroBlurBand(mediaLayer, atTop = false, heightFraction = if (isDark) 0.5f else 0.56f, radius = if (isDark) 30f else 38f)
         }
     }
 }
@@ -1153,20 +1183,38 @@ internal fun BoxScope.HeroScrims() {
         modifier = Modifier
             .matchParentSize()
             .drawWithCache {
-                val topEnd = 0.463f
-                val bottomStart = 0.533f
-                val bottomEnd = 0.989f
-                val scrim = Brush.verticalGradient(
-                    0f to heroScrimBlack(0.86f),
-                    0.475f * topEnd to heroScrimBlack(0.59f),
-                    topEnd to heroScrimBlack(0f),
-                    bottomStart to heroScrimBlack(0f),
-                    bottomStart + 0.457f * (bottomEnd - bottomStart) to heroScrimBlack(0.59f),
-                    bottomEnd to heroScrimBlack(1f),
-                    1f to heroScrimBlack(1f),
-                    startY = 0f,
-                    endY = size.height,
-                )
+                val palette = com.mochyy.mochymusic.ui.theme.AppThemeState.palette
+                val scrim = if (palette.isDark) {
+                    val topEnd = 0.463f
+                    val bottomStart = 0.533f
+                    val bottomEnd = 0.989f
+                    Brush.verticalGradient(
+                        0f to heroScrimBlack(0.86f),
+                        0.475f * topEnd to heroScrimBlack(0.59f),
+                        topEnd to heroScrimBlack(0f),
+                        bottomStart to heroScrimBlack(0f),
+                        bottomStart + 0.457f * (bottomEnd - bottomStart) to heroScrimBlack(0.59f),
+                        bottomEnd to heroScrimBlack(1f),
+                        1f to heroScrimBlack(1f),
+                        startY = 0f,
+                        endY = size.height,
+                    )
+                } else {
+                    val pageBg = palette.page
+                    Brush.verticalGradient(
+                        0f to pageBg.copy(alpha = 0.80f),
+                        0.15f to pageBg.copy(alpha = 0.30f),
+                        0.28f to Color.Transparent,
+                        0.46f to Color.Black.copy(alpha = 0.14f),
+                        0.68f to Color.Black.copy(alpha = 0.44f),
+                        0.81f to Color.Black.copy(alpha = 0.34f),
+                        0.87f to pageBg.copy(alpha = 0.48f),
+                        0.94f to pageBg.copy(alpha = 0.88f),
+                        1f to pageBg,
+                        startY = 0f,
+                        endY = size.height,
+                    )
+                }
                 onDrawBehind { drawRect(scrim) }
             }
     )
@@ -1273,7 +1321,7 @@ private fun HeroLabelLine(label: HeroLabel) {
     }
 }
 
-internal enum class HeroPillKind { Play, Pause, View, Roll, Rolling, Summon, Random, Picking, Share }
+internal enum class HeroPillKind { Play, Pause, View, Roll, Rolling, Summon, Random, Picking, Share, Start }
 
 /**
  * the 33dp light pill from the Figma: dark glyph and label on white at 64%. it squishes under the
@@ -1307,7 +1355,7 @@ internal fun HeroPill(
                     .padding(
                         start = when (current) {
                             HeroPillKind.Play, HeroPillKind.Pause -> 21.dp
-                            HeroPillKind.View, HeroPillKind.Summon, HeroPillKind.Share -> 17.dp
+                            HeroPillKind.View, HeroPillKind.Summon, HeroPillKind.Share, HeroPillKind.Start -> 17.dp
                             HeroPillKind.Roll, HeroPillKind.Rolling, HeroPillKind.Random, HeroPillKind.Picking -> 11.dp
                         },
                         end = if (current.hasDie) 13.dp else 17.dp,
@@ -1329,7 +1377,7 @@ internal fun HeroPill(
                         GachaDie(spinning = current == HeroPillKind.Rolling || current == HeroPillKind.Picking)
                         Spacer(Modifier.width(8.dp))
                     }
-                    HeroPillKind.View, HeroPillKind.Summon, HeroPillKind.Share -> Unit
+                    HeroPillKind.View, HeroPillKind.Summon, HeroPillKind.Share, HeroPillKind.Start -> Unit
                 }
                 Text(
                     text = when (current) {
@@ -1342,6 +1390,7 @@ internal fun HeroPill(
                         HeroPillKind.Random -> stringResource(R.string.speed_dial_random)
                         HeroPillKind.Picking -> stringResource(R.string.speed_dial_picking)
                         HeroPillKind.Share -> stringResource(R.string.rw_hero_share)
+                        HeroPillKind.Start -> stringResource(R.string.dj_hero_start)
                     },
                     style = HomeLabelStyle,
                     color = HeroPillContent,
@@ -1402,9 +1451,10 @@ fun HeroCarouselBones(modifier: Modifier = Modifier) {
  */
 @Composable
 private fun QuietHero(modifier: Modifier = Modifier) {
+    val p = com.mochyy.mochymusic.ui.theme.AppThemeState.palette
     Box(
         modifier = modifier.background(
-            Brush.verticalGradient(listOf(Color.White.copy(alpha = 0.06f), Color.Transparent))
+            Brush.verticalGradient(listOf(p.primary.copy(alpha = 0.06f), Color.Transparent))
         )
     ) {
         Column(
@@ -1412,11 +1462,11 @@ private fun QuietHero(modifier: Modifier = Modifier) {
                 .align(Alignment.BottomStart)
                 .padding(start = HomeContentInset, end = HomeContentInset, bottom = 64.dp)
         ) {
-            Text(text = stringResource(R.string.pc_hero_nothing_yet), style = HomeLabelStyle, color = HeroLabelColor, maxLines = 1)
+            Text(text = stringResource(R.string.pc_hero_nothing_yet), style = HomeLabelStyle, color = p.secondary, maxLines = 1)
             Text(
                 text = stringResource(R.string.pc_hero_play_something),
                 style = HomeTitleStyle,
-                color = Color.White,
+                color = p.primary,
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
             )
@@ -1562,10 +1612,18 @@ private fun shiftBrightness(rgb: Int, minValue: Float, maxValue: Float, maxSatur
  * shades bent sharply where a stop sat, which read as a visible edge; an eased curve has no corner
  * to see, and the paint is dithered so it doesn't band either.
  */
-private fun easedShade(height: Float, alphaAt: (Float) -> Float): android.graphics.LinearGradient {
+private fun easedShade(height: Float, alphaAt: (Float) -> Float): android.graphics.LinearGradient =
+    easedColorShade(height, Color.Black, alphaAt)
+
+private fun easedColorShade(height: Float, color: Color, alphaAt: (Float) -> Float): android.graphics.LinearGradient {
     val steps = 24
     val positions = FloatArray(steps + 1) { it / steps.toFloat() }
-    val colors = IntArray(steps + 1) { android.graphics.Color.argb((alphaAt(positions[it]) * 255f).roundToInt(), 0, 0, 0) }
+    val r = (color.red * 255f).roundToInt()
+    val g = (color.green * 255f).roundToInt()
+    val b = (color.blue * 255f).roundToInt()
+    val colors = IntArray(steps + 1) {
+        android.graphics.Color.argb((alphaAt(positions[it]).coerceIn(0f, 1f) * 255f).roundToInt(), r, g, b)
+    }
     return android.graphics.LinearGradient(0f, 0f, 0f, height, colors, positions, Shader.TileMode.CLAMP)
 }
 
@@ -2099,10 +2157,32 @@ private fun GachaPage(
                     .drawWithCache {
                         val h = size.height
                         val shadePaint = android.graphics.Paint().apply { isDither = true }
-                        val top = easedShade(h) { y -> 0.85f * (1f - smoothstep(0f, TopShadeEnd, y)).let { it * it } }
-                        val bottom = easedShade(h) { y -> smoothstep(BottomShadeStart, 1f, y) }
+                        val palette = com.mochyy.mochymusic.ui.theme.AppThemeState.palette
+                        val top = if (palette.isDark) {
+                            easedShade(h) { y -> 0.85f * (1f - smoothstep(0f, TopShadeEnd, y)).let { it * it } }
+                        } else {
+                            easedColorShade(h, palette.page) { y -> 0.80f * (1f - smoothstep(0f, 0.30f, y)).let { it * it } }
+                        }
+                        val midContrast = if (palette.isDark) {
+                            null
+                        } else {
+                            easedColorShade(h, Color.Black) { y ->
+                                val phase = ((y - 0.50f) / 0.36f).coerceIn(0f, 1f)
+                                val bell = sin(PI.toFloat() * phase).let { it * it }
+                                0.38f * bell
+                            }
+                        }
+                        val bottom = if (palette.isDark) {
+                            easedShade(h) { y -> smoothstep(BottomShadeStart, 1f, y) }
+                        } else {
+                            easedColorShade(h, palette.page) { y -> smoothstep(0.81f, 0.99f, y) }
+                        }
                         onDrawBehind {
                             drawIntoCanvas { canvas ->
+                                if (midContrast != null) {
+                                    shadePaint.shader = midContrast
+                                    canvas.nativeCanvas.drawRect(0f, h * 0.48f, size.width, h * 0.88f, shadePaint)
+                                }
                                 shadePaint.shader = top
                                 canvas.nativeCanvas.drawRect(0f, 0f, size.width, h * TopShadeEnd, shadePaint)
                                 shadePaint.shader = bottom

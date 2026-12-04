@@ -534,12 +534,12 @@ internal fun RecapBackdropLayer(source: BackdropSource, giantSeconds: () -> Doub
 @Composable
 internal fun RecapWatermark(modifier: Modifier, bottom: Dp) {
     Icon(
-        painter = painterResource(R.drawable.ic_mochy_mark),
+        painter = com.mochyy.mochymusic.ui.component.rememberAppMarkPainter(),
         contentDescription = null,
         tint = Color.White.copy(alpha = 0.42f),
         modifier = modifier
             .padding(start = 24.dp, bottom = bottom)
-            .size(width = 19.dp, height = 21.dp),
+            .size(21.dp),
     )
 }
 

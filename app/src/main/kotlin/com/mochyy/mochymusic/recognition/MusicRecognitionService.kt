@@ -60,53 +60,54 @@ object MusicRecognitionService {
                 pcmEncoding = AUDIO_FORMAT
             )
 
-            val resampledAudio = AudioResampler.resample(
-                decodedAudio,
-                VibraSignature.REQUIRED_SAMPLE_RATE
-            ).getOrElse { error ->
-                _recognitionStatus.value = RecognitionStatus.Error("Failed to resample audio: ${error.message}")
-                return@withContext _recognitionStatus.value
-            }
-
-            require(
-                resampledAudio.channelCount == 1 &&
-                resampledAudio.sampleRate == VibraSignature.REQUIRED_SAMPLE_RATE &&
-                resampledAudio.pcmEncoding == AudioFormat.ENCODING_PCM_16BIT &&
-                ByteOrder.nativeOrder() == ByteOrder.LITTLE_ENDIAN &&
-                resampledAudio.data.isNotEmpty() &&
-                resampledAudio.data.size % 2 == 0
-            ) { "Invalid audio format for fingerprint generation" }
-
-            val signature = try {
-                VibraSignature.fromI16(resampledAudio.data)
-            } catch (e: Exception) {
-                _recognitionStatus.value = RecognitionStatus.Error("Failed to generate fingerprint: ${e.message}")
-                return@withContext _recognitionStatus.value
-            }
-
-            val sampleDurationMs = (resampledAudio.data.size / 2) * 1000L / VibraSignature.REQUIRED_SAMPLE_RATE
-
-            val result = Shazam.recognize(signature, sampleDurationMs)
-
-            result.fold(
-                onSuccess = { recognitionResult ->
-                    _recognitionStatus.value = RecognitionStatus.Success(recognitionResult)
-                },
-                onFailure = { error ->
-                    val message = error.message ?: "Unknown error"
-                    _recognitionStatus.value = if (message.contains("No match", ignoreCase = true)) {
-                        RecognitionStatus.NoMatch("No matches found. Try again with clearer audio.")
-                    } else {
-                        RecognitionStatus.Error(message)
-                    }
-                }
-            )
-
+            _recognitionStatus.value = identify(decodedAudio)
             _recognitionStatus.value
         } catch (e: Exception) {
             _recognitionStatus.value = RecognitionStatus.Error(e.message ?: "Recognition failed")
             _recognitionStatus.value
         }
+    }
+
+    /**
+     * Finds the song in audio that is already in memory (a clip's sound, not the microphone).
+     * Mono 16-bit PCM at any sample rate. It does not touch [recognitionStatus].
+     */
+    suspend fun identify(decodedAudio: DecodedAudio): RecognitionStatus {
+        val resampledAudio = AudioResampler.resample(
+            decodedAudio,
+            VibraSignature.REQUIRED_SAMPLE_RATE
+        ).getOrElse { error ->
+            return RecognitionStatus.Error("Failed to resample audio: ${error.message}")
+        }
+
+        require(
+            resampledAudio.channelCount == 1 &&
+            resampledAudio.sampleRate == VibraSignature.REQUIRED_SAMPLE_RATE &&
+            resampledAudio.pcmEncoding == AudioFormat.ENCODING_PCM_16BIT &&
+            ByteOrder.nativeOrder() == ByteOrder.LITTLE_ENDIAN &&
+            resampledAudio.data.isNotEmpty() &&
+            resampledAudio.data.size % 2 == 0
+        ) { "Invalid audio format for fingerprint generation" }
+
+        val signature = try {
+            VibraSignature.fromI16(resampledAudio.data)
+        } catch (e: Exception) {
+            return RecognitionStatus.Error("Failed to generate fingerprint: ${e.message}")
+        }
+
+        val sampleDurationMs = (resampledAudio.data.size / 2) * 1000L / VibraSignature.REQUIRED_SAMPLE_RATE
+
+        return Shazam.recognize(signature, sampleDurationMs).fold(
+            onSuccess = { RecognitionStatus.Success(it) },
+            onFailure = { error ->
+                val message = error.message ?: "Unknown error"
+                if (message.contains("No match", ignoreCase = true)) {
+                    RecognitionStatus.NoMatch("No matches found. Try again with clearer audio.")
+                } else {
+                    RecognitionStatus.Error(message)
+                }
+            }
+        )
     }
 
     @SuppressLint("MissingPermission")

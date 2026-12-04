@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Dezzy Connect: messages from the network and linking code. Names are always the real ones the devices send. -->
+    <string name="connect_unnamed_phone">Phone</string>
+    <string name="connect_unnamed_computer">Computer</string>
+    <string name="connect_other_device">Another device</string>
+
+    <string name="connect_err_network">Couldn\'t use the local network</string>
+    <string name="connect_err_noreply">No answer</string>
+    <string name="connect_err_lost">The connection was lost</string>
+    <string name="connect_err_failed">Couldn\'t connect</string>
+    <string name="connect_err_max">%1$d devices are already connected</string>
+    <string name="connect_err_changed">That device no longer answers the same way; search again</string>
+    <string name="connect_err_notgroup">That device isn\'t in your group</string>
+    <string name="connect_err_unavailable">Not available right now</string>
+    <string name="connect_err_notready">Dezzy Connect isn\'t ready</string>
+    <string name="connect_err_wake">Couldn\'t start Dezzy on %1$s. Check that the computer is on and the background service is running.</string>
+
+    <string name="connect_only_can_change">Only %1$s can change the music</string>
+    <string name="connect_op_play">%1$s resumed the music</string>
+    <string name="connect_op_pause">%1$s paused the music</string>
+    <string name="connect_op_toggle">%1$s paused or resumed the music</string>
+    <string name="connect_op_skip">%1$s changed the song</string>
+    <string name="connect_op_seek">%1$s moved the song</string>
+    <string name="connect_op_load">%1$s put on other music</string>
+    <string name="connect_lost">Lost the connection with %1$s.</string>
+    <string name="connect_lost_playing">Lost the connection with %1$s. The music keeps playing there.</string>
+    <string name="connect_stopped_sharing">%1$s stopped sharing. The music keeps playing there.</string>
+    <string name="connect_max_sounding">It already plays on %1$d devices, the most there can be.</string>
+    <string name="connect_leave_room_first">Leave the Listen Together room first.</string>
+    <string name="connect_leave_first">Stop Dezzy Connect before opening a Listen Together room.</string>
+    <string name="connect_sounding_on">Playing on %1$s</string>
+    <string name="connect_sounding_here_and">Playing on this phone and %1$s</string>
+    <string name="connect_sounding_with">Playing at the same time as %1$s</string>
+    <string name="connect_controlled_by">Controlled by %1$s</string>
+
+    <string name="connect_link_no_key">Couldn\'t get this phone\'s group key. Try again.</string>
+    <string name="connect_link_no_answer">The other device isn\'t answering. Check the code and that Dezzy is open on it.</string>
+    <string name="connect_link_refused">The other device couldn\'t save the key.</string>
+    <string name="connect_link_cut">The connection with the other device was cut.</string>
+    <string name="connect_link_expired">The code expired. Start again for a new one.</string>
+    <string name="connect_link_bad_key">That device didn\'t send a valid group key.</string>
+
+    <!-- Dezzy Connect screens: radar, device, session, link and scanner. Device names are never translated or invented: they are the real ones the devices send. -->
+    <string name="connect_title">Dezzy Connect</string>
+    <string name="connect_sheet_detail">Send your music to your other phones and computers</string>
+    <string name="connect_back">Back</string>
+    <string name="connect_close">Close</string>
+    <string name="connect_cancel">Cancel</string>
+    <string name="connect_pause">Pause</string>
+    <string name="connect_play">Play</string>
+    <string name="connect_busy">Connecting…</string>
+    <string name="connect_ms">%1$d ms</string>
+    <string name="connect_mini_cd">Playing with %1$s. Open Dezzy Connect</string>
+
+    <string name="connect_type_desktop">Computer</string>
+    <string name="connect_type_laptop">Laptop</string>
+    <string name="connect_type_phone">Phone</string>
+    <string name="connect_type_tablet">Tablet</string>
+    <string name="connect_type_tv">TV</string>
+    <string name="connect_status_playing">Playing %1$s</string>
+    <string name="connect_status_ready">Ready</string>
+    <string name="connect_status_asleep">Resting</string>
+    <string name="connect_sub_playing_by">Playing %1$s, by %2$s</string>
+
+    <!-- radar -->
+    <plurals name="connect_ready_count">
+        <item quantity="one">%1$d ready</item>
+        <item quantity="other">%1$d ready</item>
+    </plurals>
+    <string name="connect_searching">Looking…</string>
+    <string name="connect_looking_title">Looking for your music</string>
+    <string name="connect_looking_sub">Devices with Dezzy on this wi-fi</string>
+    <string name="connect_drag_hint">Drag your cover onto a device, or tap it</string>
+    <string name="connect_drop_on">Drop on %1$s</string>
+    <string name="connect_drag_on">Drop on a device</string>
+    <string name="connect_drop_sub">It continues at the same second, with your queue</string>
+    <string name="connect_cover_cd">Your music. Drag it onto a device to play it there</string>
+    <string name="connect_cover_cd_empty">Nothing is playing here. Start a song to send it to another device</string>
+    <string name="connect_pass_music">Send my music</string>
+    <string name="connect_open_session">Open</string>
+    <string name="connect_link_new">Link new</string>
+    <string name="connect_search_again">Search again</string>
+    <string name="connect_open_settings">Open settings</string>
+    <string name="connect_silence_title">All quiet</string>
+    <string name="connect_silence_body">Open Dezzy on another device, on this same wi-fi.</string>
+    <string name="connect_wifi_title">No wi-fi</string>
+    <string name="connect_wifi_body">Connect this phone to the same wi-fi as your other devices.</string>
+    <string name="connect_perm_title">A permission is missing</string>
+    <string name="connect_perm_body">Allow Dezzy to find devices on your local network, in the app\'s settings.</string>
+    <string name="connect_none_title">No devices yet</string>
+    <string name="connect_none_body">Link a computer or another phone once, and they show up here whenever they are near.</string>
+    <string name="connect_room_title">You are in a room</string>
+    <string name="connect_room_body">Leave the Listen Together room to use Dezzy Connect.</string>
+    <string name="connect_room_button">Go to the room</string>
+
+    <!-- one device -->
+    <string name="connect_device_gone">This device is no longer here</string>
+    <string name="connect_device_options">Device options</string>
+    <string name="connect_act_put">Send my music</string>
+    <string name="connect_act_put_sub">Plays over there</string>
+    <string name="connect_act_both">Play together</string>
+    <string name="connect_act_both_sub">On both at once</string>
+    <string name="connect_act_get">Bring theirs</string>
+    <string name="connect_act_get_sub">Keeps playing here</string>
+    <string name="connect_act_remote">Only control</string>
+    <string name="connect_act_remote_sub">This phone is the remote</string>
+    <string name="connect_why_nomusic">Nothing is playing here</string>
+    <string name="connect_why_nothing_there">Nothing is playing there</string>
+    <string name="connect_why_unavailable">It is resting. Wake it first</string>
+    <string name="connect_leave_room_reason">Leave the room first</string>
+    <string name="connect_wake">Wake</string>
+    <string name="connect_waking">Waking…</string>
+    <string name="connect_sync_title">Sync adjustment</string>
+    <string name="connect_sync_hint">If it sounds ahead or behind, nudge it a few milliseconds.</string>
+    <string name="connect_forget">Forget</string>
+    <string name="connect_forget_title">Forget %1$s?</string>
+    <string name="connect_forget_body">It will have to be linked again to show up here.</string>
+
+    <!-- session -->
+    <string name="connect_everyone_controls">Everyone can control</string>
+    <string name="connect_separate_all">Separate all</string>
+    <string name="connect_leave">Leave</string>
+    <string name="connect_hub_all">%1$s is in charge. Everyone can control the music.</string>
+    <string name="connect_hub_only">%1$s is in charge of the music.</string>
+    <string name="connect_volume_of">Volume of %1$s</string>
+
+    <!-- link -->
+    <string name="connect_choose_title">Add another to your music</string>
+    <string name="connect_card_computer">Computer</string>
+    <string name="connect_card_computer_sub">Desktop PC or laptop</string>
+    <string name="connect_card_phone">Phone</string>
+    <string name="connect_card_phone_sub">Another Android with Mochy</string>
+    <string name="connect_scan_computer">Computer</string>
+    <string name="connect_scan_title">Point at the QR</string>
+    <string name="connect_scan_body">On your computer, open Dezzy, Settings, then \"Móvil vinculado\".</string>
+    <string name="connect_scan_foreign">That QR is not Dezzy\'s</string>
+    <string name="connect_write_code">Type the code</string>
+    <string name="connect_write_code_short">Type code</string>
+    <string name="connect_open_app_settings">Open settings</string>
+    <string name="connect_nocam_title">I can\'t see the QR</string>
+    <string name="connect_nocam_body">Allow the camera for Mochy, or type the code.</string>
+    <string name="connect_confirm_title">Is this your computer?</string>
+    <string name="connect_confirm_body">Check that the code is the same one you see on its screen.</string>
+    <string name="connect_key_note">Only Connect\'s key is shared. Your accounts never leave this phone.</string>
+    <string name="connect_other_dezzy_note">If it was linked with another Dezzy app, it will stop connecting with it until you link it again.</string>
+    <string name="connect_scan_again">Scan again</string>
+    <string name="connect_scan">Scan</string>
+    <string name="connect_link">Link</string>
+    <string name="connect_linking">Linking…</string>
+    <string name="connect_type_title">Their code</string>
+    <string name="connect_type_body">8 letters and numbers.</string>
+    <string name="connect_code_field">Link code</string>
+    <string name="connect_paste">Paste</string>
+    <string name="connect_mine_title">Type it on the other one</string>
+    <string name="connect_mine_body">Mochy, radar, +, Phone.</string>
+    <string name="connect_write_theirs">Type theirs</string>
+    <string name="connect_new_code">New code</string>
+    <plurals name="connect_lose_title">
+        <item quantity="one">You will lose this %1$d</item>
+        <item quantity="other">You will lose these %1$d</item>
+    </plurals>
+    <string name="connect_lose_title_generic">You will lose your linked devices</string>
+    <string name="connect_lose_body">If you take the other phone\'s key, you will have to link these computers again. To keep them, have the other phone show its code and type it here.</string>
+    <string name="connect_lose_continue">Continue and lose them</string>
+    <string name="connect_done_computer">Computer linked</string>
+    <string name="connect_done_phone">Phone linked</string>
+    <string name="connect_done_waiting">Its name shows up when it answers on your wi-fi.</string>
+    <string name="connect_linked_as">Linked: %1$s</string>
+    <string name="connect_see_radar">See on the radar</string>
+    <string name="connect_link_another_computer">Link another computer</string>
+    <string name="connect_link_another_phone">Link another phone</string>
+</resources>

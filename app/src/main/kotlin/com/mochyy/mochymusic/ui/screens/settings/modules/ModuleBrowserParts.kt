@@ -47,9 +47,9 @@ import com.mochyy.mochymusic.modules.browser.FeedPerson
 import com.mochyy.mochymusic.ui.component.containerTransformSource
 import com.mochyy.mochymusic.ui.theme.InterFontFamily
 
-internal val BrowserCard = Color(0xFF292929)
-internal val BrowserChipOn = Color(0xFF525252)
-internal val BrowserSoft = Color.White.copy(alpha = 0.55f)
+internal val BrowserCard: Color get() = com.mochyy.mochymusic.ui.theme.AppThemeState.palette.card
+internal val BrowserChipOn: Color get() = com.mochyy.mochymusic.ui.theme.AppThemeState.palette.rowSelected
+internal val BrowserSoft: Color get() = com.mochyy.mochymusic.ui.theme.AppThemeState.palette.secondary
 private val BrowserRaised = Color(0xFF3E3E3E)
 private val BrowserBone = Color(0xFF4A4A4A)
 private val BrowserPill = Color(0xFF5C5C5C)

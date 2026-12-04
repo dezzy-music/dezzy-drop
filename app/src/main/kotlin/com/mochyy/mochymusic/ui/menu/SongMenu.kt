@@ -263,7 +263,7 @@ fun SongMenu(
         trailing = {
             SheetHeaderButton(
                 icon = if (song.song.liked) R.drawable.favorite else R.drawable.favorite_border,
-                tint = if (song.song.liked) MaterialTheme.colorScheme.error else Color.White,
+                tint = if (song.song.liked) MaterialTheme.colorScheme.error else com.mochyy.mochymusic.ui.theme.AppThemeState.palette.primary,
                 onClick = {
                     val s = song.song.toggleLike()
                     database.query {
@@ -360,6 +360,7 @@ fun SongMenu(
                             com.mochyy.mochymusic.ui.player.share.song.SongShare.open(song.toMediaMetadata())
                         }
                     ),
+                    com.mochyy.mochymusic.ui.screens.listentogether.suggestToRoomMenuItem(song.toMediaMetadata(), onDismiss),
                     if (song.song.albumId != null) {
                         Material3MenuItemData(
                             title = { Text(text = stringResource(R.string.view_album)) },

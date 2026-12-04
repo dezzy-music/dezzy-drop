@@ -16,6 +16,7 @@ import com.mochyy.mochymusic.car.CarLyricLines
 import com.mochyy.mochymusic.car.CarLyricsSource
 import com.mochyy.mochymusic.constants.IslandLyricsKey
 import com.mochyy.mochymusic.models.MediaMetadata
+import com.mochyy.mochymusic.utils.AppIcons
 import com.mochyy.mochymusic.utils.dataStore
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
@@ -38,8 +39,8 @@ class IslandLyrics(
     private val scope: CoroutineScope,
     private val screenOn: StateFlow<Boolean>,
 ) {
-    // which song and line the island says right now, so a tick that lands on the same line doesn't post it again
-    private class Shown(val mediaId: String, val line: String?)
+    // which song, line and icon version the island says right now, so a tick that lands on the same line doesn't post it again
+    private class Shown(val mediaId: String, val line: String?, val iconTag: Long)
 
     private val manager = context.getSystemService(NotificationManager::class.java)
     private var job: Job? = null
@@ -118,9 +119,10 @@ class IslandLyrics(
 
     // the island shows the short text, the shade shows the line over the song and its artists
     private fun post(song: MediaMetadata, line: String?) {
+        val iconTag = (AppIcons.smallIconRes(context).toLong() shl 32) xor AppIcons.customSvgInfo(context).version
         val last = shown
-        if (last != null && last.mediaId == song.id && last.line == line) return
-        shown = Shown(song.id, line)
+        if (last != null && last.mediaId == song.id && last.line == line && last.iconTag == iconTag) return
+        shown = Shown(song.id, line, iconTag)
         makeChannel()
         val artists = song.artists.joinToString { it.name }
         val title = line ?: song.title
@@ -129,8 +131,7 @@ class IslandLyrics(
             artists.isBlank() -> song.title
             else -> context.getString(R.string.island_lyrics_song, song.title, artists)
         }
-        val notification = Notification.Builder(context, ChannelId)
-            .setSmallIcon(R.drawable.mochy_notification)
+        val builder = Notification.Builder(context, ChannelId)
             .setContentTitle(title)
             .setContentText(text)
             .setShortCriticalText(title)
@@ -141,7 +142,7 @@ class IslandLyrics(
             .setCategory(Notification.CATEGORY_STATUS)
             .setVisibility(Notification.VISIBILITY_PUBLIC)
             .setContentIntent(openApp)
-            .build()
+        val notification = AppIcons.applySmallIcon(builder, context).build()
         // without the notification permission android throws on some phones instead of dropping it quietly
         runCatching { manager.notify(NotificationId, notification) }
     }

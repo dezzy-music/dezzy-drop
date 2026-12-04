@@ -43,6 +43,7 @@ import androidx.compose.ui.unit.sp
 import com.mochyy.mochymusic.R
 import com.mochyy.mochymusic.link.DeviceKind
 import com.mochyy.mochymusic.link.phone.PhoneLinkHost
+import com.mochyy.mochymusic.ui.theme.AppThemeState
 import com.mochyy.mochymusic.link.phone.PhonePairing
 import com.mochyy.mochymusic.link.remote.RemoteControl
 import com.mochyy.mochymusic.ui.component.AppSwitch
@@ -78,9 +79,19 @@ fun rememberDevicesLink(): DevicesLink {
     }
 }
 
-internal val Muted = Color.White.copy(alpha = 0.6f)
-internal val Faint = Color.White.copy(alpha = 0.1f)
+internal val Muted: Color get() = AppThemeState.palette.secondary
+internal val Faint: Color get() = AppThemeState.palette.pillTrack
 internal val LiveGreen = Color(0xFF5BD68A)
+internal val DevicePrimary: Color get() = AppThemeState.palette.primary
+internal val DeviceBrightBg: Color get() = AppThemeState.palette.pillActiveBg
+internal val DeviceBrightText: Color get() = AppThemeState.palette.pillActiveText
+internal val DeviceDimBg: Color get() = AppThemeState.palette.pillTrack
+internal val DeviceSubtleBg: Color get() = AppThemeState.palette.row
+internal val DeviceTrack: Color get() = AppThemeState.palette.divider
+internal val DeviceArtBody: Color get() = AppThemeState.palette.row
+internal val DeviceArtEdge: Color get() = AppThemeState.palette.secondary
+internal val DeviceArtArrow: Color get() = AppThemeState.palette.primary.copy(alpha = 0.8f)
+internal val DeviceDanger: Color get() = if (AppThemeState.palette.isDark) Color(0xFFFF8A80) else Color(0xFFD93829)
 internal val CardShape = RoundedCornerShape(22.dp)
 
 internal val DeviceKind.icon: ImageVector
@@ -113,7 +124,7 @@ internal fun SheetTitle(text: String, modifier: Modifier = Modifier) {
         fontSize = 30.sp,
         lineHeight = 32.sp,
         letterSpacing = (-0.03).em,
-        color = Color.White,
+        color = DevicePrimary,
         modifier = modifier.padding(start = 2.dp, top = 4.dp),
     )
 }
@@ -141,15 +152,15 @@ internal fun PillButton(text: String, modifier: Modifier = Modifier, bright: Boo
         fontWeight = FontWeight.SemiBold,
         fontSize = 13.sp,
         color = when {
-            bright -> Color.Black
-            enabled -> Color.White
-            else -> Color.White.copy(alpha = 0.35f)
+            bright -> DeviceBrightText
+            enabled -> DevicePrimary
+            else -> DevicePrimary.copy(alpha = 0.35f)
         },
         maxLines = 1,
         modifier = modifier
             .pressBounce(interaction, pressedScale = 0.95f)
             .clip(CircleShape)
-            .background(if (bright) Color.White else Color.White.copy(alpha = 0.12f))
+            .background(if (bright) DeviceBrightBg else DeviceDimBg)
             .clickable(interactionSource = interaction, indication = RemoteFocus, enabled = enabled, onClick = onClick)
             .padding(horizontal = 14.dp, vertical = 7.dp),
     )
@@ -164,11 +175,11 @@ internal fun SheetButton(text: String, modifier: Modifier = Modifier, bright: Bo
             .pressBounce(interaction, pressedScale = 0.97f)
             .height(50.dp)
             .clip(CircleShape)
-            .background(if (bright) Color.White else Color.White.copy(alpha = 0.26f))
+            .background(if (bright) DeviceBrightBg else DeviceDimBg)
             .clickable(interactionSource = interaction, indication = RemoteFocus, onClick = onClick),
         contentAlignment = Alignment.Center,
     ) {
-        Text(text, fontSize = 17.sp, fontWeight = FontWeight.Bold, letterSpacing = (-0.4).sp, color = if (bright) Color.Black else Color.White)
+        Text(text, fontSize = 17.sp, fontWeight = FontWeight.Bold, letterSpacing = (-0.4).sp, color = if (bright) DeviceBrightText else DevicePrimary)
     }
 }
 
@@ -191,7 +202,7 @@ internal fun ToggleRow(
     ) {
         if (icon != null) {
             Box(Modifier.size(30.dp).clip(CircleShape).background(Faint), contentAlignment = Alignment.Center) {
-                Icon(icon, contentDescription = null, tint = Color.White.copy(alpha = if (enabled) 1f else 0.4f), modifier = Modifier.size(16.dp))
+                Icon(icon, contentDescription = null, tint = DevicePrimary.copy(alpha = if (enabled) 1f else 0.4f), modifier = Modifier.size(16.dp))
             }
             Spacer(Modifier.width(12.dp))
         }
@@ -201,10 +212,10 @@ internal fun ToggleRow(
                 fontFamily = InterFontFamily,
                 fontWeight = FontWeight.SemiBold,
                 fontSize = 14.sp,
-                color = Color.White.copy(alpha = if (enabled) 1f else 0.4f),
+                color = DevicePrimary.copy(alpha = if (enabled) 1f else 0.4f),
             )
             if (detail != null) {
-                Text(detail, fontFamily = InterFontFamily, fontSize = 12.sp, lineHeight = 16.sp, color = Muted.copy(alpha = if (enabled) 0.6f else 0.3f))
+                Text(detail, fontFamily = InterFontFamily, fontSize = 12.sp, lineHeight = 16.sp, color = Muted.copy(alpha = if (enabled) 0.8f else 0.4f))
             }
         }
         Spacer(Modifier.width(10.dp))
@@ -234,9 +245,9 @@ internal fun ActionRow(text: String, danger: Boolean = false, enabled: Boolean =
         fontWeight = FontWeight.SemiBold,
         fontSize = 14.sp,
         color = when {
-            !enabled -> Color.White.copy(alpha = 0.35f)
-            danger -> Color(0xFFFF8A80)
-            else -> Color.White
+            !enabled -> DevicePrimary.copy(alpha = 0.35f)
+            danger -> DeviceDanger
+            else -> DevicePrimary
         },
         maxLines = 1,
         overflow = TextOverflow.Ellipsis,

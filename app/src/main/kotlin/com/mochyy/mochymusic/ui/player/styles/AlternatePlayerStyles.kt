@@ -254,17 +254,20 @@ private val PosterChevron = 43.dp
  */
 @Composable
 private fun PosterPlayerStyle(actions: StyleActions, modifier: Modifier, preview: Boolean) {
-    val tones = rememberStyleTones()
+    val backgroundStyle by com.mochyy.mochymusic.utils.rememberEnumPreference(
+        com.mochyy.mochymusic.constants.PlayerBackgroundStyleKey,
+        com.mochyy.mochymusic.constants.PlayerBackgroundStyle.COVER_GRADIENT,
+    )
+    val isLightPoster = !com.mochyy.mochymusic.ui.theme.AppThemeState.palette.isDark &&
+        (backgroundStyle == com.mochyy.mochymusic.constants.PlayerBackgroundStyle.SOLID ||
+            backgroundStyle == com.mochyy.mochymusic.constants.PlayerBackgroundStyle.DARK_GRADIENT)
+    val tones = rememberStyleTones(isDarkSurface = !isLightPoster)
     val track = rememberStyleTrack()
     val r = rememberResponsive()
     val position = rememberLivePosition(animated = !preview)
     val lyrics = rememberStyleLyrics(readings = !preview)
     val carousel = rememberStyleCarousel(preview)
     val backgroundClock = rememberBackdropClock(running = !preview)
-    val backgroundStyle by com.mochyy.mochymusic.utils.rememberEnumPreference(
-        com.mochyy.mochymusic.constants.PlayerBackgroundStyleKey,
-        com.mochyy.mochymusic.constants.PlayerBackgroundStyle.COVER_GRADIENT,
-    )
     val (visualizer) = com.mochyy.mochymusic.utils.rememberPreference(com.mochyy.mochymusic.constants.PosterVisualizerKey, defaultValue = false)
     // a tv has no finger to tap them with; the remote's own control strip plays, skips and likes instead
     val onTv = com.mochyy.mochymusic.ui.utils.isTvLayout()
@@ -279,35 +282,39 @@ private fun PosterPlayerStyle(actions: StyleActions, modifier: Modifier, preview
         preview, modifier, tones,
         background = {
             // the flagship's background, moving as it does there; the cover's colours crossfade along the row of songs as it slides
-            BoxWithConstraints(Modifier.fillMaxSize()) {
-                val w = maxWidth
-                val h = maxHeight
-                if (backgroundStyle == com.mochyy.mochymusic.constants.PlayerBackgroundStyle.COVER_GRADIENT) {
-                    com.mochyy.mochymusic.ui.player.CarouselCrossfade(
-                        carousel = carousel,
-                        fallbackUrl = track.artwork,
-                        modifier = Modifier.fillMaxSize(),
-                    ) { url ->
+            androidx.compose.runtime.CompositionLocalProvider(
+                com.mochyy.mochymusic.ui.player.customize.LocalSupportsLightPlayerBg provides true,
+            ) {
+                BoxWithConstraints(Modifier.fillMaxSize()) {
+                    val w = maxWidth
+                    val h = maxHeight
+                    if (backgroundStyle == com.mochyy.mochymusic.constants.PlayerBackgroundStyle.COVER_GRADIENT) {
+                        com.mochyy.mochymusic.ui.player.CarouselCrossfade(
+                            carousel = carousel,
+                            fallbackUrl = track.artwork,
+                            modifier = Modifier.fillMaxSize(),
+                        ) { url ->
+                            com.mochyy.mochymusic.ui.player.customize.PlayerBackgroundPreview(
+                                style = backgroundStyle,
+                                thumbnailUrl = url,
+                                width = w,
+                                height = h,
+                                animate = false,
+                                warp = !preview,
+                                timeProvider = backgroundClock,
+                                modifier = Modifier.fillMaxSize(),
+                            )
+                        }
+                    } else {
                         com.mochyy.mochymusic.ui.player.customize.PlayerBackgroundPreview(
                             style = backgroundStyle,
-                            thumbnailUrl = url,
+                            thumbnailUrl = track.artwork,
                             width = w,
                             height = h,
-                            animate = false,
-                            warp = !preview,
-                            timeProvider = backgroundClock,
+                            animate = !preview,
                             modifier = Modifier.fillMaxSize(),
                         )
                     }
-                } else {
-                    com.mochyy.mochymusic.ui.player.customize.PlayerBackgroundPreview(
-                        style = backgroundStyle,
-                        thumbnailUrl = track.artwork,
-                        width = w,
-                        height = h,
-                        animate = !preview,
-                        modifier = Modifier.fillMaxSize(),
-                    )
                 }
             }
         },
@@ -366,7 +373,11 @@ private fun PosterPlayerStyle(actions: StyleActions, modifier: Modifier, preview
                         .align(Alignment.BottomEnd)
                         .padding(end = 22.dp, bottom = bottom),
                 ) {
-                    com.mochyy.mochymusic.ui.player.TurntablePills()
+                    if (isLightPoster) {
+                        com.mochyy.mochymusic.ui.player.TurntablePills(tintColor = tones.ink, pillFillColor = tones.chip)
+                    } else {
+                        com.mochyy.mochymusic.ui.player.TurntablePills()
+                    }
                 }
                 // the menu at the top, opening down, clear of the transport
                 StyleMenu(
@@ -420,7 +431,11 @@ private fun PosterPlayerStyle(actions: StyleActions, modifier: Modifier, preview
                         .align(Alignment.TopEnd)
                         .padding(top = 18.dp, end = 20.dp + insets.end + PosterChevron + 8.dp),
                 ) {
-                    com.mochyy.mochymusic.ui.player.TurntablePills(horizontal = true)
+                    if (isLightPoster) {
+                        com.mochyy.mochymusic.ui.player.TurntablePills(horizontal = true, tintColor = tones.ink, pillFillColor = tones.chip)
+                    } else {
+                        com.mochyy.mochymusic.ui.player.TurntablePills(horizontal = true)
+                    }
                 }
                 StyleMenu(
                     open = menuOpen, onOpenChange = setMenuOpen, tones = tones, actions = actions,
@@ -733,7 +748,7 @@ private fun TimelinePlayerStyle(actions: StyleActions, modifier: Modifier, previ
                     modifier = Modifier
                         .size(if (landscape) icon * 0.86f else icon)
                         .clip(RoundedCornerShape(icon * 0.26f))
-                        .background(Color.White.copy(alpha = 0.08f)),
+                        .background(tones.chip),
                 ) { url, pictureModifier ->
                     AsyncImage(
                         model = url,

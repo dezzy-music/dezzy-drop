@@ -177,7 +177,7 @@ private fun ClusterRows(cluster: ItemCluster) {
     )
 
     // Expanded sub-menu background slightly brighter than accent surface
-    val pillColor = Color(0xFF282830).copy(alpha = pillAlpha)
+    val pillColor = com.mochyy.mochymusic.ui.theme.AppThemeState.palette.row.copy(alpha = pillAlpha)
 
     Box(
         modifier = Modifier

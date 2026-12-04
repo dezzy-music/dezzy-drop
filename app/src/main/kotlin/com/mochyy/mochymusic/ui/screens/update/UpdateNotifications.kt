@@ -22,6 +22,7 @@ import com.mochyy.mochymusic.core.updater.getLatestRelease
 import com.mochyy.mochymusic.core.updater.updateChannel
 import com.mochyy.mochymusic.core.updater.isNewerThanInstalled
 import com.mochyy.mochymusic.ui.component.LocalZoomOutOverlayState
+import com.mochyy.mochymusic.utils.AppIcons
 
 /** intent action the notification opens MainActivity with, it then shows the version sheet */
 const val ActionOpenUpdate = "com.mochyy.mochymusic.action.OPEN_UPDATE"
@@ -87,15 +88,14 @@ private fun postNotification(context: Context, release: GithubRelease): Boolean 
     )
 
     val summary = changelogSummaryLine(release.body).ifBlank { context.getString(R.string.update_notice_details) }
-    val notification = NotificationCompat.Builder(context, ChannelId)
-        .setSmallIcon(R.drawable.mochy_notification)
+    val builder = NotificationCompat.Builder(context, ChannelId)
         .setContentTitle(context.getString(R.string.update_notice_available, release.version))
         .setContentText(summary)
         .setStyle(NotificationCompat.BigTextStyle().bigText(summary))
         .setContentIntent(pending)
         .setAutoCancel(true)
         .setOnlyAlertOnce(true)
-        .build()
+    val notification = AppIcons.applySmallIcon(builder, context).build()
 
     return runCatching { NotificationManagerCompat.from(context).notify(NotificationId, notification) }.isSuccess
 }

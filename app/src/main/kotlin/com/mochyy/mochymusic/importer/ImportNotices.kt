@@ -11,6 +11,7 @@ import android.widget.Toast
 import androidx.core.app.NotificationCompat
 import androidx.core.content.ContextCompat
 import com.mochyy.mochymusic.R
+import com.mochyy.mochymusic.utils.AppIcons
 
 /** how a finished import or re-sync tells the user, wherever they are in the app by then */
 internal object ImportNotices {
@@ -30,13 +31,12 @@ internal object ImportNotices {
         ) {
             return
         }
-        val notification = NotificationCompat.Builder(context, channelId)
-            .setSmallIcon(R.drawable.mochy_notification)
+        val builder = NotificationCompat.Builder(context, channelId)
             .setContentTitle(context.getString(R.string.import_notice_finished))
             .setContentText(context.getString(R.string.import_notice_matched, matched, total))
             .setPriority(NotificationCompat.PRIORITY_DEFAULT)
             .setAutoCancel(true)
-            .build()
+        val notification = AppIcons.applySmallIcon(builder, context).build()
         runCatching { notificationManager.notify(4242, notification) }
     }
 

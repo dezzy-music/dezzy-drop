@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Spanish for app/src/main/res/values/listen_together_strings.xml. Kept outside res on purpose; move it to values-es when translations are touched. -->
+<resources>
+    <string name="lt_title">Escuchar juntos</string>
+    <string name="lt_home_label">La misma canción, al mismo tiempo</string>
+    <string name="lt_open">Abrir</string>
+    <string name="lt_join_with_code">Entrar con código</string>
+    <string name="lt_code_cd">Código de la sala, 6 caracteres</string>
+    <string name="lt_playing_now">Sonando ahora</string>
+    <string name="lt_public_loading">Buscando salas…</string>
+    <string name="lt_public_empty">No hay salas públicas ahora. Crea la primera.</string>
+    <string name="lt_live_count_cd">%d escuchando</string>
+    <string name="lt_room_of">Sala de %s</string>
+    <string name="lt_join_failed">No se pudo entrar a esa sala. Revisa el código.</string>
+    <string name="lt_connecting">Conectando…</string>
+    <string name="lt_girl_cd">El personaje de Dezzy</string>
+    <string name="lt_asleep_title">La sala está dormida</string>
+    <string name="lt_asleep_body">El servidor está en pausa. Tu música sigue sonando normal.</string>
+    <string name="lt_sleeping_cd">El personaje de Dezzy, dormida</string>
+
+    <string name="lt_preview">Así se verá</string>
+    <string name="lt_your_name">Tu nombre</string>
+    <string name="lt_private">Privada</string>
+    <string name="lt_private_sub">Solo con el código</string>
+    <string name="lt_public">Pública</string>
+    <string name="lt_public_sub">Cualquiera la ve</string>
+    <string name="lt_guests_can">Tus invitados pueden</string>
+    <string name="lt_guest_control">Controlar la música</string>
+    <string name="lt_guest_control_sub">Pausar, adelantar y cambiar</string>
+    <string name="lt_guest_add">Agregar canciones</string>
+    <string name="lt_guest_add_sub">Directo a la cola</string>
+    <string name="lt_default_name">Yo</string>
+
+    <string name="lt_share_code">Compartir el código de la sala</string>
+    <string name="lt_share_text">Ven a escuchar conmigo en Mochy. Código de la sala: %s</string>
+    <string name="lt_proposals">Propuestas</string>
+    <string name="lt_write_to_room">Escribe a la sala</string>
+    <string name="lt_open_chat">Abrir el chat</string>
+    <string name="lt_people_cd">Personas en la sala</string>
+    <string name="lt_nothing_playing">Aún no suena nada</string>
+    <string name="lt_play">Reproducir</string>
+    <string name="lt_pause">Pausar</string>
+    <string name="lt_next">Siguiente</string>
+    <string name="lt_previous">Anterior</string>
+    <string name="lt_host_only_controls">Solo el anfitrión controla la música</string>
+    <string name="lt_progress_cd">Avance de la canción</string>
+
+    <string name="lt_message">Mensaje</string>
+    <string name="lt_send">Enviar</string>
+    <string name="lt_voice_note">Nota de voz</string>
+    <string name="lt_voice_recording">Grabando… suelta para enviar</string>
+    <string name="lt_voice_hint">Mantén el micrófono para grabar</string>
+    <string name="lt_voice_msg_cd">Nota de voz, %s</string>
+    <string name="lt_voice_denied">Mochy necesita el micrófono para grabar una nota de voz</string>
+    <string name="lt_share_song">Compartir la canción que suena</string>
+    <string name="lt_emoji">Emoji</string>
+    <string name="lt_reply_to">Respondiendo a %s</string>
+    <string name="lt_cancel_reply">Cancelar respuesta</string>
+    <string name="lt_typing_cd">%s está escribiendo</string>
+    <string name="lt_joined">%s entró a la sala</string>
+    <string name="lt_left">%s salió de la sala</string>
+    <string name="lt_add_to_queue">Agregar a la cola</string>
+    <string name="lt_suggest_to_room">Proponer a la sala</string>
+    <string name="lt_play_voice">Reproducir nota de voz</string>
+    <string name="lt_stop_voice">Detener nota de voz</string>
+    <string name="lt_reply_action">Responder</string>
+
+    <string name="lt_listening_count">%d escuchando</string>
+    <string name="lt_role_host">Anfitrión</string>
+    <string name="lt_role_listening">Escuchando</string>
+    <string name="lt_role_loading">Cargando</string>
+    <string name="lt_room_code_label">Código de la sala</string>
+
+    <string name="lt_suggests">%s propone</string>
+    <string name="lt_discard">Descartar</string>
+    <string name="lt_accept">Aceptar</string>
+    <string name="lt_more_left">Quedan %d más</string>
+    <string name="lt_no_proposals">No hay propuestas ahora</string>
+    <string name="lt_proposals_guest">Solo el anfitrión ve las propuestas</string>
+
+    <string name="lt_mini_cd">Abrir la sala: %d escuchando</string>
+</resources>

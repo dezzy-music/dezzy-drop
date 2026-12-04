@@ -53,9 +53,9 @@ internal fun ProviderLogo(providerId: String, name: String, size: Dp) {
         }
         else -> Box(
             contentAlignment = Alignment.Center,
-            modifier = Modifier.size(size).clip(SquircleShape).background(Color.White.copy(alpha = 0.16f)),
+            modifier = Modifier.size(size).clip(SquircleShape).background(com.mochyy.mochymusic.ui.theme.AppThemeState.palette.field),
         ) {
-            Text(text = name.take(1).uppercase(), color = Color.White, fontSize = (size.value * 0.42f).sp, fontWeight = FontWeight.Bold)
+            Text(text = name.take(1).uppercase(), color = com.mochyy.mochymusic.ui.theme.AppThemeState.palette.primary, fontSize = (size.value * 0.42f).sp, fontWeight = FontWeight.Bold)
         }
     }
 }

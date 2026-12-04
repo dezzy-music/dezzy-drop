@@ -1,0 +1,10 @@
+Dezzy (Android)
+===============
+
+Built on top of Mochy Music by realidkroo:
+https://github.com/realidkroo/mochy-music
+
+Mochy Music is licensed under the GNU General Public License v3.0 (GPL-3.0).
+It is itself a fork of ViviMusic, built on Metrolist, with contributions from
+SimpMusic, ArchiveTune, RiMusic / InnerTube, LRCLib, Monochrome Music,
+InnertubeX, AutoEq, and the other open-source projects listed in README.md.

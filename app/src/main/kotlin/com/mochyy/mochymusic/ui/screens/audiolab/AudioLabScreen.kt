@@ -76,8 +76,8 @@ import com.mochyy.mochymusic.viewmodels.AudioLabViewModel
 import kotlin.math.roundToInt
 import kotlin.math.sin
 
-private val HubCard = Color(0xFF222225)
-private val Sketch = Color(0xFF6A6A70)
+private val HubCard: Color get() = LabColors.Card
+private val Sketch: Color get() = LabColors.Secondary.copy(alpha = 0.45f)
 
 @Composable
 fun AudioLabScreen(
@@ -260,7 +260,7 @@ private fun BigHubCard(
             Text(
                 title,
                 fontFamily = InterFontFamily, fontWeight = FontWeight.Bold, fontSize = 30.sp,
-                letterSpacing = (-0.03).em, color = Color.White,
+                letterSpacing = (-0.03).em, color = LabColors.Primary,
             )
         }
     }
@@ -289,10 +289,10 @@ private fun SmallHubCard(
     ) {
         Box(Modifier.matchParentSize()) { sketch() }
         Column(Modifier.padding(horizontal = 20.dp, vertical = 12.dp).fillMaxWidth(0.62f)) {
-            Text(title, fontFamily = InterFontFamily, fontWeight = FontWeight.Bold, fontSize = 18.sp, color = Color.White)
+            Text(title, fontFamily = InterFontFamily, fontWeight = FontWeight.Bold, fontSize = 18.sp, color = LabColors.Primary)
             Text(
                 status.uppercase(),
-                fontFamily = FontFamily.Monospace, fontSize = 9.sp, color = Color(0xFF8A8A8E),
+                fontFamily = FontFamily.Monospace, fontSize = 9.sp, color = LabColors.Secondary,
                 maxLines = 1, overflow = TextOverflow.Ellipsis,
             )
         }
@@ -302,14 +302,14 @@ private fun SmallHubCard(
 @Composable
 private fun StatusLine(status: String, on: Boolean, modifier: Modifier = Modifier) {
     val dot by androidx.compose.animation.animateColorAsState(
-        if (on) Color(0xFF8BE07A) else Color(0xFF5C5C63), tween(300), label = "dot",
+        if (on) Color(0xFF8BE07A) else LabColors.Faint, tween(300), label = "dot",
     )
     Row(modifier, verticalAlignment = Alignment.CenterVertically) {
         Box(Modifier.size(7.dp).clip(CircleShape).background(dot))
         Spacer(Modifier.width(8.dp))
         Text(
             status,
-            fontFamily = FontFamily.Monospace, fontSize = 10.sp, color = Color(0xFF8A8A8E),
+            fontFamily = FontFamily.Monospace, fontSize = 10.sp, color = LabColors.Secondary,
             maxLines = 1, overflow = TextOverflow.Ellipsis,
         )
     }
@@ -337,22 +337,24 @@ private fun BoxScope.EqualizerSketch(eq: EqSettings) {
     val level = remember { LevelFollower() }
     val time = sketchTime { eq.enabled && com.mochyy.mochymusic.eq.audio.AudioTap.isLive }
     val last = remember { floatArrayOf(-1f) }
+    val cardColor = HubCard
+    val sketchColor = Sketch
     Canvas(Modifier.fillMaxSize()) {
         val t = time.value
         if (t != last[0]) { level.update(0.016f); last[0] = t }
         val panel = size.height * 1.05f
         val origin = Offset(size.width - panel * 0.78f, size.height * 0.05f)
         rotate(-14f, Offset(origin.x + panel / 2, origin.y + panel / 2)) {
-            drawRoundRect(Sketch, origin, Size(panel, panel), CornerRadius(panel * 0.2f), style = Stroke(3.5.dp.toPx()))
+            drawRoundRect(sketchColor, origin, Size(panel, panel), CornerRadius(panel * 0.2f), style = Stroke(3.5.dp.toPx()))
             listOf(low, mid, high).forEachIndexed { i, gain ->
                 val x = origin.x + panel * (0.25f + i * 0.22f)
                 val top = origin.y + panel * 0.16f
                 val bottom = origin.y + panel * 0.84f
-                drawLine(Sketch, Offset(x, top), Offset(x, bottom), 4.dp.toPx(), StrokeCap.Round)
+                drawLine(sketchColor, Offset(x, top), Offset(x, bottom), 4.dp.toPx(), StrokeCap.Round)
                 val bob = level.punch * 4.dp.toPx() * sin(t * 9f + i * 2f)
                 val y = (top + bottom) / 2 - (gain / 12f) * (bottom - top) / 2 + bob
-                drawCircle(HubCard, 11.dp.toPx(), Offset(x, y))
-                drawCircle(if (eq.enabled) Color(0xFF9A9AA0) else Sketch, 11.dp.toPx(), Offset(x, y), style = Stroke(4.dp.toPx()))
+                drawCircle(cardColor, 11.dp.toPx(), Offset(x, y))
+                drawCircle(if (eq.enabled) Color(0xFF9A9AA0) else sketchColor, 11.dp.toPx(), Offset(x, y), style = Stroke(4.dp.toPx()))
             }
         }
     }
@@ -364,6 +366,8 @@ private fun BoxScope.FxSketch(active: Boolean) {
     val measurer = rememberTextMeasurer()
     val glow by animateFloatAsState(if (active) 1f else 0f, tween(500), label = "fx")
     val time = sketchTime { active }
+    val sketchColor = Sketch
+    val sweepColor = LabColors.Primary
     Canvas(Modifier.fillMaxSize()) {
         val style = TextStyle(
             fontFamily = InterFontFamily, fontWeight = FontWeight.Light, fontStyle = FontStyle.Italic,
@@ -372,14 +376,14 @@ private fun BoxScope.FxSketch(active: Boolean) {
         )
         val layout = measurer.measure("FX", style)
         val topLeft = Offset(size.width - layout.size.width * 0.86f, (size.height - layout.size.height) / 2f + size.height * 0.08f)
-        drawText(layout, color = Sketch, topLeft = topLeft)
+        drawText(layout, color = sketchColor, topLeft = topLeft)
         if (glow > 0.01f) {
             val sweep = (time.value * 0.35f) % 1f
             val x = topLeft.x + layout.size.width * (sweep * 1.6f - 0.3f)
             drawText(
                 layout,
                 brush = Brush.horizontalGradient(
-                    listOf(Color.Transparent, Color.White.copy(alpha = 0.85f * glow), Color.Transparent),
+                    listOf(Color.Transparent, sweepColor.copy(alpha = 0.85f * glow), Color.Transparent),
                     startX = x - 60.dp.toPx(), endX = x + 60.dp.toPx(),
                 ),
                 topLeft = topLeft,

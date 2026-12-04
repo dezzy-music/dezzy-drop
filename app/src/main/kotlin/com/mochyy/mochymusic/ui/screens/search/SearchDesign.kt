@@ -99,16 +99,18 @@ val SearchTitleBlockHeight = 62.dp
 val SearchTopClearance = 18.dp
 
 object SearchColors {
-    val Field = Color(0xFF141416)
-    val FieldFocused = Color(0xFF1E1E21)
-    val Tile = Color(0xFF121214)
-    val TileHigh = Color(0xFF1C1C1F)
-    val Divider = Color(0xFF232326)
-    val Primary = Color.White
-    val Secondary = Color(0xFF9A9AA0)
-    val Placeholder = Color(0xFF77777D)
+    val Field: Color get() = com.mochyy.mochymusic.ui.theme.AppThemeState.palette.field
+    val FieldFocused: Color get() = com.mochyy.mochymusic.ui.theme.AppThemeState.palette.fieldFocused
+    val Tile: Color get() = com.mochyy.mochymusic.ui.theme.AppThemeState.palette.tile
+    val TileHigh: Color get() = com.mochyy.mochymusic.ui.theme.AppThemeState.palette.tileHigh
+    val Divider: Color get() = com.mochyy.mochymusic.ui.theme.AppThemeState.palette.divider
+    val Primary: Color get() = com.mochyy.mochymusic.ui.theme.AppThemeState.palette.primary
+    val Secondary: Color get() = com.mochyy.mochymusic.ui.theme.AppThemeState.palette.secondary
+    val Placeholder: Color get() = com.mochyy.mochymusic.ui.theme.AppThemeState.palette.placeholder
 
-    fun page(pureBlack: Boolean): Color = Color.Black
+    fun page(pureBlack: Boolean): Color =
+        if (pureBlack && com.mochyy.mochymusic.ui.theme.AppThemeState.palette.isDark) Color.Black
+        else com.mochyy.mochymusic.ui.theme.AppThemeState.palette.page
 }
 
 val SearchCollapseEasing = CubicBezierEasing(0.57f, 0.53f, 0f, 1f)
@@ -585,148 +587,6 @@ fun SearchSectionHeader(
         }
     }
 }
-
-@Composable
-fun MoodTile(
-    title: String,
-    stripeColor: Long,
-    covers: List<String?>,
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier,
-) {
-    val tint = remember(stripeColor) { moodTint(stripeColor) }
-
-    var titleWraps by remember(title) { mutableStateOf(false) }
-
-    val tileBrush = remember(tint) {
-        Brush.linearGradient(
-            colors = listOf(
-                blendOver(tint.copy(alpha = 0.55f), SearchColors.Tile),
-                blendOver(tint.copy(alpha = 0.16f), SearchColors.Tile),
-            )
-        )
-    }
-
-    Box(
-        modifier = modifier
-            .height(76.dp)
-            .clip(RoundedCornerShape(14.dp))
-
-            .background(brush = tileBrush)
-            .clickable(onClick = onClick),
-    ) {
-
-        Box(
-            modifier = Modifier
-                .align(Alignment.CenterEnd)
-                .padding(end = 2.dp)
-                .size(width = 84.dp, height = 76.dp)
-
-                // read in the layer, not in composition: the title's wrap is only known after layout, and every wrapping tile composed twice
-                .graphicsLayer {
-                    compositingStrategy = if (titleWraps) CompositingStrategy.Offscreen else CompositingStrategy.Auto
-                }
-                .drawWithCache {
-                    val fade = Brush.horizontalGradient(
-                        0.00f to Color.Transparent,
-                        0.42f to Color.Black.copy(alpha = 0.55f),
-                        0.70f to Color.Black,
-                    )
-                    onDrawWithContent {
-                        drawContent()
-                        if (titleWraps) drawRect(brush = fade, blendMode = BlendMode.DstIn)
-                    }
-                },
-        ) {
-
-            LayeredCover(
-                url = covers.getOrNull(1),
-                rotation = -24f,
-                offsetX = (-2).dp,
-                offsetY = 2.dp,
-                size = 44.dp,
-
-                alpha = 1f,
-            )
-            LayeredCover(
-                url = covers.getOrNull(0),
-                rotation = -6f,
-                offsetX = 28.dp,
-                offsetY = 13.dp,
-                size = 48.dp,
-                alpha = 1f,
-            )
-        }
-
-        Text(
-            text = title,
-            style = MaterialTheme.typography.titleMedium.copy(
-                fontSize = 15.sp,
-                fontWeight = FontWeight.SemiBold,
-
-                lineHeight = 17.sp,
-            ),
-            color = SearchColors.Primary,
-            maxLines = 2,
-            overflow = TextOverflow.Ellipsis,
-            onTextLayout = { result ->
-                val wraps = result.lineCount > 1
-                if (wraps != titleWraps) titleWraps = wraps
-            },
-            modifier = Modifier
-                .align(Alignment.CenterStart)
-                .padding(start = 14.dp, end = 70.dp),
-        )
-    }
-}
-
-@Composable
-private fun BoxScope.LayeredCover(
-    url: String?,
-    rotation: Float,
-    offsetX: Dp,
-    offsetY: Dp,
-    size: Dp,
-    alpha: Float,
-) {
-    val density = LocalDensity.current
-    Box(
-        modifier = Modifier
-            .align(Alignment.CenterStart)
-            .size(size)
-            .graphicsLayer {
-                rotationZ = rotation
-                translationX = with(density) { offsetX.toPx() }
-                translationY = with(density) { offsetY.toPx() }
-                this.alpha = alpha
-
-                shape = RoundedCornerShape(8.dp)
-                clip = true
-            }
-            .background(SearchColors.TileHigh),
-    ) {
-        if (url != null) {
-            AsyncImage(
-
-                model = url.resize(128, 128),
-                contentDescription = null,
-                contentScale = ContentScale.Crop,
-                modifier = Modifier.fillMaxSize(),
-            )
-        }
-    }
-}
-
-private fun moodTint(stripeColor: Long): Color {
-    val argb = stripeColor.toInt()
-    val r = ((argb shr 16) and 0xFF)
-    val g = ((argb shr 8) and 0xFF)
-    val b = (argb and 0xFF)
-    if (r == 0 && g == 0 && b == 0) return Color(0xFF3A3A44)
-    val lift = { c: Int -> (c + (170 - c) * 0.45f).toInt().coerceIn(40, 220) }
-    return Color(lift(r), lift(g), lift(b))
-}
-
 @Composable
 fun SearchCategoryRow(
     categories: List<String>,
@@ -926,13 +786,3 @@ fun Modifier.searchCardBorder(radius: Dp = 16.dp): Modifier = this.border(
     color = Color.White.copy(alpha = 0.05f),
     shape = RoundedCornerShape(radius),
 )
-
-private fun blendOver(top: Color, bottom: Color): Color {
-    val a = top.alpha
-    return Color(
-        red = top.red * a + bottom.red * (1f - a),
-        green = top.green * a + bottom.green * (1f - a),
-        blue = top.blue * a + bottom.blue * (1f - a),
-        alpha = 1f,
-    )
-}

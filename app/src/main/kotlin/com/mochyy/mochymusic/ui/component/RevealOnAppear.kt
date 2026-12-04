@@ -54,7 +54,11 @@ private const val BurstStepMs = 60
 private const val BurstMaxSteps = 6
 
 /** colour of a loading bone, before the wave modulates it */
-val BoneColor = Color(0xFFD9D9D9).copy(alpha = 0.22f)
+val BoneColor: Color
+    get() {
+        val p = com.mochyy.mochymusic.ui.theme.AppThemeState.palette
+        return p.primary.copy(alpha = if (p.isDark) 0.19f else 0.10f)
+    }
 
 /**
  * which keys already played their reveal. kept with rememberSaveable so coming back to a screen

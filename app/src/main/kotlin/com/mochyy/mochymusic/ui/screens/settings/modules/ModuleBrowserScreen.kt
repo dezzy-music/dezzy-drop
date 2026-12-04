@@ -180,7 +180,7 @@ fun ModuleBrowserScreen(
         else -> null
     }
 
-    Box(Modifier.fillMaxSize().background(Color.Black), contentAlignment = Alignment.TopCenter) {
+    Box(Modifier.fillMaxSize().background(com.mochyy.mochymusic.ui.theme.AppThemeState.palette.page), contentAlignment = Alignment.TopCenter) {
         if (store != null) TopPicksGlow(glow, list)
         Box(Modifier.fillMaxSize().widthIn(max = StoreMaxWidth)) {
             LazyColumn(
@@ -207,7 +207,13 @@ fun ModuleBrowserScreen(
                         titleAlpha = { 1f - searchShown.value * (1f - stick.value) },
                     )
                     else -> item(key = "note", contentType = "note") {
-                        StoreMessage(current, onSignIn = { if (termsAccepted < StoreTermsVersion) welcome() else signIn() }, onRetry = viewModel::reload, onJoin = { link -> context.openDevUrl(link ?: DiscordUrl) })
+                        StoreMessage(
+                            page = current,
+                            onSignIn = { if (termsAccepted < StoreTermsVersion) welcome() else signIn() },
+                            onRetry = viewModel::reload,
+                            onJoin = { link -> context.openDevUrl(link ?: DiscordUrl) },
+                            onOpenModules = { navController.navigate("modules") },
+                        )
                     }
                 }
                 if (person != null) {
@@ -362,7 +368,7 @@ private val GlowShade = Brush.verticalGradient(0f to Color.Black.copy(alpha = 0.
 
 // everything that isn't the store itself: signed out, not in the server, a fork, offline and the rest, each with what to do next
 @Composable
-private fun StoreMessage(page: FeedResult, onSignIn: () -> Unit, onRetry: () -> Unit, onJoin: (String?) -> Unit) {
+private fun StoreMessage(page: FeedResult, onSignIn: () -> Unit, onRetry: () -> Unit, onJoin: (String?) -> Unit, onOpenModules: () -> Unit) {
     val padded = Modifier.padding(horizontal = StorePadding)
     when (page) {
         FeedResult.SignedOut -> BrowserNote(
@@ -384,7 +390,7 @@ private fun StoreMessage(page: FeedResult, onSignIn: () -> Unit, onRetry: () -> 
                 onSecondary = onRetry,
             )
         }
-        FeedResult.Unofficial -> ForkNote(padded)
+        FeedResult.Unofficial -> ForkNote(padded, onOpenModules = onOpenModules)
         FeedResult.WarmingUp -> BrowserNote(null, stringResource(R.string.module_browser_warming), padded, secondary = stringResource(R.string.module_browser_try_again), onSecondary = onRetry)
         FeedResult.Offline -> BrowserNote(null, stringResource(R.string.module_browser_offline), padded, secondary = stringResource(R.string.module_browser_try_again), onSecondary = onRetry)
         FeedResult.NotSetUp -> BrowserNote(null, stringResource(R.string.module_browser_not_set_up), padded)

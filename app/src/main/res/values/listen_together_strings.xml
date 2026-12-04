@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- entry and home -->
+    <string name="lt_title">Listen together</string>
+    <string name="lt_home_label">The same song, at the same time</string>
+    <string name="lt_open">Open</string>
+    <string name="lt_join_with_code">Join with code</string>
+    <string name="lt_code_cd">Room code, 6 characters</string>
+    <string name="lt_playing_now">Playing now</string>
+    <string name="lt_public_loading">Looking for rooms…</string>
+    <string name="lt_public_empty">No public rooms right now. Create the first one.</string>
+    <string name="lt_live_count_cd">%d listening</string>
+    <string name="lt_room_of">%s\'s room</string>
+    <string name="lt_join_failed">Couldn\'t join that room. Check the code.</string>
+    <string name="lt_connecting">Connecting…</string>
+    <string name="lt_girl_cd">The Dezzy character</string>
+    <string name="lt_asleep_title">The room is asleep</string>
+    <string name="lt_asleep_body">The server is paused. Your music keeps playing as normal.</string>
+    <string name="lt_sleeping_cd">The Dezzy character, asleep</string>
+
+    <!-- create -->
+    <string name="lt_preview">This is how it will look</string>
+    <string name="lt_your_name">Your name</string>
+    <string name="lt_private">Private</string>
+    <string name="lt_private_sub">Only with the code</string>
+    <string name="lt_public">Public</string>
+    <string name="lt_public_sub">Anyone can see it</string>
+    <string name="lt_guests_can">Your guests can</string>
+    <string name="lt_guest_control">Control the music</string>
+    <string name="lt_guest_control_sub">Pause, skip and change</string>
+    <string name="lt_guest_add">Add songs</string>
+    <string name="lt_guest_add_sub">Straight to the queue</string>
+    <string name="lt_default_name">Me</string>
+
+    <!-- room -->
+    <string name="lt_share_code">Share the room code</string>
+    <string name="lt_share_text">Come listen with me on Mochy. Room code: %s</string>
+    <string name="lt_proposals">Suggestions</string>
+    <string name="lt_write_to_room">Write to the room</string>
+    <string name="lt_open_chat">Open chat</string>
+    <string name="lt_people_cd">People in the room</string>
+    <string name="lt_nothing_playing">Nothing playing yet</string>
+    <string name="lt_play">Play</string>
+    <string name="lt_pause">Pause</string>
+    <string name="lt_next">Next</string>
+    <string name="lt_previous">Previous</string>
+    <string name="lt_host_only_controls">Only the host controls the music</string>
+    <string name="lt_progress_cd">Song progress</string>
+
+    <!-- chat -->
+    <string name="lt_message">Message</string>
+    <string name="lt_send">Send</string>
+    <string name="lt_voice_note">Voice note</string>
+    <string name="lt_voice_recording">Recording… release to send</string>
+    <string name="lt_voice_hint">Hold the microphone to record</string>
+    <string name="lt_voice_msg_cd">Voice note, %s</string>
+    <string name="lt_voice_denied">Mochy needs the microphone to record a voice note</string>
+    <string name="lt_share_song">Share the song that is playing</string>
+    <string name="lt_emoji">Emoji</string>
+    <string name="lt_reply_to">Replying to %s</string>
+    <string name="lt_cancel_reply">Cancel reply</string>
+    <string name="lt_typing_cd">%s is typing</string>
+    <string name="lt_joined">%s joined the room</string>
+    <string name="lt_left">%s left the room</string>
+    <string name="lt_add_to_queue">Add to queue</string>
+    <string name="lt_suggest_to_room">Suggest to the room</string>
+    <string name="lt_play_voice">Play voice note</string>
+    <string name="lt_stop_voice">Stop voice note</string>
+    <string name="lt_reply_action">Reply</string>
+
+    <!-- people -->
+    <string name="lt_listening_count">%d listening</string>
+    <string name="lt_role_host">Host</string>
+    <string name="lt_role_listening">Listening</string>
+    <string name="lt_role_loading">Loading</string>
+    <string name="lt_room_code_label">Room code</string>
+
+    <!-- proposals -->
+    <string name="lt_suggests">%s suggests</string>
+    <string name="lt_discard">Discard</string>
+    <string name="lt_accept">Accept</string>
+    <string name="lt_more_left">%d more to go</string>
+    <string name="lt_no_proposals">No suggestions right now</string>
+    <string name="lt_proposals_guest">Only the host sees suggestions</string>
+
+    <!-- rest of the app -->
+    <string name="lt_mini_cd">Open the room: %d listening</string>
+</resources>

@@ -611,10 +611,11 @@ private fun BoxWithConstraintsScope.PopupSheetFrame(
     val defaultSurface = resolvedSheetSurface()
     val defaultRow = resolvedSheetRowSurface()
     val sheetStroke = activeSheet?.sheet?.stroke
+    val palette = com.mochyy.mochymusic.ui.theme.AppThemeState.palette
     val sheetStrokeColor = activeSheet?.sheet?.strokeColor?.onChrome(
         androidx.compose.material3.MaterialTheme.colorScheme.primary,
         activeSheet.values,
-    ) ?: Color.White.copy(alpha = 0.16f)
+    ) ?: palette.primary.copy(alpha = if (palette.isDark) 0.16f else 0.10f)
 
     // the sheet's colour, stepping up to the row gray as it recedes; the fade behind its bar matches it
     val surfaceColor: () -> Color = remember(state, frame, defaultSurface, defaultRow) {

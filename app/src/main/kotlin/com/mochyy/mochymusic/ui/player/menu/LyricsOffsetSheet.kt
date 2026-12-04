@@ -123,7 +123,7 @@ fun LyricsOffsetSheet(onDismiss: () -> Unit) {
         ) {
             Text(
                 text = stringResource(R.string.ps_offset_title),
-                color = Color.White,
+                color = com.mochyy.mochymusic.ui.theme.AppThemeState.palette.primary,
                 fontSize = 28.sp,
                 fontWeight = FontWeight.Bold,
             )
@@ -201,16 +201,17 @@ private fun AutoSyncStatus(state: LyricsAutoSync.State?, timed: Boolean, onUndo:
         state is LyricsAutoSync.State.Failed -> state.message
         else -> stringResource(R.string.ps_offset_status_idle)
     }
+    val palette = com.mochyy.mochymusic.ui.theme.AppThemeState.palette
     Text(
         text = text,
-        color = Color.White.copy(alpha = 0.6f),
+        color = palette.secondary,
         fontSize = 13.sp,
         lineHeight = 18.sp,
     )
     if (state is LyricsAutoSync.State.Synced && state.previousOffsetMs != state.offsetMs) {
         Text(
             text = stringResource(R.string.undo),
-            color = Color.White,
+            color = palette.primary,
             fontSize = 13.sp,
             fontWeight = FontWeight.Bold,
             modifier = Modifier
@@ -246,6 +247,7 @@ private fun OffsetValueBox(
     onTextChange: (String) -> Unit,
     onFocusChange: (Boolean) -> Unit,
 ) {
+    val ink = com.mochyy.mochymusic.ui.theme.AppThemeState.palette.primary
     Row(
         verticalAlignment = Alignment.Bottom,
         modifier = Modifier
@@ -258,11 +260,11 @@ private fun OffsetValueBox(
             onValueChange = onTextChange,
             singleLine = true,
             textStyle = TextStyle(
-                color = Color.White,
+                color = ink,
                 fontSize = 44.sp,
                 fontWeight = FontWeight.Bold,
             ),
-            cursorBrush = SolidColor(Color.White),
+            cursorBrush = SolidColor(ink),
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number, imeAction = ImeAction.Done),
             // Sized to the digits, otherwise the box jumps around as numbers come and go.
             modifier = Modifier
@@ -272,7 +274,7 @@ private fun OffsetValueBox(
         Spacer(modifier = Modifier.width(8.dp))
         Text(
             text = "ms",
-            color = Color.White,
+            color = ink,
             fontSize = 24.sp,
             fontWeight = FontWeight.Bold,
             modifier = Modifier.padding(bottom = 6.dp),
@@ -284,7 +286,7 @@ private fun OffsetValueBox(
 private fun NudgeLabel(symbol: String, onClick: () -> Unit) {
     Text(
         text = symbol,
-        color = Color.White,
+        color = com.mochyy.mochymusic.ui.theme.AppThemeState.palette.primary,
         fontSize = 26.sp,
         fontWeight = FontWeight.Bold,
         modifier = Modifier
@@ -306,6 +308,7 @@ private fun OffsetTrack(offset: Int, onOffsetChange: (Int) -> Unit) {
     var widthPx by remember { mutableIntStateOf(0) }
     // the edit sheet allows minutes either way, past this bar's ten seconds, so it stops at the ends
     val fraction = ((offset + MaxOffsetMs) / (2f * MaxOffsetMs)).coerceIn(0f, 1f)
+    val palette = com.mochyy.mochymusic.ui.theme.AppThemeState.palette
 
     fun valueAt(x: Float): Int {
         if (widthPx <= 0) return offset
@@ -333,14 +336,14 @@ private fun OffsetTrack(offset: Int, onOffsetChange: (Int) -> Unit) {
                 .fillMaxWidth()
                 .height(12.dp)
                 .clip(RoundedCornerShape(50))
-                .background(Color.White.copy(alpha = 0.18f))
+                .background(palette.divider)
         ) {
             Box(
                 modifier = Modifier
                     .fillMaxHeight()
                     .fillMaxWidth(fraction)
                     .clip(RoundedCornerShape(50))
-                    .background(Color.White)
+                    .background(palette.primary)
             )
         }
     }

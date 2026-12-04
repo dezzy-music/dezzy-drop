@@ -54,7 +54,7 @@ import kotlinx.coroutines.launch
 import com.mochyy.mochymusic.ui.component.RemoteFocus
 import com.mochyy.mochymusic.ui.component.sheetHandleRoom
 
-private val CardSurface = MenuRowSurface
+private val CardSurface: Color get() = MenuRowSurface
 
 @Composable
 fun UpdatePromptSheet(
@@ -118,7 +118,7 @@ fun UpdatePromptSheet(
                     .background(CardSurface)
             ) {
                 Icon(
-                    painter = painterResource(R.drawable.ic_mochy_mark),
+                    painter = com.mochyy.mochymusic.ui.component.rememberAppMarkPainter(),
                     contentDescription = null,
                     tint = Color.White,
                     modifier = Modifier.size(52.dp),

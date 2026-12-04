@@ -89,7 +89,6 @@ import com.mochyy.mochymusic.ui.component.GlassState
 import com.mochyy.mochymusic.ui.component.glassRoot
 import com.mochyy.mochymusic.utils.rememberPreference
 import com.mochyy.mochymusic.viewmodels.MoodAndGenresViewModel
-import com.mochyy.mochymusic.viewmodels.coverKey
 import com.mochyy.mochymusic.viewmodels.OnlineSearchSuggestionViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -293,7 +292,9 @@ fun SearchScreen(
                 SearchAvatar(imageUrl = profilePicStr.ifBlank { null }, onClick = { navController.navigateToTab("settings") })
             },
         ) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
             SearchField(
+                modifier = Modifier.weight(1f),
                 value = query,
                 onValueChange = { query = it },
                 onSearch = commit,
@@ -344,6 +345,11 @@ fun SearchScreen(
                     null
                 },
             )
+            if (!active) {
+                Spacer(modifier = Modifier.width(10.dp))
+                com.mochyy.mochymusic.ui.screens.recognize.RecognizeSearchButton(onClick = { navController.navigate("recognize") })
+            }
+            }
         }
     }
 }
@@ -356,8 +362,10 @@ private fun SearchBrowseContent(
     // tiles in a row: two upright, three in the wider pane on its side
     columns: Int = 2,
     topPadding: Dp = searchTopBarHeight(withTitle = true),
+    recognizeViewModel: com.mochyy.mochymusic.ui.screens.recognize.RecognizeViewModel = hiltViewModel(),
 ) {
     val sections by viewModel.moodAndGenres.collectAsState()
+    val recognized by recognizeViewModel.recent.collectAsState()
     val bottomInset = LocalPlayerAwareWindowInsets.current
         .asPaddingValues()
         .calculateBottomPadding()
@@ -370,6 +378,18 @@ private fun SearchBrowseContent(
             bottom = bottomInset + 24.dp,
         ),
     ) {
+        item(key = "clips_entry") {
+            com.mochyy.mochymusic.ui.screens.clips.ClipsEntryRow(onClick = { navController.navigate("clips") })
+        }
+        if (recognized.isNotEmpty()) {
+            item(key = "recognized_recent") {
+                com.mochyy.mochymusic.ui.screens.recognize.RecognizedRecentRow(
+                    songs = recognized,
+                    onOpen = { navController.navigate("recognize/result/$it") },
+                    onSeeAll = { navController.navigate("recognize/history") },
+                )
+            }
+        }
         val list = sections
         if (list == null) {
             item(key = "loading") {
@@ -389,38 +409,41 @@ private fun SearchBrowseContent(
                         ruleBelow = true,
                     )
                 }
-                val rows = section.items.chunked(columns)
-                itemsIndexed(
-                    items = rows,
-                    key = { rowIndex, _ -> "row_${sectionIndex}_$rowIndex" },
-                    contentType = { _, _ -> "moodRow" },
-                ) { _, row ->
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(horizontal = SearchHorizontalPadding, vertical = 5.dp),
-                        horizontalArrangement = Arrangement.spacedBy(10.dp),
+                val arts = section.items.map { genreArt(it.endpoint.params, it.title) }
+                val blocks = genreBlocks(arts.map { it.height }, columns)
+                blocks.forEachIndexed { blockIndex, block ->
+                    item(
+                        key = "mosaic_${sectionIndex}_$blockIndex",
+                        contentType = "genreBlock",
                     ) {
-                        row.forEach { item ->
-
-                            LaunchedEffect(item.endpoint.browseId, item.endpoint.params) {
-                                viewModel.requestCovers(item.endpoint.browseId, item.endpoint.params)
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(horizontal = SearchHorizontalPadding, vertical = 5.dp),
+                            horizontalArrangement = Arrangement.spacedBy(10.dp),
+                        ) {
+                            block.forEach { column ->
+                                Column(
+                                    modifier = Modifier.weight(1f),
+                                    verticalArrangement = Arrangement.spacedBy(10.dp),
+                                ) {
+                                    column.forEach { slot ->
+                                        val genre = section.items[slot.index]
+                                        GenreTile(
+                                            title = genre.title,
+                                            art = arts[slot.index],
+                                            height = slot.height,
+                                            onClick = {
+                                                navController.navigate(
+                                                    "genre/${genre.endpoint.browseId}?params=${genre.endpoint.params}"
+                                                )
+                                            },
+                                            modifier = Modifier.fillMaxWidth(),
+                                        )
+                                    }
+                                }
                             }
-                            MoodTile(
-                                title = item.title,
-                                stripeColor = item.stripeColor,
-                                covers = viewModel.covers[
-                                    coverKey(item.endpoint.browseId, item.endpoint.params)
-                                ].orEmpty(),
-                                onClick = {
-                                    navController.navigate(
-                                        "genre/${item.endpoint.browseId}?params=${item.endpoint.params}"
-                                    )
-                                },
-                                modifier = Modifier.weight(1f),
-                            )
                         }
-                        repeat(columns - row.size) { Spacer(modifier = Modifier.weight(1f)) }
                     }
                 }
                 item(key = "gap_${sectionIndex}") { Spacer(modifier = Modifier.height(22.dp)) }

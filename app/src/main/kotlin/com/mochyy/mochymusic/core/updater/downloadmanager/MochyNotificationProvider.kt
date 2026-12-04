@@ -14,6 +14,7 @@ import androidx.media3.session.MediaNotification
 import androidx.media3.session.MediaSession
 import com.google.common.collect.ImmutableList
 import com.mochyy.mochymusic.R
+import com.mochyy.mochymusic.utils.AppIcons
 import java.util.Locale
 
 @OptIn(UnstableApi::class)
@@ -76,7 +77,7 @@ class MochyNotificationProvider(
 
             builder.setColorized(false)
 
-            builder.setSmallIcon(R.drawable.mochy_notification)
+            AppIcons.applySmallIcon(builder, context)
 
             setRequestPromotedOngoingSafely(builder, true)
 

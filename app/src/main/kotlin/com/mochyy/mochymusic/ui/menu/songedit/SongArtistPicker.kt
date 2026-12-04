@@ -147,6 +147,7 @@ private fun ArtistCircle(artist: EditedArtist, picked: Boolean, label: String, o
                 onClick = onClick,
             ),
     ) {
+        val palette = com.mochyy.mochymusic.ui.theme.AppThemeState.palette
         Box(contentAlignment = Alignment.Center, modifier = Modifier.size(CircleSize)) {
             Box(
                 contentAlignment = Alignment.Center,
@@ -154,7 +155,7 @@ private fun ArtistCircle(artist: EditedArtist, picked: Boolean, label: String, o
                     .size(CircleSize)
                     .clip(CircleShape)
                     .background(MenuRowSurface)
-                    .then(if (picked) Modifier.border(2.dp, Color.White, CircleShape) else Modifier),
+                    .then(if (picked) Modifier.border(2.dp, palette.primary, CircleShape) else Modifier),
             ) {
                 if (artist.thumbnail != null) {
                     AsyncImage(
@@ -167,7 +168,7 @@ private fun ArtistCircle(artist: EditedArtist, picked: Boolean, label: String, o
                     Icon(
                         painter = painterResource(R.drawable.person),
                         contentDescription = null,
-                        tint = Color.White.copy(alpha = 0.6f),
+                        tint = palette.secondary,
                         modifier = Modifier.size(30.dp),
                     )
                 }
@@ -180,12 +181,12 @@ private fun ArtistCircle(artist: EditedArtist, picked: Boolean, label: String, o
                         .offset(x = (-2).dp, y = (-2).dp)
                         .size(22.dp)
                         .clip(CircleShape)
-                        .background(Color.White),
+                        .background(palette.pillActiveBg),
                 ) {
                     Icon(
                         painter = painterResource(R.drawable.check),
                         contentDescription = null,
-                        tint = Color.Black,
+                        tint = palette.pillActiveText,
                         modifier = Modifier.size(14.dp),
                     )
                 }
@@ -194,7 +195,7 @@ private fun ArtistCircle(artist: EditedArtist, picked: Boolean, label: String, o
         Spacer(Modifier.height(6.dp))
         Text(
             text = label,
-            color = Color.White.copy(alpha = if (picked) 1f else 0.7f),
+            color = if (picked) palette.primary else palette.secondary,
             fontSize = 11.sp,
             fontWeight = if (picked) FontWeight.SemiBold else FontWeight.Medium,
             maxLines = 2,

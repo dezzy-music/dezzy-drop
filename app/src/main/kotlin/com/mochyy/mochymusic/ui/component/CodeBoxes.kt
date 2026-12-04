@@ -64,7 +64,7 @@ fun CodeBoxes(
     length: Int = 6,
     masked: Boolean = false,
     splitAfter: Int = 0,
-    boxColor: Color = Color(0xFF2A2A2E),
+    boxColor: Color = com.mochyy.mochymusic.ui.theme.AppThemeState.palette.row,
     enabled: Boolean = true,
 ) {
     val scope = rememberCoroutineScope()
@@ -130,13 +130,14 @@ private fun CodeBox(digit: Char?, active: Boolean, masked: Boolean, color: Color
         animationSpec = spring(dampingRatio = 0.65f, stiffness = 520f),
         label = "codeBoxPop",
     )
+    val palette = com.mochyy.mochymusic.ui.theme.AppThemeState.palette
     val boxShape = RoundedCornerShape(14.dp)
     Box(
         modifier
             .aspectRatio(0.8f)
             .clip(boxShape)
             .background(color)
-            .border(1.5.dp, Color.White.copy(alpha = 0.06f + 0.68f * ring), boxShape),
+            .border(1.5.dp, palette.primary.copy(alpha = 0.08f + 0.68f * ring), boxShape),
         contentAlignment = Alignment.Center,
     ) {
         if (digit != null) {
@@ -150,9 +151,9 @@ private fun CodeBox(digit: Char?, active: Boolean, masked: Boolean, color: Color
                 contentAlignment = Alignment.Center,
             ) {
                 if (masked) {
-                    Box(Modifier.size(12.dp).clip(CircleShape).background(Color.White))
+                    Box(Modifier.size(12.dp).clip(CircleShape).background(palette.primary))
                 } else {
-                    Text(digit.toString(), fontFamily = InterFontFamily, fontWeight = FontWeight.Bold, fontSize = 26.sp, color = Color.White)
+                    Text(digit.toString(), fontFamily = InterFontFamily, fontWeight = FontWeight.Bold, fontSize = 26.sp, color = palette.primary)
                 }
             }
         }

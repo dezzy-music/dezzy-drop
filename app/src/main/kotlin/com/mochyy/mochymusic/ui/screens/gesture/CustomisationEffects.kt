@@ -7,6 +7,7 @@ import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
@@ -132,7 +133,7 @@ internal fun BlurSection(modifier: Modifier = Modifier) {
                         .background(LabColors.Row)
                         .padding(horizontal = 12.dp, vertical = 9.dp),
                 ) {
-                    Text(stringResource(R.string.appearance_blur_quality), style = PillTextStyle, color = Color.White)
+                    Text(stringResource(R.string.appearance_blur_quality), style = PillTextStyle, color = LabColors.Primary)
                     Spacer(Modifier.height(7.dp))
                     MiniSegmented(
                         options = listOf(stringResource(R.string.appearance_low), stringResource(R.string.appearance_high)),
@@ -178,7 +179,7 @@ internal fun ElementBlurSection(modifier: Modifier = Modifier) {
         Text(
             text = stringResource(R.string.customise_element_blur_desc),
             style = CaptionStyle,
-            color = Color.White.copy(alpha = 0.5f),
+            color = LabColors.Secondary,
         )
     }
 }
@@ -203,7 +204,7 @@ internal fun AnimationSection(modifier: Modifier = Modifier) {
             Text(
                 text = stringResource(if (speed == 1f) R.string.customise_animation_follows else R.string.customise_animation_on_top),
                 style = CaptionStyle,
-                color = Color.White.copy(alpha = 0.5f),
+                color = LabColors.Secondary,
             )
         }
         Spacer(Modifier.height(11.dp))
@@ -306,7 +307,7 @@ internal fun TopBarSection(modifier: Modifier = Modifier) {
             Text(
                 text = stringResource(R.string.customise_top_bar_desc),
                 style = CaptionStyle,
-                color = Color.White.copy(alpha = 0.5f),
+                color = LabColors.Secondary,
             )
         }
     }
@@ -327,7 +328,7 @@ internal fun BottomBarSection(modifier: Modifier = Modifier) {
         Text(
             text = stringResource(R.string.customise_bottom_bar_desc),
             style = CaptionStyle,
-            color = Color.White.copy(alpha = 0.5f),
+            color = LabColors.Secondary,
         )
     }
 }
@@ -352,7 +353,11 @@ private fun EffectCard(
             .fillMaxWidth()
             .height(StyleCardHeight)
             .clip(CardShape)
-            .background(LabColors.Card),
+            .background(LabColors.Card)
+            .then(
+                if (LabColors.CardBorder.alpha > 0f) Modifier.border(1.dp, LabColors.CardBorder, CardShape)
+                else Modifier
+            ),
     ) {
         PreviewFrame(
             modifier = Modifier.align(Alignment.BottomEnd),
@@ -399,7 +404,7 @@ private fun PillSwitchRow(title: String, checked: Boolean, onCheckedChange: (Boo
             .clickable(enabled = enabled) { onCheckedChange(!checked) }
             .padding(start = 12.dp, end = 6.dp, top = 6.dp, bottom = 6.dp),
     ) {
-        Text(title, style = PillTextStyle, color = Color.White, modifier = Modifier.weight(1f))
+        Text(title, style = PillTextStyle, color = LabColors.Primary, modifier = Modifier.weight(1f))
         Box(Modifier.size(width = 38.dp, height = 24.dp), contentAlignment = Alignment.Center) {
             AppSwitch(
                 checked = checked,
@@ -414,12 +419,13 @@ private fun PillSwitchRow(title: String, checked: Boolean, onCheckedChange: (Boo
 // a small two-way picker with a white pill sliding to the chosen side
 @Composable
 private fun MiniSegmented(options: List<String>, selectedIndex: Int, onSelect: (Int) -> Unit, enabled: Boolean) {
+    val palette = com.mochyy.mochymusic.ui.theme.AppThemeState.palette
     BoxWithConstraints(
         modifier = Modifier
             .fillMaxWidth()
             .height(24.dp)
             .clip(RoundedCornerShape(12.dp))
-            .background(LabColors.Card)
+            .background(palette.pillTrack)
             .padding(2.dp),
     ) {
         val segment = maxWidth / options.size
@@ -430,12 +436,12 @@ private fun MiniSegmented(options: List<String>, selectedIndex: Int, onSelect: (
                 .width(segment)
                 .fillMaxHeight()
                 .clip(RoundedCornerShape(10.dp))
-                .background(Color.White),
+                .background(palette.pillActiveBg),
         )
         Row(Modifier.fillMaxWidth().fillMaxHeight()) {
             options.forEachIndexed { index, label ->
                 val color by animateColorAsState(
-                    if (index == selectedIndex) Color.Black else Color.White,
+                    if (index == selectedIndex) palette.pillActiveText else palette.primary,
                     tween(160),
                     label = "miniSegmentText",
                 )

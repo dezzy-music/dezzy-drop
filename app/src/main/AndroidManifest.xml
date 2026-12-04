@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
@@ -9,6 +9,8 @@
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <!-- Listen Together holds a Wi-Fi lock while the person is in a room -->
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
     <!-- the floating lyrics pill, only asked for when someone turns it on -->
     <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
     <!-- lets android auto draw mochy's own player from the media session -->
@@ -16,12 +18,20 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+    <!-- recognizing music from the quick settings button listens with the microphone while the app is closed -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" />
     <!-- the tv link: a quiet background service so a paired tv can reach the phone, and the wi-fi discovery it needs -->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE" />
     <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE" />
     <!-- android 17 asks before an app reaches other devices on the wi-fi; without it the tv and phone link can't find or reach anything -->
     <uses-permission android:name="android.permission.ACCESS_LOCAL_NETWORK" />
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <!-- voice calls between friends: a phone-call foreground service (Android 14 asks for MANAGE_OWN_CALLS with that type), and the full-screen "incoming call" on a locked phone -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_PHONE_CALL" />
+    <!-- video calls: the call service adds the camera type only while the camera is on -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CAMERA" />
+    <uses-permission android:name="android.permission.MANAGE_OWN_CALLS" />
+    <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT" />
     <uses-permission android:name="android.permission.VIBRATE" />
     <!-- lets the player ask a usb dac to run at the song's own rate, or bit-perfect, on android 14+ -->
     <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
@@ -48,6 +58,13 @@
 
     <!-- Microphone feature for music recognition (not required) -->
     <uses-feature android:name="android.hardware.microphone" android:required="false" />
+
+    <!-- Camera for the in-app QR reader that links another device (asked only when Scan is tapped, not required) -->
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-feature android:name="android.hardware.location" android:required="false" />
+    <uses-feature android:name="android.hardware.location.network" android:required="false" />
 
 <!--    install permission-->
     <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
@@ -118,6 +135,7 @@
         <activity
             android:name=".MainActivity"
             android:exported="true"
+            android:supportsPictureInPicture="true"
             android:launchMode="singleTask"
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden"
             android:theme="@style/Theme.App.Starting"
@@ -190,6 +208,26 @@
                 <data android:scheme="vnd.youtube.launch" />
             </intent-filter>
 
+            <!-- Dezzy Connect link code: dezzy://link?c=CODE -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+
+                <data android:scheme="dezzy" android:host="link" />
+            </intent-filter>
+
+            <!-- Loops sign-in answer: dezzy://loops-callback?code=...&state=... -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+
+                <data android:scheme="dezzy" android:host="loops-callback" />
+            </intent-filter>
+
             <!-- Share filter -->
             <intent-filter>
                 <action android:name="android.intent.action.SEND" />
@@ -219,7 +257,7 @@
             android:exported="true"
             android:icon="@mipmap/ic_launcher"
             android:label="@string/app_name"
-            android:roundIcon="@mipmap/ic_launcher_round"
+            android:roundIcon="@mipmap/ic_launcher"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -230,12 +268,12 @@
                 android:resource="@xml/shortcuts" />
         </activity-alias>
         <activity-alias
-            android:name=".IconMarkWhite"
+            android:name=".IconD1"
             android:enabled="false"
             android:exported="true"
-            android:icon="@mipmap/app_icon_mark_white"
+            android:icon="@mipmap/app_icon_d_1"
             android:label="@string/app_name"
-            android:roundIcon="@mipmap/app_icon_mark_white"
+            android:roundIcon="@mipmap/app_icon_d_1"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -246,12 +284,12 @@
                 android:resource="@xml/shortcuts" />
         </activity-alias>
         <activity-alias
-            android:name=".IconMarkBlack"
+            android:name=".IconD2"
             android:enabled="false"
             android:exported="true"
-            android:icon="@mipmap/app_icon_mark_black"
+            android:icon="@mipmap/app_icon_d_2"
             android:label="@string/app_name"
-            android:roundIcon="@mipmap/app_icon_mark_black"
+            android:roundIcon="@mipmap/app_icon_d_2"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -262,12 +300,12 @@
                 android:resource="@xml/shortcuts" />
         </activity-alias>
         <activity-alias
-            android:name=".IconMarkMaterial"
+            android:name=".IconD3"
             android:enabled="false"
             android:exported="true"
-            android:icon="@mipmap/app_icon_mark_material"
+            android:icon="@mipmap/app_icon_d_3"
             android:label="@string/app_name"
-            android:roundIcon="@mipmap/app_icon_mark_material"
+            android:roundIcon="@mipmap/app_icon_d_3"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -278,12 +316,12 @@
                 android:resource="@xml/shortcuts" />
         </activity-alias>
         <activity-alias
-            android:name=".IconMarkTransparent"
+            android:name=".IconD4"
             android:enabled="false"
             android:exported="true"
-            android:icon="@mipmap/app_icon_mark_transparent"
+            android:icon="@mipmap/app_icon_d_4"
             android:label="@string/app_name"
-            android:roundIcon="@mipmap/app_icon_mark_transparent"
+            android:roundIcon="@mipmap/app_icon_d_4"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -294,12 +332,12 @@
                 android:resource="@xml/shortcuts" />
         </activity-alias>
         <activity-alias
-            android:name=".IconOutline"
+            android:name=".IconD5"
             android:enabled="false"
             android:exported="true"
-            android:icon="@mipmap/app_icon_outline"
+            android:icon="@mipmap/app_icon_d_5"
             android:label="@string/app_name"
-            android:roundIcon="@mipmap/app_icon_outline"
+            android:roundIcon="@mipmap/app_icon_d_5"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -310,12 +348,12 @@
                 android:resource="@xml/shortcuts" />
         </activity-alias>
         <activity-alias
-            android:name=".IconOutlineWhite"
+            android:name=".IconD6"
             android:enabled="false"
             android:exported="true"
-            android:icon="@mipmap/app_icon_outline_white"
+            android:icon="@mipmap/app_icon_d_6"
             android:label="@string/app_name"
-            android:roundIcon="@mipmap/app_icon_outline_white"
+            android:roundIcon="@mipmap/app_icon_d_6"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -326,12 +364,12 @@
                 android:resource="@xml/shortcuts" />
         </activity-alias>
         <activity-alias
-            android:name=".IconOutlineBlack"
+            android:name=".IconD7"
             android:enabled="false"
             android:exported="true"
-            android:icon="@mipmap/app_icon_outline_black"
+            android:icon="@mipmap/app_icon_d_7"
             android:label="@string/app_name"
-            android:roundIcon="@mipmap/app_icon_outline_black"
+            android:roundIcon="@mipmap/app_icon_d_7"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -342,12 +380,12 @@
                 android:resource="@xml/shortcuts" />
         </activity-alias>
         <activity-alias
-            android:name=".IconOutlineMaterial"
+            android:name=".IconD8"
             android:enabled="false"
             android:exported="true"
-            android:icon="@mipmap/app_icon_outline_material"
+            android:icon="@mipmap/app_icon_d_8"
             android:label="@string/app_name"
-            android:roundIcon="@mipmap/app_icon_outline_material"
+            android:roundIcon="@mipmap/app_icon_d_8"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -358,12 +396,204 @@
                 android:resource="@xml/shortcuts" />
         </activity-alias>
         <activity-alias
-            android:name=".IconOutlineTransparent"
+            android:name=".IconD9"
             android:enabled="false"
             android:exported="true"
-            android:icon="@mipmap/app_icon_outline_transparent"
+            android:icon="@mipmap/app_icon_d_9"
             android:label="@string/app_name"
-            android:roundIcon="@mipmap/app_icon_outline_transparent"
+            android:roundIcon="@mipmap/app_icon_d_9"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <meta-data
+                android:name="android.app.shortcuts"
+                android:resource="@xml/shortcuts" />
+        </activity-alias>
+        <activity-alias
+            android:name=".IconD10"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/app_icon_d_10"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/app_icon_d_10"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <meta-data
+                android:name="android.app.shortcuts"
+                android:resource="@xml/shortcuts" />
+        </activity-alias>
+        <activity-alias
+            android:name=".IconStar0"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/app_icon_star_0"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/app_icon_star_0"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <meta-data
+                android:name="android.app.shortcuts"
+                android:resource="@xml/shortcuts" />
+        </activity-alias>
+        <activity-alias
+            android:name=".IconStar1"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/app_icon_star_1"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/app_icon_star_1"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <meta-data
+                android:name="android.app.shortcuts"
+                android:resource="@xml/shortcuts" />
+        </activity-alias>
+        <activity-alias
+            android:name=".IconStar2"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/app_icon_star_2"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/app_icon_star_2"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <meta-data
+                android:name="android.app.shortcuts"
+                android:resource="@xml/shortcuts" />
+        </activity-alias>
+        <activity-alias
+            android:name=".IconStar3"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/app_icon_star_3"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/app_icon_star_3"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <meta-data
+                android:name="android.app.shortcuts"
+                android:resource="@xml/shortcuts" />
+        </activity-alias>
+        <activity-alias
+            android:name=".IconStar4"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/app_icon_star_4"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/app_icon_star_4"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <meta-data
+                android:name="android.app.shortcuts"
+                android:resource="@xml/shortcuts" />
+        </activity-alias>
+        <activity-alias
+            android:name=".IconStar5"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/app_icon_star_5"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/app_icon_star_5"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <meta-data
+                android:name="android.app.shortcuts"
+                android:resource="@xml/shortcuts" />
+        </activity-alias>
+        <activity-alias
+            android:name=".IconStar6"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/app_icon_star_6"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/app_icon_star_6"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <meta-data
+                android:name="android.app.shortcuts"
+                android:resource="@xml/shortcuts" />
+        </activity-alias>
+        <activity-alias
+            android:name=".IconStar7"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/app_icon_star_7"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/app_icon_star_7"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <meta-data
+                android:name="android.app.shortcuts"
+                android:resource="@xml/shortcuts" />
+        </activity-alias>
+        <activity-alias
+            android:name=".IconStar8"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/app_icon_star_8"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/app_icon_star_8"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <meta-data
+                android:name="android.app.shortcuts"
+                android:resource="@xml/shortcuts" />
+        </activity-alias>
+        <activity-alias
+            android:name=".IconStar9"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/app_icon_star_9"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/app_icon_star_9"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <meta-data
+                android:name="android.app.shortcuts"
+                android:resource="@xml/shortcuts" />
+        </activity-alias>
+        <activity-alias
+            android:name=".IconStar10"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/app_icon_star_10"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/app_icon_star_10"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -439,12 +669,12 @@
         </activity-alias>
         <!-- each icon type on each custom colour, picked from the swatches under Customize -->
         <activity-alias
-            android:name=".IconMarkRed"
+            android:name=".IconDPlayRed"
             android:enabled="false"
             android:exported="true"
-            android:icon="@mipmap/app_icon_mark_custom_red"
+            android:icon="@mipmap/app_icon_d_custom_red"
             android:label="@string/app_name"
-            android:roundIcon="@mipmap/app_icon_mark_custom_red"
+            android:roundIcon="@mipmap/app_icon_d_custom_red"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -455,12 +685,12 @@
                 android:resource="@xml/shortcuts" />
         </activity-alias>
         <activity-alias
-            android:name=".IconMarkOrange"
+            android:name=".IconDPlayOrange"
             android:enabled="false"
             android:exported="true"
-            android:icon="@mipmap/app_icon_mark_custom_orange"
+            android:icon="@mipmap/app_icon_d_custom_orange"
             android:label="@string/app_name"
-            android:roundIcon="@mipmap/app_icon_mark_custom_orange"
+            android:roundIcon="@mipmap/app_icon_d_custom_orange"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -471,12 +701,12 @@
                 android:resource="@xml/shortcuts" />
         </activity-alias>
         <activity-alias
-            android:name=".IconMarkYellow"
+            android:name=".IconDPlayYellow"
             android:enabled="false"
             android:exported="true"
-            android:icon="@mipmap/app_icon_mark_custom_yellow"
+            android:icon="@mipmap/app_icon_d_custom_yellow"
             android:label="@string/app_name"
-            android:roundIcon="@mipmap/app_icon_mark_custom_yellow"
+            android:roundIcon="@mipmap/app_icon_d_custom_yellow"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -487,12 +717,12 @@
                 android:resource="@xml/shortcuts" />
         </activity-alias>
         <activity-alias
-            android:name=".IconMarkGreen"
+            android:name=".IconDPlayGreen"
             android:enabled="false"
             android:exported="true"
-            android:icon="@mipmap/app_icon_mark_custom_green"
+            android:icon="@mipmap/app_icon_d_custom_green"
             android:label="@string/app_name"
-            android:roundIcon="@mipmap/app_icon_mark_custom_green"
+            android:roundIcon="@mipmap/app_icon_d_custom_green"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -503,12 +733,12 @@
                 android:resource="@xml/shortcuts" />
         </activity-alias>
         <activity-alias
-            android:name=".IconMarkTeal"
+            android:name=".IconDPlayTeal"
             android:enabled="false"
             android:exported="true"
-            android:icon="@mipmap/app_icon_mark_custom_teal"
+            android:icon="@mipmap/app_icon_d_custom_teal"
             android:label="@string/app_name"
-            android:roundIcon="@mipmap/app_icon_mark_custom_teal"
+            android:roundIcon="@mipmap/app_icon_d_custom_teal"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -519,12 +749,12 @@
                 android:resource="@xml/shortcuts" />
         </activity-alias>
         <activity-alias
-            android:name=".IconMarkSky"
+            android:name=".IconDPlaySky"
             android:enabled="false"
             android:exported="true"
-            android:icon="@mipmap/app_icon_mark_custom_sky"
+            android:icon="@mipmap/app_icon_d_custom_sky"
             android:label="@string/app_name"
-            android:roundIcon="@mipmap/app_icon_mark_custom_sky"
+            android:roundIcon="@mipmap/app_icon_d_custom_sky"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -535,12 +765,12 @@
                 android:resource="@xml/shortcuts" />
         </activity-alias>
         <activity-alias
-            android:name=".IconMarkBlue"
+            android:name=".IconDPlayBlue"
             android:enabled="false"
             android:exported="true"
-            android:icon="@mipmap/app_icon_mark_custom_blue"
+            android:icon="@mipmap/app_icon_d_custom_blue"
             android:label="@string/app_name"
-            android:roundIcon="@mipmap/app_icon_mark_custom_blue"
+            android:roundIcon="@mipmap/app_icon_d_custom_blue"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -551,12 +781,12 @@
                 android:resource="@xml/shortcuts" />
         </activity-alias>
         <activity-alias
-            android:name=".IconMarkIndigo"
+            android:name=".IconDPlayIndigo"
             android:enabled="false"
             android:exported="true"
-            android:icon="@mipmap/app_icon_mark_custom_indigo"
+            android:icon="@mipmap/app_icon_d_custom_indigo"
             android:label="@string/app_name"
-            android:roundIcon="@mipmap/app_icon_mark_custom_indigo"
+            android:roundIcon="@mipmap/app_icon_d_custom_indigo"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -567,12 +797,12 @@
                 android:resource="@xml/shortcuts" />
         </activity-alias>
         <activity-alias
-            android:name=".IconMarkPurple"
+            android:name=".IconDPlayPurple"
             android:enabled="false"
             android:exported="true"
-            android:icon="@mipmap/app_icon_mark_custom_purple"
+            android:icon="@mipmap/app_icon_d_custom_purple"
             android:label="@string/app_name"
-            android:roundIcon="@mipmap/app_icon_mark_custom_purple"
+            android:roundIcon="@mipmap/app_icon_d_custom_purple"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -583,12 +813,12 @@
                 android:resource="@xml/shortcuts" />
         </activity-alias>
         <activity-alias
-            android:name=".IconMarkPink"
+            android:name=".IconDPlayPink"
             android:enabled="false"
             android:exported="true"
-            android:icon="@mipmap/app_icon_mark_custom_pink"
+            android:icon="@mipmap/app_icon_d_custom_pink"
             android:label="@string/app_name"
-            android:roundIcon="@mipmap/app_icon_mark_custom_pink"
+            android:roundIcon="@mipmap/app_icon_d_custom_pink"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -599,12 +829,12 @@
                 android:resource="@xml/shortcuts" />
         </activity-alias>
         <activity-alias
-            android:name=".IconMarkGraphite"
+            android:name=".IconDPlayGraphite"
             android:enabled="false"
             android:exported="true"
-            android:icon="@mipmap/app_icon_mark_custom_graphite"
+            android:icon="@mipmap/app_icon_d_custom_graphite"
             android:label="@string/app_name"
-            android:roundIcon="@mipmap/app_icon_mark_custom_graphite"
+            android:roundIcon="@mipmap/app_icon_d_custom_graphite"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -615,12 +845,12 @@
                 android:resource="@xml/shortcuts" />
         </activity-alias>
         <activity-alias
-            android:name=".IconMarkCream"
+            android:name=".IconDPlayCream"
             android:enabled="false"
             android:exported="true"
-            android:icon="@mipmap/app_icon_mark_custom_cream"
+            android:icon="@mipmap/app_icon_d_custom_cream"
             android:label="@string/app_name"
-            android:roundIcon="@mipmap/app_icon_mark_custom_cream"
+            android:roundIcon="@mipmap/app_icon_d_custom_cream"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -631,12 +861,12 @@
                 android:resource="@xml/shortcuts" />
         </activity-alias>
         <activity-alias
-            android:name=".IconOutlineRed"
+            android:name=".IconStarRed"
             android:enabled="false"
             android:exported="true"
-            android:icon="@mipmap/app_icon_outline_custom_red"
+            android:icon="@mipmap/app_icon_star_custom_red"
             android:label="@string/app_name"
-            android:roundIcon="@mipmap/app_icon_outline_custom_red"
+            android:roundIcon="@mipmap/app_icon_star_custom_red"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -647,12 +877,12 @@
                 android:resource="@xml/shortcuts" />
         </activity-alias>
         <activity-alias
-            android:name=".IconOutlineOrange"
+            android:name=".IconStarOrange"
             android:enabled="false"
             android:exported="true"
-            android:icon="@mipmap/app_icon_outline_custom_orange"
+            android:icon="@mipmap/app_icon_star_custom_orange"
             android:label="@string/app_name"
-            android:roundIcon="@mipmap/app_icon_outline_custom_orange"
+            android:roundIcon="@mipmap/app_icon_star_custom_orange"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -663,12 +893,12 @@
                 android:resource="@xml/shortcuts" />
         </activity-alias>
         <activity-alias
-            android:name=".IconOutlineYellow"
+            android:name=".IconStarYellow"
             android:enabled="false"
             android:exported="true"
-            android:icon="@mipmap/app_icon_outline_custom_yellow"
+            android:icon="@mipmap/app_icon_star_custom_yellow"
             android:label="@string/app_name"
-            android:roundIcon="@mipmap/app_icon_outline_custom_yellow"
+            android:roundIcon="@mipmap/app_icon_star_custom_yellow"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -679,12 +909,12 @@
                 android:resource="@xml/shortcuts" />
         </activity-alias>
         <activity-alias
-            android:name=".IconOutlineGreen"
+            android:name=".IconStarGreen"
             android:enabled="false"
             android:exported="true"
-            android:icon="@mipmap/app_icon_outline_custom_green"
+            android:icon="@mipmap/app_icon_star_custom_green"
             android:label="@string/app_name"
-            android:roundIcon="@mipmap/app_icon_outline_custom_green"
+            android:roundIcon="@mipmap/app_icon_star_custom_green"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -695,12 +925,12 @@
                 android:resource="@xml/shortcuts" />
         </activity-alias>
         <activity-alias
-            android:name=".IconOutlineTeal"
+            android:name=".IconStarTeal"
             android:enabled="false"
             android:exported="true"
-            android:icon="@mipmap/app_icon_outline_custom_teal"
+            android:icon="@mipmap/app_icon_star_custom_teal"
             android:label="@string/app_name"
-            android:roundIcon="@mipmap/app_icon_outline_custom_teal"
+            android:roundIcon="@mipmap/app_icon_star_custom_teal"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -711,12 +941,12 @@
                 android:resource="@xml/shortcuts" />
         </activity-alias>
         <activity-alias
-            android:name=".IconOutlineSky"
+            android:name=".IconStarSky"
             android:enabled="false"
             android:exported="true"
-            android:icon="@mipmap/app_icon_outline_custom_sky"
+            android:icon="@mipmap/app_icon_star_custom_sky"
             android:label="@string/app_name"
-            android:roundIcon="@mipmap/app_icon_outline_custom_sky"
+            android:roundIcon="@mipmap/app_icon_star_custom_sky"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -727,12 +957,12 @@
                 android:resource="@xml/shortcuts" />
         </activity-alias>
         <activity-alias
-            android:name=".IconOutlineBlue"
+            android:name=".IconStarBlue"
             android:enabled="false"
             android:exported="true"
-            android:icon="@mipmap/app_icon_outline_custom_blue"
+            android:icon="@mipmap/app_icon_star_custom_blue"
             android:label="@string/app_name"
-            android:roundIcon="@mipmap/app_icon_outline_custom_blue"
+            android:roundIcon="@mipmap/app_icon_star_custom_blue"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -743,12 +973,12 @@
                 android:resource="@xml/shortcuts" />
         </activity-alias>
         <activity-alias
-            android:name=".IconOutlineIndigo"
+            android:name=".IconStarIndigo"
             android:enabled="false"
             android:exported="true"
-            android:icon="@mipmap/app_icon_outline_custom_indigo"
+            android:icon="@mipmap/app_icon_star_custom_indigo"
             android:label="@string/app_name"
-            android:roundIcon="@mipmap/app_icon_outline_custom_indigo"
+            android:roundIcon="@mipmap/app_icon_star_custom_indigo"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -759,12 +989,12 @@
                 android:resource="@xml/shortcuts" />
         </activity-alias>
         <activity-alias
-            android:name=".IconOutlinePurple"
+            android:name=".IconStarPurple"
             android:enabled="false"
             android:exported="true"
-            android:icon="@mipmap/app_icon_outline_custom_purple"
+            android:icon="@mipmap/app_icon_star_custom_purple"
             android:label="@string/app_name"
-            android:roundIcon="@mipmap/app_icon_outline_custom_purple"
+            android:roundIcon="@mipmap/app_icon_star_custom_purple"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -775,12 +1005,12 @@
                 android:resource="@xml/shortcuts" />
         </activity-alias>
         <activity-alias
-            android:name=".IconOutlinePink"
+            android:name=".IconStarPink"
             android:enabled="false"
             android:exported="true"
-            android:icon="@mipmap/app_icon_outline_custom_pink"
+            android:icon="@mipmap/app_icon_star_custom_pink"
             android:label="@string/app_name"
-            android:roundIcon="@mipmap/app_icon_outline_custom_pink"
+            android:roundIcon="@mipmap/app_icon_star_custom_pink"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -791,12 +1021,12 @@
                 android:resource="@xml/shortcuts" />
         </activity-alias>
         <activity-alias
-            android:name=".IconOutlineGraphite"
+            android:name=".IconStarGraphite"
             android:enabled="false"
             android:exported="true"
-            android:icon="@mipmap/app_icon_outline_custom_graphite"
+            android:icon="@mipmap/app_icon_star_custom_graphite"
             android:label="@string/app_name"
-            android:roundIcon="@mipmap/app_icon_outline_custom_graphite"
+            android:roundIcon="@mipmap/app_icon_star_custom_graphite"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -807,12 +1037,12 @@
                 android:resource="@xml/shortcuts" />
         </activity-alias>
         <activity-alias
-            android:name=".IconOutlineCream"
+            android:name=".IconStarCream"
             android:enabled="false"
             android:exported="true"
-            android:icon="@mipmap/app_icon_outline_custom_cream"
+            android:icon="@mipmap/app_icon_star_custom_cream"
             android:label="@string/app_name"
-            android:roundIcon="@mipmap/app_icon_outline_custom_cream"
+            android:roundIcon="@mipmap/app_icon_star_custom_cream"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -1123,7 +1353,7 @@
             </intent-filter>
         </service>
 
-        <!-- "hey google, play … on mochy" on the phone: the assistant only offers apps that take this intent with no data, and the phone is often locked in the car -->
+        <!-- "hey google, play â€¦ on mochy" on the phone: the assistant only offers apps that take this intent with no data, and the phone is often locked in the car -->
         <activity
             android:name=".playback.voice.VoicePlayActivity"
             android:exported="true"
@@ -1144,6 +1374,62 @@
             android:name=".link.phone.PhoneLinkService"
             android:exported="false"
             android:foregroundServiceType="connectedDevice" />
+
+        <!-- voice calls: keeps the phone able to ring while Dezzy is closed (only when "Receive calls" is on) and holds a call that is going on -->
+        <service
+            android:name=".calls.CallService"
+            android:exported="false"
+            android:foregroundServiceType="phoneCall|microphone|camera" />
+
+        <!-- the Decline / Hang up buttons of the call notice -->
+        <receiver
+            android:name=".calls.CallActionReceiver"
+            android:exported="false" />
+
+        <receiver
+            android:name=".calls.CallBootReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
+
+        <!-- listens for a song with the microphone when started from the quick settings button -->
+        <service
+            android:name=".recognition.RecognitionForegroundService"
+            android:exported="false"
+            android:foregroundServiceType="microphone" />
+
+        <service
+            android:name=".recognition.RecognizeTileService"
+            android:exported="true"
+            android:icon="@drawable/ic_recognize"
+            android:label="@string/recognize_tile_label"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
+
+        <!-- see-through page the tile opens so the microphone service may start on android 14 -->
+        <activity
+            android:name=".recognition.RecognizeTrampolineActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:noHistory="true"
+            android:taskAffinity=""
+            android:theme="@style/Theme.Recognize.Trampoline" />
+
+        <!-- Approve/reject buttons on Listen Together notifications -->
+        <receiver
+            android:name=".listentogether.ListenTogetherActionReceiver"
+            android:exported="false" />
+
+        <!-- Quick reply of a social chat notification -->
+        <receiver
+            android:name=".social.ChatReplyReceiver"
+            android:exported="false" />
 
         <receiver
             android:name=".link.phone.PhoneLinkBootReceiver"

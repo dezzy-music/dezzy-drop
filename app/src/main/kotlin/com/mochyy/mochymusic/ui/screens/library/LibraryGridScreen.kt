@@ -186,10 +186,11 @@ private fun LibraryGridTile(entry: LibraryGridEntry, onClick: () -> Unit, modifi
             }
         }
         Spacer(modifier = Modifier.height(8.dp))
+        val gridPalette = com.mochyy.mochymusic.ui.theme.AppThemeState.palette
         Text(
             text = entry.title,
             style = TrackTitleStyle,
-            color = Color.White.copy(alpha = 0.92f),
+            color = gridPalette.primary.copy(alpha = 0.92f),
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
         )
@@ -197,7 +198,7 @@ private fun LibraryGridTile(entry: LibraryGridEntry, onClick: () -> Unit, modifi
             Text(
                 text = entry.subtitle,
                 style = TrackSubtitleStyle,
-                color = Color.White.copy(alpha = 0.5f),
+                color = gridPalette.secondary,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )

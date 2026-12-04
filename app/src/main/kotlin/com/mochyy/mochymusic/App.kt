@@ -1,4 +1,4 @@
-// App.kt
+// App.kt — Dezzy (started life as a fork of Mochy Music: https://github.com/realidkroo/mochy-music)
 
 package com.mochyy.mochymusic
 
@@ -67,6 +67,10 @@ class App : Application(), SingletonImageLoader.Factory {
     @Inject
     lateinit var phoneLink: dagger.Lazy<com.mochyy.mochymusic.link.phone.PhoneLinkHost>
 
+    // voice calls: listens for calls while the app is open (and in the background when "Receive calls" is on)
+    @Inject
+    lateinit var calls: dagger.Lazy<com.mochyy.mochymusic.calls.CallManager>
+
     override fun attachBaseContext(base: Context) {
         super.attachBaseContext(base)
         // a profile switch moves the data folders, so it happens before any content provider or preference opens a file
@@ -95,6 +99,7 @@ class App : Application(), SingletonImageLoader.Factory {
         PreferencesCache.start(this, applicationScope)
         com.mochyy.mochymusic.profiles.ProfileIdentity.start(this, applicationScope)
         if (!isTelevision() && isMainProcess(this)) AppFonts.start(this, applicationScope)
+        if (!isTelevision() && isMainProcess(this)) applicationScope.launch(Dispatchers.Default) { calls.get().start() }
         // tokens saved before the vault existed are sealed on the first start after the update
         applicationScope.launch(kotlinx.coroutines.Dispatchers.IO) { (dataStore as? com.mochyy.mochymusic.utils.SecretPreferences)?.sealLeftovers() }
         com.mochyy.mochymusic.utils.NotRecommended.init(this)

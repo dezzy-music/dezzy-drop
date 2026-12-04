@@ -282,7 +282,7 @@ private fun CatalogList(catalog: Result<List<CatalogModule>>?, busy: Boolean, on
     val list = catalog?.getOrNull()
     when {
         catalog == null -> Box(Modifier.fillMaxWidth().padding(vertical = 18.dp), contentAlignment = Alignment.Center) {
-            CircularProgressIndicator(color = Color.White, strokeWidth = 2.dp, modifier = Modifier.size(24.dp))
+            CircularProgressIndicator(color = SearchColors.Primary, strokeWidth = 2.dp, modifier = Modifier.size(24.dp))
         }
         list == null -> CatalogNote(stringResource(R.string.modules_catalog_failed))
         list.isEmpty() -> CatalogNote(stringResource(R.string.modules_catalog_empty))
@@ -311,7 +311,7 @@ private fun CatalogRow(item: CatalogModule, enabled: Boolean, onClick: () -> Uni
         ModuleLogo(item.url, item.name, size = 40, art = item.icon)
         Spacer(Modifier.width(12.dp))
         Column(Modifier.weight(1f)) {
-            Text(item.name, color = Color.White, fontSize = 15.sp, fontWeight = FontWeight.Bold)
+            Text(item.name, color = SearchColors.Primary, fontSize = 15.sp, fontWeight = FontWeight.Bold)
             if (item.description.isNotBlank()) {
                 Text(item.description, color = SearchColors.Secondary, fontSize = 12.sp, lineHeight = 16.sp)
             }
@@ -337,7 +337,7 @@ private fun ConfirmAdd(ready: LinkCheck.Ready, adding: Boolean, onAdd: () -> Uni
             ModuleLogo(ready.from, ready.name, size = 46)
             Spacer(Modifier.width(12.dp))
             Column(Modifier.weight(1f)) {
-                Text(ready.name, color = Color.White, fontSize = 17.sp, fontWeight = FontWeight.Bold)
+                Text(ready.name, color = SearchColors.Primary, fontSize = 17.sp, fontWeight = FontWeight.Bold)
                 Text(ready.from, color = SearchColors.Secondary, fontSize = 12.sp)
             }
         }

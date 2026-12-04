@@ -51,6 +51,7 @@ import com.mochyy.mochymusic.ui.component.sheetHandleRoom
 const val KofiUrl = "https://ko-fi.com/realidkroo"
 const val SocialBuzzUrl = "https://sociabuzz.com/realidkroo/tribe"
 const val BuyMeACoffeeUrl = "https://buymeacoffee.com/realkeichii"
+const val PayPalUrl = "https://www.paypal.com/qrcodes/p2pqrc/JQ6C8QSNRJE62"
 
 // the title tucks up over her faded bottom by this much, like the mock
 private val TitleOverlap = 18.dp
@@ -126,6 +127,19 @@ private fun DonateSheetContent() {
             )
 
             Spacer(Modifier.height(24.dp))
+            DonateHeader(stringResource(R.string.dezzy_support_dezzy))
+            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                DonateLinkRow(
+                    title = stringResource(R.string.dezzy_support_paypal),
+                    subtitle = "Jhonny Hernández",
+                    icon = R.drawable.paypal,
+                    iconSize = 20.dp,
+                    iconTint = Color.Black,
+                    onClick = { context.openUrl(PayPalUrl) },
+                )
+            }
+            Spacer(Modifier.height(18.dp))
+            DonateHeader(stringResource(R.string.dezzy_support_creators))
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 DonateLinkRow(
                     title = stringResource(R.string.donate_kofi),
@@ -161,6 +175,18 @@ private fun DonateSheetContent() {
             Spacer(Modifier.height(12.dp))
         }
     }
+}
+
+@Composable
+private fun DonateHeader(text: String) {
+    Text(
+        text = text,
+        fontSize = 14.sp,
+        fontWeight = FontWeight.Bold,
+        letterSpacing = (-0.3).sp,
+        color = Color.White,
+        modifier = Modifier.padding(bottom = 8.dp),
+    )
 }
 
 @Composable

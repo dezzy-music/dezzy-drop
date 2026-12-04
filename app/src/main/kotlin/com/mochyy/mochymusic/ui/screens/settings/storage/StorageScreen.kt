@@ -208,14 +208,15 @@ private fun SmartHint(usage: StorageUsage, downloadCount: Int) {
 private fun CacheLimitCard(limit: Int, onLimitChange: (Int) -> Unit, appliesLater: Boolean) {
     StorageCardColumn {
         Row(verticalAlignment = Alignment.CenterVertically) {
+            val palette = com.mochyy.mochymusic.ui.theme.AppThemeState.palette
             Box(
                 contentAlignment = Alignment.Center,
                 modifier = Modifier
                     .size(26.dp)
                     .clip(CircleShape)
-                    .background(Color(0xFFDADADA)),
+                    .background(palette.rowSelected),
             ) {
-                Icon(painterResource(R.drawable.cached), contentDescription = null, tint = StorageCard, modifier = Modifier.size(16.dp))
+                Icon(painterResource(R.drawable.cached), contentDescription = null, tint = palette.primary, modifier = Modifier.size(16.dp))
             }
             Spacer(Modifier.width(12.dp))
             Text(stringResource(R.string.storage_cache_limit), style = storageText(15f, FontWeight.SemiBold), modifier = Modifier.weight(1f))

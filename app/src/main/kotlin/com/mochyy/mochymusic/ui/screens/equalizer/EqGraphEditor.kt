@@ -170,7 +170,7 @@ fun EqGraphSection(
                         .clickable { onAdd(freeFrequency(nodes), 0.0) },
                     contentAlignment = Alignment.Center,
                 ) {
-                    Icon(painterResource(R.drawable.add), stringResource(R.string.eqx_add_band), tint = Color.White, modifier = Modifier.size(18.dp))
+                    Icon(painterResource(R.drawable.add), stringResource(R.string.eqx_add_band), tint = LabColors.Primary, modifier = Modifier.size(18.dp))
                 }
             }
         },
@@ -327,7 +327,7 @@ private fun EqGraph(
             // the sound you hear: every band summed
             drawPath(
                 curvePath(plot, total),
-                Color.White,
+                LabColors.Primary,
                 style = Stroke(width = 2.6.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round),
             )
         }
@@ -340,9 +340,9 @@ private fun EqGraph(
             if (isSelected) {
                 drawCircle(color.copy(alpha = 0.18f + 0.1f * selectedPulse), r * 2.1f, center)
             }
-            drawCircle(Color.Black, r + 2.dp.toPx(), center)
+            drawCircle(LabColors.Stage, r + 2.dp.toPx(), center)
             drawCircle(color, r, center)
-            if (isSelected) drawCircle(Color.White, r + 2.dp.toPx(), center, style = Stroke(1.5.dp.toPx()))
+            if (isSelected) drawCircle(LabColors.Primary, r + 2.dp.toPx(), center, style = Stroke(1.5.dp.toPx()))
         }
     }
 }
@@ -381,10 +381,11 @@ internal fun DrawScope.drawGrid(
     style: TextStyle,
     yLabels: List<Pair<Double, String>> = listOf(12.0 to "+12", 6.0 to "+6", 0.0 to "0", -6.0 to "-6", -12.0 to "-12"),
 ) {
-    val line = Color.White.copy(alpha = 0.06f)
+    val line = LabColors.StageLine
+    val zeroLine = LabColors.Faint.copy(alpha = 0.35f)
     yLabels.forEach { (db, label) ->
         val y = plot.y(db)
-        drawLine(if (db == 0.0) Color.White.copy(alpha = 0.16f) else line, Offset(plot.left, y), Offset(plot.right, y), 1.dp.toPx())
+        drawLine(if (db == 0.0) zeroLine else line, Offset(plot.left, y), Offset(plot.right, y), 1.dp.toPx())
         val layout = measurer.measure(label, style)
         drawText(layout, topLeft = Offset(plot.left - layout.size.width - 6.dp.toPx(), y - layout.size.height / 2f))
     }
@@ -413,15 +414,16 @@ private fun DrawScope.drawSpectrum(plot: Plot, levels: FloatArray) {
     path.lineTo(plot.right, plot.bottom)
     path.lineTo(plot.left, plot.bottom)
     path.close()
+    val ink = LabColors.Primary
     drawPath(
         path,
         Brush.verticalGradient(
-            listOf(Color.White.copy(alpha = 0.09f), Color.White.copy(alpha = 0.01f)),
+            listOf(ink.copy(alpha = 0.09f), ink.copy(alpha = 0.01f)),
             startY = plot.bottom - height,
             endY = plot.bottom,
         ),
     )
-    drawPath(stroke, Color.White.copy(alpha = 0.12f), style = Stroke(1.dp.toPx()))
+    drawPath(stroke, ink.copy(alpha = 0.12f), style = Stroke(1.dp.toPx()))
 }
 
 @Composable
@@ -439,7 +441,7 @@ private fun NodeDetail(
             Column(Modifier.weight(1f)) {
                 Text(
                     stringResource(R.string.eqx_node_title, frequencyLabel(node.frequency)),
-                    fontFamily = InterFontFamily, fontWeight = FontWeight.Bold, fontSize = 20.sp, color = Color.White,
+                    fontFamily = InterFontFamily, fontWeight = FontWeight.Bold, fontSize = 20.sp, color = LabColors.Primary,
                 )
                 Text(
                     "${stringResource(filterTypeRes(node.filterType)).lowercase()} · Q ${String.format("%.1f", node.q)}" +
@@ -453,8 +455,9 @@ private fun NodeDetail(
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             listOf(FilterType.LSC, FilterType.PK, FilterType.HSC).forEach { type ->
                 val picked = node.filterType == type
-                val bg by animateColorAsState(if (picked) Color(0xFFD1D1D6) else Color.Black, tween(160), label = "type")
-                val fg by animateColorAsState(if (picked) Color.Black else Color.White, tween(160), label = "typeText")
+                val palette = com.mochyy.mochymusic.ui.theme.AppThemeState.palette
+                val bg by animateColorAsState(if (picked) palette.pillActiveBg else LabColors.Stage, tween(160), label = "type")
+                val fg by animateColorAsState(if (picked) palette.pillActiveText else LabColors.Primary, tween(160), label = "typeText")
                 Box(
                     modifier = Modifier
                         .weight(1f)

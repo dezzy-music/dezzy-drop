@@ -265,7 +265,7 @@ internal fun AnalogDial(time: BedsideTime, ink: BedsideInk, modifier: Modifier, 
             }
             if (!ring) {
                 drawCircle(colour, r * 0.045f, c)
-                drawCircle(Color.Black, r * 0.018f, c)
+                drawCircle(if (com.mochyy.mochymusic.ui.theme.AppThemeState.palette.isDark) Color.Black else com.mochyy.mochymusic.ui.theme.AppThemeState.palette.page, r * 0.018f, c)
             }
         }
     })

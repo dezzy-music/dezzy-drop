@@ -23,7 +23,7 @@ constructor(
     savedStateHandle: SavedStateHandle,
 ) : ViewModel() {
     private val browseId = savedStateHandle.get<String>("browseId")!!
-    private val params = savedStateHandle.get<String>("params")?.takeIf { it != "null" }
+    val params = savedStateHandle.get<String>("params")?.takeIf { it != "null" }
 
     val result = MutableStateFlow<BrowseResult?>(null)
 

@@ -53,7 +53,7 @@ import kotlin.math.roundToInt
 private const val AutoCrossfadeDurationSeconds = 5f
 private const val ManualMinSeconds = 1f
 private const val ManualMaxSeconds = 20f
-private val HeadingColor = Color.White.copy(alpha = 0.82f)
+private val HeadingColor: Color get() = com.mochyy.mochymusic.ui.theme.AppThemeState.palette.primary.copy(alpha = 0.85f)
 
 @Composable
 fun CrossmixSettingsScreen(navController: NavController) {

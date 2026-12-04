@@ -51,13 +51,14 @@ fun BedsidePlayerStyle(actions: StyleActions, modifier: Modifier = Modifier, pre
     val live = !preview
     val (face, onFace) = rememberEnumPreference(BedsideClockFaceKey, BedsideClockFace.BIG)
     val night = rememberBedsideNight(live)
+    val palette = com.mochyy.mochymusic.ui.theme.AppThemeState.palette
     val tones = rememberStyleTones()
     val time = rememberBedsideTime(live)
     val cover = rememberCoverPainter(rememberPlayingTrack().thumbnailUrl)
     StyleStage(
         tones = tones,
-        // pure black, so an oled screen keeps every pixel off that isn't the time
-        background = { Spacer(Modifier.fillMaxSize().background(Color.Black)) },
+        // pure black in Dark Mode for OLED pixels; warm paper in Light Mode
+        background = { Spacer(Modifier.fillMaxSize().background(if (palette.isDark) Color.Black else palette.page)) },
         modifier = modifier.then(if (preview) SwallowTouches else Modifier),
     ) { landscape ->
         BedsideLayout(

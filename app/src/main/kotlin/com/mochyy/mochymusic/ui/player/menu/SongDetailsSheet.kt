@@ -182,6 +182,7 @@ private fun ColumnScope.SheetColumn(content: @Composable ColumnScope.() -> Unit)
 /** The song itself at the top of the song's sheets, like the player's action menu has it. */
 @Composable
 internal fun SongHeader(song: MediaMetadata) {
+    val palette = com.mochyy.mochymusic.ui.theme.AppThemeState.palette
     Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
         AsyncImage(
             model = song.thumbnailUrl?.resize(240, 240),
@@ -190,13 +191,13 @@ internal fun SongHeader(song: MediaMetadata) {
             modifier = Modifier
                 .size(52.dp)
                 .clip(RoundedCornerShape(12.dp))
-                .background(Color.White.copy(alpha = 0.08f)),
+                .background(palette.tile),
         )
         Spacer(modifier = Modifier.width(14.dp))
         Column(modifier = Modifier.weight(1f)) {
             Text(
                 text = song.title,
-                color = Color.White,
+                color = palette.primary,
                 fontSize = 16.sp,
                 lineHeight = 20.sp,
                 fontWeight = FontWeight.Bold,
@@ -208,7 +209,7 @@ internal fun SongHeader(song: MediaMetadata) {
             if (artists.isNotBlank()) {
                 Text(
                     text = artists,
-                    color = Color(0xFFB3B3B3),
+                    color = palette.secondary,
                     fontSize = 12.sp,
                     lineHeight = 16.sp,
                     maxLines = 2,
@@ -248,7 +249,7 @@ private fun DetailRow(
         Spacer(modifier = Modifier.width(12.dp))
         Text(
             text = title,
-            color = Color.White,
+            color = com.mochyy.mochymusic.ui.theme.AppThemeState.palette.primary,
             fontSize = 14.sp,
             fontWeight = FontWeight.SemiBold,
             maxLines = 1,
@@ -261,17 +262,18 @@ private fun DetailRow(
 /** a row's white square with a glyph on it, for the rows that aren't a person or a cover */
 @Composable
 private fun DetailGlyph(icon: Int) {
+    val palette = com.mochyy.mochymusic.ui.theme.AppThemeState.palette
     Box(
         contentAlignment = Alignment.Center,
         modifier = Modifier
             .size(DetailImageSize)
             .clip(RoundedCornerShape(7.dp))
-            .background(Color.White.copy(alpha = 0.9f)),
+            .background(palette.pillActiveBg),
     ) {
         Icon(
             painter = painterResource(icon),
             contentDescription = null,
-            tint = Color.Black.copy(alpha = 0.75f),
+            tint = palette.pillActiveText.copy(alpha = 0.85f),
             modifier = Modifier.size(16.dp),
         )
     }
@@ -280,17 +282,18 @@ private fun DetailGlyph(icon: Int) {
 /** A photo or cover in a row; the glyph shows until (or instead of, if there's none) it loads. */
 @Composable
 private fun DetailImage(url: String?, shape: Shape, placeholder: Int) {
+    val palette = com.mochyy.mochymusic.ui.theme.AppThemeState.palette
     Box(
         contentAlignment = Alignment.Center,
         modifier = Modifier
             .size(DetailImageSize)
             .clip(shape)
-            .background(Color.White.copy(alpha = 0.9f)),
+            .background(palette.pillActiveBg),
     ) {
         Icon(
             painter = painterResource(placeholder),
             contentDescription = null,
-            tint = Color.Black.copy(alpha = 0.6f),
+            tint = palette.pillActiveText.copy(alpha = 0.7f),
             modifier = Modifier.size(16.dp),
         )
         if (url != null) {
@@ -307,20 +310,21 @@ private fun DetailImage(url: String?, shape: Shape, placeholder: Int) {
 /** The mock's "done": a full-width pill, lighter than the rows so it reads as the way out. */
 @Composable
 private fun DoneButton(onClick: () -> Unit) {
+    val palette = com.mochyy.mochymusic.ui.theme.AppThemeState.palette
     Box(
         contentAlignment = Alignment.Center,
         modifier = Modifier
             .fillMaxWidth()
             .height(46.dp)
             .clip(RoundedCornerShape(50))
-            .background(Color.White.copy(alpha = 0.24f))
+            .background(palette.chip)
             .clickable(
                 interactionSource = remember { MutableInteractionSource() },
                 indication = RemoteFocus,
                 onClick = onClick,
             ),
     ) {
-        Text(text = stringResource(R.string.ps_offset_done), color = Color.White, fontSize = 14.sp, fontWeight = FontWeight.Bold)
+        Text(text = stringResource(R.string.ps_offset_done), color = palette.primary, fontSize = 14.sp, fontWeight = FontWeight.Bold)
     }
 }
 

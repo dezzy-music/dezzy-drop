@@ -54,7 +54,7 @@ import kotlin.math.log2
 import com.mochyy.mochymusic.ui.component.RemoteFocus
 import com.mochyy.mochymusic.ui.component.sheetHandleRoom
 
-private val CardSurface = MenuRowSurface
+private val CardSurface: Color get() = MenuRowSurface
 
 @Composable
 fun PlaybackSpeedSheet(onDismiss: () -> Unit) {
@@ -118,9 +118,10 @@ fun PlaybackSpeedSheet(onDismiss: () -> Unit) {
                 .padding(top = 10.dp, bottom = 28.dp)
         ) {
             Spacer(modifier = Modifier.height(22.dp))
+            val palette = com.mochyy.mochymusic.ui.theme.AppThemeState.palette
             Text(
                 text = stringResource(R.string.ps_speed_title),
-                color = Color.White,
+                color = palette.primary,
                 fontSize = 15.sp,
                 fontWeight = FontWeight.SemiBold,
             )
@@ -159,7 +160,7 @@ fun PlaybackSpeedSheet(onDismiss: () -> Unit) {
             ) {
                 Text(
                     text = stringResource(R.string.ps_speed_reset),
-                    color = Color.White,
+                    color = palette.primary,
                     fontSize = 13.sp,
                     fontWeight = FontWeight.Bold,
                     textAlign = TextAlign.Center,
@@ -179,7 +180,7 @@ fun PlaybackSpeedSheet(onDismiss: () -> Unit) {
                 modifier = Modifier
                     .fillMaxWidth()
                     .clip(RoundedCornerShape(14.dp))
-                    .background(Color.White)
+                    .background(palette.pillActiveBg)
                     .clickable(
                         interactionSource = remember { MutableInteractionSource() },
                         indication = RemoteFocus,
@@ -189,7 +190,7 @@ fun PlaybackSpeedSheet(onDismiss: () -> Unit) {
             ) {
                 Text(
                     text = stringResource(android.R.string.ok),
-                    color = Color.Black,
+                    color = palette.pillActiveText,
                     fontSize = 14.sp,
                     fontWeight = FontWeight.Bold,
                     textAlign = TextAlign.Center,
@@ -202,6 +203,7 @@ fun PlaybackSpeedSheet(onDismiss: () -> Unit) {
 // the tick over ok: on, the speed and pitch above stay with this song and every other song plays as usual
 @Composable
 private fun OnlyThisSongRow(checked: Boolean, songTitle: String?, enabled: Boolean, onToggle: () -> Unit) {
+    val palette = com.mochyy.mochymusic.ui.theme.AppThemeState.palette
     Row(
         verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier
@@ -219,14 +221,14 @@ private fun OnlyThisSongRow(checked: Boolean, songTitle: String?, enabled: Boole
         Column(modifier = Modifier.weight(1f)) {
             Text(
                 text = stringResource(R.string.speed_only_this_song),
-                color = Color.White,
+                color = palette.primary,
                 fontSize = 14.sp,
                 fontWeight = FontWeight.SemiBold,
             )
             if (!songTitle.isNullOrBlank()) {
                 Text(
                     text = stringResource(R.string.speed_only_this_song_detail, songTitle),
-                    color = Color(0xFFB3B3B3),
+                    color = palette.secondary,
                     fontSize = 12.sp,
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
@@ -240,6 +242,7 @@ private fun OnlyThisSongRow(checked: Boolean, songTitle: String?, enabled: Boole
 
 @Composable
 private fun ValueSlider(label: String, value: Float, onValueChange: (Float) -> Unit) {
+    val palette = com.mochyy.mochymusic.ui.theme.AppThemeState.palette
     Column(
         modifier = Modifier
             .fillMaxWidth()
@@ -250,14 +253,14 @@ private fun ValueSlider(label: String, value: Float, onValueChange: (Float) -> U
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(
                 text = label,
-                color = Color.White,
+                color = palette.primary,
                 fontSize = 14.sp,
                 fontWeight = FontWeight.SemiBold,
                 modifier = Modifier.weight(1f),
             )
             Text(
                 text = String.format("%.2f×", value),
-                color = Color(0xFFB3B3B3),
+                color = palette.secondary,
                 fontSize = 13.sp,
                 fontWeight = FontWeight.SemiBold,
             )

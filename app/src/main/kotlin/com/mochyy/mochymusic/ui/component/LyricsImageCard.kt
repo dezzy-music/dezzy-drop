@@ -400,7 +400,7 @@ fun LyricsImageCard(
                         contentAlignment = Alignment.Center
                     ) {
                         Image(
-                            painter = painterResource(id = R.drawable.mochy_notification),
+                            painter = rememberAppMarkPainter(),
                             contentDescription = null,
                             modifier = Modifier
                                 .size(16.dp),

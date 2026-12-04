@@ -158,7 +158,7 @@ internal fun SongCoverCarousel(state: SongEditState, modifier: Modifier = Modifi
             Spacer(Modifier.height(6.dp))
             Text(
                 text = stringResource(R.string.song_edit_cover_looking),
-                color = Color.White.copy(alpha = 0.45f),
+                color = com.mochyy.mochymusic.ui.theme.AppThemeState.palette.faint,
                 fontSize = 11.sp,
             )
         }
@@ -210,17 +210,18 @@ private fun CoverPage(
             }
             if (isCustom) {
                 // the mock's round plus: the way in to the photo picker, still there over a picked picture to swap it
+                val palette = com.mochyy.mochymusic.ui.theme.AppThemeState.palette
                 Box(
                     contentAlignment = Alignment.Center,
                     modifier = Modifier
                         .size(size * 0.3f)
                         .clip(CircleShape)
-                        .background(if (image != null) Color.Black.copy(alpha = 0.45f) else Color.White.copy(alpha = 0.14f)),
+                        .background(if (image != null) Color.Black.copy(alpha = 0.45f) else palette.divider),
                 ) {
                     Icon(
                         painter = painterResource(R.drawable.add),
                         contentDescription = stringResource(R.string.song_edit_cover_pick),
-                        tint = Color.White,
+                        tint = if (image != null) Color.White else palette.primary,
                         modifier = Modifier.size(size * 0.12f),
                     )
                 }
@@ -229,7 +230,7 @@ private fun CoverPage(
         Spacer(Modifier.height(8.dp))
         Text(
             text = label,
-            color = Color.White.copy(alpha = 0.8f),
+            color = com.mochyy.mochymusic.ui.theme.AppThemeState.palette.secondary,
             fontSize = 11.sp,
             fontWeight = FontWeight.SemiBold,
             maxLines = 1,

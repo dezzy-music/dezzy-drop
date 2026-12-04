@@ -599,6 +599,10 @@ fun LyricsScreen(
         )
     }
 
+    // LyricsScreen always sits on dark/cover-derived player backdrops; keep inactive lyrics & controls white even in Light Mode.
+    androidx.compose.runtime.CompositionLocalProvider(
+        androidx.compose.material3.LocalContentColor provides Color.White
+    ) {
     Column(modifier = modifier.fillMaxSize()) {
 
         if (showHeader) Row(
@@ -896,6 +900,7 @@ fun LyricsScreen(
             // timestamps in BottomSheetPlayer, where the song info row's own pair lives.
         }
 
+    }
     }
 
     // holding a line opens the song share on its line picker, the same share the menus open

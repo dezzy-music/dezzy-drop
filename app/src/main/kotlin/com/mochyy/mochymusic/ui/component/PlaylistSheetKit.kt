@@ -77,7 +77,7 @@ internal fun SheetLabel(text: String, modifier: Modifier = Modifier) {
         text = text,
         fontSize = 17.sp,
         fontWeight = FontWeight.Bold,
-        color = Color.White,
+        color = com.mochyy.mochymusic.ui.theme.AppThemeState.palette.primary,
         modifier = modifier,
     )
 }
@@ -105,7 +105,7 @@ internal fun SheetTextField(
         keyboardActions = keyboardActions,
         visualTransformation = visualTransformation,
         textStyle = sheetFieldTextStyle(),
-        cursorBrush = SolidColor(Color.White),
+        cursorBrush = SolidColor(com.mochyy.mochymusic.ui.theme.AppThemeState.palette.primary),
         modifier = modifier.fillMaxWidth(),
         decorationBox = { inner -> SheetFieldBox(value.isEmpty(), placeholder, leading, inner) },
     )
@@ -128,7 +128,7 @@ internal fun SheetTextField(
         keyboardOptions = keyboardOptions,
         keyboardActions = keyboardActions,
         textStyle = sheetFieldTextStyle(),
-        cursorBrush = SolidColor(Color.White),
+        cursorBrush = SolidColor(com.mochyy.mochymusic.ui.theme.AppThemeState.palette.primary),
         modifier = modifier.fillMaxWidth(),
         decorationBox = { inner -> SheetFieldBox(value.text.isEmpty(), placeholder, null, inner) },
     )
@@ -136,7 +136,7 @@ internal fun SheetTextField(
 
 // built each time, the app's font can change under it
 private fun sheetFieldTextStyle() = TextStyle(
-    color = Color.White,
+    color = com.mochyy.mochymusic.ui.theme.AppThemeState.palette.primary,
     fontFamily = InterFontFamily,
     fontSize = 15.sp,
     fontWeight = FontWeight.Medium,
@@ -170,7 +170,7 @@ private fun SheetFieldBox(
                     text = placeholder,
                     fontSize = 15.sp,
                     fontWeight = FontWeight.Medium,
-                    color = Color.White.copy(alpha = 0.4f),
+                    color = com.mochyy.mochymusic.ui.theme.AppThemeState.palette.secondary,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
@@ -210,6 +210,7 @@ internal fun SheetPillButton(
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
 ) {
+    val palette = com.mochyy.mochymusic.ui.theme.AppThemeState.palette
     Box(
         contentAlignment = Alignment.Center,
         modifier = modifier
@@ -217,7 +218,7 @@ internal fun SheetPillButton(
             .heightIn(min = ControlMinHeight)
             .graphicsLayer { alpha = if (enabled) 1f else 0.45f }
             .clip(RoundedCornerShape(percent = 50))
-            .background(lerp(MenuRowSurface, Color.White, 0.22f))
+            .background(if (palette.isDark) lerp(MenuRowSurface, Color.White, 0.22f) else palette.pillActiveBg)
             .clickable(
                 enabled = enabled,
                 interactionSource = remember { MutableInteractionSource() },
@@ -230,7 +231,7 @@ internal fun SheetPillButton(
             text = text,
             fontSize = 15.sp,
             fontWeight = FontWeight.SemiBold,
-            color = Color.White,
+            color = if (palette.isDark) Color.White else palette.pillActiveText,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
         )
@@ -278,7 +279,7 @@ internal fun SheetOptionRow(
         Column(modifier = Modifier.weight(1f)) {
             Text(
                 text = title,
-                color = Color.White,
+                color = com.mochyy.mochymusic.ui.theme.AppThemeState.palette.primary,
                 fontSize = 14.sp,
                 fontWeight = FontWeight.SemiBold,
                 maxLines = 1,
@@ -287,7 +288,7 @@ internal fun SheetOptionRow(
             if (subtitle != null) {
                 Text(
                     text = subtitle,
-                    color = Color.White.copy(alpha = 0.55f),
+                    color = com.mochyy.mochymusic.ui.theme.AppThemeState.palette.secondary,
                     fontSize = 12.sp,
                     maxLines = subtitleLines,
                     overflow = TextOverflow.Ellipsis,
@@ -307,7 +308,7 @@ internal fun SheetIcon(
     icon: Int,
     modifier: Modifier = Modifier,
     size: Dp = SheetIconSize,
-    tint: Color = Color.White,
+    tint: Color = com.mochyy.mochymusic.ui.theme.AppThemeState.palette.primary,
 ) {
     Icon(
         painter = painterResource(icon),
@@ -399,7 +400,7 @@ private fun SheetHeaderRow(
         Column(modifier = Modifier.weight(1f)) {
             Text(
                 text = title,
-                color = Color.White,
+                color = com.mochyy.mochymusic.ui.theme.AppThemeState.palette.primary,
                 fontSize = 16.sp,
                 fontWeight = FontWeight.Bold,
                 maxLines = 1,
@@ -408,7 +409,7 @@ private fun SheetHeaderRow(
             if (!subtitle.isNullOrBlank()) {
                 Text(
                     text = subtitle,
-                    color = Color.White.copy(alpha = 0.6f),
+                    color = com.mochyy.mochymusic.ui.theme.AppThemeState.palette.secondary,
                     fontSize = 13.sp,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
@@ -431,7 +432,7 @@ internal fun SheetHeaderButton(
     icon: Int,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
-    tint: Color = Color.White,
+    tint: Color = com.mochyy.mochymusic.ui.theme.AppThemeState.palette.primary,
 ) {
     Box(
         contentAlignment = Alignment.Center,
@@ -521,7 +522,7 @@ internal fun SheetActionCard(
         Spacer(Modifier.height(16.dp))
         Text(
             text = title,
-            color = Color.White,
+            color = com.mochyy.mochymusic.ui.theme.AppThemeState.palette.primary,
             fontSize = 15.sp,
             fontWeight = FontWeight.SemiBold,
             maxLines = 2,
@@ -552,7 +553,7 @@ internal fun SheetDownloadCard(
         Download.STATE_QUEUED, Download.STATE_DOWNLOADING -> SheetActionCard(
             icon = {
                 CircularProgressIndicator(
-                    color = Color.White,
+                    color = com.mochyy.mochymusic.ui.theme.AppThemeState.palette.primary,
                     strokeWidth = 2.dp,
                     modifier = Modifier.size(24.dp),
                 )
@@ -598,7 +599,7 @@ internal fun SheetSearchLauncher(
             text = placeholder,
             fontSize = 15.sp,
             fontWeight = FontWeight.Medium,
-            color = Color.White.copy(alpha = 0.4f),
+            color = com.mochyy.mochymusic.ui.theme.AppThemeState.palette.secondary,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
         )

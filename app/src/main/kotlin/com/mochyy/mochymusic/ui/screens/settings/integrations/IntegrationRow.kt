@@ -3,6 +3,7 @@ package com.mochyy.mochymusic.ui.screens.settings.integrations
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -25,7 +26,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
-private val CardColor = Color(0xFF232323)
+private val CardColor: Color get() = com.mochyy.mochymusic.ui.theme.AppThemeState.palette.card
 private val CardShape = RoundedCornerShape(16.dp)
 private val IconShape = RoundedCornerShape(8.dp)
 
@@ -34,7 +35,7 @@ private val IconShape = RoundedCornerShape(8.dp)
 internal fun IntegrationPageSubtitle(text: String) {
     Text(
         text = text,
-        color = Color.White.copy(alpha = 0.5f),
+        color = com.mochyy.mochymusic.ui.theme.AppThemeState.palette.secondary,
         fontSize = 15.sp,
         fontWeight = FontWeight.SemiBold,
         modifier = Modifier.padding(start = 2.dp, bottom = 18.dp),
@@ -53,6 +54,7 @@ internal fun IntegrationRow(
     // room around a plain glyph, so it sits inside its tile instead of filling it like a logo does
     iconPadding: Dp = 0.dp,
 ) {
+    val palette = com.mochyy.mochymusic.ui.theme.AppThemeState.palette
     Row(
         verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier
@@ -60,6 +62,10 @@ internal fun IntegrationRow(
             .heightIn(min = 64.dp)
             .clip(CardShape)
             .background(CardColor)
+            .then(
+                if (palette.cardBorderColor.alpha > 0f) Modifier.border(1.dp, palette.cardBorderColor, CardShape)
+                else Modifier
+            )
             .clickable(onClick = onClick)
             .padding(horizontal = 16.dp, vertical = 12.dp),
     ) {
@@ -76,7 +82,7 @@ internal fun IntegrationRow(
         Column(Modifier.padding(start = 12.dp)) {
             Text(
                 text = name,
-                color = Color.White,
+                color = palette.primary,
                 fontSize = 15.sp,
                 lineHeight = 18.sp,
                 fontWeight = FontWeight.SemiBold,
@@ -85,7 +91,7 @@ internal fun IntegrationRow(
             )
             Text(
                 text = description,
-                color = Color.White.copy(alpha = 0.55f),
+                color = palette.secondary,
                 fontSize = 11.sp,
                 lineHeight = 14.sp,
                 maxLines = 1,

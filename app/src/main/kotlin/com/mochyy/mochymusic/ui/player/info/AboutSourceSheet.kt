@@ -106,7 +106,7 @@ private fun SourceRow(source: AboutSource, preview: String, isSelected: Boolean,
         }
         Spacer(Modifier.width(12.dp))
         Column(modifier = Modifier.weight(1f)) {
-            Text(text = source.label, color = Color.White, fontSize = 15.sp, fontWeight = FontWeight.Bold)
+            Text(text = source.label, color = InfoPrimary, fontSize = 15.sp, fontWeight = FontWeight.Bold)
             Text(
                 text = preview,
                 color = InfoMuted,
@@ -116,15 +116,16 @@ private fun SourceRow(source: AboutSource, preview: String, isSelected: Boolean,
             )
         }
         Spacer(Modifier.width(10.dp))
+        val palette = com.mochyy.mochymusic.ui.theme.AppThemeState.palette
         Box(
             contentAlignment = Alignment.Center,
             modifier = Modifier
                 .size(24.dp)
                 .graphicsLayer { alpha = checkAlpha }
                 .clip(CircleShape)
-                .background(Color.White),
+                .background(palette.pillActiveBg),
         ) {
-            Icon(Icons.Rounded.Check, contentDescription = null, tint = Color.Black, modifier = Modifier.size(16.dp))
+            Icon(Icons.Rounded.Check, contentDescription = null, tint = palette.pillActiveText, modifier = Modifier.size(16.dp))
         }
     }
 }

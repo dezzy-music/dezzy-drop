@@ -161,7 +161,13 @@ fun TurntableControls(
  * forward plays slower or faster while held. The Poster wears the same stack.
  */
 @Composable
-fun TurntablePills(modifier: Modifier = Modifier, likeBurst: LikeBurstState? = null, horizontal: Boolean = false) {
+fun TurntablePills(
+    modifier: Modifier = Modifier,
+    likeBurst: LikeBurstState? = null,
+    horizontal: Boolean = false,
+    tintColor: Color = Color.White,
+    pillFillColor: Color = PillFill,
+) {
     val connection = LocalPlayerConnection.current ?: return
     val track by connection.uiState.trackInfo.collectAsState()
     val transport by connection.uiState.transportState.collectAsState()
@@ -170,11 +176,11 @@ fun TurntablePills(modifier: Modifier = Modifier, likeBurst: LikeBurstState? = n
     DisposableEffect(holdSpeed) { onDispose { holdSpeed.end() } }
 
     val pills: @Composable () -> Unit = {
-        Pill {
+        Pill(fillColor = pillFillColor) {
             val liked = track.liked
             PressScaleIcon(
                 icon = if (liked) R.drawable.ic_untitled_heart else R.drawable.ic_untitled_heart_unfill,
-                tint = if (liked) Color.White else Color.White.copy(alpha = 0.85f),
+                tint = if (liked) tintColor else tintColor.copy(alpha = 0.85f),
                 onClick = {
                     if (likeBurst != null) likeBurst.likeFromButton(LikeSlot.PLAYER, liked, connection::toggleLike)
                     else connection.toggleLike()
@@ -182,13 +188,13 @@ fun TurntablePills(modifier: Modifier = Modifier, likeBurst: LikeBurstState? = n
                 modifier = Modifier.likeButtonTarget(likeBurst, LikeSlot.PLAYER),
             )
         }
-        Pill {
+        Pill(fillColor = pillFillColor) {
             AnimatedPressScaleSkipButton(
                 icon = R.drawable.avd_skip_previous,
                 flagshipGlyph = true,
                 onClick = connection::seekToPrevious,
                 enabled = transport.canSkipPrevious,
-                tint = Color.White,
+                tint = tintColor,
                 iconSize = 24.dp,
                 onHoldStart = { holdSpeed.start(HoldSlowFactor) },
                 onHoldEnd = holdSpeed::end,
@@ -197,7 +203,7 @@ fun TurntablePills(modifier: Modifier = Modifier, likeBurst: LikeBurstState? = n
                 modifier = Modifier.fillMaxSize(),
             )
         }
-        Pill {
+        Pill(fillColor = pillFillColor) {
             AnimatedPressScalePlayPauseButton(
                 flagshipGlyph = true,
                 isPlaying = transport.isPlaying,
@@ -210,19 +216,19 @@ fun TurntablePills(modifier: Modifier = Modifier, likeBurst: LikeBurstState? = n
                         connection.togglePlayPause()
                     }
                 },
-                tint = Color.White,
+                tint = tintColor,
                 // the skips' size, so play keeps the flagship's proportion to them
                 iconSize = 24.dp,
                 modifier = Modifier.fillMaxSize(),
             )
         }
-        Pill {
+        Pill(fillColor = pillFillColor) {
             AnimatedPressScaleSkipButton(
                 icon = R.drawable.avd_skip_next,
                 flagshipGlyph = true,
                 onClick = connection::seekToNext,
                 enabled = transport.canSkipNext,
-                tint = Color.White,
+                tint = tintColor,
                 iconSize = 24.dp,
                 onHoldStart = { holdSpeed.start(HoldFastFactor) },
                 onHoldEnd = holdSpeed::end,
@@ -240,13 +246,17 @@ fun TurntablePills(modifier: Modifier = Modifier, likeBurst: LikeBurstState? = n
 }
 
 @Composable
-private fun Pill(modifier: Modifier = Modifier, content: @Composable () -> Unit) {
+private fun Pill(
+    modifier: Modifier = Modifier,
+    fillColor: Color = PillFill,
+    content: @Composable () -> Unit,
+) {
     Box(
         contentAlignment = Alignment.Center,
         modifier = modifier
             .size(PillWidth, PillHeight)
             .clip(RoundedCornerShape(50))
-            .background(PillFill),
+            .background(fillColor),
     ) { content() }
 }
 

@@ -11,6 +11,7 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
@@ -107,7 +108,7 @@ fun SubSettingsScaffold(
     val scrollState = rememberScrollState()
     val glassState = remember { GlassState() }
 
-    val headerFoundationColor = Color.Black
+    val headerFoundationColor = com.mochyy.mochymusic.ui.theme.AppThemeState.palette.page
 
     // Latch-and-settle collapse, same as Library/Search: once the threshold is crossed the morph
     // always finishes smoothly, even after the user's finger lifts mid-scroll.
@@ -187,13 +188,13 @@ fun SubSettingsScaffold(
                     .drawWithCache {
                         val gradient = if (progressive) {
                             Brush.verticalGradient(
-                                0f to Color.Black.copy(alpha = 0.90f),
-                                0.20f to Color.Black.copy(alpha = 0.50f),
-                                0.45f to Color.Black.copy(alpha = 0.18f),
+                                0f to headerFoundationColor.copy(alpha = 0.90f),
+                                0.20f to headerFoundationColor.copy(alpha = 0.50f),
+                                0.45f to headerFoundationColor.copy(alpha = 0.18f),
                                 0.75f to Color.Transparent,
                             )
                         } else {
-                            SolidColor(Color.Black.copy(alpha = FlatBarScrimAlpha))
+                            SolidColor(headerFoundationColor.copy(alpha = FlatBarScrimAlpha))
                         }
                         onDrawBehind { drawRect(brush = gradient) }
                     }
@@ -212,14 +213,14 @@ fun SubSettingsScaffold(
                     .padding(top = HeaderTopPadding)
                     .size(BackButtonSize)
                     .clip(CircleShape)
-                    .background(Color(0xFF2C2C2E))
+                    .background(com.mochyy.mochymusic.ui.theme.AppThemeState.palette.row)
                     .clickable(onClick = onBack),
                 contentAlignment = Alignment.Center
             ) {
                 Icon(
                     painter = painterResource(R.drawable.arrow_back_ios),
                     contentDescription = stringResource(R.string.back_content_desc),
-                    tint = Color.White,
+                    tint = com.mochyy.mochymusic.ui.theme.AppThemeState.palette.primary,
                     modifier = Modifier.size(18.dp)
                 )
             }
@@ -230,7 +231,7 @@ fun SubSettingsScaffold(
                     text = backLabel,
                     style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.SemiBold,
-                    color = Color.White,
+                    color = com.mochyy.mochymusic.ui.theme.AppThemeState.palette.primary,
                     maxLines = 1,
                     modifier = Modifier
                         .padding(top = HeaderTopPadding, start = BackButtonSize + 10.dp)
@@ -315,7 +316,7 @@ fun SubSettingsScaffold(
                         shape = RoundedCornerShape(lerpDp(26.dp, BackButtonSize / 2, collapse.value))
                         clip = true
                     }
-                    .background(Color(0xFF2C2C2E))
+                    .background(com.mochyy.mochymusic.ui.theme.AppThemeState.palette.pillTrack)
             ) {
                 if (!iconTappable && !searchOverlayVisible) {
                     Box(
@@ -349,7 +350,7 @@ fun SubSettingsScaffold(
                             rememberAsyncImagePainter(model = R.raw.search)
                         },
                         contentDescription = stringResource(if (searchOverlayVisible) R.string.pc_hide_search else R.string.search),
-                        tint = Color.White,
+                        tint = com.mochyy.mochymusic.ui.theme.AppThemeState.palette.primary,
                         modifier = Modifier.size(if (searchOverlayVisible) 18.dp else 16.dp)
                     )
                 }
@@ -382,12 +383,17 @@ fun SubSettingsSearchBar(
     onQueryChange: (String) -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val palette = com.mochyy.mochymusic.ui.theme.AppThemeState.palette
     Box(
         modifier = modifier
             .fillMaxWidth()
             .height(52.dp)
             .clip(androidx.compose.foundation.shape.RoundedCornerShape(26.dp))
-            .background(Color(0xFF1C1C1E))
+            .background(palette.card)
+            .then(
+                if (palette.cardBorderColor.alpha > 0f) Modifier.border(1.dp, palette.cardBorderColor, androidx.compose.foundation.shape.RoundedCornerShape(26.dp))
+                else Modifier
+            )
             .padding(horizontal = 20.dp),
         contentAlignment = Alignment.CenterStart
     ) {
@@ -402,10 +408,10 @@ fun SubSettingsSearchBar(
                 textStyle = androidx.compose.ui.text.TextStyle(
                     fontFamily = com.mochyy.mochymusic.ui.theme.InterFontFamily,
                     fontSize = 16.sp,
-                    color = Color.White,
+                    color = palette.primary,
                     fontWeight = FontWeight.Normal
                 ),
-                cursorBrush = androidx.compose.ui.graphics.SolidColor(Color.White),
+                cursorBrush = androidx.compose.ui.graphics.SolidColor(palette.primary),
                 modifier = Modifier.weight(1f),
                 decorationBox = { innerTextField ->
                     if (query.isEmpty()) {
@@ -413,7 +419,7 @@ fun SubSettingsSearchBar(
                             text = stringResource(R.string.settings_search_placeholder),
                             fontFamily = com.mochyy.mochymusic.ui.theme.InterFontFamily,
                             fontSize = 16.sp,
-                            color = Color.White.copy(alpha = 0.5f)
+                            color = palette.placeholder
                         )
                     }
                     innerTextField()
@@ -425,7 +431,7 @@ fun SubSettingsSearchBar(
                 Icon(
                     painter = painterResource(R.drawable.close),
                     contentDescription = stringResource(R.string.settings_clear_search),
-                    tint = Color.White.copy(alpha = 0.7f),
+                    tint = palette.secondary,
                     modifier = Modifier
                         .size(20.dp)
                         .clip(CircleShape)

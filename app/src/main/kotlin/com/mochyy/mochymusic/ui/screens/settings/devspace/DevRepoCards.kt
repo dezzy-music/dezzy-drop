@@ -140,13 +140,13 @@ internal fun RepoFiguresCard(
                 Icon(
                     painter = painterResource(R.drawable.navigate_next),
                     contentDescription = null,
-                    tint = Color.White.copy(alpha = 0.6f),
+                    tint = DevMuted,
                     modifier = Modifier.size(20.dp),
                 )
             }
         }
         if (subtitle != null) {
-            Text(subtitle, style = devText(13f, FontWeight.Medium, Color(0xFFE5E5EA), -0.1f))
+            Text(subtitle, style = devText(13f, FontWeight.Medium, DevLinkText, -0.1f))
         }
         Spacer(Modifier.height(14.dp))
         BoxWithConstraints(Modifier.fillMaxWidth()) {
@@ -162,7 +162,7 @@ internal fun RepoFiguresCard(
                                 .padding(top = (figureDp * 0.2f).dp)
                                 .width(divider)
                                 .height((figureDp * 0.7f).dp)
-                                .background(Color.White.copy(alpha = 0.7f)),
+                                .background(DevRule),
                         )
                     }
                     Column(Modifier.width(cell).padding(start = if (i == 0) 0.dp else 12.dp, end = 4.dp)) {
@@ -171,7 +171,7 @@ internal fun RepoFiguresCard(
                             fontSize = devFigureSp(figureDp),
                             letterSpacing = (-1.5).sp,
                         )
-                        Text(label, style = devText(9.5f, FontWeight.Medium, Color(0xFFD1D1D6), 0f), maxLines = 2)
+                        Text(label, style = devText(9.5f, FontWeight.Medium, DevMuted, 0f), maxLines = 2)
                     }
                 }
             }
@@ -272,14 +272,15 @@ private fun FilterChips(
             val on = f == selected
             val n = countOf(f)
             val label = stringResource(f.labelRes)
+            val palette = com.mochyy.mochymusic.ui.theme.AppThemeState.palette
             Text(
                 text = if (n > 0) "$label $n" else label,
-                style = devText(13f, FontWeight.SemiBold, if (on) Color.Black else Color.White, -0.2f),
+                style = devText(13f, FontWeight.SemiBold, if (on) palette.pillActiveText else palette.primary, -0.2f),
                 maxLines = 1,
                 modifier =
                     Modifier
                         .clip(CircleShape)
-                        .background(if (on) Color.White else DevPill)
+                        .background(if (on) palette.pillActiveBg else DevPill)
                         .clickable { onSelect(f) }
                         .padding(horizontal = 14.dp, vertical = 7.dp),
             )
@@ -300,7 +301,7 @@ private fun IssueList(
         if (!showAll && issues.size > IssueRowsShown) {
             Text(
                 stringResource(R.string.dev_show_all_issues, issues.size),
-                style = devText(13f, FontWeight.SemiBold, Color.White, -0.2f),
+                style = devText(13f, FontWeight.SemiBold, com.mochyy.mochymusic.ui.theme.AppThemeState.palette.primary, -0.2f),
                 modifier =
                     Modifier
                         .align(Alignment.CenterHorizontally)
@@ -340,7 +341,7 @@ private fun IssueRow(
             val bug = issue.isBug
             Text(
                 tag,
-                style = devText(11f, FontWeight.SemiBold, if (bug) BugText else Color(0xFFD1D1D6), 0f),
+                style = devText(11f, FontWeight.SemiBold, if (bug) BugText else DevLinkText, 0f),
                 maxLines = 1,
                 modifier =
                     Modifier
@@ -384,13 +385,14 @@ private fun RetryNote(
     Row(verticalAlignment = Alignment.CenterVertically) {
         Text(text, style = devText(13f, FontWeight.Medium, DevMuted, -0.2f), modifier = Modifier.weight(1f))
         Spacer(Modifier.width(10.dp))
+        val palette = com.mochyy.mochymusic.ui.theme.AppThemeState.palette
         Text(
             stringResource(R.string.dev_try_again),
-            style = devText(13f, FontWeight.SemiBold, Color.Black, -0.2f),
+            style = devText(13f, FontWeight.SemiBold, palette.pillActiveText, -0.2f),
             modifier =
                 Modifier
                     .clip(CircleShape)
-                    .background(Color.White)
+                    .background(palette.pillActiveBg)
                     .clickable(onClick = onRetry)
                     .padding(horizontal = 14.dp, vertical = 7.dp),
         )

@@ -94,7 +94,7 @@ fun ModulesScreen(navController: NavController, viewModel: ModulesViewModel = hi
         }
         ThirdPartyCard { context.openDevUrl(ModuleDocsUrl) }
         Spacer(Modifier.height(22.dp))
-        Box(Modifier.fillMaxWidth().padding(horizontal = 2.dp).height(1.dp).background(Color.White.copy(alpha = 0.28f)))
+        Box(Modifier.fillMaxWidth().padding(horizontal = 2.dp).height(1.dp).background(LabColors.StageLine))
         Spacer(Modifier.height(28.dp))
 
         ModuleSectionTitle(stringResource(R.string.modules_looks), showDone = sortingLooks && looks.isNotEmpty(), onDone = { sortingLooks = false })
@@ -167,7 +167,7 @@ private fun ThirdPartyCard(onDocs: () -> Unit) {
             buildAnnotatedString {
                 append(stringResource(R.string.modules_third_party))
                 append(' ')
-                withStyle(SpanStyle(color = Color.White, fontWeight = FontWeight.Bold)) { append(docs) }
+                withStyle(SpanStyle(color = LabColors.Primary, fontWeight = FontWeight.Bold)) { append(docs) }
             },
             fontFamily = InterFontFamily, fontSize = 12.5.sp, lineHeight = 16.sp, letterSpacing = (-0.2).sp,
             color = LabColors.Secondary,

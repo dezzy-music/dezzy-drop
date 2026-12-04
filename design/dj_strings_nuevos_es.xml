@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Spanish versions of the new DJ strings. Not placed in values-es/ on purpose: translation folders are off limits, move these in when approved. -->
+<resources>
+    <string name="dj_dial_pick">Elige tú</string>
+    <string name="dj_dial_calm">Tranquilo</string>
+    <string name="dj_dial_energy">Con energía</string>
+    <string name="dj_dial_study">Estudiar</string>
+    <string name="dj_dial_party">Fiesta</string>
+    <string name="dj_dial_cd">Disco de ánimos. Arrástralo o toca un ánimo para elegir.</string>
+    <string name="dj_dial_start">Empezar con %1$s</string>
+    <string name="dj_status_done_cd">Hecho: %1$s</string>
+</resources>

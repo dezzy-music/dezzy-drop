@@ -253,8 +253,12 @@ private fun TabPicture(slot: BarSlot, bar: SkinBar, active: ActiveBar, lit: () -
         if (off == null) {
             val screen = slot.screen
             if (screen != null) {
-                val unlitIcon = coil3.compose.rememberAsyncImagePainter(model = screen.iconIdInactive)
-                val litIcon = coil3.compose.rememberAsyncImagePainter(model = screen.iconIdActive)
+                val (unlitIcon, litIcon) = if (screen == Screens.Settings) {
+                    rememberAppTabPainters()
+                } else {
+                    coil3.compose.rememberAsyncImagePainter(model = screen.iconIdInactive) to
+                        coil3.compose.rememberAsyncImagePainter(model = screen.iconIdActive)
+                }
                 val icons: @Composable () -> Unit = {
                     Box(contentAlignment = Alignment.Center) {
                         Icon(unlitIcon, contentDescription = label, tint = unlit, modifier = Modifier.size(size).fading { 1f - lit() })

@@ -40,6 +40,7 @@ internal fun TransitionPicture(style: TransitionStyle, overlap: Float, active: B
     val time = rememberLabTime(held) { active }
     val level = remember { LevelFollower() }
     val tools = remember { PictureTools() }
+    val ink = com.mochyy.mochymusic.ui.screens.audiolab.LabColors.Primary
 
     Canvas(Modifier.fillMaxSize().trackOnScreen(onScreen)) {
         level.update(0.016f)
@@ -60,9 +61,9 @@ internal fun TransitionPicture(style: TransitionStyle, overlap: Float, active: B
         val sweep = left + ((time.value * 0.16f) % 1f * 1.3f - 0.15f) * wide
         val breath = 0.94f + 0.1f * level.level * on
 
-        drawWaveBars(shape, sweep, glow = on, breath = breath)
-        if (style == TransitionStyle.CrossMix) drawKnot(tools, shape, time.value, on, level.punch)
-        drawCrossLines(tools, shape, alpha = 0.5f + 0.3f * on)
+        drawWaveBars(shape, sweep, glow = on, breath = breath, ink = ink)
+        if (style == TransitionStyle.CrossMix) drawKnot(tools, shape, time.value, on, level.punch, ink = ink)
+        drawCrossLines(tools, shape, alpha = 0.5f + 0.3f * on, ink = ink)
     }
 }
 
@@ -113,14 +114,14 @@ private class PictureTools {
         strandHaze = Stroke(6f * density, cap = StrokeCap.Round)
     }
 
-    fun glowAt(center: Offset, radius: Float): Brush {
+    fun glowAt(center: Offset, radius: Float, ink: Color): Brush {
         val cached = glow
         if (cached != null && center == glowCenter && radius == glowRadius) return cached
         glowCenter = center
         glowRadius = radius
         return Brush.radialGradient(
-            0f to Color.White,
-            0.45f to Color.White.copy(alpha = 0.35f),
+            0f to ink,
+            0.45f to ink.copy(alpha = 0.35f),
             1f to Color.Transparent,
             center = center,
             radius = radius,
@@ -129,7 +130,7 @@ private class PictureTools {
 }
 
 // the two songs as rounded bars filling the bow tie, dimmer and shorter as each one fades
-private fun DrawScope.drawWaveBars(shape: Shape, sweep: Float, glow: Float, breath: Float) {
+private fun DrawScope.drawWaveBars(shape: Shape, sweep: Float, glow: Float, breath: Float, ink: Color) {
     val step = 4.5.dp.toPx()
     val barWidth = 1.8.dp.toPx()
     val wide = shape.right - shape.left
@@ -147,17 +148,17 @@ private fun DrawScope.drawWaveBars(shape: Shape, sweep: Float, glow: Float, brea
         val edge = smoothStep((u / 0.08f).coerceIn(0f, 1f)) * smoothStep(((1f - u) / 0.08f).coerceIn(0f, 1f))
         val reach = max(shape.half * open * loud * (breath + 0.14f * near), tiny)
         val alpha = ((0.22f + 0.5f * open) * edge + 0.35f * near).coerceAtMost(1f)
-        drawLine(Color.White.copy(alpha = alpha), Offset(x, shape.cy - reach), Offset(x, shape.cy + reach), barWidth, StrokeCap.Round)
+        drawLine(ink.copy(alpha = alpha), Offset(x, shape.cy - reach), Offset(x, shape.cy + reach), barWidth, StrokeCap.Round)
     }
 }
 
 // the volume as two smooth lines crossing in the middle, with a faint haze under each so they read soft
-private fun DrawScope.drawCrossLines(tools: PictureTools, shape: Shape, alpha: Float) {
-    drawCrossLine(tools, tools.upper, shape, sign = 1f, alpha = alpha)
-    drawCrossLine(tools, tools.lower, shape, sign = -1f, alpha = alpha)
+private fun DrawScope.drawCrossLines(tools: PictureTools, shape: Shape, alpha: Float, ink: Color) {
+    drawCrossLine(tools, tools.upper, shape, sign = 1f, alpha = alpha, ink = ink)
+    drawCrossLine(tools, tools.lower, shape, sign = -1f, alpha = alpha, ink = ink)
 }
 
-private fun DrawScope.drawCrossLine(tools: PictureTools, path: Path, shape: Shape, sign: Float, alpha: Float) {
+private fun DrawScope.drawCrossLine(tools: PictureTools, path: Path, shape: Shape, sign: Float, alpha: Float, ink: Color) {
     val step = 1.5.dp.toPx()
     path.reset()
     var x = shape.left
@@ -166,16 +167,16 @@ private fun DrawScope.drawCrossLine(tools: PictureTools, path: Path, shape: Shap
         x = min(x + step, shape.right)
         path.lineTo(x, shape.cy - sign * shape.half * shape.opening(x))
     }
-    drawPath(path, Color.White.copy(alpha = alpha * 0.1f), style = tools.haze)
-    drawPath(path, Color.White.copy(alpha = alpha), style = tools.line)
+    drawPath(path, ink.copy(alpha = alpha * 0.1f), style = tools.haze)
+    drawPath(path, ink.copy(alpha = alpha), style = tools.line)
 }
 
 // crossmix: a soft light where the songs meet, breathing with the beat, and three strands weaving through it
-private fun DrawScope.drawKnot(tools: PictureTools, shape: Shape, time: Float, on: Float, punch: Float) {
+private fun DrawScope.drawKnot(tools: PictureTools, shape: Shape, time: Float, on: Float, punch: Float, ink: Color) {
     val center = Offset(shape.mid, shape.cy)
     val radius = max(shape.fade * 0.5f, size.height * 0.45f)
     val light = 0.07f + 0.08f * on + 0.16f * punch * on
-    drawCircle(tools.glowAt(center, radius), radius, center, alpha = light)
+    drawCircle(tools.glowAt(center, radius, ink), radius, center, alpha = light)
 
     val reach = shape.fade * 0.55f + 8.dp.toPx()
     val step = 1.5.dp.toPx()
@@ -190,8 +191,8 @@ private fun DrawScope.drawKnot(tools: PictureTools, shape: Shape, time: Float, o
             val bell = square(1f - d * d)
             path.lineTo(x, shape.cy + shape.half * 0.5f * bell * sin(d * 7.5f + phase))
         }
-        drawPath(path, Color.White.copy(alpha = 0.05f + 0.04f * on), style = tools.strandHaze)
-        drawPath(path, Color.White.copy(alpha = 0.14f + 0.16f * on), style = tools.strand)
+        drawPath(path, ink.copy(alpha = 0.05f + 0.04f * on), style = tools.strandHaze)
+        drawPath(path, ink.copy(alpha = 0.14f + 0.16f * on), style = tools.strand)
     }
 }
 

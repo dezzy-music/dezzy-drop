@@ -96,16 +96,18 @@ import kotlinx.coroutines.flow.first
 import com.mochyy.mochymusic.ui.component.RemoteFocus
 
 object LabColors {
-    val Card = Color(0xFF1C1C1E)
-    val Stage = Color(0xFF0E0E10)
-    val StageLine = Color(0xFF2E2E32)
-    val Row = Color(0xFF26262A)
-    val RowSelected = Color(0xFF34343A)
-    val Chip = Color(0xFF232327)
-    val Primary = Color.White
-    val Secondary = Color(0xFF9A9AA0)
-    val Faint = Color(0xFF5C5C63)
-    val Ink = Color(0xFF8A8A92)
+    val Page: Color get() = com.mochyy.mochymusic.ui.theme.AppThemeState.palette.page
+    val Card: Color get() = com.mochyy.mochymusic.ui.theme.AppThemeState.palette.card
+    val CardBorder: Color get() = com.mochyy.mochymusic.ui.theme.AppThemeState.palette.cardBorderColor
+    val Stage: Color get() = com.mochyy.mochymusic.ui.theme.AppThemeState.palette.stage
+    val StageLine: Color get() = com.mochyy.mochymusic.ui.theme.AppThemeState.palette.stageLine
+    val Row: Color get() = com.mochyy.mochymusic.ui.theme.AppThemeState.palette.row
+    val RowSelected: Color get() = com.mochyy.mochymusic.ui.theme.AppThemeState.palette.rowSelected
+    val Chip: Color get() = com.mochyy.mochymusic.ui.theme.AppThemeState.palette.chip
+    val Primary: Color get() = com.mochyy.mochymusic.ui.theme.AppThemeState.palette.primary
+    val Secondary: Color get() = com.mochyy.mochymusic.ui.theme.AppThemeState.palette.secondary
+    val Faint: Color get() = com.mochyy.mochymusic.ui.theme.AppThemeState.palette.faint
+    val Ink: Color get() = com.mochyy.mochymusic.ui.theme.AppThemeState.palette.ink
 
     /** the equalizer's node colours, soft enough to sit on mochy's greys and apart enough to tell */
     val Nodes = listOf(
@@ -128,6 +130,10 @@ fun LabCard(
             .fillMaxWidth()
             .clip(RoundedCornerShape(26.dp))
             .background(LabColors.Card)
+            .then(
+                if (LabColors.CardBorder.alpha > 0f) Modifier.border(1.dp, LabColors.CardBorder, RoundedCornerShape(26.dp))
+                else Modifier
+            )
             .padding(padding),
         content = content,
     )
@@ -204,7 +210,7 @@ fun LabToggleRow(
             .clip(RoundedCornerShape(16.dp))
             .drawBehind {
                 if (highlightAlpha > 0.01f) {
-                    drawRect(color = Color.White.copy(alpha = 0.16f * highlightAlpha))
+                    drawRect(color = LabColors.Primary.copy(alpha = 0.16f * highlightAlpha))
                 }
             }
             .clickable(enabled = enabled) { onCheckedChange(!checked) }
@@ -212,7 +218,8 @@ fun LabToggleRow(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         if (leadingDot) {
-            val dot = animateColorAsState(if (checked) Color.White else Color(0xFFD9D9DE), tween(200), label = "dot")
+            val palette = com.mochyy.mochymusic.ui.theme.AppThemeState.palette
+            val dot = animateColorAsState(if (checked) palette.pillActiveBg else palette.divider, tween(200), label = "dot")
             Box(
                 Modifier
                     .size(20.dp)
@@ -341,13 +348,13 @@ fun LabTextAction(text: String, iconRes: Int? = null, enabled: Boolean = true, b
             val turn = if (busy) rememberInfiniteTransition(label = "busy")
                 .animateFloat(0f, 360f, infiniteRepeatable(tween(800, easing = LinearEasing)), label = "turn") else null
             Icon(
-                painterResource(iconRes), null, tint = if (enabled) Color.White else LabColors.Faint,
+                painterResource(iconRes), null, tint = if (enabled) LabColors.Primary else LabColors.Faint,
                 modifier = Modifier.size(16.dp).graphicsLayer { rotationZ = turn?.value ?: 0f },
             )
             Spacer(Modifier.width(6.dp))
         }
         Text(text, fontFamily = InterFontFamily, fontWeight = FontWeight.SemiBold, fontSize = 14.sp,
-            color = if (enabled) Color.White else LabColors.Faint)
+            color = if (enabled) LabColors.Primary else LabColors.Faint)
     }
 }
 
@@ -380,8 +387,9 @@ fun LabChips(
 
 @Composable
 private fun LabChipPill(chip: LabChip, selected: Boolean, onSelect: (String) -> Unit, onLongPress: ((String) -> Unit)?) {
-    val bg by animateColorAsState(if (selected) Color.White else LabColors.Chip, tween(180), label = "chipBg")
-    val fg by animateColorAsState(if (selected) Color.Black else Color.White, tween(180), label = "chipFg")
+    val palette = com.mochyy.mochymusic.ui.theme.AppThemeState.palette
+    val bg by animateColorAsState(if (selected) palette.pillActiveBg else LabColors.Chip, tween(180), label = "chipBg")
+    val fg by animateColorAsState(if (selected) palette.pillActiveText else LabColors.Primary, tween(180), label = "chipFg")
     val interaction = remember { MutableInteractionSource() }
     Row(
         modifier = Modifier
@@ -422,6 +430,7 @@ fun LabSegmented(
     modifier: Modifier = Modifier,
     height: Dp = 48.dp,
 ) {
+    val palette = com.mochyy.mochymusic.ui.theme.AppThemeState.palette
     BoxWithConstraints(
         modifier = modifier
             .fillMaxWidth()
@@ -439,11 +448,11 @@ fun LabSegmented(
                 .width(segment)
                 .fillMaxHeight()
                 .clip(RoundedCornerShape(height / 2))
-                .background(Color.White)
+                .background(palette.pillActiveBg)
         )
         Row(Modifier.fillMaxWidth().fillMaxHeight()) {
             options.forEachIndexed { index, label ->
-                val color by animateColorAsState(if (index == selectedIndex) Color.Black else Color.White, tween(160), label = "segText")
+                val color by animateColorAsState(if (index == selectedIndex) palette.pillActiveText else LabColors.Primary, tween(160), label = "segText")
                 Box(
                     modifier = Modifier
                         .weight(1f)
@@ -620,7 +629,7 @@ fun LabSelect(
             Icon(
                 painter = painterResource(com.mochyy.mochymusic.R.drawable.expand_more),
                 contentDescription = contentDescription,
-                tint = if (open) Color.White else LabColors.Secondary,
+                tint = if (open) LabColors.Primary else LabColors.Secondary,
                 modifier = Modifier.size(22.dp).graphicsLayer { rotationZ = chevron },
             )
         }
@@ -656,6 +665,7 @@ fun LabSelect(
 // one option in the open list: the picked one sits on a lighter row with a filled check at its end
 @Composable
 private fun LabSelectRow(label: String, picked: Boolean, onClick: () -> Unit) {
+    val palette = com.mochyy.mochymusic.ui.theme.AppThemeState.palette
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -677,8 +687,8 @@ private fun LabSelectRow(label: String, picked: Boolean, onClick: () -> Unit) {
             modifier = Modifier.weight(1f),
         )
         if (picked) {
-            Box(Modifier.size(20.dp).clip(CircleShape).background(Color.White), contentAlignment = Alignment.Center) {
-                Icon(painterResource(com.mochyy.mochymusic.R.drawable.check), contentDescription = null, tint = Color.Black, modifier = Modifier.size(14.dp))
+            Box(Modifier.size(20.dp).clip(CircleShape).background(palette.pillActiveBg), contentAlignment = Alignment.Center) {
+                Icon(painterResource(com.mochyy.mochymusic.R.drawable.check), contentDescription = null, tint = palette.pillActiveText, modifier = Modifier.size(14.dp))
             }
         }
     }
@@ -687,6 +697,6 @@ private fun LabSelectRow(label: String, picked: Boolean, onClick: () -> Unit) {
 private const val LabSelectUnrollMs = 240
 private val LabSelectRowHeight = 44.dp
 private val LabSelectShape = RoundedCornerShape(16.dp)
-private val LabSelectColor = Color(0xFF141416)
-private val LabSelectEdge = Color(0xFF2A2A2F)
-private val LabSelectEdgeOpen = Color(0xFF3C3C42)
+private val LabSelectColor: Color get() = com.mochyy.mochymusic.ui.theme.AppThemeState.palette.card
+private val LabSelectEdge: Color get() = com.mochyy.mochymusic.ui.theme.AppThemeState.palette.divider
+private val LabSelectEdgeOpen: Color get() = com.mochyy.mochymusic.ui.theme.AppThemeState.palette.faint

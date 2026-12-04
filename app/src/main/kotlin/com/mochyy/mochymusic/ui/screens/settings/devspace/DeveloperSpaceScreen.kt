@@ -100,7 +100,8 @@ fun DeveloperSpaceScreen(navController: NavController, initialPage: Int = 0) {
     val glassState = remember { GlassState() }
     val ready = stats != null || !loading
 
-    Box(Modifier.fillMaxSize().background(Color.Black)) {
+    val palette = com.mochyy.mochymusic.ui.theme.AppThemeState.palette
+    Box(Modifier.fillMaxSize().background(palette.page)) {
         // glassRoot wraps the content only, the glass bar is a sibling or it crashes (see docs/notes/settings.md)
         Box(
             Modifier
@@ -142,7 +143,7 @@ fun DeveloperSpaceScreen(navController: NavController, initialPage: Int = 0) {
                 ProgressiveGlassBackground(
                     state = glassState,
                     maxBlurRadius = { 50f * barP },
-                    foundationColor = Color.Black.copy(alpha = 0.5f),
+                    foundationColor = palette.page.copy(alpha = 0.5f),
                     direction = BlurDirection.BottomToTop,
                     steps = 3,
                     modifier = Modifier.fillMaxSize(),
@@ -154,9 +155,9 @@ fun DeveloperSpaceScreen(navController: NavController, initialPage: Int = 0) {
                     .fillMaxSize()
                     .background(
                         if (progressiveBar) {
-                            Brush.verticalGradient(listOf(Color.Black, Color.Black.copy(alpha = 0.7f), Color.Transparent))
+                            Brush.verticalGradient(listOf(palette.page, palette.page.copy(alpha = 0.7f), Color.Transparent))
                         } else {
-                            androidx.compose.ui.graphics.SolidColor(Color.Black.copy(alpha = com.mochyy.mochymusic.ui.component.FlatBarScrimAlpha))
+                            androidx.compose.ui.graphics.SolidColor(palette.page.copy(alpha = com.mochyy.mochymusic.ui.component.FlatBarScrimAlpha))
                         },
                     ),
             )
@@ -201,6 +202,6 @@ private fun BackButton(onClick: () -> Unit) {
             .background(DevBarButtonFill)
             .clickable(interactionSource = interaction, indication = RemoteFocus, onClick = onClick),
     ) {
-        Icon(painterResource(R.drawable.chevron_leftpx), contentDescription = stringResource(R.string.back_content_desc), tint = Color.White, modifier = Modifier.size(20.dp))
+        Icon(painterResource(R.drawable.chevron_leftpx), contentDescription = stringResource(R.string.back_content_desc), tint = com.mochyy.mochymusic.ui.theme.AppThemeState.palette.primary, modifier = Modifier.size(20.dp))
     }
 }

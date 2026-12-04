@@ -52,6 +52,7 @@ import com.mochyy.mochymusic.core.updater.InstagramUrl
 import com.mochyy.mochymusic.core.updater.ThreadsUrl
 import com.mochyy.mochymusic.ui.component.LocalZoomOutOverlayState
 import com.mochyy.mochymusic.ui.component.pressBounce
+import com.mochyy.mochymusic.ui.screens.donate.PayPalUrl
 import com.mochyy.mochymusic.ui.screens.donate.showDonateSheet
 import com.mochyy.mochymusic.ui.utils.SoftBlurTransformation
 import com.mochyy.mochymusic.ui.component.RemoteFocus
@@ -66,9 +67,22 @@ internal data class DevPerson(
     /** the main dev takes donations, the donate section only shows for them */
     val takesDonations: Boolean = false,
     val socials: List<DevSocial> = emptyList(),
+    /** donate links shown directly (instead of the Mochy donate sheet) for people who don't take donations through it */
+    val donations: List<DevSocial> = emptyList(),
 )
 
 internal val DevPeople = listOf(
+    DevPerson(
+        name = "Jhonny Hernández",
+        bio = "Author and lead developer of Dezzy",
+        avatar = R.drawable.dezzy_author,
+        socials = listOf(
+            DevSocial("GitHub", "https://github.com/dezzy-music"),
+            DevSocial("Instagram", "https://www.instagram.com/dezzy_9n9_/"),
+            DevSocial("Facebook", "https://www.facebook.com/share/18nog3EfkG/"),
+        ),
+        donations = listOf(DevSocial("PayPal", PayPalUrl)),
+    ),
     DevPerson(
         name = "idkroo",
         bio = "ui ux guy here uhh idk what to write here, pls star the repo",
@@ -140,8 +154,16 @@ internal fun DevProfilePage(
                 Rule()
             }
 
-            if (person.takesDonations || person.socials.isNotEmpty()) {
+            if (person.takesDonations || person.donations.isNotEmpty() || person.socials.isNotEmpty()) {
                 Column(Modifier.rise(2).padding(top = 22.dp)) {
+                    if (!person.takesDonations && person.donations.isNotEmpty()) {
+                        val context = LocalContext.current
+                        SectionTitle("Donate")
+                        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                            person.donations.forEach { d -> DevLinkRow(d.label) { context.openDevUrl(d.url) } }
+                        }
+                        Spacer(Modifier.height(14.dp))
+                    }
                     if (person.takesDonations) {
                         val popup = LocalZoomOutOverlayState.current
                         SectionTitle("Donate")

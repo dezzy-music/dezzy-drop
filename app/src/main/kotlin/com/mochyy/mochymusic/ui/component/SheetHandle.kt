@@ -47,7 +47,7 @@ private val ArrowDepth = 10.dp
 // tall enough for the arrow's point and caps, so nothing of it is cut when the box is clipped
 private val GrabberHeight = 16.dp
 
-private val GrabberColor = Color.White.copy(alpha = 0.7f)
+private val GrabberColor: Color get() = com.mochyy.mochymusic.ui.theme.AppThemeState.palette.secondary.copy(alpha = 0.55f)
 
 // the same bend the player's handle does, a quick spring with no wobble
 private val BendSpring = spring<Float>(dampingRatio = 0.82f, stiffness = 420f)

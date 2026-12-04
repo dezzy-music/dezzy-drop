@@ -3,7 +3,6 @@
 package com.mochyy.mochymusic.ui.theme
 
 import android.graphics.Bitmap
-import android.os.Build
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.MaterialTheme
@@ -11,42 +10,191 @@ import androidx.compose.material3.ProvideTextStyle
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.Immutable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.Saver
 import androidx.compose.runtime.saveable.SaverScope
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.toArgb
-import androidx.compose.ui.platform.LocalContext
 import androidx.palette.graphics.Palette
-import com.materialkolor.PaletteStyle
-import com.materialkolor.dynamiccolor.ColorSpec
-import com.materialkolor.rememberDynamicColorScheme
 import com.materialkolor.score.Score
+import com.mochyy.mochymusic.constants.DarkModeKey
+import com.mochyy.mochymusic.ui.screens.DarkMode
+import com.mochyy.mochymusic.utils.rememberEnumPreference
 
 val DefaultThemeColor = Color(0xFF8E8E8E)
 
-/**
- * mochy renders dark-only.
- *
- * The light palette was never finished - large parts of the UI hardcode white text and dark
- * glass - so on a light-mode phone the app looked broken rather than light. Pinned here as one
- * switch instead of being decided independently at every call site.
- */
-const val ForceDarkTheme = true
+const val ForceDarkTheme = false
+
+@Immutable
+data class AppPalette(
+    val isDark: Boolean,
+    val pureBlack: Boolean,
+    val warmPaper: Boolean,
+    val cardBorder: Boolean,
+    val page: Color,
+    val card: Color,
+    val cardBorderColor: Color,
+    val row: Color,
+    val rowSelected: Color,
+    val stage: Color,
+    val stageLine: Color,
+    val chip: Color,
+    val field: Color,
+    val fieldFocused: Color,
+    val tile: Color,
+    val tileHigh: Color,
+    val divider: Color,
+    val menuSurface: Color,
+    val menuRowSurface: Color,
+    val primary: Color,
+    val secondary: Color,
+    val faint: Color,
+    val ink: Color,
+    val placeholder: Color,
+    val chromeGlass: Color,
+    val chromeOutline: Color,
+    val chromeHighlight: Color,
+    val pillActiveBg: Color,
+    val pillActiveText: Color,
+    val pillTrack: Color,
+    val accent: Color,
+) {
+    companion object {
+        val Dark = AppPalette(
+            isDark = true,
+            pureBlack = false,
+            warmPaper = false,
+            cardBorder = false,
+            page = Color.Black,
+            card = Color(0xFF1C1C1E),
+            cardBorderColor = Color.Transparent,
+            row = Color(0xFF26262A),
+            rowSelected = Color(0xFF34343A),
+            stage = Color(0xFF0E0E10),
+            stageLine = Color(0xFF2E2E32),
+            chip = Color(0xFF232327),
+            field = Color(0xFF141416),
+            fieldFocused = Color(0xFF1E1E21),
+            tile = Color(0xFF121214),
+            tileHigh = Color(0xFF1C1C1F),
+            divider = Color(0xFF232326),
+            menuSurface = Color(0xFF0B0B0C),
+            menuRowSurface = Color(0xFF161619),
+            primary = Color.White,
+            secondary = Color(0xFF9A9AA0),
+            faint = Color(0xFF5C5C63),
+            ink = Color(0xFF8A8A92),
+            placeholder = Color(0xFF77777D),
+            chromeGlass = Color(0xFF131313),
+            chromeOutline = Color.White.copy(alpha = 0.05f),
+            chromeHighlight = Color.White.copy(alpha = 0.10f),
+            pillActiveBg = Color.White,
+            pillActiveText = Color.Black,
+            pillTrack = Color(0xFF1C1C1E),
+            accent = Color(0xFFA78BFA),
+        )
+
+        fun create(
+            darkTheme: Boolean,
+            pureBlack: Boolean,
+            warmPaper: Boolean,
+            cardBorder: Boolean,
+        ): AppPalette {
+            if (darkTheme) {
+                return Dark.copy(
+                    pureBlack = pureBlack,
+                    card = if (pureBlack) Color(0xFF141416) else Dark.card,
+                    menuSurface = if (pureBlack) Color.Black else Dark.menuSurface,
+                    chromeGlass = if (pureBlack) Color.Black else Dark.chromeGlass,
+                )
+            }
+            val bg = if (warmPaper) Color(0xFFF6F5F2) else Color.White
+            val cardBg = if (warmPaper) Color.White else Color(0xFFF3F4F6)
+            val rowBg = if (warmPaper) Color(0xFFEFECE6) else Color(0xFFE7E9EE)
+            val rowSel = if (warmPaper) Color(0xFFE3DFD7) else Color(0xFFDADDE5)
+            val fieldBg = if (warmPaper) Color(0xFFEAE7E0) else Color(0xFFF0F1F4)
+            val fieldFocus = if (warmPaper) Color(0xFFE1DDD4) else Color(0xFFE5E7EC)
+            return AppPalette(
+                isDark = false,
+                pureBlack = false,
+                warmPaper = warmPaper,
+                cardBorder = cardBorder,
+                page = bg,
+                card = cardBg,
+                cardBorderColor = if (cardBorder) Color(0x170F0F14) else Color.Transparent,
+                row = rowBg,
+                rowSelected = rowSel,
+                stage = if (warmPaper) Color(0xFFECE9E2) else Color(0xFFECEEF2),
+                stageLine = if (warmPaper) Color(0xFFDAD6CC) else Color(0xFFD5D8E0),
+                chip = fieldBg,
+                field = fieldBg,
+                fieldFocused = fieldFocus,
+                tile = cardBg,
+                tileHigh = rowBg,
+                divider = if (warmPaper) Color(0xFFE2DFD7) else Color(0xFFE2E4EA),
+                menuSurface = bg,
+                menuRowSurface = cardBg,
+                primary = Color(0xFF111216),
+                secondary = Color(0xFF5D606B),
+                faint = Color(0xFF8E929E),
+                ink = Color(0xFF6B6E78),
+                placeholder = Color(0xFF7D808B),
+                chromeGlass = if (warmPaper) Color(0xFFF9F8F5) else Color(0xFFF7F8FA),
+                chromeOutline = Color.Black.copy(alpha = 0.08f),
+                chromeHighlight = Color.Black.copy(alpha = 0.07f),
+                pillActiveBg = Color(0xFF111216),
+                pillActiveText = Color.White,
+                pillTrack = if (warmPaper) Color(0xFFE3E1DB) else Color(0xFFE5E7EB),
+                accent = Color(0xFF7C3AED),
+            )
+        }
+    }
+}
+
+object AppThemeState {
+    var palette by mutableStateOf(AppPalette.Dark)
+        internal set
+}
+
+val LocalAppPalette = staticCompositionLocalOf { AppPalette.Dark }
+
+@Composable
+fun rememberUseDarkTheme(): Boolean {
+    val (darkMode) = rememberEnumPreference(DarkModeKey, defaultValue = DarkMode.AUTO)
+    val systemDark = isSystemInDarkTheme()
+    return when (darkMode) {
+        DarkMode.ON -> true
+        DarkMode.OFF -> false
+        DarkMode.AUTO -> systemDark
+    }
+}
 
 @Composable
 fun MochyTheme(
-    darkTheme: Boolean = ForceDarkTheme,
+    darkTheme: Boolean = isSystemInDarkTheme(),
     pureBlack: Boolean = false,
+    warmPaper: Boolean = true,
+    cardBorder: Boolean = true,
     content: @Composable () -> Unit,
 ) {
-    val context = LocalContext.current
+    val palette = remember(darkTheme, pureBlack, warmPaper, cardBorder) {
+        AppPalette.create(
+            darkTheme = darkTheme,
+            pureBlack = pureBlack,
+            warmPaper = warmPaper,
+            cardBorder = cardBorder,
+        )
+    }
+    AppThemeState.palette = palette
 
-    // Dynamic (Material You) colour is deliberately not used - the app ships its own palette.
-    // The branch is gone rather than dead-but-present: dynamic*ColorScheme is API 31.
-    val baseColorScheme = run {
-
+    val baseColorScheme = remember(darkTheme, palette) {
         if (darkTheme) {
             darkColorScheme(
                 primary = Color(0xFFE0E0E0),
@@ -57,31 +205,31 @@ fun MochyTheme(
                 onSecondary = Color.Black,
                 secondaryContainer = Color(0xFF2C2C2C),
                 onSecondaryContainer = Color.White,
-                background = Color.Black,
-                onBackground = Color.White,
-                surface = Color.Black,
-                onSurface = Color.White,
-                surfaceVariant = Color(0xFF1A1A1A),
-                onSurfaceVariant = Color.White,
-                surfaceTint = Color.Black
+                background = palette.page,
+                onBackground = palette.primary,
+                surface = palette.page,
+                onSurface = palette.primary,
+                surfaceVariant = palette.card,
+                onSurfaceVariant = palette.secondary,
+                surfaceTint = palette.page,
             )
         } else {
             lightColorScheme(
-                primary = Color.Black,
+                primary = palette.primary,
                 onPrimary = Color.White,
-                primaryContainer = Color(0xFFE0E0E0),
-                onPrimaryContainer = Color.Black,
-                secondary = Color(0xFF333333),
+                primaryContainer = palette.row,
+                onPrimaryContainer = palette.primary,
+                secondary = palette.secondary,
                 onSecondary = Color.White,
-                secondaryContainer = Color(0xFFCCCCCC),
-                onSecondaryContainer = Color.Black,
-                background = Color.White,
-                onBackground = Color.Black,
-                surface = Color.White,
-                onSurface = Color.Black,
-                surfaceVariant = Color(0xFFF0F0F0),
-                onSurfaceVariant = Color.Black,
-                surfaceTint = Color.White
+                secondaryContainer = palette.rowSelected,
+                onSecondaryContainer = palette.primary,
+                background = palette.page,
+                onBackground = palette.primary,
+                surface = palette.page,
+                onSurface = palette.primary,
+                surfaceVariant = palette.card,
+                onSurfaceVariant = palette.secondary,
+                surfaceTint = palette.page,
             )
         }
     }
@@ -96,14 +244,16 @@ fun MochyTheme(
 
     val resolvedFonts = AppFonts.resolvedFonts()
     val typography = remember(resolvedFonts) { appTypography(resolvedFonts) }
-    MaterialTheme(
-        colorScheme = colorScheme,
-        typography = typography,
-    ) {
-        ProvideTextStyle(
-            value = typography.bodyLarge,
-            content = content
-        )
+    CompositionLocalProvider(LocalAppPalette provides palette) {
+        MaterialTheme(
+            colorScheme = colorScheme,
+            typography = typography,
+        ) {
+            ProvideTextStyle(
+                value = typography.bodyLarge,
+                content = content,
+            )
+        }
     }
 }
 
@@ -136,7 +286,7 @@ fun Bitmap.extractGradientColors(): List<Color> {
 fun ColorScheme.pureBlack(apply: Boolean) =
     if (apply) copy(
         surface = Color.Black,
-        background = Color.Black
+        background = Color.Black,
     ) else this
 
 val ColorSaver = object : Saver<Color, Int> {

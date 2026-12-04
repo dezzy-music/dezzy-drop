@@ -17,6 +17,7 @@ import androidx.core.content.ContextCompat
 import com.mochyy.mochymusic.MainActivity
 import com.mochyy.mochymusic.R
 import com.mochyy.mochymusic.link.isTelevision
+import com.mochyy.mochymusic.utils.AppIcons
 import dagger.hilt.android.AndroidEntryPoint
 import timber.log.Timber
 import javax.inject.Inject
@@ -153,8 +154,7 @@ class PhoneLinkService : Service() {
             Intent(this, MainActivity::class.java).setAction(ActionOpenTvLink),
             android.app.PendingIntent.FLAG_IMMUTABLE or android.app.PendingIntent.FLAG_UPDATE_CURRENT,
         )
-        return NotificationCompat.Builder(this, ChannelId)
-            .setSmallIcon(R.drawable.mochy_notification)
+        val builder = NotificationCompat.Builder(this, ChannelId)
             .setContentTitle(title)
             .setContentText(text)
             .setContentIntent(open)
@@ -162,7 +162,7 @@ class PhoneLinkService : Service() {
             .setSilent(true)
             .setPriority(NotificationCompat.PRIORITY_MIN)
             .setCategory(NotificationCompat.CATEGORY_SERVICE)
-            .build()
+        return AppIcons.applySmallIcon(builder, this).build()
     }
 
     companion object {

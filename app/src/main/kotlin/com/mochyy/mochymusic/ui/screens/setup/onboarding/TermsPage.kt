@@ -55,7 +55,9 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.layout.ScaleFactor
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -81,6 +83,13 @@ private val TermsShape = RoundedCornerShape(topStart = 34.dp, topEnd = 34.dp)
 private val MascotWidth = 124.dp
 // both mascot pictures are 480 by 459
 private const val MascotAspect = 459f / 480f
+// Dezzy's full-body picture zoomed to the width of her head and shoulders; the box clips the rest
+private val DezzyHeadCrop = object : ContentScale {
+    override fun computeScaleFactor(srcSize: Size, dstSize: Size): ScaleFactor {
+        val s = dstSize.width / srcSize.width * 1.9f
+        return ScaleFactor(s, s)
+    }
+}
 // the card's bottom, where the tick and the button float over the words as they darken away
 private val FooterRoom = 150.dp
 // a slow start and a long soft landing, so she rises in without a bounce
@@ -107,7 +116,7 @@ internal fun TermsPage(
                 .padding(horizontal = side)
                 .padding(top = Onb.TopClearance + 4.dp),
         ) {
-            PoppingMascot(R.drawable.mochy_reading, entrance)
+            PoppingMascot(R.drawable.dezzy_girl_base, entrance, contentScale = DezzyHeadCrop, alignment = Alignment.TopCenter)
             Spacer(Modifier.height(8.dp))
             Text(
                 text = stringResource(R.string.terms_of_use_title),
@@ -172,6 +181,8 @@ internal fun PoppingMascot(
     entrance: () -> Float = { 1f },
     width: Dp = MascotWidth,
     modifier: Modifier = Modifier,
+    contentScale: ContentScale = ContentScale.Fit,
+    alignment: Alignment = Alignment.Center,
 ) {
     val pop = remember { Animatable(0f) }
     LaunchedEffect(Unit) {
@@ -181,7 +192,8 @@ internal fun PoppingMascot(
     Image(
         painter = rememberResourcePainter(picture),
         contentDescription = null,
-        contentScale = ContentScale.Fit,
+        contentScale = contentScale,
+        alignment = alignment,
         modifier = modifier
             .size(width, width * MascotAspect)
             .graphicsLayer {

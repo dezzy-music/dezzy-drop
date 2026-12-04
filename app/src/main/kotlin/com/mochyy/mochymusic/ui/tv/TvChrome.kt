@@ -59,7 +59,7 @@ import com.mochyy.mochymusic.playback.PlayerConnection
 @Composable
 internal fun TvLogo(modifier: Modifier = Modifier) {
     Icon(
-        painter = painterResource(R.drawable.ic_mochy_mark),
+        painter = com.mochyy.mochymusic.ui.component.rememberAppMarkPainter(),
         contentDescription = null,
         tint = Color.White,
         modifier = modifier.size(22.dp),
@@ -168,10 +168,10 @@ internal fun TvNowPlayingPill(
 
 // the places down the right edge; playlists live in the library
 internal enum class TvTab(val route: String, val icon: Any, val label: Int) {
-    Home(TvRoutes.Home, R.drawable.nav_mochy_outline, R.string.home),
+    Home(TvRoutes.Home, R.raw.home, R.string.home),
     Search(TvRoutes.Search, R.raw.search, R.string.search),
     Library(TvRoutes.Library, R.raw.lib, R.string.your_library),
-    Mochy(TvRoutes.Mochy, R.drawable.nav_mochy_outline, R.string.tv_mochy),
+    Mochy(TvRoutes.Mochy, R.drawable.nav_d_outline, R.string.tv_mochy),
 }
 
 @Composable
@@ -206,7 +206,11 @@ internal fun TvRail(selected: TvTab?, onSelect: (TvTab) -> Unit, focus: FocusReq
                 contentAlignment = Alignment.Center,
             ) {
                 Icon(
-                    painter = rememberAsyncImagePainter(tab.icon),
+                    painter = if (tab == TvTab.Mochy) {
+                        com.mochyy.mochymusic.ui.component.rememberAppMarkPainter()
+                    } else {
+                        rememberAsyncImagePainter(tab.icon)
+                    },
                     contentDescription = stringResource(tab.label),
                     tint = when {
                         focused -> Color.Black

@@ -168,7 +168,10 @@ class AgslTranspilerTest {
         val neighborR = (impulse[7 * w + 8] ushr 16) and 0xFF
         val symR = (impulse[7 * w + 6] ushr 16) and 0xFF
         val cornerR = (impulse[0] ushr 16) and 0xFF
-        assertTrue("center ($centerR) > neighbor ($neighborR)", centerR > neighborR)
+        // one pixel away the exact values are 2.97 and 2.89, the same whole number, so the fall-off is checked further out
+        val farR = (impulse[7 * w + 10] ushr 16) and 0xFF
+        assertTrue("center ($centerR) >= neighbor ($neighborR)", centerR >= neighborR)
+        assertTrue("center ($centerR) > three away ($farR)", centerR > farR)
         assertTrue("neighbor ($neighborR) > corner ($cornerR)", neighborR > cornerR)
         assertEquals("horizontal symmetry", neighborR, symR)
 

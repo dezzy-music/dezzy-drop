@@ -36,6 +36,8 @@ class ModuleCatalog @Inject constructor() {
     }
 
     suspend fun load(): Result<List<CatalogModule>> = withContext(Dispatchers.IO) {
+        // blank in this fork, which has no module list of its own yet
+        if (CatalogUrl.isBlank()) return@withContext Result.success(emptyList())
         runCatching {
             val text = client.newCall(Request.Builder().url(CatalogUrl).build()).execute().use { response ->
                 if (!response.isSuccessful) throw IOException("HTTP ${response.code}")
@@ -70,6 +72,6 @@ class ModuleCatalog @Inject constructor() {
     }
 
     private companion object {
-        const val CatalogUrl = "https://raw.githubusercontent.com/realidkroo/Mochy-Music/main/modules/catalog.json"
+        const val CatalogUrl = ""
     }
 }

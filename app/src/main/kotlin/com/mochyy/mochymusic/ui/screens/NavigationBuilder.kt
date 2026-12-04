@@ -273,7 +273,7 @@ fun NavGraphBuilder.navigationBuilder(
 
     coverSourceComposable(Screens.Search.route) {
         val pureBlackEnabled by rememberPreference(PureBlackKey, defaultValue = false)
-        val useDarkTheme = ForceDarkTheme
+        val useDarkTheme = com.mochyy.mochymusic.ui.theme.rememberUseDarkTheme()
         val pureBlack = remember(pureBlackEnabled, useDarkTheme) {
             pureBlackEnabled && useDarkTheme
         }
@@ -290,7 +290,7 @@ fun NavGraphBuilder.navigationBuilder(
         popEnterTransition = { libraryReturnFrom(initialState.destination.route) },
     ) {
         val pureBlackEnabled by rememberPreference(PureBlackKey, defaultValue = false)
-        val useDarkTheme = ForceDarkTheme
+        val useDarkTheme = com.mochyy.mochymusic.ui.theme.rememberUseDarkTheme()
         CompositionLocalProvider(LocalNavAnimatedContentScope provides this) {
             com.mochyy.mochymusic.ui.screens.library.LibraryHomeScreen(
                 navController = navController,
@@ -536,6 +536,225 @@ fun NavGraphBuilder.navigationBuilder(
 
     composable("audio_lab") {
         com.mochyy.mochymusic.ui.screens.audiolab.AudioLabScreen(navController = navController)
+    }
+
+    composable("dj") {
+        com.mochyy.mochymusic.ui.screens.dj.DjScreen(navController = navController)
+    }
+
+    composable("dj_settings") {
+        com.mochyy.mochymusic.ui.screens.dj.DjSettingsScreen(navController = navController)
+    }
+
+    composable("listen_together") {
+        com.mochyy.mochymusic.ui.screens.listentogether.ListenTogetherEntryScreen(navController = navController)
+    }
+
+    composable("listen_together/create") {
+        com.mochyy.mochymusic.ui.screens.listentogether.ListenTogetherCreateScreen(navController = navController)
+    }
+
+    composable("listen_together/room") {
+        com.mochyy.mochymusic.ui.screens.listentogether.ListenTogetherRoomScreen(navController = navController)
+    }
+
+    composable("listen_together/chat") {
+        com.mochyy.mochymusic.ui.screens.listentogether.ListenTogetherChatScreen(navController = navController)
+    }
+
+    composable("listen_together/people") {
+        com.mochyy.mochymusic.ui.screens.listentogether.ListenTogetherPeopleScreen(navController = navController)
+    }
+
+    composable("listen_together/proposals") {
+        com.mochyy.mochymusic.ui.screens.listentogether.ListenTogetherProposalsScreen(navController = navController)
+    }
+
+    // Clips: short music videos from Loops ("Para ti"); create and Loops sign-in are their own pages
+    composable("clips") {
+        com.mochyy.mochymusic.ui.screens.clips.ClipsScreen(navController = navController)
+    }
+
+    composable("clips/create") {
+        com.mochyy.mochymusic.ui.screens.clips.ClipsCreateScreen(navController = navController)
+    }
+
+    composable("clips/loops-login") {
+        com.mochyy.mochymusic.ui.screens.clips.LoopsLoginScreen(navController = navController)
+    }
+
+    composable("social/welcome") {
+        com.mochyy.mochymusic.ui.screens.social.SocialWelcomeScreen(navController = navController)
+    }
+
+    composable("social/key") {
+        com.mochyy.mochymusic.ui.screens.social.SocialKeyScreen(navController = navController)
+    }
+
+    composable("social/restore") {
+        com.mochyy.mochymusic.ui.screens.social.SocialRestoreScreen(navController = navController)
+    }
+
+    composable("social/me") {
+        com.mochyy.mochymusic.ui.screens.social.SocialProfileScreen(navController = navController)
+    }
+
+    composable("social/edit") {
+        com.mochyy.mochymusic.ui.screens.social.SocialEditScreen(navController = navController)
+    }
+
+    composable("social/user/{pubkey}") {
+        com.mochyy.mochymusic.ui.screens.social.SocialProfileScreen(navController = navController)
+    }
+
+    composable("social/card") {
+        com.mochyy.mochymusic.ui.screens.social.SocialCardScreen(navController = navController)
+    }
+
+    composable("social/card/{pubkey}") {
+        com.mochyy.mochymusic.ui.screens.social.SocialCardScreen(navController = navController)
+    }
+
+    composable("social/scan") {
+        com.mochyy.mochymusic.ui.screens.social.SocialScanScreen(navController = navController)
+    }
+
+    composable("social/friends") {
+        com.mochyy.mochymusic.ui.screens.social.SocialFriendsScreen(navController = navController)
+    }
+
+    composable("social/add") {
+        com.mochyy.mochymusic.ui.screens.social.SocialAddScreen(navController = navController)
+    }
+
+    composable("social/requests") {
+        com.mochyy.mochymusic.ui.screens.social.SocialRequestsScreen(navController = navController)
+    }
+
+    composable("social/chats") {
+        com.mochyy.mochymusic.ui.screens.social.SocialChatsScreen(navController = navController)
+    }
+
+    composable("social/chat/{pubkey}") {
+        com.mochyy.mochymusic.ui.screens.social.SocialChatScreen(navController = navController)
+    }
+
+    composable("social/group/new") {
+        com.mochyy.mochymusic.ui.screens.social.SocialNewGroupScreen(navController = navController)
+    }
+
+    // the chat of a group: the same screen as a chat with one person, which shows the group parts when the id is a group
+    composable("social/group/{id}") {
+        com.mochyy.mochymusic.ui.screens.social.SocialChatScreen(navController = navController)
+    }
+
+    composable("social/settings/calls") {
+        com.mochyy.mochymusic.ui.screens.calls.CallSettingsScreen(navController = navController)
+    }
+
+    // a voice call: "new" with ?peer= starts one, an id opens the ringing or running one
+    composable(
+        route = "call/{id}?answer={answer}&peer={peer}&video={video}",
+        arguments = listOf(
+            navArgument("id") { type = NavType.StringType },
+            navArgument("answer") { type = NavType.BoolType; defaultValue = false },
+            navArgument("video") { type = NavType.BoolType; defaultValue = false },
+            navArgument("peer") { type = NavType.StringType; nullable = true; defaultValue = null },
+        ),
+    ) {
+        com.mochyy.mochymusic.ui.screens.calls.CallScreen(navController = navController)
+    }
+
+    composable("social/settings") {
+        com.mochyy.mochymusic.ui.screens.social.SocialSettingsScreen(navController = navController)
+    }
+
+    composable("social/privacy") {
+        com.mochyy.mochymusic.ui.screens.social.SocialPrivacyScreen(navController = navController)
+    }
+
+    composable("social/notifications") {
+        com.mochyy.mochymusic.ui.screens.social.SocialNotificationsScreen(navController = navController)
+    }
+
+    composable("social/feed") {
+        com.mochyy.mochymusic.ui.screens.social.SocialFeedScreen(navController = navController)
+    }
+
+    composable("social/post/{id}") {
+        com.mochyy.mochymusic.ui.screens.social.SocialPostScreen(navController = navController)
+    }
+
+    composable(
+        route = "social/compose?song={song}",
+        arguments = listOf(navArgument("song") { type = NavType.BoolType; defaultValue = false }),
+    ) {
+        com.mochyy.mochymusic.ui.screens.social.SocialComposeScreen(navController = navController)
+    }
+
+    composable("social/activity") {
+        com.mochyy.mochymusic.ui.screens.social.SocialActivityScreen(navController = navController)
+    }
+
+    composable("social/nearby") {
+        com.mochyy.mochymusic.ui.screens.social.SocialNearbyScreen(navController = navController)
+    }
+
+    composable("social/map") {
+        com.mochyy.mochymusic.ui.screens.social.SocialMapScreen(navController = navController)
+    }
+
+    composable("social/report/{pubkey}") {
+        com.mochyy.mochymusic.ui.screens.social.SocialReportScreen(navController = navController)
+    }
+
+    composable("social/blocked") {
+        com.mochyy.mochymusic.ui.screens.social.SocialPeopleListScreen(navController = navController, blocked = true)
+    }
+
+    composable("social/muted") {
+        com.mochyy.mochymusic.ui.screens.social.SocialPeopleListScreen(navController = navController, blocked = false)
+    }
+
+    composable("connect") {
+        com.mochyy.mochymusic.ui.screens.connect.ConnectRadarScreen(navController = navController)
+    }
+
+    composable("connect/device/{id}") { entry ->
+        com.mochyy.mochymusic.ui.screens.connect.ConnectDeviceScreen(
+            navController = navController,
+            deviceId = entry.arguments?.getString("id").orEmpty(),
+        )
+    }
+
+    composable("connect/session") {
+        com.mochyy.mochymusic.ui.screens.connect.ConnectSessionScreen(navController = navController)
+    }
+
+    composable("connect/link") { entry ->
+        com.mochyy.mochymusic.ui.screens.connect.ConnectLinkScreen(navController = navController, entry = entry)
+    }
+
+    composable("connect/scan") {
+        com.mochyy.mochymusic.ui.screens.connect.ConnectScanScreen(
+            navController = navController,
+            title = androidx.compose.ui.res.stringResource(com.mochyy.mochymusic.R.string.connect_scan_computer),
+        )
+    }
+
+    composable("recognize") {
+        com.mochyy.mochymusic.ui.screens.recognize.RecognizeScreen(navController = navController)
+    }
+
+    composable("recognize/result/{id}") { entry ->
+        com.mochyy.mochymusic.ui.screens.recognize.RecognizeResultScreen(
+            navController = navController,
+            id = entry.arguments?.getString("id")?.toLongOrNull() ?: -1L,
+        )
+    }
+
+    composable("recognize/history") {
+        com.mochyy.mochymusic.ui.screens.recognize.RecognizeHistoryScreen(navController = navController)
     }
 
     composable("audio_fx") {
@@ -861,7 +1080,7 @@ fun NavGraphBuilder.navigationBuilder(
         ),
     ) {
         val pureBlackEnabled by rememberPreference(PureBlackKey, defaultValue = false)
-        val useDarkTheme = ForceDarkTheme
+        val useDarkTheme = com.mochyy.mochymusic.ui.theme.rememberUseDarkTheme()
         GenreScreen(
             navController = navController,
             pureBlack = remember(pureBlackEnabled, useDarkTheme) {

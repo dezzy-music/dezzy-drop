@@ -84,6 +84,7 @@ import com.mochyy.mochymusic.ui.component.bleedHorizontally
 import com.mochyy.mochymusic.ui.component.pressBounce
 import com.mochyy.mochymusic.ui.player.menu.MenuRowSurface
 import com.mochyy.mochymusic.ui.theme.AppFonts
+import com.mochyy.mochymusic.ui.theme.AppThemeState
 import com.mochyy.mochymusic.ui.theme.FollowGlobalFontId
 import com.mochyy.mochymusic.ui.theme.FontCapabilities
 import com.mochyy.mochymusic.ui.theme.FontOption
@@ -97,50 +98,54 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withContext
 
 private val RoleCardShape = RoundedCornerShape(20.dp)
-private val RoleCardBorder = Color.White.copy(alpha = 0.05f)
+private val RoleCardBorder: Color get() = AppThemeState.palette.divider
 private val DropdownShape = RoundedCornerShape(10.dp)
-private val DropdownFill = Color(0xFF232327)
-private val DropdownBorder = Color.White.copy(alpha = 0.07f)
+private val DropdownFill: Color get() = AppThemeState.palette.field
+private val DropdownBorder: Color get() = AppThemeState.palette.divider
 private val StyleChipShape = RoundedCornerShape(8.dp)
-private val StyleChipActiveFill = Color(0xFFE6E6E8)
-private val StyleChipActiveInk = Color(0xFF0B0B0C)
-private val StyleChipIdleFill = Color(0xFF232327)
-private val StyleChipIdleInk = Color.White.copy(alpha = 0.72f)
-private val ResetCircleActive = Color(0xFFD9D9D9)
-private val ResetCircleIdle = Color.White.copy(alpha = 0.16f)
-private val PlaceholderCoverFill = Color(0xFFD9D9D9)
+private val StyleChipActiveFill: Color get() = AppThemeState.palette.pillActiveBg
+private val StyleChipActiveInk: Color get() = AppThemeState.palette.pillActiveText
+private val StyleChipIdleFill: Color get() = AppThemeState.palette.field
+private val StyleChipIdleInk: Color get() = AppThemeState.palette.secondary
+private val ResetCircleActive: Color get() = AppThemeState.palette.pillActiveBg
+private val ResetCircleIdle: Color get() = AppThemeState.palette.divider
+private val PlaceholderCoverFill: Color get() = AppThemeState.palette.tile
 
-private val PreviewHeadingBase = TextStyle(
-    fontWeight = FontWeight.Bold,
-    fontSize = 32.sp,
-    lineHeight = 36.sp,
-    letterSpacing = (-0.04).em,
-    color = Color.White,
-)
+private val PreviewHeadingBase: TextStyle
+    get() = TextStyle(
+        fontWeight = FontWeight.Bold,
+        fontSize = 32.sp,
+        lineHeight = 36.sp,
+        letterSpacing = (-0.04).em,
+        color = AppThemeState.palette.primary,
+    )
 
-private val PreviewSubheadingBase = TextStyle(
-    fontWeight = FontWeight.Bold,
-    fontSize = 19.sp,
-    lineHeight = 23.sp,
-    letterSpacing = (-0.03).em,
-    color = Color.White.copy(alpha = 0.78f),
-)
+private val PreviewSubheadingBase: TextStyle
+    get() = TextStyle(
+        fontWeight = FontWeight.Bold,
+        fontSize = 19.sp,
+        lineHeight = 23.sp,
+        letterSpacing = (-0.03).em,
+        color = AppThemeState.palette.secondary,
+    )
 
-private val PreviewTrackTitleBase = TextStyle(
-    fontWeight = FontWeight.SemiBold,
-    fontSize = 13.sp,
-    lineHeight = 16.sp,
-    letterSpacing = (-0.02).em,
-    color = Color.White,
-)
+private val PreviewTrackTitleBase: TextStyle
+    get() = TextStyle(
+        fontWeight = FontWeight.SemiBold,
+        fontSize = 13.sp,
+        lineHeight = 16.sp,
+        letterSpacing = (-0.02).em,
+        color = AppThemeState.palette.primary,
+    )
 
-private val PreviewTrackArtistBase = TextStyle(
-    fontWeight = FontWeight.Medium,
-    fontSize = 11.sp,
-    lineHeight = 14.sp,
-    letterSpacing = (-0.01).em,
-    color = Color.White.copy(alpha = 0.56f),
-)
+private val PreviewTrackArtistBase: TextStyle
+    get() = TextStyle(
+        fontWeight = FontWeight.Medium,
+        fontSize = 11.sp,
+        lineHeight = 14.sp,
+        letterSpacing = (-0.01).em,
+        color = AppThemeState.palette.secondary,
+    )
 
 @Immutable
 private data class PreviewTrack(
@@ -393,12 +398,13 @@ private fun RoleCustomizerCard(
         FontRole.SUBHEADING -> 17.sp
         FontRole.GLOBAL -> 13.sp
     }
-    val titleBase = remember(titleSize) {
+    val primaryInk = AppThemeState.palette.primary
+    val titleBase = remember(titleSize, primaryInk) {
         TextStyle(
             fontWeight = FontWeight.Bold,
             fontSize = titleSize,
             letterSpacing = (-0.03).em,
-            color = Color.White,
+            color = primaryInk,
         )
     }
     val caps = resolved.capabilities
@@ -441,7 +447,7 @@ private fun RoleCustomizerCard(
                 Icon(
                     painter = painterResource(R.drawable.refresh),
                     contentDescription = null,
-                    tint = if (canReset) StyleChipActiveInk else Color.White.copy(alpha = 0.35f),
+                    tint = if (canReset) StyleChipActiveInk else AppThemeState.palette.faint,
                     modifier = Modifier.size(14.dp),
                 )
             }
@@ -474,7 +480,7 @@ private fun RoleCustomizerCard(
                     fontFamily = resolved.family,
                     fontWeight = FontWeight.Medium,
                     fontSize = 13.sp,
-                    color = Color.White,
+                    color = AppThemeState.palette.primary,
                 ),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
@@ -484,7 +490,7 @@ private fun RoleCustomizerCard(
             Icon(
                 painter = painterResource(R.drawable.expand_more),
                 contentDescription = null,
-                tint = Color.White.copy(alpha = 0.65f),
+                tint = AppThemeState.palette.secondary,
                 modifier = Modifier.size(18.dp),
             )
         }
@@ -663,7 +669,7 @@ private fun RoleFontPickerContent(
                     Icon(
                         imageVector = Icons.Outlined.UploadFile,
                         contentDescription = null,
-                        tint = Color.White,
+                        tint = AppThemeState.palette.primary,
                         modifier = Modifier.size(20.dp),
                     )
                 },
@@ -746,7 +752,7 @@ private fun FontOptionPickerRow(
         ) {
             Text(
                 text = "Aa",
-                style = TextStyle(fontFamily = family, fontWeight = FontWeight.Bold, fontSize = 16.sp, color = Color.White),
+                style = TextStyle(fontFamily = family, fontWeight = FontWeight.Bold, fontSize = 16.sp, color = AppThemeState.palette.primary),
                 maxLines = 1,
             )
         }
@@ -754,14 +760,14 @@ private fun FontOptionPickerRow(
         Column(modifier = Modifier.weight(1f)) {
             Text(
                 text = name,
-                style = TextStyle(fontFamily = family, fontWeight = FontWeight.SemiBold, fontSize = 15.sp, color = Color.White),
+                style = TextStyle(fontFamily = family, fontWeight = FontWeight.SemiBold, fontSize = 15.sp, color = AppThemeState.palette.primary),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
             Text(
                 text = subtitle,
                 style = CaptionStyle.copy(fontSize = 12.sp),
-                color = Color.White.copy(alpha = 0.55f),
+                color = AppThemeState.palette.secondary,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
@@ -777,7 +783,7 @@ private fun FontOptionPickerRow(
                 Icon(
                     painter = painterResource(R.drawable.delete),
                     contentDescription = stringResource(R.string.customise_font_remove),
-                    tint = Color.White.copy(alpha = 0.65f),
+                    tint = AppThemeState.palette.secondary,
                     modifier = Modifier.size(18.dp),
                 )
             }

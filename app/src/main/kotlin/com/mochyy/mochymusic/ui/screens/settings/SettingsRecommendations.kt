@@ -8,6 +8,7 @@ import android.net.ConnectivityManager
 import android.os.Build
 import androidx.annotation.StringRes
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -320,12 +321,17 @@ internal fun pickRecommendations(context: Context, count: Int = 2): List<Recomme
 @Composable
 internal fun RecommendedCard(recommendations: List<RecommendedSetting>, open: (String) -> Unit) {
     if (recommendations.isEmpty()) return
+    val p = com.mochyy.mochymusic.ui.theme.AppThemeState.palette
     Column(
         modifier = Modifier
             .fillMaxWidth()
             .padding(horizontal = 20.dp)
             .clip(RoundedCornerShape(24.dp))
             .background(BubbleColor)
+            .then(
+                if (p.cardBorderColor.alpha > 0f) Modifier.border(1.dp, p.cardBorderColor, RoundedCornerShape(24.dp))
+                else Modifier
+            )
             .padding(horizontal = 8.dp, vertical = 10.dp),
     ) {
         Text(
@@ -333,7 +339,7 @@ internal fun RecommendedCard(recommendations: List<RecommendedSetting>, open: (S
             fontFamily = InterFontFamily,
             fontWeight = FontWeight.Medium,
             fontSize = 13.sp,
-            color = Color.White.copy(alpha = 0.55f),
+            color = p.secondary,
             modifier = Modifier.padding(start = 10.dp, top = 8.dp, bottom = 4.dp),
         )
         recommendations.forEachIndexed { index, recommendation ->
@@ -343,7 +349,7 @@ internal fun RecommendedCard(recommendations: List<RecommendedSetting>, open: (S
                         .fillMaxWidth()
                         .padding(start = 66.dp, end = 10.dp)
                         .height(0.8.dp)
-                        .background(Color.White.copy(alpha = 0.08f)),
+                        .background(p.divider),
                 )
             }
             RecommendationRow(
@@ -359,6 +365,7 @@ internal fun RecommendedCard(recommendations: List<RecommendedSetting>, open: (S
 
 @Composable
 private fun RecommendationRow(recommendation: RecommendedSetting, onClick: () -> Unit) {
+    val p = com.mochyy.mochymusic.ui.theme.AppThemeState.palette
     Row(
         verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier
@@ -377,7 +384,7 @@ private fun RecommendationRow(recommendation: RecommendedSetting, onClick: () ->
             Icon(
                 painter = recommendation.icon(),
                 contentDescription = null,
-                tint = Color.White,
+                tint = p.primary,
                 modifier = Modifier.size(22.dp),
             )
         }
@@ -388,7 +395,7 @@ private fun RecommendationRow(recommendation: RecommendedSetting, onClick: () ->
                 fontFamily = InterFontFamily,
                 fontWeight = FontWeight.Bold,
                 fontSize = 16.sp,
-                color = Color.White,
+                color = p.primary,
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
             )
@@ -396,7 +403,7 @@ private fun RecommendationRow(recommendation: RecommendedSetting, onClick: () ->
                 text = stringResource(R.string.settings_crumb, stringResource(recommendation.pageRes)),
                 fontFamily = InterFontFamily,
                 fontSize = 13.sp,
-                color = Color.White.copy(alpha = 0.55f),
+                color = p.secondary,
             )
         }
     }

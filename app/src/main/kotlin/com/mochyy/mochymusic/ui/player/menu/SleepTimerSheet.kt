@@ -66,15 +66,16 @@ import com.mochyy.mochymusic.ui.component.SheetIcon
 import kotlinx.coroutines.delay
 import com.mochyy.mochymusic.ui.component.sheetHandleRoom
 
-private val CardSurface = MenuRowSurface
+private val CardSurface: Color get() = MenuRowSurface
 private val SheetEasing = MenuEasing
-private val Muted = Color(0xFFAAAAAA)
+private val Muted: Color get() = com.mochyy.mochymusic.ui.theme.AppThemeState.palette.secondary
 private val PresetMinutes = listOf(1, 5, 10, 15, 25, 30, 45, 60)
 
 @Composable
 fun SleepTimerSheet(onDismiss: () -> Unit) {
     val playerConnection = LocalPlayerConnection.current ?: return
     val sleepTimer = playerConnection.service.sleepTimer
+    val primary = com.mochyy.mochymusic.ui.theme.AppThemeState.palette.primary
 
     // what start uses while nothing is set; the -1 / +1 buttons nudge it until then
     var idleMinutes by remember { mutableIntStateOf(30) }
@@ -91,7 +92,7 @@ fun SleepTimerSheet(onDismiss: () -> Unit) {
         ) {
             Text(
                 text = stringResource(R.string.sleep_timer),
-                color = Color.White,
+                color = primary,
                 fontSize = 15.sp,
                 fontWeight = FontWeight.SemiBold,
             )
@@ -132,7 +133,7 @@ fun SleepTimerSheet(onDismiss: () -> Unit) {
                 Spacer(modifier = Modifier.width(14.dp))
                 Text(
                     text = stringResource(R.string.sleep_timer_end_after_song),
-                    color = Color.White,
+                    color = primary,
                     fontSize = 14.sp,
                     fontWeight = FontWeight.SemiBold,
                     modifier = Modifier.weight(1f),
@@ -197,14 +198,15 @@ private fun CountdownCard(sleepTimer: SleepTimer, idleMillis: Long) {
             ClockDigits(seconds)
         }
         Spacer(modifier = Modifier.height(18.dp))
+        val palette = com.mochyy.mochymusic.ui.theme.AppThemeState.palette
         Box(
             modifier = Modifier
                 .fillMaxWidth()
                 .height(6.dp)
                 .drawBehind {
                     val radius = CornerRadius(size.height / 2f)
-                    drawRoundRect(Color.White.copy(alpha = 0.12f), cornerRadius = radius)
-                    drawRoundRect(Color.White, size = Size(size.width * progress, size.height), cornerRadius = radius)
+                    drawRoundRect(palette.divider, cornerRadius = radius)
+                    drawRoundRect(palette.primary, size = Size(size.width * progress, size.height), cornerRadius = radius)
                 }
         )
         Spacer(modifier = Modifier.height(10.dp))
@@ -245,7 +247,7 @@ private fun rememberSecondTick(triggerTime: Long?): State<Long> {
 private fun ClockDigits(value: Long) {
     Text(
         text = "%02d".format(value),
-        color = Color.White,
+        color = com.mochyy.mochymusic.ui.theme.AppThemeState.palette.primary,
         fontSize = 54.sp,
         fontWeight = FontWeight.Light,
         style = TextStyle(fontFeatureSettings = "tnum"),
@@ -272,7 +274,7 @@ private fun ClockColon(pulsing: Boolean) {
 private fun ColonText(modifier: Modifier) {
     Text(
         text = ":",
-        color = Color.White,
+        color = com.mochyy.mochymusic.ui.theme.AppThemeState.palette.primary,
         fontSize = 54.sp,
         fontWeight = FontWeight.Light,
         modifier = modifier.padding(horizontal = 4.dp),
@@ -284,6 +286,7 @@ private fun TimerControls(sleepTimer: SleepTimer, onNudgeIdle: (Int) -> Unit, on
     val isRunning = sleepTimer.isRunning
     val isPaused = sleepTimer.isPaused
     val counting = isRunning || isPaused
+    val palette = com.mochyy.mochymusic.ui.theme.AppThemeState.palette
     Row(
         horizontalArrangement = Arrangement.spacedBy(10.dp, Alignment.CenterHorizontally),
         verticalAlignment = Alignment.CenterVertically,
@@ -297,7 +300,7 @@ private fun TimerControls(sleepTimer: SleepTimer, onNudgeIdle: (Int) -> Unit, on
             modifier = Modifier
                 .height(56.dp)
                 .clip(RoundedCornerShape(50))
-                .background(Color.White)
+                .background(palette.pillActiveBg)
                 .clickable(
                     interactionSource = remember { MutableInteractionSource() },
                     indication = RemoteFocus,
@@ -319,7 +322,7 @@ private fun TimerControls(sleepTimer: SleepTimer, onNudgeIdle: (Int) -> Unit, on
                         else -> R.string.sleep_timer_start
                     }
                 ),
-                color = Color.Black,
+                color = palette.pillActiveText,
                 fontSize = 15.sp,
                 fontWeight = FontWeight.Bold,
             )
@@ -332,12 +335,13 @@ private fun TimerControls(sleepTimer: SleepTimer, onNudgeIdle: (Int) -> Unit, on
 
 @Composable
 private fun OutlinePill(label: String, onClick: () -> Unit) {
+    val palette = com.mochyy.mochymusic.ui.theme.AppThemeState.palette
     Box(
         contentAlignment = Alignment.Center,
         modifier = Modifier
             .height(48.dp)
             .clip(RoundedCornerShape(50))
-            .border(1.dp, Color(0xFF555555), RoundedCornerShape(50))
+            .border(1.dp, palette.faint, RoundedCornerShape(50))
             .clickable(
                 interactionSource = remember { MutableInteractionSource() },
                 indication = RemoteFocus,
@@ -345,7 +349,7 @@ private fun OutlinePill(label: String, onClick: () -> Unit) {
             )
             .padding(horizontal = 16.dp)
     ) {
-        Text(label, color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.Medium)
+        Text(label, color = palette.primary, fontSize = 13.sp, fontWeight = FontWeight.Medium)
     }
 }
 
@@ -353,6 +357,7 @@ private fun OutlinePill(label: String, onClick: () -> Unit) {
 private fun QuickSet(sleepTimer: SleepTimer, idleMinutes: Int, onPick: (Int) -> Unit) {
     val counting = sleepTimer.isRunning || sleepTimer.isPaused
     val setMinutes = if (counting) sleepTimer.totalDurationMillis / 60_000L else idleMinutes.toLong()
+    val palette = com.mochyy.mochymusic.ui.theme.AppThemeState.palette
 
     Text(
         text = stringResource(R.string.sleep_timer_quick_set),
@@ -377,10 +382,10 @@ private fun QuickSet(sleepTimer: SleepTimer, idleMinutes: Int, onPick: (Int) -> 
                         .height(38.dp)
                         .clip(RoundedCornerShape(10.dp))
                         .then(
-                            if (picked) Modifier.background(Color.White)
+                            if (picked) Modifier.background(palette.pillActiveBg)
                             else Modifier
                                 .background(CardSurface)
-                                .border(1.dp, Color(0xFF38383E), RoundedCornerShape(10.dp))
+                                .border(1.dp, palette.divider, RoundedCornerShape(10.dp))
                         )
                         .clickable(
                             interactionSource = remember { MutableInteractionSource() },
@@ -394,7 +399,7 @@ private fun QuickSet(sleepTimer: SleepTimer, idleMinutes: Int, onPick: (Int) -> 
                         } else {
                             stringResource(R.string.sleep_timer_preset_hour)
                         },
-                        color = if (picked) Color.Black else Color.White,
+                        color = if (picked) palette.pillActiveText else palette.primary,
                         fontSize = 12.sp,
                         fontWeight = if (picked) FontWeight.Bold else FontWeight.Normal,
                     )
@@ -414,20 +419,21 @@ private fun CustomTimeCard(onSet: (Long) -> Unit) {
         (minutes.toLongOrNull() ?: 0L) * 60L +
         (seconds.toLongOrNull() ?: 0L)
     val canSet = totalSeconds > 0L
+    val palette = com.mochyy.mochymusic.ui.theme.AppThemeState.palette
 
     Column(
         modifier = Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(22.dp))
             .background(CardSurface)
-            .border(1.dp, Color(0xFF2C2C30), RoundedCornerShape(22.dp))
+            .border(1.dp, palette.divider, RoundedCornerShape(22.dp))
             .padding(18.dp)
     ) {
         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
             Column(modifier = Modifier.weight(1f)) {
                 Text(
                     text = stringResource(R.string.sleep_timer_custom),
-                    color = Color.White,
+                    color = palette.primary,
                     fontSize = 15.sp,
                     fontWeight = FontWeight.SemiBold,
                 )
@@ -469,7 +475,7 @@ private fun CustomTimeCard(onSet: (Long) -> Unit) {
                 .fillMaxWidth()
                 .height(46.dp)
                 .clip(RoundedCornerShape(50))
-                .background(if (canSet) Color.White else Color(0xFF26262B))
+                .background(if (canSet) palette.pillActiveBg else palette.field)
                 .clickable(
                     enabled = canSet,
                     interactionSource = remember { MutableInteractionSource() },
@@ -479,7 +485,7 @@ private fun CustomTimeCard(onSet: (Long) -> Unit) {
         ) {
             Text(
                 text = label,
-                color = if (canSet) Color.Black else Color(0xFF777777),
+                color = if (canSet) palette.pillActiveText else palette.faint,
                 fontSize = 13.sp,
                 fontWeight = FontWeight.Bold,
             )
@@ -491,7 +497,7 @@ private fun CustomTimeCard(onSet: (Long) -> Unit) {
 private fun FieldColon() {
     Text(
         text = ":",
-        color = Color(0xFF666666),
+        color = com.mochyy.mochymusic.ui.theme.AppThemeState.palette.faint,
         fontSize = 24.sp,
         fontWeight = FontWeight.Bold,
         modifier = Modifier.padding(bottom = 16.dp),
@@ -501,6 +507,7 @@ private fun FieldColon() {
 // two digits at most, and never past the unit's max, so 75 minutes turns into 59
 @Composable
 private fun TimeField(value: String, onValueChange: (String) -> Unit, label: String, max: Int, modifier: Modifier = Modifier) {
+    val palette = com.mochyy.mochymusic.ui.theme.AppThemeState.palette
     Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = modifier) {
         Box(
             contentAlignment = Alignment.Center,
@@ -508,8 +515,8 @@ private fun TimeField(value: String, onValueChange: (String) -> Unit, label: Str
                 .fillMaxWidth()
                 .height(60.dp)
                 .clip(RoundedCornerShape(14.dp))
-                .background(Color(0xFF0F0F12))
-                .border(1.dp, Color(0xFF2C2C30), RoundedCornerShape(14.dp))
+                .background(palette.field)
+                .border(1.dp, palette.divider, RoundedCornerShape(14.dp))
         ) {
             BasicTextField(
                 value = value,
@@ -519,13 +526,13 @@ private fun TimeField(value: String, onValueChange: (String) -> Unit, label: Str
                     onValueChange(if (number != null && number > max) max.toString() else digits)
                 },
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                textStyle = TextStyle(color = Color.White, fontSize = 24.sp, textAlign = TextAlign.Center),
-                cursorBrush = SolidColor(Color.White),
+                textStyle = TextStyle(color = palette.primary, fontSize = 24.sp, textAlign = TextAlign.Center),
+                cursorBrush = SolidColor(palette.primary),
                 singleLine = true,
                 modifier = Modifier.fillMaxWidth(),
             )
             if (value.isEmpty()) {
-                Text(text = "00", color = Color(0xFF555555), fontSize = 24.sp, textAlign = TextAlign.Center)
+                Text(text = "00", color = palette.placeholder, fontSize = 24.sp, textAlign = TextAlign.Center)
             }
         }
         Spacer(modifier = Modifier.height(4.dp))
@@ -535,6 +542,7 @@ private fun TimeField(value: String, onValueChange: (String) -> Unit, label: Str
 
 @Composable
 private fun SheetButton(label: String, enabled: Boolean, onClick: () -> Unit) {
+    val palette = com.mochyy.mochymusic.ui.theme.AppThemeState.palette
     Box(
         contentAlignment = Alignment.Center,
         modifier = Modifier
@@ -551,7 +559,7 @@ private fun SheetButton(label: String, enabled: Boolean, onClick: () -> Unit) {
     ) {
         Text(
             text = label,
-            color = Color.White.copy(alpha = if (enabled) 1f else 0.35f),
+            color = palette.primary.copy(alpha = if (enabled) 1f else 0.35f),
             fontSize = 13.sp,
             fontWeight = FontWeight.Bold,
             textAlign = TextAlign.Center,

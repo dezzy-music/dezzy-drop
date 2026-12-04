@@ -72,8 +72,8 @@ import com.mochyy.mochymusic.ui.component.rememberSheetGrabberBend
 import com.mochyy.mochymusic.ui.component.underSheetHandle
 import com.mochyy.mochymusic.modules.skin.ActiveSkin
 
-val MenuSurface = Color(0xFF0B0B0C)
-val MenuRowSurface = Color(0xFF161619)
+val MenuSurface: Color get() = com.mochyy.mochymusic.ui.theme.AppThemeState.palette.menuSurface
+val MenuRowSurface: Color get() = com.mochyy.mochymusic.ui.theme.AppThemeState.palette.menuRowSurface
 
 /** resolved sheet surface/row/dim/corner colours from an active look module, clamped so sheets always stay readable */
 @Composable
@@ -393,10 +393,11 @@ fun MenuSheetSurface(
         val sheetRecedeColor = resolvedSheetRowSurface()
         val sheetDim = activeSheet?.sheet?.dim ?: 0.6f
         val sheetStroke = activeSheet?.sheet?.stroke
+        val palette = com.mochyy.mochymusic.ui.theme.AppThemeState.palette
         val sheetStrokeColor = activeSheet?.sheet?.strokeColor?.onChrome(
             androidx.compose.material3.MaterialTheme.colorScheme.primary,
             activeSheet.values,
-        ) ?: Color.White.copy(alpha = 0.16f)
+        ) ?: palette.primary.copy(alpha = if (palette.isDark) 0.16f else 0.10f)
 
         // the sheet's colour, stepping up to the row gray as it recedes; the fade behind its bar matches it
         val surfaceColor: () -> Color = remember(stack, entry, sheetBaseColor, sheetRecedeColor) {

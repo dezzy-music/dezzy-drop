@@ -356,9 +356,10 @@ internal fun listeningTime(totalSeconds: Int): String {
 // the grid and list switch at the end of the buttons, the one showing a step brighter
 @Composable
 private fun ViewSwitch(grid: Boolean, onChange: (Boolean) -> Unit) {
+    val p = com.mochyy.mochymusic.ui.theme.AppThemeState.palette
     Row(
         horizontalArrangement = Arrangement.spacedBy(4.dp),
-        modifier = Modifier.clip(RoundedCornerShape(50)).background(Color.White.copy(alpha = 0.08f)).padding(3.dp),
+        modifier = Modifier.clip(RoundedCornerShape(50)).background(p.row).padding(3.dp),
     ) {
         ViewSwitchButton(R.drawable.grid_view, stringResource(R.string.lib_view_grid), selected = grid) { onChange(true) }
         ViewSwitchButton(R.drawable.list, stringResource(R.string.lib_view_list), selected = !grid) { onChange(false) }
@@ -368,18 +369,19 @@ private fun ViewSwitch(grid: Boolean, onChange: (Boolean) -> Unit) {
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
 private fun ViewSwitchButton(icon: Int, description: String, selected: Boolean, onClick: () -> Unit) {
+    val p = com.mochyy.mochymusic.ui.theme.AppThemeState.palette
     Box(
         contentAlignment = Alignment.Center,
         modifier = Modifier
             .size(26.dp)
             .clip(CircleShape)
-            .background(Color.White.copy(alpha = if (selected) 0.22f else 0f))
+            .background(if (selected) p.card else Color.Transparent)
             .combinedClickable(onClick = onClick),
     ) {
         Icon(
             painter = painterResource(icon),
             contentDescription = description,
-            tint = Color.White.copy(alpha = if (selected) 1f else 0.55f),
+            tint = if (selected) p.primary else p.secondary,
             modifier = Modifier.size(15.dp),
         )
     }
@@ -421,10 +423,11 @@ internal fun CollectionTile(
             )
         }
         Spacer(Modifier.height(6.dp))
+        val tilePalette = com.mochyy.mochymusic.ui.theme.AppThemeState.palette
         Text(
             text = entry.title,
             style = TextStyle(fontSize = 13.sp, fontWeight = FontWeight.SemiBold),
-            color = Color.White.copy(alpha = 0.94f),
+            color = tilePalette.primary.copy(alpha = 0.94f),
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
         )
@@ -432,7 +435,7 @@ internal fun CollectionTile(
             Text(
                 text = it,
                 style = TextStyle(fontSize = 11.sp),
-                color = Color.White.copy(alpha = 0.55f),
+                color = tilePalette.secondary,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )

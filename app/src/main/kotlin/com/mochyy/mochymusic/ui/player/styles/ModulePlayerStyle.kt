@@ -324,7 +324,12 @@ internal fun rememberSkinContext(
 ): SkinContext {
     val skin = style.skin
     val layout = style.player
-    val tones = rememberStyleTones()
+    val isDarkSurface = if (layout.background is com.mochyy.mochymusic.modules.skin.SkinBackground.Tones) {
+        com.mochyy.mochymusic.ui.theme.AppThemeState.palette.isDark
+    } else {
+        true
+    }
+    val tones = rememberStyleTones(isDarkSurface = isDarkSurface)
     val track = rememberStyleTrack()
     val position = rememberLivePosition(animated = !preview)
     val lyricsPosition = position.withLyricsOffset()

@@ -243,7 +243,7 @@ private fun AccessCard(folder: String, onAllow: () -> Unit) {
     ) {
         Text(
             stringResource(R.string.storage_place_access_needed, folder),
-            style = storageText(13f, FontWeight.Medium, Color.White, -0.1f),
+            style = storageText(13f, FontWeight.Medium, StoragePrimary, -0.1f),
         )
         Box(
             contentAlignment = Alignment.Center,
@@ -252,14 +252,14 @@ private fun AccessCard(folder: String, onAllow: () -> Unit) {
                 .fillMaxWidth()
                 .height(42.dp)
                 .clip(CircleShape)
-                .background(Color.White)
+                .background(StoragePillBg)
                 .clickable(
                     interactionSource = remember { MutableInteractionSource() },
                     indication = RemoteFocus,
                     onClick = onAllow,
                 ),
         ) {
-            Text(stringResource(R.string.storage_place_allow_access), style = storageText(14f, FontWeight.SemiBold, Color.Black, -0.2f))
+            Text(stringResource(R.string.storage_place_allow_access), style = storageText(14f, FontWeight.SemiBold, StoragePillText, -0.2f))
         }
     }
 }
@@ -271,9 +271,9 @@ private fun PlaceIcon(painter: Painter) {
         modifier = Modifier
             .size(38.dp)
             .clip(CircleShape)
-            .background(Color.White.copy(alpha = 0.1f)),
+            .background(StorageSoftBg),
     ) {
-        Icon(painter, contentDescription = null, tint = Color.White, modifier = Modifier.size(20.dp))
+        Icon(painter, contentDescription = null, tint = StoragePrimary, modifier = Modifier.size(20.dp))
     }
 }
 
@@ -285,7 +285,7 @@ private fun PlaceRow(place: StoragePlace, selected: Boolean, isCurrent: Boolean,
             .fillMaxWidth()
             .clip(RoundedCornerShape(20.dp))
             .background(MenuRowSurface)
-            .border(1.5.dp, if (selected) Color.White.copy(alpha = 0.8f) else Color.Transparent, RoundedCornerShape(20.dp))
+            .border(1.5.dp, if (selected) StoragePrimary.copy(alpha = 0.8f) else Color.Transparent, RoundedCornerShape(20.dp))
             .clickable(
                 enabled = fits,
                 interactionSource = remember { MutableInteractionSource() },

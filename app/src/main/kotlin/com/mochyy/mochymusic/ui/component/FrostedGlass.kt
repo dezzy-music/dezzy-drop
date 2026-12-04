@@ -41,14 +41,14 @@ private const val FrostTintAlpha = 0.78f
 
 /** The hairline is 2 real pixels on every screen, not 2dp: any thicker and it reads as a border. */
 private const val ChromeOutlineWidthPx = 2f
-private val ChromeOutlineColor = Color.White.copy(alpha = 0.05f)
+private val ChromeOutlineColor: Color get() = com.mochyy.mochymusic.ui.theme.AppThemeState.palette.chromeOutline
 private val ChromeOutlineStroke = Stroke(ChromeOutlineWidthPx)
 
 /** Lifts the chrome off a light page without looking like a dark halo on a black one. */
 val ChromeShadow = Shadow(radius = 6.3.dp, color = Color.Black.copy(alpha = 0.12f), spread = 2.dp)
 
 /** The lit tab's pill in the nav bar, and the round press behind the mini player's buttons. */
-val ChromeHighlightColor = Color.White.copy(alpha = 0.1f)
+val ChromeHighlightColor: Color get() = com.mochyy.mochymusic.ui.theme.AppThemeState.palette.chromeHighlight
 
 /**
  * A faint grain over the glass. A dark blur only has a few shades to work with, so without it the
@@ -120,7 +120,7 @@ fun FrostedChromeGlass(
             return
         }
     }
-    val color = if (pureBlack) Color.Black else GlassChromeColor
+    val color = if (pureBlack && com.mochyy.mochymusic.ui.theme.AppThemeState.palette.isDark) Color.Black else GlassChromeColor
     // the grain only matters on the finer, high quality glass
     val grain = LocalBlurQuality.current == com.mochyy.mochymusic.constants.BlurQuality.HIGH
     Box(

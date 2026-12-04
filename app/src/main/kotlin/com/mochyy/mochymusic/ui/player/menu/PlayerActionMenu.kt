@@ -185,13 +185,13 @@ fun PlayerActionMenu(
                         modifier = Modifier
                             .size(52.dp)
                             .clip(RoundedCornerShape(12.dp))
-                            .background(Color.White.copy(alpha = 0.08f)),
+                            .background(com.mochyy.mochymusic.ui.theme.AppThemeState.palette.tile),
                     )
                     Spacer(modifier = Modifier.width(14.dp))
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
                             text = trackInfo.title,
-                            color = Color.White,
+                            color = com.mochyy.mochymusic.ui.theme.AppThemeState.palette.primary,
                             fontSize = 16.sp,
                             fontWeight = FontWeight.Bold,
                             maxLines = 1,
@@ -205,7 +205,7 @@ fun PlayerActionMenu(
                                     stringResource(R.string.ps_menu_by_artist, artist)
                                 }
                             },
-                            color = Color(0xFFB3B3B3),
+                            color = com.mochyy.mochymusic.ui.theme.AppThemeState.palette.secondary,
                             fontSize = 12.sp,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
@@ -392,6 +392,17 @@ fun PlayerActionMenu(
                 )
                 // a linked tv with mochy open: play there, line it up there, or work it as a remote
                 DeviceMenuRows(onDismiss = onDismiss)
+                if (onOpenRoute != null) {
+                    Spacer(modifier = Modifier.height(8.dp))
+                    MenuRow(
+                        icon = R.drawable.group,
+                        title = stringResource(R.string.lt_title),
+                        onClick = {
+                            onDismiss()
+                            onOpenRoute("listen_together")
+                        },
+                    )
+                }
                 Spacer(modifier = Modifier.height(8.dp))
                 SleepTimerRow(onClick = { showSleepTimer = true })
                 Spacer(modifier = Modifier.height(8.dp))
@@ -484,7 +495,10 @@ fun PlayerActionMenu(
         SleepTimerSheet(onDismiss = { showSleepTimer = false })
     }
     if (showAudioDevices) {
-        DeviceOutputSheet(onDismiss = { showAudioDevices = false })
+        DeviceOutputSheet(
+            onDismiss = { showAudioDevices = false },
+            onOpenConnect = onOpenRoute?.let { open -> { open("connect") } },
+        )
     }
     if (showPlaybackSpeed) {
         PlaybackSpeedSheet(onDismiss = { showPlaybackSpeed = false })
@@ -553,11 +567,12 @@ internal fun MenuRow(
             )
             .padding(horizontal = 14.dp, vertical = 14.dp)
     ) {
-        SheetIcon(icon, tint = Color.White.copy(alpha = contentAlpha))
+        val palette = com.mochyy.mochymusic.ui.theme.AppThemeState.palette
+        SheetIcon(icon, tint = palette.primary.copy(alpha = contentAlpha))
         Spacer(modifier = Modifier.width(14.dp))
         Text(
             text = title,
-            color = Color.White.copy(alpha = contentAlpha),
+            color = palette.primary.copy(alpha = contentAlpha),
             fontSize = 14.sp,
             fontWeight = FontWeight.SemiBold,
             modifier = Modifier.weight(1f),
@@ -631,7 +646,7 @@ private fun SleepTimerRow(onClick: () -> Unit) {
             if (label != null) {
                 Text(
                     text = label,
-                    color = Color(0xFF9A9A9A),
+                    color = com.mochyy.mochymusic.ui.theme.AppThemeState.palette.secondary,
                     fontSize = 12.sp,
                 )
             }
@@ -666,6 +681,7 @@ private fun DeviceVolumeRow() {
         )
     }
 
+    val palette = com.mochyy.mochymusic.ui.theme.AppThemeState.palette
     Column(
         modifier = Modifier
             .fillMaxWidth()
@@ -678,7 +694,7 @@ private fun DeviceVolumeRow() {
             Spacer(modifier = Modifier.width(14.dp))
             Text(
                 text = android.os.Build.MODEL ?: stringResource(R.string.ps_device_this_device),
-                color = Color.White,
+                color = palette.primary,
                 fontSize = 14.sp,
                 fontWeight = FontWeight.SemiBold,
                 maxLines = 1,
@@ -695,7 +711,7 @@ private fun DeviceVolumeRow() {
             Icon(
                 painter = painterResource(R.drawable.volume_down),
                 contentDescription = null,
-                tint = Color.White.copy(alpha = 0.7f),
+                tint = palette.secondary,
                 modifier = Modifier.size(16.dp),
             )
             LineSlider(
@@ -713,7 +729,7 @@ private fun DeviceVolumeRow() {
             Icon(
                 painter = painterResource(R.drawable.volume_up),
                 contentDescription = null,
-                tint = Color.White.copy(alpha = 0.7f),
+                tint = palette.secondary,
                 modifier = Modifier.size(16.dp),
             )
         }

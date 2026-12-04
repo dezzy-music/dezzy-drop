@@ -57,11 +57,12 @@ private const val MusicShare = 0.54f
 fun BedsideTilesStyle(actions: StyleActions, modifier: Modifier = Modifier, preview: Boolean = false) {
     val live = !preview
     val night = rememberBedsideNight(live)
+    val palette = com.mochyy.mochymusic.ui.theme.AppThemeState.palette
     val tones = rememberStyleTones()
     val time = rememberBedsideTime(live)
     StyleStage(
         tones = tones,
-        background = { Spacer(Modifier.fillMaxSize().background(Color.Black)) },
+        background = { Spacer(Modifier.fillMaxSize().background(if (palette.isDark) Color.Black else palette.page)) },
         modifier = modifier.then(if (preview) SwallowTouches else Modifier),
     ) { landscape ->
         TilesLayout(landscape, time, night, tones, actions, live)

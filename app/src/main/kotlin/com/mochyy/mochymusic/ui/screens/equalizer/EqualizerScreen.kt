@@ -37,6 +37,7 @@ import com.mochyy.mochymusic.ui.screens.audiolab.EqPresetPlace
 import com.mochyy.mochymusic.ui.screens.audiolab.LabCard
 import com.mochyy.mochymusic.ui.screens.audiolab.LabChip
 import com.mochyy.mochymusic.ui.screens.audiolab.LabChips
+import com.mochyy.mochymusic.ui.screens.audiolab.LabColors
 import com.mochyy.mochymusic.ui.screens.audiolab.LabSectionLabel
 import com.mochyy.mochymusic.ui.screens.audiolab.LabSegmented
 import com.mochyy.mochymusic.ui.screens.audiolab.LabSlider
@@ -190,7 +191,7 @@ private fun Presets(
     val builtInPresetNames = EqPresets.BuiltIn.associate { it.id to builtInPresetName(it) }
     val chips = buildList {
         if (eq.presetId == null) add(LabChip("custom", customLabel))
-        presets.forEach { add(LabChip(it.id, it.name, dot = androidx.compose.ui.graphics.Color.White)) }
+        presets.forEach { add(LabChip(it.id, it.name, dot = LabColors.Primary)) }
         EqPresets.BuiltIn.forEach { add(LabChip(it.id, builtInPresetNames.getValue(it.id))) }
     }
     LabChips(

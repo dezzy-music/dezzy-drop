@@ -34,13 +34,13 @@ internal val LabCardBottom = 18.dp
 
 internal val LabCardWidth = 128.dp
 internal val LabCardHeight = 186.dp
-internal val LabCardBars = Color(0xFF5A5A60)
-internal val LabCardInk = Color(0xFF7E7E84)
+internal val LabCardBars: Color get() = LabColors.Secondary.copy(alpha = 0.7f)
+internal val LabCardInk: Color get() = LabColors.Secondary
 
 private val CardShape = RoundedCornerShape(26.dp)
-private val CardColor = Color(0xFF1C1C1F)
-private val CardEdge = Color(0xFF36363C)
-private val PanelColor = Color(0xFF141416)
+private val CardColor: Color get() = LabColors.Card
+private val CardEdge: Color get() = if (com.mochyy.mochymusic.ui.theme.AppThemeState.palette.isDark) Color(0xFF36363C) else LabColors.CardBorder
+private val PanelColor: Color get() = LabColors.Stage
 
 /** the card itself, before what's on it */
 @Composable
@@ -80,7 +80,7 @@ internal fun LabCardFace(
                 // a long name gets smaller rather than cut, loudness still fits
                 fontSize = (20f * (7f / label.length).coerceAtMost(1f)).coerceAtLeast(13f).sp,
                 letterSpacing = (-0.01).em,
-                color = Color(0xFFA2A2A8),
+                color = LabColors.Primary.copy(alpha = 0.78f),
                 maxLines = 1,
                 softWrap = false,
                 modifier = Modifier.padding(horizontal = 4.dp),

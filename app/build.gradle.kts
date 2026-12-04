@@ -1,3 +1,4 @@
+// Dezzy — forked app from Mochy Music (https://github.com/realidkroo/mochy-music)
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import com.android.build.api.dsl.ApplicationExtension
 import java.util.Properties
@@ -28,8 +29,8 @@ extensions.configure<ApplicationExtension> {
         applicationId = "com.mochyy.mochymusic"
         minSdk = 24
         targetSdk = 37
-        versionCode = 74
-        versionName = "8.5.1 build#1313"
+        versionCode = 75
+        versionName = "8.5.2 build#1313"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables.useSupportLibrary = true
@@ -43,6 +44,11 @@ extensions.configure<ApplicationExtension> {
 
         // the module store key stays out of BuildConfig/DEX and goes straight into a generated native C++ header with a per-build mask
         val storeKey = localProperties.getProperty("MODULE_STORE_KEY") ?: System.getenv("MODULE_STORE_KEY") ?: ""
+        // blank hides the store: it only answers Mochy's official builds, so this fork doesn't call it
+        val storeUrl = (localProperties.getProperty("MODULE_STORE_URL")
+            ?: System.getenv("MODULE_STORE_URL")
+            ?: "").trimEnd('/')
+        buildConfigField("String", "MODULE_STORE_URL", "\"$storeUrl\"")
         val hasReleaseKeystore = System.getenv("STORE_PASSWORD") != null &&
             System.getenv("KEY_ALIAS") != null &&
             System.getenv("KEY_PASSWORD") != null &&
@@ -478,6 +484,7 @@ dependencies {
 
     implementation(libs.coil)
     implementation(libs.coil.svg)
+    implementation("com.caverock:androidsvg-aar:1.4")
     implementation(libs.coil.network.okhttp)
 
     implementation(libs.shimmer)
@@ -539,6 +546,7 @@ dependencies {
     implementation(libs.ktor.client.okhttp)
     implementation(libs.ktor.client.content.negotiation)
     implementation(libs.ktor.serialization.json)
+    implementation(libs.kotlinx.serialization.protobuf)
     // finds song streams first, with mochy's own client walk as the backup (YTPlayerUtils)
     implementation(libs.innertubex)
 
@@ -548,6 +556,12 @@ dependencies {
 
     coreLibraryDesugaring(libs.desugaring)
     implementation(libs.timber)
+    implementation(libs.webrtc)
+    implementation(libs.bouncycastle)
+    implementation(libs.camerax.camera2)
+    implementation(libs.camerax.lifecycle)
+    implementation(libs.camerax.view)
+    implementation(libs.zxing.core)
     implementation(libs.smoothCorner)
     implementation("androidx.compose.material:material-icons-extended:1.7.8")
     implementation(libs.work.runtime.ktx)

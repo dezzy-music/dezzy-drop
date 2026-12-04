@@ -178,7 +178,7 @@ private fun ExportStatus(step: ExportStep) {
         is ExportStep.Done -> buildString {
             append(pluralStringResource(R.plurals.storage_export_done, step.songs, step.songs))
             if (step.skipped > 0) append(". ").append(pluralStringResource(R.plurals.storage_export_skipped, step.skipped, step.skipped))
-        } to Color.White
+        } to StoragePrimary
         is ExportStep.Failed -> step.message to StorageDanger
         else -> return
     }
@@ -193,7 +193,7 @@ private fun LayoutCard(icon: Int, title: String, detail: String, selected: Boole
             .fillMaxWidth()
             .clip(RoundedCornerShape(20.dp))
             .background(MenuRowSurface)
-            .border(1.5.dp, if (selected) Color.White.copy(alpha = 0.8f) else Color.Transparent, RoundedCornerShape(20.dp))
+            .border(1.5.dp, if (selected) StoragePrimary.copy(alpha = 0.8f) else Color.Transparent, RoundedCornerShape(20.dp))
             .clickable(
                 enabled = enabled,
                 interactionSource = remember { MutableInteractionSource() },
@@ -234,8 +234,8 @@ private fun RowIcon(icon: Int) {
         modifier = Modifier
             .size(38.dp)
             .clip(CircleShape)
-            .background(Color.White.copy(alpha = 0.1f)),
+            .background(StorageSoftBg),
     ) {
-        Icon(painterResource(icon), contentDescription = null, tint = Color.White, modifier = Modifier.size(20.dp))
+        Icon(painterResource(icon), contentDescription = null, tint = StoragePrimary, modifier = Modifier.size(20.dp))
     }
 }

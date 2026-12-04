@@ -187,7 +187,7 @@ fun YouTubeSongMenu(
         trailing = {
             SheetHeaderButton(
                 icon = if (librarySong?.song?.liked == true) R.drawable.favorite else R.drawable.favorite_border,
-                tint = if (librarySong?.song?.liked == true) MaterialTheme.colorScheme.error else Color.White,
+                tint = if (librarySong?.song?.liked == true) MaterialTheme.colorScheme.error else com.mochyy.mochymusic.ui.theme.AppThemeState.palette.primary,
                 onClick = {
                     database.transaction {
                         librarySong.let { librarySong ->
@@ -295,6 +295,7 @@ fun YouTubeSongMenu(
                             com.mochyy.mochymusic.ui.player.share.song.SongShare.open(song.toMediaMetadata())
                         }
                     ),
+                    com.mochyy.mochymusic.ui.screens.listentogether.suggestToRoomMenuItem(song.toMediaMetadata(), onDismiss),
                     song.album?.let { album ->
                         Material3MenuItemData(
                             title = { Text(text = stringResource(R.string.view_album)) },

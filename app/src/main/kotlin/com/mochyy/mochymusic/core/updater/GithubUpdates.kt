@@ -93,6 +93,9 @@ private val FirstNewMochyRelease = FullVersion(major = 10, minor = 0, patch = 0)
 /** A release with the version it was parsed to, so it can be compared without parsing again. */
 private class ParsedRelease(val version: FullVersion, val release: GithubRelease)
 
+// off in this fork: Mochy's releases are signed by Mochy and can't install over it. Turn on once the updater points at this fork's own repo
+private val AsksForReleases = false
+
 private val cacheLock = Any()
 private var cachedAt = 0L
 private var cachedResult: Result<List<ParsedRelease>>? = null
@@ -104,6 +107,7 @@ private val updateScope = kotlinx.coroutines.CoroutineScope(
 
 /** Every published release, asked for once and shared for [CacheTtlMillis] unless [force]d. */
 private suspend fun getReleases(force: Boolean): Result<List<ParsedRelease>> {
+    if (!AsksForReleases) return Result.success(emptyList())
     val deferred = synchronized(cacheLock) {
         if (!force) {
             val cached = cachedResult

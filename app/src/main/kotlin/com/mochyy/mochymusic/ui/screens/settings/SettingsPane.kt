@@ -107,7 +107,7 @@ fun SettingsListPane(navController: NavController, selectedRoute: String?, modif
                 .align(Alignment.CenterEnd)
                 .width(0.8.dp)
                 .fillMaxHeight()
-                .background(Color.White.copy(alpha = 0.1f)),
+                .background(com.mochyy.mochymusic.ui.theme.AppThemeState.palette.divider),
         )
     }
 }
@@ -118,7 +118,7 @@ fun SettingsPanePlaceholder() {
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(Color.Black),
+            .background(com.mochyy.mochymusic.ui.theme.AppThemeState.palette.page),
         contentAlignment = Alignment.Center,
     ) {
         Column(
@@ -127,9 +127,9 @@ fun SettingsPanePlaceholder() {
             modifier = Modifier.padding(horizontal = 40.dp),
         ) {
             Icon(
-                painter = painterResource(R.drawable.ic_mochy_mark),
+                painter = com.mochyy.mochymusic.ui.component.rememberAppMarkPainter(),
                 contentDescription = null,
-                tint = Color.White.copy(alpha = 0.35f),
+                tint = com.mochyy.mochymusic.ui.theme.AppThemeState.palette.secondary,
                 modifier = Modifier.size(40.dp),
             )
             Text(
@@ -137,7 +137,7 @@ fun SettingsPanePlaceholder() {
                 fontFamily = InterFontFamily,
                 fontWeight = FontWeight.Medium,
                 fontSize = 15.sp,
-                color = Color.White.copy(alpha = 0.5f),
+                color = com.mochyy.mochymusic.ui.theme.AppThemeState.palette.secondary,
                 textAlign = TextAlign.Center,
             )
         }

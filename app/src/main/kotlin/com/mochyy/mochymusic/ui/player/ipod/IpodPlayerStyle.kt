@@ -313,12 +313,13 @@ private fun DarkStatusIcons() {
     LaunchedEffect(view, sheet) {
         val window = view.context.findActivity()?.window ?: return@LaunchedEffect
         val controller = WindowCompat.getInsetsController(window, view)
+        val isDark = com.mochyy.mochymusic.ui.theme.AppThemeState.palette.isDark
         try {
             snapshotFlow { sheet == null || sheet.progress > 0.5f }
                 .distinctUntilChanged()
-                .collect { light -> controller.isAppearanceLightStatusBars = light || !ForceDarkTheme }
+                .collect { light -> controller.isAppearanceLightStatusBars = light || !isDark }
         } finally {
-            controller.isAppearanceLightStatusBars = !ForceDarkTheme
+            controller.isAppearanceLightStatusBars = !isDark
         }
     }
 }

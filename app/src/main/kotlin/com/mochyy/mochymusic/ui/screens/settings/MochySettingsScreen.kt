@@ -14,6 +14,7 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInVertically
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -69,13 +70,13 @@ import com.mochyy.mochymusic.ui.screens.search.searchTopBarHeight
 import com.mochyy.mochymusic.ui.theme.InterFontFamily
 import com.mochyy.mochymusic.utils.rememberPreference
 
-internal val BubbleColor = Color(0xFF1C1C1E)
-private val SelectedBubbleColor = Color(0xFF3A3A3E)
+internal val BubbleColor: Color get() = com.mochyy.mochymusic.ui.theme.AppThemeState.palette.card
+private val SelectedBubbleColor: Color get() = com.mochyy.mochymusic.ui.theme.AppThemeState.palette.rowSelected
 
-// the header holds the mochy mark with the big "Settings" under it, taller than search's title-only header
+// the header holds the app mark with the big "Settings" under it, taller than search's title-only header
 private val SettingsTitleBlockHeight = 88.dp
 private val SettingsMarkSize = 32.dp
-internal val IconBgColor = Color(0xFF333338)
+internal val IconBgColor: Color get() = com.mochyy.mochymusic.ui.theme.AppThemeState.palette.row
 
 @Composable
 fun MochySettingsScreen(navController: NavController, pane: SettingsPane? = null) {
@@ -132,7 +133,7 @@ fun MochySettingsScreen(navController: NavController, pane: SettingsPane? = null
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(if (customBg) Color.Transparent else Color.Black),
+            .background(if (customBg) Color.Transparent else com.mochyy.mochymusic.ui.theme.AppThemeState.palette.page),
     ) {
         Box(
             modifier = Modifier
@@ -164,16 +165,22 @@ fun MochySettingsScreen(navController: NavController, pane: SettingsPane? = null
                             text = stringResource(R.string.settings_nothing_matches, query.text),
                             fontFamily = InterFontFamily,
                             fontSize = 15.sp,
-                            color = Color.White.copy(alpha = 0.6f),
+                            color = com.mochyy.mochymusic.ui.theme.AppThemeState.palette.secondary,
                             modifier = Modifier.padding(horizontal = 4.dp, vertical = 12.dp)
                         )
                     } else {
+                        val settingsPalette = com.mochyy.mochymusic.ui.theme.AppThemeState.palette
                         results.forEach { entry ->
                             Box(
                                 modifier = Modifier
                                     .fillMaxWidth()
                                     .clip(RoundedCornerShape(20.dp))
                                     .background(BubbleColor)
+                                    .then(
+                                        if (settingsPalette.cardBorderColor.alpha > 0f) {
+                                            Modifier.border(1.dp, settingsPalette.cardBorderColor, RoundedCornerShape(20.dp))
+                                        } else Modifier
+                                    )
                                     .clickable {
                                         SettingsHighlight.pending = entry.highlightKey
                                         open(entry.route)
@@ -191,7 +198,7 @@ fun MochySettingsScreen(navController: NavController, pane: SettingsPane? = null
                                         Icon(
                                             painter = painterResource(R.drawable.settings),
                                             contentDescription = null,
-                                            tint = Color.White,
+                                            tint = settingsPalette.primary,
                                             modifier = Modifier.size(18.dp)
                                         )
                                     }
@@ -202,13 +209,13 @@ fun MochySettingsScreen(navController: NavController, pane: SettingsPane? = null
                                             fontFamily = InterFontFamily,
                                             fontWeight = FontWeight.SemiBold,
                                             fontSize = 16.sp,
-                                            color = Color.White
+                                            color = settingsPalette.primary
                                         )
                                         Text(
                                             text = (entry.pageRes ?: LocalizedSettingsPages[entry.page])?.let { stringResource(it) } ?: entry.page,
                                             fontFamily = InterFontFamily,
                                             fontSize = 12.sp,
-                                            color = Color.White.copy(alpha = 0.55f)
+                                            color = settingsPalette.secondary
                                         )
                                     }
                                 }
@@ -244,7 +251,7 @@ fun MochySettingsScreen(navController: NavController, pane: SettingsPane? = null
                             .fillMaxWidth()
                             .padding(horizontal = 20.dp)
                             .height(0.8.dp)
-                            .background(Color.White.copy(alpha = 0.1f))
+                            .background(com.mochyy.mochymusic.ui.theme.AppThemeState.palette.divider)
                     )
 
                     Spacer(modifier = Modifier.height(18.dp))
@@ -262,6 +269,13 @@ fun MochySettingsScreen(navController: NavController, pane: SettingsPane? = null
                             iconRes = R.drawable.equalizer,
                             selected = selected == "audio_lab",
                             onClick = { open("audio_lab") }
+                        )
+
+                        CategoryBubble(
+                            title = stringResource(R.string.dj_title),
+                            iconRes = R.drawable.sparks,
+                            selected = selected == "dj_settings",
+                            onClick = { open("dj_settings") }
                         )
 
                         CategoryBubble(
@@ -313,6 +327,14 @@ fun MochySettingsScreen(navController: NavController, pane: SettingsPane? = null
                             onClick = { open(com.mochyy.mochymusic.ui.screens.devices.DeviceIntegrationRoute) }
                         )
 
+                        // the radar that finds your other devices; opens its own full page whatever the screen size
+                        CategoryBubble(
+                            title = stringResource(R.string.connect_title),
+                            iconRes = R.drawable.cast_connected,
+                            selected = false,
+                            onClick = { navController.navigate("connect") }
+                        )
+
                         CategoryBubble(
                             title = stringResource(R.string.settings_modules_category),
                             iconRes = R.drawable.library_add,
@@ -341,15 +363,15 @@ fun MochySettingsScreen(navController: NavController, pane: SettingsPane? = null
         SearchGlassTopBar(
             glassState = glassState,
             progressProvider = { collapseProgress },
-            pureBlack = true,
+            pureBlack = com.mochyy.mochymusic.ui.theme.AppThemeState.palette.pureBlack,
             title = stringResource(R.string.settings),
             titleBlockHeight = SettingsTitleBlockHeight,
             titleContent = {
                 Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     Icon(
-                        painter = painterResource(R.drawable.ic_mochy_mark),
-                        contentDescription = "Mochy",
-                        tint = Color.White,
+                        painter = com.mochyy.mochymusic.ui.component.rememberAppMarkPainter(),
+                        contentDescription = "Dezzy",
+                        tint = com.mochyy.mochymusic.ui.theme.AppThemeState.palette.primary,
                         modifier = Modifier.size(SettingsMarkSize),
                     )
                     Text(
@@ -358,7 +380,7 @@ fun MochySettingsScreen(navController: NavController, pane: SettingsPane? = null
                         fontWeight = FontWeight.Bold,
                         fontSize = 34.sp,
                         lineHeight = 40.sp,
-                        color = Color.White,
+                        color = com.mochyy.mochymusic.ui.theme.AppThemeState.palette.primary,
                         maxLines = 1,
                     )
                 }
@@ -390,7 +412,7 @@ fun MochySettingsScreen(navController: NavController, pane: SettingsPane? = null
                         Icon(
                             painter = painterResource(R.drawable.close),
                             contentDescription = stringResource(R.string.settings_clear_search),
-                            tint = Color.White.copy(alpha = 0.7f),
+                            tint = com.mochyy.mochymusic.ui.theme.AppThemeState.palette.secondary,
                             modifier = Modifier
                                 .size(20.dp)
                                 .clip(CircleShape)
@@ -413,12 +435,17 @@ internal fun CategoryBubble(
     // lit while its page is open beside the list on a wide screen
     selected: Boolean = false,
 ) {
+    val borderColor = com.mochyy.mochymusic.ui.theme.AppThemeState.palette.cardBorderColor
     Box(
         modifier = Modifier
             .fillMaxWidth()
             .height(64.dp)
             .clip(RoundedCornerShape(22.dp))
             .background(if (selected) SelectedBubbleColor else BubbleColor)
+            .then(
+                if (borderColor.alpha > 0f) Modifier.border(1.dp, borderColor, RoundedCornerShape(22.dp))
+                else Modifier
+            )
             .clickable(onClick = onClick)
             .padding(horizontal = 16.dp),
         contentAlignment = Alignment.CenterStart
@@ -437,7 +464,7 @@ internal fun CategoryBubble(
                 Icon(
                     painter = painterResource(iconRes),
                     contentDescription = null,
-                    tint = Color.White,
+                    tint = com.mochyy.mochymusic.ui.theme.AppThemeState.palette.primary,
                     modifier = Modifier.size(20.dp)
                 )
             }
@@ -447,7 +474,7 @@ internal fun CategoryBubble(
                 fontFamily = InterFontFamily,
                 fontWeight = FontWeight.SemiBold,
                 fontSize = 17.sp,
-                color = Color.White,
+                color = com.mochyy.mochymusic.ui.theme.AppThemeState.palette.primary,
             )
         }
     }

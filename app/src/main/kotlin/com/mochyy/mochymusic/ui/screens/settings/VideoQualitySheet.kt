@@ -77,8 +77,9 @@ private fun VideoQualityPicker(selected: VideoQuality, onPick: (VideoQuality) ->
 // the radio mark a pick-one sheet's rows start with
 @Composable
 internal fun ChoiceMark(selected: Boolean) {
+    val p = com.mochyy.mochymusic.ui.theme.AppThemeState.palette
     SheetIcon(
         icon = if (selected) R.drawable.radio_button_checked else R.drawable.radio_button_unchecked,
-        tint = if (selected) Color.White else Color.White.copy(alpha = 0.4f),
+        tint = if (selected) p.primary else p.faint,
     )
 }

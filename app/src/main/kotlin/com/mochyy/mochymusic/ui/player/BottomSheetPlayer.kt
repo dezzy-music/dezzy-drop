@@ -1070,6 +1070,14 @@ private fun PlayerSheet(
                     onVideoShowingChange = { videoShowing = it },
                     ambient = if (isFlagship || backgroundStyle == PlayerBackgroundStyle.AMBIENT) ambient else null,
                     frostedCover = isFlagship,
+                    onOpenRoom = {
+                        navController.navigate("listen_together/room")
+                        state.collapseSoft()
+                    },
+                    onOpenConnect = {
+                        navController.navigate("connect/session")
+                        state.collapseSoft()
+                    },
                 )
             },
             onDismiss = {
@@ -1966,7 +1974,13 @@ private fun PlayerSheet(
             com.mochyy.mochymusic.ui.player.menu.PlaybackSpeedSheet(onDismiss = { showPlaybackSpeed = false })
         }
         if (showDeviceOutput) {
-            com.mochyy.mochymusic.ui.player.menu.DeviceOutputSheet(onDismiss = { showDeviceOutput = false })
+            com.mochyy.mochymusic.ui.player.menu.DeviceOutputSheet(
+                onDismiss = { showDeviceOutput = false },
+                onOpenConnect = {
+                    navController.navigate("connect")
+                    state.collapseSoft()
+                },
+            )
         }
         // opened by "Switch" at the end of the lyrics page
         if (showLyricsSource) {

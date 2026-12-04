@@ -147,9 +147,13 @@ private fun BandSliders(nodes: List<ParametricEQBand>, onGain: (Int, Double) -> 
         val colWidth = size.width / columns.size
         fun y(db: Double) = top + ((GraphRangeDb - db) / (2 * GraphRangeDb)).toFloat() * (bottom - top)
         val zero = y(0.0)
+        val gridLineColor = LabColors.Faint.copy(alpha = 0.25f)
+        val curveColor = LabColors.Primary.copy(alpha = 0.28f)
+        val trackBgColor = LabColors.StageLine
+        val thumbColor = LabColors.Primary
 
         drawLine(
-            Color.White.copy(alpha = 0.14f), Offset(10.dp.toPx(), zero), Offset(size.width - 10.dp.toPx(), zero),
+            gridLineColor, Offset(10.dp.toPx(), zero), Offset(size.width - 10.dp.toPx(), zero),
             1.dp.toPx(), pathEffect = PathEffect.dashPathEffect(floatArrayOf(6.dp.toPx(), 6.dp.toPx())),
         )
 
@@ -170,7 +174,7 @@ private fun BandSliders(nodes: List<ParametricEQBand>, onGain: (Int, Double) -> 
                     )
                 }
             }
-            drawPath(path, Color.White.copy(alpha = 0.28f), style = Stroke(2.dp.toPx(), cap = StrokeCap.Round))
+            drawPath(path, curveColor, style = Stroke(2.dp.toPx(), cap = StrokeCap.Round))
         }
 
         val trackWidth = 4.dp.toPx()
@@ -180,7 +184,7 @@ private fun BandSliders(nodes: List<ParametricEQBand>, onGain: (Int, Double) -> 
             val isActive = c == active
             val color = if (node.enabled) LabColors.node(i) else LabColors.Faint
             drawRoundRect(
-                Color.White.copy(alpha = 0.08f),
+                trackBgColor,
                 Offset(cx - trackWidth / 2, top), Size(trackWidth, bottom - top), CornerRadius(trackWidth / 2),
             )
             val gy = y(node.gain)
@@ -191,13 +195,13 @@ private fun BandSliders(nodes: List<ParametricEQBand>, onGain: (Int, Double) -> 
             val thumbW = (if (isActive) 28.dp else 24.dp).toPx()
             val thumbH = (if (isActive) 14.dp else 12.dp).toPx()
             drawRoundRect(
-                Color.White,
+                thumbColor,
                 Offset(cx - thumbW / 2, gy - thumbH / 2), Size(thumbW, thumbH), CornerRadius(thumbH / 2),
             )
             val value = measurer.measure(
                 (if (node.gain > 0) "+" else "") + (if (node.gain == node.gain.roundToInt().toDouble()) node.gain.roundToInt().toString()
                 else String.format("%.1f", node.gain)),
-                if (isActive) valueStyle.copy(color = Color.White) else valueStyle,
+                if (isActive) valueStyle.copy(color = thumbColor) else valueStyle,
             )
             drawText(value, topLeft = Offset(cx - value.size.width / 2f, top - value.size.height - 8.dp.toPx()))
             val freq = measurer.measure(frequencyLabel(node.frequency).removeSuffix("Hz"), freqStyle)

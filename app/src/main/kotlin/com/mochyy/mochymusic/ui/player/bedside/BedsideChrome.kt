@@ -102,11 +102,12 @@ internal fun PageDots(count: Int, position: () -> Float, vertical: Boolean, rest
                 val radius = DotSize.toPx() / 2f
                 val step = DotSize.toPx() + DotGap.toPx()
                 val at = position()
+                val baseInk = if (com.mochyy.mochymusic.ui.theme.AppThemeState.palette.isDark) Color.White else com.mochyy.mochymusic.ui.theme.AppThemeState.palette.primary
                 for (i in 0 until count) {
                     val near = (1f - abs(at - i)).coerceIn(0f, 1f)
                     val along = radius + i * step
                     drawCircle(
-                        color = Color.White.copy(alpha = shown * (0.3f + 0.7f * near)),
+                        color = baseInk.copy(alpha = shown * (0.3f + 0.7f * near)),
                         radius = radius,
                         center = if (vertical) Offset(radius, along) else Offset(along, radius),
                     )
@@ -119,6 +120,7 @@ internal fun PageDots(count: Int, position: () -> Float, vertical: Boolean, rest
 @Composable
 internal fun BedsideHandle(locked: Boolean, rest: BedsideRest, onClose: () -> Unit, modifier: Modifier) {
     val label = stringResource(if (locked) R.string.bedside_unlock_to_close else R.string.bedside_close)
+    val ink = if (com.mochyy.mochymusic.ui.theme.AppThemeState.palette.isDark) Color.White else com.mochyy.mochymusic.ui.theme.AppThemeState.palette.primary
     Box(
         modifier = modifier
             .size(72.dp, 36.dp)
@@ -128,12 +130,12 @@ internal fun BedsideHandle(locked: Boolean, rest: BedsideRest, onClose: () -> Un
         contentAlignment = Alignment.Center,
     ) {
         if (locked) {
-            Icon(painterResource(R.drawable.lock), null, tint = Color.White.copy(alpha = 0.7f), modifier = Modifier.size(18.dp))
+            Icon(painterResource(R.drawable.lock), null, tint = ink.copy(alpha = 0.7f), modifier = Modifier.size(18.dp))
         } else {
             Spacer(
                 Modifier
                     .size(40.dp, 4.dp)
-                    .drawBehind { drawRoundRect(Color.White.copy(alpha = 0.45f), size = Size(size.width, size.height), cornerRadius = CornerRadius(size.height / 2f)) },
+                    .drawBehind { drawRoundRect(ink.copy(alpha = 0.45f), size = Size(size.width, size.height), cornerRadius = CornerRadius(size.height / 2f)) },
             )
         }
     }

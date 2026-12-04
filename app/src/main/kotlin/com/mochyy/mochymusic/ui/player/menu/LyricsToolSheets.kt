@@ -124,10 +124,11 @@ fun LyricsEditorSheet(onDismiss: () -> Unit) {
                 .padding(horizontal = 20.dp)
                 .padding(top = 16.dp)
         ) {
+            val palette = com.mochyy.mochymusic.ui.theme.AppThemeState.palette
             Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
                 Text(
                     text = stringResource(R.string.ps_lyrics_edit_title),
-                    color = Color.White,
+                    color = palette.primary,
                     fontSize = 15.sp,
                     fontWeight = FontWeight.Bold,
                     modifier = Modifier.weight(1f),
@@ -135,12 +136,12 @@ fun LyricsEditorSheet(onDismiss: () -> Unit) {
                 if (parsed.isNotEmpty()) {
                     Text(
                         text = stringResource(R.string.save),
-                        color = Color.White,
+                        color = palette.primary,
                         fontSize = 14.sp,
                         fontWeight = FontWeight.Bold,
                         modifier = Modifier
                             .clip(RoundedCornerShape(50))
-                            .background(Color.White.copy(alpha = 0.14f))
+                            .background(palette.chip)
                             .clickable {
                                 val id = mediaMetadata?.id
                                 if (id != null) {
@@ -161,7 +162,7 @@ fun LyricsEditorSheet(onDismiss: () -> Unit) {
             if (parsed.isEmpty()) {
                 Text(
                     text = stringResource(R.string.ps_lyrics_nothing_to_edit),
-                    color = Color(0xFF9A9A9A),
+                    color = palette.secondary,
                     fontSize = 13.sp,
                     modifier = Modifier.padding(vertical = 24.dp),
                 )
@@ -177,7 +178,7 @@ fun LyricsEditorSheet(onDismiss: () -> Unit) {
                         Column(modifier = Modifier.padding(bottom = 14.dp)) {
                             Text(
                                 text = formatTimestamp(entry.time),
-                                color = Color(0xFF8A8A8A),
+                                color = palette.secondary,
                                 fontSize = 11.sp,
                                 fontWeight = FontWeight.SemiBold,
                             )
@@ -186,11 +187,11 @@ fun LyricsEditorSheet(onDismiss: () -> Unit) {
                                 value = drafts.getOrElse(index) { entry.text },
                                 onValueChange = { if (index < drafts.size) drafts[index] = it },
                                 textStyle = TextStyle(
-                                    color = Color.White,
+                                    color = palette.primary,
                                     fontSize = 15.sp,
                                     fontWeight = FontWeight.SemiBold,
                                 ),
-                                cursorBrush = SolidColor(Color.White),
+                                cursorBrush = SolidColor(palette.primary),
                                 modifier = Modifier.fillMaxWidth(),
                             )
                         }
@@ -281,9 +282,10 @@ fun LyricsProviderSheet(onDismiss: () -> Unit) {
                 .padding(horizontal = 20.dp)
                 .padding(top = 16.dp, bottom = 24.dp)
         ) {
+            val palette = com.mochyy.mochymusic.ui.theme.AppThemeState.palette
             Text(
                 text = stringResource(R.string.ps_lyrics_provider_title),
-                color = Color.White,
+                color = palette.primary,
                 fontSize = 15.sp,
                 fontWeight = FontWeight.Bold,
             )
@@ -354,7 +356,7 @@ fun LyricsProviderSheet(onDismiss: () -> Unit) {
                     Spacer(modifier = Modifier.width(12.dp))
                     Text(
                         text = LyricsProviderRegistry.getDisplayName(name),
-                        color = Color.White.copy(alpha = if (available != null) 1f else 0.5f),
+                        color = if (available != null) palette.primary else palette.faint,
                         fontSize = 14.sp,
                         fontWeight = FontWeight.SemiBold,
                         maxLines = 1,
@@ -363,7 +365,7 @@ fun LyricsProviderSheet(onDismiss: () -> Unit) {
                     )
                     Text(
                         text = status,
-                        color = if (isActive) Color.White else Color(0xFF9A9A9A),
+                        color = if (isActive) palette.primary else palette.secondary,
                         fontSize = 11.sp,
                         fontWeight = FontWeight.SemiBold,
                     )
@@ -530,10 +532,11 @@ fun LyricsTranslationSheet(onDismiss: () -> Unit) {
                 .padding(horizontal = 20.dp)
                 .padding(top = 16.dp, bottom = 24.dp)
         ) {
-            Text(text = stringResource(R.string.ps_lyrics_translation_title), color = Color(0xFF9A9A9A), fontSize = 12.sp)
+            val palette = com.mochyy.mochymusic.ui.theme.AppThemeState.palette
+            Text(text = stringResource(R.string.ps_lyrics_translation_title), color = palette.secondary, fontSize = 12.sp)
             Text(
                 text = stringResource(R.string.ps_lyrics_translate_from),
-                color = Color.White,
+                color = palette.primary,
                 fontSize = 16.sp,
                 fontWeight = FontWeight.Bold,
             )
@@ -551,7 +554,7 @@ fun LyricsTranslationSheet(onDismiss: () -> Unit) {
             )
 
             Spacer(modifier = Modifier.height(14.dp))
-            Text(text = stringResource(R.string.ps_lyrics_to), color = Color.White, fontSize = 14.sp, fontWeight = FontWeight.Bold)
+            Text(text = stringResource(R.string.ps_lyrics_to), color = palette.primary, fontSize = 14.sp, fontWeight = FontWeight.Bold)
             Spacer(modifier = Modifier.height(8.dp))
             PillButton(
                 label = targets.firstOrNull { it.first == target }?.second ?: stringResource(R.string.ps_lyrics_unselected),
@@ -561,7 +564,7 @@ fun LyricsTranslationSheet(onDismiss: () -> Unit) {
             AnimatedVisibility(visible = youtubeLanguages.isNotEmpty(), enter = fadeIn() + expandVertically()) {
                 Text(
                     text = stringResource(R.string.ps_lyrics_green_tick_hint),
-                    color = Color(0xFF9A9A9A),
+                    color = palette.secondary,
                     fontSize = 12.sp,
                     lineHeight = 16.sp,
                     modifier = Modifier.padding(top = 8.dp, start = 4.dp, end = 4.dp),
@@ -569,7 +572,7 @@ fun LyricsTranslationSheet(onDismiss: () -> Unit) {
             }
 
             Spacer(modifier = Modifier.height(14.dp))
-            Text(text = stringResource(R.string.ps_lyrics_and), color = Color(0xFF9A9A9A), fontSize = 12.sp)
+            Text(text = stringResource(R.string.ps_lyrics_and), color = palette.secondary, fontSize = 12.sp)
             Spacer(modifier = Modifier.height(8.dp))
 
             Row(
@@ -584,7 +587,7 @@ fun LyricsTranslationSheet(onDismiss: () -> Unit) {
                 Spacer(modifier = Modifier.width(14.dp))
                 Text(
                     text = stringResource(R.string.ps_lyrics_translate_session),
-                    color = Color.White,
+                    color = palette.primary,
                     fontSize = 13.sp,
                     fontWeight = FontWeight.SemiBold,
                     modifier = Modifier.weight(1f),
@@ -607,7 +610,7 @@ fun LyricsTranslationSheet(onDismiss: () -> Unit) {
                         if (target.isBlank() || isTranslating) {
                             MenuRowSurface
                         } else {
-                            Color.White.copy(alpha = 0.22f)
+                            palette.pillActiveBg
                         }
                     )
                     .clickable(
@@ -634,7 +637,7 @@ fun LyricsTranslationSheet(onDismiss: () -> Unit) {
                         target.isBlank() -> stringResource(R.string.ps_lyrics_pick_language_first)
                         else -> stringResource(R.string.ps_lyrics_translate_action)
                     },
-                    color = Color.White.copy(alpha = if (target.isBlank() || isTranslating) 0.45f else 1f),
+                    color = if (target.isBlank() || isTranslating) palette.faint else palette.pillActiveText,
                     fontSize = 15.sp,
                     fontWeight = FontWeight.Bold,
                 )
@@ -754,9 +757,10 @@ private fun LanguagePickerSheet(
                 .padding(horizontal = 20.dp)
                 .padding(top = 16.dp)
         ) {
+            val palette = com.mochyy.mochymusic.ui.theme.AppThemeState.palette
             Text(
                 text = title,
-                color = Color.White,
+                color = palette.primary,
                 fontSize = 15.sp,
                 fontWeight = FontWeight.Bold,
             )
@@ -772,14 +776,14 @@ private fun LanguagePickerSheet(
                     .padding(horizontal = 16.dp)
             ) {
                 if (query.isEmpty()) {
-                    Text(text = stringResource(R.string.ps_lyrics_search_language), color = Color(0xFF8A8A8A), fontSize = 13.sp)
+                    Text(text = stringResource(R.string.ps_lyrics_search_language), color = palette.placeholder, fontSize = 13.sp)
                 }
                 BasicTextField(
                     value = query,
                     onValueChange = { query = it },
                     singleLine = true,
-                    textStyle = TextStyle(color = Color.White, fontSize = 13.sp),
-                    cursorBrush = SolidColor(Color.White),
+                    textStyle = TextStyle(color = palette.primary, fontSize = 13.sp),
+                    cursorBrush = SolidColor(palette.primary),
                     modifier = Modifier.fillMaxWidth(),
                 )
             }
@@ -796,7 +800,7 @@ private fun LanguagePickerSheet(
                             .padding(bottom = 8.dp)
                             .clip(RoundedCornerShape(50))
                             .background(
-                                if (isSelected) Color.White.copy(alpha = 0.20f) else MenuRowSurface
+                                if (isSelected) palette.rowSelected else MenuRowSurface
                             )
                             .clickable(
                                 interactionSource = remember { MutableInteractionSource() },
@@ -810,7 +814,7 @@ private fun LanguagePickerSheet(
                     ) {
                         Text(
                             text = label,
-                            color = Color.White,
+                            color = palette.primary,
                             fontSize = 13.sp,
                             fontWeight = FontWeight.SemiBold,
                             maxLines = 1,
@@ -835,6 +839,7 @@ internal fun PillButton(
     highlighted: Boolean = false,
     trailing: (@Composable () -> Unit)? = null,
 ) {
+    val palette = com.mochyy.mochymusic.ui.theme.AppThemeState.palette
     val alpha = if (enabled) 1f else 0.4f
     Box(
         contentAlignment = Alignment.Center,
@@ -842,7 +847,7 @@ internal fun PillButton(
             .fillMaxWidth()
             .height(46.dp)
             .clip(RoundedCornerShape(50))
-            .background(if (highlighted) Color.White.copy(alpha = 0.20f) else MenuRowSurface)
+            .background(if (highlighted) palette.rowSelected else MenuRowSurface)
             .clickable(
                 enabled = enabled,
                 interactionSource = remember { MutableInteractionSource() },
@@ -852,7 +857,7 @@ internal fun PillButton(
     ) {
         Text(
             text = label,
-            color = Color.White.copy(alpha = alpha),
+            color = palette.primary.copy(alpha = alpha),
             fontSize = 14.sp,
             fontWeight = FontWeight.Bold,
         )

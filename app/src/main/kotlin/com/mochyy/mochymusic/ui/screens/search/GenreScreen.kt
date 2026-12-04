@@ -36,8 +36,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.BiasAlignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.clipToBounds
@@ -53,6 +56,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -68,6 +72,7 @@ import com.mochyy.mochymusic.ui.component.GlassState
 import com.mochyy.mochymusic.ui.component.ProgressiveGlassBackground
 import com.mochyy.mochymusic.ui.component.RemoteFocus
 import com.mochyy.mochymusic.ui.component.glassRoot
+import com.mochyy.mochymusic.ui.theme.AppThemeState
 import com.mochyy.mochymusic.ui.utils.resize
 import com.mochyy.mochymusic.ui.utils.stableStatusBars
 import com.mochyy.mochymusic.viewmodels.CommunityPlaylistItem
@@ -79,6 +84,7 @@ import com.music.innertube.models.SongItem
 import com.music.innertube.models.YTItem
 
 private val HeaderHeight = 300.dp
+private val ArtHeaderHeight = 380.dp
 
 @Composable
 fun GenreScreen(
@@ -96,7 +102,10 @@ fun GenreScreen(
     val statusBar = WindowInsets.stableStatusBars.asPaddingValues().calculateTopPadding()
     val bottomInset = LocalPlayerAwareWindowInsets.current.asPaddingValues().calculateBottomPadding()
 
-    val enterPx = with(density) { (HeaderHeight - statusBar - 96.dp).toPx().coerceAtLeast(1f) }
+    // a known genre shows its drawing as the cover; any other page keeps the blurred artwork one
+    val art = remember(viewModel.params) { genreArtOrNull(viewModel.params) }
+    val headerHeight = if (art != null) ArtHeaderHeight else HeaderHeight
+    val enterPx = with(density) { (headerHeight - statusBar - 96.dp).toPx().coerceAtLeast(1f) }
     val latch = remember(listState) { booleanArrayOf(false) }
     val collapsed by remember(listState, enterPx) {
         derivedStateOf {
@@ -151,6 +160,8 @@ fun GenreScreen(
                     GenreHeader(
                         title = title,
                         artworkUrl = headerArt,
+                        art = art,
+                        height = headerHeight,
                         pureBlack = pureBlack,
                         progressProvider = progressProvider,
                     )
@@ -287,6 +298,7 @@ fun GenreScreen(
             progressProvider = progressProvider,
             title = title,
             pureBlack = pureBlack,
+            overArt = art != null,
             onBack = { navController.navigateUp() },
         )
     }
@@ -296,6 +308,8 @@ fun GenreScreen(
 private fun GenreHeader(
     title: String,
     artworkUrl: String?,
+    art: GenreArt?,
+    height: Dp,
     pureBlack: Boolean,
     progressProvider: () -> Float,
 ) {
@@ -307,10 +321,31 @@ private fun GenreHeader(
         modifier =
             Modifier
                 .fillMaxWidth()
-                .height(HeaderHeight)
+                .height(height)
                 .clipToBounds(),
     ) {
-        if (artworkUrl != null) {
+        if (art != null) {
+            Box(
+                modifier =
+                    Modifier
+                        .fillMaxSize()
+                        .graphicsLayer {
+                            translationY = progressProvider() * parallaxPx
+                            alpha = 1f - progressProvider() * 0.5f
+                        }
+                        .background(Brush.verticalGradient(listOf(Color(0xFF232326), pageColor))),
+            ) {
+                // the short drawings (height 80) are wide strips: cropped from the right they fill the cover
+                val strip = art.height <= 80
+                AsyncImage(
+                    model = art.image,
+                    contentDescription = null,
+                    contentScale = if (strip) ContentScale.Crop else ContentScale.FillWidth,
+                    alignment = if (strip) Alignment.CenterEnd else BiasAlignment(0f, -0.4f),
+                    modifier = Modifier.fillMaxSize(),
+                )
+            }
+        } else if (artworkUrl != null) {
             AsyncImage(
                 model = artworkUrl.resize(720, 720),
                 contentDescription = null,
@@ -338,7 +373,11 @@ private fun GenreHeader(
                         .fillMaxSize()
                         .background(
                             Brush.verticalGradient(
-                                listOf(Color(0xFF3A3A44), Color(0xFF1A1A1F), pageColor),
+                                if (AppThemeState.palette.isDark) {
+                                    listOf(Color(0xFF3A3A44), Color(0xFF1A1A1F), pageColor)
+                                } else {
+                                    listOf(AppThemeState.palette.row, AppThemeState.palette.stage, pageColor)
+                                },
                             ),
                         ),
             )
@@ -349,13 +388,25 @@ private fun GenreHeader(
                 Modifier
                     .fillMaxSize()
                     .drawWithCache {
+                        val dark = Color(0xFF232326)
+                        // over the drawing the title is white, so the shade stays dark (also in the light theme) and only the last stretch joins the page
                         val brush =
-                            Brush.verticalGradient(
-                                0f to pageColor.copy(alpha = 0.55f),
-                                0.35f to pageColor.copy(alpha = 0.25f),
-                                0.72f to pageColor.copy(alpha = 0.85f),
-                                1f to pageColor,
-                            )
+                            if (art != null) {
+                                Brush.verticalGradient(
+                                    0f to Color.Transparent,
+                                    0.45f to Color.Transparent,
+                                    0.7f to dark.copy(alpha = 0.8f),
+                                    0.9f to dark.copy(alpha = 0.92f),
+                                    1f to pageColor,
+                                )
+                            } else {
+                                Brush.verticalGradient(
+                                    0f to pageColor.copy(alpha = 0.55f),
+                                    0.35f to pageColor.copy(alpha = 0.25f),
+                                    0.72f to pageColor.copy(alpha = 0.85f),
+                                    1f to pageColor,
+                                )
+                            }
                         onDrawBehind { drawRect(brush = brush) }
                     },
         )
@@ -364,7 +415,11 @@ private fun GenreHeader(
             modifier =
                 Modifier
                     .align(Alignment.BottomStart)
-                    .padding(start = SearchHorizontalPadding, end = SearchHorizontalPadding, bottom = 28.dp)
+                    .padding(
+                        start = SearchHorizontalPadding,
+                        end = SearchHorizontalPadding,
+                        bottom = if (art != null) 44.dp else 28.dp,
+                    )
                     .graphicsLayer {
                         val p = progressProvider()
 
@@ -375,17 +430,47 @@ private fun GenreHeader(
                         transformOrigin = TransformOrigin(0f, 1f)
                     },
         ) {
-            Text(
-                text = title,
-                style =
-                    MaterialTheme.typography.displaySmall.copy(
-                        fontSize = 36.sp,
-                        fontWeight = FontWeight.Bold,
-                    ),
-                color = SearchColors.Primary,
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis,
-            )
+            if (art != null) {
+                // up to 56 sp, stepping down until no word is cut in two and everything fits
+                var fitSize by remember(title) { mutableFloatStateOf(56f) }
+                Text(
+                    text = title,
+                    style =
+                        MaterialTheme.typography.displaySmall.copy(
+                            fontSize = fitSize.sp,
+                            lineHeight = (fitSize * 1.05f).sp,
+                            fontWeight = FontWeight.ExtraBold,
+                            letterSpacing = (-1).sp,
+                        ),
+                    color = Color.White,
+                    maxLines = 2,
+                    overflow = TextOverflow.Clip,
+                    onTextLayout = { r ->
+                        val cutWord =
+                            (0 until r.lineCount - 1).any { i ->
+                                val end = r.getLineEnd(i)
+                                end in 1 until title.length &&
+                                    !title[end - 1].isWhitespace() &&
+                                    !title[end].isWhitespace()
+                            }
+                        if ((cutWord || r.didOverflowHeight || r.didOverflowWidth) && fitSize > 28f) {
+                            fitSize -= 4f
+                        }
+                    },
+                )
+            } else {
+                Text(
+                    text = title,
+                    style =
+                        MaterialTheme.typography.displaySmall.copy(
+                            fontSize = 36.sp,
+                            fontWeight = FontWeight.Bold,
+                        ),
+                    color = SearchColors.Primary,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
             if (title.isNotEmpty()) {
                 Spacer(modifier = Modifier.height(8.dp))
                 Text(
@@ -395,7 +480,7 @@ private fun GenreHeader(
                             fontSize = 12.sp,
                             lineHeight = 17.sp,
                         ),
-                    color = SearchColors.Secondary,
+                    color = if (art != null) Color.White.copy(alpha = 0.8f) else SearchColors.Secondary,
                     maxLines = 5,
                     overflow = TextOverflow.Ellipsis,
                 )
@@ -410,6 +495,7 @@ private fun GenreTopBar(
     progressProvider: () -> Float,
     title: String,
     pureBlack: Boolean,
+    overArt: Boolean,
     onBack: () -> Unit,
 ) {
     val statusBar = WindowInsets.stableStatusBars.asPaddingValues().calculateTopPadding()
@@ -476,7 +562,8 @@ private fun GenreTopBar(
                     Modifier
                         .size(36.dp)
                         .clip(CircleShape)
-                        .background(Color.White.copy(alpha = 0.10f))
+                        // the cover drawing is always dark: a dark disc with a white arrow reads on it and on the page after collapsing
+                        .background(if (overArt) Color.Black.copy(alpha = 0.55f) else SearchColors.Tile)
                         .clickable(
                             interactionSource = remember { MutableInteractionSource() },
                             indication = RemoteFocus,
@@ -487,7 +574,7 @@ private fun GenreTopBar(
                 Icon(
                     painter = painterResource(R.drawable.arrow_back),
                     contentDescription = null,
-                    tint = Color.White,
+                    tint = if (overArt) Color.White else SearchColors.Primary,
                     modifier = Modifier.size(18.dp),
                 )
             }

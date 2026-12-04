@@ -11,6 +11,7 @@ import androidx.annotation.RequiresApi
 import androidx.core.app.NotificationCompat
 import androidx.core.graphics.toColorInt
 import com.mochyy.mochymusic.R
+import com.mochyy.mochymusic.utils.AppIcons
 import com.mochyy.mochymusic.utils.isMiui
 
 object DownloadNotificationManager {
@@ -97,7 +98,6 @@ object DownloadNotificationManager {
     @RequiresApi(Build.VERSION_CODES.BAKLAVA)
     private fun showDownloadStartingModern(version: String, fileSize: String) {
         val builder = Notification.Builder(appContext, CHANNEL_ID)
-            .setSmallIcon(R.drawable.mochy_notification)
             .setContentTitle(appContext.getString(R.string.downloading_update))
             .setContentText(appContext.getString(R.string.version_file_size, version, fileSize))
             .setOngoing(true)
@@ -106,6 +106,7 @@ object DownloadNotificationManager {
             .setWhen(System.currentTimeMillis())
             .setRequestPromotedOngoing(true)
             .setShortCriticalText(appContext.getString(R.string.starting))
+        AppIcons.applySmallIcon(builder, appContext)
         setProgressBar(builder, 0)
 
         notificationManager.notify(NOTIFICATION_ID, builder.build())
@@ -114,7 +115,6 @@ object DownloadNotificationManager {
     @RequiresApi(Build.VERSION_CODES.BAKLAVA)
     private fun updateDownloadProgressModern(progress: Int, version: String) {
         val builder = Notification.Builder(appContext, CHANNEL_ID)
-            .setSmallIcon(R.drawable.mochy_notification)
             .setContentTitle(appContext.getString(R.string.downloading_update))
             .setContentText(appContext.getString(R.string.version_progress, version, progress))
             .setOngoing(progress < 100)
@@ -123,6 +123,7 @@ object DownloadNotificationManager {
             .setWhen(System.currentTimeMillis())
             .setRequestPromotedOngoing(progress < 100)
             .setShortCriticalText("$progress%")
+        AppIcons.applySmallIcon(builder, appContext)
         setProgressBar(builder, progress)
 
         notificationManager.notify(NOTIFICATION_ID, builder.build())
@@ -182,8 +183,7 @@ object DownloadNotificationManager {
     }
 
     private fun showDownloadStartingLegacy(version: String, fileSize: String) {
-        val notification = NotificationCompat.Builder(appContext, CHANNEL_ID)
-            .setSmallIcon(R.drawable.mochy_notification)
+        val builder = NotificationCompat.Builder(appContext, CHANNEL_ID)
             .setContentTitle(appContext.getString(R.string.downloading_update))
             .setContentText(appContext.getString(R.string.version_file_size, version, fileSize))
             .setProgress(100, 0, false)
@@ -191,14 +191,12 @@ object DownloadNotificationManager {
             .setPriority(NotificationCompat.PRIORITY_HIGH)
             .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
             .setCategory(NotificationCompat.CATEGORY_PROGRESS)
-            .build()
 
-        notificationManager.notify(NOTIFICATION_ID, notification)
+        notificationManager.notify(NOTIFICATION_ID, AppIcons.applySmallIcon(builder, appContext).build())
     }
 
     private fun updateDownloadProgressLegacy(progress: Int, version: String) {
-        val notification = NotificationCompat.Builder(appContext, CHANNEL_ID)
-            .setSmallIcon(R.drawable.mochy_notification)
+        val builder = NotificationCompat.Builder(appContext, CHANNEL_ID)
             .setContentTitle(appContext.getString(R.string.downloading_update))
             .setContentText(appContext.getString(R.string.version_progress, version, progress))
             .setProgress(100, progress, false)
@@ -206,9 +204,8 @@ object DownloadNotificationManager {
             .setPriority(NotificationCompat.PRIORITY_HIGH)
             .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
             .setCategory(NotificationCompat.CATEGORY_PROGRESS)
-            .build()
 
-        notificationManager.notify(NOTIFICATION_ID, notification)
+        notificationManager.notify(NOTIFICATION_ID, AppIcons.applySmallIcon(builder, appContext).build())
     }
 
     private fun showDownloadCompleteLegacy(version: String, filePath: String) {

@@ -96,13 +96,13 @@ private fun shareText(size: Float, weight: FontWeight = FontWeight.Bold, color: 
 internal fun MochyMark(color: Color, size: Float = 14f) {
     Row(verticalAlignment = Alignment.CenterVertically) {
         Icon(
-            painter = painterResource(R.drawable.ic_mochy_mark),
+            painter = com.mochyy.mochymusic.ui.component.rememberAppMarkPainter(),
             contentDescription = null,
             tint = color,
             modifier = Modifier.size((size + 2f).dp),
         )
         Spacer(Modifier.width(6.dp))
-        Text("Mochy", style = shareText(size, color = color, tracking = -0.4f))
+        Text("Dezzy", style = shareText(size, color = color, tracking = -0.4f))
     }
 }
 

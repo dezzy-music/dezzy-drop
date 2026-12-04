@@ -217,13 +217,14 @@ private fun Modifier.revealWidth(full: Dp, progress: () -> Float) = layout { mea
 @Composable
 private fun ModuleCard(entry: ModuleEntry, lifted: Boolean, updating: Boolean, onUpdate: () -> Unit, onClick: () -> Unit, hold: Modifier) {
     val info = entry.module.info
+    val palette = com.mochyy.mochymusic.ui.theme.AppThemeState.palette
     Row(
         verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier
             .fillMaxWidth()
             .fillMaxHeight()
             .clip(RoundedCornerShape(26.dp))
-            .background(if (lifted) Color(0xFF222225) else ModuleRowColor)
+            .background(if (lifted) palette.rowSelected else ModuleRowColor)
             .clickable(onClick = onClick)
             // after the click, so a hold that lets go without moving eats the release instead of opening the module
             .then(hold)
@@ -236,14 +237,14 @@ private fun ModuleCard(entry: ModuleEntry, lifted: Boolean, updating: Boolean, o
                 Column(Modifier.weight(1f)) {
                     Text(
                         info.name, fontFamily = InterFontFamily, fontWeight = FontWeight.Bold, fontSize = 21.sp,
-                        letterSpacing = (-0.6).sp, color = Color.White, maxLines = 1, overflow = TextOverflow.Ellipsis,
+                        letterSpacing = (-0.6).sp, color = LabColors.Primary, maxLines = 1, overflow = TextOverflow.Ellipsis,
                     )
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         StatusDot(statusColor(entry), size = 7.dp)
                         Spacer(Modifier.width(6.dp))
                         Text(
                             moduleStatus(entry), fontFamily = InterFontFamily, fontWeight = FontWeight.SemiBold, fontSize = 12.sp,
-                            color = Color.White.copy(alpha = 0.85f), maxLines = 1, overflow = TextOverflow.Ellipsis,
+                            color = LabColors.Secondary, maxLines = 1, overflow = TextOverflow.Ellipsis,
                         )
                     }
                 }
@@ -252,12 +253,12 @@ private fun ModuleCard(entry: ModuleEntry, lifted: Boolean, updating: Boolean, o
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End, verticalAlignment = Alignment.CenterVertically) {
                 Text(
                     featureSummary(entry.module.adds), fontFamily = InterFontFamily, fontWeight = FontWeight.Bold, fontSize = 12.sp,
-                    color = Color.White, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false),
+                    color = LabColors.Primary, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false),
                 )
                 Box(Modifier.padding(horizontal = 6.dp).size(width = 1.dp, height = 7.dp).background(LabColors.Secondary))
                 Text(
                     stringResource(R.string.module_version, info.version), fontFamily = InterFontFamily, fontWeight = FontWeight.Bold,
-                    fontSize = 12.sp, color = Color.White, maxLines = 1,
+                    fontSize = 12.sp, color = LabColors.Primary, maxLines = 1,
                 )
             }
         }
@@ -267,20 +268,21 @@ private fun ModuleCard(entry: ModuleEntry, lifted: Boolean, updating: Boolean, o
 // a newer copy is out: one tap brings it in right from the list
 @Composable
 private fun UpdatePill(updating: Boolean, onClick: () -> Unit) {
+    val palette = com.mochyy.mochymusic.ui.theme.AppThemeState.palette
     Row(
         verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier
             .padding(start = 8.dp)
             .clip(RoundedCornerShape(50))
-            .background(Color.White)
+            .background(palette.pillActiveBg)
             .clickable(enabled = !updating, onClick = onClick)
             .padding(horizontal = 10.dp, vertical = 5.dp),
     ) {
         if (updating) {
-            androidx.compose.material3.CircularProgressIndicator(color = Color.Black, strokeWidth = 1.5.dp, modifier = Modifier.size(11.dp))
+            androidx.compose.material3.CircularProgressIndicator(color = palette.pillActiveText, strokeWidth = 1.5.dp, modifier = Modifier.size(11.dp))
         } else {
             androidx.compose.material3.Icon(
-                androidx.compose.ui.res.painterResource(R.drawable.download), null, tint = Color.Black, modifier = Modifier.size(12.dp),
+                androidx.compose.ui.res.painterResource(R.drawable.download), null, tint = palette.pillActiveText, modifier = Modifier.size(12.dp),
             )
         }
         Spacer(Modifier.width(5.dp))

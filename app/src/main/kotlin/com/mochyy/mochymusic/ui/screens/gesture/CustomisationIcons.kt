@@ -1,7 +1,10 @@
-// customisation's launcher icons: the one in use, and behind a chevron every family's ready-made ones and a custom colour each
+// customisation's launcher icons: the one in use, every family's ready-made ones, custom colours, and SVG import
 
 package com.mochyy.mochymusic.ui.screens.gesture
 
+import android.widget.Toast
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateFloatAsState
@@ -19,6 +22,8 @@ import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -34,6 +39,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
@@ -46,7 +52,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.painter.BitmapPainter
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.layout.ContentScale
@@ -61,6 +69,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.mochyy.mochymusic.R
+import com.mochyy.mochymusic.ui.component.RemoteFocus
 import com.mochyy.mochymusic.ui.component.pressBounce
 import com.mochyy.mochymusic.ui.component.rememberResourcePainter
 import com.mochyy.mochymusic.ui.player.findActivity
@@ -69,15 +78,17 @@ import com.mochyy.mochymusic.utils.AppIcon
 import com.mochyy.mochymusic.utils.AppIconColor
 import com.mochyy.mochymusic.utils.AppIconFamily
 import com.mochyy.mochymusic.utils.AppIcons
+import com.mochyy.mochymusic.utils.CustomSvgIconInfo
+import com.mochyy.mochymusic.utils.CustomSvgRenderer
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
-import com.mochyy.mochymusic.ui.component.RemoteFocus
+import kotlinx.coroutines.withContext
 
 private val TileSize = 66.dp
 // close to a launcher's squircle, so the tile reads as the icon it will be
 private val TileShape = RoundedCornerShape(TileSize * 0.27f)
-private val TileRing = Color.White.copy(alpha = 0.12f)
-private val TileRingPicked = Color.White.copy(alpha = 0.9f)
+private val TileRing: Color get() = LabColors.Primary.copy(alpha = 0.14f)
+private val TileRingPicked: Color get() = LabColors.Primary.copy(alpha = 0.9f)
 
 // the custom colours sit in two rows of six, which fit across any phone
 private val SwatchSize = 30.dp
@@ -89,22 +100,66 @@ internal fun IconsSection() {
     val haptic = LocalHapticFeedback.current
     val scope = rememberCoroutineScope()
     var picked by remember { mutableStateOf(AppIcons.current(context)) }
+    val markChangeTick by AppIcons.markChangeFlow(context).collectAsState(initial = 0L)
+    val svgInfo = remember(markChangeTick) { AppIcons.customSvgInfo(context) }
+    val svgBitmap = remember(markChangeTick, svgInfo.exists, svgInfo.color) {
+        if (svgInfo.exists) AppIcons.customSvgColorBitmap(context, sizePx = 192, color = svgInfo.color) else null
+    }
     var expanded by rememberSaveable { mutableStateOf(false) }
     // the family whose colours are open under its customize button
     var customizing by remember { mutableStateOf<AppIconFamily?>(null) }
+    var customizingSvg by remember { mutableStateOf(false) }
     // each family's custom tile keeps the colour last picked for it, starting from the one in use
     val customColors = remember { mutableStateMapOf<AppIconFamily, AppIconColor>().apply { picked.color?.let { put(picked.family, it) } } }
     val art = rememberIconArt()
 
+    val svgPicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+        if (uri == null) return@rememberLauncherForActivityResult
+        scope.launch {
+            val appContext = context.applicationContext
+            // no picked file may crash the app: any failure reads as an invalid svg
+            val imported = withContext(Dispatchers.IO) {
+                runCatching {
+                    val raw = context.contentResolver.openInputStream(uri)?.let { CustomSvgRenderer.readSvg(it) }
+                        ?: throw IllegalArgumentException("Empty stream")
+                    AppIcons.importSvg(appContext, raw).getOrThrow()
+                }.onSuccess {
+                    // a pinned shortcut is redrawn in place, otherwise the system asks to add one
+                    if (AppIcons.isCustomSvgPinned(appContext)) AppIcons.refreshPinnedSvg(appContext)
+                    else AppIcons.pinCustomSvgShortcut(appContext)
+                }
+            }
+            if (imported.isSuccess) {
+                haptic.performHapticFeedback(HapticFeedbackType.SegmentTick)
+                context.findActivity()?.let { AppIcons.syncSplash(it, picked) }
+                customizing = null
+                customizingSvg = false
+            } else {
+                Toast.makeText(context, R.string.app_icon_svg_invalid, Toast.LENGTH_SHORT).show()
+            }
+        }
+    }
+
     fun pick(icon: AppIcon) {
         icon.color?.let { customColors[icon.family] = it }
-        if (icon == picked) return
+        if (icon == picked && !svgInfo.active) return
         haptic.performHapticFeedback(HapticFeedbackType.SegmentTick)
         picked = icon
-        // the next launch's splash goes with it: the icon itself for an anime one, the bare mark for the rest
+        // the next launch's splash goes with it: the icon itself for anime, D or Star mark for the rest
         context.findActivity()?.let { AppIcons.syncSplash(it, icon) }
         // the package manager is a call to the system, kept off the main thread
         scope.launch(Dispatchers.IO) { AppIcons.apply(context.applicationContext, icon) }
+    }
+
+    fun pickSvg(color: AppIconColor? = svgInfo.color) {
+        if (!svgInfo.exists) {
+            svgPicker.launch(arrayOf("image/svg+xml", "text/xml", "*/*"))
+            return
+        }
+        haptic.performHapticFeedback(HapticFeedbackType.SegmentTick)
+        AppIcons.selectCustomSvg(context.applicationContext, color)
+        scope.launch(Dispatchers.IO) { AppIcons.refreshPinnedSvg(context.applicationContext) }
+        context.findActivity()?.let { AppIcons.syncSplash(it, picked) }
     }
 
     Column(
@@ -112,9 +167,20 @@ internal fun IconsSection() {
             .fillMaxWidth()
             .clip(CardShape)
             .background(LabColors.Card)
+            .then(
+                if (LabColors.CardBorder.alpha > 0f) Modifier.border(1.dp, LabColors.CardBorder, CardShape)
+                else Modifier
+            )
             .padding(top = CardTextInset, bottom = 20.dp),
     ) {
-        PickedIcon(icon = picked, art = art, expanded = expanded, onToggle = { expanded = !expanded })
+        PickedIcon(
+            icon = picked,
+            svgInfo = svgInfo,
+            svgBitmap = svgBitmap,
+            art = art,
+            expanded = expanded,
+            onToggle = { expanded = !expanded },
+        )
         AnimatedVisibility(
             visible = expanded,
             enter = expandVertically(expandFrom = Alignment.Top) + fadeIn(),
@@ -124,18 +190,38 @@ internal fun IconsSection() {
                 AppIconFamily.entries.forEach { family ->
                     FamilyIcons(
                         family = family,
-                        picked = picked,
+                        picked = if (svgInfo.active) null else picked,
                         customColor = customColors[family] ?: AppIconColor.entries.first(),
                         art = art,
                         customizing = customizing == family,
                         onPick = ::pick,
-                        onCustomize = { customizing = if (customizing == family) null else family },
+                        onCustomize = {
+                            customizingSvg = false
+                            customizing = if (customizing == family) null else family
+                        },
                     )
                 }
+                CustomSvgSection(
+                    svgInfo = svgInfo,
+                    svgBitmap = svgBitmap,
+                    customizing = customizingSvg,
+                    onPickSvg = { pickSvg(svgInfo.color) },
+                    onImportSvg = { svgPicker.launch(arrayOf("image/svg+xml", "text/xml", "*/*")) },
+                    onToggleCustomize = {
+                        customizing = null
+                        customizingSvg = !customizingSvg
+                    },
+                    onPickColor = { color -> pickSvg(color) },
+                    onPinShortcut = {
+                        if (!AppIcons.pinCustomSvgShortcut(context)) {
+                            Toast.makeText(context, R.string.app_icon_svg_pin_unsupported, Toast.LENGTH_SHORT).show()
+                        }
+                    },
+                )
                 Text(
-                    text = stringResource(R.string.customise_icons_caption),
+                    text = stringResource(if (svgInfo.active) R.string.app_icon_svg_caption else R.string.customise_icons_caption),
                     style = CaptionStyle,
-                    color = Color.White.copy(alpha = 0.45f),
+                    color = LabColors.Secondary,
                     modifier = Modifier.padding(start = CardTextInset, end = CardTextInset, top = 16.dp),
                 )
             }
@@ -146,13 +232,22 @@ internal fun IconsSection() {
 // each piece of art loaded once and shared by every tile, through coil so the anime bitmap decodes off the main thread (it cost 20 ms on the page's first frame)
 @Composable
 private fun rememberIconArt(): Map<Int, Painter> {
-    val ids = remember { AppIcon.entries.map { it.foreground }.distinct() }
+    val ids = remember {
+        (AppIcon.entries.map { it.foreground } + AppIcon.entries.mapNotNull { it.backgroundDrawable }).distinct()
+    }
     return ids.associateWith { rememberResourcePainter(it) }
 }
 
 // the icon in use with its name and family, and the chevron that opens every other choice
 @Composable
-private fun PickedIcon(icon: AppIcon, art: Map<Int, Painter>, expanded: Boolean, onToggle: () -> Unit) {
+private fun PickedIcon(
+    icon: AppIcon,
+    svgInfo: CustomSvgIconInfo,
+    svgBitmap: android.graphics.Bitmap?,
+    art: Map<Int, Painter>,
+    expanded: Boolean,
+    onToggle: () -> Unit,
+) {
     val turn by animateFloatAsState(if (expanded) 180f else 0f, tween(260), label = "iconsChevron")
     val interaction = remember { MutableInteractionSource() }
     Column(
@@ -164,25 +259,29 @@ private fun PickedIcon(icon: AppIcon, art: Map<Int, Painter>, expanded: Boolean,
         Text(
             text = stringResource(R.string.customise_icons),
             style = CardLabelStyle,
-            color = Color.White.copy(alpha = 0.9f),
+            color = LabColors.Primary.copy(alpha = 0.9f),
         )
         Spacer(Modifier.height(16.dp))
         Row(verticalAlignment = Alignment.CenterVertically) {
-            IconArt(icon = icon, art = art, picked = true)
+            if (svgInfo.active && svgBitmap != null) {
+                SvgIconArt(bitmap = svgBitmap, color = svgInfo.color, picked = true)
+            } else {
+                IconArt(icon = icon, art = art, picked = true)
+            }
             Spacer(Modifier.width(16.dp))
             Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    text = stringResource(icon.label),
+                    text = stringResource(if (svgInfo.active) R.string.app_icon_svg_title else icon.label),
                     style = CardLabelStyle,
-                    color = Color.White,
+                    color = LabColors.Primary,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
                 Spacer(Modifier.height(6.dp))
                 Text(
-                    text = stringResource(icon.family.title),
+                    text = stringResource(if (svgInfo.active) R.string.app_icon_family_svg else icon.family.title),
                     style = CaptionStyle,
-                    color = Color.White.copy(alpha = 0.5f),
+                    color = LabColors.Secondary,
                 )
             }
             Box(
@@ -191,12 +290,12 @@ private fun PickedIcon(icon: AppIcon, art: Map<Int, Painter>, expanded: Boolean,
                     .size(34.dp)
                     .pressBounce(interaction, pressedScale = 0.9f)
                     .clip(CircleShape)
-                    .background(Color.White.copy(alpha = 0.08f)),
+                    .background(LabColors.Row),
             ) {
                 Icon(
                     painter = painterResource(R.drawable.expand_more),
                     contentDescription = stringResource(if (expanded) R.string.customise_icons_show_less else R.string.customise_icons_show_all),
-                    tint = Color.White.copy(alpha = 0.8f),
+                    tint = LabColors.Primary.copy(alpha = 0.8f),
                     modifier = Modifier
                         .size(22.dp)
                         .graphicsLayer { rotationZ = turn },
@@ -210,7 +309,7 @@ private fun PickedIcon(icon: AppIcon, art: Map<Int, Painter>, expanded: Boolean,
 @Composable
 private fun FamilyIcons(
     family: AppIconFamily,
-    picked: AppIcon,
+    picked: AppIcon?,
     customColor: AppIconColor,
     art: Map<Int, Painter>,
     customizing: Boolean,
@@ -221,7 +320,7 @@ private fun FamilyIcons(
     Text(
         text = stringResource(family.title),
         style = CaptionStyle,
-        color = Color.White.copy(alpha = 0.5f),
+        color = LabColors.Secondary,
         modifier = Modifier.padding(horizontal = CardTextInset),
     )
     Spacer(Modifier.height(10.dp))
@@ -240,7 +339,7 @@ private fun FamilyIcons(
         }
         val custom = AppIcon.custom(family, customColor)
         IconTile(icon = custom, art = art, picked = custom == picked, onClick = { onPick(custom) }) {
-            CustomizeButton(open = customizing, onClick = onCustomize)
+            ActionPillButton(text = stringResource(R.string.app_icon_customize), active = customizing, onClick = onCustomize)
         }
     }
     AnimatedVisibility(
@@ -249,6 +348,105 @@ private fun FamilyIcons(
         exit = shrinkVertically(shrinkTowards = Alignment.Top) + fadeOut(),
     ) {
         ColorSwatches(selected = customColor, onPick = { color -> onPick(AppIcon.custom(family, color)) })
+    }
+}
+
+@Composable
+private fun CustomSvgSection(
+    svgInfo: CustomSvgIconInfo,
+    svgBitmap: android.graphics.Bitmap?,
+    customizing: Boolean,
+    onPickSvg: () -> Unit,
+    onImportSvg: () -> Unit,
+    onToggleCustomize: () -> Unit,
+    onPickColor: (AppIconColor?) -> Unit,
+    onPinShortcut: () -> Unit,
+) {
+    Spacer(Modifier.height(18.dp))
+    Text(
+        text = stringResource(R.string.app_icon_family_svg),
+        style = CaptionStyle,
+        color = LabColors.Secondary,
+        modifier = Modifier.padding(horizontal = CardTextInset),
+    )
+    Spacer(Modifier.height(10.dp))
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = CardTextInset),
+    ) {
+        val interaction = remember { MutableInteractionSource() }
+        if (svgInfo.exists && svgBitmap != null) {
+            SvgIconArt(
+                bitmap = svgBitmap,
+                color = svgInfo.color,
+                picked = svgInfo.active,
+                modifier = Modifier
+                    .pressBounce(interaction, pressedScale = 0.94f)
+                    .clickable(interactionSource = interaction, indication = RemoteFocus, onClick = onPickSvg),
+            )
+        } else {
+            Box(
+                contentAlignment = Alignment.Center,
+                modifier = Modifier
+                    .size(TileSize)
+                    .pressBounce(interaction, pressedScale = 0.94f)
+                    .clip(TileShape)
+                    .background(LabColors.Row)
+                    .border(1.dp, TileRing, TileShape)
+                    .clickable(interactionSource = interaction, indication = RemoteFocus, onClick = onImportSvg),
+            ) {
+                Icon(
+                    painter = painterResource(R.drawable.add),
+                    contentDescription = stringResource(R.string.app_icon_svg_import),
+                    tint = LabColors.Primary.copy(alpha = 0.8f),
+                    modifier = Modifier.size(26.dp),
+                )
+            }
+        }
+        @OptIn(ExperimentalLayoutApi::class)
+        FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+            modifier = Modifier.weight(1f),
+        ) {
+            ActionPillButton(
+                text = stringResource(if (svgInfo.exists) R.string.app_icon_svg_replace else R.string.app_icon_svg_import),
+                active = false,
+                onClick = onImportSvg,
+            )
+            if (svgInfo.exists) {
+                ActionPillButton(
+                    text = stringResource(R.string.app_icon_customize),
+                    active = customizing,
+                    onClick = onToggleCustomize,
+                )
+                ActionPillButton(
+                    text = stringResource(R.string.app_icon_svg_pin),
+                    active = false,
+                    onClick = onPinShortcut,
+                )
+            }
+        }
+    }
+    AnimatedVisibility(
+        visible = customizing && svgInfo.exists,
+        enter = expandVertically(expandFrom = Alignment.Top) + fadeIn(),
+        exit = shrinkVertically(shrinkTowards = Alignment.Top) + fadeOut(),
+    ) {
+        Column {
+            ColorSwatches(selected = svgInfo.color, onPick = { onPickColor(it) })
+            Spacer(Modifier.height(10.dp))
+            Box(modifier = Modifier.padding(horizontal = CardTextInset)) {
+                ActionPillButton(
+                    text = stringResource(R.string.app_icon_svg_transparent),
+                    active = svgInfo.color == null,
+                    onClick = { onPickColor(null) },
+                )
+            }
+        }
     }
 }
 
@@ -287,6 +485,14 @@ private fun IconArt(icon: AppIcon, art: Map<Int, Painter>, picked: Boolean, modi
             .drawBehind { drawRect(fill) }
             .border(if (picked) 2.dp else 1.dp, ring, TileShape),
     ) {
+        icon.backgroundDrawable?.let { bgId ->
+            Image(
+                painter = art.getValue(bgId),
+                contentDescription = null,
+                contentScale = ContentScale.Crop,
+                modifier = Modifier.requiredSize(TileSize * 1.5f),
+            )
+        }
         Image(
             painter = art.getValue(icon.foreground),
             contentDescription = null,
@@ -297,38 +503,65 @@ private fun IconArt(icon: AppIcon, art: Map<Int, Painter>, picked: Boolean, modi
 }
 
 @Composable
+private fun SvgIconArt(
+    bitmap: android.graphics.Bitmap,
+    color: AppIconColor?,
+    picked: Boolean,
+    modifier: Modifier = Modifier,
+) {
+    val ring by animateColorAsState(if (picked) TileRingPicked else TileRing, tween(220), label = "svgRing")
+    val fill by animateColorAsState(color?.let { colorResource(it.background) } ?: colorResource(R.color.app_icon_bg_1), tween(220), label = "svgFill")
+    val painter = remember(bitmap) { BitmapPainter(bitmap.asImageBitmap()) }
+    Box(
+        contentAlignment = Alignment.Center,
+        modifier = modifier
+            .size(TileSize)
+            .clip(TileShape)
+            .drawBehind { drawRect(fill) }
+            .border(if (picked) 2.dp else 1.dp, ring, TileShape),
+    ) {
+        Image(
+            painter = painter,
+            contentDescription = null,
+            contentScale = ContentScale.Fit,
+            modifier = Modifier.size(TileSize * 0.78f),
+        )
+    }
+}
+
+@Composable
 private fun TileLabel(text: String, picked: Boolean) {
     Text(
         text = text,
         style = CaptionStyle,
-        color = Color.White.copy(alpha = if (picked) 0.95f else 0.6f),
+        color = if (picked) LabColors.Primary else LabColors.Secondary,
         maxLines = 1,
         overflow = TextOverflow.Ellipsis,
     )
 }
 
-// the pill under a custom tile that opens and closes its family's colours, filled while they're open
 @Composable
-private fun CustomizeButton(open: Boolean, onClick: () -> Unit) {
-    val fill by animateColorAsState(if (open) Color.White.copy(alpha = 0.9f) else Color.White.copy(alpha = 0.1f), tween(220), label = "customizeFill")
+private fun ActionPillButton(text: String, active: Boolean, onClick: () -> Unit) {
+    val palette = com.mochyy.mochymusic.ui.theme.AppThemeState.palette
+    val fill by animateColorAsState(if (active) palette.pillActiveBg else palette.row, tween(220), label = "customizeFill")
     val interaction = remember { MutableInteractionSource() }
     Text(
-        text = stringResource(R.string.app_icon_customize),
+        text = text,
         style = CaptionStyle,
-        color = if (open) Color.Black else Color.White.copy(alpha = 0.85f),
+        color = if (active) palette.pillActiveText else palette.primary,
         maxLines = 1,
         modifier = Modifier
             .pressBounce(interaction, pressedScale = 0.92f)
             .clip(CircleShape)
             .drawBehind { drawRect(fill) }
             .clickable(interactionSource = interaction, indication = RemoteFocus, onClick = onClick)
-            .padding(horizontal = 9.dp, vertical = 4.dp),
+            .padding(horizontal = 10.dp, vertical = 5.dp),
     )
 }
 
 // the twelve custom colours; tapping one puts the family's art on it straight away
 @Composable
-private fun ColorSwatches(selected: AppIconColor, onPick: (AppIconColor) -> Unit) {
+private fun ColorSwatches(selected: AppIconColor?, onPick: (AppIconColor) -> Unit) {
     Column(
         verticalArrangement = Arrangement.spacedBy(12.dp),
         modifier = Modifier

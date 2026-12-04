@@ -74,6 +74,8 @@ private fun StandaloneAmbientBackground(thumbnailUrl: String?, animate: Boolean,
     )
 }
 
+internal val LocalSupportsLightPlayerBg = androidx.compose.runtime.compositionLocalOf { false }
+
 @Composable
 fun PlayerBackgroundPreview(
     style: PlayerBackgroundStyle,
@@ -97,7 +99,9 @@ fun PlayerBackgroundPreview(
         )
         return
     }
-    Box(modifier = modifier.background(Color(0xFF1A1A1C))) {
+    val allowLight = LocalSupportsLightPlayerBg.current && !com.mochyy.mochymusic.ui.theme.AppThemeState.palette.isDark
+    val pageBg = if (allowLight) com.mochyy.mochymusic.ui.theme.AppThemeState.palette.page else Color(0xFF1A1A1C)
+    Box(modifier = modifier.background(pageBg)) {
         CoverGradientBackdrop(
             thumbnailUrl = thumbnailUrl,
             width = width,
@@ -111,18 +115,34 @@ fun PlayerBackgroundPreview(
 
 @Composable
 private fun SolidBackground(pureBlack: Boolean, modifier: Modifier = Modifier) {
-    val color = if (pureBlack) Color.Black else MaterialTheme.colorScheme.surfaceContainer
+    val palette = com.mochyy.mochymusic.ui.theme.AppThemeState.palette
+    val allowLight = LocalSupportsLightPlayerBg.current && !palette.isDark
+    val color = when {
+        allowLight -> palette.page
+        pureBlack -> Color.Black
+        else -> Color(0xFF18181C)
+    }
     Box(modifier = modifier.background(color))
 }
 
 @Composable
 private fun DarkGradientBackground(modifier: Modifier = Modifier) {
-    val brush = remember {
-        Brush.verticalGradient(
-            0f to Color(0xFF2A2A2E),
-            0.55f to Color(0xFF1A1A1D),
-            1f to Color(0xFF0E0E10),
-        )
+    val palette = com.mochyy.mochymusic.ui.theme.AppThemeState.palette
+    val allowLight = LocalSupportsLightPlayerBg.current && !palette.isDark
+    val brush = remember(allowLight, palette.card, palette.page, palette.stage) {
+        if (!allowLight) {
+            Brush.verticalGradient(
+                0f to Color(0xFF2A2A2E),
+                0.55f to Color(0xFF1A1A1D),
+                1f to Color(0xFF0E0E10),
+            )
+        } else {
+            Brush.verticalGradient(
+                0f to palette.card,
+                0.55f to palette.page,
+                1f to palette.stage,
+            )
+        }
     }
     Box(modifier = modifier.background(brush))
 }

@@ -286,10 +286,11 @@ private fun RowScope.WideBarToggle(icon: Int, on: Boolean, label: String, onClic
             .clickable(interactionSource = interaction, indication = RemoteFocus, onClick = onClick),
         contentAlignment = Alignment.Center,
     ) {
+        val barInk = com.mochyy.mochymusic.ui.theme.AppThemeState.palette.primary
         Icon(
             painter = painterResource(icon),
             contentDescription = label,
-            tint = Color.White,
+            tint = barInk,
             modifier = Modifier
                 .size(21.dp)
                 .graphicsLayer { alpha = 0.5f + 0.5f * lit },
@@ -304,7 +305,7 @@ private fun RowScope.WideBarToggle(icon: Int, on: Boolean, label: String, onClic
                     scaleX = lit
                     scaleY = lit
                 }
-                .background(Color.White, CircleShape),
+                .background(barInk, CircleShape),
         )
     }
 }

@@ -18,6 +18,7 @@ import androidx.lifecycle.ProcessLifecycleOwner
 import com.mochyy.mochymusic.MainActivity
 import com.mochyy.mochymusic.R
 import com.mochyy.mochymusic.ui.component.TopToaster
+import com.mochyy.mochymusic.utils.AppIcons
 
 // the phone's side of "your tv and phone are in step": a banner while mochy is open, a quiet notification otherwise
 internal object PhoneLinkNotices {
@@ -61,18 +62,14 @@ internal object PhoneLinkNotices {
             android.app.PendingIntent.FLAG_IMMUTABLE or android.app.PendingIntent.FLAG_UPDATE_CURRENT,
         )
         // one notice that's replaced each time, so a tv syncing all evening leaves one line, not a pile
-        manager.notify(
-            NoticeId,
-            NotificationCompat.Builder(context, ChannelId)
-                .setSmallIcon(R.drawable.mochy_notification)
-                .setContentTitle(title)
-                .setContentText(detail)
-                .setContentIntent(open)
-                .setAutoCancel(true)
-                .setSilent(true)
-                .setTimeoutAfter(NoticeLifetimeMs)
-                .build(),
-        )
+        val builder = NotificationCompat.Builder(context, ChannelId)
+            .setContentTitle(title)
+            .setContentText(detail)
+            .setContentIntent(open)
+            .setAutoCancel(true)
+            .setSilent(true)
+            .setTimeoutAfter(NoticeLifetimeMs)
+        manager.notify(NoticeId, AppIcons.applySmallIcon(builder, context).build())
     }
 
     // gone on its own after a while, it's news only for a bit

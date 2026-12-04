@@ -212,10 +212,11 @@ private fun Modifier.searchPlacement(list: LazyListState, stick: State<Float>, s
 @Composable
 private fun StoreBlur(glass: GlassState, veil: State<Float>, height: Dp) {
     Box(Modifier.fillMaxWidth().height(height).graphicsLayer { alpha = veil.value }) {
+        val palette = com.mochyy.mochymusic.ui.theme.AppThemeState.palette
         ProgressiveGlassBackground(
             state = glass,
             maxBlurRadius = { 40f * veil.value },
-            foundationColor = Color.Black.copy(alpha = 0.55f),
+            foundationColor = palette.page.copy(alpha = 0.55f),
             direction = BlurDirection.BottomToTop,
             steps = 3,
             modifier = Modifier.fillMaxSize(),
@@ -223,7 +224,7 @@ private fun StoreBlur(glass: GlassState, veil: State<Float>, height: Dp) {
         // the top darkens so the status bar and buttons stay readable over a bright banner
         Box(
             Modifier.fillMaxSize().drawWithCache {
-                val scrim = Brush.verticalGradient(0f to Color.Black.copy(alpha = 0.85f), 0.45f to Color.Black.copy(alpha = 0.35f), 1f to Color.Transparent)
+                val scrim = Brush.verticalGradient(0f to palette.page.copy(alpha = 0.85f), 0.45f to palette.page.copy(alpha = 0.35f), 1f to Color.Transparent)
                 onDrawBehind { drawRect(scrim) }
             },
         )
@@ -236,7 +237,7 @@ private fun BarButton(icon: Int, description: String, onClick: () -> Unit, modif
         modifier = modifier.size(StoreButton).clip(CircleShape).background(BrowserCard).clickable(onClick = onClick),
         contentAlignment = Alignment.Center,
     ) {
-        Icon(painterResource(icon), description, tint = Color.White, modifier = Modifier.size(18.dp))
+        Icon(painterResource(icon), description, tint = com.mochyy.mochymusic.ui.theme.AppThemeState.palette.primary, modifier = Modifier.size(18.dp))
     }
 }
 
@@ -264,7 +265,7 @@ private fun StoreChip(label: String, on: Boolean, onClick: () -> Unit) {
             .padding(horizontal = 15.dp),
         contentAlignment = Alignment.Center,
     ) {
-        Text(label, color = if (on) Color.White else BrowserSoft, fontFamily = InterFontFamily, fontWeight = FontWeight.SemiBold, fontSize = 13.sp, maxLines = 1)
+        Text(label, color = if (on) com.mochyy.mochymusic.ui.theme.AppThemeState.palette.primary else BrowserSoft, fontFamily = InterFontFamily, fontWeight = FontWeight.SemiBold, fontSize = 13.sp, maxLines = 1)
     }
 }
 
@@ -273,6 +274,7 @@ private fun StoreChip(label: String, on: Boolean, onClick: () -> Unit) {
 private fun StoreSearch(open: Boolean, query: String, onQuery: (String) -> Unit, onOpen: () -> Unit, onClose: () -> Unit, shown: State<Float>, modifier: Modifier) {
     val focus = remember { FocusRequester() }
     val focusManager = LocalFocusManager.current
+    val ink = com.mochyy.mochymusic.ui.theme.AppThemeState.palette.primary
     LaunchedEffect(open) {
         if (open) focus.requestFocus() else focusManager.clearFocus()
     }
@@ -284,7 +286,7 @@ private fun StoreSearch(open: Boolean, query: String, onQuery: (String) -> Unit,
             .padding(horizontal = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Icon(painterResource(R.drawable.search_outline), stringResource(R.string.module_browser_search), tint = Color.White, modifier = Modifier.size(24.dp))
+        Icon(painterResource(R.drawable.search_outline), stringResource(R.string.module_browser_search), tint = ink, modifier = Modifier.size(24.dp))
         if (open) {
             Box(Modifier.weight(1f).padding(start = 10.dp).graphicsLayer { alpha = shown.value }, contentAlignment = Alignment.CenterStart) {
                 if (query.isEmpty()) {
@@ -294,15 +296,15 @@ private fun StoreSearch(open: Boolean, query: String, onQuery: (String) -> Unit,
                     value = query,
                     onValueChange = onQuery,
                     singleLine = true,
-                    cursorBrush = SolidColor(Color.White),
+                    cursorBrush = SolidColor(ink),
                     keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
-                    textStyle = TextStyle(color = Color.White, fontFamily = InterFontFamily, fontWeight = FontWeight.SemiBold, fontSize = 16.sp),
+                    textStyle = TextStyle(color = ink, fontFamily = InterFontFamily, fontWeight = FontWeight.SemiBold, fontSize = 16.sp),
                     modifier = Modifier.fillMaxWidth().focusRequester(focus),
                 )
             }
             Spacer(Modifier.width(6.dp))
             Icon(
-                painterResource(R.drawable.close), stringResource(R.string.module_store_close_search), tint = Color.White,
+                painterResource(R.drawable.close), stringResource(R.string.module_store_close_search), tint = ink,
                 modifier = Modifier.size(22.dp).graphicsLayer { alpha = shown.value }.clip(CircleShape).clickable(onClick = onClose),
             )
         }

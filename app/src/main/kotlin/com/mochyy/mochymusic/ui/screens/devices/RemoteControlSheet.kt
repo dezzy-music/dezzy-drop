@@ -161,7 +161,7 @@ private fun ColumnScope.RemoteControlContent(link: DevicesLink, onClose: () -> U
 private fun RemoteHeader(target: RemoteTarget, now: RemoteNow?, reachable: Boolean) {
     Row(verticalAlignment = Alignment.CenterVertically) {
         Box(Modifier.size(44.dp).clip(CircleShape).background(Faint), contentAlignment = Alignment.Center) {
-            Icon(target.kind.icon, contentDescription = null, tint = Color.White, modifier = Modifier.size(22.dp))
+            Icon(target.kind.icon, contentDescription = null, tint = DevicePrimary, modifier = Modifier.size(22.dp))
         }
         Spacer(Modifier.width(12.dp))
         Column(Modifier.weight(1f)) {
@@ -171,7 +171,7 @@ private fun RemoteHeader(target: RemoteTarget, now: RemoteNow?, reachable: Boole
                 fontWeight = FontWeight.Bold,
                 fontSize = 20.sp,
                 letterSpacing = (-0.02).em,
-                color = Color.White,
+                color = DevicePrimary,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
@@ -186,7 +186,7 @@ private fun RemoteHeader(target: RemoteTarget, now: RemoteNow?, reachable: Boole
                 ),
                 fontFamily = InterFontFamily,
                 fontSize = 13.sp,
-                color = if (reachable) Muted else Color(0xFFFF8A80),
+                color = if (reachable) Muted else DeviceDanger,
             )
         }
     }
@@ -216,7 +216,7 @@ private fun NowPlayingCard(now: RemoteNow?, onLike: () -> Unit, onSave: () -> Un
                 fontFamily = InterFontFamily,
                 fontWeight = FontWeight.SemiBold,
                 fontSize = 16.sp,
-                color = Color.White,
+                color = DevicePrimary,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
@@ -234,11 +234,11 @@ private fun NowPlayingCard(now: RemoteNow?, onLike: () -> Unit, onSave: () -> Un
                 Icon(
                     painterResource(if (now.liked) R.drawable.favorite else R.drawable.favorite_border),
                     contentDescription = stringResource(R.string.remote_like),
-                    tint = Color.White,
+                    tint = DevicePrimary,
                 )
             }
             IconButton(onClick = onSave) {
-                Icon(painterResource(R.drawable.playlist_add), contentDescription = stringResource(R.string.remote_add_to_playlist), tint = Color.White)
+                Icon(painterResource(R.drawable.playlist_add), contentDescription = stringResource(R.string.remote_add_to_playlist), tint = DevicePrimary)
             }
         }
     }
@@ -265,6 +265,8 @@ private fun SeekBar(now: RemoteNow?, onSeek: (Long) -> Unit) {
     // the labels only change once a second, so only they recompose that often
     val elapsedSeconds by remember { derivedStateOf { ((latest?.duration ?: 0L) * fraction.value / 1000f).toLong() } }
 
+    val trackColor = DeviceTrack
+    val fillColor = DevicePrimary
     Box(
         Modifier
             .fillMaxWidth()
@@ -292,8 +294,8 @@ private fun SeekBar(now: RemoteNow?, onSeek: (Long) -> Unit) {
                 val height = 4.dp.toPx()
                 val top = (size.height - height) / 2
                 val radius = CornerRadius(height / 2)
-                drawRoundRect(Color.White.copy(alpha = 0.18f), Offset(0f, top), Size(size.width, height), radius)
-                drawRoundRect(Color.White, Offset(0f, top), Size(size.width * fraction.value, height), radius)
+                drawRoundRect(trackColor, Offset(0f, top), Size(size.width, height), radius)
+                drawRoundRect(fillColor, Offset(0f, top), Size(size.width * fraction.value, height), radius)
             },
     )
     Row(Modifier.fillMaxWidth()) {
@@ -313,25 +315,25 @@ private fun finishDrag(now: RemoteNow?, dragging: androidx.compose.runtime.Mutab
 private fun Transport(playing: Boolean, enabled: Boolean, onPrevious: () -> Unit, onToggle: () -> Unit, onNext: () -> Unit) {
     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly, verticalAlignment = Alignment.CenterVertically) {
         IconButton(onClick = onPrevious, enabled = enabled) {
-            Icon(painterResource(R.drawable.skip_previous), contentDescription = stringResource(R.string.remote_previous), tint = Color.White, modifier = Modifier.size(30.dp))
+            Icon(painterResource(R.drawable.skip_previous), contentDescription = stringResource(R.string.remote_previous), tint = DevicePrimary, modifier = Modifier.size(30.dp))
         }
         Box(
             Modifier
                 .size(64.dp)
                 .clip(CircleShape)
-                .background(if (enabled) Color.White else Color.White.copy(alpha = 0.3f))
+                .background(if (enabled) DeviceBrightBg else DeviceBrightBg.copy(alpha = 0.3f))
                 .clickable(enabled = enabled, onClick = onToggle),
             contentAlignment = Alignment.Center,
         ) {
             Icon(
                 painterResource(if (playing) R.drawable.pause else R.drawable.play),
                 contentDescription = stringResource(R.string.remote_play_pause),
-                tint = Color.Black,
+                tint = DeviceBrightText,
                 modifier = Modifier.size(30.dp),
             )
         }
         IconButton(onClick = onNext, enabled = enabled) {
-            Icon(painterResource(R.drawable.skip_next), contentDescription = stringResource(R.string.remote_next), tint = Color.White, modifier = Modifier.size(30.dp))
+            Icon(painterResource(R.drawable.skip_next), contentDescription = stringResource(R.string.remote_next), tint = DevicePrimary, modifier = Modifier.size(30.dp))
         }
     }
 }
@@ -345,6 +347,8 @@ private fun VolumeBar(now: RemoteNow?, enabled: Boolean, onVolume: (Float) -> Un
     val dragging = remember { mutableStateOf(false) }
     val dragLevel = remember { mutableFloatStateOf(0f) }
     val level: State<Float> = remember { derivedStateOf { if (dragging.value) dragLevel.floatValue else latest } }
+    val volumeTrack = DeviceTrack
+    val volumeFill = DevicePrimary
     Spacer(Modifier.height(6.dp))
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
         IconButton(onClick = { onStep(false) }, enabled = enabled) {
@@ -378,8 +382,8 @@ private fun VolumeBar(now: RemoteNow?, enabled: Boolean, onVolume: (Float) -> Un
                     val height = 4.dp.toPx()
                     val top = (size.height - height) / 2
                     val radius = CornerRadius(height / 2)
-                    drawRoundRect(Color.White.copy(alpha = 0.18f), Offset(0f, top), Size(size.width, height), radius)
-                    drawRoundRect(Color.White, Offset(0f, top), Size(size.width * level.value, height), radius)
+                    drawRoundRect(volumeTrack, Offset(0f, top), Size(size.width, height), radius)
+                    drawRoundRect(volumeFill, Offset(0f, top), Size(size.width * level.value, height), radius)
                 },
         )
         IconButton(onClick = { onStep(true) }, enabled = enabled) {
@@ -412,7 +416,7 @@ private fun HandOverRow(target: RemoteTarget, onHandOver: () -> Unit) {
         )
         Spacer(Modifier.width(12.dp))
         Column(Modifier.weight(1f)) {
-            Text(stringResource(R.string.remote_hand_over, target.name), fontFamily = InterFontFamily, fontWeight = FontWeight.SemiBold, fontSize = 13.sp, color = Color.White, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(stringResource(R.string.remote_hand_over, target.name), fontFamily = InterFontFamily, fontWeight = FontWeight.SemiBold, fontSize = 13.sp, color = DevicePrimary, maxLines = 1, overflow = TextOverflow.Ellipsis)
             Text(song.title, fontFamily = InterFontFamily, fontSize = 12.sp, color = Muted, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
     }
@@ -435,7 +439,7 @@ private fun UpNextRow(item: RemoteQueueItem, onPlay: () -> Unit, onRemove: () ->
         )
         Spacer(Modifier.width(12.dp))
         Column(Modifier.weight(1f)) {
-            Text(item.song.title, fontFamily = InterFontFamily, fontWeight = FontWeight.SemiBold, fontSize = 14.sp, color = Color.White, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(item.song.title, fontFamily = InterFontFamily, fontWeight = FontWeight.SemiBold, fontSize = 14.sp, color = DevicePrimary, maxLines = 1, overflow = TextOverflow.Ellipsis)
             Text(item.song.artists.joinToString { it.name }, fontFamily = InterFontFamily, fontSize = 12.sp, color = Muted, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
         IconButton(onClick = onRemove) {

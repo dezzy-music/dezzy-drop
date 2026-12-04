@@ -141,11 +141,12 @@ private fun ModuleUpdatesContent(browser: ModuleBrowserViewModel, modules: Modul
         }
     }
 
+    val palette = com.mochyy.mochymusic.ui.theme.AppThemeState.palette
     val left = shown.count { !done(it) }
     Column(Modifier.fillMaxWidth().padding(horizontal = 4.dp, vertical = 6.dp)) {
         Text(
             if (left > 0) pluralStringResource(R.plurals.module_updates_available, left, left) else stringResource(R.string.module_updates_done),
-            color = Color.White, fontFamily = InterFontFamily, fontWeight = FontWeight.Bold, fontSize = 22.sp, letterSpacing = (-0.6).sp,
+            color = palette.primary, fontFamily = InterFontFamily, fontWeight = FontWeight.Bold, fontSize = 22.sp, letterSpacing = (-0.6).sp,
         )
         Spacer(Modifier.height(4.dp))
         Text(stringResource(R.string.module_updates_body), color = BrowserSoft, fontFamily = InterFontFamily, fontSize = 13.sp, lineHeight = 18.sp)
@@ -177,6 +178,7 @@ private fun ModuleUpdatesContent(browser: ModuleBrowserViewModel, modules: Modul
 // one waiting update: its icon, name and from which version to which, with its own button, or a quiet updated once it's in
 @Composable
 private fun UpdateSheetRow(update: PendingUpdate, done: Boolean, busy: Boolean, onUpdate: () -> Unit) {
+    val palette = com.mochyy.mochymusic.ui.theme.AppThemeState.palette
     Row(
         Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(PopupSheetRowSurface).padding(start = 12.dp, end = 12.dp, top = 10.dp, bottom = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -184,7 +186,7 @@ private fun UpdateSheetRow(update: PendingUpdate, done: Boolean, busy: Boolean, 
         UpdateLogo(update, 42, Modifier)
         Spacer(Modifier.width(12.dp))
         Column(Modifier.weight(1f)) {
-            Text(update.name, color = Color.White, fontFamily = InterFontFamily, fontWeight = FontWeight.Bold, fontSize = 15.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(update.name, color = palette.primary, fontFamily = InterFontFamily, fontWeight = FontWeight.Bold, fontSize = 15.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
             val from = update.from?.takeIf { it.isNotBlank() }
             val to = update.to?.takeIf { it.isNotBlank() }
             val detail = if (from != null && to != null && from != to) {
@@ -200,17 +202,17 @@ private fun UpdateSheetRow(update: PendingUpdate, done: Boolean, busy: Boolean, 
                 .height(30.dp)
                 .widthIn(min = 72.dp)
                 .clip(RoundedCornerShape(15.dp))
-                .background(if (done) BrowserDone else Color.White)
+                .background(if (done) BrowserDone else palette.pillActiveBg)
                 .clickable(enabled = !busy && !done, onClick = onUpdate)
                 .padding(horizontal = 14.dp),
             contentAlignment = Alignment.Center,
         ) {
             if (busy) {
-                CircularProgressIndicator(color = Color.Black, strokeWidth = 1.5.dp, modifier = Modifier.size(13.dp))
+                CircularProgressIndicator(color = palette.pillActiveText, strokeWidth = 1.5.dp, modifier = Modifier.size(13.dp))
             } else {
                 Text(
                     stringResource(if (done) R.string.module_updates_row_done else R.string.module_update),
-                    color = if (done) BrowserSoft else Color.Black, fontFamily = InterFontFamily, fontWeight = FontWeight.Bold, fontSize = 12.sp, maxLines = 1,
+                    color = if (done) BrowserSoft else palette.pillActiveText, fontFamily = InterFontFamily, fontWeight = FontWeight.Bold, fontSize = 12.sp, maxLines = 1,
                 )
             }
         }

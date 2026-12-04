@@ -38,7 +38,7 @@ class BackdropBlurTransformation(private val radiusPx: Int) : Transformation() {
 
 // three sliding-window box passes give a gaussian blur in o(w*h) regardless of radius, reusing one line buffer
 internal fun boxBlurPixels(pixels: IntArray, width: Int, height: Int, radius: Int) {
-    if (radius <= 0 || width <= 1 || height <= 1) return
+    if (radius <= 0 || width <= 0 || height <= 0) return
     val r = radius.coerceAtMost(max(width, height) - 1)
     val scratch = IntArray(max(width, height))
     repeat(3) {
@@ -50,15 +50,17 @@ internal fun boxBlurPixels(pixels: IntArray, width: Int, height: Int, radius: In
 private fun boxBlurHorizontal(pixels: IntArray, width: Int, height: Int, radius: Int, row: IntArray) {
     if (radius <= 0) return
     val win = radius * 2 + 1
+    // half a window added once, so every division rounds: cutting down darkens the picture on each pass
+    val half = win / 2
     val last = width - 1
     for (y in 0 until height) {
         val rowStart = y * width
         System.arraycopy(pixels, rowStart, row, 0, width)
         val first = row[0]
-        var a = ((first ushr 24) and 0xFF) * (radius + 1)
-        var r = ((first ushr 16) and 0xFF) * (radius + 1)
-        var g = ((first ushr 8) and 0xFF) * (radius + 1)
-        var b = (first and 0xFF) * (radius + 1)
+        var a = ((first ushr 24) and 0xFF) * (radius + 1) + half
+        var r = ((first ushr 16) and 0xFF) * (radius + 1) + half
+        var g = ((first ushr 8) and 0xFF) * (radius + 1) + half
+        var b = (first and 0xFF) * (radius + 1) + half
         for (i in 1..radius) {
             val p = row[if (i <= last) i else last]
             a += (p ushr 24) and 0xFF
@@ -83,14 +85,16 @@ private fun boxBlurHorizontal(pixels: IntArray, width: Int, height: Int, radius:
 private fun boxBlurVertical(pixels: IntArray, width: Int, height: Int, radius: Int, col: IntArray) {
     if (radius <= 0) return
     val win = radius * 2 + 1
+    // half a window added once, so every division rounds: cutting down darkens the picture on each pass
+    val half = win / 2
     val last = height - 1
     for (x in 0 until width) {
         for (y in 0 until height) col[y] = pixels[y * width + x]
         val first = col[0]
-        var a = ((first ushr 24) and 0xFF) * (radius + 1)
-        var r = ((first ushr 16) and 0xFF) * (radius + 1)
-        var g = ((first ushr 8) and 0xFF) * (radius + 1)
-        var b = (first and 0xFF) * (radius + 1)
+        var a = ((first ushr 24) and 0xFF) * (radius + 1) + half
+        var r = ((first ushr 16) and 0xFF) * (radius + 1) + half
+        var g = ((first ushr 8) and 0xFF) * (radius + 1) + half
+        var b = (first and 0xFF) * (radius + 1) + half
         for (i in 1..radius) {
             val p = col[if (i <= last) i else last]
             a += (p ushr 24) and 0xFF

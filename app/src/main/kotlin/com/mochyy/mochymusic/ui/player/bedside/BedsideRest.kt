@@ -171,17 +171,24 @@ internal fun Modifier.nightTint(ink: BedsideInk): Modifier = this
         if (ink.tinting()) drawRect(ink.ink(), blendMode = BlendMode.Modulate)
     }
 
-// the colour of everything on the bedside: white while awake, the night tint and the saver's dim once it rests
+// the colour of everything on the bedside: white while awake in dark mode (or charcoal in light mode), the night tint and the saver's dim once it rests
 @Stable
 internal class BedsideInk(
     private val rest: BedsideRest,
     private val tint: State<Color?>,
     private val saver: State<Boolean>,
+    private val darkSurface: State<Boolean>,
 ) {
     fun ink(): Color {
         val sleep = rest.sleep.value
         val tint = tint.value
-        val colour = if (tint == null) Color.White else lerp(Color.White, tint, sleep)
+        val dark = darkSurface.value
+        val baseInk = if (dark) Color.White else com.mochyy.mochymusic.ui.theme.AppThemeState.palette.primary
+        val colour = when {
+            tint == null -> baseInk
+            dark -> lerp(baseInk, tint, sleep)
+            else -> baseInk
+        }
         return colour.copy(alpha = brightness(sleep, InkDim))
     }
 
@@ -190,8 +197,8 @@ internal class BedsideInk(
 
     private fun brightness(sleep: Float, dim: Float) = if (saver.value) 1f - dim * sleep else 1f
 
-    // whether resting has changed anything yet, so an awake screen skips the tint layer entirely
-    fun tinting(): Boolean = rest.sleep.value > 0f && (tint.value != null || saver.value)
+    // whether resting has changed anything yet, so an awake screen skips the tint layer entirely (modulate is dark-surface only)
+    fun tinting(): Boolean = darkSurface.value && rest.sleep.value > 0f && (tint.value != null || saver.value)
 
     // pictures inside a night tint layer only lose their colour; the layer itself does the tint and the dim
     private var greyAmount = -1f
@@ -229,7 +236,8 @@ internal class BedsideInk(
 internal fun rememberBedsideInk(rest: BedsideRest, tint: Color?, saver: Boolean): BedsideInk {
     val tintState = rememberUpdatedState(tint)
     val saverState = rememberUpdatedState(saver)
-    return remember(rest) { BedsideInk(rest, tintState, saverState) }
+    val darkSurfaceState = rememberUpdatedState(com.mochyy.mochymusic.ui.theme.AppThemeState.palette.isDark)
+    return remember(rest) { BedsideInk(rest, tintState, saverState, darkSurfaceState) }
 }
 
 // the cover's own hue made bright enough to read; a grey cover has no hue to give, so it gets the orange

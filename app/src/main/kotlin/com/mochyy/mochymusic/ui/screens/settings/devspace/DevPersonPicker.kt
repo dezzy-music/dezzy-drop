@@ -48,7 +48,7 @@ import kotlin.math.ceil
 import kotlin.math.floor
 import com.mochyy.mochymusic.ui.component.RemoteFocus
 
-internal val DevBarButtonFill = Color.White.copy(alpha = 0.22f)
+internal val DevBarButtonFill: Color get() = com.mochyy.mochymusic.ui.theme.AppThemeState.palette.pillTrack
 private val PickerHeight = 36.dp
 
 @Composable
@@ -63,6 +63,7 @@ internal fun DevPersonPicker(
     val openness by animateFloatAsState(if (expanded) 1f else 0f, tween(260), label = "pickerOpen")
     val interaction = remember { MutableInteractionSource() }
 
+    val pillInk = com.mochyy.mochymusic.ui.theme.AppThemeState.palette.primary
     Row(
         verticalAlignment = Alignment.CenterVertically,
         modifier = modifier
@@ -82,7 +83,7 @@ internal fun DevPersonPicker(
                 val left = lerp(from.left, to.left, t)
                 val right = lerp(from.right, to.right, t)
                 drawRoundRect(
-                    color = Color.White.copy(alpha = 0.14f + 0.2f * openness),
+                    color = pillInk.copy(alpha = 0.14f + 0.2f * openness),
                     topLeft = Offset(left, from.top),
                     size = Size(right - left, from.height),
                     cornerRadius = CornerRadius(from.height / 2f),
@@ -96,7 +97,7 @@ internal fun DevPersonPicker(
                         .padding(horizontal = 4.dp)
                         .width(1.dp)
                         .height(14.dp)
-                        .background(Color.White.copy(alpha = 0.55f)),
+                        .background(pillInk.copy(alpha = 0.45f)),
                 )
             }
             Row(
@@ -119,7 +120,7 @@ internal fun DevPersonPicker(
                 ) {
                     Text(
                         person.name,
-                        style = devText(13f, FontWeight.Bold, Color.White, -0.4f),
+                        style = devText(13f, FontWeight.Bold, pillInk, -0.4f),
                         maxLines = 1,
                         modifier = Modifier.padding(start = 7.dp, end = 11.dp),
                     )

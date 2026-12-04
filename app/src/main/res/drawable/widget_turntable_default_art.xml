@@ -14,6 +14,6 @@
     </item>
     <!-- Centered app icon -->
     <item
-        android:drawable="@drawable/ic_launcher_foreground"
+        android:drawable="@drawable/ic_app_fg_d_0"
         android:gravity="center" />
 </layer-list>

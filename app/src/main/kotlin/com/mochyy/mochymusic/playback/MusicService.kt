@@ -79,8 +79,10 @@ import androidx.media3.session.CommandButton
 import androidx.media3.session.DefaultMediaNotificationProvider
 import androidx.media3.session.MediaController
 import androidx.media3.session.MediaLibraryService
+import androidx.media3.session.MediaNotification
 import androidx.media3.session.MediaSession
 import androidx.media3.session.SessionToken
+import com.google.common.collect.ImmutableList
 import com.google.common.util.concurrent.MoreExecutors
 import com.mochyy.mochymusic.utils.followAppProxy
 import com.music.innertube.YouTube
@@ -247,6 +249,7 @@ import com.mochyy.mochymusic.constants.YtReportPlaysKey
 import com.mochyy.mochymusic.constants.ForcePlaybackKey
 import com.mochyy.mochymusic.constants.transitionModeOf
 import com.mochyy.mochymusic.constants.CrossmixAlwaysMixKey
+import com.mochyy.mochymusic.utils.AppIcons
 import com.mochyy.mochymusic.utils.dataStore
 import com.mochyy.mochymusic.utils.get
 import com.mochyy.mochymusic.utils.reportException
@@ -272,6 +275,7 @@ import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.conflate
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.distinctUntilChangedBy
+import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.map
@@ -323,6 +327,9 @@ class MusicService :
     lateinit var lyricsHelper: LyricsHelper
 
     @Inject
+    lateinit var djSession: com.mochyy.mochymusic.dj.DjSession
+
+    @Inject
     lateinit var syncUtils: SyncUtils
 
     @Inject
@@ -349,12 +356,25 @@ class MusicService :
     @Inject
     lateinit var discordPresence: com.mochyy.mochymusic.discord.DiscordPresence
 
+    /** the social network's "listening now" status (NIP-38) */
+    @Inject
+    lateinit var socialFeed: com.mochyy.mochymusic.social.SocialFeed
+
+    /** "Aparecer cerca": only here so it exists while music plays (it restores its 24 h switch and follows the song); it is off unless the person turned it on */
+    @Inject
+    lateinit var nearbyManager: com.mochyy.mochymusic.social.NearbyManager
+
     /** source modules (Apple Music): asked for a stream before YouTube */
     @Inject
     lateinit var sourceModules: com.mochyy.mochymusic.modules.SourceModules
 
     @Inject
     lateinit var widgetManager: MochyWidgetManager
+
+    /** Listen Together: the room connection; the bridge below links it to the player */
+    @Inject
+    lateinit var listenTogetherClient: com.mochyy.mochymusic.listentogether.ListenTogetherClient
+    private var listenTogetherBridge: com.mochyy.mochymusic.listentogether.ListenTogetherPlaybackBridge? = null
 
     private lateinit var audioManager: AudioManager
     private var audioFocusRequest: AudioFocusRequest? = null
@@ -482,14 +502,18 @@ class MusicService :
         val newMutedState = !isMuted.value
         isMuted.value = newMutedState
 
-        player.volume = if (newMutedState) 0f else playerVolume.value
+        player.volume = if (newMutedState || silenced()) 0f else playerVolume.value * djDuck
     }
 
     fun setMuted(muted: Boolean) {
         isMuted.value = muted
 
-        player.volume = if (muted) 0f else playerVolume.value
+        player.volume = if (muted || silenced()) 0f else playerVolume.value * djDuck
     }
+
+    // muted by the user, or Dezzy Connect "only there": this phone follows the song without a sound. It sits on top of the
+    // volume, crossfade and Crossmix levels the same way mute does, so none of them needs to know about it
+    private fun silenced(): Boolean = isMuted.value || com.mochyy.mochymusic.connect.DezzyConnectSession.silentHere.value
 
     /** audio pass's "turn these off": every setting that keeps songs off the exclusive output goes back to neutral, remembering how it was */
     fun clearPassBlockers() {
@@ -1038,36 +1062,21 @@ class MusicService :
                     )
                 )
             }
-            val pending = PendingIntent.getActivity(
-                this,
-                0,
-                Intent(this, MainActivity::class.java),
-                PendingIntent.FLAG_IMMUTABLE
-            )
-            val notification: Notification = NotificationCompat.Builder(this, CHANNEL_ID)
-                .setContentTitle(getString(R.string.music_player))
-                .setContentText("")
-                .setSmallIcon(R.drawable.mochy_notification)
-                .setContentIntent(pending)
-                .setOngoing(true)
-                .build()
-            startForeground(NOTIFICATION_ID, notification)
+            startForeground(NOTIFICATION_ID, buildIdleNotification())
         } catch (e: Exception) {
             Timber.tag(TAG).e(e, "Failed to create foreground notification")
             reportException(e)
         }
 
-        setMediaNotificationProvider(
-            DefaultMediaNotificationProvider(
-                this,
-                { NOTIFICATION_ID },
-                CHANNEL_ID,
-                R.string.music_player
-            )
-                .apply {
-                    setSmallIcon(R.drawable.mochy_notification)
-                },
-        )
+        val notificationProvider = DefaultMediaNotificationProvider(
+            this,
+            { NOTIFICATION_ID },
+            CHANNEL_ID,
+            R.string.music_player
+        ).apply {
+            setSmallIcon(AppIcons.smallIconRes(this@MusicService))
+        }
+        setMediaNotificationProvider(DynamicSmallIconMediaNotificationProvider(this, notificationProvider))
         audioOutputs.onRouteChanged = ::applyOutputRoute
         audioOutputs.preferUsb = dataStore.get(PreferUsbDacKey, false)
         audioOutputs.passthrough = dataStore.get(UsbPassthroughKey, false)
@@ -1103,6 +1112,15 @@ class MusicService :
         }
 
         playerInitialized.value = true
+        listenTogetherBridge = com.mochyy.mochymusic.listentogether.ListenTogetherPlaybackBridge(
+            listenTogetherClient, playerFlow, getString(R.string.listen_together),
+        ) { queue, playWhenReady -> playQueue(queue, playWhenReady) }.also { it.start() }
+        // a Listen Together room and Dezzy Connect never both steer the player: Connect steps back while a room is open
+        scope.launch {
+            listenTogetherClient.roomState.map { it != null }.distinctUntilChanged().collect {
+                com.mochyy.mochymusic.connect.DezzyConnectSession.setRoomActive(it)
+            }
+        }
         Timber.tag(TAG).d("Player successfully initialized")
 
         audioManager = getSystemService(Context.AUDIO_SERVICE) as AudioManager
@@ -1132,6 +1150,22 @@ class MusicService :
                 // the same cover comes back done at once, so a new car lyric line doesn't blank the picture while it loads again
                 ).setBitmapLoader(CacheBitmapLoader(CoilBitmapLoader(this, scope)))
                 .build()
+        scope.launch {
+            AppIcons.smallIconFlow(this@MusicService)
+                .drop(1)
+                .collect { (iconRes, _) ->
+                    notificationProvider.setSmallIcon(iconRes)
+                    if (player.currentMediaItem == null) {
+                        runCatching {
+                            getSystemService(NotificationManager::class.java)
+                                ?.notify(NOTIFICATION_ID, buildIdleNotification())
+                        }
+                    } else {
+                        updateNotification()
+                        runCatching { onUpdateNotification(mediaSession, player.playWhenReady) }
+                    }
+                }
+        }
         screenOnFlow.value = powerManager?.isInteractive != false
         carLyrics = CarLyrics(this, CarLyricsSource(database, lyricsHelper), currentMediaMetadata, { player }, cardPlayer.wrappedPlayer as CarLyricsPlayer, scope, screenOnFlow)
             .also { it.start() }
@@ -1305,13 +1339,13 @@ class MusicService :
                 }
         }
 
-        combine(playerVolume, isMuted) { volume, muted ->
-            if (muted) 0f else volume
+        combine(playerVolume, isMuted, com.mochyy.mochymusic.connect.DezzyConnectSession.silentHere) { volume, muted, silent ->
+            if (muted || silent) 0f else volume
         }.collectLatest(scope) {
             // a running pause or skip fade sets the volume itself each frame, scaled by this; so does a
             // crossfade, and setting it here mid-blend jumped the new song straight to full
-            if (!transport.isFading && !isCrossfading) player.volume = it
-            if (crossmixDirector.isTransitioning) fadingPlayer?.volume = it
+            if (!transport.isFading && !isCrossfading) player.volume = it * djDuck
+            if (crossmixDirector.isTransitioning) fadingPlayer?.volume = it * djDuck
         }
 
         playerVolume.debounce(1000).collect(scope) { volume ->
@@ -1875,7 +1909,7 @@ class MusicService :
                     }
                 }
 
-                player.volume = if (isMuted.value) 0f else playerVolume.value
+                player.volume = if (silenced()) 0f else playerVolume.value * djDuck
                 lastAudioFocusState = focusChange
             }
 
@@ -1902,22 +1936,42 @@ class MusicService :
                 hasAudioFocus = false
                 wasPlayingBeforeAudioFocusLoss = player.isPlaying
                 if (player.isPlaying) {
-                    player.volume = if (isMuted.value) 0f else (playerVolume.value * 0.2f)
+                    player.volume = if (silenced()) 0f else (playerVolume.value * 0.2f * djDuck)
                 }
                 lastAudioFocusState = focusChange
             }
 
             AudioManager.AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK -> {
                 hasAudioFocus = true
-                player.volume = if (isMuted.value) 0f else playerVolume.value
+                player.volume = if (silenced()) 0f else playerVolume.value * djDuck
                 lastAudioFocusState = focusChange
             }
         }
     }
 
+    // the DJ voice lowers the music while it talks; every volume write below is scaled by this
+    @Volatile private var djDuck = 1f
+    private var djDuckJob: Job? = null
+
+    /** fades the music down to a fifth while the DJ talks, and back up when it is done (main thread) */
+    fun setDjDucked(ducked: Boolean) {
+        djDuckJob?.cancel()
+        val target = if (ducked) 0.2f else 1f
+        val from = djDuck
+        if (from == target) return
+        djDuckJob = scope.launch(Dispatchers.Main) {
+            val steps = 20
+            for (step in 1..steps) {
+                djDuck = if (step == steps) target else from + (target - from) * step / steps
+                if (!transport.isFading && !isCrossfading) player.volume = targetVolume()
+                if (step < steps) delay(20)
+            }
+        }
+    }
+
     /** the volume the playing song should be at now: the user's, nothing while muted, a fifth while ducked */
-    private fun targetVolume(): Float = when {
-        isMuted.value -> 0f
+    private fun targetVolume(): Float = djDuck * when {
+        silenced() -> 0f
         !hasAudioFocus && lastAudioFocusState == AudioManager.AUDIOFOCUS_LOSS_TRANSIENT_CAN_DUCK -> playerVolume.value * 0.2f
         else -> playerVolume.value
     }
@@ -1942,7 +1996,7 @@ class MusicService :
         // granted straight back after a duck: no GAIN callback follows, and the player stayed
         // at a fifth of its volume for good
         if (hasAudioFocus && lastAudioFocusState == AudioManager.AUDIOFOCUS_LOSS_TRANSIENT_CAN_DUCK) {
-            player.volume = if (isMuted.value) 0f else playerVolume.value
+            player.volume = if (silenced()) 0f else playerVolume.value * djDuck
             lastAudioFocusState = AudioManager.AUDIOFOCUS_GAIN
         }
         return hasAudioFocus
@@ -1965,7 +2019,7 @@ class MusicService :
         abandonAudioFocus()
         wasPlayingBeforeAudioFocusLoss = false
         if (lastAudioFocusState == AudioManager.AUDIOFOCUS_LOSS_TRANSIENT_CAN_DUCK) {
-            player.volume = if (isMuted.value) 0f else playerVolume.value
+            player.volume = if (silenced()) 0f else playerVolume.value * djDuck
         }
         lastAudioFocusState = AudioManager.AUDIOFOCUS_NONE
         callWatcher.start()
@@ -2347,14 +2401,17 @@ class MusicService :
     fun playQueue(
         queue: Queue,
         playWhenReady: Boolean = true,
+        // a queue Dezzy Connect loads for the other device: it is not the user's pick, so it isn't blocked or sent back
+        fromConnect: Boolean = false,
     ) {
+        if (!fromConnect && com.mochyy.mochymusic.connect.DezzyConnectSession.shouldBlockUserQueueChange()) return
         if (!scope.isActive) scope = CoroutineScope(Dispatchers.Main) + Job()
 
         if (!playerInitialized.value) {
             Timber.tag(TAG).w("playQueue called before player initialization, queuing request")
             scope.launch {
                 playerInitialized.first { it }
-                playQueue(queue, playWhenReady)
+                playQueue(queue, playWhenReady, fromConnect)
             }
             return
         }
@@ -2365,10 +2422,10 @@ class MusicService :
             transport.startQueue(
                 song = queue.firstSongId,
                 ready = { status = readyQueue(queue) },
-                blend = { blendIntoQueue(queue) },
-            ) { startQueue(queue, playWhenReady = true, read = status) }
+                blend = { blendIntoQueue(queue, fromConnect) },
+            ) { startQueue(queue, playWhenReady = true, read = status, fromConnect = fromConnect) }
         } else {
-            startQueue(queue, playWhenReady = false)
+            startQueue(queue, playWhenReady = false, fromConnect = fromConnect)
         }
     }
 
@@ -2408,6 +2465,7 @@ class MusicService :
         blend: Boolean = false,
         read: Queue.Status? = null,
         manual: List<MediaItem> = upcomingManualItems(),
+        fromConnect: Boolean = false,
     ) {
         currentQueue = queue
         radioByChoice = false
@@ -2437,7 +2495,7 @@ class MusicService :
         }
         scope.launch(SilentHandler) {
             try {
-                loadInitialQueue(queue, generation, playWhenReady, blend, read, manual)
+                loadInitialQueue(queue, generation, playWhenReady, blend, read, manual, fromConnect)
             } finally {
                 if (generation == queueGeneration) {
                     initialQueueLoading = false
@@ -2455,6 +2513,7 @@ class MusicService :
         blend: Boolean = false,
         read: Queue.Status? = null,
         manual: List<MediaItem> = emptyList(),
+        fromConnect: Boolean = false,
     ) {
         // read once only: a youtube queue moves on to its next page if it's asked twice
         val initialStatus = read ?: readQueue(queue)
@@ -2470,6 +2529,13 @@ class MusicService :
             queueTitle = initialStatus.title
         }
         if (initialStatus.items.isEmpty()) return
+        if (!fromConnect) {
+            com.mochyy.mochymusic.connect.DezzyConnectSession.onUserLoadedQueue(
+                initialStatus.items,
+                initialStatus.mediaItemIndex,
+                playWhenReady,
+            )
+        }
 
         originalQueueSize = initialStatus.items.size + manual.size
         if (preloadId != null) {
@@ -4243,8 +4309,32 @@ class MusicService :
         return null
     }
 
+    /** Tells the social network what's playing (NIP-38). It does nothing unless the account is public and "Show what I listen to" is on. */
+    private fun publishListening() {
+        val metadata = player.currentMetadata
+        val state = player.playbackState
+        val playing = metadata != null && player.playWhenReady && state != Player.STATE_IDLE && state != Player.STATE_ENDED &&
+            metadata.localUri == null && !metadata.id.startsWith("LOCAL_")
+        if (!playing || metadata == null) {
+            socialFeed.listening(null, null)
+            return
+        }
+        val durationMs = player.duration.takeIf { it > 0 } ?: (metadata.duration * 1000L)
+        val remaining = if (durationMs > 0) (durationMs - player.currentPosition) / 1000L else null
+        socialFeed.listening(
+            com.mochyy.mochymusic.social.ChatSong(
+                videoId = metadata.id,
+                title = metadata.title.take(200),
+                artist = metadata.artists.joinToString(", ") { it.name }.take(200),
+                thumbnail = metadata.thumbnailUrl?.takeIf { it.startsWith("https://") },
+            ),
+            remaining,
+        )
+    }
+
     /** Tells the Discord status what's playing; it ignores this when Discord isn't signed in or is off. */
     private fun publishPresence() {
+        publishListening()
         val presenceActive = discordPresence.isActive
         // skip presence work in the background when discord is off, while keeping the foreground preview current
         if (!presenceActive && !appInForegroundFlow.value) return
@@ -4350,6 +4440,21 @@ class MusicService :
         else -> throwable.message ?: getString(R.string.error_unknown)
     }
 
+    private fun buildIdleNotification(): Notification {
+        val pending = PendingIntent.getActivity(
+            this,
+            0,
+            Intent(this, MainActivity::class.java),
+            PendingIntent.FLAG_IMMUTABLE,
+        )
+        val builder = NotificationCompat.Builder(this, CHANNEL_ID)
+            .setContentTitle(getString(R.string.music_player))
+            .setContentText("")
+            .setContentIntent(pending)
+            .setOngoing(true)
+        return AppIcons.applySmallIcon(builder, this).build()
+    }
+
     private fun notifyPlaybackError(title: String, message: String) {
         runCatching {
             val nm = getSystemService(NotificationManager::class.java) ?: return
@@ -4362,15 +4467,37 @@ class MusicService :
                     ),
                 )
             }
-            val notification = NotificationCompat.Builder(this, ERROR_CHANNEL_ID)
-                .setSmallIcon(R.drawable.mochy_notification)
+            val builder = NotificationCompat.Builder(this, ERROR_CHANNEL_ID)
                 .setContentTitle(title)
                 .setContentText(message)
                 .setStyle(NotificationCompat.BigTextStyle().bigText(message))
                 .setAutoCancel(true)
-                .build()
-            nm.notify(ERROR_NOTIFICATION_ID, notification)
+            nm.notify(ERROR_NOTIFICATION_ID, AppIcons.applySmallIcon(builder, this).build())
         }.onFailure { Timber.tag(TAG).w(it, "Could not post playback error notification") }
+    }
+
+    private class DynamicSmallIconMediaNotificationProvider(
+        private val context: Context,
+        private val delegate: DefaultMediaNotificationProvider,
+    ) : MediaNotification.Provider by delegate {
+        override fun createNotification(
+            mediaSession: MediaSession,
+            customLayout: ImmutableList<CommandButton>,
+            actionFactory: MediaNotification.ActionFactory,
+            onNotificationChangedCallback: MediaNotification.Provider.Callback,
+        ): MediaNotification {
+            val mediaNotification = delegate.createNotification(
+                mediaSession,
+                customLayout,
+                actionFactory,
+                onNotificationChangedCallback,
+            )
+            val customBmp = AppIcons.smallIconBitmap(context) ?: return mediaNotification
+            val updated = Notification.Builder.recoverBuilder(context, mediaNotification.notification)
+                .setSmallIcon(android.graphics.drawable.Icon.createWithBitmap(customBmp))
+                .build()
+            return MediaNotification(mediaNotification.notificationId, updated)
+        }
     }
 
     // the song share's preview and video read the song through this, so they hit the same cache and get the same links playback does
@@ -5006,6 +5133,9 @@ class MusicService :
 
     override fun onDestroy() {
         isRunning = false
+        djSession.stop()
+        listenTogetherBridge?.release()
+        listenTogetherBridge = null
         androidx.lifecycle.ProcessLifecycleOwner.get().lifecycle.removeObserver(appLifecycleObserver)
         if (screenReceiverRegistered) {
             runCatching { unregisterReceiver(screenStateReceiver) }
@@ -5383,7 +5513,7 @@ class MusicService :
     }
 
     // a song picked from a list: one the queue starts with crosses over at once, the rest of its queue loading in behind it
-    private fun blendIntoQueue(queue: Queue): Boolean {
+    private fun blendIntoQueue(queue: Queue, fromConnect: Boolean = false): Boolean {
         if (!canBlendSkip()) return false
         crossfadeTriggerJob?.cancel()
         // read before the players swap, so the user's queue comes across in the order it was in
@@ -5392,7 +5522,7 @@ class MusicService :
         if (first != null) {
             crossfadeInto(blendLengthMs(), skipCurve = true) { it.setMediaItems(listOf(first.toMediaItem()) + manual) }
         }
-        startQueue(queue, playWhenReady = true, blend = true, manual = manual)
+        startQueue(queue, playWhenReady = true, blend = true, manual = manual, fromConnect = fromConnect)
         return true
     }
 
@@ -6046,7 +6176,7 @@ class MusicService :
             // the tempo is set before anything plays: changing it later drains and resets the
             // audio chain, which would cut into the transition
             incoming.playbackParameters = parameters
-            incoming.volume = if (isMuted.value) 0f else playerVolume.value
+            incoming.volume = if (silenced()) 0f else playerVolume.value
             updateTrackLevel(incoming)
             incoming.playWhenReady = false
             // not prepared here: the director arms its renderer first, so not even the audio it

@@ -239,7 +239,8 @@ object ComposeToImage {
 
         canvas.drawOval(logoBoxRect, logoBgPaint)
 
-        val rawLogo = context.getDrawable(R.drawable.mochy_icon)?.toBitmap()
+        val rawLogo = AppIcons.activeMarkBitmap(context, sizePx = 128)
+            ?: context.getDrawable(R.drawable.small_icon_d)?.toBitmap()
         rawLogo?.let {
             val logoPaint = Paint().apply {
 

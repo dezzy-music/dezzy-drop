@@ -27,6 +27,7 @@ import androidx.compose.material.icons.rounded.AutoMode
 import androidx.compose.material.icons.rounded.Bluetooth
 import androidx.compose.material.icons.rounded.Cast
 import androidx.compose.material.icons.rounded.CastConnected
+import androidx.compose.material.icons.rounded.Devices
 import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.Headphones
 import androidx.compose.material.icons.rounded.SettingsBluetooth
@@ -68,7 +69,7 @@ import com.mochyy.mochymusic.ui.component.sheetHandleRoom
 
 /** "change playback": both volumes, then every output; picking one moves the song there, cast receivers play it themselves */
 @Composable
-fun DeviceOutputSheet(onDismiss: () -> Unit) {
+fun DeviceOutputSheet(onDismiss: () -> Unit, onOpenConnect: (() -> Unit)? = null) {
     val context = LocalContext.current
     val playerConnection = LocalPlayerConnection.current
     val service = playerConnection?.service
@@ -232,6 +233,20 @@ fun DeviceOutputSheet(onDismiss: () -> Unit) {
                 }
             }
 
+            // Dezzy Connect: the radar for the other phones and computers running Dezzy on this wi-fi
+            if (onOpenConnect != null) {
+                Spacer(modifier = Modifier.height(8.dp))
+                DeviceRow(
+                    label = stringResource(R.string.connect_title),
+                    detail = stringResource(R.string.connect_sheet_detail),
+                    icon = Icons.Rounded.Devices,
+                    onClick = {
+                        onDismiss()
+                        onOpenConnect()
+                    },
+                )
+            }
+
             Spacer(modifier = Modifier.height(8.dp))
             DeviceRow(
                 label = stringResource(R.string.ps_device_pair_new),
@@ -306,7 +321,7 @@ private fun AudioOutputs.Kind.icon(): ImageVector =
 private fun SectionLabel(text: String) {
     Text(
         text = text,
-        color = Color(0xFF8A8A8A),
+        color = com.mochyy.mochymusic.ui.theme.AppThemeState.palette.secondary,
         fontSize = 13.sp,
         fontWeight = FontWeight.SemiBold,
         modifier = Modifier.padding(bottom = 10.dp),
@@ -320,6 +335,7 @@ private fun VolumeCard(
     value: Float,
     onValueChange: (Float) -> Unit,
 ) {
+    val palette = com.mochyy.mochymusic.ui.theme.AppThemeState.palette
     Column(
         modifier =
             Modifier
@@ -329,11 +345,11 @@ private fun VolumeCard(
                 .padding(horizontal = 14.dp, vertical = 14.dp),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            SheetIcon(icon, tint = Color.White)
+            SheetIcon(icon, tint = palette.primary)
             Spacer(modifier = Modifier.width(12.dp))
             Text(
                 text = title,
-                color = Color.White,
+                color = palette.primary,
                 fontSize = 14.sp,
                 fontWeight = FontWeight.SemiBold,
                 maxLines = 1,
@@ -348,7 +364,7 @@ private fun VolumeCard(
             Icon(
                 painter = painterResource(R.drawable.volume_down),
                 contentDescription = null,
-                tint = Color.White.copy(alpha = 0.7f),
+                tint = palette.secondary,
                 modifier = Modifier.size(16.dp),
             )
             LineSlider(
@@ -359,7 +375,7 @@ private fun VolumeCard(
             Icon(
                 painter = painterResource(R.drawable.volume_up),
                 contentDescription = null,
-                tint = Color.White.copy(alpha = 0.7f),
+                tint = palette.secondary,
                 modifier = Modifier.size(16.dp),
             )
         }
@@ -375,6 +391,7 @@ private fun DeviceRow(
     selected: Boolean = false,
     playing: Boolean = false,
 ) {
+    val palette = com.mochyy.mochymusic.ui.theme.AppThemeState.palette
     val checkAlpha by animateFloatAsState(if (selected) 1f else 0f, label = "deviceCheck")
     Row(
         verticalAlignment = Alignment.CenterVertically,
@@ -382,19 +399,19 @@ private fun DeviceRow(
             Modifier
                 .fillMaxWidth()
                 .clip(RoundedCornerShape(16.dp))
-                .background(if (selected || playing) Color.White.copy(alpha = 0.10f) else MenuRowSurface)
+                .background(if (selected || playing) palette.rowSelected else MenuRowSurface)
                 .clickable(
                     interactionSource = remember { MutableInteractionSource() },
                     indication = RemoteFocus,
                     onClick = onClick,
                 ).padding(horizontal = 14.dp, vertical = 12.dp),
     ) {
-        Icon(imageVector = icon, contentDescription = null, tint = Color.White, modifier = Modifier.size(22.dp))
+        Icon(imageVector = icon, contentDescription = null, tint = palette.primary, modifier = Modifier.size(22.dp))
         Spacer(modifier = Modifier.width(12.dp))
         Column(modifier = Modifier.weight(1f)) {
             Text(
                 text = label,
-                color = Color.White,
+                color = palette.primary,
                 fontSize = 14.sp,
                 lineHeight = 18.sp,
                 fontWeight = FontWeight.SemiBold,
@@ -405,7 +422,7 @@ private fun DeviceRow(
                 // a dac's line (kind, rates, bit depth, passthrough) runs long: it wraps instead of losing its end
                 Text(
                     text = detail,
-                    color = Color.White.copy(alpha = 0.5f),
+                    color = palette.secondary,
                     fontSize = 12.sp,
                     lineHeight = 16.sp,
                 )
@@ -418,9 +435,9 @@ private fun DeviceRow(
                     .size(22.dp)
                     .graphicsLayer { alpha = checkAlpha }
                     .clip(CircleShape)
-                    .background(Color.White),
+                    .background(palette.pillActiveBg),
         ) {
-            Icon(Icons.Rounded.Check, contentDescription = null, tint = Color.Black, modifier = Modifier.size(15.dp))
+            Icon(Icons.Rounded.Check, contentDescription = null, tint = palette.pillActiveText, modifier = Modifier.size(15.dp))
         }
     }
 }

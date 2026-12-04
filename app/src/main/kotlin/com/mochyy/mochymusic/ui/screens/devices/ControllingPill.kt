@@ -48,7 +48,7 @@ import com.mochyy.mochymusic.ui.theme.InterFontFamily
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 
-private val PillSurface = Color(0xFF1C1C1F)
+private val PillSurface: Color get() = com.mochyy.mochymusic.ui.theme.AppThemeState.palette.card
 
 // "controlling living room tv": a small pill at the top left while this phone steers another device; tapping it opens the remote
 @Composable
@@ -76,7 +76,7 @@ fun ControllingPill(modifier: Modifier = Modifier) {
                 .pressBounce(interaction, pressedScale = 0.95f)
                 .clip(CircleShape)
                 .background(PillSurface)
-                .border(1.dp, Color.White.copy(alpha = 0.1f), CircleShape)
+                .border(1.dp, Faint, CircleShape)
                 .clickable(interactionSource = interaction, indication = RemoteFocus) { menu.showRemoteControl(link) }
                 .padding(start = 10.dp, end = 12.dp, top = 6.dp, bottom = 6.dp),
             verticalAlignment = Alignment.CenterVertically,
@@ -87,21 +87,21 @@ fun ControllingPill(modifier: Modifier = Modifier) {
                     .clip(CircleShape)
                     .background(
                         when {
-                            !reachable -> Color(0xFFFF8A80)
+                            !reachable -> DeviceDanger
                             playing -> LiveGreen
-                            else -> Color.White.copy(alpha = 0.6f)
+                            else -> Muted
                         },
                     ),
             )
             Spacer(Modifier.width(7.dp))
-            Icon(device.kind.icon, contentDescription = null, tint = Color.White, modifier = Modifier.size(14.dp))
+            Icon(device.kind.icon, contentDescription = null, tint = DevicePrimary, modifier = Modifier.size(14.dp))
             Spacer(Modifier.width(5.dp))
             Text(
                 stringResource(R.string.remote_controlling, device.name),
                 fontFamily = InterFontFamily,
                 fontWeight = FontWeight.SemiBold,
                 fontSize = 12.sp,
-                color = Color.White,
+                color = DevicePrimary,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.widthIn(max = 220.dp),

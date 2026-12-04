@@ -258,15 +258,16 @@ private fun ImportProgressBanner(progress: ImportProgress, onClick: () -> Unit) 
             .padding(horizontal = 22.dp, vertical = 26.dp),
     ) {
         // Drawn from the animated value in the draw phase: the bar moves without recomposing.
+        val p = com.mochyy.mochymusic.ui.theme.AppThemeState.palette
         Box(
             modifier = Modifier
                 .fillMaxWidth()
                 .height(8.dp)
                 .clip(RoundedCornerShape(4.dp))
-                .background(Color.White.copy(alpha = 0.14f))
+                .background(p.primary.copy(alpha = 0.14f))
                 .drawBehind {
                     drawRoundRect(
-                        color = Color.White,
+                        color = p.primary,
                         size = Size(size.width * fraction.value.coerceAtLeast(0.02f), size.height),
                         cornerRadius = CornerRadius(size.height / 2f),
                     )

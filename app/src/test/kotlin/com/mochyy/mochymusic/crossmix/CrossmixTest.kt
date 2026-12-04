@@ -430,12 +430,17 @@ class CrossmixTest {
             outgoingTrack to farTempoTrack,
             analyze(synthTrack(100.0, 200)) to nearTempoTrack,
         )
-        for ((out, inc) in pairs) {
-            val plan = CrossmixPlanner.plan(CrossmixTrackInput("o", 200_000L, out, null), CrossmixTrackInput("i", 0L, inc, null))
+        // always mix falls back to a ten second blend when nothing shorter fits; without it the 8.5 s cap holds
+        for ((out, inc) in pairs) for (alwaysMix in listOf(true, false)) {
+            val plan = CrossmixPlanner.plan(
+                CrossmixTrackInput("o", 200_000L, out, null),
+                CrossmixTrackInput("i", 0L, inc, null),
+                CrossmixSettings(alwaysMix = alwaysMix),
+            )
             assertTrue("${plan.style.label} is a flavour style", plan.style.use != StyleUse.Flavour)
             if (!plan.style.entersAtEnd) {
                 val seconds = plan.lengthBeats * plan.outBeatMs / 1_000.0
-                assertTrue("${plan.style.label} blends for $seconds s", seconds <= if (plan.beatMatched) 16.0 else 8.5)
+                assertTrue("${plan.style.label} blends for $seconds s", seconds <= if (plan.beatMatched) 16.0 else if (alwaysMix) 10.0 else 8.5)
             }
         }
     }

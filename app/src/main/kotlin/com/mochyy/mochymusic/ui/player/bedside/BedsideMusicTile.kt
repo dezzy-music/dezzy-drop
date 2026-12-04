@@ -61,7 +61,7 @@ internal const val MusicPages = 2
 private val ThumbShape = RoundedCornerShape(8.dp)
 private val CardShape = RoundedCornerShape(26.dp)
 private val CardCoverShape = RoundedCornerShape(14.dp)
-private val CardFill = Color(0xFF1C1C1E)
+private val CardFill: Color get() = com.mochyy.mochymusic.ui.theme.AppThemeState.palette.card
 private val ButtonBox = 44.dp
 
 // one page of the music tile, all drawn plain white inside a night tint layer that colours and dims it at rest
@@ -92,6 +92,8 @@ private fun CoverPage(
     modifier: Modifier,
 ) {
     val painter = rememberCoverPainter(track.thumbnailUrl)
+    val palette = com.mochyy.mochymusic.ui.theme.AppThemeState.palette
+    val sideFade = if (palette.isDark) Color.Black else palette.page
     Box(modifier.fillMaxSize().nightTint(ink)) {
         Spacer(
             Modifier
@@ -99,7 +101,7 @@ private fun CoverPage(
                 .drawWithCache {
                     val under = Brush.verticalGradient(0.3f to Color.Transparent, 1f to Color.Black.copy(alpha = 0.88f))
                     // sideways the tile fades into the clock beside it; upright the bottom fade already meets the tile under it
-                    val beside = Brush.horizontalGradient(0.5f to Color.Transparent, 1f to Color.Black)
+                    val beside = Brush.horizontalGradient(0.5f to Color.Transparent, 1f to sideFade)
                     onDrawBehind {
                         drawCover(painter, ink.greyFilter())
                         drawRect(under)
@@ -121,8 +123,8 @@ private fun CoverPage(
                 Box(Modifier.weight(1f)) {
                     SongSlots(carousel, track) { song, slot ->
                         Column(slot) {
-                            BasicText(song.title, style = labelStyle(20.dp, FontWeight.Bold), color = WhiteInk, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                            BasicText(song.artist, style = labelStyle(13.dp), color = SoftWhiteInk, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                            BasicText(song.title, style = labelStyle(20.dp, FontWeight.Bold), color = OverlayWhiteInk, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                            BasicText(song.artist, style = labelStyle(13.dp), color = OverlaySoftWhiteInk, maxLines = 1, overflow = TextOverflow.Ellipsis)
                         }
                     }
                 }
@@ -133,14 +135,16 @@ private fun CoverPage(
             Spacer(Modifier.height(6.dp))
             ProgressLine(progress, { Color.White }, Modifier.fillMaxWidth().height(4.dp))
             Spacer(Modifier.height(10.dp))
-            TileTransport(Modifier.align(Alignment.CenterHorizontally), gap = 36.dp)
+            TileTransport(Modifier.align(Alignment.CenterHorizontally), gap = 36.dp, inkColor = Color.White)
         }
     }
 }
 
-// a dark card: now playing, the title, the cover with the buttons stacked beside it, and the song's line along the bottom
+// a theme-adaptive card: now playing, the title, the cover with the buttons stacked beside it, and the song's line along the bottom
 @Composable
 private fun CardPage(track: TrackInfo, carousel: SongCarousel?, progress: BedsideProgress, ink: BedsideInk, modifier: Modifier) {
+    val palette = com.mochyy.mochymusic.ui.theme.AppThemeState.palette
+    val cardPrimary = palette.primary
     BoxWithConstraints(modifier.fillMaxSize().nightTint(ink), contentAlignment = Alignment.Center) {
         val cover = minOf(maxHeight - 160.dp, maxWidth - 170.dp).coerceAtLeast(72.dp)
         val inner = cover + 16.dp + ButtonBox
@@ -151,10 +155,10 @@ private fun CardPage(track: TrackInfo, carousel: SongCarousel?, progress: Bedsid
                 .padding(18.dp)
                 .width(inner),
         ) {
-            BasicText(stringResource(R.string.bedside_now_playing), style = labelStyle(11.dp, FontWeight.SemiBold), color = SoftWhiteInk)
+            BasicText(stringResource(R.string.bedside_now_playing), style = labelStyle(11.dp, FontWeight.SemiBold), color = CardSoftInk)
             Box {
                 SongSlots(carousel, track) { song, slot ->
-                    BasicText(song.title, style = labelStyle(18.dp, FontWeight.Bold), color = WhiteInk, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = slot)
+                    BasicText(song.title, style = labelStyle(18.dp, FontWeight.Bold), color = CardInk, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = slot)
                 }
             }
             Spacer(Modifier.height(12.dp))
@@ -163,15 +167,15 @@ private fun CardPage(track: TrackInfo, carousel: SongCarousel?, progress: Bedsid
                     SongSlots(carousel, track) { song, slot -> SmallCover(song.artwork, ink, slot.fillMaxSize(), CardCoverShape) }
                 }
                 Spacer(Modifier.width(16.dp))
-                TileTransport(vertical = true, gap = 10.dp)
+                TileTransport(vertical = true, gap = 10.dp, inkColor = cardPrimary)
             }
             Spacer(Modifier.height(14.dp))
             Row(verticalAlignment = Alignment.CenterVertically) {
-                ProgressTime(progress, total = false, size = 11.dp, colour = SoftWhiteInk)
+                ProgressTime(progress, total = false, size = 11.dp, colour = CardSoftInk)
                 Spacer(Modifier.width(10.dp))
-                ProgressLine(progress, { Color.White }, Modifier.weight(1f).height(4.dp))
+                ProgressLine(progress, { cardPrimary }, Modifier.weight(1f).height(4.dp))
                 Spacer(Modifier.width(10.dp))
-                ProgressTime(progress, total = true, size = 11.dp, colour = SoftWhiteInk)
+                ProgressTime(progress, total = true, size = 11.dp, colour = CardSoftInk)
             }
         }
     }
@@ -181,9 +185,9 @@ private fun CardPage(track: TrackInfo, carousel: SongCarousel?, progress: Bedsid
 @Composable
 private fun SongTimes(progress: BedsideProgress) {
     Row(Modifier.fillMaxWidth()) {
-        ProgressTime(progress, total = false, size = 12.dp, colour = WhiteInk)
+        ProgressTime(progress, total = false, size = 12.dp, colour = OverlayWhiteInk)
         Spacer(Modifier.weight(1f))
-        ProgressTime(progress, total = true, size = 12.dp, colour = WhiteInk)
+        ProgressTime(progress, total = true, size = 12.dp, colour = OverlayWhiteInk)
     }
 }
 
@@ -227,7 +231,13 @@ private fun LikeButton(liked: Boolean) {
 
 // back, play and next as the flagship's running glyphs, no circles round them
 @Composable
-private fun TileTransport(modifier: Modifier = Modifier, vertical: Boolean = false, gap: Dp = 30.dp, glyph: Dp = 22.dp) {
+private fun TileTransport(
+    modifier: Modifier = Modifier,
+    vertical: Boolean = false,
+    gap: Dp = 30.dp,
+    glyph: Dp = 22.dp,
+    inkColor: Color = Color.White,
+) {
     // the remote plays and skips on a tv
     if (com.mochyy.mochymusic.ui.utils.isTvLayout()) return
     val connection = LocalPlayerConnection.current ?: return
@@ -242,7 +252,7 @@ private fun TileTransport(modifier: Modifier = Modifier, vertical: Boolean = fal
                 scope.launch { previous.step() }
                 connection.seekToPrevious()
             },
-        ) { AnimatedSkipGlyph(cycle = previous, backwards = true, color = Color.White, width = glyph * 1.2f) }
+        ) { AnimatedSkipGlyph(cycle = previous, backwards = true, color = inkColor, width = glyph * 1.2f) }
         TileButton(
             onClick = {
                 if (transport.playbackState == Player.STATE_ENDED) {
@@ -252,14 +262,14 @@ private fun TileTransport(modifier: Modifier = Modifier, vertical: Boolean = fal
                     connection.togglePlayPause()
                 }
             },
-        ) { AnimatedPlayGlyph(playing = transport.isPlaying, color = Color.White, height = glyph) }
+        ) { AnimatedPlayGlyph(playing = transport.isPlaying, color = inkColor, height = glyph) }
         TileButton(
             enabled = transport.canSkipNext,
             onClick = {
                 scope.launch { next.step() }
                 connection.seekToNext()
             },
-        ) { AnimatedSkipGlyph(cycle = next, backwards = false, color = Color.White, width = glyph * 1.2f) }
+        ) { AnimatedSkipGlyph(cycle = next, backwards = false, color = inkColor, width = glyph * 1.2f) }
     }
     if (vertical) {
         Column(modifier, verticalArrangement = Arrangement.spacedBy(gap), horizontalAlignment = Alignment.CenterHorizontally) { buttons() }
@@ -307,5 +317,7 @@ private fun TileButton(
     }
 }
 
-private val WhiteInk = androidx.compose.ui.graphics.ColorProducer { Color.White }
-private val SoftWhiteInk = androidx.compose.ui.graphics.ColorProducer { Color.White.copy(alpha = 0.6f) }
+private val OverlayWhiteInk = androidx.compose.ui.graphics.ColorProducer { Color.White }
+private val OverlaySoftWhiteInk = androidx.compose.ui.graphics.ColorProducer { Color.White.copy(alpha = 0.6f) }
+private val CardInk = androidx.compose.ui.graphics.ColorProducer { com.mochyy.mochymusic.ui.theme.AppThemeState.palette.primary }
+private val CardSoftInk = androidx.compose.ui.graphics.ColorProducer { com.mochyy.mochymusic.ui.theme.AppThemeState.palette.secondary }

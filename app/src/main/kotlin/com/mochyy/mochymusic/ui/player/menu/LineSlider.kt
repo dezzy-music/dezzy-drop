@@ -32,8 +32,8 @@ fun LineSlider(
     trackHeight: Dp = 6.dp,
 
     touchHeight: Dp = 28.dp,
-    activeColor: Color = Color.White,
-    inactiveColor: Color = Color.White.copy(alpha = 0.22f),
+    activeColor: Color = com.mochyy.mochymusic.ui.theme.AppThemeState.palette.primary,
+    inactiveColor: Color = com.mochyy.mochymusic.ui.theme.AppThemeState.palette.divider,
 ) {
     val widthPx = remember { mutableFloatStateOf(0f) }
     val latest by rememberUpdatedState(onValueChange)

@@ -339,8 +339,12 @@ internal fun RowScope.NavTab(
     )
 
     // Both icons stay loaded, so lighting a tab never shows an empty frame while its filled icon loads.
-    val unlitIcon = coil3.compose.rememberAsyncImagePainter(model = screen.iconIdInactive)
-    val litIcon = coil3.compose.rememberAsyncImagePainter(model = screen.iconIdActive)
+    val (unlitIcon, litIcon) = if (screen == Screens.Settings) {
+        rememberAppTabPainters()
+    } else {
+        coil3.compose.rememberAsyncImagePainter(model = screen.iconIdInactive) to
+            coil3.compose.rememberAsyncImagePainter(model = screen.iconIdActive)
+    }
     val iconSize = if (screen == Screens.Home || screen == Screens.Search) 22.dp else 24.dp
 
     Box(
@@ -380,7 +384,7 @@ private fun TabIcons(
         Icon(
             painter = unlitIcon,
             contentDescription = stringResource(screen.titleId),
-            tint = Color.White,
+            tint = com.mochyy.mochymusic.ui.theme.AppThemeState.palette.primary,
             modifier = Modifier
                 .size(iconSize)
                 .graphicsLayer {
@@ -391,7 +395,7 @@ private fun TabIcons(
         Icon(
             painter = litIcon,
             contentDescription = null,
-            tint = Color.White,
+            tint = com.mochyy.mochymusic.ui.theme.AppThemeState.palette.primary,
             modifier = Modifier
                 .size(iconSize)
                 .graphicsLayer {

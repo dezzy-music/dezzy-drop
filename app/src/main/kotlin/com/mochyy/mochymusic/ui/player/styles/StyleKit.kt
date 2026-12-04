@@ -116,23 +116,40 @@ data class StyleTones(
     val ink: Color,
     val inkSoft: Color,
     val chip: Color,
+    val isDark: Boolean = true,
 )
 
 @Composable
-fun rememberStyleTones(): StyleTones {
+fun rememberStyleTones(isDarkSurface: Boolean = com.mochyy.mochymusic.ui.theme.AppThemeState.palette.isDark): StyleTones {
     val seed = LocalArtworkColor.current
-    return remember(seed) {
+    return remember(seed, isDarkSurface) {
         val hsl = FloatArray(3)
         ColorUtils.colorToHSL(seed.toArgb(), hsl)
-        val saturation = (hsl[1] * 0.42f).coerceIn(0.06f, 0.24f)
+        val saturation = if (isDarkSurface) {
+            (hsl[1] * 0.42f).coerceIn(0.06f, 0.24f)
+        } else {
+            (hsl[1] * 0.36f).coerceIn(0.05f, 0.22f)
+        }
         fun tone(lightness: Float) = Color(ColorUtils.HSLToColor(floatArrayOf(hsl[0], saturation, lightness)))
-        StyleTones(
-            played = tone(0.45f),
-            remaining = tone(0.30f),
-            ink = Color(0xFFF1ECEC),
-            inkSoft = Color(0xFFF1ECEC).copy(alpha = 0.62f),
-            chip = Color.White.copy(alpha = 0.22f),
-        )
+        if (isDarkSurface) {
+            StyleTones(
+                played = tone(0.45f),
+                remaining = tone(0.30f),
+                ink = Color(0xFFF1ECEC),
+                inkSoft = Color(0xFFF1ECEC).copy(alpha = 0.62f),
+                chip = Color.White.copy(alpha = 0.22f),
+                isDark = true,
+            )
+        } else {
+            StyleTones(
+                played = tone(0.83f),
+                remaining = tone(0.92f),
+                ink = Color(0xFF14151A),
+                inkSoft = Color(0xFF14151A).copy(alpha = 0.62f),
+                chip = Color(0xFF14151A).copy(alpha = 0.11f),
+                isDark = false,
+            )
+        }
     }
 }
 
@@ -290,6 +307,7 @@ fun StyleCircle(
     pictureTint: Color? = null,
     pictureScale: Float = 0.5f,
     ring: androidx.compose.foundation.BorderStroke? = null,
+    inDarkOverlay: Boolean = false,
 ) {
     val press = remember { Animatable(1f) }
     val scope = rememberCoroutineScope()
@@ -307,6 +325,10 @@ fun StyleCircle(
             .clip(shape)
             .background(
                 when {
+                    inDarkOverlay && active -> ActiveFill
+                    inDarkOverlay -> Color.White.copy(alpha = 0.14f)
+                    !tones.isDark && active -> tones.ink.copy(alpha = 0.22f)
+                    !tones.isDark -> tones.chip
                     active -> ActiveFill
                     pill -> PillFill
                     else -> tones.chip
@@ -329,6 +351,8 @@ fun StyleCircle(
         contentAlignment = Alignment.Center,
     ) {
         val tint = when {
+            inDarkOverlay -> Color.White
+            !tones.isDark -> tones.ink
             active -> Color.White
             pill -> Color.White.copy(alpha = 0.9f)
             else -> tones.ink
@@ -678,10 +702,10 @@ fun BoxScope.StyleMenu(
                 ) {
                     // the circle stays nearest the edge the button sits on, the words face into the screen
                     val label = @Composable {
-                        Text(text = item.label, style = com.mochyy.mochymusic.ui.player.chevronMenuLabelStyle(if (pill) Color.White else tones.ink, 13.sp))
+                        Text(text = item.label, style = com.mochyy.mochymusic.ui.player.chevronMenuLabelStyle(Color.White, 13.sp))
                     }
                     if (!atStart) label()
-                    StyleCircle(icon = item.icon, tones = tones, size = buttonSize + 6.dp, onClick = item.onClick, pill = pill, active = item.active, picture = item.picture)
+                    StyleCircle(icon = item.icon, tones = tones, size = buttonSize + 6.dp, onClick = item.onClick, pill = pill, active = item.active, picture = item.picture, inDarkOverlay = true)
                     if (atStart) label()
                 }
             }
@@ -758,7 +782,7 @@ internal fun ReportSplit(landscape: Boolean, boundary: () -> Float) {
 
 /** the played/remaining split as [progressSplit] draws it, into any draw scope */
 internal fun androidx.compose.ui.graphics.drawscope.DrawScope.drawSplit(tones: StyleTones, vertical: Boolean, boundary: Float) =
-    drawSplit(tones.played, tones.remaining, vertical, boundary)
+    drawSplit(tones.played, tones.remaining, vertical, boundary, isDark = tones.isDark)
 
 /** the split in two given colours, for a frame whose tones are fading to the next song's */
 internal fun androidx.compose.ui.graphics.drawscope.DrawScope.drawSplit(
@@ -766,45 +790,49 @@ internal fun androidx.compose.ui.graphics.drawscope.DrawScope.drawSplit(
     remaining: Color,
     vertical: Boolean,
     boundary: Float,
+    isDark: Boolean = com.mochyy.mochymusic.ui.theme.AppThemeState.palette.isDark,
 ) {
     val b = boundary.coerceIn(0f, 1f)
+    val highlightAlpha = if (isDark) 0.08f else 0.25f
+    val shadowAlpha = if (isDark) 0.18f else 0.08f
+    val lineColor = if (isDark) Color.White.copy(alpha = 0.10f) else Color.Black.copy(alpha = 0.08f)
     if (vertical) {
         val y = size.height * b
         drawRect(played, size = size.copy(height = y))
         drawRect(remaining, topLeft = Offset(0f, y), size = size.copy(height = size.height - y))
         // light falls on the played part from the top, the line itself catches a highlight
         drawRect(
-            Brush.verticalGradient(listOf(Color.White.copy(alpha = 0.08f), Color.Transparent), endY = y.coerceAtLeast(1f)),
+            Brush.verticalGradient(listOf(Color.White.copy(alpha = highlightAlpha), Color.Transparent), endY = y.coerceAtLeast(1f)),
             size = size.copy(height = y),
         )
         drawRect(
             Brush.verticalGradient(
-                listOf(Color.Black.copy(alpha = 0.18f), Color.Transparent),
+                listOf(Color.Black.copy(alpha = shadowAlpha), Color.Transparent),
                 startY = y,
                 endY = y + size.height * 0.18f,
             ),
             topLeft = Offset(0f, y),
             size = size.copy(height = size.height * 0.18f),
         )
-        drawRect(Color.White.copy(alpha = 0.10f), topLeft = Offset(0f, y - 1f), size = size.copy(height = 1.5f))
+        drawRect(lineColor, topLeft = Offset(0f, y - 1f), size = size.copy(height = 1.5f))
     } else {
         val x = size.width * b
         drawRect(played, size = size.copy(width = x))
         drawRect(remaining, topLeft = Offset(x, 0f), size = size.copy(width = size.width - x))
         drawRect(
-            Brush.horizontalGradient(listOf(Color.White.copy(alpha = 0.07f), Color.Transparent), endX = x.coerceAtLeast(1f)),
+            Brush.horizontalGradient(listOf(Color.White.copy(alpha = highlightAlpha * 0.88f), Color.Transparent), endX = x.coerceAtLeast(1f)),
             size = size.copy(width = x),
         )
         drawRect(
             Brush.horizontalGradient(
-                listOf(Color.Black.copy(alpha = 0.18f), Color.Transparent),
+                listOf(Color.Black.copy(alpha = shadowAlpha), Color.Transparent),
                 startX = x,
                 endX = x + size.width * 0.14f,
             ),
             topLeft = Offset(x, 0f),
             size = size.copy(width = size.width * 0.14f),
         )
-        drawRect(Color.White.copy(alpha = 0.10f), topLeft = Offset(x - 1f, 0f), size = size.copy(width = 1.5f))
+        drawRect(lineColor, topLeft = Offset(x - 1f, 0f), size = size.copy(width = 1.5f))
     }
 }
 

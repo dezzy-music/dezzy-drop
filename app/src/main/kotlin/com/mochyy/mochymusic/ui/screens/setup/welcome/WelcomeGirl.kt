@@ -163,12 +163,12 @@ internal fun BoxScope.MochyPhoneScreen() {
         contentAlignment = Alignment.Center,
     ) {
         Icon(
-            painter = painterResource(R.drawable.ic_mochy_mark),
+            painter = com.mochyy.mochymusic.ui.component.rememberAppMarkPainter(),
             contentDescription = null,
             tint = Color.White.copy(alpha = 0.92f),
             modifier = Modifier
                 .fillMaxWidth(0.42f)
-                .aspectRatio(128f / 139f),
+                .aspectRatio(1f),
         )
     }
 }

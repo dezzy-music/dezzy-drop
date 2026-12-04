@@ -157,18 +157,19 @@ fun SpotifyScreen(navController: NavController) {
 
 @Composable
 private fun AccountButton(signedIn: Boolean, onSignIn: () -> Unit, onSignOut: () -> Unit) {
+    val palette = com.mochyy.mochymusic.ui.theme.AppThemeState.palette
     Box(
         contentAlignment = Alignment.Center,
         modifier = Modifier
             .fillMaxWidth()
             .height(50.dp)
             .clip(CircleShape)
-            .background(if (signedIn) DiscordColors.Card else Color.White)
+            .background(if (signedIn) DiscordColors.Card else palette.pillActiveBg)
             .clickable(onClick = if (signedIn) onSignOut else onSignIn),
     ) {
         Text(
             text = stringResource(if (signedIn) R.string.spotify_canvas_sign_out else R.string.spotify_canvas_sign_in),
-            color = if (signedIn) Color.White else Color.Black,
+            color = if (signedIn) DiscordColors.Primary else palette.pillActiveText,
             fontSize = 15.sp,
             fontWeight = FontWeight.SemiBold,
         )

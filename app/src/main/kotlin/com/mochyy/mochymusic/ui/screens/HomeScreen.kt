@@ -136,6 +136,8 @@ import com.mochyy.mochymusic.ui.component.ArtistListCard
 import com.mochyy.mochymusic.ui.component.BonesHost
 import com.mochyy.mochymusic.ui.component.coverTintBackground
 import com.mochyy.mochymusic.ui.component.HeroCarousel
+import com.mochyy.mochymusic.ui.screens.dj.DjHomeCard
+import com.mochyy.mochymusic.ui.screens.listentogether.ListenTogetherHomeCard
 import com.mochyy.mochymusic.ui.screens.recap.showRewrapCard
 import com.mochyy.mochymusic.ui.component.SpeedDialSheet
 import com.mochyy.mochymusic.ui.screens.library.openLibraryItem
@@ -495,7 +497,7 @@ fun AllTimeHitsCard(
 }
 
 @OptIn(ExperimentalFoundationApi::class, ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
-private val HomeMarkWidth = 31.dp
+private val HomeMarkWidth = 34.dp
 private val HomeMarkHeight = 34.dp
 private val HomeTopBarRise = 16.dp
 
@@ -544,9 +546,9 @@ private fun HomeShell() {
             verticalAlignment = Alignment.CenterVertically
         ) {
             Icon(
-                painter = painterResource(R.drawable.ic_mochy_mark),
-                contentDescription = "Mochy",
-                tint = Color.White,
+                painter = com.mochyy.mochymusic.ui.component.rememberAppMarkPainter(),
+                contentDescription = "Dezzy",
+                tint = com.mochyy.mochymusic.ui.theme.AppThemeState.palette.primary,
                 modifier = Modifier
                     .launchMarkTarget()
                     .size(HomeMarkWidth, HomeMarkHeight)
@@ -935,7 +937,7 @@ fun HomeScreen(
                             Icon(
                                 painter = painterResource(R.drawable.queue_music),
                                 contentDescription = null,
-                                tint = Color.White.copy(alpha = 0.6f),
+                                tint = com.mochyy.mochymusic.ui.theme.AppThemeState.palette.secondary,
                                 modifier = Modifier.size(size / 3)
                             )
                         },
@@ -1331,7 +1333,7 @@ fun HomeScreen(
                                     Icon(
                                         painter = painterResource(R.drawable.queue_music),
                                         contentDescription = null,
-                                        tint = Color.White.copy(alpha = 0.6f),
+                                        tint = com.mochyy.mochymusic.ui.theme.AppThemeState.palette.secondary,
                                         modifier = Modifier.size(size / 3)
                                     )
                                 },
@@ -1348,7 +1350,7 @@ fun HomeScreen(
                 modifier = Modifier
                     .fillMaxSize()
             ) {
-                val backgroundColor = Color.Black
+                val backgroundColor = com.mochyy.mochymusic.ui.theme.AppThemeState.palette.page
                 CompositionLocalProvider(
                     com.mochyy.mochymusic.ui.component.LocalGridItemPadding provides 0.dp
                 ) {
@@ -1413,6 +1415,12 @@ fun HomeScreen(
                                 }
                             }
                         }
+                        item(key = "dj_card", contentType = "dj_card") {
+                            DjHomeCard(onClick = { navController.navigate("dj") })
+                        }
+                        item(key = "lt_card", contentType = "lt_card") {
+                            ListenTogetherHomeCard(onClick = { navController.navigate("listen_together") })
+                        }
                     }
                     HomeStyle.HOP_IN -> {
                         item(key = "hero_hop_in", contentType = "hero_compact") {
@@ -1452,6 +1460,12 @@ fun HomeScreen(
                                 }
                                 Spacer(Modifier.height(34.dp))
                             }
+                        }
+                        item(key = "dj_card", contentType = "dj_card") {
+                            DjHomeCard(onClick = { navController.navigate("dj") })
+                        }
+                        item(key = "lt_card", contentType = "lt_card") {
+                            ListenTogetherHomeCard(onClick = { navController.navigate("listen_together") })
                         }
                     }
                 }
@@ -1646,7 +1660,7 @@ fun HomeScreen(
                                                     Icon(
                                                         painter = painterResource(id = R.drawable.person),
                                                         contentDescription = null,
-                                                        tint = Color.White.copy(alpha = 0.69f),
+                                                        tint = com.mochyy.mochymusic.ui.theme.AppThemeState.palette.secondary,
                                                         modifier = Modifier.size(30.dp)
                                                     )
                                                 }
@@ -1810,20 +1824,20 @@ fun HomeScreen(
                     }
 
                     val progressiveBar = com.mochyy.mochymusic.ui.component.rememberProgressiveBlur()
+                    val scrimBase = com.mochyy.mochymusic.ui.theme.AppThemeState.palette.page
                     Box(
                         modifier = Modifier
                             .matchParentSize()
                             .drawWithCache {
-                                // every stop is black, so the fade is built once and only its alpha follows the scroll
                                 val fade = if (progressiveBar) {
                                     Brush.verticalGradient(
-                                        0f to Color.Black.copy(alpha = 0.9f),
-                                        0.3f to Color.Black.copy(alpha = 0.6f),
-                                        0.6f to Color.Black.copy(alpha = 0.3f),
+                                        0f to scrimBase.copy(alpha = 0.9f),
+                                        0.3f to scrimBase.copy(alpha = 0.6f),
+                                        0.6f to scrimBase.copy(alpha = 0.3f),
                                         1f to Color.Transparent
                                     )
                                 } else {
-                                    androidx.compose.ui.graphics.SolidColor(Color.Black.copy(alpha = com.mochyy.mochymusic.ui.component.FlatBarScrimAlpha))
+                                    androidx.compose.ui.graphics.SolidColor(scrimBase.copy(alpha = com.mochyy.mochymusic.ui.component.FlatBarScrimAlpha))
                                 }
                                 onDrawBehind {
                                     drawRect(brush = fade, alpha = heroScrollProgressProvider().coerceIn(0f, 1f))
@@ -1855,9 +1869,9 @@ fun HomeScreen(
                     // it's also where the launch intro lands the splash mark
                     Box(contentAlignment = Alignment.CenterStart) {
                         Icon(
-                            painter = painterResource(R.drawable.ic_mochy_mark),
-                            contentDescription = "Mochy",
-                            tint = Color.White,
+                            painter = com.mochyy.mochymusic.ui.component.rememberAppMarkPainter(),
+                            contentDescription = "Dezzy",
+                            tint = com.mochyy.mochymusic.ui.theme.AppThemeState.palette.primary,
                             modifier = Modifier
                                 .launchMarkTarget()
                                 .size(HomeMarkWidth, HomeMarkHeight)
@@ -1879,7 +1893,7 @@ fun HomeScreen(
                                 fontSize = 32.sp,
                                 letterSpacing = (-0.06).em,
                             ),
-                            color = Color.White,
+                            color = com.mochyy.mochymusic.ui.theme.AppThemeState.palette.primary,
                             maxLines = 1,
                             modifier = Modifier.graphicsLayer {
                                 alpha = topBarProgress

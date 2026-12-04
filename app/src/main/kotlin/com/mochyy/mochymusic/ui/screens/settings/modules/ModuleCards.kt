@@ -47,9 +47,9 @@ import java.text.DateFormat
 import java.util.Date
 
 /** a card on a module's page: a lighter wash over whatever colour the page took, so it reads on any banner */
-internal val PageCardColor = Color.White.copy(alpha = 0.10f)
+internal val PageCardColor: Color get() = com.mochyy.mochymusic.ui.theme.AppThemeState.palette.card
 internal val PageCardShape = RoundedCornerShape(22.dp)
-internal val PageSoftText = Color.White.copy(alpha = 0.62f)
+internal val PageSoftText: Color get() = com.mochyy.mochymusic.ui.theme.AppThemeState.palette.secondary
 
 @Composable
 internal fun PageCard(modifier: Modifier = Modifier, padding: Int = 16, content: @Composable ColumnScope.() -> Unit) {
@@ -82,16 +82,17 @@ internal fun EnableCard(entry: ModuleEntry, onChange: (Boolean) -> Unit) {
             verticalAlignment = Alignment.CenterVertically,
             modifier = Modifier.clickable(enabled = signedIn) { onChange(!on) },
         ) {
+            val palette = com.mochyy.mochymusic.ui.theme.AppThemeState.palette
             Box(
-                Modifier.size(24.dp).clip(CircleShape).background(Color.White.copy(alpha = if (on) 0.9f else 0.35f)),
+                Modifier.size(24.dp).clip(CircleShape).background(if (on) palette.pillActiveBg else palette.pillTrack),
                 contentAlignment = Alignment.Center,
             ) {
-                if (on) Icon(painterResource(R.drawable.check), null, tint = Color.Black, modifier = Modifier.size(15.dp))
+                if (on) Icon(painterResource(R.drawable.check), null, tint = palette.pillActiveText, modifier = Modifier.size(15.dp))
             }
             Spacer(Modifier.width(12.dp))
             Text(
                 stringResource(R.string.module_enable), fontFamily = InterFontFamily, fontWeight = FontWeight.SemiBold,
-                fontSize = 15.sp, color = Color.White, modifier = Modifier.weight(1f),
+                fontSize = 15.sp, color = palette.primary, modifier = Modifier.weight(1f),
             )
             AppSwitch(checked = on, onCheckedChange = onChange, enabled = signedIn)
         }
@@ -159,8 +160,8 @@ private fun GlassNote(entry: ModuleEntry) {
 @Composable
 private fun InfoLine(label: String, value: String) {
     Row(Modifier.padding(vertical = 2.dp)) {
-        Text("$label ", fontFamily = InterFontFamily, fontWeight = FontWeight.Bold, fontSize = 15.sp, color = Color.White)
-        Text(value, fontFamily = InterFontFamily, fontWeight = FontWeight.Medium, fontSize = 15.sp, color = Color.White.copy(alpha = 0.8f))
+        Text("$label ", fontFamily = InterFontFamily, fontWeight = FontWeight.Bold, fontSize = 15.sp, color = com.mochyy.mochymusic.ui.theme.AppThemeState.palette.primary)
+        Text(value, fontFamily = InterFontFamily, fontWeight = FontWeight.Medium, fontSize = 15.sp, color = com.mochyy.mochymusic.ui.theme.AppThemeState.palette.primary.copy(alpha = 0.8f))
     }
 }
 
@@ -206,11 +207,12 @@ internal fun DataSaverCard(entry: ModuleEntry) {
     Spacer(Modifier.height(10.dp))
     PageCard(padding = 14) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Box(Modifier.size(24.dp).clip(CircleShape).background(Color.White.copy(alpha = 0.85f)), contentAlignment = Alignment.Center) {
-                Icon(painterResource(R.drawable.speed), null, tint = Color.Black, modifier = Modifier.size(14.dp))
+            val palette = com.mochyy.mochymusic.ui.theme.AppThemeState.palette
+            Box(Modifier.size(24.dp).clip(CircleShape).background(palette.pillActiveBg), contentAlignment = Alignment.Center) {
+                Icon(painterResource(R.drawable.speed), null, tint = palette.pillActiveText, modifier = Modifier.size(14.dp))
             }
             Spacer(Modifier.width(12.dp))
-            Text(stringResource(R.string.module_data_saver_on), fontFamily = InterFontFamily, fontWeight = FontWeight.SemiBold, fontSize = 15.sp, color = Color.White)
+            Text(stringResource(R.string.module_data_saver_on), fontFamily = InterFontFamily, fontWeight = FontWeight.SemiBold, fontSize = 15.sp, color = palette.primary)
         }
         Spacer(Modifier.height(8.dp))
         Text(
@@ -231,6 +233,7 @@ internal fun PillButton(
     enabled: Boolean = true,
     onClick: () -> Unit,
 ) {
+    val palette = com.mochyy.mochymusic.ui.theme.AppThemeState.palette
     Row(
         horizontalArrangement = Arrangement.Center,
         verticalAlignment = Alignment.CenterVertically,
@@ -238,14 +241,14 @@ internal fun PillButton(
             .fillMaxWidth()
             .height(46.dp)
             .clip(RoundedCornerShape(23.dp))
-            .background(if (filled && enabled) Color.White else PageCardColor)
+            .background(if (filled && enabled) palette.pillActiveBg else PageCardColor)
             .clickable(enabled = enabled && !busy, onClick = onClick)
             .padding(horizontal = 16.dp),
     ) {
         val ink = when {
-            !enabled -> Color.White.copy(alpha = 0.35f)
-            filled -> Color.Black
-            else -> Color.White
+            !enabled -> palette.primary.copy(alpha = 0.35f)
+            filled -> palette.pillActiveText
+            else -> palette.primary
         }
         if (busy) {
             CircularProgressIndicator(color = ink, strokeWidth = 2.dp, modifier = Modifier.size(15.dp))
@@ -262,7 +265,7 @@ internal fun PillButton(
 @Composable
 internal fun PageSectionTitle(text: String, subtitle: String? = null) {
     Spacer(Modifier.height(26.dp))
-    Text(text, fontFamily = InterFontFamily, fontWeight = FontWeight.Bold, fontSize = 20.sp, letterSpacing = (-0.4).sp, color = Color.White)
+    Text(text, fontFamily = InterFontFamily, fontWeight = FontWeight.Bold, fontSize = 20.sp, letterSpacing = (-0.4).sp, color = com.mochyy.mochymusic.ui.theme.AppThemeState.palette.primary)
     subtitle?.let {
         Spacer(Modifier.height(2.dp))
         Text(it, fontFamily = InterFontFamily, fontSize = 12.sp, lineHeight = 17.sp, color = PageSoftText)
@@ -286,7 +289,7 @@ internal fun UpdateCard(entry: ModuleEntry, updating: Boolean, checking: Boolean
     PageCard(padding = 16) {
         Text(stringResource(R.string.module_update_title), fontFamily = InterFontFamily, fontWeight = FontWeight.SemiBold, fontSize = 11.sp, color = PageSoftText)
         Spacer(Modifier.height(6.dp))
-        Text(headline, fontFamily = InterFontFamily, fontWeight = FontWeight.SemiBold, fontSize = 15.sp, lineHeight = 20.sp, color = Color.White)
+        Text(headline, fontFamily = InterFontFamily, fontWeight = FontWeight.SemiBold, fontSize = 15.sp, lineHeight = 20.sp, color = com.mochyy.mochymusic.ui.theme.AppThemeState.palette.primary)
         Spacer(Modifier.height(2.dp))
         Text(stringResource(R.string.module_update_from, source.label), fontFamily = InterFontFamily, fontSize = 12.sp, color = PageSoftText)
         Spacer(Modifier.height(12.dp))

@@ -48,7 +48,7 @@ import com.mochyy.mochymusic.utils.rememberPreference
 private const val MiuiShowWhenLockedOp = 10020
 
 private val PromptShape = RoundedCornerShape(24.dp)
-private val PromptFill = Color(0xFF1C1C1E)
+private val PromptFill: Color get() = com.mochyy.mochymusic.ui.theme.AppThemeState.palette.card
 
 // whether the phone lets mochy stand over the lock screen; only miui and hyperos ever say no
 internal fun canShowOnLockScreen(context: Context): Boolean {
@@ -102,6 +102,7 @@ internal fun LockScreenPrompt(modifier: Modifier = Modifier) {
     var dismissed by rememberPreference(BedsideLockPromptDismissedKey, defaultValue = false)
     val allowed by rememberLockScreenAccess()
     if (!wanted || dismissed || allowed || !LockScreenSupported) return
+    val palette = com.mochyy.mochymusic.ui.theme.AppThemeState.palette
     Column(
         modifier = modifier
             .widthIn(max = 360.dp)
@@ -109,9 +110,9 @@ internal fun LockScreenPrompt(modifier: Modifier = Modifier) {
             .background(PromptFill)
             .padding(horizontal = 22.dp, vertical = 18.dp),
     ) {
-        BasicText(stringResource(R.string.bedside_lock_ask_title), style = promptText(16.sp, FontWeight.Bold, Color.White))
+        BasicText(stringResource(R.string.bedside_lock_ask_title), style = promptText(16.sp, FontWeight.Bold, palette.primary))
         Spacer(Modifier.height(6.dp))
-        BasicText(stringResource(R.string.bedside_lock_ask_body), style = promptText(13.sp, FontWeight.Normal, Color.White.copy(alpha = 0.65f)))
+        BasicText(stringResource(R.string.bedside_lock_ask_body), style = promptText(13.sp, FontWeight.Normal, palette.secondary))
         Spacer(Modifier.height(16.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             PromptButton(stringResource(R.string.bedside_lock_ask_later), filled = false, modifier = Modifier.weight(1f)) { dismissed = true }
@@ -122,15 +123,16 @@ internal fun LockScreenPrompt(modifier: Modifier = Modifier) {
 
 @Composable
 private fun PromptButton(label: String, filled: Boolean, modifier: Modifier, onClick: () -> Unit) {
+    val palette = com.mochyy.mochymusic.ui.theme.AppThemeState.palette
     Box(
         modifier = modifier
             .clip(RoundedCornerShape(50))
-            .background(if (filled) Color.White else Color.White.copy(alpha = 0.12f))
+            .background(if (filled) palette.pillActiveBg else palette.chip)
             .clickable(onClick = onClick)
             .padding(vertical = 11.dp),
         contentAlignment = androidx.compose.ui.Alignment.Center,
     ) {
-        BasicText(label, style = promptText(14.sp, FontWeight.SemiBold, if (filled) Color.Black else Color.White))
+        BasicText(label, style = promptText(14.sp, FontWeight.SemiBold, if (filled) palette.pillActiveText else palette.primary))
     }
 }
 

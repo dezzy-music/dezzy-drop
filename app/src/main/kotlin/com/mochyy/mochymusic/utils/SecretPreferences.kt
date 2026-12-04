@@ -7,6 +7,8 @@ import androidx.datastore.preferences.core.Preferences
 import com.mochyy.mochymusic.constants.DataSyncIdKey
 import com.mochyy.mochymusic.constants.DeeplApiKey
 import com.mochyy.mochymusic.constants.DiscordAccessTokenKey
+import com.mochyy.mochymusic.constants.DjGeminiKeyKey
+import com.mochyy.mochymusic.constants.DjTtsApiKeyKey
 import com.mochyy.mochymusic.constants.DiscordLoginStateKey
 import com.mochyy.mochymusic.constants.DiscordLoginVerifierKey
 import com.mochyy.mochymusic.constants.DiscordRefreshTokenKey
@@ -71,6 +73,8 @@ class SecretPreferences(private val raw: DataStore<Preferences>) : DataStore<Pre
             MonochromeTurnstileJwtKey,
             TurnstileBypassTokenKey,
             ProxyPasswordKey,
+            DjGeminiKeyKey,
+            DjTtsApiKeyKey,
         )
 
         // open secrets for the app and keep SecretGuard updated so modules can't smuggle them out

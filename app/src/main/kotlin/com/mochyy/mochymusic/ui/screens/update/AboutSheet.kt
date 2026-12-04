@@ -117,13 +117,13 @@ private val LeadDevs =
         LeadDevEntry(
             name = "Roo",
             githubUser = "realidkroo",
-            devSpaceIndex = 0,
+            devSpaceIndex = 1,
             fallbackAvatar = R.drawable.frame_51_3,
         ),
         LeadDevEntry(
             name = "key",
             githubUser = "realkeichi",
-            devSpaceIndex = 1,
+            devSpaceIndex = 2,
             fallbackAvatar = R.drawable.dev_keycii,
         ),
     )
@@ -373,6 +373,14 @@ private val ExtraContributors =
         ),
     )
 
+// the author of Dezzy always opens the list, the Mochy contributors follow as github gives them
+private val DezzyContributor =
+    ContributorEntry(
+        login = "dezzy-music",
+        avatarUrl = githubAvatarUrl("dezzy-music"),
+        profileUrl = "https://github.com/dezzy-music",
+    )
+
 private val FallbackContributors =
     listOf(
         ContributorEntry(
@@ -483,7 +491,7 @@ private fun ColumnScope.AboutSheetContent(
     Box(Modifier.fillMaxWidth()) {
         // zero-size layout places the spinning ring behind the top icon without pushing the column down
         VersionRing(
-            text = "MOCHY $installed",
+            text = "DEZZY $installed",
             scrollProgress = { scrollState.value / ringScrollRangePx },
             modifier =
                 Modifier
@@ -525,9 +533,9 @@ private fun ColumnScope.AboutSheetContent(
                     contentAlignment = Alignment.Center,
                 ) {
                     Icon(
-                        painter = painterResource(R.drawable.ic_mochy_mark),
+                        painter = com.mochyy.mochymusic.ui.component.rememberAppMarkPainter(),
                         contentDescription = null,
-                        tint = Color.White,
+                        tint = com.mochyy.mochymusic.ui.theme.AppThemeState.palette.primary,
                         modifier = Modifier.size(38.dp),
                     )
                 }
@@ -564,6 +572,27 @@ private fun ColumnScope.AboutSheetContent(
                     lineHeight = 19.sp,
                     fontWeight = FontWeight.Bold,
                     letterSpacing = (-0.4).sp,
+                )
+            }
+
+            Spacer(Modifier.height(18.dp))
+            SectionHeader(stringResource(R.string.dezzy_author_of))
+            Spacer(Modifier.height(8.dp))
+            Column(
+                modifier =
+                    Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(24.dp))
+                        .background(MenuRowSurface)
+                        .padding(vertical = 6.dp),
+            ) {
+                PersonRow(
+                    name = "Jhonny Hernández",
+                    subtitle = stringResource(R.string.dezzy_author_role),
+                    avatarUrl = githubAvatarUrl("dezzy-music"),
+                    fallbackRes = R.drawable.dezzy_author,
+                    showArrow = true,
+                    onClick = { onOpenDevSpace(0) },
                 )
             }
 
@@ -673,7 +702,7 @@ private fun ColumnScope.AboutSheetContent(
                         .background(MenuRowSurface)
                         .padding(vertical = 6.dp),
             ) {
-                contributors.forEach { contributor ->
+                (listOf(DezzyContributor) + contributors).forEach { contributor ->
                     PersonRow(
                         name = contributor.login,
                         subtitle = null,

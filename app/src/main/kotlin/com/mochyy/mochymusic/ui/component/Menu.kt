@@ -103,12 +103,13 @@ internal fun MenuItemRow(
             // Menus pass a bare Icon with no tint, which picks up LocalContentColor, so white here
             // makes every menu's icons white without each one asking. A menu that sets its own tint
             // (the red heart) still wins, which is intended.
+            val ink = com.mochyy.mochymusic.ui.theme.AppThemeState.palette.primary
             Box(
                 contentAlignment = Alignment.Center,
                 modifier = Modifier.size(SheetIconSize),
             ) {
                 CompositionLocalProvider(
-                    LocalContentColor provides Color.White.copy(alpha = contentAlpha),
+                    LocalContentColor provides ink.copy(alpha = contentAlpha),
                 ) {
                     icon()
                 }
@@ -116,12 +117,13 @@ internal fun MenuItemRow(
             Spacer(modifier = Modifier.width(14.dp))
         }
 
+        val textInk = com.mochyy.mochymusic.ui.theme.AppThemeState.palette.primary
         Box(modifier = Modifier.weight(1f)) {
             ProvideTextStyle(
                 MaterialTheme.typography.bodyLarge.copy(
                     fontSize = 14.sp,
                     fontWeight = FontWeight.SemiBold,
-                    color = Color.White.copy(alpha = contentAlpha),
+                    color = textInk.copy(alpha = contentAlpha),
                 )
             ) {
                 title()

@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dj_title">DJ</string>
+
+    <!-- home -->
+    <string name="dj_hero_label">Your DJ</string>
+    <string name="dj_hero_morning">Morning session</string>
+    <string name="dj_hero_afternoon">Afternoon session</string>
+    <string name="dj_hero_night">Night session</string>
+    <string name="dj_hero_start">Start</string>
+    <string name="dj_home_body">Start a session built from what you listen to</string>
+
+    <!-- idle -->
+    <string name="dj_greet_morning">Good morning</string>
+    <string name="dj_greet_afternoon">Good afternoon</string>
+    <string name="dj_greet_night">Good evening</string>
+    <string name="dj_idle_body">I can start with what you listen to most, or follow your idea.</string>
+    <string name="dj_start">Choose for me</string>
+    <string name="dj_mood_calm">Something calm</string>
+    <string name="dj_mood_energy">With energy</string>
+    <string name="dj_mood_study">For studying</string>
+    <string name="dj_mood_party">Party</string>
+    <string name="dj_mood_calm_request">Something calm and relaxing to unwind</string>
+    <string name="dj_mood_energy_request">Songs with lots of energy to get me moving</string>
+    <string name="dj_mood_study_request">Music to focus and study, nothing too distracting</string>
+    <string name="dj_mood_party_request">A party mix to dance to</string>
+    <string name="dj_ask_hint">Ask the DJ for something</string>
+    <string name="dj_mic">Dictate</string>
+    <string name="dj_send">Send</string>
+    <string name="dj_settings_cd">DJ settings</string>
+    <string name="dj_mic_unavailable">No app on this phone can listen for voice.</string>
+    <string name="dj_taste_hint">Artists, genres, the mood you are in</string>
+    <string name="dj_taste_not_now">Not now</string>
+    <string name="dj_err_no_results">I could not find songs for that. Try asking in another way.</string>
+    <string name="dj_err_offline">You are offline and there are no downloaded songs for the DJ to play.</string>
+    <string name="dj_err_failed">Something went wrong preparing the mix. Try again.</string>
+
+    <!-- no key -->
+    <string name="dj_nokey_title">Connect Gemini so the DJ can talk about your music</string>
+    <string name="dj_nokey_body">The key is yours and free to create. Without it you can use the DJ with basic phrases.</string>
+    <string name="dj_nokey_connect">Connect key</string>
+    <string name="dj_nokey_skip">Use without key</string>
+
+    <!-- generating -->
+    <string name="dj_gen_title">Preparing the mix</string>
+    <string name="dj_status_thinking">Thinking about what to play</string>
+    <string name="dj_status_reading_taste">Reading your taste</string>
+    <string name="dj_status_searching">Searching for songs</string>
+    <string name="dj_status_writing">Writing what I will say</string>
+    <string name="dj_status_recording">Recording my voice</string>
+    <string name="dj_status_on_air">On air</string>
+
+    <!-- speaking and playing -->
+    <string name="dj_speaking">The DJ is talking</string>
+    <string name="dj_music_level">Music at 20 %</string>
+    <string name="dj_skip_voice">Skip voice</string>
+    <string name="dj_up_next">Up next</string>
+    <string name="dj_talks_here">The DJ talks here</string>
+    <string name="dj_last_said">The DJ said</string>
+    <string name="dj_end">End session</string>
+    <string name="dj_offline_banner">No connection. Your saved music keeps playing and the DJ comes back when there is a network.</string>
+
+    <!-- request sheet -->
+    <string name="dj_request_title">Ask the DJ for something</string>
+    <string name="dj_request_hint">Something like the last one but in Spanish</string>
+    <string name="dj_sug_slower">Slower</string>
+    <string name="dj_sug_other_artist">Another artist</string>
+    <string name="dj_sug_surprise">Surprise me</string>
+
+    <!-- settings -->
+    <string name="dj_brain">Brain</string>
+    <string name="dj_brain_on">Gemini, connected</string>
+    <string name="dj_brain_off">Gemini, not connected</string>
+    <string name="dj_voice">Voice</string>
+    <string name="dj_voice_free">Free, no key</string>
+    <string name="dj_voice_free_name">Free</string>
+    <string name="dj_voice_in_use">In use</string>
+    <string name="dj_voice_needs_key">Needs your key</string>
+    <string name="dj_style">Style</string>
+    <string name="dj_style_radio">Radio</string>
+    <string name="dj_style_party">Party</string>
+    <string name="dj_style_chill">Chill</string>
+    <string name="dj_talk">How often it talks</string>
+    <string name="dj_talk_start">At the start</string>
+    <string name="dj_talk_blocks">In blocks</string>
+    <string name="dj_talk_often">Often</string>
+    <string name="dj_name">DJ name</string>
+    <string name="dj_name_hint">DJ</string>
+    <string name="dj_language">Language</string>
+    <string name="dj_lang_auto">Automatic</string>
+    <string name="dj_lang_es">Spanish</string>
+    <string name="dj_lang_en">English</string>
+    <string name="dj_key_hint">Paste your key</string>
+    <string name="dj_key_check">Check and save</string>
+    <string name="dj_key_remove">Remove key</string>
+    <string name="dj_key_get">Get a free key</string>
+    <string name="dj_key_ok">The key is valid and saved</string>
+    <string name="dj_key_saved">A key is saved on this phone</string>
+    <string name="dj_voice_pick">Pick a voice</string>
+    <string name="dj_voice_test">Test voice</string>
+    <string name="dj_voice_test_text">Hi, I am your DJ. This is how I sound.</string>
+    <string name="dj_voice_test_failed">Could not play the voice: %1$s</string>
+    <string name="dj_voice_test_needs_key">Check a key first to test this voice</string>
+    <string name="dj_privacy">The free voice sends the DJ\'s text to the OmniVoice server. Your keys are stored encrypted on this phone.</string>
+    <string name="dj_dial_pick">Your pick</string>
+    <string name="dj_dial_calm">Calm</string>
+    <string name="dj_dial_energy">Energetic</string>
+    <string name="dj_dial_study">Study</string>
+    <string name="dj_dial_party">Party</string>
+    <string name="dj_dial_cd">Mood dial. Drag it or tap a mood to choose.</string>
+    <string name="dj_dial_start">Start with %1$s</string>
+    <string name="dj_status_done_cd">Done: %1$s</string>
+</resources>

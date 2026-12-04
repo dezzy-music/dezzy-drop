@@ -315,12 +315,13 @@ private fun PanDial(pan: Float, accent: Color, description: String, onChange: (F
     ) {
         val stroke = 3.dp.toPx()
         val inset = stroke
+        val dotInk = LabColors.Primary
         drawArc(LabColors.StageLine, 135f, 270f, false, Offset(inset, inset), Size(size.width - inset * 2, size.height - inset * 2), style = Stroke(stroke, cap = StrokeCap.Round))
         val sweep = 135f * pan
         if (abs(sweep) > 0.5f) drawArc(accent, 270f, sweep, false, Offset(inset, inset), Size(size.width - inset * 2, size.height - inset * 2), style = Stroke(stroke, cap = StrokeCap.Round))
         val angle = Math.toRadians((270f + 135f * pan).toDouble())
         val r = size.minDimension / 2 - inset * 2.5f
-        drawCircle(Color.White, 2.5.dp.toPx(), Offset(center.x + cos(angle).toFloat() * r, center.y + sin(angle).toFloat() * r))
+        drawCircle(dotInk, 2.5.dp.toPx(), Offset(center.x + cos(angle).toFloat() * r, center.y + sin(angle).toFloat() * r))
     }
 }
 

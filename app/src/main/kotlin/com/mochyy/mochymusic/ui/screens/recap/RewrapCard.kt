@@ -121,10 +121,10 @@ internal fun RewrapShareCard(bundle: RewarpBundle, modifier: Modifier = Modifier
         }
 
         Icon(
-            painter = painterResource(R.drawable.ic_mochy_mark),
+            painter = com.mochyy.mochymusic.ui.component.rememberAppMarkPainter(),
             contentDescription = null,
             tint = Color.White.copy(alpha = 0.85f),
-            modifier = Modifier.offset(dp(40f), dp(732f)).size(dp(34f), dp(37f)),
+            modifier = Modifier.offset(dp(40f), dp(732f)).size(dp(37f)),
         )
         Column(
             horizontalAlignment = Alignment.End,

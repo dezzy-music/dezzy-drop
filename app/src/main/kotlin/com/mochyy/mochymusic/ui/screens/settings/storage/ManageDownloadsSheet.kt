@@ -232,7 +232,7 @@ private fun ManageDownloadsContent(
             style = storageText(12f, FontWeight.Medium, StorageMuted, 0f),
             modifier = Modifier.padding(start = 4.dp, top = 8.dp, bottom = 10.dp),
         )
-        Box(Modifier.fillMaxWidth().height(1.dp).background(Color.White.copy(alpha = 0.12f)))
+        Box(Modifier.fillMaxWidth().height(1.dp).background(StorageTrack))
 
         LazyColumn(
             contentPadding = PaddingValues(top = 14.dp, bottom = 12.dp),
@@ -301,11 +301,11 @@ private fun LazyListScope.shelf(
             // a whole shelf in one go: it's what the suggestion is for
             Text(
                 if (allPicked) stringResource(R.string.storage_manage_unpick) else stringResource(R.string.storage_manage_pick_all),
-                style = storageText(12f, FontWeight.SemiBold, Color.White, -0.2f),
+                style = storageText(12f, FontWeight.SemiBold, StoragePrimary, -0.2f),
                 modifier =
                     Modifier
                         .clip(CircleShape)
-                        .background(Color.White.copy(alpha = 0.14f))
+                        .background(StorageSoftBg)
                         .clickable {
                             val ids = songs.map { it.song.id }
                             if (allPicked) picks.ids.removeAll(ids) else ids.filterNot { it in picks.ids }.forEach(picks.ids::add)
@@ -349,7 +349,7 @@ private fun SortSwitch(
             transitionSpec = { (slideInVertically { it } + fadeIn()).togetherWith(slideOutVertically { -it } + fadeOut()) },
             label = "downloadSort",
         ) { shown ->
-            Text("${stringResource(shown.labelRes)} ›", style = storageText(12f, FontWeight.SemiBold, Color.White.copy(alpha = 0.8f), 0f))
+            Text("${stringResource(shown.labelRes)} ›", style = storageText(12f, FontWeight.SemiBold, StoragePrimary.copy(alpha = 0.8f), 0f))
         }
     }
 }
@@ -368,7 +368,7 @@ private fun DownloadRow(
             Modifier
                 .fillMaxWidth()
                 .clip(RoundedCornerShape(14.dp))
-                .background(if (picked) Color.White.copy(alpha = 0.07f) else Color.Transparent)
+                .background(if (picked) StorageRowSelected else Color.Transparent)
                 .clickable(interactionSource = remember { MutableInteractionSource() }, indication = RemoteFocus, onClick = onToggle)
                 .padding(horizontal = 4.dp, vertical = 6.dp),
     ) {

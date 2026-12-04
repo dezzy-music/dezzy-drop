@@ -445,6 +445,9 @@ fun MorphingCover(
     ambient: AmbientColors? = null,
     // the new flagship's cover frosts into the backdrop by itself, so nothing is mirrored under it
     frostedCover: Boolean = false,
+    // a tap on the room chip the mini player carries while you are in a Listen together room
+    onOpenRoom: () -> Unit = {},
+    onOpenConnect: () -> Unit = {},
 ) {
     val playerConnection = LocalPlayerConnection.current
     val density = LocalDensity.current
@@ -509,7 +512,12 @@ fun MorphingCover(
         label = "miniArtWidth"
     )
 
-    val endpoints = remember(maxWidth, maxHeight, statusBarTop, coverStyle, animatedMiniArtWidth, pillFrame) {
+    // faces and a chat button, only while in a room; the title makes room for them (zero width otherwise)
+    val roomChip = com.mochyy.mochymusic.ui.screens.listentogether.rememberMiniRoomChip()
+    // a Dezzy Connect session pill takes the same spot (it can't be in a room at the same time)
+    val connectChip = com.mochyy.mochymusic.ui.screens.connect.rememberMiniConnectChip()
+    val roomChipWidth = if (pillFrame.merged) 0.dp else roomChip.width + connectChip.width
+    val endpoints = remember(maxWidth, maxHeight, statusBarTop, coverStyle, animatedMiniArtWidth, pillFrame, roomChipWidth) {
         val miniHeight = pillFrame.height
         val miniArtWidth = animatedMiniArtWidth
         val miniArtHeight = 48.dp * miniScale
@@ -528,7 +536,7 @@ fun MorphingCover(
 
         val miniTextX = miniArtX + miniArtWidth + 12.dp
         val firstButtonX = if (pillFrame.withPrevious) miniPrevX else miniPlayX
-        val miniTextWidth = (firstButtonX - 10.dp - miniTextX).coerceAtLeast(0.dp)
+        val miniTextWidth = (firstButtonX - 10.dp - miniTextX - roomChipWidth).coerceAtLeast(0.dp)
 
         val artBox = coverArtBox(coverStyle, maxWidth, maxHeight, statusBarTop)
 
@@ -1179,6 +1187,24 @@ fun MorphingCover(
         }
 
         if (moduleMini == null) {
+            if (roomChipWidth > 0.dp) {
+                if (roomChip.width > 0.dp) com.mochyy.mochymusic.ui.screens.listentogether.MiniRoomChipView(
+                    chip = roomChip,
+                    x = endpoints.miniTextX + endpoints.miniTextWidth + 4.dp,
+                    pillHeight = pillFrame.height,
+                    progress = progressProvider,
+                    onOpen = onOpenRoom,
+                )
+                if (connectChip.width > 0.dp) {
+                    com.mochyy.mochymusic.ui.screens.connect.MiniConnectChipView(
+                        chip = connectChip,
+                        x = endpoints.miniTextX + endpoints.miniTextWidth + 4.dp,
+                        pillHeight = pillFrame.height,
+                        progress = progressProvider,
+                        onOpen = onOpenConnect,
+                    )
+                }
+            }
             MiniSongInfo(
                 carousel = carousel,
                 trackInfo = trackInfo,

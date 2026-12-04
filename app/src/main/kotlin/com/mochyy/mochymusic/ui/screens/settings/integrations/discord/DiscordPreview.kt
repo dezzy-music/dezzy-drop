@@ -30,6 +30,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -400,17 +401,12 @@ private fun PictureView(picture: PresencePicture) {
         }
 
         PresencePicture.Logo -> {
-            Box(fill.background(Color(0xFF1A1A1A))) {
-                Image(
-                    painter = painterResource(R.drawable.ic_launcher_mark),
-                    contentDescription = "Mochy",
-                    contentScale = ContentScale.Crop,
-                    // the launcher picture has a safe margin around it, the github copy is cropped the same
-                    modifier =
-                        fill.graphicsLayer {
-                            scaleX = 1.5f
-                            scaleY = 1.5f
-                        },
+            Box(fill.background(Color(0xFF0B0B10)), contentAlignment = Alignment.Center) {
+                Icon(
+                    painter = com.mochyy.mochymusic.ui.component.rememberAppMarkPainter(),
+                    contentDescription = "Dezzy",
+                    tint = Color.White,
+                    modifier = fill.padding(10.dp),
                 )
             }
         }

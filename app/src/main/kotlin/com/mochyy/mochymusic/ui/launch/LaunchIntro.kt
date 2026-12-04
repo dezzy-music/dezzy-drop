@@ -3,9 +3,15 @@
 package com.mochyy.mochymusic.ui.launch
 
 import android.content.Context
+import android.graphics.Bitmap
+import android.graphics.LinearGradient
+import android.graphics.Matrix
 import android.graphics.Paint
 import android.graphics.Path
+import android.graphics.PorterDuff
+import android.graphics.PorterDuffXfermode
 import android.graphics.RectF
+import android.graphics.Shader
 import android.os.SystemClock
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.CubicBezierEasing
@@ -36,6 +42,8 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.nativeCanvas
+import androidx.compose.ui.graphics.toArgb
+import androidx.core.graphics.ColorUtils
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.boundsInRoot
@@ -51,6 +59,8 @@ import androidx.core.content.ContextCompat
 import androidx.core.graphics.PathParser
 import com.mochyy.mochymusic.ui.component.BlurEffectCache
 import com.mochyy.mochymusic.utils.AppIcon
+import com.mochyy.mochymusic.utils.AppIcons
+import com.mochyy.mochymusic.utils.AppMarkKind
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.first
@@ -151,8 +161,9 @@ private const val SplashTimeoutMillis = 1_500L
 // blur through the middle of the morph, in the mark's own units (it scales with the mark)
 private const val BlurPeak = 8f
 
-// the anime icon bouncing out into the mark, ripple and all
+// the opening prelude: wind-up/pop, concentric ripples, settling tilt, and universal sheen sweep
 private const val PreludeMillis = 1_100
+private const val MarkPreludeMillis = 820
 
 // an adaptive icon on the splash: its 108dp layers drawn at 240dp, shown through a 160dp circle
 private const val IconLayerSize = 240f / 288f * 235f
@@ -163,10 +174,10 @@ private val SplashIconSize = 288.dp
 private const val SplashViewport = 235f
 private const val SplashMaskRadius = 96f / 288f * SplashViewport
 
-// ic_splash_mark and ic_mochy_mark are the same shapes; the splash one sits 58,48 further in
-private val MarkOffset = Offset(58f, 48f)
-private const val MarkViewportWidth = 128f
-private const val MarkViewportHeight = 139f
+// centered 140x140 mark box around Pivot in SplashViewport (235x235)
+private val MarkOffset = Offset(47.5f, 47.5f)
+private const val MarkViewportWidth = 140f
+private const val MarkViewportHeight = 140f
 
 // the splash viewport's centre: the point the flight scales around
 private val Pivot = Offset(SplashViewport / 2f, SplashViewport / 2f)
@@ -183,7 +194,7 @@ class LaunchIntroState internal constructor(
     // the anime icon the splash showed (android 13+); null starts from the filled mark as always
     internal val icon: AppIcon? = null,
 ) {
-    internal val prelude = Animatable(if (plays && icon != null) 0f else 1f)
+    internal val prelude = Animatable(if (plays) 0f else 1f)
     internal val flight = Animatable(if (plays) 0f else 1f)
     internal val rise = Animatable(if (plays) 0f else 1f)
 
@@ -286,9 +297,9 @@ fun LaunchIntroOverlay(state: LaunchIntroState, essentialsReady: Boolean, hold: 
     if (state.done) return
     val ready by rememberUpdatedState(essentialsReady)
     val currentHold by rememberUpdatedState(hold)
-    val art = remember { LaunchMarkArt() }
-    val frame = remember { MarkFrame() }
     val context = LocalContext.current
+    val art = remember { LaunchMarkArt(context) }
+    val frame = remember { MarkFrame() }
     // read once for the first frame: it has to match what the splash showed
     val iconArt = remember { state.icon?.let { LaunchIconArt(context, it) } }
 
@@ -311,7 +322,8 @@ fun LaunchIntroOverlay(state: LaunchIntroState, essentialsReady: Boolean, hold: 
         withFrameNanos { }
         withFrameNanos { }
         if (state.prelude.value < 1f) {
-            state.prelude.animateTo(1f, tween(PreludeMillis, easing = LinearEasing))
+            val duration = if (iconArt != null) PreludeMillis else MarkPreludeMillis
+            state.prelude.animateTo(1f, tween(duration, easing = LinearEasing))
         }
         val flightAt = SystemClock.uptimeMillis()
         var worstFrame = 0L
@@ -354,22 +366,33 @@ fun LaunchIntroOverlay(state: LaunchIntroState, essentialsReady: Boolean, hold: 
                 }
         )
 
-        // the anime icon's ripple, running out from under the mark as it bounces in; drawn flat, never blurred
-        if (iconArt != null) {
-            Spacer(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .drawBehind {
-                        val ripple = rippleAt(state.prelude.value) ?: return@drawBehind
+        // dual concentric ripples running out from under the mark as it settles; drawn flat, never blurred
+        Spacer(
+            modifier = Modifier
+                .fillMaxSize()
+                .drawBehind {
+                    val p = state.prelude.value
+                    if (p >= 1f) return@drawBehind
+                    val hasIcon = iconArt != null
+                    val ripple = rippleAt(p, hasIcon) ?: return@drawBehind
+                    val rippleInk = Color.White
+                    drawCircle(
+                        color = rippleInk.copy(alpha = 0.34f * (1f - ripple)),
+                        radius = IconCircleRadius * (0.85f + 1.35f * ripple) * frame.unit,
+                        center = frame.origin + Pivot * frame.unit,
+                        style = Stroke(width = (7f * (1f - ripple) + 1.5f) * frame.unit),
+                    )
+                    val echo = ((ripple - 0.18f) / 0.82f).takeIf { it in 0f..1f }
+                    if (echo != null) {
                         drawCircle(
-                            color = Color.White.copy(alpha = 0.32f * (1f - ripple)),
-                            radius = IconCircleRadius * (0.9f + 1.3f * ripple) * frame.unit,
+                            color = rippleInk.copy(alpha = 0.20f * (1f - echo)),
+                            radius = IconCircleRadius * (0.75f + 1.55f * echo) * frame.unit,
                             center = frame.origin + Pivot * frame.unit,
-                            style = Stroke(width = (7f * (1f - ripple) + 1.5f) * frame.unit),
+                            style = Stroke(width = (3.5f * (1f - echo) + 1f) * frame.unit),
                         )
                     }
-            )
-        }
+                }
+        )
 
         // fixed-size layer scaled by graphicsLayer so skia reuses one fbo instead of allocating ~50 scratch render targets across the flight
         Spacer(
@@ -399,7 +422,7 @@ fun LaunchIntroOverlay(state: LaunchIntroState, essentialsReady: Boolean, hold: 
                     scaleX = ratio
                     scaleY = ratio
                     val p = state.prelude.value
-                    val blur = if (p < 1f) preludeLook(p).blur else BlurPeak * bell((state.flight.value - 0.04f) / 0.76f)
+                    val blur = if (p < 1f) preludeLook(p, hasIcon = iconArt != null).blur else BlurPeak * bell((state.flight.value - 0.04f) / 0.76f)
                     renderEffect = BlurEffectCache.element(blur * baseUnit)
                 }
                 .drawBehind {
@@ -407,28 +430,39 @@ fun LaunchIntroOverlay(state: LaunchIntroState, essentialsReady: Boolean, hold: 
                     if (state.landed) return@drawBehind
                     val baseUnit = SplashIconSize.toPx() / SplashViewport
                     val p = state.prelude.value
-                    if (p < 1f && iconArt != null) {
-                        val look = preludeLook(p)
+                    if (p < 1f) {
+                        val look = preludeLook(p, hasIcon = iconArt != null)
                         drawIntoCanvas { canvas ->
                             val native = canvas.nativeCanvas
                             native.save()
                             native.translate(-LayerBounds.left * baseUnit, -LayerBounds.top * baseUnit)
                             native.scale(baseUnit, baseUnit)
-                            iconArt.draw(native, look.iconAlpha, look.iconScale)
-                            art.draw(native, look.markAlpha, 0f, look.markScale)
+                            iconArt?.draw(native, look.iconAlpha, look.iconScale)
+                            art.draw(
+                                canvas = native,
+                                alpha = look.markAlpha,
+                                scale = look.markScale,
+                                rotationDeg = look.markRotation,
+                                sheenProgress = look.sheenProgress,
+                            )
                             native.restore()
                         }
                         return@drawBehind
                     }
                     val fade = if (state.markBounds == null) 1f - smoothstep(0.55f, 1f, t) else 1f
-                    val filledAlpha = (1f - smoothstep(0.3f, 0.78f, t)) * fade
-                    val outlineAlpha = smoothstep(0.12f, 0.6f, t) * fade
+                    val palette = com.mochyy.mochymusic.ui.theme.AppThemeState.palette
+                    val markColor = if (palette.isDark) {
+                        android.graphics.Color.WHITE
+                    } else {
+                        val tintBlend = smoothstep(0.18f, 0.7f, t)
+                        ColorUtils.blendARGB(android.graphics.Color.WHITE, palette.primary.toArgb(), tintBlend)
+                    }
                     drawIntoCanvas { canvas ->
                         val native = canvas.nativeCanvas
                         native.save()
                         native.translate(-LayerBounds.left * baseUnit, -LayerBounds.top * baseUnit)
                         native.scale(baseUnit, baseUnit)
-                        art.draw(native, filledAlpha, outlineAlpha)
+                        art.draw(native, fade, colorInt = markColor)
                         native.restore()
                     }
                 }
@@ -463,63 +497,114 @@ private fun Density.placementAt(state: LaunchIntroState, size: IntSize): MarkPla
     return MarkPlacement(origin = pivot - Pivot * unit, unit = unit)
 }
 
-/** the two marks, in the splash drawable's units, ready to draw at any scale */
-private class LaunchMarkArt {
-    private val triangle = path(
-        "M163.5 96.3493C180.167 105.972 180.167 130.028 163.5 139.651L108 171.694C91.3333 181.316 " +
-            "70.5 169.288 70.5 150.043V85.9569C70.5 66.7119 91.3333 54.6838 108 64.3063L163.5 96.3493Z"
+/** the active brand mark (D, Star, or imported SVG), in the splash drawable's units, ready to draw at any scale */
+private class LaunchMarkArt(context: Context) {
+    private val kind = AppIcons.activeMarkKind(context)
+    private val svgBitmap: Bitmap? = if (kind == AppMarkKind.CustomSvg) AppIcons.customSvgMonoBitmap(context, sizePx = 256) else null
+    private val bitmapPaint = Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG)
+    private val svgRect = RectF(MarkOffset.x, MarkOffset.y, MarkOffset.x + MarkViewportWidth, MarkOffset.y + MarkViewportHeight)
+
+    private val dRing = transformedPath(
+        "M110,300a110,110 0 1,0 220,0a110,110 0 1,0 -220,0",
+        scale = 0.44155845f,
+        dx = 20.357143f,
+        dy = -7.9025974f,
     )
-    // the face: the little chevron and the smile under it
-    private val face = path("M97 112L108.5 98L120 112M110.325 125C111.871 133.439 121.868 148.704 142.944 149.92")
-    private val mask = Path().apply { addCircle(Pivot.x, Pivot.y, SplashMaskRadius, Path.Direction.CW) }
+    private val dStem = transformedPath(
+        "M328,130a30,30 0 0,1 30,30v220a30,30 0 0,1 -60,0v-220a30,30 0 0,1 30,-30z",
+        scale = 0.44155845f,
+        dx = 20.357143f,
+        dy = -7.9025974f,
+    )
+    private val dPlay = transformedPath(
+        "M188,250L292,300L188,350Z",
+        scale = 0.44155845f,
+        dx = 20.357143f,
+        dy = -7.9025974f,
+    )
+    private val starPath = transformedPath(
+        "M354,673L480,597L606,674L573,530L684,434L538,421L480,285L422,420L276,433L387,530L354,673ZM233,840L298,559L80,370L368,345L480,80L592,345L880,370L662,559L727,840L480,691L233,840Z",
+        scale = 0.175f,
+        dx = 33.5f,
+        dy = 37.0f,
+    ).apply { fillType = Path.FillType.EVEN_ODD }
 
-    // ic_splash_mark: a white shape with a dark outline and a dark face
-    private val fill = paint(android.graphics.Color.WHITE) { style = Paint.Style.FILL }
-    private val darkOutline = paint(0xFF212121.toInt()) {
+    private val whiteFill = paint(android.graphics.Color.WHITE) { style = Paint.Style.FILL }
+    private val whiteRingStroke = paint(android.graphics.Color.WHITE) {
         style = Paint.Style.STROKE
-        strokeWidth = 19f
-        strokeJoin = Paint.Join.ROUND
+        strokeWidth = 56f * 0.44155845f
     }
-    private val darkFace = paint(0xFF212121.toInt()) {
-        style = Paint.Style.STROKE
-        strokeWidth = 11f
-        strokeCap = Paint.Cap.ROUND
-        strokeJoin = Paint.Join.ROUND
-    }
-
-    // ic_mochy_mark: the same outline and face, white, nothing filled
-    private val lightOutline = paint(android.graphics.Color.WHITE) {
-        style = Paint.Style.STROKE
-        strokeWidth = 19f
-        strokeJoin = Paint.Join.ROUND
-    }
-    private val lightFace = paint(android.graphics.Color.WHITE) {
-        style = Paint.Style.STROKE
-        strokeWidth = 11f
-        strokeCap = Paint.Cap.ROUND
-        strokeJoin = Paint.Join.ROUND
+    private val sheenPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        xfermode = PorterDuffXfermode(PorterDuff.Mode.SRC_ATOP)
     }
 
-    fun draw(canvas: android.graphics.Canvas, filledAlpha: Float, outlineAlpha: Float, filledScale: Float = 1f) {
-        // each mark is faded as a whole, so its overlapping strokes never show through each other
-        if (filledAlpha > 0.002f) {
-            canvas.saveLayerAlpha(LayerBounds, (filledAlpha * 255f).toInt())
-            canvas.scale(filledScale, filledScale, Pivot.x, Pivot.y)
-            canvas.clipPath(mask)
-            canvas.drawPath(triangle, fill)
-            canvas.drawPath(triangle, darkOutline)
-            canvas.drawPath(face, darkFace)
-            canvas.restore()
+    fun draw(
+        canvas: android.graphics.Canvas,
+        alpha: Float,
+        scale: Float = 1f,
+        colorInt: Int = android.graphics.Color.WHITE,
+        rotationDeg: Float = 0f,
+        sheenProgress: Float = -1f,
+    ) {
+        if (alpha <= 0.002f) return
+        canvas.saveLayerAlpha(LayerBounds, (alpha * 255f).toInt())
+        if (scale != 1f) canvas.scale(scale, scale, Pivot.x, Pivot.y)
+        if (rotationDeg != 0f) canvas.rotate(rotationDeg, Pivot.x, Pivot.y)
+        whiteFill.color = colorInt
+        whiteRingStroke.color = colorInt
+        bitmapPaint.colorFilter = if (colorInt == android.graphics.Color.WHITE) {
+            null
+        } else {
+            android.graphics.PorterDuffColorFilter(colorInt, android.graphics.PorterDuff.Mode.SRC_IN)
         }
-        if (outlineAlpha > 0.002f) {
-            canvas.saveLayerAlpha(ArtBounds, (outlineAlpha * 255f).toInt())
-            canvas.drawPath(triangle, lightOutline)
-            canvas.drawPath(face, lightFace)
-            canvas.restore()
+        when {
+            kind == AppMarkKind.CustomSvg && svgBitmap != null -> {
+                canvas.drawBitmap(svgBitmap, null, svgRect, bitmapPaint)
+            }
+            kind == AppMarkKind.Star -> {
+                canvas.drawPath(starPath, whiteFill)
+            }
+            else -> {
+                canvas.drawPath(dRing, whiteRingStroke)
+                canvas.drawPath(dStem, whiteFill)
+                canvas.drawPath(dPlay, whiteFill)
+            }
         }
+        if (sheenProgress in 0f..1f) {
+            val sweep = -0.35f + 1.7f * sheenProgress
+            val span = MarkViewportWidth
+            val startX = MarkOffset.x + sweep * span - span * 0.35f
+            val endX = startX + span * 0.7f
+            val startY = MarkOffset.y + sweep * span * 0.6f - span * 0.25f
+            val endY = startY + span * 0.65f
+            sheenPaint.shader = LinearGradient(
+                startX,
+                startY,
+                endX,
+                endY,
+                intArrayOf(
+                    0x00FFFFFF,
+                    0x48FFFFFF,
+                    0xD8FFFFFF.toInt(),
+                    0x48FFFFFF,
+                    0x00FFFFFF,
+                ),
+                floatArrayOf(0f, 0.3f, 0.5f, 0.7f, 1f),
+                Shader.TileMode.CLAMP,
+            )
+            canvas.drawRect(LayerBounds, sheenPaint)
+        }
+        canvas.restore()
     }
 
-    private fun path(data: String): Path = PathParser.createPathFromPathData(data)
+    private fun transformedPath(data: String, scale: Float, dx: Float, dy: Float): Path =
+        PathParser.createPathFromPathData(data).apply {
+            val matrix = Matrix().apply {
+                setScale(scale, scale)
+                postTranslate(dx, dy)
+            }
+            transform(matrix)
+        }
 
     private inline fun paint(color: Int, setup: Paint.() -> Unit) =
         Paint(Paint.ANTI_ALIAS_FLAG).apply {
@@ -555,23 +640,48 @@ private class LaunchIconArt(context: Context, icon: AppIcon) {
 }
 
 /** the icon and the mark at one point of the prelude, and the blur over both */
-private class PreludeLook(val iconAlpha: Float, val iconScale: Float, val markAlpha: Float, val markScale: Float, val blur: Float)
+private class PreludeLook(
+    val iconAlpha: Float,
+    val iconScale: Float,
+    val markAlpha: Float,
+    val markScale: Float,
+    val markRotation: Float,
+    val sheenProgress: Float,
+    val blur: Float,
+)
 
-// mochy winds up a little and zooms out, then the mark pops in past its size and settles while the ripple runs out
-private fun preludeLook(t: Float): PreludeLook {
+// option 1 universal opening: elastic spring pop + gentle settling tilt + diagonal sheen + dual ripples across any SVG/vector mark
+private fun preludeLook(t: Float, hasIcon: Boolean): PreludeLook {
+    if (!hasIcon) {
+        val spring = springOut(t.coerceIn(0f, 1f))
+        return PreludeLook(
+            iconAlpha = 0f,
+            iconScale = 0f,
+            markAlpha = 1f,
+            markScale = 0.82f + 0.18f * spring,
+            markRotation = -14f * (1f - spring),
+            sheenProgress = ((t - 0.18f) / 0.72f).takeIf { it in 0f..1f } ?: -1f,
+            blur = BlurPeak * 0.65f * bell(t.coerceIn(0f, 1f)),
+        )
+    }
     val out = (t / 0.5f).coerceIn(0f, 1f)
     val pop = ((t - 0.38f) / 0.62f).coerceIn(0f, 1f)
+    val spring = springOut(pop)
     return PreludeLook(
         iconAlpha = 1f - smoothstep(0.55f, 1f, out),
         iconScale = 1f - 0.7f * backIn(out),
         markAlpha = smoothstep(0f, 0.25f, pop),
-        markScale = 0.35f + 0.65f * springOut(pop),
+        markScale = 0.35f + 0.65f * spring,
+        markRotation = -16f * (1f - spring),
+        sheenProgress = ((t - 0.52f) / 0.45f).takeIf { it in 0f..1f } ?: -1f,
         blur = BlurPeak * 1.4f * bell((t - 0.12f) / 0.5f),
     )
 }
 
 /** how far the ripple has run, 0 to 1, or null while there's none */
-private fun rippleAt(t: Float): Float? = ((t - 0.5f) / 0.5f).takeIf { it in 0f..1f }
+private fun rippleAt(t: Float, hasIcon: Boolean): Float? =
+    if (hasIcon) ((t - 0.5f) / 0.5f).takeIf { it in 0f..1f }
+    else (t / 0.92f).takeIf { it in 0f..1f }
 
 // starts by pulling back a little before it goes, the wind-up of a zoom out
 private fun backIn(x: Float): Float = x * x * (2.70158f * x - 1.70158f)

@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Spanish for app/src/main/res/values/dj_strings.xml. Kept outside res on purpose; move it to values-es when translations are touched. -->
+<resources>
+    <string name="dj_title">DJ</string>
+
+    <!-- home -->
+    <string name="dj_hero_label">Tu DJ</string>
+    <string name="dj_hero_morning">Sesión de mañana</string>
+    <string name="dj_hero_afternoon">Sesión de tarde</string>
+    <string name="dj_hero_night">Sesión de noche</string>
+    <string name="dj_hero_start">Empezar</string>
+    <string name="dj_home_body">Empieza una sesión armada con lo que escuchas</string>
+
+    <!-- idle -->
+    <string name="dj_greet_morning">Buenos días</string>
+    <string name="dj_greet_afternoon">Buenas tardes</string>
+    <string name="dj_greet_night">Buenas noches</string>
+    <string name="dj_idle_body">Puedo empezar con lo que más escuchas o seguir tu idea.</string>
+    <string name="dj_start">Elige tú</string>
+    <string name="dj_mood_calm">Algo tranquilo</string>
+    <string name="dj_mood_energy">Con energía</string>
+    <string name="dj_mood_study">Para estudiar</string>
+    <string name="dj_mood_party">Fiesta</string>
+    <string name="dj_mood_calm_request">Algo tranquilo y relajante para desconectar</string>
+    <string name="dj_mood_energy_request">Canciones con mucha energía para ponerme en marcha</string>
+    <string name="dj_mood_study_request">Música para concentrarme y estudiar, nada que distraiga mucho</string>
+    <string name="dj_mood_party_request">Una mezcla de fiesta para bailar</string>
+    <string name="dj_ask_hint">Pídele algo al DJ</string>
+    <string name="dj_mic">Dictar</string>
+    <string name="dj_send">Enviar</string>
+    <string name="dj_settings_cd">Ajustes del DJ</string>
+    <string name="dj_mic_unavailable">Ninguna app de este teléfono puede escuchar tu voz.</string>
+    <string name="dj_taste_hint">Artistas, géneros, el ánimo que traes</string>
+    <string name="dj_taste_not_now">Ahora no</string>
+    <string name="dj_err_no_results">No encontré canciones para eso. Intenta pedirlo de otra forma.</string>
+    <string name="dj_err_offline">Estás sin conexión y no hay canciones descargadas para que el DJ ponga.</string>
+    <string name="dj_err_failed">Algo salió mal al preparar la mezcla. Inténtalo de nuevo.</string>
+
+    <!-- no key -->
+    <string name="dj_nokey_title">Conecta Gemini para que el DJ hable de tu música</string>
+    <string name="dj_nokey_body">La clave es tuya y gratis de crear. Sin ella puedes usar el DJ con frases básicas.</string>
+    <string name="dj_nokey_connect">Conectar clave</string>
+    <string name="dj_nokey_skip">Usar sin clave</string>
+
+    <!-- generating -->
+    <string name="dj_gen_title">Preparando la mezcla</string>
+    <string name="dj_status_thinking">Pensando qué poner</string>
+    <string name="dj_status_reading_taste">Leyendo tus gustos</string>
+    <string name="dj_status_searching">Buscando canciones</string>
+    <string name="dj_status_writing">Escribiendo lo que voy a decir</string>
+    <string name="dj_status_recording">Grabando mi voz</string>
+    <string name="dj_status_on_air">Al aire</string>
+
+    <!-- speaking and playing -->
+    <string name="dj_speaking">El DJ está hablando</string>
+    <string name="dj_music_level">Música al 20 %</string>
+    <string name="dj_skip_voice">Saltar voz</string>
+    <string name="dj_up_next">A continuación</string>
+    <string name="dj_talks_here">El DJ habla aquí</string>
+    <string name="dj_last_said">El DJ dijo</string>
+    <string name="dj_end">Terminar sesión</string>
+    <string name="dj_offline_banner">Sin conexión. Sigue la música guardada y el DJ vuelve cuando haya red.</string>
+
+    <!-- request sheet -->
+    <string name="dj_request_title">Pídele algo al DJ</string>
+    <string name="dj_request_hint">Algo como lo último pero en español</string>
+    <string name="dj_sug_slower">Más lento</string>
+    <string name="dj_sug_other_artist">Otro artista</string>
+    <string name="dj_sug_surprise">Sorpréndeme</string>
+
+    <!-- settings -->
+    <string name="dj_brain">Cerebro</string>
+    <string name="dj_brain_on">Gemini, conectado</string>
+    <string name="dj_brain_off">Gemini, sin conectar</string>
+    <string name="dj_voice">Voz</string>
+    <string name="dj_voice_free">Gratis, sin clave</string>
+    <string name="dj_voice_free_name">Gratis</string>
+    <string name="dj_voice_in_use">En uso</string>
+    <string name="dj_voice_needs_key">Necesita tu clave</string>
+    <string name="dj_style">Estilo</string>
+    <string name="dj_style_radio">Radio</string>
+    <string name="dj_style_party">Fiesta</string>
+    <string name="dj_style_chill">Tranquilo</string>
+    <string name="dj_talk">Cada cuánto habla</string>
+    <string name="dj_talk_start">Al inicio</string>
+    <string name="dj_talk_blocks">Por bloques</string>
+    <string name="dj_talk_often">Seguido</string>
+    <string name="dj_name">Nombre del DJ</string>
+    <string name="dj_name_hint">DJ</string>
+    <string name="dj_language">Idioma</string>
+    <string name="dj_lang_auto">Automático</string>
+    <string name="dj_lang_es">Español</string>
+    <string name="dj_lang_en">Inglés</string>
+    <string name="dj_key_hint">Pega tu clave</string>
+    <string name="dj_key_check">Comprobar y guardar</string>
+    <string name="dj_key_remove">Quitar clave</string>
+    <string name="dj_key_get">Conseguir una clave gratis</string>
+    <string name="dj_key_ok">La clave es válida y quedó guardada</string>
+    <string name="dj_key_saved">Hay una clave guardada en este teléfono</string>
+    <string name="dj_voice_pick">Elige una voz</string>
+    <string name="dj_voice_test">Probar voz</string>
+    <string name="dj_voice_test_text">Hola, soy tu DJ. Así sueno.</string>
+    <string name="dj_voice_test_failed">No se pudo reproducir la voz: %1$s</string>
+    <string name="dj_voice_test_needs_key">Comprueba primero una clave para probar esta voz</string>
+    <string name="dj_privacy">La voz gratuita envía el texto del DJ al servidor de OmniVoice. Tus claves se guardan cifradas en este teléfono.</string>
+</resources>

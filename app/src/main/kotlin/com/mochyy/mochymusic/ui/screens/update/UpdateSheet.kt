@@ -213,7 +213,7 @@ private fun ColumnScope.UpdateSheetContent(
     Box(Modifier.fillMaxWidth()) {
         // centred just inside the sheet's top-right corner so its edge cuts the ring off, no size of its own so it never pushes content around
         VersionRing(
-            text = "MOCHY $installed",
+            text = "DEZZY $installed",
             modifier = Modifier
                 .align(Alignment.TopEnd)
                 .layout { measurable, constraints ->
@@ -234,15 +234,15 @@ private fun ColumnScope.UpdateSheetContent(
                 contentAlignment = Alignment.Center,
             ) {
                 Icon(
-                    painter = painterResource(R.drawable.ic_mochy_mark),
+                    painter = com.mochyy.mochymusic.ui.component.rememberAppMarkPainter(),
                     contentDescription = null,
-                    tint = Color.White,
+                    tint = com.mochyy.mochymusic.ui.theme.AppThemeState.palette.primary,
                     modifier = Modifier.size(38.dp),
                 )
             }
 
             Spacer(Modifier.height(14.dp))
-            Text("Mochy", fontSize = 17.sp, fontWeight = FontWeight.Bold, letterSpacing = (-0.5).sp)
+            Text("Dezzy", fontSize = 17.sp, fontWeight = FontWeight.Bold, letterSpacing = (-0.5).sp)
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
                     installed,
@@ -574,7 +574,7 @@ private fun ColumnScope.UpdateDetailContent(
         )
         Spacer(modifier = Modifier.width(8.dp))
         Icon(
-            painter = painterResource(R.drawable.ic_mochy_mark),
+            painter = com.mochyy.mochymusic.ui.component.rememberAppMarkPainter(),
             contentDescription = null,
             modifier = Modifier.size(22.dp),
         )
@@ -761,7 +761,7 @@ internal fun AppIconImage(modifier: Modifier = Modifier) {
             modifier = modifier.background(MenuSurface),
         ) {
             Icon(
-                painter = painterResource(R.drawable.ic_mochy_mark),
+                painter = com.mochyy.mochymusic.ui.component.rememberAppMarkPainter(),
                 contentDescription = null,
                 modifier = Modifier.fillMaxSize(0.6f),
             )

@@ -135,15 +135,16 @@ fun LibraryProgressCard(
 /** A white bar on a dim track, drawn from [fraction] in the draw phase so it moves without recomposing. */
 @Composable
 internal fun ProgressBar(fraction: State<Float>, modifier: Modifier = Modifier, height: Dp = 10.dp) {
+    val p = com.mochyy.mochymusic.ui.theme.AppThemeState.palette
     Box(
         modifier = modifier
             .fillMaxWidth()
             .height(height)
             .clip(RoundedCornerShape(percent = 50))
-            .background(Color.White.copy(alpha = 0.16f))
+            .background(p.primary.copy(alpha = 0.16f))
             .drawBehind {
                 drawRoundRect(
-                    color = Color.White,
+                    color = p.primary,
                     size = Size(size.width * fraction.value.coerceIn(0.02f, 1f), size.height),
                     cornerRadius = CornerRadius(size.height / 2f),
                 )
@@ -183,7 +184,8 @@ internal fun TransferRing(state: TransferState, progress: Float, modifier: Modif
         val stroke = 2.6.dp.toPx()
         val inset = stroke / 2f
         val arcSize = Size(size.width - stroke, size.height - stroke)
-        val track = if (state == TransferState.Failed) Color.White.copy(alpha = 0.12f) else Color.White.copy(alpha = 0.2f)
+        val p = com.mochyy.mochymusic.ui.theme.AppThemeState.palette
+        val track = if (state == TransferState.Failed) p.primary.copy(alpha = 0.12f) else p.primary.copy(alpha = 0.2f)
         drawCircle(color = track, radius = size.minDimension / 2f - inset, style = Stroke(stroke))
         if (sweep.value > 0f) {
             rotate(spin?.value ?: 0f) {

@@ -244,7 +244,7 @@ fun ExperimentalSettingsScreen(navController: NavController) {
                             highlightKey = "Rewarp",
                             descriptionText = stringResource(R.string.experimental_rewarp_desc),
                             detail = stringResource(R.string.experimental_rewarp_detail),
-                            icon = painterResource(R.drawable.ic_mochy_mark),
+                            icon = com.mochyy.mochymusic.ui.component.rememberAppMarkPainter(),
                             iconShape = androidx.compose.foundation.shape.CircleShape,
                             onClick = { showRewarp = true },
                         )

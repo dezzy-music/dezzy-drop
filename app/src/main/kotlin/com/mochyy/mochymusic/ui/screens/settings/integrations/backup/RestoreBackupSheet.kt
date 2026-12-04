@@ -111,7 +111,7 @@ private fun BackupRow(backup: CloudBackupFile, isPicked: Boolean, onClick: () ->
         modifier = Modifier
             .fillMaxWidth()
             .clip(RowShape)
-            .background(Color.White.copy(alpha = if (isPicked) 0.14f else 0.06f))
+            .background(com.mochyy.mochymusic.ui.theme.AppThemeState.palette.let { if (isPicked) it.rowSelected else it.pillTrack })
             .clickable(onClick = onClick)
             .padding(horizontal = 16.dp, vertical = 12.dp),
     ) {

@@ -111,6 +111,7 @@ private fun ReorderableCollectionItemScope.ProviderRow(
     onDrop: () -> Unit,
 ) {
     val lift = animateFloatAsState(if (isDragging) 1f else 0f, spring(dampingRatio = 0.7f, stiffness = 600f), label = "lift")
+    val sortPalette = com.mochyy.mochymusic.ui.theme.AppThemeState.palette
     Row(
         verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier
@@ -121,14 +122,14 @@ private fun ReorderableCollectionItemScope.ProviderRow(
                 scaleY = 1f + 0.02f * lift.value
             }
             .clip(RoundedCornerShape(14.dp))
-            .background(if (isDragging) lerp(MenuRowSurface, Color.White, 0.1f) else MenuRowSurface)
+            .background(if (isDragging) lerp(MenuRowSurface, sortPalette.primary, 0.1f) else MenuRowSurface)
             // holding anywhere on the row picks it up too, the lines are just the obvious place
             .longPressDraggableHandle(onDragStarted = { onPickUp() }, onDragStopped = { onDrop() })
             .padding(start = 16.dp),
     ) {
         Text(
             text = name,
-            color = Color.White,
+            color = com.mochyy.mochymusic.ui.theme.AppThemeState.palette.primary,
             fontSize = 15.sp,
             fontWeight = FontWeight.SemiBold,
             maxLines = 1,
@@ -144,7 +145,7 @@ private fun ReorderableCollectionItemScope.ProviderRow(
             Icon(
                 painter = painterResource(R.drawable.queue_drag_handle),
                 contentDescription = null,
-                tint = Color.White.copy(alpha = if (isDragging) 0.9f else 0.5f),
+                tint = com.mochyy.mochymusic.ui.theme.AppThemeState.palette.primary.copy(alpha = if (isDragging) 0.9f else 0.5f),
                 modifier = Modifier.size(22.dp),
             )
         }

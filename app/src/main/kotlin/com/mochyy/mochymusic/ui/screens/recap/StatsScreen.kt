@@ -373,12 +373,12 @@ fun StatsScreen(navController: NavController) {
         ) {
             Box(contentAlignment = Alignment.CenterStart) {
                 Icon(
-                    painter = painterResource(R.drawable.ic_mochy_mark),
-                    contentDescription = "Mochy",
+                    painter = com.mochyy.mochymusic.ui.component.rememberAppMarkPainter(),
+                    contentDescription = "Dezzy",
                     tint = Color.White,
                     modifier =
                         Modifier
-                            .size(width = 31.dp, height = 34.dp)
+                            .size(34.dp)
                             .graphicsLayer {
                                 alpha = 1f - morph
                                 val k = 1f - morph * 0.25f

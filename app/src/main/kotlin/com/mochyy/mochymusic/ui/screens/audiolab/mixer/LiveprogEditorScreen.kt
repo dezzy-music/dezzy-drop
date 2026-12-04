@@ -162,7 +162,7 @@ private fun CodeEditor(text: String, minHeight: Dp, onChange: (String) -> Unit) 
             value = text,
             onValueChange = onChange,
             textStyle = CodeStyle,
-            cursorBrush = SolidColor(Color.White),
+            cursorBrush = SolidColor(LabColors.Primary),
             modifier = Modifier.weight(1f).horizontalScroll(rememberScrollState()).padding(end = 12.dp),
         )
     }
