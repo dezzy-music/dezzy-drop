@@ -1,0 +1,28 @@
+// Adapted from Flow by A-EDev (https://github.com/Flow-Tube/Flow), GPL-3.0
+package com.mochyy.mochymusic.video.data.model
+
+import com.mochyy.mochymusic.video.data.local.entity.SubscriptionGroupEntity
+
+data class SubscriptionGroup(
+    val name: String,
+    val channelIds: List<String>,
+    val sortOrder: Int = 0,
+)
+
+fun SubscriptionGroupEntity.toUiModel() =
+    SubscriptionGroup(
+        name = name,
+        channelIds = if (channelIds.isBlank()) emptyList() else channelIds.split(",").filter { it.isNotBlank() },
+        sortOrder = sortOrder,
+    )
+
+/** This group with [channelId] added or removed, keeping the other members in their stored order. */
+fun SubscriptionGroupEntity.withMember(
+    channelId: String,
+    inGroup: Boolean,
+): SubscriptionGroupEntity {
+    val members = toUiModel().channelIds.toMutableList()
+    members.remove(channelId)
+    if (inGroup) members.add(channelId)
+    return copy(channelIds = members.joinToString(","))
+}

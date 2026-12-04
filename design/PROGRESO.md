@@ -32,7 +32,38 @@ K = `app/src/main/kotlin/com/mochyy/mochymusic`. Nada de esto está en git todav
 - Grupos y llamadas: investigación en `design/llamadas-chats-investigacion.md`. Decisiones del usuario (2026-12-04): grupos con **NIP-17** (un gift wrap por miembro, hasta ~25), MLS/Marmot después solo si hace falta; **acepta** `io.getstream:stream-webrtc-android` (~10 MB/ABI); TURN **configurable** en ajustes (solo STUN público por defecto, sin servidor propio); "Recibir llamadas" = interruptor **apagado por defecto** con servicio en primer plano y conexión persistente a relays. Señalización: NIP-AC (PR nostr-protocol/nips#2301, Amethyst) — leer el texto del PR antes de programar. Bocetos `design/llamadas-boceto.png` (8 pantallas, `llamadas-hacer.py`) APROBADOS (2026-12-04), incluidos los extras "Escuchar juntos en la llamada" y "Probar conexión". Orden: 1) grupos HECHO, 2) llamadas de voz 1:1 HECHO, 3) video HECHO, 4) escuchar juntos en la llamada HECHO. Todo el plan de llamadas 1:1 está programado; faltan llamadas de grupo (no pedidas aún) y reacciones en grupos.
 
 ## Pendiente
+### Videos (traído de Flow, GPL-3.0)
+- Plan en `design/videos-plan.md` (2026-12-04): la 4.ª pestaña (Ajustes) pasa a ser Videos; Ajustes sigue en el menú del perfil. Ícono elegido: 1 "Pantalla con play". Encargo 02 = migración grande por bloques A-F (pestaña, base, datos, reproductor, interfaz, créditos) en `design/encargos/02-videos-pestana-e-inventario.md`, sin lanzar.
+
+### Integrar de otros proyectos (ideas aprobadas 2026-12-04, después de Flow)
+Antes de cada una: bajar su código, contar líneas, confirmar licencia exacta y boceto.
+1. Podcasts (AntennaPod, GPL-3): RSS, descargas, capítulos, velocidad.
+2. Radio en vivo (RadioDroid, GPL-3; radio-browser.info).
+3. Servidor propio (Tempo, GPL-3): Navidrome/Subsonic/Jellyfin, **configurable** en ajustes con dirección propia, incluida IP local de casa (p. ej. `http://192.168.x.x:4533`).
+4. SoundCloud y Bandcamp para escuchar directo (NewPipeExtractor, ya está en Dezzy).
+5. Audiolibros con marcadores (Voice, GPL-3).
+6. Visualizador estilo Milkdrop a pantalla completa (projectM, LGPL-2.1).
+7. Mejor música local: gapless, carpetas, ReplayGain (Gramophone, GPL-3).
+8. Autoetiquetar archivos locales por huella (AcoustID/Chromaprint).
+9. Afinador, tono, BPM y acordes (TarsosDSP, GPL-3).
+10. Karaoke: quitar la voz en el teléfono (Demucs, MIT); opcional y descargable aparte por su peso.
+11. Recortar canción para tono/alarma (Ringdroid, Apache-2.0).
+12. App de reloj Wear OS (Horologist, Apache-2.0).
+13. Estaciones por receta de ListenBrainz Radio (Troi, GPL-3).
+14. Despertador con tu playlist o el DJ (Fossify Clock, GPL-3).
+15. Setlist del último concierto del artista (API de setlist.fm, cada usuario pone su propia clave).
+
+### DJ
+- Tarjeta del DJ en Inicio ("aura del DJ", `dj-inicio-boceto.png`, `dj-inicio-encargo.md`): HECHA 2026-12-04, compila, 8 pruebas `DjHomeTest`. "DJ Dezzy" por defecto. Sin probar en teléfono; sin subir a GitHub. Diferencias: sin desenfoque en reposo→hablando (solo fundido), guion en tandas de 12 palabras, compacta sin boca animada, primer uso = sin clave y sin "usar sin clave".
+- "Tu propio DJ" (`dj-personaje-boceto.png` 1-7, decisiones en `dj-personaje-decisiones.md`): aprobado, SOLO subir imágenes + guía con prompts para copiar; sin IA dentro de la app.
+
+### Tienda de módulos propia (`dezzy-drop-modules`, abierta a forks)
+Ideas aprobadas 2026-12-04. Vive en GitHub (catálogo JSON + Releases + página en GitHub Pages; altas por pull request = moderación); Discord solo comunidad. Módulos "de datos" (sin código) para todos; los de código (APK) solo revisados a mano.
+Tipos: personajes del DJ, personalidades del DJ, voces del DJ, estilos de reproductor, estilos de interfaz completos (Retro 2000, Neón nocturno, Papel, Glass), aparatos de la Máquina del tiempo, tarjetas para compartir, visualizadores, ecualizador, sonidos de interfaz.
+Extras: destacado de la semana, "probar 30 s", combos (p. ej. Modo Noche), insignia de creador en el perfil. Todo gratis. Primero revisar qué tipos soporta ya la app; necesita boceto.
+
 ### Red social
+- Rehacer interfaz social y ajustes sociales con `estilo-dezzy.md` (el usuario dijo que los botones son genéricos y los ajustes están mal). Bocetos primero.
 - Parte 3: muro, publicar, comentarios, "escuchando ahora" (NIP-38), actividad. Bocetos `social2-boceto.png` 3-5 y 8.
 - Notas de voz en el chat. Clips (falta decidir dónde se guardan los videos).
 - Red social en Inicio (opción B, círculos): hecho 2026-12-04, compila, 11 pruebas `SocialHomeTest`. Límites: solo en estilos compactos (no en MOCHYY), "Escuchar con" solo invita si ya estás en una sala, línea compacta sin "último que escuchó". Sin probar en teléfono.
@@ -46,7 +77,7 @@ K = `app/src/main/kotlin/com/mochyy/mochymusic`. Nada de esto está en git todav
 ### Traer de OpenTune (`C:\Users\dezzy\antigravity\OpenTune\app\src\main\kotlin\com\dezzy\music`)
 Necesitan boceto antes de programar. Orden recomendado:
 1. ~~Máquina del tiempo~~ HECHA 2026-12-04: `K/timemachine/`, `K/ui/screens/timemachine/`, boceto `maquina-tiempo-boceto.png`, encargo `maquina-tiempo-encargo.md`, 14 pruebas. Tu historia + Éxitos del año, aparatos/portal, tarjeta Hace un año (solo estilos compactos), compartir (amigo/muro mandan enlace de imagen, no imagen nativa). Sin probar en teléfono.
-2. ~~Song DNA~~ HECHO 2026-12-04 como "ADN de la canción" (boceto `song-dna3-boceto.png`, encargo `song-dna3-encargo.md`, `K/songdna/`, `K/ui/screens/songdna/`, 18 pruebas). Ficha + historia en tarjetas + mezcla con hélice 3D. Sin probar en teléfono. Pendiente: rehacer Máquina del tiempo con `maquina-tiempo3-boceto.png` (aprobado, puliendo aparatos). Navbar inteligente (`NavCollapse.kt`) hecha, compila, sin probar.
+2. ~~Song DNA~~ HECHO 2026-12-04 como "ADN de la canción" (boceto `song-dna3-boceto.png`, encargo `song-dna3-encargo.md`, `K/songdna/`, `K/ui/screens/songdna/`, 18 pruebas). Ficha + historia en tarjetas + mezcla con hélice 3D. Sin probar en teléfono. Máquina del tiempo v3 HECHA 2026-12-04 (`maquina-tiempo3-encargo.md`, 22 pruebas). Navbar inteligente (`NavCollapse.kt`) hecha, compila, sin probar. Todo subido a `dezzy-music/dezzy-drop` (commit 74f9df8c).
 3. Experiencias, mosaico (`ui/screens/ExperiencesScreen.kt`) y ruleta en Inicio (`ui/screens/HomeMusicRoulette.kt`)
 4. Mapa musical, rankings y estadísticas por canción (`ui/screens/musicmap/`)
 5. Créditos de la canción (`utils/SongCreditsResolver.kt`) y género automático (`utils/GenreClassifier.kt`)

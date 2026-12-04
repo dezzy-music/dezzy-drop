@@ -1,0 +1,26 @@
+// Adapted from Flow by A-EDev (https://github.com/Flow-Tube/Flow), GPL-3.0
+package com.mochyy.mochymusic.video.data.localmedia
+
+import coil3.ImageLoader
+import coil3.decode.DecodeResult
+import coil3.decode.Decoder
+import coil3.fetch.SourceFetchResult
+import coil3.request.Options
+import com.mochyy.mochymusic.video.utils.PerformanceDispatcher
+import kotlinx.coroutines.withContext
+
+/** Runs a `MediaMetadataRetriever`-backed Coil decoder on [PerformanceDispatcher.mediaRetriever]. */
+class MediaRetrieverDecoderFactory(
+    private val delegate: Decoder.Factory,
+) : Decoder.Factory {
+    override fun create(
+        result: SourceFetchResult,
+        options: Options,
+        imageLoader: ImageLoader,
+    ): Decoder? {
+        val decoder = delegate.create(result, options, imageLoader) ?: return null
+        return object : Decoder {
+            override suspend fun decode(): DecodeResult? = withContext(PerformanceDispatcher.mediaRetriever) { decoder.decode() }
+        }
+    }
+}

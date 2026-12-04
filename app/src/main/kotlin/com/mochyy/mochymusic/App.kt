@@ -91,6 +91,7 @@ class App : Application(), SingletonImageLoader.Factory {
         // share one okhttp connection pool and dispatcher between innertube, coil, and the rest of the app
         YouTube.configureSharedPool(AppProxy.connectionPool, AppProxy.dispatcher)
         CipherDeobfuscator.initialize(this)
+        com.mochyy.mochymusic.video.VideoInit.start(this)
 
         if (BuildConfig.DEBUG || BuildConfig.BUILD_TYPE == "fast") {
             Timber.plant(Timber.DebugTree())

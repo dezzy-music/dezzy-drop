@@ -484,6 +484,8 @@ dependencies {
 
     implementation(libs.coil)
     implementation(libs.coil.svg)
+    implementation(libs.coil.gif)
+    implementation(libs.coil.video)
     implementation("com.caverock:androidsvg-aar:1.4")
     implementation(libs.coil.network.okhttp)
 
@@ -497,6 +499,7 @@ dependencies {
     implementation(libs.media3.hls)
     implementation(libs.media3.dash)
     implementation(libs.media3.ui)
+    implementation(libs.media3.muxer)
     implementation(libs.media3.okhttp)
     // ffmpeg decodes alac (and flac, opus...) on phones that have no decoder of their own for it
     implementation(libs.media3.ffmpeg)
@@ -545,10 +548,16 @@ dependencies {
     implementation(libs.ktor.client.core)
     implementation(libs.ktor.client.okhttp)
     implementation(libs.ktor.client.content.negotiation)
+    implementation(libs.ktor.client.encoding)
     implementation(libs.ktor.serialization.json)
     implementation(libs.kotlinx.serialization.protobuf)
     // finds song streams first, with mochy's own client walk as the backup (YTPlayerUtils)
     implementation(libs.innertubex)
+    implementation(libs.quackjs)
+    implementation(libs.paging.runtime.ktx)
+    implementation(libs.paging.compose)
+    implementation(libs.gson)
+    implementation(libs.androidx.tracing)
 
     // Protobuf for message serialization (lite version for Android)
     implementation(libs.protobuf.javalite)

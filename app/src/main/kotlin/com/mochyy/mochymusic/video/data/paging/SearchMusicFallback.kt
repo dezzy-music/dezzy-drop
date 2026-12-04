@@ -1,0 +1,55 @@
+// Adapted from Flow by A-EDev (https://github.com/Flow-Tube/Flow), GPL-3.0
+package com.mochyy.mochymusic.video.data.paging
+
+import com.mochyy.mochymusic.video.data.local.ContentType
+import com.mochyy.mochymusic.video.data.model.Video
+import com.mochyy.mochymusic.video.innertube.YouTube
+import com.mochyy.mochymusic.video.innertube.models.SongItem
+import com.mochyy.mochymusic.video.innertube.pages.YouTubeCountParser
+import com.mochyy.mochymusic.video.innertube.pages.search.SearchResultsPage
+import com.mochyy.mochymusic.video.utils.ThumbnailUrlResolver
+
+/**
+ * Video results from YouTube Music, for a search YouTube answered with its age check. YouTube Music
+ * runs no such check for a signed-out viewer, and its Videos filter returns the same uploads.
+ */
+fun interface MusicVideoSearch {
+    suspend operator fun invoke(query: String): List<Video>
+}
+
+internal val DefaultMusicVideoSearch =
+    MusicVideoSearch { query ->
+        YouTube
+            .search(query, YouTube.SearchFilter.FILTER_VIDEO)
+            .getOrThrow()
+            .items
+            .filterIsInstance<SongItem>()
+            .mapNotNull { it.toSearchVideo(YouTube.locale.hl) }
+    }
+
+/**
+ * Only a first page that is the age check and nothing else, and only where video results belong:
+ * the Shorts, channel and playlist filters would get songs they never asked for.
+ */
+internal fun SearchResultsPage.needsMusicFallback(contentType: ContentType): Boolean =
+    ageGated &&
+        sections.isEmpty() &&
+        (contentType == ContentType.ALL || contentType == ContentType.VIDEOS)
+
+/** A YouTube Music video row as a search result. It carries no upload date, so none is shown. */
+internal fun SongItem.toSearchVideo(hl: String?): Video? {
+    if (id.isBlank() || title.isBlank()) return null
+    return Video(
+        id = id,
+        title = title,
+        channelName = artists.joinToString(", ") { it.name },
+        channelId = artists.firstNotNullOfOrNull { artist -> artist.id?.takeIf { it.startsWith(CHANNEL_ID_PREFIX) } }.orEmpty(),
+        thumbnailUrl = ThumbnailUrlResolver.buildFallbackYoutubeThumbnail(id),
+        duration = duration ?: 0,
+        viewCount = YouTubeCountParser.parse(viewCountText, hl) ?: 0L,
+        uploadDate = "",
+        timestamp = 0L,
+    )
+}
+
+private const val CHANNEL_ID_PREFIX = "UC"

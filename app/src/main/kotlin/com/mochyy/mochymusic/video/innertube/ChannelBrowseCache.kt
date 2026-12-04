@@ -1,0 +1,61 @@
+// Adapted from Flow by A-EDev (https://github.com/Flow-Tube/Flow), GPL-3.0
+package com.mochyy.mochymusic.video.innertube
+
+import com.mochyy.mochymusic.video.innertube.models.YouTubeLocale
+import com.mochyy.mochymusic.video.innertube.models.responseMaxAgeSeconds
+import com.mochyy.mochymusic.video.utils.ExpiringLruCache
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonElement
+
+/**
+ * Channel browse responses, reused for as long as the response's own `maxAgeSeconds` allows (300 s on
+ * channel and posts browses), so reopening a channel inside that window sends nothing. A response that
+ * names no lifetime is never kept.
+ *
+ * Entries are keyed by the locale and visitor they were fetched under: after a language, region or identity
+ * change the old answer is simply never matched again. A profile switch restarts the process.
+ *
+ * The body text is kept rather than its parsed tree, which is several times its size.
+ */
+internal class ChannelBrowseCache(
+    capacity: Int = CAPACITY,
+    private val gate: InnerTubeBodyGate = InnerTubeBodyGate(),
+    now: () -> Long = System::currentTimeMillis,
+) {
+    data class Key(
+        val browseId: String?,
+        val params: String?,
+        val continuation: String?,
+        val locale: YouTubeLocale,
+        val visitorData: String?,
+    )
+
+    private val responses = ExpiringLruCache<Key, String>(capacity, weigh = { it.length.toLong() }, now = now)
+
+    /** Characters of body text kept, expired bodies included until they are dropped. */
+    val heldChars: Long get() = responses.heldWeight()
+
+    /** The tree for [key], from a fresh kept body or else from [request]; [text] reads its body under a [gate] permit. */
+    suspend fun <R> read(
+        key: Key,
+        request: suspend () -> R,
+        text: suspend (R) -> String,
+    ): JsonElement {
+        responses.fresh(key)?.let { return gate.withPermit { Json.parseToJsonElement(it) } }
+        val response = request()
+        return gate.withPermit {
+            val body = text(response)
+            val json = Json.parseToJsonElement(body)
+            json.responseMaxAgeSeconds()?.let { seconds -> responses.put(key, body, seconds * MS_PER_SECOND) }
+            json
+        }
+    }
+
+    fun clear() = responses.clear()
+
+    private companion object {
+        // A channel open is the landing, its About panel and a tab or two; this holds about two channels.
+        const val CAPACITY = 6
+        const val MS_PER_SECOND = 1_000L
+    }
+}

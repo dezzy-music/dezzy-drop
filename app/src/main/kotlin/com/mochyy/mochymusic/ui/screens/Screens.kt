@@ -35,6 +35,13 @@ sealed class Screens(
         route = "library"
     )
 
+    object Videos : Screens(
+        titleId = R.string.videos_tab,
+        iconIdInactive = R.raw.videos,
+        iconIdActive = R.raw.videos_filled,
+        route = "videos"
+    )
+
     object Settings : Screens(
         titleId = R.string.settings,
         iconIdInactive = R.drawable.nav_d_outline,
@@ -43,7 +50,7 @@ sealed class Screens(
     )
 
     companion object {
-        val MainScreens = listOf(Home, Search, Library, Settings)
+        val MainScreens = listOf(Home, Search, Library, Videos)
     }
 }
 

@@ -390,6 +390,10 @@ fun NavGraphBuilder.navigationBuilder(
         ProfileScreen(navController = navController)
     }
 
+    composable(Screens.Videos.route) {
+        com.mochyy.mochymusic.ui.screens.video.VideosScreen()
+    }
+
     composable("stats") {
         com.mochyy.mochymusic.ui.screens.recap.StatsScreen(navController = navController)
     }
