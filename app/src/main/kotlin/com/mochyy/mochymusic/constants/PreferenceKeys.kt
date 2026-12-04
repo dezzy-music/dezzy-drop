@@ -1451,6 +1451,8 @@ val DjTasteKey = stringPreferencesKey("djTaste")
 val DjNameKey = stringPreferencesKey("djName")
 val DjLanguageKey = stringPreferencesKey("djLanguage")
 val DjNoKeyOkKey = booleanPreferencesKey("djNoKeyOk")
+/** when "Not now" was tapped on the DJ introduction on Home (ms); it stays hidden for 7 days */
+val DjIntroNotNowKey = longPreferencesKey("djIntroNotNowAt")
 
 // Listen Together
 val ListenTogetherServerUrlKey = stringPreferencesKey("listenTogetherServerUrl")

@@ -82,6 +82,9 @@ data class DjState(
     val askingTaste: Boolean = false,
     val hasBrain: Boolean? = null,
     val upcoming: List<DjUpcoming> = emptyList(),
+    /** the song playing now, counted from 1, and how many the session has; 0 when there is no session */
+    val position: Int = 0,
+    val total: Int = 0,
     val offline: Boolean = false,
     val error: DjError? = null,
 )
@@ -341,6 +344,8 @@ class DjSession @Inject constructor(
                 error = null,
                 askingTaste = false,
                 upcoming = upcomingOf(newSet, 0),
+                position = 1,
+                total = newSet.items.size,
             )
         }
         val describe = block?.let { DjSetBuilder.describe(it, title, artist, first = true) }
@@ -569,6 +574,8 @@ class DjSession @Inject constructor(
                 phase = DjPhase.IDLE,
                 status = DjStatus.NONE,
                 upcoming = emptyList(),
+                position = 0,
+                total = 0,
                 askingTaste = false,
                 voiceDurationMs = 0,
             )
@@ -626,7 +633,7 @@ class DjSession @Inject constructor(
 
     private fun publishUpcoming() {
         val s = set ?: return
-        _state.update { it.copy(upcoming = upcomingOf(s, curIndex)) }
+        _state.update { it.copy(upcoming = upcomingOf(s, curIndex), position = curIndex + 1, total = s.items.size) }
     }
 
     private fun upcomingOf(s: DjSetBuilder.DjSet, index: Int): List<DjUpcoming> =
@@ -942,7 +949,7 @@ class DjSession @Inject constructor(
     }
 
     private companion object {
-        const val DEFAULT_NAME = "DJ Mochy"
+        const val DEFAULT_NAME = "DJ Dezzy"
         val NEW_KINDS = setOf(DjSetBuilder.Kind.DISCOVERY, DjSetBuilder.Kind.ARTIST_NEW)
     }
 }

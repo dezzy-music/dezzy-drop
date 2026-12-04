@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- la tarjeta del DJ en Inicio -->
+    <string name="dj_card_tagline">Tu DJ · %1$s</string>
+    <string name="dj_card_today">Hoy te pongo a %1$s.</string>
+    <string name="dj_card_join2">%1$s y %2$s</string>
+    <string name="dj_card_join3">%1$s, %2$s y %3$s</string>
+    <string name="dj_card_today_none">Armo tu sesión con lo que escuchas.</string>
+    <string name="dj_card_today_short">Hoy: %1$s y %2$d más</string>
+    <string name="dj_card_today_short_one">Hoy: %1$s</string>
+    <string name="dj_card_mood_cd">Elegir ánimo, ahora %1$s</string>
+    <string name="dj_card_open_cd">Tu DJ, abrir la cabina</string>
+    <string name="dj_card_preparing">Preparando…</string>
+    <string name="dj_card_on_air">Al aire · %1$s</string>
+    <string name="dj_card_open">Abrir cabina</string>
+    <string name="dj_card_open_short">Abrir</string>
+    <string name="dj_card_of">%1$d de %2$d</string>
+    <string name="dj_card_follows">Sigue %1$s.</string>
+    <plurals name="dj_card_talk_in">
+        <item quantity="one">Vuelvo a hablar en %1$d canción.</item>
+        <item quantity="other">Vuelvo a hablar en %1$d canciones.</item>
+    </plurals>
+    <string name="dj_card_end_title">¿Terminar la sesión?</string>
+    <string name="dj_card_end_body">La música sigue sonando, el DJ solo deja de hablar.</string>
+    <string name="dj_card_keep">Seguir</string>
+    <string name="dj_card_first_label">Conoce a tu DJ</string>
+    <string name="dj_card_first_title">Hola, soy\ntu DJ</string>
+    <string name="dj_card_first_body">Armo sesiones con lo que escuchas y te hablo entre canciones. Gratis.</string>
+    <string name="dj_card_first_short">Gratis, sin clave</string>
+    <string name="dj_card_meet">Conocerme</string>
+    <string name="dj_card_offline_tag">Tu DJ · %1$s · sin conexión</string>
+    <string name="dj_card_offline_title">Sin conexión</string>
+    <string name="dj_card_offline_body">Pongo tu música guardada y vuelvo con mi voz cuando haya red.</string>
+    <string name="dj_card_offline_start">Empezar con lo guardado</string>
+    <string name="dj_card_offline_none">Conéctate para que el DJ arme tu sesión</string>
+    <string name="dj_card_offline_short">Tu música guardada sigue</string>
+</resources>

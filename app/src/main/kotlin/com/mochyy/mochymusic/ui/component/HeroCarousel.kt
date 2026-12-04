@@ -119,6 +119,7 @@ import com.mochyy.mochymusic.ui.player.CanvasArtworkPlaybackCache
 import com.mochyy.mochymusic.ui.player.CanvasArtworkPlayer
 import com.mochyy.mochymusic.ui.player.normalizeCanvasArtistName
 import com.mochyy.mochymusic.ui.player.normalizeCanvasSongTitle
+import com.mochyy.mochymusic.ui.screens.dj.DjHeroPage
 import com.mochyy.mochymusic.ui.utils.resize
 import com.mochyy.mochymusic.ui.utils.isLandscapeWindow
 import com.mochyy.mochymusic.ui.utils.isTvLayout
@@ -473,7 +474,7 @@ data object GachaItem : HeroCarouselItem {
     override fun onPlay(playerConnection: PlayerConnection, navController: NavController) = Unit
 }
 
-/** the "Your DJ" card: its pill opens the DJ page; the cover is one the hero already shows */
+/** the "Your DJ" card: it draws itself (see DjHeroPage) and opens the DJ page; it has no cover of its own */
 @Immutable
 data class DjHeroItem(val title: String, override val thumbnailUrl: String?) : HeroCarouselItem {
     override fun label(isPlaying: Boolean): HeroLabel = HeroLabel("Your DJ", textRes = R.string.dj_hero_label)
@@ -639,10 +640,8 @@ fun HeroCarousel(
             else -> R.string.dj_hero_night
         },
     )
-    val djCover = lastPlayedSong?.thumbnailUrl
-        ?: starterItems.firstNotNullOfOrNull { it.thumbnailUrl }
-        ?: dailyDiscover?.firstOrNull()?.recommendation?.thumbnail
-    val djItem = remember(djTitle, djCover) { DjHeroItem(djTitle, djCover) }
+    // the DJ card no longer borrows a cover: it draws itself from the colour of the hour
+    val djItem = remember(djTitle) { DjHeroItem(djTitle, null) }
     val carouselItems = remember(keepListening, lastPlayedSong, dailyDiscover, showGacha, starterItems, playlistPicks, extras, speedDial, rewrapItem, djItem) {
         heroCarouselItems(lastPlayedSong, dailyDiscover, extras, playlistPicks, keepListening, starterItems, showGacha, speedDial, rewrapItem, djItem)
     }
@@ -897,6 +896,13 @@ private fun HeroPager(
                     wipeCurve = { wipeCurve },
                     transitionBlur = edgeBlur,
                     onSummon = onSummonSpeedDial,
+                )
+            } else if (item is DjHeroItem) {
+                DjHeroPage(
+                    pageOffset = { pagerState.offsetOf(page) },
+                    wipeCurve = { wipeCurve },
+                    transitionBlur = edgeBlur,
+                    navController = navController,
                 )
             } else if (item is GachaItem) {
                 GachaPage(

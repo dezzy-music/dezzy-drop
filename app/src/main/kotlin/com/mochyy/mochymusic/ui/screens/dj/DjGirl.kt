@@ -75,7 +75,7 @@ internal class DjGirlBits(
     val searchHand: Bitmap,
 )
 
-private fun decode(resources: Resources, @DrawableRes res: Int, sample: Int = 1): Bitmap {
+internal fun decode(resources: Resources, @DrawableRes res: Int, sample: Int = 1): Bitmap {
     val options = BitmapFactory.Options().apply {
         inScaled = false
         inSampleSize = sample

@@ -83,6 +83,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
@@ -445,7 +446,16 @@ internal fun DjTitle(text: String, modifier: Modifier = Modifier, size: Int = 34
 
 /** the DJ's words in big type; the word being said and the ones before it are lit, from the voice position read ten times a second */
 @Composable
-internal fun DjScript(script: String, durationMs: Long, session: DjSession, modifier: Modifier = Modifier) {
+internal fun DjScript(
+    script: String,
+    durationMs: Long,
+    session: DjSession,
+    modifier: Modifier = Modifier,
+    fontSize: TextUnit = 32.sp,
+    lineHeight: TextUnit = 37.sp,
+    /** shows this many words at a time, the batch holding the word being said; the whole script by default */
+    pageWords: Int = Int.MAX_VALUE,
+) {
     val words = remember(script) { script.trim().split(Regex("\\s+")) }
     val ends = remember(words) {
         var sum = 0
@@ -472,11 +482,13 @@ internal fun DjScript(script: String, durationMs: Long, session: DjSession, modi
             }
         }
     }
-    val text = remember(words, lit) {
+    val from = (lit.coerceAtLeast(0) / pageWords) * pageWords
+    val text = remember(words, lit, from) {
         buildAnnotatedString {
-            words.forEachIndexed { i, w ->
-                withStyle(SpanStyle(color = if (i <= lit) Color.White else DjTints.Faint)) { append(w) }
-                if (i < words.lastIndex) append(" ")
+            val to = if (pageWords == Int.MAX_VALUE) words.size else minOf(words.size, from + pageWords)
+            for (i in from until to) {
+                withStyle(SpanStyle(color = if (i <= lit) Color.White else DjTints.Faint)) { append(words[i]) }
+                if (i < to - 1) append(" ")
             }
         }
     }
@@ -484,8 +496,8 @@ internal fun DjScript(script: String, durationMs: Long, session: DjSession, modi
         text,
         fontFamily = InterFontFamily,
         fontWeight = FontWeight.ExtraBold,
-        fontSize = 32.sp,
-        lineHeight = 37.sp,
+        fontSize = fontSize,
+        lineHeight = lineHeight,
         letterSpacing = (-0.035).em,
         modifier = modifier.semantics { contentDescription = script },
     )

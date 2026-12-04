@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- the DJ card on Home -->
+    <string name="dj_card_tagline">Your DJ · %1$s</string>
+    <string name="dj_card_today">Today I\'m putting on %1$s.</string>
+    <string name="dj_card_join2">%1$s and %2$s</string>
+    <string name="dj_card_join3">%1$s, %2$s and %3$s</string>
+    <string name="dj_card_today_none">I build your session from what you listen to.</string>
+    <string name="dj_card_today_short">Today: %1$s and %2$d more</string>
+    <string name="dj_card_today_short_one">Today: %1$s</string>
+    <string name="dj_card_mood_cd">Pick a mood, now %1$s</string>
+    <string name="dj_card_open_cd">Your DJ, open the booth</string>
+    <string name="dj_card_preparing">Preparing…</string>
+    <string name="dj_card_on_air">On air · %1$s</string>
+    <string name="dj_card_open">Open booth</string>
+    <string name="dj_card_open_short">Open</string>
+    <string name="dj_card_of">%1$d of %2$d</string>
+    <string name="dj_card_follows">Up next: %1$s.</string>
+    <plurals name="dj_card_talk_in">
+        <item quantity="one">I\'ll talk again in %1$d song.</item>
+        <item quantity="other">I\'ll talk again in %1$d songs.</item>
+    </plurals>
+    <string name="dj_card_end_title">End the session?</string>
+    <string name="dj_card_end_body">The music keeps playing, the DJ just stops talking.</string>
+    <string name="dj_card_keep">Keep going</string>
+    <string name="dj_card_first_label">Meet your DJ</string>
+    <string name="dj_card_first_title">Hi, I\'m\nyour DJ</string>
+    <string name="dj_card_first_body">I build sessions from what you listen to and talk between songs. Free.</string>
+    <string name="dj_card_first_short">Free, no key</string>
+    <string name="dj_card_meet">Meet me</string>
+    <string name="dj_card_offline_tag">Your DJ · %1$s · offline</string>
+    <string name="dj_card_offline_title">No connection</string>
+    <string name="dj_card_offline_body">I play your saved music and come back with my voice when there is a network.</string>
+    <string name="dj_card_offline_start">Start with saved music</string>
+    <string name="dj_card_offline_none">Connect so the DJ can build your session</string>
+    <string name="dj_card_offline_short">Your saved music keeps playing</string>
+</resources>
