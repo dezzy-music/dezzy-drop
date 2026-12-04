@@ -37,6 +37,7 @@ import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -73,6 +74,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
@@ -84,6 +86,9 @@ import coil3.compose.AsyncImage
 import com.mochyy.mochymusic.LocalDatabase
 import com.mochyy.mochymusic.R
 import com.mochyy.mochymusic.constants.ProfilePicUriKey
+import com.mochyy.mochymusic.songdna.darkenForWhiteText
+import com.mochyy.mochymusic.ui.screens.songdna.dnaColor
+import com.mochyy.mochymusic.ui.screens.songdna.rememberDnaTone
 import com.mochyy.mochymusic.ui.component.BlurDirection
 import com.mochyy.mochymusic.ui.component.BlurEffectCache
 import com.mochyy.mochymusic.ui.component.GlassState
@@ -269,6 +274,40 @@ fun StatsScreen(navController: NavController) {
                         )
                         Spacer(Modifier.width(4.dp))
                         Chevron(open = allOpen, size = 18)
+                    }
+                }
+
+                item(key = "timemachine") {
+                    // a veil of the colour of the cover of the most played song, dark enough for white text (4.5:1)
+                    val tone by rememberDnaTone(stats?.topSongs?.firstOrNull()?.thumbnailUrl)
+                    val veil = dnaColor(darkenForWhiteText(tone ?: 0x3A3A44))
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        modifier =
+                            Modifier
+                                .padding(horizontal = PagePadding, vertical = 7.dp)
+                                .fillMaxWidth()
+                                .heightIn(min = 48.dp)
+                                .clip(RoundedCornerShape(22.dp))
+                                .background(Brush.horizontalGradient(listOf(veil, StatsCard)))
+                                .clickable(role = Role.Button) { navController.navigate("time_machine") }
+                                .padding(start = 16.dp, end = 12.dp, top = 10.dp, bottom = 10.dp),
+                    ) {
+                        Box(
+                            Modifier.size(40.dp).clip(CircleShape).background(Color.White.copy(alpha = 0.14f)),
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            Icon(painterResource(R.drawable.history), contentDescription = null, tint = Color.White, modifier = Modifier.size(24.dp))
+                        }
+                        Spacer(Modifier.width(14.dp))
+                        Column(Modifier.weight(1f)) {
+                            Text(stringResource(R.string.timemachine_stats_row), style = statsText(16f))
+                            Text(
+                                stringResource(R.string.timemachine_stats_row_desc),
+                                style = statsText(13f, FontWeight.Medium, Color.White, 0f),
+                            )
+                        }
+                        Icon(painterResource(R.drawable.chevron_right_px), contentDescription = null, tint = StatsInkMuted, modifier = Modifier.size(24.dp))
                     }
                 }
 

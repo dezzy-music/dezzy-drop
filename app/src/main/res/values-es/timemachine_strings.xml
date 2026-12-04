@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Máquina del tiempo: lo que escuchabas en otro mes o año -->
+    <string name="timemachine_title">Máquina del tiempo</string>
+    <string name="timemachine_back">Volver</string>
+    <string name="timemachine_mode_month">Por mes</string>
+    <string name="timemachine_mode_year">Todo el año</string>
+    <string name="timemachine_month_of_year">%1$s de %2$d</string>
+    <plurals name="timemachine_months_ago">
+        <item quantity="one">hace %d mes</item>
+        <item quantity="other">hace %d meses</item>
+    </plurals>
+    <string name="timemachine_stat_plays">reproducciones</string>
+    <string name="timemachine_stat_time">de música</string>
+    <string name="timemachine_stat_artists">artistas</string>
+    <string name="timemachine_dur_h">%1$d h</string>
+    <string name="timemachine_dur_hm">%1$d h %2$d min</string>
+    <string name="timemachine_dur_m">%1$d min</string>
+    <string name="timemachine_empty_title">Aquí todavía no hay música tuya</string>
+    <string name="timemachine_empty_since">Dezzy empezó a guardar lo que escuchas el %1$s. Antes de esa fecha no tenemos nada que mostrarte.</string>
+    <string name="timemachine_empty_gap">No escuchaste nada con Dezzy en este periodo.</string>
+    <string name="timemachine_empty_none">Todavía no hay nada guardado. Escucha algo y vuelve.</string>
+    <string name="timemachine_go_to_month">Ir a %1$s de %2$d</string>
+    <string name="timemachine_go_to_year">Ir a %1$d</string>
+    <string name="timemachine_hits_button">Éxitos de %1$d</string>
+    <string name="timemachine_hits_error">No pudimos buscar los éxitos. Revisa tu conexión.</string>
+    <string name="timemachine_retry">Reintentar</string>
+    <string name="timemachine_result_label">Máquina del tiempo</string>
+    <plurals name="timemachine_plays">
+        <item quantity="one">%d reproducción</item>
+        <item quantity="other">%d reproducciones</item>
+    </plurals>
+    <string name="timemachine_totals">%1$s · %2$s</string>
+    <string name="timemachine_play_list">Reproducir lista</string>
+    <string name="timemachine_shuffle">Mezclar</string>
+    <string name="timemachine_save_playlist">Guardar como playlist</string>
+    <string name="timemachine_save_list">Guardar lista</string>
+    <string name="timemachine_tab_songs">Canciones</string>
+    <string name="timemachine_tab_artists">Artistas</string>
+    <plurals name="timemachine_times">
+        <item quantity="one">%d vez</item>
+        <item quantity="other">%d veces</item>
+    </plurals>
+    <string name="timemachine_artist_top_month">Tu artista del mes</string>
+    <string name="timemachine_artist_top_year">Tu artista del año</string>
+    <string name="timemachine_play_artist">Reproducir sus canciones</string>
+    <string name="timemachine_playlist_month">Sonaba en %1$s %2$d</string>
+    <string name="timemachine_playlist_year">Sonaba en %1$d</string>
+    <string name="timemachine_playlist_hits">Éxitos de %1$d</string>
+    <string name="timemachine_saved">Playlist guardada: %1$s</string>
+    <string name="timemachine_save_failed">No se pudo guardar la playlist.</string>
+    <string name="timemachine_nothing_to_play">No hay canciones para reproducir.</string>
+    <string name="timemachine_share">Compartir</string>
+    <string name="timemachine_close">Cerrar</string>
+    <string name="timemachine_card_month">Así sonó mi mes</string>
+    <string name="timemachine_card_year">Así sonó mi año</string>
+    <string name="timemachine_card_by">de %1$s</string>
+    <string name="timemachine_me">Tú</string>
+    <string name="timemachine_show_name">Mostrar mi nombre</string>
+    <string name="timemachine_show_name_desc">Aparece \"de %1$s\" en la tarjeta</string>
+    <string name="timemachine_to_friend">A un amigo</string>
+    <string name="timemachine_to_wall">A mi muro</string>
+    <string name="timemachine_other_apps">Otras apps</string>
+    <string name="timemachine_save_image">Guardar imagen</string>
+    <string name="timemachine_pick_friend">Elige un amigo</string>
+    <string name="timemachine_no_friends">Todavía no tienes amigos a quienes mandar esto.</string>
+    <string name="timemachine_sent">Enviado</string>
+    <string name="timemachine_posted">Publicado en tu muro</string>
+    <string name="timemachine_share_failed">No se pudo compartir. Inténtalo otra vez.</string>
+    <string name="timemachine_image_saved">Imagen guardada</string>
+    <string name="timemachine_share_text">%1$s en Dezzy: %2$s. Lo más escuchado: %3$s</string>
+    <string name="timemachine_card_cd">Tarjeta: %1$s</string>
+    <string name="timemachine_ago_label">Hace un año</string>
+    <string name="timemachine_ago_song">Escuchabas mucho \"%1$s\" de %2$s</string>
+    <string name="timemachine_ago_go">Volver a ese momento</string>
+    <string name="timemachine_home_setting">Tarjeta \"Hace un año\" en Inicio</string>
+    <string name="timemachine_home_setting_desc">Muestra lo que escuchabas hace un año, solo si hay historial de entonces</string>
+    <string name="timemachine_stats_row">Máquina del tiempo</string>
+    <string name="timemachine_stats_row_desc">Lo que escuchabas en otra fecha</string>
+    <string name="timemachine_decade">%1$s · %2$s</string>
+    <string name="timemachine_decade_years">Años %1$s</string>
+    <string name="timemachine_era_vinyl">Vinilo</string>
+    <string name="timemachine_era_cassette">Casete</string>
+    <string name="timemachine_era_cd">CD</string>
+    <string name="timemachine_era_mp3">Reproductor MP3</string>
+    <string name="timemachine_era_phone">Smartphone</string>
+    <string name="timemachine_era_speaker">Altavoz inteligente</string>
+    <string name="timemachine_era_line">%1$s · %2$s</string>
+    <string name="timemachine_ago_now">este mes</string>
+    <string name="timemachine_ago_year_now">este año</string>
+    <plurals name="timemachine_years_ago">
+        <item quantity="one">hace %d año</item>
+        <item quantity="other">hace %d años</item>
+    </plurals>
+    <plurals name="timemachine_unit_years">
+        <item quantity="one">%d año</item>
+        <item quantity="other">%d años</item>
+    </plurals>
+    <plurals name="timemachine_unit_months">
+        <item quantity="one">%d mes</item>
+        <item quantity="other">%d meses</item>
+    </plurals>
+    <string name="timemachine_ago_ym">hace %1$s y %2$s</string>
+    <string name="timemachine_skip">Saltar</string>
+    <string name="timemachine_traveling_to">Viajando a</string>
+    <string name="timemachine_travel_month">Viajar a %1$s de %2$d</string>
+    <string name="timemachine_travel_year">Viajar a %1$d</string>
+    <string name="timemachine_busiest">Tu mes más intenso fue %1$s, con %2$s.</string>
+    <string name="timemachine_ruler_month_cd">Regla de meses. Cada marca es un día y su altura es lo que escuchaste. Elegido: %1$s.</string>
+    <string name="timemachine_ruler_year_cd">Regla de años. Cada grupo es un año, con una marca por mes. Elegido: %1$d.</string>
+    <string name="timemachine_ruler_earlier">Ir antes</string>
+    <string name="timemachine_ruler_later">Ir después</string>
+    <string name="timemachine_story_close">Cerrar la historia</string>
+    <string name="timemachine_story_card_cd">Tarjeta %1$d de %2$d</string>
+    <string name="timemachine_story_intro">Así sonó</string>
+    <string name="timemachine_story_listened">Escuchaste</string>
+    <plurals name="timemachine_story_hours_min">
+        <item quantity="one">hora y %1$d min de música.</item>
+        <item quantity="other">horas y %1$d min de música.</item>
+    </plurals>
+    <plurals name="timemachine_story_hours_only">
+        <item quantity="one">hora de música.</item>
+        <item quantity="other">horas de música.</item>
+    </plurals>
+    <plurals name="timemachine_story_minutes_only">
+        <item quantity="one">minuto de música.</item>
+        <item quantity="other">minutos de música.</item>
+    </plurals>
+    <string name="timemachine_story_rank_first">¡Fue tu mes con más música desde que empezaste!</string>
+    <string name="timemachine_story_rank">Fue tu mes n.º %1$d con más música desde que empezaste.</string>
+    <string name="timemachine_story_busiest_day">Día más intenso: el %1$d, %2$s</string>
+    <string name="timemachine_song_top_month">Tu canción del mes</string>
+    <string name="timemachine_song_top_year">Tu canción del año</string>
+    <string name="timemachine_story_also">Y también: %1$s</string>
+    <string name="timemachine_story_final">Esto era lo que sonaba</string>
+    <string name="timemachine_story_see_list">Ver la lista</string>
+    <string name="timemachine_hits_source">De YouTube Music</string>
+    <string name="timemachine_unit_h">h</string>
+    <string name="timemachine_unit_min">min</string>
+    <string name="timemachine_artists_total">%1$d artistas</string>
+</resources>

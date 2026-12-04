@@ -3,13 +3,11 @@
 package com.mochyy.mochymusic.ui.screens.listentogether
 
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.background
-import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.getValue
@@ -20,7 +18,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -46,7 +43,7 @@ fun rememberMiniRoomChip(): MiniRoomChip {
     val state = room ?: return NoRoomChip
     val shown = state.users.take(2).map { it.username to it.userId }
     return remember(shown, state.users.size) {
-        MiniRoomChip(facesWidth(shown.size, ChipFace) + 4.dp + ChipButton, shown, state.users.size)
+        MiniRoomChip(maxOf(facesWidth(shown.size, ChipFace) + 4.dp, ChipButton), shown, state.users.size)
     }
 }
 
@@ -57,29 +54,17 @@ fun MiniRoomChipView(chip: MiniRoomChip, x: Dp, pillHeight: Dp, progress: () -> 
     val shown by remember(progress) { androidx.compose.runtime.derivedStateOf { progress() < 0.5f } }
     if (!shown) return
     val description = stringResource(R.string.lt_mini_cd, chip.count)
-    val chatDescription = stringResource(R.string.lt_open_chat)
+    // the chat button is gone from the mini player; the faces now open the room (the chat is still in the room)
     Row(
         Modifier
             .offset(x = x, y = (pillHeight - ChipButton) / 2)
             .graphicsLayer { alpha = (1f - progress() / 0.5f).coerceIn(0f, 1f) }
+            .size(width = chip.width, height = ChipButton)
+            .clip(CircleShape)
+            .clickable(role = Role.Button, onClick = onOpen)
             .semantics { contentDescription = description },
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Faces(chip.people, ChipFace)
-        Box(
-            Modifier
-                .size(ChipButton)
-                .clip(CircleShape)
-                .clickable(role = Role.Button, onClick = onOpen)
-                .semantics { contentDescription = chatDescription },
-            contentAlignment = Alignment.Center,
-        ) {
-            Icon(
-                painter = painterResource(R.drawable.chat_msg),
-                contentDescription = null,
-                tint = androidx.compose.material3.MaterialTheme.colorScheme.onSurface,
-                modifier = Modifier.size(22.dp),
-            )
-        }
     }
 }

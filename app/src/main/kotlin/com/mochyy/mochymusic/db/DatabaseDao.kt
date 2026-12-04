@@ -1439,6 +1439,10 @@ interface DatabaseDao {
     @Query("SELECT MIN(timestamp) FROM event")
     suspend fun firstEventTimestamp(): Long?
 
+    /** The time played on each day of the whole history, for the Time machine's ruler (one row per day with plays). */
+    @Query("SELECT timestamp / 86400000 AS epochDay, COALESCE(SUM(playTime), 0) AS ms FROM event GROUP BY epochDay")
+    suspend fun dailyListening(): List<DayTotalRow>
+
     // the first time any song by this artist was played, for the new recap's "first play"; the name comes in trimmed and lowercase
     @Query(
         """
@@ -2196,6 +2200,19 @@ interface DatabaseDao {
     @Transaction
     @Query("SELECT * FROM playlist_song_map WHERE songId = :songId")
     fun playlistSongMaps(songId: String): List<PlaylistSongMap>
+
+    /** Every play of one song, oldest first (Song DNA). */
+    @Query("SELECT * FROM event WHERE songId = :songId ORDER BY timestamp ASC")
+    suspend fun eventsOfSong(songId: String): List<Event>
+
+    /** How many times each song of one artist was played, for the place of a song among them (Song DNA). */
+    @Query("SELECT songId, COUNT(*) AS plays FROM event WHERE songId IN (SELECT songId FROM song_artist_map WHERE artistId = :artistId) GROUP BY songId")
+    suspend fun playCountsOfArtist(artistId: String): List<com.mochyy.mochymusic.songdna.SongPlayCount>
+
+    /** Other library songs with the same genre tag (Song DNA's "same genre"). */
+    @Transaction
+    @Query("SELECT * FROM song WHERE genre = :genre COLLATE NOCASE AND id != :songId LIMIT :limit")
+    suspend fun songsOfGenre(genre: String, songId: String, limit: Int): List<Song>
 
     @Transaction
     @Query("SELECT * FROM playlist_song_map WHERE playlistId = :playlistId AND position >= :from ORDER BY position")

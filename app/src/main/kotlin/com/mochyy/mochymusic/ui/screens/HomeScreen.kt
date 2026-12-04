@@ -137,6 +137,9 @@ import com.mochyy.mochymusic.ui.component.BonesHost
 import com.mochyy.mochymusic.ui.component.coverTintBackground
 import com.mochyy.mochymusic.ui.component.HeroCarousel
 import com.mochyy.mochymusic.ui.screens.dj.DjHomeCard
+import com.mochyy.mochymusic.ui.screens.timemachine.TimeMachineHomeCard
+import com.mochyy.mochymusic.ui.screens.social.SocialHomeChatsButton
+import com.mochyy.mochymusic.ui.screens.social.SocialHomeRow
 import com.mochyy.mochymusic.ui.screens.listentogether.ListenTogetherHomeCard
 import com.mochyy.mochymusic.ui.screens.recap.showRewrapCard
 import com.mochyy.mochymusic.ui.component.SpeedDialSheet
@@ -314,6 +317,7 @@ private fun <T> HomeTrackGrid(
 private fun HomeCompactTop(
     glowCoverUrls: List<String>,
     glowVisibility: () -> Float,
+    social: @Composable () -> Unit = {},
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val topInset = WindowInsets.stableSystemBars.asPaddingValues().calculateTopPadding()
@@ -327,6 +331,7 @@ private fun HomeCompactTop(
         )
         Column(modifier = Modifier.launchRise(order = 1)) {
             Spacer(Modifier.height(topInset + 78.dp))
+            social()
             content()
             Spacer(Modifier.height(34.dp))
         }
@@ -1397,7 +1402,7 @@ fun HomeScreen(
                             val glowCoverUrls = remember(startListeningSongs, launchHold) {
                                 if (launchHold) emptyList() else startListeningSongs.mapNotNull { it.thumbnailUrl }.take(2)
                             }
-                            HomeCompactTop(glowCoverUrls, topGlowVisibility) {
+                            HomeCompactTop(glowCoverUrls, topGlowVisibility, social = { SocialHomeRow(navController) }) {
                                 if (launchHold || (isFirstLoad && startListeningSongs.isEmpty())) {
                                     BonesHost {
                                         HomeCompactTopBones(isHopIn = false)
@@ -1418,6 +1423,9 @@ fun HomeScreen(
                         item(key = "dj_card", contentType = "dj_card") {
                             DjHomeCard(onClick = { navController.navigate("dj") })
                         }
+                        item(key = "time_machine_card", contentType = "time_machine_card") {
+                            TimeMachineHomeCard(navController)
+                        }
                         item(key = "lt_card", contentType = "lt_card") {
                             ListenTogetherHomeCard(onClick = { navController.navigate("listen_together") })
                         }
@@ -1429,7 +1437,7 @@ fun HomeScreen(
                                 if (launchHold) emptyList()
                                 else hopInLocalItems.mapNotNull { (it as? Playlist)?.thumbnails?.firstOrNull() ?: it.thumbnailUrl }.take(2)
                             }
-                            HomeCompactTop(glowCoverUrls, topGlowVisibility) {
+                            HomeCompactTop(glowCoverUrls, topGlowVisibility, social = { SocialHomeRow(navController) }) {
                                 if (launchHold || (isFirstLoad && hopInLocalItems.isEmpty())) {
                                     BonesHost {
                                         HomeCompactTopBones(isHopIn = true)
@@ -1463,6 +1471,9 @@ fun HomeScreen(
                         }
                         item(key = "dj_card", contentType = "dj_card") {
                             DjHomeCard(onClick = { navController.navigate("dj") })
+                        }
+                        item(key = "time_machine_card", contentType = "time_machine_card") {
+                            TimeMachineHomeCard(navController)
                         }
                         item(key = "lt_card", contentType = "lt_card") {
                             ListenTogetherHomeCard(onClick = { navController.navigate("listen_together") })
@@ -1902,6 +1913,8 @@ fun HomeScreen(
                         )
                     }
 
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                    SocialHomeChatsButton(navController)
                     Box(
                         modifier = Modifier
                             .launchRise(order = 0, distance = HomeTopBarRise)
@@ -1949,6 +1962,7 @@ fun HomeScreen(
                                 }
                             }
                         }
+                    }
                     }
                 }
             }

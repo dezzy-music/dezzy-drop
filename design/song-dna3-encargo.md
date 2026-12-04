@@ -1,0 +1,18 @@
+# Encargo para `escritor`: rehacer ADN de la canción con el boceto v3
+
+Boceto APROBADO (2026-12-04): `design/song-dna3-boceto.png` pantallas 1-9 (medidas en `design/song-dna3-hacer.py`, estilo `design/estilo-dezzy.md`). Ya existe una versión anterior programada en `K/songdna/` y `K/ui/screens/songdna/` (compila; lógica en `SongDnaRules.kt` + `SongDnaTest.kt`, consultas `eventsOfSong`, `playlistNamesOfSong`, `songsOfGenre`, rutas `song_dna*`, entradas en `PlayerActionMenu`/`SongMenu`). **Reutiliza la lógica y la carga de datos; rehaz la interfaz** para que sea igual al boceto v3. Borra lo que quede muerto.
+K = `app/src/main/kotlin/com/mochyy/mochymusic`. Reglas: sin Gradle ni git; sin dependencias nuevas; sin cambiar esquema de Room; sin tocar versión, firma, app ID, CI ni `values-*` existentes salvo `songdna_strings.xml` (mismas claves en inglés y `values-es`, "tú"); firmas e imports con Grep (ojo: `by animateFloatAsState` necesita `import androidx.compose.runtime.getValue`). No toques `design/`, `ui/screens/timemachine/*`, `NavCollapse.kt`.
+
+## Qué hacer
+1. **Color de portada**: extrae el tono dominante de la portada (mira si la app ya tiene extracción de color, p. ej. Palette o la del reproductor, y reutilízala) y tiñe fondo (velo), números y tarjetas como el boceto. Contraste ≥4.5:1 (si no, oscurece).
+2. **Ficha** (3): portada grande inclinada, título enorme Inter 800, chips año/género/explícita (género solo si existe), tres números con `OdometerText`, "Ver tu historia con ella", tarjeta "Se parece a" con mini hélice.
+3. **Historia** (4-5): tarjetas a pantalla completa con barras de progreso arriba, toque derecho avanza / izquierdo vuelve / mantener pausa / deslizar abajo cierra; tarjeta 1 "N veces." gigante + tiempo, puesto entre canciones del artista, primera y última vez; tarjeta 2 mes fuerte gigante + barras de 12 meses + botón a Máquina del tiempo; tarjetas 3 y 4 = mezcla y compartir.
+4. **Hélice** (6) — **el usuario pidió MEJORAR esta animación**: que sea la pieza más bonita de la app. Dos hebras 3D (ancho y brillo según profundidad: la hebra de atrás más fina y tenue, la de adelante más gruesa y brillante, se cruzan de verdad), cada una con el color de su artista, peldaños con degradado entre ambos colores y que se "cierran" al aparecer, partículas/destellos sutiles opcionales, resplandor suave. Entrada: se dibuja de arriba abajo (~1,1 s, Emphasized) y luego gira continuo y lento; al "Cambiar" afín, la hebra del afín se recolorea con fundido. Dibújala en un solo `Canvas` con `withFrameNanos`/`rememberInfiniteTransition`, sin recomponer el árbol por fotograma, sin `blur` animado, pocas decenas de primitivas; pausa cuando no está visible. Reducir movimiento → estática.
+5. **Mezcla y Cambiar** (7), **Compartir** (8), **Cargando / sin internet / local** (9) como el boceto. Arregla: chip "Mismo artista" con más aire y contraste.
+6. **Animaciones en cada sección** (ligeras para teléfonos modestos): entrada escalonada de filas (sube 24 dp + fundido, 40 ms entre cada una, solo la primera vez), barras que crecen, números que ruedan, portada que sube con resorte, `pressBounce` en botones. Solo `graphicsLayer` (alpha/translation/scale/rotation), nada de desenfoques animados ni sombras animadas. Todo instantáneo con reducir movimiento.
+
+## Pruebas
+Actualiza `SongDnaTest.kt` si cambia la lógica (historia: puesto entre canciones del artista, mes fuerte, primera/última vez; geometría pura de la hélice si la separas: profundidad → grosor/alpha).
+
+## Informe
+Corto: archivos nuevos/cambiados/borrados, diferencias con el boceto, lo no verificado.

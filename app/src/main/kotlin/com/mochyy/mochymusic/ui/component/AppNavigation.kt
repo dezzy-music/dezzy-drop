@@ -223,6 +223,10 @@ fun AppNavigationBar(
     onOpenRoute: (String) -> Unit = {},
     /** the player is over the app, so a look's moving bar can rest */
     obscured: () -> Boolean = { false },
+    /** 0 = the tabs, 1 = folded into two round buttons (the smart nav bar); read while drawing */
+    collapse: () -> Float = { 0f },
+    /** the folded bar's tab button was tapped: bring the tabs back */
+    onUnfold: () -> Unit = {},
 ) {
     // a look with a nav bar of its own draws it in this one's place
     val moduleBar = com.mochyy.mochymusic.modules.skin.ActiveSkin.bar
@@ -253,9 +257,36 @@ fun AppNavigationBar(
         { bar: Size -> pill.forGlass(bar, with(density) { NavRowPadding.toPx() }, tabCount, density) }
     }
 
+    // past halfway the tabs have faded out and the two round buttons take over
+    val folded by remember(collapse) { androidx.compose.runtime.derivedStateOf { collapse() >= 0.5f } }
+    val lastMainTab = remember { arrayOfNulls<Screens>(1) }
+
     Box(modifier = modifier) {
+        if (folded) {
+            val currentMain = navigationItems.firstOrNull { it != Screens.Search && it.route == selectedTabRoute }
+            if (currentMain != null) lastMainTab[0] = currentMain
+            val activeTab = currentMain ?: lastMainTab[0] ?: navigationItems.firstOrNull { it != Screens.Search }
+            CollapsedNavButtons(
+                activeTab = activeTab,
+                searchTab = navigationItems.firstOrNull { it == Screens.Search },
+                selectedTabRoute = selectedTabRoute,
+                pureBlack = pureBlack,
+                onActiveTabClick = { tab ->
+                    onUnfold()
+                    onItemClick(tab, tab.route == selectedTabRoute)
+                },
+                onSearchClick = { tab -> onItemClick(tab, tab.route == selectedTabRoute) },
+                fade = collapse,
+                modifier = Modifier
+                    .align(Alignment.TopCenter)
+                    .padding(vertical = 8.dp)
+                    .height(NavBarHeight),
+            )
+            return@Box
+        }
         Box(
             modifier = Modifier
+                .graphicsLayer { alpha = (1f - collapse() / 0.5f).coerceIn(0f, 1f) }
                 .fillMaxWidth()
                 .windowInsetsPadding(WindowInsets.systemBars.only(WindowInsetsSides.Horizontal))
                 .padding(horizontal = 24.dp, vertical = 8.dp)

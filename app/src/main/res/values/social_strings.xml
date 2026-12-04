@@ -523,4 +523,34 @@
     <string name="social_group_preview_renamed">Group renamed</string>
     <string name="social_group_preview_added">New people joined</string>
     <string name="social_group_preview_left">Someone left</string>
+
+    <!-- Home: your people (circles on top of Home) -->
+    <string name="social_home_share">Share what you listen to</string>
+    <string name="social_home_circle_cd">%1$s, listening to %2$s by %3$s</string>
+    <string name="social_home_me_cd">You, listening to %1$s</string>
+    <string name="social_home_group_playing">Playing in the group</string>
+    <string name="social_home_group_cd">%1$s, group, music is playing: %2$s</string>
+    <string name="social_home_compact">Your people · %1$s</string>
+    <string name="social_home_chats_cd">Chats, %1$s</string>
+    <string name="social_home_missed">%1$s called you</string>
+    <string name="social_home_missed_video">%1$s video-called you</string>
+    <string name="social_home_call_back">Call back</string>
+    <string name="social_home_request">%1$s wants to be your friend</string>
+    <string name="social_home_see">See</string>
+    <string name="social_home_dismiss">Dismiss</string>
+    <string name="social_home_invite_title">Listen with your people</string>
+    <string name="social_home_invite_body">Encrypted chats, calls and Listen together. No email or phone: just 12 words that only you keep.</string>
+    <string name="social_home_invite_button">Create my profile</string>
+    <string name="social_home_invite_hide">Hide this for good</string>
+    <string name="social_home_sheet_now">%1$s is listening to this now</string>
+    <string name="social_home_listen_with">Listen with %1$s</string>
+    <string name="social_home_listen_with_desc">At the same time, in Listen together</string>
+    <string name="social_home_play_only">Just play the song</string>
+    <string name="social_home_play_only_desc">Without connecting to them</string>
+    <string name="social_home_write">Write to them</string>
+    <string name="social_home_write_desc">Opens their chat</string>
+    <string name="social_home_call">Call</string>
+    <string name="social_home_call_desc">Voice call</string>
+    <string name="social_home_setting">Show on Home</string>
+    <string name="social_home_setting_desc">Your people: friends, messages and calls</string>
 </resources>

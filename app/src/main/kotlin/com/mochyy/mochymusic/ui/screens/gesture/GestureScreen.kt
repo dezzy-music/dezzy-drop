@@ -67,6 +67,7 @@ import com.mochyy.mochymusic.constants.PlayerStyleKey
 import com.mochyy.mochymusic.constants.PlaylistStyle
 import com.mochyy.mochymusic.constants.PlaylistStyleKey
 import com.mochyy.mochymusic.constants.SwipeLeftActionKey
+import com.mochyy.mochymusic.constants.TimeMachineHomeCardKey
 import com.mochyy.mochymusic.constants.SwipeRightActionKey
 import com.mochyy.mochymusic.constants.ThumbnailCornerRadiusKey
 import com.mochyy.mochymusic.ui.component.DefaultSwipeLeft
@@ -309,6 +310,16 @@ private fun CustomiseSectionContent(section: CustomiseSection, fontSectionState:
                 onSelect = onHomeStyleChange,
                 modifier = pagerBleed,
             ) { HomeStylePreview(style = it, coverRadius = coverRadiusPx.dp) }
+            val (yearAgoCard, onYearAgoCard) = rememberPreference(TimeMachineHomeCardKey, defaultValue = true)
+            Spacer(Modifier.height(14.dp))
+            LabCard(padding = 20.dp) {
+                LabToggleRow(
+                    title = stringResource(R.string.timemachine_home_setting),
+                    subtitle = stringResource(R.string.timemachine_home_setting_desc),
+                    checked = yearAgoCard,
+                    onCheckedChange = onYearAgoCard,
+                )
+            }
         }
         CustomiseSection.BLUR -> BlurSection()
         CustomiseSection.ELEMENT_BLUR -> ElementBlurSection()

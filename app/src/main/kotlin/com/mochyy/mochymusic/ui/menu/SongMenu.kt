@@ -393,6 +393,19 @@ fun SongMenu(
                             }
                         }
                     ),
+                    Material3MenuItemData(
+                        title = { Text(text = stringResource(R.string.songdna_title)) },
+                        icon = {
+                            Icon(
+                                painter = painterResource(R.drawable.biotech),
+                                contentDescription = null,
+                            )
+                        },
+                        onClick = {
+                            onDismiss()
+                            navController.navigate("song_dna/${song.id}")
+                        }
+                    ),
                 )
             )
         }

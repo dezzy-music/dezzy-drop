@@ -805,7 +805,7 @@ private fun carrierImage(context: Context): File {
 }
 
 // a fresh file for this export; older ones are cleared so the cache never fills up
-private fun newExportFile(context: Context, ext: String, monthLabel: String): File {
+internal fun newExportFile(context: Context, ext: String, monthLabel: String): File {
     val dir = exportDir(context)
     dir.listFiles()?.filter { it.name != "carrier.png" && System.currentTimeMillis() - it.lastModified() > 60_000L }?.forEach { it.delete() }
     val slug = monthLabel.lowercase().replace(Regex("[^a-z0-9]+"), "-").trim('-').ifEmpty { "recap" }
@@ -813,7 +813,7 @@ private fun newExportFile(context: Context, ext: String, monthLabel: String): Fi
 }
 
 // the shared folders only take files without a permission from android 10 on
-private suspend fun saveToGallery(context: Context, file: File, mimeType: String): Boolean = withContext(Dispatchers.IO) {
+internal suspend fun saveToGallery(context: Context, file: File, mimeType: String): Boolean = withContext(Dispatchers.IO) {
     if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) return@withContext false
     runCatching {
         val isVideo = mimeType.startsWith("video")
@@ -829,7 +829,7 @@ private suspend fun saveToGallery(context: Context, file: File, mimeType: String
 }
 
 // the folder is listed in provider_paths.xml; without it this threw and every export ended as a failure
-private fun shareFile(context: Context, file: File, mimeType: String) {
+internal fun shareFile(context: Context, file: File, mimeType: String) {
     val uri = FileProvider.getUriForFile(context, "${context.packageName}.FileProvider", file)
     val send = Intent(Intent.ACTION_SEND).apply {
         type = mimeType

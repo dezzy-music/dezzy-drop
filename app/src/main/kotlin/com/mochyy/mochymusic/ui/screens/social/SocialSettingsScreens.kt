@@ -45,6 +45,7 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavController
 import com.mochyy.mochymusic.R
+import com.mochyy.mochymusic.constants.SocialHomeShowKey
 import com.mochyy.mochymusic.constants.SocialNotifyCommentsKey
 import com.mochyy.mochymusic.constants.SocialNotifyFriendsListeningKey
 import com.mochyy.mochymusic.constants.SocialNotifyLikesKey
@@ -123,6 +124,8 @@ fun SocialSettingsScreen(navController: NavController, viewModel: SocialNetworkV
         )
 
         SocialSectionLabel(stringResource(R.string.social_settings_you))
+        var showOnHome by rememberPreference(SocialHomeShowKey, true)
+        SettingToggle(stringResource(R.string.social_home_setting), stringResource(R.string.social_home_setting_desc), showOnHome, { showOnHome = it })
         SettingRow(
             title = stringResource(R.string.social_notifications_title),
             description = stringResource(R.string.social_settings_notifications_desc),

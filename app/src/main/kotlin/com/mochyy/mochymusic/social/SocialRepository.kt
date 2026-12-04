@@ -379,6 +379,12 @@ class SocialRepository @Inject constructor(
         SocialMedia.upload(k, bytes, "image/jpeg")
     }
 
+    /** Uploads an already made JPEG (the Time machine card). Null when every server failed. */
+    suspend fun uploadShareImage(jpeg: ByteArray): String? = withContext(Dispatchers.IO) {
+        val k = ready() ?: return@withContext null
+        SocialMedia.upload(k, jpeg, "image/jpeg")
+    }
+
     /** Checks and uploads a cover video and its first frame. Returns (video url, frame url) or null on failure. Throws [MediaProblem]. */
     suspend fun uploadCoverVideo(uri: Uri): Pair<String, String>? = withContext(Dispatchers.IO) {
         val k = ready() ?: return@withContext null

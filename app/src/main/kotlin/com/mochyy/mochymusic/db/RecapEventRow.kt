@@ -9,3 +9,9 @@ data class RecapEventRow(
     val timestamp: Long,
     val playTime: Long,
 )
+
+/** All the listening of one day (Time machine's ruler): [epochDay] counts days of the stored wall-clock time, [ms] is the time played. */
+data class DayTotalRow(
+    val epochDay: Long,
+    val ms: Long,
+)

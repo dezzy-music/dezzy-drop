@@ -332,6 +332,19 @@ fun PlayerActionMenu(
                     )
                 }
 
+                // the song's DNA: its story with you and what it sounds like; opens its own page
+                if (onOpenRoute != null) {
+                    currentMetadata?.let { metadata ->
+                        Spacer(modifier = Modifier.height(SectionGap))
+                        com.mochyy.mochymusic.ui.screens.songdna.SongDnaMenuRow(
+                            onClick = {
+                                onDismiss()
+                                onOpenRoute("song_dna/${metadata.id}")
+                            },
+                        )
+                    }
+                }
+
                 if (onFullVideo != null) {
                     Spacer(modifier = Modifier.height(SectionGap))
                     MenuRow(

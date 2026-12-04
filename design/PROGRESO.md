@@ -35,7 +35,7 @@ K = `app/src/main/kotlin/com/mochyy/mochymusic`. Nada de esto está en git todav
 ### Red social
 - Parte 3: muro, publicar, comentarios, "escuchando ahora" (NIP-38), actividad. Bocetos `social2-boceto.png` 3-5 y 8.
 - Notas de voz en el chat. Clips (falta decidir dónde se guardan los videos).
-- Poner `SocialHomeCard` en Inicio: bocetos `inicio-social-boceto.png` (6 pantallas, `inicio-social-hacer.py`, 2026-12-04) esperando que el usuario elija opción A/B/C.
+- Red social en Inicio (opción B, círculos): hecho 2026-12-04, compila, 11 pruebas `SocialHomeTest`. Límites: solo en estilos compactos (no en MOCHYY), "Escuchar con" solo invita si ya estás en una sala, línea compacta sin "último que escuchó". Sin probar en teléfono.
 - Chats: buscador (boceto `social2` 1).
 
 ### Bocetos ya hechos sin programar
@@ -45,8 +45,8 @@ K = `app/src/main/kotlin/com/mochyy/mochymusic`. Nada de esto está en git todav
 
 ### Traer de OpenTune (`C:\Users\dezzy\antigravity\OpenTune\app\src\main\kotlin\com\dezzy\music`)
 Necesitan boceto antes de programar. Orden recomendado:
-1. Máquina del tiempo (`ui/screens/TimeMachineScreen.kt`)
-2. Song DNA (`ui/screens/SongDnaScreen.kt`)
+1. ~~Máquina del tiempo~~ HECHA 2026-12-04: `K/timemachine/`, `K/ui/screens/timemachine/`, boceto `maquina-tiempo-boceto.png`, encargo `maquina-tiempo-encargo.md`, 14 pruebas. Tu historia + Éxitos del año, aparatos/portal, tarjeta Hace un año (solo estilos compactos), compartir (amigo/muro mandan enlace de imagen, no imagen nativa). Sin probar en teléfono.
+2. ~~Song DNA~~ HECHO 2026-12-04 como "ADN de la canción" (boceto `song-dna3-boceto.png`, encargo `song-dna3-encargo.md`, `K/songdna/`, `K/ui/screens/songdna/`, 18 pruebas). Ficha + historia en tarjetas + mezcla con hélice 3D. Sin probar en teléfono. Pendiente: rehacer Máquina del tiempo con `maquina-tiempo3-boceto.png` (aprobado, puliendo aparatos). Navbar inteligente (`NavCollapse.kt`) hecha, compila, sin probar.
 3. Experiencias, mosaico (`ui/screens/ExperiencesScreen.kt`) y ruleta en Inicio (`ui/screens/HomeMusicRoulette.kt`)
 4. Mapa musical, rankings y estadísticas por canción (`ui/screens/musicmap/`)
 5. Créditos de la canción (`utils/SongCreditsResolver.kt`) y género automático (`utils/GenreClassifier.kt`)

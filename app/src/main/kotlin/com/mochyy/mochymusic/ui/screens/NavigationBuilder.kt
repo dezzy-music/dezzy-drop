@@ -394,6 +394,42 @@ fun NavGraphBuilder.navigationBuilder(
         com.mochyy.mochymusic.ui.screens.recap.StatsScreen(navController = navController)
     }
 
+    composable(
+        route = "time_machine?year={year}&month={month}",
+        arguments = listOf(
+            navArgument("year") { type = NavType.IntType; defaultValue = 0 },
+            navArgument("month") { type = NavType.IntType; defaultValue = 0 },
+        ),
+    ) { entry ->
+        com.mochyy.mochymusic.ui.screens.timemachine.TimeMachineScreen(
+            navController = navController,
+            startYear = entry.arguments?.getInt("year") ?: 0,
+            startMonth = entry.arguments?.getInt("month") ?: 0,
+        )
+    }
+
+    // Song DNA: the sheet of one song, the mix with a related artist, and the plays of the song month by month
+    composable(
+        route = "song_dna/{songId}",
+        arguments = listOf(navArgument("songId") { type = NavType.StringType }),
+    ) { entry ->
+        com.mochyy.mochymusic.ui.screens.songdna.SongDnaScreen(navController, entry.arguments?.getString("songId").orEmpty())
+    }
+
+    composable(
+        route = "song_dna_mix/{songId}",
+        arguments = listOf(navArgument("songId") { type = NavType.StringType }),
+    ) { entry ->
+        com.mochyy.mochymusic.ui.screens.songdna.SongDnaMixScreen(navController, entry.arguments?.getString("songId").orEmpty())
+    }
+
+    composable(
+        route = "song_dna_history/{songId}",
+        arguments = listOf(navArgument("songId") { type = NavType.StringType }),
+    ) { entry ->
+        com.mochyy.mochymusic.ui.screens.songdna.SongDnaHistoryScreen(navController, entry.arguments?.getString("songId").orEmpty())
+    }
+
     composable("cipher_settings") {
         com.mochyy.mochymusic.ui.screens.settings.CipherSettingsScreen(navController = navController)
     }

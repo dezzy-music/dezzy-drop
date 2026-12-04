@@ -1473,7 +1473,15 @@ val SocialNotifyFriendsListeningKey = booleanPreferencesKey("socialNotifyFriends
 val SocialNotifyNearbyKey = booleanPreferencesKey("socialNotifyNearby")
 val SocialSnoozeUntilKey = longPreferencesKey("socialSnoozeUntil")
 
+// "your people" on Home: shown unless turned off; the invitation card stays hidden once closed; the urgent pill stays hidden until something newer than this (seconds)
+val SocialHomeShowKey = booleanPreferencesKey("socialHomeShow")
+val SocialHomeInviteClosedKey = booleanPreferencesKey("socialHomeInviteClosed")
+val SocialHomeUrgentDismissedKey = longPreferencesKey("socialHomeUrgentDismissed")
+
 // Dezzy clips ("Para ti", videos from Loops): all three are on unless the person turns them off
 val ClipsHideSensitiveKey = booleanPreferencesKey("clipsHideSensitive")
 val ClipsMusicOnlyKey = booleanPreferencesKey("clipsMusicOnly")
 val ClipsWifiOnlyKey = booleanPreferencesKey("clipsWifiOnly")
+
+// Time machine: the "A year ago" card on Home, on unless the person turns it off
+val TimeMachineHomeCardKey = booleanPreferencesKey("timeMachineHomeCard")

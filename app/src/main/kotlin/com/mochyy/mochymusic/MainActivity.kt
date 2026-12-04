@@ -185,6 +185,8 @@ import com.mochyy.mochymusic.playback.MusicService.MusicBinder
 import com.mochyy.mochymusic.playback.PlayerConnection
 import com.mochyy.mochymusic.playback.queues.YouTubeQueue
 import com.mochyy.mochymusic.ui.component.AppNavigationBar
+import com.mochyy.mochymusic.ui.component.NavCollapsedMiniDrop
+import com.mochyy.mochymusic.ui.component.pulledIn
 import com.mochyy.mochymusic.ui.component.navigateToTab
 import com.mochyy.mochymusic.ui.component.onTabTapped
 import com.mochyy.mochymusic.ui.component.LocalBottomSheetPageState
@@ -836,6 +838,29 @@ class MainActivity : ComponentActivity() {
                     },
                 )
 
+                // smart nav bar: scrolling down folds the tabs and the mini player slides into their row. Only on the
+                // phone's own bar (not the wide bar, the slim bar or a look's bar), only with a mini player resting
+                // collapsed, and never with TalkBack on, so every tab stays reachable
+                val navTouchExploration = remember {
+                    (context.getSystemService(Context.ACCESSIBILITY_SERVICE) as? android.view.accessibility.AccessibilityManager)
+                        ?.isTouchExplorationEnabled == true
+                }
+                val navCanFold = wideBar == null && !slimNav && !navTouchExploration &&
+                    com.mochyy.mochymusic.modules.skin.ActiveSkin.bar == null
+                val navCollapse = com.mochyy.mochymusic.ui.component.rememberNavCollapseConnection {
+                    navCanFold && playerBottomSheetState.isCollapsed
+                }
+                val navFolded = navCanFold && navCollapse.folded && playerBottomSheetState.isCollapsed
+                // the system's animation speed (and the app's own switch) scale this; at zero it just jumps
+                val navFoldProgress = animateFloatAsState(
+                    targetValue = if (navFolded) 1f else 0f,
+                    animationSpec = tween(300, easing = androidx.compose.animation.core.FastOutSlowInEasing),
+                    label = "navFold",
+                )
+                LaunchedEffect(navCanFold, playerBottomSheetState.isCollapsed) {
+                    if (!navCanFold || !playerBottomSheetState.isCollapsed) navCollapse.unfold()
+                }
+
                 LaunchedEffect(navBackStackEntry) {
                     if (inSearchScreen) {
                         // navigation already decoded it, see searchRoute
@@ -1188,12 +1213,18 @@ class MainActivity : ComponentActivity() {
                                             )
                                         }
 
-                                        CompositionLocalProvider(com.mochyy.mochymusic.ui.component.LocalMiniPillFrame provides miniPill) {
+                                        // folded bar: the mini player pulls in from both sides and drops into the tabs' row
+                                        val foldedMiniPill = if (wideBar == null) miniPill.pulledIn(navFoldProgress.value) else miniPill
+                                        CompositionLocalProvider(com.mochyy.mochymusic.ui.component.LocalMiniPillFrame provides foldedMiniPill) {
                                             BottomSheetPlayer(
                                                 state = playerBottomSheetState,
                                                 navController = navController,
                                                 pureBlack = pureBlack,
-                                                modifier = Modifier.launchRise(order = 3),
+                                                modifier = Modifier.launchRise(order = 3).graphicsLayer {
+                                                    // not while the player opens: it has to rise from where the sheet really is
+                                                    translationY = NavCollapsedMiniDrop.toPx() * navFoldProgress.value *
+                                                        (1f - playerBottomSheetState.progress.coerceIn(0f, 1f))
+                                                },
                                             )
                                         }
 
@@ -1228,6 +1259,8 @@ class MainActivity : ComponentActivity() {
                                                     navController.navigateToTab(route)
                                                 },
                                                 obscured = { playerBottomSheetState.progress > 0.001f },
+                                                collapse = { navFoldProgress.value },
+                                                onUnfold = { navCollapse.unfold() },
                                                 modifier = barMotion,
                                             )
                                         }
@@ -1238,6 +1271,7 @@ class MainActivity : ComponentActivity() {
                             modifier = Modifier
                                 .fillMaxSize()
                                 .nestedScroll(topAppBarScrollBehavior.nestedScrollConnection)
+                                .nestedScroll(navCollapse)
                         ) {
                             Row(Modifier.fillMaxSize()) {
                                 Box(
