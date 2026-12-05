@@ -212,6 +212,12 @@ private val MoreCredits =
             githubUser = "tryptz",
             url = "https://github.com/tryptz/Tryptify",
         ),
+        CreditEntry(
+            name = "A-EDev",
+            subtitle = "Flow · Videos tab, player, Shorts, feeds & downloads",
+            githubUser = "A-EDev",
+            url = "https://github.com/Flow-Tube/Flow",
+        ),
     )
 
 private val Licenses =
@@ -249,6 +255,13 @@ private val Licenses =
             title = "SimpMusic · GNU General Public License v3.0",
             subtitle = "by maxrave-dev · lyrics provider integration",
             url = "https://github.com/maxrave-dev/SimpMusic/blob/dev/LICENSE",
+            assetPath = Gpl3Asset,
+        ),
+        LicenseEntry(
+            tag = "GPL-3.0",
+            title = "Flow · GNU General Public License v3.0",
+            subtitle = "by A-EDev · Videos tab, player, Shorts, feeds & downloads",
+            url = "https://github.com/Flow-Tube/Flow/blob/main/LICENSE",
             assetPath = Gpl3Asset,
         ),
         LicenseEntry(

@@ -1,0 +1,120 @@
+// Adapted from Flow by A-EDev (https://github.com/Flow-Tube/Flow), GPL-3.0
+package com.mochyy.mochymusic.video.ui.screens.settings.index
+
+import com.mochyy.mochymusic.R
+import com.mochyy.mochymusic.video.ui.components.settings.SettingEntry
+import com.mochyy.mochymusic.video.ui.components.settings.SettingsDestination
+import com.mochyy.mochymusic.video.ui.components.settings.SettingsTabs
+
+internal object QualityIndex {
+    private val page = SettingsDestination.QUALITY
+
+    private fun entry(
+        key: String,
+        title: Int,
+        tab: String,
+        section: Int,
+        keywords: Int = R.string.vid_settings_keywords_quality,
+        revealVia: String? = null,
+        summary: Int? = null,
+    ) = SettingEntry(
+        key = "quality.$key",
+        title = title,
+        summary = summary,
+        tab = tab,
+        section = section,
+        keywords = keywords,
+        revealVia = revealVia,
+        destination = page,
+    )
+
+    val videoWifi = entry("video.wifi", R.string.vid_settings_quality_wifi, SettingsTabs.QUALITY_VIDEO, R.string.vid_settings_quality_tab_video)
+    val videoMobile =
+        entry("video.mobile", R.string.vid_settings_quality_mobile, SettingsTabs.QUALITY_VIDEO, R.string.vid_settings_quality_tab_video)
+    val meteredWifi =
+        entry(
+            "video.metered_wifi",
+            R.string.vid_settings_quality_metered_wifi,
+            SettingsTabs.QUALITY_VIDEO,
+            R.string.vid_settings_quality_tab_video,
+            summary = R.string.vid_settings_quality_metered_wifi_summary,
+        )
+    val rememberVideo =
+        entry(
+            "video.remember",
+            R.string.vid_settings_quality_remember,
+            SettingsTabs.QUALITY_VIDEO,
+            R.string.vid_settings_quality_tab_video,
+            summary = R.string.vid_settings_quality_remember_summary,
+        )
+    val lowerWhenSmall =
+        entry(
+            "video.lower_when_small",
+            R.string.vid_settings_quality_lower_when_small,
+            SettingsTabs.QUALITY_VIDEO,
+            R.string.vid_settings_quality_tab_video,
+            summary = R.string.vid_settings_quality_lower_when_small_summary,
+        )
+    val limitFrameRate =
+        entry(
+            "video.limit_30fps",
+            R.string.vid_settings_quality_limit_frame_rate,
+            SettingsTabs.QUALITY_VIDEO,
+            R.string.vid_settings_quality_tab_video,
+            summary = R.string.vid_settings_quality_limit_frame_rate_summary,
+        )
+    val codec =
+        entry(
+            "video.codec",
+            R.string.vid_settings_quality_preferred_codec,
+            SettingsTabs.QUALITY_VIDEO,
+            R.string.vid_settings_quality_tab_video,
+            keywords = R.string.vid_settings_keywords_codec,
+        )
+    val fallbackCodec =
+        entry(
+            "video.fallback_codec",
+            R.string.vid_player_settings_video_codec_fallback,
+            SettingsTabs.QUALITY_VIDEO,
+            R.string.vid_settings_quality_tab_video,
+            keywords = R.string.vid_settings_keywords_codec,
+            revealVia = "quality.video.codec",
+        )
+    val shortsWifi = entry("shorts.wifi", R.string.vid_settings_quality_wifi, SettingsTabs.QUALITY_SHORTS, R.string.vid_settings_quality_tab_shorts)
+    val shortsMobile =
+        entry("shorts.mobile", R.string.vid_settings_quality_mobile, SettingsTabs.QUALITY_SHORTS, R.string.vid_settings_quality_tab_shorts)
+    val thumbnailsWifi =
+        entry(
+            "thumbnails.wifi",
+            R.string.vid_settings_quality_wifi,
+            SettingsTabs.QUALITY_VIDEO,
+            R.string.vid_settings_section_thumbnails,
+            keywords = R.string.vid_settings_keywords_thumbnails,
+        )
+    val thumbnailsMobile =
+        entry(
+            "thumbnails.mobile",
+            R.string.vid_settings_quality_mobile,
+            SettingsTabs.QUALITY_VIDEO,
+            R.string.vid_settings_section_thumbnails,
+            keywords = R.string.vid_settings_keywords_thumbnails,
+        )
+    val music = entry("music", R.string.vid_music_quality_header, SettingsTabs.QUALITY_MUSIC, R.string.vid_settings_quality_tab_music)
+
+    val all =
+        listOf(
+            videoWifi,
+            videoMobile,
+            meteredWifi,
+            rememberVideo,
+            lowerWhenSmall,
+            limitFrameRate,
+            codec,
+            fallbackCodec,
+            thumbnailsWifi,
+            thumbnailsMobile,
+            shortsWifi,
+            shortsMobile,
+            music,
+        )
+}

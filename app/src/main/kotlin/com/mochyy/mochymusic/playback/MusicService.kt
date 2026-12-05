@@ -1048,6 +1048,7 @@ class MusicService :
     override fun onCreate() {
         super.onCreate()
         isRunning = true
+        activeInstance = this
 
         playerInitialized.value = false
 
@@ -3603,6 +3604,7 @@ class MusicService :
             updateFinePositionWake()
             updateWidgetUI(player.isPlaying)
             if (player.isPlaying) {
+                com.mochyy.mochymusic.video.player.EnhancedPlayerManager.getInstance().pause()
                 startWidgetUpdates()
             } else {
                 stopWidgetUpdates()
@@ -5132,6 +5134,7 @@ class MusicService :
     }
 
     override fun onDestroy() {
+        activeInstance = null
         isRunning = false
         djSession.stop()
         listenTogetherBridge?.release()
@@ -6458,6 +6461,17 @@ class MusicService :
         @Volatile
         var isRunning = false
             private set
+
+        @Volatile
+        private var activeInstance: MusicService? = null
+
+        fun pauseFromVideo() {
+            val service = activeInstance ?: return
+            android.os.Handler(android.os.Looper.getMainLooper()).post {
+                val p = service.player
+                if (p.isPlaying) p.pause()
+            }
+        }
     }
 }
 

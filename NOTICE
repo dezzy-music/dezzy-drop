@@ -8,3 +8,11 @@ Mochy Music is licensed under the GNU General Public License v3.0 (GPL-3.0).
 It is itself a fork of ViviMusic, built on Metrolist, with contributions from
 SimpMusic, ArchiveTune, RiMusic / InnerTube, LRCLib, Monochrome Music,
 InnertubeX, AutoEq, and the other open-source projects listed in README.md.
+
+The Videos tab and its player, feeds, Shorts, downloads and settings are
+adapted from Flow by A-EDev (GPL-3.0):
+https://github.com/Flow-Tube/Flow
+
+Flow itself builds on or includes code from NewPipe, NewPipeExtractor,
+PipePipe, LibreTube, Metrolist, and Snowball (org.tartarus.snowball,
+BSD-3-Clause).

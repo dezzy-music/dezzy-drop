@@ -1,0 +1,64 @@
+// Adapted from Flow by A-EDev (https://github.com/Flow-Tube/Flow), GPL-3.0
+package com.mochyy.mochymusic.video.ui.screens.player.stage
+
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.hapticfeedback.HapticFeedback
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import com.mochyy.mochymusic.video.ui.components.shared.SpeedSwipeDrag
+import com.mochyy.mochymusic.video.ui.components.videoplayer.gesture.videoPlayerZoom
+import com.mochyy.mochymusic.video.ui.screens.player.state.PlayerScreenState
+import com.mochyy.mochymusic.video.ui.screens.player.state.pinchResizeTarget
+import kotlinx.coroutines.CoroutineScope
+
+/**
+ * The stage's pinch: a free zoom wherever the gestures run, which in fullscreen also switches
+ * between the fitted picture and the one zoomed to fill (see [pinchResizeTarget]).
+ *
+ * The gesture outlives recompositions, so [fillAspectRatio] and [pinchResizes] are read when it
+ * runs rather than captured.
+ */
+internal fun Modifier.videoStageZoom(
+    scope: CoroutineScope,
+    screenState: PlayerScreenState,
+    haptics: HapticFeedback,
+    spherical: Boolean,
+    fillAspectRatio: () -> Float,
+    pinchResizes: () -> Boolean,
+    onTwoFingerDoubleTap: ((forward: Boolean) -> Unit)?,
+    twoFingerSpeed: SpeedSwipeDrag?,
+): Modifier =
+    videoPlayerZoom(
+        scope = scope,
+        scale = { screenState.zoomScale },
+        offsetX = { screenState.zoomOffsetX },
+        offsetY = { screenState.zoomOffsetY },
+        // A 360 video is moved by looking around, so a pinch only zooms it.
+        panEnabled = !spherical,
+        videoAspectRatio = fillAspectRatio,
+        onFillDetent = { atFill ->
+            screenState.isZoomAtFill = atFill
+            if (atFill) haptics.performHapticFeedback(HapticFeedbackType.SegmentTick)
+        },
+        onPinchResize = { startScale, spanRatio, releasedAtFill ->
+            val target =
+                pinchResizeTarget(screenState.resizeModeOnScreen, startScale, spanRatio, releasedAtFill)
+                    ?.takeIf { pinchResizes() }
+            if (target != null) {
+                // The fill snap already ticked on the way in; the pinch back to fit has no detent of its own.
+                if (!releasedAtFill) haptics.performHapticFeedback(HapticFeedbackType.SegmentTick)
+                screenState.pinchToResizeMode(target)
+            }
+            target != null
+        },
+        onTwoFingerDoubleTap = onTwoFingerDoubleTap,
+        twoFingerSpeed = twoFingerSpeed,
+        onTransform = { newScale, newOffsetX, newOffsetY ->
+            screenState.zoomScale = newScale
+            screenState.zoomOffsetX = newOffsetX
+            screenState.zoomOffsetY = newOffsetY
+            screenState.zoomIndicatorLabel = null
+            screenState.zoomIndicatorFromButton = false
+            screenState.showZoomIndicator = true
+            screenState.zoomIndicatorSequence += 1
+        },
+    )

@@ -254,6 +254,7 @@ Forks are welcome, that's what open source is for! Just two asks:
 - **Auto Eq** ([Web](https://autoeq.app)) -- The equalizer database
 - **lrc.red** ([Web](https://lrc.red)) -- Word-timed lyrics for millions of songs, free for everyone
 - **InnertubeX** by [nyxiereal](https://github.com/nyxiereal) [Their repo](https://github.com/metrolistGroup/innertubex) For The Youtube stream extration lib
+- **Flow** by [A-EDev](https://github.com/A-EDev) ([Repository](https://github.com/Flow-Tube/Flow)) -- For the Videos tab, video player, Shorts, subscriptions, feeds and video downloads (GPL-3.0).
 
 ---
 

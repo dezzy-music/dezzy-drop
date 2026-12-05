@@ -2,4 +2,5 @@
 <resources>
     <string name="videos_tab">Videos</string>
     <string name="videos_coming_soon">Coming soon</string>
+    <string name="videos_credit_flow">Videos based on Flow by A-EDev</string>
 </resources>

@@ -34,6 +34,9 @@ K = `app/src/main/kotlin/com/mochyy/mochymusic`. Nada de esto está en git todav
 ## Pendiente
 ### Videos (traído de Flow, GPL-3.0)
 - Plan en `design/videos-plan.md` (2026-12-04): la 4.ª pestaña (Ajustes) pasa a ser Videos; Ajustes sigue en el menú del perfil. Ícono elegido: 1 "Pantalla con play". Encargo 02 = migración grande por bloques A-F (pestaña, base, datos, reproductor, interfaz, créditos) en `design/encargos/02-videos-pestana-e-inventario.md`, sin lanzar.
+- Pendiente (después del 02): encargo 03 `design/encargos/03-ver-en-videos.md`. Fila "Ver en Videos" encima de "Full video" en la hoja del reproductor; abre el video de la canción en la pestaña Videos (reproductor de Flow). "Full video" pasa a llamarse "Cambiar pantalla a horizontal". Shorts = los de Flow tal cual (estilo TikTok con perfiles); Compartir y Ver video no se tocan.
+- Pendiente (después del 03): encargo 04 `design/encargos/04-videos-y-musica-conectados.md`, las 5 conexiones aprobadas 2026-12-04: me gusta compartido (solo videos musicales), artista ↔ canal, buscador con sección Videos, videos descargados en la Biblioteca, traer de la cuenta de YouTube ya iniciada en Dezzy (solo lectura): suscripciones, playlists de videos, me gusta, ver más tarde e historial (opcional).
+- Pendiente (después del 02): encargo 05 `design/encargos/05-videos-menu-lateral-y-logo.md`. Elegido 2026-12-05 el **menú lateral** (opción B del boceto `design/videos-nav-boceto.png`): Inicio, Shorts, Suscripciones, tus canales, Biblioteca y Ajustes de Videos. Logo y nombre de Flow en la cabecera → los de Dezzy; los créditos a Flow y a Mochy se quedan. Sin cambiar esquemas de base de datos.
 
 ### Integrar de otros proyectos (ideas aprobadas 2026-12-04, después de Flow)
 Antes de cada una: bajar su código, contar líneas, confirmar licencia exacta y boceto.

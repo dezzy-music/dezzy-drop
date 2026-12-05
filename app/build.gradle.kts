@@ -158,6 +158,7 @@ extensions.configure<ApplicationExtension> {
             }.standardOutput.asText.get().trim().toLong() * 1000L
         }.getOrDefault(0L)
         buildConfigField("long", "BUILD_TIME_MILLIS", "${buildTimeMillis}L")
+        buildConfigField("boolean", "UPDATER_ENABLED", "false")
     }
     
 
@@ -443,7 +444,9 @@ ksp {
 tasks.withType<org.jetbrains.kotlin.gradle.tasks.KotlinCompile>().configureEach {
     compilerOptions {
         freeCompilerArgs.addAll(
-            "-opt-in=kotlin.RequiresOptIn"
+            "-opt-in=kotlin.RequiresOptIn",
+            "-opt-in=androidx.compose.material3.ExperimentalMaterial3Api",
+            "-opt-in=androidx.compose.material3.ExperimentalMaterial3ExpressiveApi",
         )
         suppressWarnings.set(false)
     }
@@ -481,6 +484,11 @@ dependencies {
     implementation(libs.materialKolor)
 
     implementation(libs.appcompat)
+    implementation(libs.androidx.adaptive)
+    implementation(libs.androidx.adaptive.layout)
+    implementation(libs.androidx.adaptive.navigation)
+    implementation(libs.androidx.window)
+    implementation(libs.androidx.window.core)
 
     implementation(libs.coil)
     implementation(libs.coil.svg)
@@ -576,6 +584,7 @@ dependencies {
     implementation(libs.work.runtime.ktx)
     implementation(libs.androidx.core.splashscreen)
     implementation(libs.androidx.webkit)
+    implementation(libs.brotli)
 
     testImplementation(libs.junit)
     androidTestImplementation(libs.junit)
