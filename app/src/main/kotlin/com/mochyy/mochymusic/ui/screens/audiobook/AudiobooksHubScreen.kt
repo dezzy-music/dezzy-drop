@@ -1,591 +1,333 @@
 package com.mochyy.mochymusic.ui.screens.audiobook
 
-import android.net.Uri
-import android.widget.Toast
-import androidx.activity.compose.rememberLauncherForActivityResult
-import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.animation.animateColorAsState
-import androidx.compose.animation.core.tween
-import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.interaction.MutableInteractionSource
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.collectAsState
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.drawBehind
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.input.TextFieldValue
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
-import androidx.lifecycle.ViewModel
-import androidx.lifecycle.viewModelScope
 import androidx.navigation.NavController
 import com.mochyy.mochymusic.LocalAppBarHeight
 import com.mochyy.mochymusic.R
-import com.mochyy.mochymusic.audiobook.Audiobook
-import com.mochyy.mochymusic.audiobook.AudiobookProgress
-import com.mochyy.mochymusic.audiobook.AudiobookRepository
-import com.mochyy.mochymusic.ui.component.GlassState
-import com.mochyy.mochymusic.ui.component.RemoteFocus
-import com.mochyy.mochymusic.ui.screens.library.LibraryScaffold
-import com.mochyy.mochymusic.ui.screens.search.SearchColors
-import com.mochyy.mochymusic.ui.screens.search.SearchHorizontalPadding
-import com.mochyy.mochymusic.ui.screens.search.rememberCollapseProgress
-import com.mochyy.mochymusic.ui.theme.AppThemeState
-import dagger.hilt.android.lifecycle.HiltViewModel
-import kotlinx.coroutines.Job
+import com.mochyy.mochymusic.audiobook.*
+import com.mochyy.mochymusic.podcast.PodcastBar
+import com.mochyy.mochymusic.podcast.PodcastDirectory
+import com.mochyy.mochymusic.podcast.PodcastSearchField
+import com.mochyy.mochymusic.podcast.PodcastSpeedPicker
+import com.mochyy.mochymusic.podcast.podcastLength
+import com.mochyy.mochymusic.podcast.podcastRate
+import com.mochyy.mochymusic.radio.LocalRadioColors
+import com.mochyy.mochymusic.radio.RadioBackdrop
+import com.mochyy.mochymusic.radio.RadioCard
+import com.mochyy.mochymusic.radio.RadioIconButton
+import com.mochyy.mochymusic.radio.RadioPill
+import com.mochyy.mochymusic.radio.radioOffline
+import com.mochyy.mochymusic.ui.player.menu.SleepTimerSheet
 import kotlinx.coroutines.delay
-import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.launch
-import javax.inject.Inject
+import java.text.NumberFormat
 
-@HiltViewModel
-class AudiobooksHubViewModel @Inject constructor(
-    val repository: AudiobookRepository,
-) : ViewModel() {
-    val userShelf: StateFlow<List<Audiobook>> = repository.userShelf
-    val librivoxCatalog: StateFlow<List<Audiobook>> = repository.librivoxCatalog
-    val englishCatalog: StateFlow<List<Audiobook>> = repository.englishCatalog
-    val isLoadingCatalog: StateFlow<Boolean> = repository.isLoadingCatalog
-    val catalogError: StateFlow<String?> = repository.catalogError
-    val progressMap: StateFlow<Map<String, AudiobookProgress>> = repository.progressMap
-    val prefs = repository.prefs
+@Composable
+internal fun AudiobooksHubScreen(navController: NavController) {
+    val repository = audiobookRepository()
+    val launcher = bookLauncher(repository)
+    val shelf by repository.userShelf.collectAsState()
+    val progress by repository.progressMap.collectAsState()
+    var language by rememberSaveable { mutableStateOf(ArchiveLanguage.Spanish) }
+    var genre by rememberSaveable { mutableStateOf<ArchiveGenre?>(null) }
+    var speedOpen by remember { mutableStateOf(false) }
+    var sleepOpen by remember { mutableStateOf(false) }
 
-    private var searchJob: Job? = null
+    val resume = shelf.filter {
+        progress[it.id]?.let { p -> !p.finished && (p.chapterIndex > 0 || p.positionMs > 0L) } == true
+    }.maxByOrNull { progress[it.id]?.updatedAtMs ?: 0L }
+    val resumeProgress = resume?.let { progress[it.id] }
+    var speed by remember(resume?.id, resumeProgress?.speed) { mutableFloatStateOf(resumeProgress?.speed ?: 1f) }
+    val catalog = rememberArchiveCatalog(repository, "", language, genre)
+    val feature = resume ?: catalog.books.firstOrNull()
+    val bottom = LocalAppBarHeight.current
 
-    fun selectTab(index: Int) = repository.setSelectedTab(index)
-
-    fun onQueryChanged(query: String) {
-        searchJob?.cancel()
-        searchJob = viewModelScope.launch {
-            delay(380)
-            repository.refreshCatalog(query = query.trim().takeIf { it.isNotEmpty() })
+    RadioBackdrop(station = null, modifier = Modifier.fillMaxSize(), artwork = feature?.coverUrl, title = feature?.title) {
+        val colors = LocalRadioColors.current
+        Column(Modifier.fillMaxSize().statusBarsPadding()) {
+            BookHeader(stringResource(R.string.ab_tab_audiobooks), navController) {
+                RadioIconButton(R.drawable.search_outline, R.string.book_search) { navController.searchBooks(language, genre) }
+            }
+            LazyColumn(Modifier.fillMaxSize(),
+                contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 16.dp, bottom = bottom + 18.dp)) {
+                item {
+                    LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        items(ArchiveLanguage.entries) { option ->
+                            RadioPill(bookLanguageLabel(option), selected = option == language) { language = option }
+                        }
+                    }
+                }
+                if (resume != null && resumeProgress != null) item {
+                    Spacer(Modifier.height(14.dp))
+                    ContinueBook(resume, resumeProgress, speed,
+                        open = { navController.openBook(resume) },
+                        continueBook = { launcher.play(resume, speed = speed) },
+                        changeSpeed = { speedOpen = true },
+                        sleep = { launcher.play(resume, speed = speed, expand = false, onPlaying = { sleepOpen = true }) })
+                }
+                item {
+                    Spacer(Modifier.height(14.dp))
+                    BookGenres(genre) { genre = it.takeUnless { it == genre } }
+                    Row(Modifier.fillMaxWidth().padding(top = 16.dp, bottom = 10.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Text(stringResource(when (language) {
+                            ArchiveLanguage.Spanish -> R.string.book_most_es
+                            ArchiveLanguage.English -> R.string.book_most_en
+                            ArchiveLanguage.All -> R.string.book_most_all
+                        }), Modifier.weight(1f), fontSize = 17.sp, fontWeight = FontWeight.Bold)
+                        Text(stringResource(R.string.book_all), Modifier.clickable { navController.searchBooks(language, genre) }
+                            .padding(4.dp), fontSize = 13.sp, color = colors.secondary)
+                    }
+                    if (catalog.books.isEmpty()) BookMessage(catalog.loading, catalog.error, catalog.retry)
+                    else LazyRow(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                        items(catalog.books, key = { it.id }) { book ->
+                            Column(Modifier.width(104.dp).clip(RoundedCornerShape(10.dp)).clickable { navController.openBook(book) }) {
+                                BookCover(book.title, book.author, book.coverUrl, width = 104.dp)
+                                Text(book.title, Modifier.padding(top = 8.dp), fontSize = 13.sp, fontWeight = FontWeight.Bold,
+                                    maxLines = 2, overflow = TextOverflow.Ellipsis)
+                                val byline = listOfNotNull(book.author.substringAfterLast(' ').takeIf(String::isNotBlank),
+                                    book.totalDurationMs.takeIf { it > 0 }?.let { podcastLength(it) }).joinToString(" · ")
+                                if (byline.isNotBlank()) Text(byline, color = colors.secondary, fontSize = 12.sp,
+                                    maxLines = 1, overflow = TextOverflow.Ellipsis)
+                            }
+                        }
+                    }
+                }
+                item {
+                    Spacer(Modifier.height(16.dp))
+                    RadioPill(stringResource(R.string.book_library)) { navController.navigate("audiobooks/library") }
+                }
+            }
         }
+        if (speedOpen) PodcastSpeedPicker(speed, { speedOpen = false }) { speed = it }
+        if (sleepOpen) SleepTimerSheet(endLabel = R.string.book_sleep_end, endStatus = R.string.book_sleep_status,
+            endAtChapter = true, onDismiss = { sleepOpen = false })
     }
-
-    fun retryCatalog() {
-        viewModelScope.launch { repository.refreshCatalog(force = true) }
-    }
-
-    suspend fun importFiles(uris: List<Uri>): Result<Audiobook> = repository.importLocalUris(uris)
 }
 
 @Composable
-fun AudiobooksHubScreen(
-    navController: NavController,
-    pureBlack: Boolean,
-    initialTab: Int? = null,
-    viewModel: AudiobooksHubViewModel = hiltViewModel(),
+private fun ContinueBook(
+    book: Audiobook, progress: AudiobookProgress, speed: Float,
+    open: () -> Unit, continueBook: () -> Unit, changeSpeed: () -> Unit, sleep: () -> Unit,
 ) {
-    androidx.compose.runtime.LaunchedEffect(initialTab) {
-        if (initialTab != null) {
-            viewModel.selectTab(initialTab.coerceIn(0, 1))
+    val colors = LocalRadioColors.current
+    val chapter = progress.chapterIn(book)
+    val listened = book.listenedMs(chapter, progress.positionMs)
+    RadioCard(Modifier.fillMaxWidth(), RoundedCornerShape(26.dp), artwork = book.coverUrl, title = book.title) {
+        Column(Modifier.padding(14.dp)) {
+            Text(stringResource(R.string.book_continue_heading), color = colors.secondary, fontSize = 12.sp, fontWeight = FontWeight.Bold)
+            Row(Modifier.fillMaxWidth().padding(top = 10.dp).clickable(onClick = open),
+                horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+                BookCover(book.title, book.author, book.coverUrl, width = 78.dp)
+                Column(Modifier.weight(1f)) {
+                    Text(book.title, fontSize = 16.sp, lineHeight = 20.sp, fontWeight = FontWeight.Bold,
+                        maxLines = 3, overflow = TextOverflow.Ellipsis)
+                    if (book.author.isNotBlank()) Text(book.author, color = colors.secondary, fontSize = 13.sp, maxLines = 1)
+                    book.chapters.getOrNull(chapter)?.let { part ->
+                        Text(stringResource(R.string.book_chapter_title, chapter + 1, book.chapters.size, part.title),
+                            Modifier.padding(top = 8.dp), color = colors.secondary, fontSize = 13.sp,
+                            maxLines = 2, overflow = TextOverflow.Ellipsis)
+                    }
+                    if (book.totalDurationMs > 0L) {
+                        PodcastBar(listened.toFloat() / book.totalDurationMs, Modifier.fillMaxWidth().padding(top = 8.dp))
+                        Text(stringResource(R.string.book_remaining, podcastLength(book.totalDurationMs - listened)),
+                            Modifier.padding(top = 4.dp), color = colors.secondary, fontSize = 12.sp)
+                    }
+                }
+            }
+            Row(Modifier.padding(top = 12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                RadioPill(stringResource(R.string.ab_continue_label), selected = true, icon = R.drawable.play, onClick = continueBook)
+                RadioPill(podcastRate(speed), onClick = changeSpeed)
+                RadioIconButton(R.drawable.sleep_timer, R.string.ab_sleep, onClick = sleep)
+            }
         }
     }
+}
+
+private data class BookCatalogState(
+    val books: List<Audiobook>, val count: Int?, val loading: Boolean, val error: Int,
+    val hasMore: Boolean, val retry: () -> Unit, val next: () -> Unit,
+)
+
+@Composable
+private fun rememberArchiveCatalog(
+    repository: AudiobookRepository, query: String, language: ArchiveLanguage, genre: ArchiveGenre?,
+    duration: ArchiveDuration = ArchiveDuration.Any, alphabetical: Boolean = false,
+): BookCatalogState {
     val context = LocalContext.current
-    val scope = rememberCoroutineScope()
-    val prefs by viewModel.prefs.collectAsState()
-    val userShelf by viewModel.userShelf.collectAsState()
-    val catalog by viewModel.librivoxCatalog.collectAsState()
-    val englishCatalog by viewModel.englishCatalog.collectAsState()
-    val isLoading by viewModel.isLoadingCatalog.collectAsState()
-    val catalogError by viewModel.catalogError.collectAsState()
-    val progressMap by viewModel.progressMap.collectAsState()
+    var books by remember(query, language, genre, duration, alphabetical) { mutableStateOf<List<Audiobook>>(emptyList()) }
+    var page by remember(query, language, genre, duration, alphabetical) { mutableIntStateOf(1) }
+    var requested by remember(query, language, genre, duration, alphabetical) { mutableIntStateOf(0) }
+    var count by remember(query, language, genre, duration, alphabetical) { mutableStateOf<Int?>(null) }
+    var loading by remember(query, language, genre, duration, alphabetical) { mutableStateOf(true) }
+    var error by remember(query, language, genre, duration, alphabetical) { mutableIntStateOf(0) }
+    var hasMore by remember(query, language, genre, duration, alphabetical) { mutableStateOf(false) }
 
-    val selectedTab = prefs.selectedTabIndex.coerceIn(0, 1)
-    var query by rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue()) }
-
-    val listState = rememberLazyListState()
-    val glassState = remember { GlassState() }
-    val collapse = rememberCollapseProgress(listState)
-    val bottomInset: Dp = LocalAppBarHeight.current
-
-    val importPicker = rememberLauncherForActivityResult(
-        contract = ActivityResultContracts.OpenMultipleDocuments(),
-    ) { uris ->
-        if (uris.isNotEmpty()) {
-            scope.launch {
-                val res = viewModel.importFiles(uris)
-                res.onSuccess { book ->
-                    Toast.makeText(context, context.getString(R.string.ab_import_success), Toast.LENGTH_SHORT).show()
-                    navController.navigate("audiobook/${book.id}")
-                }.onFailure {
-                    Toast.makeText(context, context.getString(R.string.ab_import_error), Toast.LENGTH_SHORT).show()
-                }
+    LaunchedEffect(repository, query, language, genre, duration, alphabetical, requested) {
+        loading = true
+        error = 0
+        if (query.isNotBlank() && page == 1) delay(300L)
+        // Runtime is optional in the search index. Look ahead a little so a filter can find matches on the next page.
+        val scans = if (duration == ArchiveDuration.Any) 1 else 3
+        for (attempt in 0 until scans) {
+            val reply = PodcastDirectory.available { repository.search(query, language, genre, alphabetical, page) }
+            val result = reply.getOrNull()
+            if (result == null) {
+                error = if (radioOffline(context)) R.string.book_offline else R.string.book_archive_error
+                break
             }
+            count = result.count
+            val matches = result.books.filter { duration.includes(it.totalDurationMs) }
+            books = (books + matches).distinctBy { it.id }
+            hasMore = page.toLong() * ArchiveRows < result.count && result.books.isNotEmpty()
+            page++
+            if (matches.isNotEmpty() || !hasMore) break
         }
+        loading = false
     }
+    return BookCatalogState(books, count, loading, error, hasMore, { requested++ }, { requested++ })
+}
 
-    val title = if (selectedTab == 0) stringResource(R.string.ab_tab_podcasts) else stringResource(R.string.ab_tab_audiobooks)
-    val placeholder = if (selectedTab == 0) stringResource(R.string.ab_search_podcasts) else stringResource(R.string.ab_search_audiobooks)
+@Composable
+internal fun AudiobookSearchScreen(navController: NavController, initialLanguage: String?, initialGenre: String?) {
+    val repository = audiobookRepository()
+    val launcher = bookLauncher(repository)
+    val bottom = LocalAppBarHeight.current
+    val locale = LocalConfiguration.current.locales[0]
+    var query by rememberSaveable { mutableStateOf("") }
+    var language by rememberSaveable {
+        mutableStateOf(ArchiveLanguage.entries.firstOrNull { it.name == initialLanguage } ?: ArchiveLanguage.Spanish)
+    }
+    var genre by rememberSaveable { mutableStateOf(ArchiveGenre.entries.firstOrNull { it.name == initialGenre }) }
+    var duration by rememberSaveable { mutableStateOf(ArchiveDuration.Any) }
+    var alphabetical by rememberSaveable { mutableStateOf(false) }
+    val catalog = rememberArchiveCatalog(repository, query.trim(), language, genre, duration, alphabetical)
 
-    LibraryScaffold(
-        title = title,
-        subtitle = null,
-        searchPlaceholder = placeholder,
-        query = query,
-        onQueryChange = { newVal ->
-            query = newVal
-            if (selectedTab == 1) viewModel.onQueryChanged(newVal.text)
-        },
-        listState = listState,
-        glassState = glassState,
-        collapseProvider = { collapse.value },
-        pureBlack = pureBlack,
-        bottomInset = bottomInset,
-    ) {
-        item(key = "tab_chips") {
-            AudiobookTabChips(
-                selectedIndex = selectedTab,
-                onSelect = viewModel::selectTab,
-                modifier = Modifier.padding(horizontal = SearchHorizontalPadding, vertical = 10.dp),
-            )
-        }
-
-        if (selectedTab == 0) {
-            item(key = "podcasts_soon") {
-                Box(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = SearchHorizontalPadding, vertical = 56.dp),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                        Icon(
-                            painter = painterResource(R.drawable.ic_audiobooks_outline),
-                            contentDescription = null,
-                            tint = SearchColors.Secondary,
-                            modifier = Modifier.size(40.dp),
-                        )
-                        Spacer(Modifier.height(12.dp))
-                        Text(
-                            text = stringResource(R.string.ab_podcasts_coming_soon),
-                            color = SearchColors.Secondary,
-                            fontSize = 15.sp,
-                            fontWeight = FontWeight.Medium,
-                        )
-                    }
-                }
+    RadioBackdrop(station = null, modifier = Modifier.fillMaxSize()) {
+        val colors = LocalRadioColors.current
+        Column(Modifier.fillMaxSize().statusBarsPadding()) {
+            BookHeader(stringResource(R.string.book_search), navController) {
+                RadioIconButton(R.drawable.library_add_check, R.string.book_library) { navController.navigate("audiobooks/library") }
             }
-            return@LibraryScaffold
-        }
-
-        // Audiobooks tab (Screen 2)
-        val q = query.text.trim().lowercase()
-        val filteredShelf = if (q.isEmpty()) userShelf else userShelf.filter {
-            it.title.lowercase().contains(q) || it.author.lowercase().contains(q)
-        }
-        val continuePair = if (q.isEmpty()) {
-            progressMap.values.maxByOrNull { it.updatedAtMs }?.let { prog ->
-                val book = viewModel.repository.findBook(prog.bookId)
-                if (book != null) book to prog else null
-            }
-        } else null
-
-        if (continuePair != null) {
-            item(key = "continue_card") {
-                val (book, prog) = continuePair
-                val progFrac = viewModel.repository.progressFraction(book) ?: 0.05f
-                ContinueReadingCard(
-                    book = book,
-                    progress = prog,
-                    progressFraction = progFrac,
-                    onOpenDetail = { navController.navigate("audiobook/${book.id}") },
-                    onContinue = { navController.navigate("audiobook_reader/${book.id}") },
-                    modifier = Modifier.padding(horizontal = SearchHorizontalPadding, vertical = 6.dp),
-                )
-            }
-        }
-
-        item(key = "shelf_header") {
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(start = SearchHorizontalPadding, end = SearchHorizontalPadding, top = 16.dp, bottom = 8.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Text(
-                    text = stringResource(R.string.ab_your_shelf),
-                    color = SearchColors.Primary,
-                    fontSize = 17.sp,
-                    fontWeight = FontWeight.Bold,
-                    modifier = Modifier.weight(1f),
-                )
-                Row(
-                    modifier = Modifier
-                        .clip(RoundedCornerShape(16.dp))
-                        .background(AppThemeState.palette.row)
-                        .clickable {
-                            importPicker.launch(
-                                arrayOf(
-                                    "application/epub+zip",
-                                    "audio/*",
-                                    "application/octet-stream",
-                                )
-                            )
+            LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 16.dp, bottom = bottom + 16.dp)) {
+                item {
+                    PodcastSearchField(query, { query = it }, stringResource(R.string.book_query))
+                    Spacer(Modifier.height(14.dp))
+                    LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        item {
+                            BookChoice(bookLanguageLabel(language), ArchiveLanguage.entries.map { bookLanguageLabel(it) }, language.ordinal) {
+                                language = ArchiveLanguage.entries[it]
+                            }
                         }
-                        .padding(horizontal = 12.dp, vertical = 6.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Icon(
-                        painter = painterResource(R.drawable.add),
-                        contentDescription = null,
-                        tint = SearchColors.Primary,
-                        modifier = Modifier.size(16.dp),
-                    )
-                    Spacer(Modifier.width(4.dp))
-                    Text(
-                        text = stringResource(R.string.ab_add_from_files),
-                        color = SearchColors.Primary,
-                        fontSize = 12.sp,
-                        fontWeight = FontWeight.SemiBold,
-                    )
-                }
-            }
-        }
-
-        item(key = "shelf_row") {
-            if (filteredShelf.isEmpty()) {
-                Box(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = SearchHorizontalPadding, vertical = 12.dp)
-                        .clip(RoundedCornerShape(14.dp))
-                        .background(Color(0xFF121214))
-                        .clickable {
-                            importPicker.launch(arrayOf("application/epub+zip", "audio/*", "application/octet-stream"))
+                        item {
+                            val names = listOf(R.string.book_any_duration, R.string.book_short, R.string.book_medium, R.string.book_long)
+                                .map { stringResource(it) }
+                            BookChoice(names[duration.ordinal], names, if (duration == ArchiveDuration.Any) -1 else duration.ordinal) {
+                                duration = ArchiveDuration.entries[it]
+                            }
                         }
-                        .padding(16.dp),
-                ) {
-                    Text(
-                        text = stringResource(R.string.ab_shelf_empty),
-                        color = SearchColors.Secondary,
-                        fontSize = 13.sp,
-                    )
-                }
-            } else {
-                LazyRow(
-                    contentPadding = PaddingValues(horizontal = SearchHorizontalPadding),
-                    horizontalArrangement = Arrangement.spacedBy(14.dp),
-                    verticalAlignment = Alignment.Bottom,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .drawBehind {
-                            // Subtle shelf line beneath covers (from oir-hacer.py)
-                            val y = size.height - 6.dp.toPx()
-                            drawLine(
-                                color = Color(0xFF1A1A1D),
-                                start = Offset(0f, y),
-                                end = Offset(size.width, y),
-                                strokeWidth = 2.dp.toPx(),
-                            )
-                        }
-                        .padding(top = 4.dp, bottom = 12.dp),
-                ) {
-                    items(filteredShelf, key = { it.id }) { book ->
-                        val frac = viewModel.repository.progressFraction(book)
-                        BookCover(
-                            title = book.title,
-                            author = book.author,
-                            coverUrl = book.coverUrl,
-                            width = 74.dp,
-                            progress = frac,
-                            modifier = Modifier.clickable { navController.navigate("audiobook/${book.id}") },
-                        )
-                    }
-                }
-            }
-        }
-
-        item(key = "librivox_header") {
-            Text(
-                text = stringResource(R.string.ab_free_librivox),
-                color = SearchColors.Primary,
-                fontSize = 17.sp,
-                fontWeight = FontWeight.Bold,
-                modifier = Modifier.padding(
-                    start = SearchHorizontalPadding,
-                    end = SearchHorizontalPadding,
-                    top = 14.dp,
-                    bottom = 8.dp,
-                ),
-            )
-        }
-
-        item(key = "librivox_row") {
-            when {
-                isLoading && catalog.isEmpty() -> {
-                    Box(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .height(120.dp),
-                        contentAlignment = Alignment.Center,
-                    ) {
-                        CircularProgressIndicator(modifier = Modifier.size(26.dp), strokeWidth = 2.5.dp)
-                    }
-                }
-                catalogError != null && catalog.isEmpty() -> {
-                    Column(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(horizontal = SearchHorizontalPadding, vertical = 14.dp),
-                        horizontalAlignment = Alignment.CenterHorizontally,
-                    ) {
-                        Text(
-                            text = stringResource(R.string.ab_offline_empty),
-                            color = SearchColors.Secondary,
-                            fontSize = 13.sp,
-                        )
-                        TextButton(onClick = viewModel::retryCatalog) {
-                            Text(text = stringResource(R.string.ab_retry))
+                        item {
+                            val names = listOf(stringResource(R.string.book_popular), stringResource(R.string.book_alphabetical))
+                            BookChoice(names[if (alphabetical) 1 else 0], names, if (alphabetical) 1 else -1) {
+                                alphabetical = it == 1
+                            }
                         }
                     }
-                }
-                else -> {
-                    LazyRow(
-                        contentPadding = PaddingValues(horizontal = SearchHorizontalPadding),
-                        horizontalArrangement = Arrangement.spacedBy(14.dp),
-                        modifier = Modifier.fillMaxWidth(),
-                    ) {
-                        items(catalog, key = { it.id }) { book ->
-                            BookCover(
-                                title = book.title,
-                                author = book.author,
-                                coverUrl = book.coverUrl,
-                                width = 74.dp,
-                                modifier = Modifier.clickable { navController.navigate("audiobook/${book.id}") },
-                            )
-                        }
+                    if (genre != null) {
+                        Spacer(Modifier.height(6.dp))
+                        BookGenres(genre) { genre = it.takeUnless { it == genre } }
                     }
+                    Spacer(Modifier.height(8.dp))
                 }
-            }
-        }
-        if (q.isEmpty() && englishCatalog.isNotEmpty() && java.util.Locale.getDefault().language != "en") {
-            item(key = "english_header") {
-                Text(
-                    text = stringResource(R.string.ab_in_english),
-                    color = SearchColors.Primary,
-                    fontSize = 17.sp,
-                    fontWeight = FontWeight.Bold,
-                    modifier = Modifier.padding(
-                        start = SearchHorizontalPadding,
-                        end = SearchHorizontalPadding,
-                        top = 18.dp,
-                        bottom = 8.dp,
-                    ),
-                )
-            }
-            item(key = "english_row") {
-                LazyRow(
-                    contentPadding = PaddingValues(horizontal = SearchHorizontalPadding),
-                    horizontalArrangement = Arrangement.spacedBy(14.dp),
-                    modifier = Modifier.fillMaxWidth(),
-                ) {
-                    items(englishCatalog, key = { it.id }) { book ->
-                        BookCover(
-                            title = book.title,
-                            author = book.author,
-                            coverUrl = book.coverUrl,
-                            width = 74.dp,
-                            modifier = Modifier.clickable { navController.navigate("audiobook/${book.id}") },
-                        )
-                    }
+                items(catalog.books, key = { it.id }) { book ->
+                    AudiobookRow(book, null, open = { navController.openBook(book) }, play = { launcher.play(book) })
+                }
+                if (catalog.books.isEmpty() || catalog.loading || catalog.error != 0) item {
+                    BookMessage(catalog.loading, catalog.error, catalog.retry)
+                }
+                if (!catalog.loading && catalog.error == 0 && catalog.hasMore) item {
+                    RadioPill(stringResource(R.string.book_more_results), onClick = catalog.next)
+                }
+                if (!catalog.loading) item {
+                    val label = if (query.isBlank() && language == ArchiveLanguage.All && genre == null &&
+                        duration == ArchiveDuration.Any && catalog.count != null && catalog.count > 0
+                    ) stringResource(R.string.book_archive_count, NumberFormat.getIntegerInstance(locale).format(catalog.count))
+                    else stringResource(R.string.book_archive_catalog)
+                    Text(label, modifier = Modifier.fillMaxWidth().padding(top = 12.dp), color = colors.secondary,
+                        fontSize = 12.sp, textAlign = TextAlign.Center)
                 }
             }
         }
     }
 }
 
-@Composable
-private fun AudiobookTabChips(
-    selectedIndex: Int,
-    onSelect: (Int) -> Unit,
-    modifier: Modifier = Modifier,
-) {
-    val track = AppThemeState.palette.field
-    val chip = AppThemeState.palette.row
-    val chipSelected = AppThemeState.palette.rowSelected
-    val labels = listOf(
-        stringResource(R.string.ab_tab_podcasts),
-        stringResource(R.string.ab_tab_audiobooks),
-    )
-
-    Row(
-        modifier = modifier
-            .clip(RoundedCornerShape(percent = 50))
-            .background(track)
-            .padding(3.dp),
-        horizontalArrangement = Arrangement.spacedBy(4.dp),
-    ) {
-        labels.forEachIndexed { idx, label ->
-            val selected = idx == selectedIndex
-            val bg by animateColorAsState(
-                targetValue = if (selected) chipSelected else chip,
-                animationSpec = tween(220),
-                label = "abTabChip",
-            )
-            Box(
-                contentAlignment = Alignment.Center,
-                modifier = Modifier
-                    .clip(RoundedCornerShape(percent = 50))
-                    .background(bg)
-                    .clickable(
-                        role = Role.Tab,
-                        interactionSource = remember { MutableInteractionSource() },
-                        indication = RemoteFocus,
-                        onClick = { onSelect(idx) },
-                    )
-                    .heightIn(min = 28.dp)
-                    .padding(horizontal = 14.dp, vertical = 5.dp),
-            ) {
-                Text(
-                    text = label,
-                    color = if (selected) SearchColors.Primary else SearchColors.Primary.copy(alpha = 0.72f),
-                    fontSize = 13.sp,
-                    fontWeight = FontWeight.SemiBold,
-                )
-            }
-        }
-    }
+private enum class ShelfFilter(val label: Int) {
+    InProgress(R.string.book_in_progress), Finished(R.string.book_finished),
+    Downloads(R.string.book_downloaded), Favorites(R.string.book_favorites),
 }
 
 @Composable
-private fun ContinueReadingCard(
-    book: Audiobook,
-    progress: AudiobookProgress,
-    progressFraction: Float,
-    onOpenDetail: () -> Unit,
-    onContinue: () -> Unit,
-    modifier: Modifier = Modifier,
-) {
-    val remainingMs = remember(book, progress) {
-        val totalMs = book.totalDurationMs.takeIf { it > 0L } ?: book.chapters.sumOf { it.durationMs }
-        val elapsed = book.chapters.take(progress.chapterIndex).sumOf { it.durationMs } + progress.positionMs
-        (totalMs - elapsed).coerceAtLeast(0L)
-    }
-    val remainingText = formatRemainingShort(remainingMs)
-
-    Row(
-        modifier = modifier
-            .fillMaxWidth()
-            .clip(RoundedCornerShape(18.dp))
-            .background(Color(0xFF121214))
-            .clickable(onClick = onOpenDetail)
-            .padding(14.dp),
-        horizontalArrangement = Arrangement.spacedBy(16.dp),
-        verticalAlignment = Alignment.Bottom,
-    ) {
-        BookCover(
-            title = book.title,
-            author = book.author,
-            coverUrl = book.coverUrl,
-            width = 104.dp,
-            progress = progressFraction,
+internal fun AudiobookLibraryScreen(navController: NavController) {
+    val repository = audiobookRepository()
+    val shelf by repository.userShelf.collectAsState()
+    val progress by repository.progressMap.collectAsState()
+    val favorites by repository.favorites.collectAsState()
+    val downloads = rememberBookDownloads()
+    val bottom = LocalAppBarHeight.current
+    var filter by rememberSaveable { mutableStateOf(ShelfFilter.InProgress) }
+    var loading by remember { mutableStateOf(true) }
+    LaunchedEffect(repository) { repository.load(); loading = false }
+    val stableShelf = shelf.sortedByDescending { progress[it.id]?.updatedAtMs ?: 0L }
+    val sections = remember(stableShelf, progress, favorites, downloads) {
+        mapOf(
+            ShelfFilter.InProgress to stableShelf.filter { progress[it.id]?.finished == false },
+            ShelfFilter.Finished to stableShelf.filter { progress[it.id]?.finished == true },
+            ShelfFilter.Downloads to stableShelf.filter { downloads.count(it) > 0 || downloads.pending(it.id) },
+            ShelfFilter.Favorites to stableShelf.filter { it.id in favorites },
         )
-        Column(modifier = Modifier.weight(1f)) {
-            Text(
-                text = stringResource(R.string.ab_continue_label),
-                color = Color(0xFF9A9AA0),
-                fontSize = 12.5.sp,
-            )
-            Spacer(Modifier.height(2.dp))
-            Text(
-                text = book.title,
-                color = Color.White,
-                fontSize = 19.sp,
-                fontWeight = FontWeight.Bold,
-                lineHeight = 22.sp,
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis,
-            )
-            Spacer(Modifier.height(4.dp))
-            Text(
-                text = stringResource(
-                    R.string.ab_chapter_of,
-                    progress.chapterIndex + 1,
-                    book.chapters.size.coerceAtLeast(1),
-                    remainingText,
-                ),
-                color = Color(0xFF9A9AA0),
-                fontSize = 13.sp,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-            )
-            Spacer(Modifier.height(12.dp))
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(40.dp)
-                    .clip(RoundedCornerShape(20.dp))
-                    .background(Color.White)
-                    .clickable(onClick = onContinue),
-                horizontalArrangement = Arrangement.Center,
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Icon(
-                    painter = painterResource(R.drawable.play),
-                    contentDescription = null,
-                    tint = Color.Black,
-                    modifier = Modifier.size(18.dp),
-                )
-                Spacer(Modifier.width(6.dp))
-                Text(
-                    text = stringResource(R.string.ab_continue_reading),
-                    color = Color.Black,
-                    fontSize = 14.sp,
-                    fontWeight = FontWeight.Bold,
-                )
+    }
+    val books = sections.getValue(filter)
+    RadioBackdrop(station = null, modifier = Modifier.fillMaxSize()) {
+        Column(Modifier.fillMaxSize().statusBarsPadding()) {
+            BookHeader(stringResource(R.string.book_library), navController) {
+                RadioIconButton(R.drawable.search_outline, R.string.book_search) { navController.searchBooks(ArchiveLanguage.Spanish) }
+            }
+            LazyRow(Modifier.padding(top = 16.dp), contentPadding = PaddingValues(horizontal = 20.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                items(ShelfFilter.entries) { option ->
+                    RadioPill(stringResource(option.label, sections.getValue(option).size), selected = filter == option) { filter = option }
+                }
+            }
+            LazyColumn(Modifier.fillMaxSize(),
+                contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 14.dp, bottom = bottom + 18.dp)) {
+                if (books.isEmpty()) item {
+                    com.mochyy.mochymusic.podcast.PodcastState(if (loading) R.string.book_loading else R.string.book_empty_library)
+                }
+                items(books, key = { it.id }) { book ->
+                    RadioCard(Modifier.fillMaxWidth(), RoundedCornerShape(12.dp)) {
+                        Box(Modifier.padding(horizontal = 12.dp)) {
+                            AudiobookRow(book, progress[book.id], open = { navController.openBook(book) })
+                        }
+                    }
+                }
             }
         }
-    }
-}
-
-@Composable
-fun formatRemainingShort(ms: Long): String {
-    val totalMinutes = (ms / 60_000L).coerceAtLeast(1L)
-    val hours = (totalMinutes / 60L).toInt()
-    return if (hours >= 1) {
-        stringResource(R.string.ab_hours_fmt, hours)
-    } else {
-        stringResource(R.string.ab_minutes_fmt, totalMinutes.toInt())
     }
 }

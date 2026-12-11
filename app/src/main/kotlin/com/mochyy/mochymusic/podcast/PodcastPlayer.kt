@@ -303,7 +303,7 @@ private fun PodcastSkipButton(forward: Boolean, action: () -> Unit) {
 }
 
 @Composable
-private fun PodcastTimeline(
+internal fun PodcastTimeline(
     position: Long,
     duration: Long,
     chapters: List<PodcastChapter>,
@@ -362,6 +362,36 @@ private fun BoxScope.PodcastChapterSheet(
     close: () -> Unit,
     seek: (Long) -> Unit,
 ) {
+    SpokenChapterPanel(glass, close) {
+        Row(Modifier.fillMaxWidth().padding(vertical = 14.dp), verticalAlignment = Alignment.CenterVertically) {
+            Text(stringResource(R.string.podcast_chapters), Modifier.weight(1f), fontSize = 18.sp, color = Color.White,
+                fontWeight = FontWeight.Bold)
+            Text(stringResource(R.string.podcast_chapter_summary, chapters.size, podcastLength(duration)),
+                fontSize = 12.sp, color = Color.White.copy(alpha = 0.70f))
+            RadioIconButton(R.drawable.close, R.string.podcast_close, tint = Color.White, onClick = close)
+        }
+        LazyColumn(Modifier.fillMaxSize()) {
+            itemsIndexed(chapters, key = { _, chapter -> chapter.timeMs }) { index, chapter ->
+                val text = Color.White.copy(alpha = if (index < current) 0.52f else 1f)
+                Row(Modifier.fillMaxWidth().heightIn(min = 66.dp).clip(RoundedCornerShape(18.dp))
+                    .background(if (index == current) Color.White.copy(alpha = 0.14f) else Color.Transparent)
+                    .clickable { seek(chapter.timeMs); close() }.padding(horizontal = 10.dp),
+                    verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    val title = chapter.title.ifBlank { stringResource(R.string.podcast_chapter_untitled, index + 1) }
+                    PodcastArtwork(chapter.image ?: episode.image, title, Modifier.size(46.dp), 10.dp)
+                    Column(Modifier.weight(1f)) {
+                        Text(title, color = text, fontSize = 15.sp, fontWeight = FontWeight.Bold, maxLines = 2)
+                        Text(podcastClock(chapter.timeMs), color = text.copy(alpha = 0.60f), fontSize = 13.sp)
+                    }
+                    if (index <= current) Text(if (index == current) "▮▮" else "✓", color = PodcastPink, fontWeight = FontWeight.Bold)
+                }
+            }
+        }
+    }
+}
+
+@Composable
+internal fun BoxScope.SpokenChapterPanel(glass: GlassState, close: () -> Unit, content: @Composable ColumnScope.() -> Unit) {
     Box(Modifier.matchParentSize().background(Color.Black.copy(alpha = 0.42f)).clickable(onClick = close))
     val shape = RoundedCornerShape(topStart = 30.dp, topEnd = 30.dp)
     Box(Modifier.align(Alignment.BottomCenter).fillMaxWidth().fillMaxHeight(0.69f).clip(shape)) {
@@ -370,30 +400,7 @@ private fun BoxScope.PodcastChapterSheet(
         Column(Modifier.fillMaxSize().navigationBarsPadding().padding(horizontal = 16.dp)) {
             Box(Modifier.align(Alignment.CenterHorizontally).padding(top = 12.dp).size(40.dp, 5.dp)
                 .background(Color.White.copy(alpha = 0.30f), CircleShape))
-            Row(Modifier.fillMaxWidth().padding(vertical = 14.dp), verticalAlignment = Alignment.CenterVertically) {
-                Text(stringResource(R.string.podcast_chapters), Modifier.weight(1f), fontSize = 18.sp, color = Color.White,
-                    fontWeight = FontWeight.Bold)
-                Text(stringResource(R.string.podcast_chapter_summary, chapters.size, podcastLength(duration)),
-                    fontSize = 12.sp, color = Color.White.copy(alpha = 0.70f))
-                RadioIconButton(R.drawable.close, R.string.podcast_close, tint = Color.White, onClick = close)
-            }
-            LazyColumn(Modifier.fillMaxSize()) {
-                itemsIndexed(chapters, key = { _, chapter -> chapter.timeMs }) { index, chapter ->
-                    val text = Color.White.copy(alpha = if (index < current) 0.52f else 1f)
-                    Row(Modifier.fillMaxWidth().heightIn(min = 66.dp).clip(RoundedCornerShape(18.dp))
-                        .background(if (index == current) Color.White.copy(alpha = 0.14f) else Color.Transparent)
-                        .clickable { seek(chapter.timeMs); close() }.padding(horizontal = 10.dp),
-                        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                        val title = chapter.title.ifBlank { stringResource(R.string.podcast_chapter_untitled, index + 1) }
-                        PodcastArtwork(chapter.image ?: episode.image, title, Modifier.size(46.dp), 10.dp)
-                        Column(Modifier.weight(1f)) {
-                            Text(title, color = text, fontSize = 15.sp, fontWeight = FontWeight.Bold, maxLines = 2)
-                            Text(podcastClock(chapter.timeMs), color = text.copy(alpha = 0.60f), fontSize = 13.sp)
-                        }
-                        if (index <= current) Text(if (index == current) "▮▮" else "✓", color = PodcastPink, fontWeight = FontWeight.Bold)
-                    }
-                }
-            }
+            content()
         }
     }
 }

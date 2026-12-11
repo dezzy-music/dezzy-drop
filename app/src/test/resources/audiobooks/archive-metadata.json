@@ -1,0 +1,23 @@
+{
+  "metadata": {
+    "identifier": "fixture_audio",
+    "mediatype": "audio",
+    "collection": ["librivoxaudio", "audio_bookspoetry"],
+    "title": "Un libro de ejemplo",
+    "creator": ["Alicia Torres", "Rafael Ríos"],
+    "language": ["spa"],
+    "description": "<p>Un ejemplo &amp; tres capítulos.</p>"
+  },
+  "files": [
+    { "name": "book10.mp3", "format": "VBR MP3", "title": "Capítulo diez", "length": "00:03:01.250" },
+    { "name": "vol/book2_source.flac", "format": "FLAC" },
+    { "name": "vol/book2_vbr.mp3", "format": "VBR MP3", "original": "vol/book2_source.flac", "length": "120.5" },
+    { "name": "vol/book2_64kb.mp3", "format": "64Kbps MP3", "original": "vol/book2_vbr.mp3", "title": "Capítulo dos", "length": "120.5" },
+    { "name": "book1.ogg", "format": "Ogg Vorbis", "title": "Capítulo uno", "length": "60" },
+    { "name": "book1.mp3", "format": "MP3", "length": "60" },
+    { "name": "book10.ogg", "format": "Ogg Vorbis", "original": "book10.mp3", "length": "181.25" },
+    { "name": "book.pdf", "format": "Text PDF" },
+    { "name": "secret.mp3", "format": "VBR MP3", "private": "true" }
+  ],
+  "reviews": [{ "stars": "4" }, { "stars": "5" }]
+}

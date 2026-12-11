@@ -1,417 +1,234 @@
 package com.mochyy.mochymusic.audiobook
 
 import android.content.Context
-import android.media.MediaMetadataRetriever
-import android.net.Uri
-import android.provider.OpenableColumns
+import android.util.AtomicFile
+import com.mochyy.mochymusic.podcast.podcastId
 import dagger.hilt.android.qualifiers.ApplicationContext
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.async
 import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
-import kotlinx.serialization.Serializable
-import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
+import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
+import timber.log.Timber
 import java.io.File
-import java.util.Locale
 import java.util.UUID
 import javax.inject.Inject
 import javax.inject.Singleton
 
-@Serializable
-private data class CatalogCacheEntry(
-    val fetchedAtMs: Long,
-    val books: List<Audiobook>,
-)
-
 @Singleton
 class AudiobookRepository @Inject constructor(
     @ApplicationContext private val context: Context,
-    private val client: LibriVoxAndGutenbergClient,
+    private val archive: InternetArchiveAudiobooks,
 ) {
-    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
-    private val json = Json {
-        ignoreUnknownKeys = true
-        prettyPrint = false
-        encodeDefaults = true
+    private val disk = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+    private val mutex = Mutex()
+    private val json = Json { ignoreUnknownKeys = true }
+    private val root = File(context.filesDir, "audiobooks")
+    private val libraryFile = AtomicFile(File(root, "library.json"))
+    private val progressFile = AtomicFile(File(root, "progress.json"))
+    private val favoritesFile = AtomicFile(File(root, "favorites.json"))
+    private val bookmarksFile = AtomicFile(File(root, "bookmarks.json"))
+
+    private val shelfState = MutableStateFlow<List<Audiobook>>(emptyList())
+    private val progressState = MutableStateFlow<Map<String, AudiobookProgress>>(emptyMap())
+    private val favoritesState = MutableStateFlow<Set<String>>(emptySet())
+    private val bookmarkState = MutableStateFlow<List<AudiobookBookmark>>(emptyList())
+    private val details = MutableStateFlow<Map<String, Audiobook>>(emptyMap())
+
+    val userShelf = shelfState.asStateFlow()
+    val progressMap = progressState.asStateFlow()
+    internal val favorites = favoritesState.asStateFlow()
+    internal val bookmarks = bookmarkState.asStateFlow()
+
+    private val ready = disk.async {
+        val saved = read<List<Audiobook>>(libraryFile).orEmpty()
+        val progress = read<Map<String, AudiobookProgress>>(progressFile).orEmpty()
+        val recovered = progress.keys.filter { id ->
+            id.startsWith("ia_") && validArchiveId(id.removePrefix("ia_")) && saved.none { it.id == id }
+        }.map { id ->
+            Audiobook(id, id.removePrefix("ia_"), "", archiveId = id.removePrefix("ia_"),
+                source = AudiobookSource.INTERNET_ARCHIVE)
+        }
+        shelfState.value = saved + recovered
+        progressState.value = progress
+        favoritesState.value = read<Set<String>>(favoritesFile) ?: saved.mapTo(mutableSetOf()) { it.id }
+        bookmarkState.value = read<List<AudiobookBookmark>>(bookmarksFile).orEmpty()
     }
 
-    private val cacheTtlMs = 24L * 60L * 60L * 1000L
+    internal suspend fun load() { ready.await() }
 
-    private val rootDir: File by lazy { File(context.filesDir, "audiobooks").apply { mkdirs() } }
-    private val libraryFile: File by lazy { File(rootDir, "library.json") }
-    private val progressFile: File by lazy { File(rootDir, "progress.json") }
-    private val prefsFile: File by lazy { File(rootDir, "prefs.json") }
+    internal fun knownBook(id: String): Audiobook? {
+        val saved = shelfState.value
+        return saved.firstOrNull { it.id == id }
+            ?: saved.firstOrNull { it.archiveIdentifier?.let { archiveId -> "ia_$archiveId" } == id }
+            ?: details.value[id]
+    }
 
-    private val _userShelf = MutableStateFlow<List<Audiobook>>(emptyList())
-    val userShelf: StateFlow<List<Audiobook>> = _userShelf.asStateFlow()
+    internal suspend fun search(
+        text: String, language: ArchiveLanguage, genre: ArchiveGenre?, alphabetical: Boolean, page: Int,
+    ): ArchivePage = archive.search(text, language, genre, alphabetical, page)
 
-    private val _librivoxCatalog = MutableStateFlow<List<Audiobook>>(emptyList())
-    val librivoxCatalog: StateFlow<List<Audiobook>> = _librivoxCatalog.asStateFlow()
-
-    private val _englishCatalog = MutableStateFlow<List<Audiobook>>(emptyList())
-    val englishCatalog: StateFlow<List<Audiobook>> = _englishCatalog.asStateFlow()
-
-    private val _isLoadingCatalog = MutableStateFlow(false)
-    val isLoadingCatalog: StateFlow<Boolean> = _isLoadingCatalog.asStateFlow()
-
-    private val _catalogError = MutableStateFlow<String?>(null)
-    val catalogError: StateFlow<String?> = _catalogError.asStateFlow()
-
-    private val _progressMap = MutableStateFlow<Map<String, AudiobookProgress>>(emptyMap())
-    val progressMap: StateFlow<Map<String, AudiobookProgress>> = _progressMap.asStateFlow()
-
-    private val _prefs = MutableStateFlow(AudiobookPrefs())
-    val prefs: StateFlow<AudiobookPrefs> = _prefs.asStateFlow()
-
-    private val _sleepTimer = MutableStateFlow<SleepTimerMode?>(null)
-    val sleepTimer: StateFlow<SleepTimerMode?> = _sleepTimer.asStateFlow()
-
-    init {
-        scope.launch {
-            loadFromDisk()
-            refreshCatalog()
+    internal suspend fun openBook(id: String): Audiobook {
+        load()
+        val old = knownBook(id)
+        val identifier = old?.archiveIdentifier ?: id.removePrefix("ia_")
+            .takeIf { old == null && id.startsWith("ia_") && validArchiveId(it) }
+        if (identifier == null) return old ?: error("Unknown audiobook")
+        return try {
+            val fresh = archive.book(identifier)
+            if (fresh.chapters.isEmpty() && old != null && old.chapters.isNotEmpty()) return old
+            val combined = if (old != null) mergeArchiveAudiobook(old, fresh, progressState.value[old.id]) else fresh
+            details.update { existing -> (existing + (id to combined) + (combined.id to combined)).entries
+                .takeLastEntries(64) }
+            if (old != null && shelfState.value.any { it.id == old.id } && old != combined) keepBook(combined)
+            combined
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            if (old?.chapters?.isNotEmpty() == true) old else throw e
         }
     }
 
-    private fun loadFromDisk() {
-        runCatching {
-            if (libraryFile.exists()) {
-                _userShelf.value = json.decodeFromString<List<Audiobook>>(libraryFile.readText())
+    internal suspend fun keepBook(book: Audiobook) {
+        load()
+        withContext(Dispatchers.IO) {
+            mutex.withLock {
+                val previous = shelfState.value
+                val next = if (previous.any { it.id == book.id }) previous.map { if (it.id == book.id) book else it }
+                    else listOf(book) + previous
+                if (next != previous) {
+                    // Freeze favorites inherited from the old shelf before adding a book via playback or a download.
+                    if (!favoritesFile.baseFile.exists()) write(favoritesFile, favoritesState.value)
+                    write(libraryFile, next)
+                    shelfState.value = next
+                }
             }
         }
-        runCatching {
-            if (progressFile.exists()) {
-                _progressMap.value = json.decodeFromString<Map<String, AudiobookProgress>>(progressFile.readText())
+    }
+
+    internal suspend fun toggleFavorite(book: Audiobook) {
+        keepBook(book)
+        withContext(Dispatchers.IO) {
+            mutex.withLock {
+                val previous = favoritesState.value
+                val next = if (book.id in previous) previous - book.id else previous + book.id
+                write(favoritesFile, next)
+                favoritesState.value = next
             }
         }
-        runCatching {
-            if (prefsFile.exists()) {
-                _prefs.value = json.decodeFromString<AudiobookPrefs>(prefsFile.readText())
-            }
-        }
-        val lang = Locale.getDefault().language
-        loadCatalogCache(lang)?.let { _librivoxCatalog.value = it.books }
-        if (lang != "en") {
-            loadCatalogCache("en")?.let { _englishCatalog.value = it.books }
-        }
-    }
-
-    private fun catalogCacheFile(lang: String): File = File(rootDir, "catalog_cache_${lang.lowercase()}.json")
-
-    private fun loadCatalogCache(lang: String): CatalogCacheEntry? = runCatching {
-        val f = catalogCacheFile(lang)
-        if (!f.exists()) return null
-        json.decodeFromString<CatalogCacheEntry>(f.readText())
-    }.getOrNull()
-
-    private fun saveCatalogCache(lang: String, books: List<Audiobook>) {
-        runCatching {
-            val entry = CatalogCacheEntry(fetchedAtMs = System.currentTimeMillis(), books = books)
-            catalogCacheFile(lang).writeText(json.encodeToString(entry))
-        }
-    }
-
-    private fun persistShelf() {
-        runCatching { libraryFile.writeText(json.encodeToString(_userShelf.value)) }
-    }
-
-    private fun persistProgress() {
-        runCatching { progressFile.writeText(json.encodeToString(_progressMap.value)) }
-    }
-
-    private fun persistPrefs() {
-        runCatching { prefsFile.writeText(json.encodeToString(_prefs.value)) }
-    }
-
-    fun setSelectedTab(index: Int) {
-        _prefs.update { it.copy(selectedTabIndex = index) }
-        scope.launch { persistPrefs() }
-    }
-
-    fun setReadingLightMode(mode: ReadingLightMode) {
-        _prefs.update { it.copy(readingLightMode = mode) }
-        scope.launch { persistPrefs() }
-    }
-
-    fun setSleepTimer(mode: SleepTimerMode?) {
-        _sleepTimer.value = mode
-    }
-
-    suspend fun refreshCatalog(query: String? = null, force: Boolean = false) {
-        val lang = Locale.getDefault().language
-        val now = System.currentTimeMillis()
-        if (query.isNullOrBlank() && !force) {
-            val cachedMain = loadCatalogCache(lang)
-            val mainFresh = cachedMain != null && (now - cachedMain.fetchedAtMs) < cacheTtlMs && cachedMain.books.isNotEmpty()
-            val cachedEn = if (lang != "en") loadCatalogCache("en") else null
-            val enFresh = lang == "en" || (cachedEn != null && (now - cachedEn.fetchedAtMs) < cacheTtlMs && cachedEn.books.isNotEmpty())
-            if (mainFresh && enFresh) {
-                _librivoxCatalog.value = cachedMain!!.books
-                if (cachedEn != null) _englishCatalog.value = cachedEn.books
-                return
-            }
-        }
-
-        _isLoadingCatalog.value = true
-        _catalogError.value = null
-        val res = client.fetchCatalog(query = query, languageCode = lang)
-        res.onSuccess { books ->
-            _librivoxCatalog.value = books
-            if (query.isNullOrBlank() && books.isNotEmpty()) {
-                saveCatalogCache(lang, books)
-            }
-        }.onFailure { err ->
-            if (_librivoxCatalog.value.isEmpty()) {
-                _catalogError.value = err.message ?: "Network error"
-            }
-        }
-
-        if (query.isNullOrBlank() && lang != "en") {
-            client.fetchCatalog(query = null, languageCode = "en").onSuccess { enBooks ->
-                _englishCatalog.value = enBooks
-                if (enBooks.isNotEmpty()) saveCatalogCache("en", enBooks)
-            }
-        }
-        _isLoadingCatalog.value = false
-    }
-
-    fun findBook(bookId: String): Audiobook? {
-        return _userShelf.value.firstOrNull { it.id == bookId }
-            ?: _librivoxCatalog.value.firstOrNull { it.id == bookId }
-            ?: _englishCatalog.value.firstOrNull { it.id == bookId }
-    }
-
-    fun addToShelf(book: Audiobook) {
-        _userShelf.update { list ->
-            val existing = list.indexOfFirst { it.id == book.id }
-            if (existing >= 0) {
-                list.toMutableList().apply { set(existing, book) }
-            } else {
-                listOf(book) + list
-            }
-        }
-        scope.launch { persistShelf() }
-    }
-
-    /**
-     * Ensures a catalog book has its full chapter list from LibriVox/IA and, if available,
-     * attaches Project Gutenberg text (approximate sync).
-     */
-    suspend fun ensureBookDetailsAndText(bookId: String): Audiobook? {
-        val current = findBook(bookId) ?: return null
-        if (current.source != AudiobookSource.LIBRIVOX) return current
-
-        val detailed = if (current.chapters.isEmpty()) {
-            client.fetchBookDetails(current)
-        } else {
-            current
-        }
-        val enriched = if (detailed.syncType == SyncType.AUDIO_ONLY && detailed.chapters.isNotEmpty()) {
-            client.tryAttachGutenbergText(detailed)
-        } else {
-            detailed
-        }
-
-        if (_userShelf.value.any { it.id == bookId }) {
-            addToShelf(enriched)
-        } else {
-            _librivoxCatalog.update { list -> list.map { if (it.id == bookId) enriched else it } }
-            _englishCatalog.update { list -> list.map { if (it.id == bookId) enriched else it } }
-        }
-        return enriched
     }
 
     fun saveProgress(
-        bookId: String,
-        chapterIndex: Int,
-        positionMs: Long,
-        speed: Float? = null,
+        bookId: String, chapterIndex: Int, positionMs: Long, speed: Float? = null,
+        chapterId: String? = null, finished: Boolean = false,
     ) {
-        val prev = _progressMap.value[bookId]
-        val updated = (prev ?: AudiobookProgress(bookId = bookId)).copy(
-            chapterIndex = chapterIndex.coerceAtLeast(0),
-            positionMs = positionMs.coerceAtLeast(0L),
-            speed = speed ?: prev?.speed ?: 1.0f,
-            updatedAtMs = System.currentTimeMillis(),
-        )
-        _progressMap.update { it + (bookId to updated) }
-        scope.launch { persistProgress() }
-
-        if (_userShelf.value.none { it.id == bookId }) {
-            findBook(bookId)?.let { addToShelf(it) }
-        }
-    }
-
-    fun markApproxBannerShown(bookId: String) {
-        val prev = _progressMap.value[bookId] ?: AudiobookProgress(bookId = bookId)
-        if (prev.approxBannerShown) return
-        _progressMap.update { it + (bookId to prev.copy(approxBannerShown = true)) }
-        scope.launch { persistProgress() }
-    }
-
-    fun reanchorSentence(
-        bookId: String,
-        chapterIndex: Int,
-        sentenceIndex: Int,
-        positionMs: Long,
-    ) {
-        val book = findBook(bookId) ?: return
-        val chapter = book.chapters.getOrNull(chapterIndex) ?: return
-        if (book.syncType != SyncType.APPROXIMATE_GUTENBERG || chapter.sentences.isEmpty()) return
-
-        val raw = chapter.sentences.map { it.text to it.paragraphIndex }
-        val duration = chapter.durationMs.coerceAtLeast(positionMs + 10_000L)
-        val reanchored = AudiobookSyncEngine.distributeApproximateTimings(
-            rawSentences = raw,
-            chapterDurationMs = duration,
-            anchorSentenceIndex = sentenceIndex,
-            anchorPositionMs = positionMs,
-        )
-        val updatedChapters = book.chapters.toMutableList().apply {
-            set(chapterIndex, chapter.copy(sentences = reanchored))
-        }
-        val updatedBook = book.copy(chapters = updatedChapters)
-        addToShelf(updatedBook)
-
-        val prev = _progressMap.value[bookId] ?: AudiobookProgress(bookId = bookId)
-        _progressMap.update {
-            it + (bookId to prev.copy(
-                anchorSentenceIndex = sentenceIndex,
-                anchorPositionMs = positionMs,
-            ))
-        }
-        scope.launch { persistProgress() }
-    }
-
-    suspend fun importLocalUris(uris: List<Uri>): Result<Audiobook> = withContext(Dispatchers.IO) {
-        runCatching {
-            if (uris.isEmpty()) error("No files selected")
-            if (uris.size == 1) {
-                val uri = uris.first()
-                val fileName = queryFileName(uri) ?: "audiobook_${System.currentTimeMillis()}"
-                val ext = fileName.substringAfterLast('.', "").lowercase()
-                val bookId = "local_${UUID.randomUUID().toString().take(8)}"
-                val importDir = File(rootDir, "imported/$bookId").apply { mkdirs() }
-                val destFile = File(importDir, fileName)
-
-                context.contentResolver.openInputStream(uri)?.use { input ->
-                    destFile.outputStream().use { out -> input.copyTo(out) }
-                } ?: error("Cannot read selected file")
-
-                val book = if (ext == "epub") {
-                    val mediaDir = File(rootDir, "media/$bookId")
-                    EpubSmilParser.parseEpubFile(
-                        epubFile = destFile,
-                        bookId = bookId,
-                        bookMediaDir = mediaDir,
-                        fallbackTitle = fileName.substringBeforeLast('.'),
-                    )
-                } else {
-                    parseLocalAudioFiles(listOf(destFile), bookId, fileName.substringBeforeLast('.'))
-                }
-                addToShelf(book)
-                book
-            } else {
-                // Multiple audio files imported together as chapters
-                val bookId = "local_${UUID.randomUUID().toString().take(8)}"
-                val importDir = File(rootDir, "imported/$bookId").apply { mkdirs() }
-                val files = uris.mapIndexed { idx, uri ->
-                    val name = queryFileName(uri) ?: "chapter_${idx + 1}.mp3"
-                    val dest = File(importDir, "${idx.toString().padStart(3, '0')}_$name")
-                    context.contentResolver.openInputStream(uri)?.use { input ->
-                        dest.outputStream().use { out -> input.copyTo(out) }
-                    } ?: error("Cannot read $name")
-                    dest
-                }
-                val fallback = files.first().nameWithoutExtension.substringAfter('_')
-                val book = parseLocalAudioFiles(files, bookId, fallback)
-                addToShelf(book)
-                book
-            }
-        }
-    }
-
-    private fun parseLocalAudioFiles(files: List<File>, bookId: String, fallbackTitle: String): Audiobook {
-        var bookTitle = fallbackTitle
-        var bookAuthor = "Unknown"
-        var coverPath: String? = null
-        val chapters = mutableListOf<AudiobookChapter>()
-
-        files.forEachIndexed { idx, file ->
-            val retriever = MediaMetadataRetriever()
-            var chTitle = file.nameWithoutExtension
-            var durationMs = 0L
-
-            runCatching {
-                retriever.setDataSource(file.absolutePath)
-                val metaTitle = retriever.extractMetadata(MediaMetadataRetriever.METADATA_KEY_TITLE)?.takeIf { it.isNotBlank() }
-                val metaAlbum = retriever.extractMetadata(MediaMetadataRetriever.METADATA_KEY_ALBUM)?.takeIf { it.isNotBlank() }
-                val metaArtist = retriever.extractMetadata(MediaMetadataRetriever.METADATA_KEY_ARTIST)?.takeIf { it.isNotBlank() }
-                if (idx == 0) {
-                    bookTitle = metaAlbum ?: metaTitle ?: fallbackTitle
-                    if (metaArtist != null) bookAuthor = metaArtist
-                }
-                if (metaTitle != null) chTitle = metaTitle
-                retriever.extractMetadata(MediaMetadataRetriever.METADATA_KEY_DURATION)?.toLongOrNull()?.let {
-                    durationMs = it
-                }
-                if (coverPath == null) {
-                    retriever.embeddedPicture?.let { bytes ->
-                        val outCover = File(file.parentFile, "cover.jpg")
-                        outCover.writeBytes(bytes)
-                        coverPath = outCover.toURI().toString()
-                    }
-                }
-            }
-            runCatching { retriever.release() }
-
-            chapters.add(
-                AudiobookChapter(
-                    id = "${bookId}_ch_$idx",
-                    index = idx,
-                    title = chTitle,
-                    audioUrl = file.toURI().toString(),
-                    durationMs = durationMs,
-                )
+        if (!ready.isCompleted) return
+        progressState.update { all ->
+            val previous = all[bookId] ?: AudiobookProgress(bookId)
+            val next = previous.copy(
+                chapterIndex = chapterIndex.coerceAtLeast(0), positionMs = positionMs.coerceAtLeast(0L),
+                speed = speed ?: previous.speed, updatedAtMs = System.currentTimeMillis(),
+                chapterId = chapterId ?: previous.chapterId?.takeIf { chapterIndex == previous.chapterIndex },
+                finished = finished,
             )
+            all + (bookId to next)
         }
+        disk.launch {
+            mutex.withLock {
+                runCatching { write(progressFile, progressState.value) }
+                    .onFailure { Timber.w(it, "Could not save audiobook position") }
+            }
+        }
+    }
 
-        return Audiobook(
-            id = bookId,
-            title = bookTitle,
-            author = bookAuthor,
-            narrator = bookAuthor,
-            coverUrl = coverPath,
-            chapters = chapters,
-            syncType = SyncType.AUDIO_ONLY,
-            totalDurationMs = chapters.sumOf { it.durationMs },
-            totalPages = 0,
-            source = AudiobookSource.LOCAL_AUDIO,
-            localPath = files.firstOrNull()?.absolutePath,
+    internal suspend fun addBookmark(book: Audiobook, chapter: AudiobookChapter, position: Long, name: String) {
+        val trimmed = name.trim().take(100)
+        if (trimmed.isBlank()) return
+        keepBook(book)
+        withContext(Dispatchers.IO) {
+            mutex.withLock {
+                val item = AudiobookBookmark(UUID.randomUUID().toString(), book.id, trimmed, chapter.index,
+                    position.coerceAtLeast(0L), chapter.id)
+                val next = bookmarkState.value + item
+                write(bookmarksFile, next)
+                bookmarkState.value = next
+            }
+        }
+    }
+
+    internal suspend fun removeBookmark(id: String) {
+        load()
+        withContext(Dispatchers.IO) {
+            mutex.withLock {
+                val next = bookmarkState.value.filterNot { it.id == id }
+                write(bookmarksFile, next)
+                bookmarkState.value = next
+            }
+        }
+    }
+
+    private inline fun <reified T> read(file: AtomicFile): T? = try {
+        json.decodeFromString<T>(file.readFully().decodeToString())
+    } catch (_: java.io.FileNotFoundException) {
+        null
+    } catch (e: Exception) {
+        Timber.w(e, "Could not read audiobook data")
+        null
+    }
+
+    private inline fun <reified T> write(file: AtomicFile, value: T) {
+        val stream = file.startWrite()
+        try {
+            stream.write(json.encodeToString(value).encodeToByteArray())
+            file.finishWrite(stream)
+        } catch (e: Exception) {
+            file.failWrite(stream)
+            throw e
+        }
+    }
+}
+
+private fun <K, V> Set<Map.Entry<K, V>>.takeLastEntries(limit: Int): Map<K, V> =
+    toList().takeLast(limit).associate { it.key to it.value }
+
+internal fun mergeArchiveAudiobook(old: Audiobook, fresh: Audiobook, progress: AudiobookProgress?): Audiobook {
+    val aliases = old.chapters.mapNotNull { chapter ->
+        legacyChapterName(chapter.audioUrl)?.let { it to chapter }
+    }.groupBy({ it.first }, { it.second })
+    val candidates = fresh.chapters.map { chapter ->
+        val matches = chapter.archiveNames.flatMap { name -> aliases[name.substringAfterLast('/')].orEmpty() }.distinct()
+        matches.singleOrNull()
+    }
+    val occurrences = candidates.filterNotNull().groupingBy { it.id }.eachCount()
+    val found = fresh.chapters.zip(candidates).map { (chapter, candidate) ->
+        val previous = candidate?.takeIf { occurrences[it.id] == 1 }
+        chapter.copy(
+            id = previous?.id ?: chapter.id,
+            legacyIndex = previous?.legacyIndex ?: previous?.index?.takeIf { old.source == AudiobookSource.LIBRIVOX },
         )
     }
 
-    private fun queryFileName(uri: Uri): String? {
-        return runCatching {
-            context.contentResolver.query(uri, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)?.use { c ->
-                if (c.moveToFirst()) c.getString(0) else null
-            }
-        }.getOrNull()
-    }
-
-    fun progressFraction(book: Audiobook): Float? {
-        val prog = _progressMap.value[book.id] ?: return null
-        if (book.chapters.isEmpty()) return null
-        val totalMs = book.totalDurationMs.takeIf { it > 0L }
-            ?: book.chapters.sumOf { it.durationMs }.takeIf { it > 0L }
-            ?: return (prog.chapterIndex.toFloat() / book.chapters.size.toFloat()).coerceIn(0.02f, 1f)
-        val completedBefore = book.chapters.take(prog.chapterIndex).sumOf { it.durationMs }
-        return ((completedBefore + prog.positionMs).toFloat() / totalMs.toFloat()).coerceIn(0.02f, 1f)
-    }
+    val previousChapter = progress?.let { old.chapters.getOrNull(it.chapterIn(old)) }
+    // An older edition can have differently split or ordered audio. Keep its timeline when the saved chapter cannot be identified.
+    val keepOldTimeline = previousChapter != null && found.count { it.id == previousChapter.id } != 1 &&
+        old.chapters.any { it.audioUrl.toHttpUrlOrNull() != null }
+    return fresh.copy(
+        id = old.id,
+        narrator = fresh.narrator.ifBlank { old.narrator },
+        description = fresh.description ?: old.description,
+        language = fresh.language ?: old.language,
+        chapters = if (keepOldTimeline) old.chapters.map {
+            it.copy(legacyIndex = it.legacyIndex ?: it.index.takeIf { _ -> old.source == AudiobookSource.LIBRIVOX })
+        } else found,
+        totalDurationMs = if (keepOldTimeline) old.totalDurationMs else fresh.totalDurationMs,
+    )
 }

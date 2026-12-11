@@ -1,18 +1,10 @@
 package com.mochyy.mochymusic.podcast
 
-import android.app.NotificationChannel
-import android.app.NotificationManager
 import android.content.Context
-import android.content.pm.ServiceInfo
-import android.net.ConnectivityManager
-import android.net.NetworkCapabilities
-import android.os.Build
-import androidx.core.app.NotificationCompat
 import androidx.work.Constraints
 import androidx.work.CoroutineWorker
 import androidx.work.ExistingPeriodicWorkPolicy
 import androidx.work.ExistingWorkPolicy
-import androidx.work.ForegroundInfo
 import androidx.work.NetworkType
 import androidx.work.OneTimeWorkRequestBuilder
 import androidx.work.PeriodicWorkRequestBuilder
@@ -20,6 +12,10 @@ import androidx.work.WorkManager
 import androidx.work.WorkerParameters
 import androidx.work.workDataOf
 import com.mochyy.mochymusic.R
+import com.mochyy.mochymusic.playback.SpokenDownloadResult
+import com.mochyy.mochymusic.playback.downloadSpokenAudio
+import com.mochyy.mochymusic.playback.spokenAudioOnWifi
+import com.mochyy.mochymusic.playback.spokenDownloadNotification
 import com.mochyy.mochymusic.utils.OfflineMode
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
@@ -118,7 +114,10 @@ class PodcastDownloadWorker(context: Context, parameters: WorkerParameters) : Co
             ) return@withContext Result.success()
         }
         if (!canDownload(automatic)) return@withContext Result.retry()
-        val foreground = PodcastDirectory.available { setForeground(downloadNotification(episode)) }
+        val foreground = PodcastDirectory.available {
+            setForeground(spokenDownloadNotification("dezzy-podcast-downloads", R.string.podcast_downloads,
+                R.string.podcast_download_running, episode.title, R.string.podcast_cancel, 40_000))
+        }
         if (foreground.isFailure) Timber.w(foreground.exceptionOrNull(), "Podcast download notification unavailable")
         val temporary = try {
             PodcastLibrary.newPartial(applicationContext, id)
@@ -127,26 +126,10 @@ class PodcastDownloadWorker(context: Context, parameters: WorkerParameters) : Co
             return@withContext Result.failure()
         }
         try {
-            PodcastNetwork.request(episode.audio).use { response ->
-                if (!response.isSuccessful) {
-                    return@withContext if (response.code >= 500 || response.code == 429) Result.retry() else Result.failure()
-                }
-                val body = response.body
-                var written = 0L
-                body.byteStream().use { input ->
-                    temporary.outputStream().buffered().use { output ->
-                        val buffer = ByteArray(64 * 1024)
-                        while (true) {
-                            coroutineContext.ensureActive()
-                            val count = input.read(buffer)
-                            if (count == -1) break
-                            if (!canDownload(automatic)) return@withContext Result.retry()
-                            output.write(buffer, 0, count)
-                            written += count
-                        }
-                    }
-                }
-                if (body.contentLength() >= 0 && written != body.contentLength()) return@withContext Result.retry()
+            when (downloadSpokenAudio(episode.audio, temporary) { canDownload(automatic) }) {
+                SpokenDownloadResult.Retry -> return@withContext Result.retry()
+                SpokenDownloadResult.Unavailable -> return@withContext Result.failure()
+                SpokenDownloadResult.Complete -> Unit
             }
             coroutineContext.ensureActive()
             if (PodcastLibrary.finishDownload(applicationContext, id, temporary, automatic)) Result.success() else Result.failure()
@@ -163,28 +146,6 @@ class PodcastDownloadWorker(context: Context, parameters: WorkerParameters) : Co
     private fun canDownload(automatic: Boolean): Boolean {
         if (OfflineMode.isOn) return false
         if (!automatic && !PodcastLibrary.library.value.index.settings.wifiOnly) return true
-        val manager = applicationContext.getSystemService(ConnectivityManager::class.java) ?: return false
-        return manager.getNetworkCapabilities(manager.activeNetwork)?.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) == true
-    }
-
-    private fun downloadNotification(episode: PodcastEpisode): ForegroundInfo {
-        val context = applicationContext
-        val channel = "dezzy-podcast-downloads"
-        val manager = requireNotNull(context.getSystemService(NotificationManager::class.java))
-        manager.createNotificationChannel(NotificationChannel(channel, context.getString(R.string.podcast_downloads),
-            NotificationManager.IMPORTANCE_LOW))
-        val notification = NotificationCompat.Builder(context, channel)
-            .setSmallIcon(R.drawable.download)
-            .setContentTitle(context.getString(R.string.podcast_download_running))
-            .setContentText(episode.title)
-            .setProgress(0, 0, true)
-            .setOngoing(true)
-            .addAction(0, context.getString(R.string.podcast_cancel),
-                WorkManager.getInstance(context).createCancelPendingIntent(id))
-            .build()
-        val notificationId = (id.hashCode() and 0x3fffffff) + 40_000
-        return if (Build.VERSION.SDK_INT >= 29) {
-            ForegroundInfo(notificationId, notification, ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC)
-        } else ForegroundInfo(notificationId, notification)
+        return applicationContext.spokenAudioOnWifi()
     }
 }

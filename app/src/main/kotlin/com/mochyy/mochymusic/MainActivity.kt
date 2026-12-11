@@ -1363,6 +1363,7 @@ class MainActivity : ComponentActivity() {
                                     val experienceWallpaper = wallpaperConfig.enabled && !wallpaperConfig.localFilePath.isNullOrBlank() &&
                                         currentRoute?.substringBefore('?')?.substringBefore('/') in setOf(
                                             Screens.Experiences.route, "music_map", "where_plays", "radio", "podcasts",
+                                            "audiobooks", "audiobook",
                                         )
                                     SharedTransitionLayout {
                                     CompositionLocalProvider(

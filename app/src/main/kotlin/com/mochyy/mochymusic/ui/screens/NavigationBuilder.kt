@@ -531,18 +531,22 @@ fun NavGraphBuilder.navigationBuilder(
         }
     }
 
+    composable("audiobooks") {
+        com.mochyy.mochymusic.ui.screens.audiobook.AudiobooksHubScreen(navController)
+    }
     composable(
-        route = "audiobooks?tab={tab}",
-        arguments = listOf(navArgument("tab") { type = NavType.IntType; defaultValue = -1 }),
+        route = "audiobooks/search?language={language}&genre={genre}",
+        arguments = listOf(
+            navArgument("language") { type = NavType.StringType; defaultValue = "" },
+            navArgument("genre") { type = NavType.StringType; defaultValue = "" },
+        ),
     ) { entry ->
-        val pureBlackEnabled by rememberPreference(PureBlackKey, defaultValue = false)
-        val usePureBlack = pureBlackEnabled && isSystemInDarkTheme()
-        val tabArg = entry.arguments?.getInt("tab") ?: -1
-        com.mochyy.mochymusic.ui.screens.audiobook.AudiobooksHubScreen(
-            navController = navController,
-            pureBlack = usePureBlack,
-            initialTab = tabArg.takeIf { it >= 0 },
+        com.mochyy.mochymusic.ui.screens.audiobook.AudiobookSearchScreen(
+            navController, entry.arguments?.getString("language"), entry.arguments?.getString("genre"),
         )
+    }
+    composable("audiobooks/library") {
+        com.mochyy.mochymusic.ui.screens.audiobook.AudiobookLibraryScreen(navController)
     }
 
     composable(
@@ -581,20 +585,7 @@ fun NavGraphBuilder.navigationBuilder(
         route = "audiobook/{bookId}",
         arguments = listOf(navArgument("bookId") { type = NavType.StringType }),
     ) { entry ->
-        val pureBlackEnabled by rememberPreference(PureBlackKey, defaultValue = false)
-        val usePureBlack = pureBlackEnabled && isSystemInDarkTheme()
         com.mochyy.mochymusic.ui.screens.audiobook.AudiobookDetailScreen(
-            bookId = entry.arguments?.getString("bookId").orEmpty(),
-            navController = navController,
-            pureBlack = usePureBlack,
-        )
-    }
-
-    composable(
-        route = "audiobook_reader/{bookId}",
-        arguments = listOf(navArgument("bookId") { type = NavType.StringType }),
-    ) { entry ->
-        com.mochyy.mochymusic.ui.screens.audiobook.AudiobookReaderScreen(
             bookId = entry.arguments?.getString("bookId").orEmpty(),
             navController = navController,
         )

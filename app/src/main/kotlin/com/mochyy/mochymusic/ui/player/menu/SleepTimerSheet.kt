@@ -73,7 +73,13 @@ private val Muted: Color get() = com.mochyy.mochymusic.ui.theme.AppThemeState.pa
 private val PresetMinutes = listOf(1, 5, 10, 15, 25, 30, 45, 60)
 
 @Composable
-fun SleepTimerSheet(allowEndOfSong: Boolean = true, onDismiss: () -> Unit) {
+fun SleepTimerSheet(
+    allowEndOfSong: Boolean = true,
+    endLabel: Int = R.string.sleep_timer_end_after_song,
+    endStatus: Int = R.string.sleep_timer_until_song_ends,
+    endAtChapter: Boolean = false,
+    onDismiss: () -> Unit,
+) {
     val playerConnection = LocalPlayerConnection.current ?: return
     val sleepTimer = playerConnection.service.sleepTimer
     val remote = rememberDevicesLink().remote
@@ -93,7 +99,7 @@ fun SleepTimerSheet(allowEndOfSong: Boolean = true, onDismiss: () -> Unit) {
     }
 
     fun startEndOfSong() {
-        sleepTimer.start(-1)
+        if (endAtChapter) sleepTimer.startAtChapterEnd() else sleepTimer.start(-1)
         if (remote.target.value != null) remote.setSleepTimer(endOfSong = true)
     }
 
@@ -120,7 +126,7 @@ fun SleepTimerSheet(allowEndOfSong: Boolean = true, onDismiss: () -> Unit) {
             )
             Spacer(modifier = Modifier.height(14.dp))
 
-            CountdownCard(sleepTimer = sleepTimer, idleMillis = idleMinutes * 60_000L)
+            CountdownCard(sleepTimer = sleepTimer, idleMillis = idleMinutes * 60_000L, endStatus = endStatus)
             Spacer(modifier = Modifier.height(18.dp))
 
             TimerControls(
@@ -155,7 +161,7 @@ fun SleepTimerSheet(allowEndOfSong: Boolean = true, onDismiss: () -> Unit) {
                     SheetIcon(R.drawable.music_note)
                     Spacer(modifier = Modifier.width(14.dp))
                     Text(
-                        text = stringResource(R.string.sleep_timer_end_after_song),
+                        text = stringResource(endLabel),
                         color = primary,
                         fontSize = 14.sp,
                         fontWeight = FontWeight.SemiBold,
@@ -184,7 +190,7 @@ fun SleepTimerSheet(allowEndOfSong: Boolean = true, onDismiss: () -> Unit) {
 
 // the big clock ticks on its own, so only this card redraws while the timer counts down
 @Composable
-private fun CountdownCard(sleepTimer: SleepTimer, idleMillis: Long) {
+private fun CountdownCard(sleepTimer: SleepTimer, idleMillis: Long, endStatus: Int) {
     val isRunning = sleepTimer.isRunning
     val isPaused = sleepTimer.isPaused
     val now by rememberSecondTick(if (isRunning) sleepTimer.triggerTime else null)
@@ -237,7 +243,7 @@ private fun CountdownCard(sleepTimer: SleepTimer, idleMillis: Long) {
         Text(
             text = stringResource(
                 when {
-                    sleepTimer.pauseWhenSongEnd -> R.string.sleep_timer_until_song_ends
+                    sleepTimer.pauseWhenSongEnd -> endStatus
                     isRunning -> R.string.sleep_timer_running
                     isPaused -> R.string.sleep_timer_paused
                     else -> R.string.sleep_timer_ready

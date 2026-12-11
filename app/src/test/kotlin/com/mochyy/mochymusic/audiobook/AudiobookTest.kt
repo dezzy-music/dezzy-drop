@@ -1,156 +1,60 @@
 package com.mochyy.mochymusic.audiobook
 
-import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
-import java.io.ByteArrayInputStream
-import java.nio.file.Files
 
 class AudiobookTest {
+    private fun fixture(): Audiobook = requireNotNull(javaClass.getResourceAsStream("/audiobooks/archive-metadata.json"))
+        .bufferedReader(Charsets.UTF_8).use { readArchiveMetadata(it.readText(), "fixture_audio") }
 
     @Test
-    fun parseSmilXml_parsesSentencesAndTimings() {
-        val smil = """
-            <?xml version="1.0" encoding="utf-8"?>
-            <smil xmlns="http://www.w3.org/ns/SMIL" xmlns:epub="http://www.idpf.org/2007/ops" version="3.0">
-              <body>
-                <seq id="ch1" epub:textref="chapter1.xhtml">
-                  <par id="par1">
-                    <text src="chapter1.xhtml#s1"/>
-                    <audio src="audio/ch1.mp3" clipBegin="0:00:00.000" clipEnd="0:00:04.500"/>
-                  </par>
-                  <par id="par2">
-                    <text src="chapter1.xhtml#s2"/>
-                    <audio src="audio/ch1.mp3" clipBegin="4.5s" clipEnd="12.25s"/>
-                  </par>
-                  <par id="par3">
-                    <text src="chapter1.xhtml#s3"/>
-                    <audio src="audio/ch1.mp3" clipBegin="12250ms" clipEnd="0:01:23.500"/>
-                  </par>
-                </seq>
-              </body>
-            </smil>
-        """.trimIndent()
-
-        val entries = EpubSmilParser.parseSmilXml(ByteArrayInputStream(smil.toByteArray(Charsets.UTF_8)))
-        assertEquals(3, entries.size)
-
-        assertEquals("chapter1.xhtml", entries[0].textSrc)
-        assertEquals("s1", entries[0].textFragmentId)
-        assertEquals(0L, entries[0].clipBeginMs)
-        assertEquals(4500L, entries[0].clipEndMs)
-
-        assertEquals("s2", entries[1].textFragmentId)
-        assertEquals(4500L, entries[1].clipBeginMs)
-        assertEquals(12250L, entries[1].clipEndMs)
-
-        assertEquals("s3", entries[2].textFragmentId)
-        assertEquals(12250L, entries[2].clipBeginMs)
-        assertEquals(83500L, entries[2].clipEndMs)
+    fun archiveMetadataChoosesOneAudioPerChapterAndSortsNumerically() {
+        val book = fixture()
+        assertEquals("https://archive.org/services/img/fixture_audio", book.coverUrl)
+        assertEquals("Alicia Torres, Rafael Ríos", book.author)
+        assertEquals("Un ejemplo & tres capítulos.", book.description)
+        assertEquals(listOf(0, 1, 2), book.chapters.map { it.index })
+        assertEquals(listOf("book1.ogg", "book2_64kb.mp3", "book10.mp3"),
+            book.chapters.map { it.audioUrl.substringAfterLast('/') })
+        assertEquals(listOf(60_000L, 120_500L, 181_250L), book.chapters.map { it.durationMs })
+        assertEquals(361_750L, book.totalDurationMs)
+        assertEquals(4.5, requireNotNull(book.rating), 0.001)
     }
 
     @Test
-    fun distributeApproximateTimings_proportionalAndReanchor() {
-        val raw = listOf(
-            "Short." to 0,               // 6 chars
-            "A much longer sentence." to 0, // 23 chars
-            "Medium line." to 1,         // 12 chars
-            "Final." to 1,               // 6 chars
-        )
-        val distributed = AudiobookSyncEngine.distributeApproximateTimings(
-            rawSentences = raw,
-            chapterDurationMs = 47_000L,
-        )
-        assertEquals(4, distributed.size)
-        assertEquals(0L, distributed.first().startMs)
-        assertEquals(47_000L, distributed.last().endMs)
-        assertTrue(
-            "Longer sentence should get more time than short sentence",
-            (distributed[1].endMs - distributed[1].startMs) > (distributed[0].endMs - distributed[0].startMs)
-        )
-
-        // Re-anchor: user taps sentence 2 ("Medium line.") at 30_000 ms ("La voz va aquí")
-        val reanchored = AudiobookSyncEngine.distributeApproximateTimings(
-            rawSentences = raw,
-            chapterDurationMs = 47_000L,
-            anchorSentenceIndex = 2,
-            anchorPositionMs = 30_000L,
-        )
-        assertEquals(0L, reanchored[0].startMs)
-        assertEquals(30_000L, reanchored[1].endMs)
-        assertEquals(30_000L, reanchored[2].startMs)
-        assertEquals(47_000L, reanchored[3].endMs)
+    fun migrationFindsTheSameSavedChapterWhenArchiveSortChangesItsIndex() {
+        val old = Audiobook(id = "ia_fixture_audio", title = "A saved book", author = "Author",
+            chapters = listOf(
+                AudiobookChapter("old-ten", 0, "Chapter ten", "https://archive.org/download/fixture_audio/book10.ogg", 181_250L),
+                AudiobookChapter("old-two", 1, "Chapter two", "https://archive.org/download/fixture_audio/vol/book2_vbr.mp3", 120_500L),
+            ))
+        val saved = AudiobookProgress(old.id, chapterIndex = 0, positionMs = 79_123L, speed = 1.25f)
+        val migrated = mergeArchiveAudiobook(old, fixture(), saved)
+        assertEquals(old.id, migrated.id)
+        assertEquals("book10.mp3", migrated.chapters[2].audioUrl.substringAfterLast('/'))
+        assertEquals(2, saved.chapterIn(migrated))
+        assertEquals(0, requireNotNull(migrated.chapters[2].legacyIndex))
+        assertEquals(79_123L, saved.positionMs)
     }
 
     @Test
-    fun findActiveSentenceIndex_selectsExpectedSentenceAtSecond() {
-        val sentences = listOf(
-            AudiobookSentence("s0", "First.", 0, 0L, 4_000L),
-            AudiobookSentence("s1", "Second.", 0, 4_000L, 10_000L),
-            AudiobookSentence("s2", "Third.", 1, 10_000L, 18_500L),
+    fun olderProgressAndImportedAudioCanStillBeRead() {
+        val json = Json { ignoreUnknownKeys = true }
+        val progress = json.decodeFromString<AudiobookProgress>(
+            """{"bookId":"local_example","chapterIndex":2,"positionMs":760123,"speed":1.25,"approxBannerShown":true}""",
         )
-        assertEquals(0, AudiobookSyncEngine.findActiveSentenceIndex(sentences, 0L))
-        assertEquals(0, AudiobookSyncEngine.findActiveSentenceIndex(sentences, 2_500L))
-        assertEquals(1, AudiobookSyncEngine.findActiveSentenceIndex(sentences, 4_000L))
-        assertEquals(1, AudiobookSyncEngine.findActiveSentenceIndex(sentences, 9_999L))
-        assertEquals(2, AudiobookSyncEngine.findActiveSentenceIndex(sentences, 12_000L))
-        assertEquals(2, AudiobookSyncEngine.findActiveSentenceIndex(sentences, 25_000L))
-    }
-
-    @Test
-    fun audiobookProgress_saveAndRestoreJson() {
-        val json = Json { ignoreUnknownKeys = true; encodeDefaults = true }
-        val tempFile = Files.createTempFile("ab_progress_test", ".json").toFile()
-        try {
-            val saved = mapOf(
-                "lv_123" to AudiobookProgress(
-                    bookId = "lv_123",
-                    chapterIndex = 6,
-                    positionMs = 760_000L,
-                    speed = 1.25f,
-                    updatedAtMs = 1_700_000_000_000L,
-                    approxBannerShown = true,
-                )
-            )
-            tempFile.writeText(json.encodeToString(saved))
-
-            val restored = json.decodeFromString<Map<String, AudiobookProgress>>(tempFile.readText())
-            val prog = restored["lv_123"]!!
-            assertEquals(6, prog.chapterIndex)
-            assertEquals(760_000L, prog.positionMs)
-            assertEquals(1.25f, prog.speed, 0.001f)
-            assertTrue(prog.approxBannerShown)
-        } finally {
-            tempFile.delete()
-        }
-    }
-
-    @Test
-    fun gutenbergIdAndHeaderStripping_workOnRealUrlsAndTexts() {
-        assertEquals(
-            "1184",
-            LibriVoxAndGutenbergClient.extractGutenbergId("https://www.gutenberg.org/etext/1184")
+        val book = json.decodeFromString<Audiobook>(
+            """{"id":"local_example","title":"Example","author":"","narrator":"","source":"LOCAL_EPUB",
+                "chapters":[{"id":"chapter","index":0,"title":"Chapter","audioUrl":"file:///private/chapter.mp3","durationMs":900000,
+                "sentences":[{"text":"Old reader data"}]}],"syncType":"EXACT_SMIL"}""",
         )
-        assertEquals(
-            "2000",
-            LibriVoxAndGutenbergClient.extractGutenbergId("http://www.gutenberg.org/ebooks/2000")
-        )
-        assertEquals(
-            null,
-            LibriVoxAndGutenbergClient.extractGutenbergId("https://es.wikisource.org/wiki/Don_Quijote")
-        )
-
-        val rawText = """
-            The Project Gutenberg eBook of Don Quixote
-            *** START OF THE PROJECT GUTENBERG EBOOK DON QUIXOTE ***
-            En un lugar de la Mancha, de cuyo nombre no quiero acordarme.
-            *** END OF THE PROJECT GUTENBERG EBOOK DON QUIXOTE ***
-            End of Project Gutenberg license text.
-        """.trimIndent()
-
-        val stripped = LibriVoxAndGutenbergClient.stripGutenbergHeaderFooter(rawText)
-        assertEquals("En un lugar de la Mancha, de cuyo nombre no quiero acordarme.", stripped)
+        assertEquals(760_123L, progress.positionMs)
+        assertEquals(1.25f, progress.speed, 0.001f)
+        assertFalse(progress.finished)
+        assertEquals("file:///private/chapter.mp3", book.chapters.single().audioUrl)
+        assertTrue(book.archiveIdentifier == null)
     }
 }

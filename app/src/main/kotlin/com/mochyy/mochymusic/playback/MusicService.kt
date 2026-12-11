@@ -249,6 +249,11 @@ import com.mochyy.mochymusic.podcast.PodcastPlayback
 import com.mochyy.mochymusic.podcast.PodcastSelection
 import com.mochyy.mochymusic.podcast.embeddedPodcastChapters
 import com.mochyy.mochymusic.podcast.isPodcastMediaId
+import com.mochyy.mochymusic.audiobook.AudiobookPlayback
+import com.mochyy.mochymusic.audiobook.AudiobookSelection
+import com.mochyy.mochymusic.audiobook.isAudiobookMediaId
+import com.mochyy.mochymusic.audiobook.parseAudiobookBookId
+import com.mochyy.mochymusic.audiobook.parseAudiobookChapterIndex
 import com.mochyy.mochymusic.podcast.mediaId
 import com.mochyy.mochymusic.playback.queues.ListQueue
 import kotlinx.coroutines.cancel
@@ -377,14 +382,22 @@ class MusicService :
     private fun saveAudiobookProgressIfPlaying() {
         if (!playerInitialized.value) return
         val item = player.currentMediaItem ?: return
-        val bookId = com.mochyy.mochymusic.audiobook.parseAudiobookBookId(item.mediaId) ?: return
-        val chIdx = com.mochyy.mochymusic.audiobook.parseAudiobookChapterIndex(item.mediaId)
-            ?: player.currentMediaItemIndex
+        if (player.playbackState == Player.STATE_ENDED) return
+        saveAudiobookPosition(item.mediaId, player.currentPosition)
+    }
+
+    private fun saveAudiobookPosition(id: String?, positionMs: Long, ended: Boolean = false) {
+        val bookId = parseAudiobookBookId(id) ?: return
+        val book = AudiobookPlayback.book.value?.takeIf { it.id == bookId } ?: return
+        val index = parseAudiobookChapterIndex(id) ?: return
+        val next = if (ended) book.chapters.getOrNull(index + 1) else null
         audiobookRepository.saveProgress(
             bookId = bookId,
-            chapterIndex = chIdx,
-            positionMs = player.currentPosition.coerceAtLeast(0L),
+            chapterIndex = next?.index ?: index,
+            positionMs = if (next != null) 0L else positionMs.coerceAtLeast(0L),
             speed = player.playbackParameters.speed,
+            chapterId = next?.id ?: book.chapters.getOrNull(index)?.id,
+            finished = ended && next == null,
         )
     }
 
@@ -1318,6 +1331,7 @@ class MusicService :
                 .conflate()
                 .collect { params ->
                     if (!player.currentMediaItem?.mediaId.isPodcastMediaId() &&
+                        !isAudiobookMediaId(player.currentMediaItem?.mediaId) &&
                         player.playbackParameters != params
                     ) player.playbackParameters = params
                     delay(SpeedApplyGapMs)
@@ -1526,7 +1540,9 @@ class MusicService :
             .map { (it[SkipSilenceKey] ?: false) to (it[SkipSilenceInstantKey] ?: false) }
             .distinctUntilChanged()
             .collectLatest(scope) { (skipSilence, instantSkip) ->
-                if (!player.currentMediaItem?.mediaId.isPodcastMediaId()) player.skipSilenceEnabled = skipSilence
+                if (!player.currentMediaItem?.mediaId.isPodcastMediaId() && !isAudiobookMediaId(player.currentMediaItem?.mediaId)) {
+                    player.skipSilenceEnabled = skipSilence
+                }
                 secondaryPlayer?.skipSilenceEnabled = skipSilence
 
                 val enableInstant = skipSilence && instantSkip
@@ -2409,7 +2425,9 @@ class MusicService :
     }
 
     private fun updateNotification() {
-        if (player.currentMediaItem?.mediaId.isRadioMediaId() || player.currentMediaItem?.mediaId.isPodcastMediaId()) {
+        if (player.currentMediaItem?.mediaId.isRadioMediaId() || player.currentMediaItem?.mediaId.isPodcastMediaId() ||
+            isAudiobookMediaId(player.currentMediaItem?.mediaId)
+        ) {
             mediaSession.setCustomLayout(emptyList())
             return
         }
@@ -2582,6 +2600,62 @@ class MusicService :
         queueTitle = title
     }
 
+    internal fun hasLegacyAudiobookAudio(cacheId: String): Boolean = isFullyDownloaded(cacheId)
+
+    internal fun playAudiobook(selection: AudiobookSelection) {
+        if (!playerInitialized.value) {
+            scope.launch {
+                playerInitialized.first { it }
+                playAudiobook(selection)
+            }
+            return
+        }
+        val current = player.currentMediaItem
+        if (!isAudiobookMediaId(current?.mediaId)) {
+            audiobookPreviousParameters = if (current?.mediaId.isPodcastMediaId()) {
+                podcastPreviousParameters ?: player.playbackParameters
+            } else player.playbackParameters
+            audiobookPreviousShuffle = player.shuffleModeEnabled
+            if (current?.metadata != null && dataStore.get(PersistentQueueKey, true)) saveQueueToDisk(onlyChanges = true)
+        }
+        saveAudiobookProgressIfPlaying()
+        djSession.stop()
+        prepareExperiencePlayback(selection.book.title)
+        if (sleepTimer.pauseWhenSongEnd) sleepTimer.clear()
+        AudiobookPlayback.select(selection.book)
+        player.setMediaItems(selection.items, selection.start, selection.positionMs)
+        player.shuffleModeEnabled = false
+        player.repeatMode = REPEAT_MODE_OFF
+        player.playbackParameters = PlaybackParameters(selection.speed.coerceIn(0.5f, 3f))
+        player.skipSilenceEnabled = false
+        player.prepare()
+        player.play()
+        audiobookProgressJob?.cancel()
+        audiobookProgressJob = scope.launch {
+            while (isAudiobookMediaId(player.currentMediaItem?.mediaId)) {
+                delay(5_000L)
+                if (player.isPlaying) saveAudiobookProgressIfPlaying()
+            }
+        }
+    }
+
+    private var audiobookProgressJob: Job? = null
+    private var audiobookPreviousParameters: PlaybackParameters? = null
+    private var audiobookPreviousShuffle = false
+    private var audiobookItem = false
+
+    private fun restorePlaybackAfterSpeech(mediaItem: MediaItem?, fallback: PlaybackParameters?) {
+        if (mediaItem?.metadata != null) {
+            val tuning = songTuning.all.value[mediaItem.mediaId]
+            val settings = audioLab.playback.value
+            player.playbackParameters = PlaybackParameters(tuning?.speed ?: settings.speed, tuning?.pitch ?: settings.pitch)
+        } else {
+            fallback?.let { player.playbackParameters = it }
+        }
+        player.skipSilenceEnabled = dataStore.get(SkipSilenceKey, false)
+        if (!liveRadioItem) player.repeatMode = dataStore.get(RepeatModeKey, REPEAT_MODE_OFF)
+    }
+
     internal fun playPodcast(selection: PodcastSelection) {
         if (!playerInitialized.value) {
             scope.launch {
@@ -2591,13 +2665,17 @@ class MusicService :
             return
         }
         val currentId = player.currentMediaItem?.mediaId
-        if (!currentId.isPodcastMediaId()) podcastPreviousParameters = player.playbackParameters
+        if (!currentId.isPodcastMediaId()) {
+            podcastPreviousParameters = if (isAudiobookMediaId(currentId)) {
+                audiobookPreviousParameters ?: player.playbackParameters
+            } else player.playbackParameters
+        }
         if (currentId == selection.item.mediaId && player.playbackState != Player.STATE_ENDED && player.playerError == null) {
             player.setPlaybackSpeed(selection.speed.coerceIn(0.5f, 3f))
             player.play()
             return
         }
-        if (!currentId.isPodcastMediaId() && !currentId.isRadioMediaId() &&
+        if (!currentId.isPodcastMediaId() && !currentId.isRadioMediaId() && !isAudiobookMediaId(currentId) &&
             player.currentMediaItem?.metadata != null && dataStore.get(PersistentQueueKey, true)
         ) {
             saveQueueToDisk(onlyChanges = true)
@@ -3708,8 +3786,10 @@ class MusicService :
     ) {
         val wasLiveRadio = liveRadioItem
         val wasPodcast = podcastItem
+        val wasAudiobook = audiobookItem
         liveRadioItem = mediaItem?.mediaId.isRadioMediaId()
         podcastItem = mediaItem?.mediaId.isPodcastMediaId()
+        audiobookItem = isAudiobookMediaId(mediaItem?.mediaId)
         if (wasLiveRadio && !liveRadioItem) {
             RadioStore.clearSelection()
             player.repeatMode = dataStore.get(RepeatModeKey, REPEAT_MODE_OFF)
@@ -3717,18 +3797,21 @@ class MusicService :
         if (wasPodcast && !podcastItem) {
             podcastProgressJob?.cancel()
             PodcastPlayback.clear()
-            if (mediaItem?.metadata != null) {
-                val tuning = songTuning.all.value[mediaItem.mediaId]
-                val settings = audioLab.playback.value
-                player.playbackParameters = PlaybackParameters(tuning?.speed ?: settings.speed, tuning?.pitch ?: settings.pitch)
-            } else {
-                podcastPreviousParameters?.let { player.playbackParameters = it }
-            }
+            if (!audiobookItem) restorePlaybackAfterSpeech(mediaItem, podcastPreviousParameters)
             podcastPreviousParameters = null
-            player.skipSilenceEnabled = dataStore.get(SkipSilenceKey, false)
-            if (!liveRadioItem) player.repeatMode = dataStore.get(RepeatModeKey, REPEAT_MODE_OFF)
         }
-        if ((wasLiveRadio != liveRadioItem || wasPodcast != podcastItem) && ::mediaSession.isInitialized) updateNotification()
+        if (wasAudiobook && !audiobookItem) {
+            audiobookProgressJob?.cancel()
+            AudiobookPlayback.clear()
+            if (!podcastItem) restorePlaybackAfterSpeech(mediaItem, audiobookPreviousParameters)
+            audiobookPreviousParameters = null
+            val keepShuffle = dataStore.get(PersistentShuffleAcrossQueuesKey, true) &&
+                (currentQueue as? ListQueue)?.disableShuffle != true
+            player.shuffleModeEnabled = keepShuffle && audiobookPreviousShuffle
+        }
+        if ((wasLiveRadio != liveRadioItem || wasPodcast != podcastItem || wasAudiobook != audiobookItem) &&
+            ::mediaSession.isInitialized
+        ) updateNotification()
         clearStreamFailure()
         // a gapless change is already playing, only a song that has to load gets timed
         songLoadingSince = if (player.playbackState == Player.STATE_READY) 0L else android.os.SystemClock.elapsedRealtime()
@@ -3743,9 +3826,12 @@ class MusicService :
             }
         }
         // the next song gets its first seconds fetched so skipping to it starts at once, blend skips fetch the ones around it too
-        prefetchNeighbours()
+        if (!audiobookItem) prefetchNeighbours()
 
-        if (reason == Player.MEDIA_ITEM_TRANSITION_REASON_AUTO) {
+        if (audiobookItem && reason == Player.MEDIA_ITEM_TRANSITION_REASON_AUTO) {
+            saveAudiobookPosition(mediaItem?.mediaId, player.currentPosition)
+        }
+        if (reason == Player.MEDIA_ITEM_TRANSITION_REASON_AUTO && !audiobookItem) {
             val repeatMode = dataStore.get(RepeatModeKey, REPEAT_MODE_OFF)
             if (repeatMode == REPEAT_MODE_ONE &&
                 previousMediaItemIndex != C.INDEX_UNSET &&
@@ -3764,7 +3850,7 @@ class MusicService :
 
         scrobbleTimer.onSongStop()
         playReporter.onSongStop()
-        if (!liveRadioItem && player.playWhenReady && player.playbackState == Player.STATE_READY) {
+        if (!liveRadioItem && !audiobookItem && player.playWhenReady && player.playbackState == Player.STATE_READY) {
             scrobbleTimer.onSongStart(player.currentMetadata, player.duration)
             playReporter.onSongStart(player.currentMetadata, player.duration)
         }
@@ -3850,7 +3936,10 @@ class MusicService :
             }
         }
 
-        if (playbackState == Player.STATE_ENDED && !liveRadioItem && !podcastItem) {
+        if (playbackState == Player.STATE_ENDED && audiobookItem) {
+            saveAudiobookPosition(player.currentMediaItem?.mediaId, player.currentPosition, ended = true)
+        }
+        if (playbackState == Player.STATE_ENDED && !liveRadioItem && !podcastItem && !audiobookItem) {
             val repeatMode = dataStore.get(RepeatModeKey, REPEAT_MODE_OFF)
             if (repeatMode == REPEAT_MODE_ALL && player.mediaItemCount > 0) {
                 player.seekTo(0, 0)
@@ -3991,6 +4080,7 @@ class MusicService :
     }
 
     override fun onShuffleModeEnabledChanged(shuffleModeEnabled: Boolean) {
+        if (isAudiobookMediaId(player.currentMediaItem?.mediaId)) return
         updateNotification()
         if (shuffleModeEnabled) {
 
@@ -4018,7 +4108,9 @@ class MusicService :
     }
 
     override fun onRepeatModeChanged(repeatMode: Int) {
-        if (player.currentMediaItem?.mediaId.isRadioMediaId() || player.currentMediaItem?.mediaId.isPodcastMediaId()) return
+        if (player.currentMediaItem?.mediaId.isRadioMediaId() || player.currentMediaItem?.mediaId.isPodcastMediaId() ||
+            isAudiobookMediaId(player.currentMediaItem?.mediaId)
+        ) return
         updateNotification()
         // a crossfade or mix planned before repeat one went on would still swap players at the end, and the song came round silent
         scheduleCrossfade()
@@ -4192,6 +4284,12 @@ class MusicService :
         if (player.currentMediaItem?.mediaId.isPodcastMediaId()) {
             player.pause()
             showBanner(getString(if (connectivityObserver.isCurrentlyConnected()) R.string.podcast_play_error else R.string.podcast_offline))
+            return
+        }
+        if (isAudiobookMediaId(player.currentMediaItem?.mediaId)) {
+            saveAudiobookProgressIfPlaying()
+            player.pause()
+            showBanner(getString(if (connectivityObserver.isCurrentlyConnected()) R.string.book_play_error else R.string.book_offline))
             return
         }
 
@@ -5143,11 +5241,19 @@ class MusicService :
                 streamHttpClient.newBuilder().followSslRedirects(false).build(),
             ).setUserAgent(PodcastNetwork.userAgent)),
         )
+        val legacyBookFactory = DefaultMediaSourceFactory(
+            CacheDataSource.Factory().setCache(downloadCache).setCacheWriteDataSinkFactory(null),
+        )
 
         return object : androidx.media3.exoplayer.source.MediaSource.Factory by defaultFactory {
             override fun createMediaSource(mediaItem: androidx.media3.common.MediaItem): androidx.media3.exoplayer.source.MediaSource {
                 if (mediaItem.mediaId.isRadioMediaId()) return radioFactory.createMediaSource(mediaItem)
                 if (mediaItem.mediaId.isPodcastMediaId()) return podcastFactory.createMediaSource(mediaItem)
+                if (isAudiobookMediaId(mediaItem.mediaId)) {
+                    val cacheKey = mediaItem.localConfiguration?.customCacheKey
+                    val factory = if (cacheKey != null && hasLegacyAudiobookAudio(cacheKey)) legacyBookFactory else podcastFactory
+                    return factory.createMediaSource(mediaItem)
+                }
                 return com.mochyy.mochymusic.playback.custom.DynamicResolvingMediaSource(
                     originalMediaItem = mediaItem,
                     mediaSourceFactoryProvider = { drmManager ->
@@ -5380,7 +5486,7 @@ class MusicService :
         playbackStats: PlaybackStats,
     ) {
         val mediaItem = eventTime.timeline.getWindow(eventTime.windowIndex, Timeline.Window()).mediaItem
-        if (mediaItem.mediaId.isRadioMediaId() || mediaItem.mediaId.isPodcastMediaId()) return
+        if (mediaItem.mediaId.isRadioMediaId() || mediaItem.mediaId.isPodcastMediaId() || isAudiobookMediaId(mediaItem.mediaId)) return
         val historyDurationMs = dataStore[HistoryDuration]?.times(1000f) ?: 30000f
 
         if (playbackStats.totalPlayTimeMs >= historyDurationMs &&
@@ -5430,7 +5536,9 @@ class MusicService :
 
     // hands back the write, for a profile switch that has to wait for it before the app restarts
     private fun saveQueueToDisk(onlyChanges: Boolean = false): Job? {
-        if (player.currentMediaItem?.mediaId.isRadioMediaId() || player.currentMediaItem?.mediaId.isPodcastMediaId()) return null
+        if (player.currentMediaItem?.mediaId.isRadioMediaId() || player.currentMediaItem?.mediaId.isPodcastMediaId() ||
+            isAudiobookMediaId(player.currentMediaItem?.mediaId)
+        ) return null
         if (player.mediaItemCount == 0) {
             Timber.tag(TAG).d("Skipping queue save - no media items")
             return null
@@ -5555,6 +5663,7 @@ class MusicService :
 
     override fun onDestroy() {
         saveAudiobookProgressIfPlaying()
+        if (audiobookItem) AudiobookPlayback.clear()
         savePodcastPosition()
         if (podcastItem) PodcastPlayback.clear()
         if (liveRadioItem) RadioStore.clearSelection()
@@ -5850,6 +5959,14 @@ class MusicService :
         reason: Int
     ) {
         val oldId = oldPosition.mediaItem?.mediaId
+        if (isAudiobookMediaId(oldId)) {
+            val newId = newPosition.mediaItem?.mediaId
+            if (parseAudiobookBookId(oldId) != parseAudiobookBookId(newId)) {
+                if (player.playbackState != Player.STATE_ENDED) saveAudiobookPosition(oldId, oldPosition.positionMs)
+            } else if (reason == Player.DISCONTINUITY_REASON_SEEK) {
+                saveAudiobookPosition(newId, newPosition.positionMs)
+            }
+        }
         if (oldId.isPodcastMediaId()) {
             val newId = newPosition.mediaItem?.mediaId
             val active = PodcastPlayback.current.value
@@ -5884,7 +6001,9 @@ class MusicService :
     }
 
     private fun scheduleCrossfade() {
-        if (player.currentMediaItem?.mediaId.isRadioMediaId() || player.currentMediaItem?.mediaId.isPodcastMediaId()) return
+        if (player.currentMediaItem?.mediaId.isRadioMediaId() || player.currentMediaItem?.mediaId.isPodcastMediaId() ||
+            isAudiobookMediaId(player.currentMediaItem?.mediaId)
+        ) return
         // crossmix plans its own hand-overs, but not mid-blend: standing down then wiped the new song's effect, so it's asked again once the blend is over
         if (!isCrossfading) crossmixDirector.schedule()
         crossfadeTriggerJob?.cancel()
@@ -5946,6 +6065,7 @@ class MusicService :
     private fun canBlendSkip(): Boolean =
         !player.currentMediaItem?.mediaId.isRadioMediaId() &&
             !player.currentMediaItem?.mediaId.isPodcastMediaId() &&
+            !isAudiobookMediaId(player.currentMediaItem?.mediaId) &&
             skipBlend && !isCrossfading && !crossmixDirector.isTransitioning &&
             castConnectionHandler?.isCasting?.value != true && player.isPlaying
 

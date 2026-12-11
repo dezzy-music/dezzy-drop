@@ -228,6 +228,11 @@ fun BottomSheetPlayer(
         com.mochyy.mochymusic.podcast.PodcastPlayerSheet(state, navController, modifier, pureBlack, playerConnection, it)
         return
     }
+    val book by com.mochyy.mochymusic.audiobook.AudiobookPlayback.book.collectAsState()
+    book?.let {
+        com.mochyy.mochymusic.ui.screens.audiobook.AudiobookPlayerSheet(state, navController, modifier, pureBlack, playerConnection, it)
+        return
+    }
     // one row of songs for every part of the player so they all slide together whichever style is showing
     val songCarousel = rememberSongCarousel(playerConnection)
     androidx.compose.runtime.CompositionLocalProvider(LocalSongCarousel provides songCarousel) {
@@ -941,8 +946,6 @@ private fun PlayerSheet(
                 }
         )
 
-            val currentMediaMeta by playerConnection.mediaMetadata.collectAsState()
-            val activeAudiobookId = com.mochyy.mochymusic.audiobook.parseAudiobookBookId(currentMediaMeta?.id)
             BottomSheet(
                 state = state,
 
@@ -970,10 +973,7 @@ private fun PlayerSheet(
                 onHold = holdToStudio,
             ),
 
-            isExpandable = !studioEngaged && activeAudiobookId == null,
-            onCollapsedClick = activeAudiobookId?.let { bookId ->
-                { navController.navigate("audiobook_reader/$bookId") }
-            },
+            isExpandable = !studioEngaged,
             isPillTransition = true,
             expandedSwipe = swipe,
             collapsedSwipe = miniSwipe,

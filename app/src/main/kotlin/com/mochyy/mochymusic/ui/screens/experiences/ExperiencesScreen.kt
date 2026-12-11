@@ -77,8 +77,6 @@ internal fun pickDailyFeaturedIndex(date: LocalDate, count: Int): Int =
 @HiltViewModel
 class ExperiencesViewModel @Inject constructor(repository: AudiobookRepository) : ViewModel() {
     val userShelf: StateFlow<List<Audiobook>> = repository.userShelf
-    val librivoxCatalog: StateFlow<List<Audiobook>> = repository.librivoxCatalog
-    val englishCatalog: StateFlow<List<Audiobook>> = repository.englishCatalog
     val progressMap: StateFlow<Map<String, AudiobookProgress>> = repository.progressMap
 }
 
@@ -151,12 +149,10 @@ fun ExperiencesScreen(navController: NavController, viewModel: ExperiencesViewMo
     val dnaCover = playing?.thumbnailUrl ?: recentSong?.thumbnailUrl
 
     val shelf by viewModel.userShelf.collectAsState()
-    val library by viewModel.librivoxCatalog.collectAsState()
-    val english by viewModel.englishCatalog.collectAsState()
     val progress by viewModel.progressMap.collectAsState()
-    val book = remember(shelf, library, english, progress) {
-        val byId = (shelf + library + english).associateBy { it.id }
-        progress.values.asSequence().filter { it.chapterIndex > 0 || it.positionMs > 0 }
+    val book = remember(shelf, progress) {
+        val byId = shelf.associateBy { it.id }
+        progress.values.asSequence().filter { !it.finished && (it.chapterIndex > 0 || it.positionMs > 0) }
             .sortedByDescending { it.updatedAtMs }.mapNotNull { byId[it.bookId] }.firstOrNull()
     }
 
@@ -184,7 +180,7 @@ fun ExperiencesScreen(navController: NavController, viewModel: ExperiencesViewMo
             dnaName ?: stringResource(R.string.exp_sub_dna_empty), Color(0xFF3987E5), dnaId?.let { "song_dna/${Uri.encode(it)}" }),
         Experience(ExperienceId.AUDIOBOOKS, stringResource(R.string.exp_title_audiobooks),
             book?.title ?: stringResource(R.string.expv2_no_book), Color(0xFFFFB38F),
-            book?.let { "audiobook/${Uri.encode(it.id)}" } ?: "audiobooks?tab=1",
+            book?.let { "audiobook/${Uri.encode(it.id)}" } ?: "audiobooks",
             if (book != null) stringResource(R.string.expv2_resume) else null),
         Experience(ExperienceId.PODCASTS, stringResource(R.string.exp_title_podcasts), stringResource(R.string.exp_sub_podcasts),
             Color(0xFF3987E5), "podcasts"),

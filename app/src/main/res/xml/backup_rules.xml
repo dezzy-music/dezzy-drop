@@ -20,6 +20,7 @@
         path="./module_data" />
     <!-- Podcast subscriptions, episodes and progress in files/podcasts are backed up by default. -->
     <exclude domain="file" path="podcasts/downloads" />
+    <exclude domain="file" path="audiobooks/downloads" />
     <exclude
         domain="root"
         path="app_webview" />

@@ -8,6 +8,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.media3.common.MediaItem
 import androidx.media3.common.Player
+import com.mochyy.mochymusic.audiobook.isAudiobookMediaId
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -28,6 +29,7 @@ class SleepTimer(
         private set
     var pauseWhenSongEnd by mutableStateOf(false)
         private set
+    private var chapterEndOnly = false
 
     // a paused timer still counts as set, so the menu row and the cancel button keep showing it
     val isActive: Boolean
@@ -37,6 +39,7 @@ class SleepTimer(
         get() = triggerTime != -1L && !isPaused
 
     fun start(minute: Int) {
+        chapterEndOnly = false
         if (minute == -1) {
             cancelJob()
             pauseWhenSongEnd = true
@@ -49,7 +52,13 @@ class SleepTimer(
         }
     }
 
+    fun startAtChapterEnd() {
+        start(-1)
+        chapterEndOnly = true
+    }
+
     fun startSeconds(seconds: Long) {
+        chapterEndOnly = false
         cancelJob()
         if (seconds <= 0L) {
             clear()
@@ -108,6 +117,7 @@ class SleepTimer(
 
     fun clear() {
         cancelJob()
+        chapterEndOnly = false
         pauseWhenSongEnd = false
         isPaused = false
         triggerTime = -1L
@@ -129,7 +139,7 @@ class SleepTimer(
     }
 
     fun notifySongTransition() {
-        if (pauseWhenSongEnd) {
+        if (pauseWhenSongEnd && !chapterEndOnly) {
             pauseWhenSongEnd = false
             player.pause()
         }
@@ -139,7 +149,13 @@ class SleepTimer(
         mediaItem: MediaItem?,
         reason: Int,
     ) {
+        if (chapterEndOnly && !isAudiobookMediaId(mediaItem?.mediaId)) {
+            clear()
+            return
+        }
+        if (chapterEndOnly && reason != Player.MEDIA_ITEM_TRANSITION_REASON_AUTO) return
         if (pauseWhenSongEnd) {
+            chapterEndOnly = false
             pauseWhenSongEnd = false
             player.pause()
         }
@@ -149,6 +165,7 @@ class SleepTimer(
         @Player.State playbackState: Int,
     ) {
         if (playbackState == Player.STATE_ENDED && pauseWhenSongEnd) {
+            chapterEndOnly = false
             pauseWhenSongEnd = false
             player.pause()
         }
