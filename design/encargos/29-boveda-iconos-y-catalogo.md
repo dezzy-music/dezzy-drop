@@ -67,15 +67,22 @@ sin texto, y que sea **el mismo icono que eligió para el launcher**.
 
 ---
 
-## Bloque C: catálogo gratis de módulos, todo desde GitHub (estilo Orion Store)
+## Bloque C: catálogo gratis de módulos en un repo aparte (estilo Orion Store)
 
 La tienda que trajo Mochy 10 (`modules/browser/ModuleFeed.kt`) pide el servidor de Mochy, su Discord y builds oficiales:
 en Dezzy sale "no oficial". **Conserva esa misma pantalla** (más descargados, filtros, botón Instalar, el botón de Ajustes)
-pero aliméntala con el catálogo de Dezzy. Gratis, sin cuentas ni Discord (regla 2 de AGENTS.md). El único "servidor" es GitHub.
+pero aliméntala con catálogos de GitHub. Gratis, sin cuentas ni Discord (regla 2 de AGENTS.md).
 
-**C1. Lista de fuentes en el repo** (`catalog/sources.json`, en la raíz)
-- Cada entrada: `owner/repo` y, si el repo trae varios módulos, cuáles. Los autores nuevos pueden mandar un pull request a este archivo.
-- Ya cargados, de la lista del usuario:
+El catálogo va en **su propio repo**, `dezzy-music/mochy-module-catalog`, pequeño, para que cualquier fork (Dezzy, Mochy u otro)
+lo use con una dirección o le haga fork. El usuario crea ese repo vacío en GitHub. **Tú lo dejas armado en la carpeta
+`catalog-repo/`** de este proyecto, listo para copiarlo tal cual a ese repo. Nada de CI nuevo en el repo de Dezzy.
+
+**C1. Contenido de `catalog-repo/`**
+- `README.md`: qué es, cómo usarlo desde cualquier fork (la dirección del `catalog.json`), cómo hacerle fork y cómo un autor
+  agrega su módulo (etiqueta `mochy-module` + release con su `.mochypck`, o un PR a `sources.json`).
+  Una línea: "Hecho para Mochy Music (github.com/realidkroo/mochy-music) y sus forks".
+- `LICENSE`: MIT (lista y scripts), para que otros forks lo reutilicen sin problema. Los módulos siguen con la licencia de su autor.
+- `sources.json`: cada entrada `owner/repo` y, si el repo trae varios módulos, cuáles. Ya cargados, de la lista del usuario:
   - Oficiales (repo de Mochy): Monochrome, JioSaavn, Apple Music, Spotify, Navidrome
   - ggottes/qtide (Pool, Tidal, Qobuz, Deezer)
   - Ichiro786/ultima (manifest https://mochy-freeflac.vercel.app/manifest.json)
@@ -89,43 +96,45 @@ pero aliméntala con el catálogo de Dezzy. Gratis, sin cuentas ni Discord (regl
   - therielvokk-eng/RezChy-Evolution
   - valenelpequecorbalan/mochy-xeneize-os
   - Rikki53/ChordWave-Modules (ChordWave, Kanso, VitroPlayer, AURORA MIRROR, Retro Deck, glitch theme)
+- `scripts/build_catalog.py` (Python sin dependencias raras) y `.github/workflows/build-catalog.yml`:
+  - corre una vez al día y a mano (`workflow_dispatch`); usa solo el `GITHUB_TOKEN` del workflow, sin secretos nuevos;
+  - funciona igual en cualquier fork del repo catálogo (nada fijo a `dezzy-music`; usa el repo donde corre);
+  - por cada fuente lee de la API de GitHub:
+    - **descripción**: la del repo y el primer párrafo útil del README (sin insignias ni HTML);
+    - **imagen**: la primera imagen del README (URL absoluta) o la imagen social del repo;
+    - **autor**: dueño del repo, avatar y enlace (es el crédito);
+    - **instalable**: de la última release, el `.mochypck` o el zip con `manifest.json` (si no hay release, el `manifest.json` de la rama principal);
+    - **descargas**: suma de `download_count` de los archivos de las releases (para "más descargados");
+    - **tipo** (fuente, letras, tema, otro): del `manifest.json`; si no lo dice, "otro";
+    - estrellas, licencia (`license.spdx_id`) y fecha de última actualización;
+  - escribe `catalog.json` (con un campo `version` de formato, nombre y dueño del catálogo) y lo sube solo si cambió;
+  - **descubrir nuevos**: busca repos con la etiqueta **`mochy-module`** que no estén en `sources.json`, revisa que tengan algo
+    instalable y **abre un pull request** que los agrega. **Nunca los mete solos**: entran cuando el dueño del catálogo aprueba el PR;
+  - un repo que deja de responder o pierde su instalable queda `available: false` (no se borra).
+- `catalog.json`: la primera versión, generada corriendo el script una vez en local (con red).
 
-**C2. Robot diario: `.github/workflows/module-catalog.yml`** (CI nuevo, aprobado por el usuario el 11 dic 2026)
-- Corre una vez al día y a mano (`workflow_dispatch`). Usa solo el `GITHUB_TOKEN` del propio workflow; ningún secreto nuevo.
-- Script en `scripts/catalog/` (Python o Node, sin dependencias raras). Para cada fuente lee de la API de GitHub:
-  - **descripción**: la del repo y el primer párrafo útil del README (sin insignias ni HTML);
-  - **imagen**: la primera imagen del README (URL absoluta) o, si no hay, la imagen social del repo;
-  - **autor**: dueño del repo, su avatar y enlace (es el crédito);
-  - **instalable**: de la última release, el `.mochypck` o el zip con `manifest.json` (si no hay release, el `manifest.json` de la rama principal);
-  - **descargas**: la suma de `download_count` de los archivos de las releases (para "más descargados");
-  - **tipo** (fuente, letras, tema, otro): del `manifest.json` del módulo; si no lo dice, "otro";
-  - estrellas, licencia (`license.spdx_id`) y fecha de la última actualización.
-- Escribe `catalog/catalog.json` y lo sube solo si cambió.
-- **Descubrir nuevos**: busca repos con la etiqueta (topic) **`mochy-module`** que no estén en `sources.json`, revisa que tengan algo
-  instalable, y **abre un pull request** que los agrega. **Nunca los mete solos**: entran cuando el usuario aprueba el PR.
-- Un repo que deja de responder o pierde su instalable se marca `available: false` (no se borra).
-
-**C3. La app**
-- Descarga un solo archivo: `https://raw.githubusercontent.com/dezzy-music/dezzy-drop/<rama principal>/catalog/catalog.json`
-  (confirma la rama; deja la URL en una constante). Nada de llamadas a la API de GitHub desde el teléfono.
-- Guarda la última copia; si no hay internet, muestra esa. Copia de respaldo en `app/src/main/assets/catalog/catalog.json`
-  (la primera que genere el script), para el primer arranque sin red.
-- En la pantalla de la tienda: orden por más descargados, filtro por tipo, búsqueda, tarjeta con imagen, nombre,
-  descripción, autor (enlace a su repo) y **Instalar**, por el mismo camino que ya instala `.mochypck` / zip con `manifest.json`
+**C2. La app**
+- Catálogo de fábrica: `https://raw.githubusercontent.com/dezzy-music/mochy-module-catalog/main/catalog.json` (en una constante).
+  Nada de llamadas a la API de GitHub desde el teléfono: un solo archivo por catálogo.
+- **"Fuentes del catálogo"** en la tienda: agregar o quitar la dirección de otros catálogos (de otros forks). Se juntan en una
+  sola lista, sin repetir módulos (mismo `owner/repo` = uno solo), y cada tarjeta dice de qué catálogo vino.
+  El de fábrica se puede apagar pero no borrar.
+- Guarda la última copia de cada catálogo; sin internet, muestra esa. Copia de respaldo en
+  `app/src/main/assets/catalog/catalog.json` (la misma que generó el script) para el primer arranque sin red.
+- Pantalla de la tienda: orden por más descargados, filtro por tipo, búsqueda, tarjeta con imagen, nombre, descripción,
+  autor (enlace a su repo) y **Instalar**, por el mismo camino que ya instala `.mochypck` / zip con `manifest.json`
   (búscalo en `modules/`; no inventes otro). "No disponible por ahora" si `available: false`.
-- Las imágenes del README son de terceros: cargarlas con el cargador de imágenes de la app, con tamaño máximo, y si fallan,
-  un fondo neutro con la inicial del módulo.
+- Imágenes de terceros: con el cargador de imágenes de la app, tamaño máximo, y si fallan, fondo neutro con la inicial del módulo.
+- Si el repo catálogo todavía no existe (aún no se subió), la app usa la copia de `assets` sin mostrar error.
 
-**C4. Para los autores**
-- Sección corta en el README de Dezzy: "¿Hiciste un módulo? Ponle la etiqueta `mochy-module` a tu repo y publica una release
-  con tu `.mochypck`, o manda un PR a `catalog/sources.json`".
-- En el informe, tabla: módulo | autor | licencia | instalable sí/no | entra sí/no y por qué.
+**C3. Informe**: tabla módulo | autor | licencia | instalable sí/no | entra sí/no y por qué. Y los pasos exactos para que el
+usuario suba `catalog-repo/` a `dezzy-music/mochy-module-catalog`.
 
 ---
 
 ## Lo que no se toca
 
-Versión, firma, app ID (`com.mochyy.mochymusic`), los demás workflows de CI (solo se agrega `module-catalog.yml`), esquema de base de datos (la bóveda usa su propio índice cifrado,
+Versión, firma, app ID (`com.mochyy.mochymusic`), CI de Dezzy (el workflow del catálogo vive solo en `catalog-repo/`), esquema de base de datos (la bóveda usa su propio índice cifrado,
 no tablas nuevas), traducciones `values-*/`, secretos, `local.properties`. Créditos de Mochy y de CloudStream intactos.
 
 ---
@@ -136,7 +145,7 @@ no tablas nuevas), traducciones `values-*/`, secretos, `local.properties`. Créd
 
 1. Si tocaste `modules/cloudstream` (bloque B lo toca), primero `sh scripts/build-cloudstream.sh`.
 2. `./gradlew :app:compileArm64FossDebugKotlin`. Debe terminar en BUILD SUCCESSFUL. No borres la caché ni las carpetas `build`.
-3. Corre el script del catálogo una vez en local (con red) para generar el primer `catalog/catalog.json` y la copia de `assets`.
+3. Corre `catalog-repo/scripts/build_catalog.py` una vez en local (con red) para generar `catalog-repo/catalog.json` y la copia de `assets`.
 4. Revisa a mano lo que esa comprobación no ve: manifiesto (permisos o actividades nuevas, `tools:replace`),
    `app/proguard-rules.pro` (clases de biometric/Keystore si hace falta), Hilt (`@Inject`, `@Module`) en archivos nuevos,
    y reglas de backup que excluyan `vault/`.
