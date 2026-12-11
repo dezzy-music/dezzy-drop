@@ -46,12 +46,20 @@ Versión, firma, app ID, CI, esquema de base de datos de Dezzy (salvo lo de arri
 
 ---
 
-## Cómo comprobar (una sola vez al final)
+## Cómo comprobar (una sola vez al final, lo más rápido posible)
 
-1. `sh scripts/build-cloudstream.sh` y luego `./gradlew :app:assembleArm64FossRelease`.
-2. Commit en `dezzy-novedades` con mensaje claro (sin push).
-3. Informe en `design/informes/28-novedades-mochy-y-flow.md`:
+**No armes el APK.** Solo valida el código:
+
+1. Si cambiaste algo dentro de `modules/cloudstream`, primero `sh scripts/build-cloudstream.sh` (unos 3-5 min).
+2. `./gradlew :app:compileArm64FossDebugKotlin` (solo compila el código Kotlin). Debe terminar en BUILD SUCCESSFUL.
+   No borres la caché de Gradle ni las carpetas `build`: es lo que hace rápida la compilación.
+3. Antes de terminar, busca a mano los fallos que esa comprobación **no ve** (fallaron antes al armar el APK):
+   - etiquetas repetidas en `AndroidManifest.xml` entre Dezzy y las librerías nuevas (ya pasó con `android:label`);
+   - clases nuevas que las librerías nuevas necesiten en `app/proguard-rules.pro` (ya pasó con `java.beans`);
+   - inyección de Hilt (`@Inject`, `@Module`) en archivos que cambiaron.
+   Anota en el informe lo que revisaste.
+4. Commit en `dezzy-novedades` con mensaje claro (sin push).
+5. Informe en `design/informes/28-novedades-mochy-y-flow.md`:
    - qué entró de Mochy y de Flow (en palabras simples, por tema),
    - cada choque y cómo lo resolviste,
-   - qué dejaste fuera y por qué,
-   - tamaño del APK.
+   - qué dejaste fuera y por qué.
