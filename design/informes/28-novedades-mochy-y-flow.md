@@ -40,7 +40,7 @@ Del lado de Flow se excluyeron el reproductor de música, letras, radio, reconoc
 ## Comprobaciones
 
 - Se usó `./gradlew :app:compileArm64FossDebugKotlin`. Los intentos iniciales señalaron incompatibilidades de la fusión en componentes de interfaz, búsqueda y perfil, y dos recursos de descargas faltantes. Se corrigieron antes de repetir la tarea.
-- En el manifiesto, la aplicación conserva `tools:replace="android:label"` y su etiqueta Dezzy. Se revisaron las entradas nuevas del reproductor de bloqueo y del proceso aislado que carga paquetes. No se encontró duplicación de componentes ni de claves de texto dentro de un idioma.
+- En el manifiesto, la aplicación conserva `tools:replace="android:label"` y su etiqueta Dezzy. Se revisaron las entradas nuevas del reproductor de bloqueo y del proceso aislado de paquetes. Los manifiestos revisados de Google Play Services carecen de etiqueta de aplicación. La revisión de XML tampoco encontró componentes ni claves de texto duplicadas dentro de un idioma.
 - Las reglas de ProGuard conservan las de Dezzy, incluidas las de `java.beans`, y suman las de los paquetes, el catálogo y los tipos compartidos de Mochy.
 - La revisión de Hilt incluyó el enlace entre la aplicación y el filtro de Videos, el acceso a preferencias desde los modelos de pantalla y el servicio aislado de paquetes.
 - Sin APK ni pruebas en teléfono. La caché de Gradle se conservó.
