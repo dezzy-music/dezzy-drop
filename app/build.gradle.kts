@@ -347,11 +347,14 @@ extensions.configure<ApplicationExtension> {
 
     androidResources {
         generateLocaleConfig = true
+        noCompress += "tflite"
     }
 
     packaging {
         jniLibs {
-            useLegacyPackaging = false
+            useLegacyPackaging = true
+            // NextLib's two AARs ship byte-for-byte copies of these three libraries.
+            pickFirsts += listOf("**/libavcodec.so", "**/libavutil.so", "**/libswscale.so")
             keepDebugSymbols += listOf(
                 "**/libandroidx.graphics.path.so",
                 "**/libdatastore_shared_counter.so"
@@ -453,6 +456,13 @@ tasks.withType<org.jetbrains.kotlin.gradle.tasks.KotlinCompile>().configureEach 
 }
 
 dependencies {
+    implementation("com.lagradost:cloudstream3-app:4.9.1-4e4ab08") {
+        // Dezzy already ships this extractor. Upstream spells the JitPack group in lowercase.
+        exclude(group = "com.github.teamnewpipe", module = "NewPipeExtractor")
+    }
+    implementation(libs.newpipeextractor)
+    implementation("io.github.junkfood02.youtubedl-android:library:0.18.1")
+    implementation("io.github.junkfood02.youtubedl-android:ffmpeg:0.18.1")
     implementation(libs.guava)
     implementation(libs.coroutines.guava)
     implementation(libs.concurrent.futures)
@@ -494,6 +504,7 @@ dependencies {
     implementation(libs.coil.svg)
     implementation(libs.coil.gif)
     implementation(libs.coil.video)
+    implementation(libs.mediapipe.tasks.vision)
     implementation("com.caverock:androidsvg-aar:1.4")
     implementation(libs.coil.network.okhttp)
 

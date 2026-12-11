@@ -5,6 +5,8 @@
 
 package com.mochyy.mochymusic.calls
 
+import com.mochyy.mochymusic.social.SocialFeatures
+
 import android.Manifest
 import android.app.Notification
 import android.app.Service
@@ -42,6 +44,10 @@ class CallService : Service() {
     override fun onBind(intent: Intent?): IBinder? = null
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
+        if (!SocialFeatures.Enabled) {
+            stopSelf()
+            return START_NOT_STICKY
+        }
         // Android wants startForeground soon after startForegroundService: the first notice is built from what is true now
         val ok = goForeground(manager.ui.value.state != CallState.IDLE && manager.ui.value.state != CallState.ENDED, noticeFor(manager.ui.value, receiving = true), manager.ui.value.cameraOn)
         if (!ok) {
@@ -123,6 +129,7 @@ class CallService : Service() {
     companion object {
         /** Starts the service (from the screen, a ringing call or the switch). Never throws: Android may refuse in the background. */
         fun start(context: Context) {
+            if (!SocialFeatures.Enabled) return
             runCatching { ContextCompat.startForegroundService(context, Intent(context, CallService::class.java)) }
                 .onFailure { Timber.tag("Calls").i("call service not started: ${it.javaClass.simpleName}") }
         }
@@ -135,6 +142,7 @@ class CallActionReceiver : BroadcastReceiver() {
     @Inject lateinit var manager: CallManager
 
     override fun onReceive(context: Context, intent: Intent) {
+        if (!SocialFeatures.Enabled) return
         when (intent.action) {
             CallNotifications.ActionDecline -> manager.decline()
             CallNotifications.ActionHangUp -> manager.hangUp()
@@ -148,6 +156,7 @@ class CallActionReceiver : BroadcastReceiver() {
  */
 class CallBootReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
+        if (!SocialFeatures.Enabled) return
         if (intent.action != Intent.ACTION_BOOT_COMPLETED && intent.action != Intent.ACTION_MY_PACKAGE_REPLACED) return
         val on = runCatching { context.dataStore[CallReceiveKey] == true }.getOrDefault(false)
         if (on) CallService.start(context)

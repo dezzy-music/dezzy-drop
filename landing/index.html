@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dezzy — Tu música, tus letras y tus videos en Android</title>
+  <meta name="description" content="Reproductor de música y video para Android, libre y sin anuncios. Letras sincronizadas, traducción, CrossMix, Máquina del tiempo y código abierto.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#entrada" aria-label="Inicio de Dezzy">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>Dezzy</span>
+      </a>
+      <nav class="topbar-nav" aria-label="Navegación principal">
+        <a class="nav-link" href="#reproductor">Funciones</a>
+        <a class="nav-link" href="#cierre">Descargar</a>
+        <a class="nav-link" href="https://github.com/dezzy-music/dezzy-drop" target="_blank" rel="noopener noreferrer">Código</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido" class="stage">
+    <div class="stage-grid">
+      <div class="phone-column">
+        <div class="phone-sticky">
+          <div class="phone-frame" role="region" aria-label="Vista previa interactiva de Dezzy en teléfono">
+            <div class="phone-speaker" aria-hidden="true"></div>
+            <div class="phone-statusbar" aria-hidden="true">
+              <span class="status-time">14:20</span>
+              <div class="status-icons">
+                <span class="status-signal"></span>
+                <span class="status-battery"><span></span></span>
+              </div>
+            </div>
+
+            <div class="phone-screen">
+              <div class="screen-layer is-active" data-screen="01-inicio">
+                <video
+                  muted
+                  loop
+                  playsinline
+                  preload="none"
+                  poster="media/01-inicio.jpg"
+                  aria-label="Pantalla de inicio de Dezzy con portadas, mixes y recomendaciones"
+                  data-src-mp4="media/01-inicio.mp4"
+                  data-src-webm="media/01-inicio.webm">
+                </video>
+              </div>
+
+              <div class="screen-layer" data-screen="02-reproductor">
+                <video
+                  muted
+                  loop
+                  playsinline
+                  preload="none"
+                  poster="media/02-reproductor.jpg"
+                  aria-label="Reproductor de Dezzy mostrando la letra sincronizada resaltándose línea por línea"
+                  data-src-mp4="media/02-reproductor.mp4"
+                  data-src-webm="media/02-reproductor.webm">
+                </video>
+              </div>
+
+              <div class="screen-layer" data-screen="03-letras">
+                <video
+                  muted
+                  loop
+                  playsinline
+                  preload="none"
+                  poster="media/03-letras.jpg"
+                  aria-label="Letra de la canción traducida al español debajo de cada línea original"
+                  data-src-mp4="media/03-letras.mp4"
+                  data-src-webm="media/03-letras.webm">
+                </video>
+              </div>
+
+              <div class="screen-layer screen-missing" data-screen="04-dj" role="img" aria-label="Vista de DJ Dezzy no disponible: falta el archivo 04-dj">
+                <div class="missing-poster">
+                  <span class="missing-name">04-dj</span>
+                  <span class="missing-note">Clip no grabado (requiere clave de API)</span>
+                </div>
+              </div>
+
+              <div class="screen-layer" data-screen="05-crossmix">
+                <video
+                  muted
+                  loop
+                  playsinline
+                  preload="none"
+                  poster="media/05-crossmix.jpg"
+                  aria-label="Transición CrossMix mezclando dos canciones mientras la portada cambia poco a poco"
+                  data-src-mp4="media/05-crossmix.mp4"
+                  data-src-webm="media/05-crossmix.webm">
+                </video>
+              </div>
+
+              <div class="screen-layer" data-screen="06-adn">
+                <video
+                  muted
+                  loop
+                  playsinline
+                  preload="none"
+                  poster="media/06-adn.jpg"
+                  aria-label="Pantalla ADN de la canción con tu historial de escucha y artistas similares"
+                  data-src-mp4="media/06-adn.mp4"
+                  data-src-webm="media/06-adn.webm">
+                </video>
+              </div>
+
+              <div class="screen-layer" data-screen="07-maquina">
+                <video
+                  muted
+                  loop
+                  playsinline
+                  preload="none"
+                  poster="media/07-maquina.jpg"
+                  aria-label="Máquina del tiempo cambiando de mes a todo el año con portadas y lista"
+                  data-src-mp4="media/07-maquina.mp4"
+                  data-src-webm="media/07-maquina.webm">
+                </video>
+              </div>
+
+              <div class="screen-layer" data-screen="08-social">
+                <video
+                  muted
+                  loop
+                  playsinline
+                  preload="none"
+                  poster="media/08-social.jpg"
+                  aria-label="Perfil con portada en video y Muro social de Dezzy"
+                  data-src-mp4="media/08-social.mp4"
+                  data-src-webm="media/08-social.webm">
+                </video>
+              </div>
+
+              <div class="screen-layer" data-screen="09-videos">
+                <video
+                  muted
+                  loop
+                  playsinline
+                  preload="none"
+                  poster="media/09-videos.jpg"
+                  aria-label="Pestaña de Videos y reproducción de video en la app"
+                  data-src-mp4="media/09-videos.mp4"
+                  data-src-webm="media/09-videos.webm">
+                </video>
+              </div>
+
+              <div class="screen-layer" data-screen="10-descargas">
+                <video
+                  muted
+                  loop
+                  playsinline
+                  preload="none"
+                  poster="media/10-descargas.jpg"
+                  aria-label="Descarga de una canción completándose para escuchar sin conexión"
+                  data-src-mp4="media/10-descargas.mp4"
+                  data-src-webm="media/10-descargas.webm">
+                </video>
+              </div>
+            </div>
+
+            <div class="phone-gesturebar" aria-hidden="true"><span></span></div>
+          </div>
+          <p class="phone-caption" id="phone-caption" aria-live="polite">Inicio de Dezzy</p>
+        </div>
+      </div>
+
+      <div class="story-column">
+        <section id="entrada" class="step hero-step is-current" data-target="01-inicio" data-caption="Inicio de Dezzy">
+          <h1>Música y videos en Android, sin anuncios</h1>
+          <p class="hero-lead">Escucha tus archivos locales o el catálogo público con letras al ritmo, mezclas continuas y cero rastreadores.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://github.com/dezzy-music/dezzy-drop/releases/latest" target="_blank" rel="noopener noreferrer">
+              Descargar APK
+            </a>
+            <a class="btn btn-secondary" href="#reproductor">
+              Ver cómo funciona
+            </a>
+          </div>
+          <p class="hero-note">Android 8.0 o superior. Usa el catálogo público de YouTube y tus carpetas locales.</p>
+        </section>
+
+        <section id="reproductor" class="step" data-target="02-reproductor" data-caption="Reproductor con letra sincronizada">
+          <h2>Letra sincronizada mientras suena</h2>
+          <p>Cada verso se ilumina en el momento exacto y puedes tocar cualquier línea para saltar directo a esa parte de la canción. Muestra el formato real de cada pista y reproduce tus propios archivos FLAC, MP3 u OGG.</p>
+        </section>
+
+        <section id="letras" class="step" data-target="03-letras" data-caption="Letras y traducción">
+          <h2>Traducción debajo de cada frase</h2>
+          <p>Activa la traducción al español directamente sobre la letra sincronizada para entender cada verso sin salir del reproductor ni cambiar de aplicación.</p>
+        </section>
+
+        <section id="dj" class="step" data-target="04-dj" data-caption="DJ Dezzy (clip pendiente)">
+          <h2>Un DJ que presenta la siguiente pista</h2>
+          <p>Cuando configuras tu propia clave en ajustes, DJ Dezzy comenta entre canciones según lo que estás escuchando. Todo corre desde tu teléfono, sin cuentas obligatorias.</p>
+        </section>
+
+        <section id="crossmix" class="step" data-target="05-crossmix" data-caption="CrossMix en transición">
+          <h2>Mezcla continua entre canciones</h2>
+          <p>CrossMix une el final de una pista con el inicio de la siguiente y funde las dos portadas poco a poco para que la música no se corte en seco.</p>
+        </section>
+
+        <section id="adn" class="step" data-target="06-adn" data-caption="ADN de la canción">
+          <h2>El ADN de cada canción</h2>
+          <p>Consulta cuántas veces escuchaste un tema, cuántas horas llevas con él, en qué mes sonó más y con qué otros artistas se parece dentro de tu biblioteca.</p>
+        </section>
+
+        <section id="maquina" class="step" data-target="07-maquina" data-caption="Máquina del tiempo">
+          <h2>Máquina del tiempo</h2>
+          <p>Viaja a cualquier mes o repasa todo el año con tus portadas, tus artistas más escuchados y la lista de temas que definieron esa etapa.</p>
+        </section>
+
+        <section id="social" class="step" data-target="08-social" data-caption="Perfil y Muro social">
+          <h2>Perfil, Muro y Cerca de ti</h2>
+          <p>Personaliza tu perfil con portada en video, comparte canciones en el Muro, conversa por Mensajes o explora el mapa de Cerca de ti cuando quieras descubrir qué suena alrededor.</p>
+        </section>
+
+        <section id="videos" class="step" data-target="09-videos" data-caption="Pestaña Videos">
+          <h2>Videos integrados en la misma app</h2>
+          <p>Cambia a la pestaña Videos para ver conciertos, videoclips y tu historial audiovisual en pantalla completa, con controles rápidos y sin interrupciones publicitarias.</p>
+        </section>
+
+        <section id="descargas" class="step" data-target="10-descargas" data-caption="Descargas sin conexión">
+          <h2>Descarga y escucha sin conexión</h2>
+          <p>Guarda canciones o videos en tu teléfono con un toque para llevarlos en el metro, de viaje o donde no tengas señal, siempre libre de anuncios.</p>
+        </section>
+
+        <section id="cierre" class="step closing-step" data-target="01-inicio" data-caption="Descarga Dezzy para Android">
+          <h2>Instala Dezzy en tu Android</h2>
+          <p>Descarga el archivo APK más reciente desde GitHub o escanea el código QR con la cámara de tu teléfono.</p>
+
+          <div class="closing-grid">
+            <div class="closing-actions">
+              <a class="btn btn-primary" href="https://github.com/dezzy-music/dezzy-drop/releases/latest" target="_blank" rel="noopener noreferrer">
+                Descargar última versión
+              </a>
+              <div class="repo-row">
+                <a class="btn btn-secondary" href="https://github.com/dezzy-music/dezzy-drop" target="_blank" rel="noopener noreferrer">
+                  Ver código en GitHub
+                </a>
+                <span class="fork-badge">Nació como fork de <a href="https://github.com/realidkroo/mochy-music" target="_blank" rel="noopener noreferrer">Mochy Music</a></span>
+              </div>
+              <button type="button" class="btn btn-ghost" id="copy-link-btn" data-url="https://github.com/dezzy-music/dezzy-drop/releases/latest">
+                Copiar enlace de descarga
+              </button>
+              <span class="copy-status" id="copy-status" role="status" aria-live="polite"></span>
+            </div>
+
+            <div class="qr-box">
+              <div id="qr-container" class="qr-code" role="img" aria-label="Código QR para descargar Dezzy desde GitHub Releases"></div>
+              <p class="qr-label">Escanea para abrir Releases</p>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-credits">
+        <p>
+          <strong>Dezzy</strong> está hecho a partir de
+          <a href="https://github.com/realidkroo/mochy-music" target="_blank" rel="noopener noreferrer">Mochy Music</a> de realidkroo,
+          <a href="https://github.com/vivizzz007/vivi-music" target="_blank" rel="noopener noreferrer">ViviMusic</a> de vivizzz007Z,
+          <a href="https://github.com/mostafaalagamy/Metrolist" target="_blank" rel="noopener noreferrer">Metrolist</a> de Mostafa Alagamy y
+          <a href="https://github.com/Flow-Tube/Flow" target="_blank" rel="noopener noreferrer">Flow</a> de A-EDev.
+        </p>
+        <p>
+          Software libre bajo licencia <strong>GPL-3.0</strong>. Código fuente en
+          <a href="https://github.com/dezzy-music/dezzy-drop" target="_blank" rel="noopener noreferrer">github.com/dezzy-music/dezzy-drop</a>.
+        </p>
+        <p>
+          Audio de demostración en las secciones de letras: «Amazing Grace», interpretada por The United States Air Force Band Airmen of Note
+          (<a href="https://commons.wikimedia.org/wiki/File:Amazing_Grace_(USAFB_jazz_vocal).ogg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>, Dominio público).
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="qr.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

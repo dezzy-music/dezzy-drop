@@ -395,6 +395,8 @@ class PlayerConnection(
 
     /** Crossmix has the next song playing over the end of this one */
     val isCrossmixing = service.crossmixMixing
+    /** 0..1 progress of the active Crossmix or crossfade transition, or null when idle */
+    val crossmixProgress = service.crossmixProgress
 
     /** asks the player to open, then open its studio (the selector); from "Customize player" in settings */
     val studioRequests = kotlinx.coroutines.flow.MutableStateFlow(0L)

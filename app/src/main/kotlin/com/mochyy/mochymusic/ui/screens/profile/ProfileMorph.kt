@@ -337,8 +337,8 @@ private fun ProfileBackdrop(state: ProfileMorphState) {
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .drawBehind { drawRect(Color.Black, alpha = state.backdrop.value) }
-            .recapDots(color = { ProfileDots }, alpha = { state.backdrop.value * state.backdrop.value }),
+            .drawBehind { drawRect(com.mochyy.mochymusic.ui.theme.AppThemeState.palette.page, alpha = state.backdrop.value) }
+            .recapDots(color = { com.mochyy.mochymusic.ui.theme.AppThemeState.palette.let { if (it.isDark) ProfileDots else Color.Black.copy(alpha = 0.08f) } }, alpha = { state.backdrop.value * state.backdrop.value }),
     )
 }
 

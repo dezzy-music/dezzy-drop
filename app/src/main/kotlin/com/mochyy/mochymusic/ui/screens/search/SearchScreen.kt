@@ -365,6 +365,11 @@ private fun SearchBrowseContent(
     recognizeViewModel: com.mochyy.mochymusic.ui.screens.recognize.RecognizeViewModel = hiltViewModel(),
 ) {
     val sections by viewModel.moodAndGenres.collectAsState()
+    val genreCovers by viewModel.genreCovers.collectAsState()
+    val genreCutouts by viewModel.genreCutouts.collectAsState()
+    val mixes by viewModel.mixes.collectAsState()
+    val historyMixes by viewModel.historyMixes.collectAsState()
+    val playerConnection = LocalPlayerConnection.current
     val recognized by recognizeViewModel.recent.collectAsState()
     val bottomInset = LocalPlayerAwareWindowInsets.current
         .asPaddingValues()
@@ -378,9 +383,6 @@ private fun SearchBrowseContent(
             bottom = bottomInset + 24.dp,
         ),
     ) {
-        item(key = "clips_entry") {
-            com.mochyy.mochymusic.ui.screens.clips.ClipsEntryRow(onClick = { navController.navigate("clips") })
-        }
         if (recognized.isNotEmpty()) {
             item(key = "recognized_recent") {
                 com.mochyy.mochymusic.ui.screens.recognize.RecognizedRecentRow(
@@ -390,14 +392,33 @@ private fun SearchBrowseContent(
                 )
             }
         }
+        radioItems(
+            mixes,
+            historyMixes,
+            onPlayHistory = { song -> playerConnection?.playQueue(YouTubeQueue.radio(song.toMediaMetadata())) },
+        ) { mix ->
+            playerConnection?.playQueue(YouTubeQueue(mix.playEndpoint ?: mix.radioEndpoint ?: WatchEndpoint(playlistId = mix.id)))
+        }
         val list = sections
         if (list == null) {
             item(key = "loading") {
-                Box(
-                    modifier = Modifier.fillMaxWidth().height(220.dp),
-                    contentAlignment = Alignment.Center,
+                // empty cards of the real sizes that shine softly, never a made-up picture
+                Row(
+                    modifier = Modifier.fillMaxWidth().padding(horizontal = SearchHorizontalPadding),
+                    horizontalArrangement = Arrangement.spacedBy(10.dp),
                 ) {
-                    SearchLoadingDots()
+                    listOf(listOf(200, 80, 166), listOf(166, 200, 80)).forEach { heights ->
+                        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                            heights.forEach { h ->
+                                GenreTile(
+                                    title = "",
+                                    art = GenreArt(R.drawable.genre_other_1, h, SearchColors.TileHigh),
+                                    onClick = {},
+                                    modifier = Modifier.fillMaxWidth(),
+                                )
+                            }
+                        }
+                    }
                 }
             }
         } else {
@@ -429,10 +450,16 @@ private fun SearchBrowseContent(
                                 ) {
                                     column.forEach { slot ->
                                         val genre = section.items[slot.index]
+                                        val coverKey = "${genre.endpoint.browseId}|${genre.endpoint.params.orEmpty()}"
+                                        androidx.compose.runtime.LaunchedEffect(coverKey) {
+                                            viewModel.requestGenreCover(genre.endpoint.browseId, genre.endpoint.params)
+                                        }
                                         GenreTile(
                                             title = genre.title,
                                             art = arts[slot.index],
                                             height = slot.height,
+                                            coverUrl = genreCovers[coverKey],
+                                            cutoutPath = genreCutouts[coverKey],
                                             onClick = {
                                                 navController.navigate(
                                                     "genre/${genre.endpoint.browseId}?params=${genre.endpoint.params}"

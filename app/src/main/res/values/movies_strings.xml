@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dezzy_app_label" translatable="false">Dezzy</string>
+    <string name="movies_and_series">Películas y series</string>
+    <string name="cloudstream_movies_credit">Películas y series basadas en CloudStream</string>
+</resources>

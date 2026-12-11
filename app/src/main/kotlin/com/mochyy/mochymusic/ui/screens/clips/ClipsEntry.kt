@@ -2,6 +2,8 @@
 
 package com.mochyy.mochymusic.ui.screens.clips
 
+import com.mochyy.mochymusic.social.SocialFeatures
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
@@ -33,6 +35,7 @@ import com.mochyy.mochymusic.R
 
 @Composable
 fun ClipsEntryRow(onClick: () -> Unit, modifier: Modifier = Modifier) {
+    if (!SocialFeatures.Enabled) return
     Row(
         modifier
             .fillMaxWidth()

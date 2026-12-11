@@ -18,6 +18,7 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+    <uses-permission android:name="android.permission.SET_WALLPAPER" />
     <!-- recognizing music from the quick settings button listens with the microphone while the app is closed -->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" />
     <!-- the tv link: a quiet background service so a paired tv can reach the phone, and the wi-fi discovery it needs -->
@@ -103,12 +104,13 @@
         android:enableOnBackInvokedCallback="true"
         android:fullBackupContent="@xml/backup_rules"
         android:icon="@mipmap/ic_launcher"
-        android:label="@string/app_name"
+        android:label="@string/dezzy_app_label"
         android:networkSecurityConfig="@xml/network_security_config"
         android:requestLegacyExternalStorage="true"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="false"
         android:theme="@style/Theme.mochy"
+        tools:replace="android:label"
         tools:targetApi="tiramisu">
         <uses-library
             android:name="org.apache.http.legacy"
@@ -260,7 +262,7 @@
             android:enabled="true"
             android:exported="true"
             android:icon="@mipmap/ic_launcher"
-            android:label="@string/app_name"
+            android:label="@string/dezzy_app_label"
             android:roundIcon="@mipmap/ic_launcher"
             android:targetActivity=".MainActivity">
             <intent-filter>
@@ -276,7 +278,7 @@
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/app_icon_d_1"
-            android:label="@string/app_name"
+            android:label="@string/dezzy_app_label"
             android:roundIcon="@mipmap/app_icon_d_1"
             android:targetActivity=".MainActivity">
             <intent-filter>
@@ -292,7 +294,7 @@
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/app_icon_d_2"
-            android:label="@string/app_name"
+            android:label="@string/dezzy_app_label"
             android:roundIcon="@mipmap/app_icon_d_2"
             android:targetActivity=".MainActivity">
             <intent-filter>
@@ -308,7 +310,7 @@
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/app_icon_d_3"
-            android:label="@string/app_name"
+            android:label="@string/dezzy_app_label"
             android:roundIcon="@mipmap/app_icon_d_3"
             android:targetActivity=".MainActivity">
             <intent-filter>
@@ -324,7 +326,7 @@
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/app_icon_d_4"
-            android:label="@string/app_name"
+            android:label="@string/dezzy_app_label"
             android:roundIcon="@mipmap/app_icon_d_4"
             android:targetActivity=".MainActivity">
             <intent-filter>
@@ -340,7 +342,7 @@
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/app_icon_d_5"
-            android:label="@string/app_name"
+            android:label="@string/dezzy_app_label"
             android:roundIcon="@mipmap/app_icon_d_5"
             android:targetActivity=".MainActivity">
             <intent-filter>
@@ -356,7 +358,7 @@
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/app_icon_d_6"
-            android:label="@string/app_name"
+            android:label="@string/dezzy_app_label"
             android:roundIcon="@mipmap/app_icon_d_6"
             android:targetActivity=".MainActivity">
             <intent-filter>
@@ -372,7 +374,7 @@
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/app_icon_d_7"
-            android:label="@string/app_name"
+            android:label="@string/dezzy_app_label"
             android:roundIcon="@mipmap/app_icon_d_7"
             android:targetActivity=".MainActivity">
             <intent-filter>
@@ -388,7 +390,7 @@
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/app_icon_d_8"
-            android:label="@string/app_name"
+            android:label="@string/dezzy_app_label"
             android:roundIcon="@mipmap/app_icon_d_8"
             android:targetActivity=".MainActivity">
             <intent-filter>
@@ -404,7 +406,7 @@
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/app_icon_d_9"
-            android:label="@string/app_name"
+            android:label="@string/dezzy_app_label"
             android:roundIcon="@mipmap/app_icon_d_9"
             android:targetActivity=".MainActivity">
             <intent-filter>
@@ -420,7 +422,7 @@
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/app_icon_d_10"
-            android:label="@string/app_name"
+            android:label="@string/dezzy_app_label"
             android:roundIcon="@mipmap/app_icon_d_10"
             android:targetActivity=".MainActivity">
             <intent-filter>
@@ -436,7 +438,7 @@
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/app_icon_star_0"
-            android:label="@string/app_name"
+            android:label="@string/dezzy_app_label"
             android:roundIcon="@mipmap/app_icon_star_0"
             android:targetActivity=".MainActivity">
             <intent-filter>
@@ -452,7 +454,7 @@
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/app_icon_star_1"
-            android:label="@string/app_name"
+            android:label="@string/dezzy_app_label"
             android:roundIcon="@mipmap/app_icon_star_1"
             android:targetActivity=".MainActivity">
             <intent-filter>
@@ -468,7 +470,7 @@
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/app_icon_star_2"
-            android:label="@string/app_name"
+            android:label="@string/dezzy_app_label"
             android:roundIcon="@mipmap/app_icon_star_2"
             android:targetActivity=".MainActivity">
             <intent-filter>
@@ -484,7 +486,7 @@
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/app_icon_star_3"
-            android:label="@string/app_name"
+            android:label="@string/dezzy_app_label"
             android:roundIcon="@mipmap/app_icon_star_3"
             android:targetActivity=".MainActivity">
             <intent-filter>
@@ -500,7 +502,7 @@
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/app_icon_star_4"
-            android:label="@string/app_name"
+            android:label="@string/dezzy_app_label"
             android:roundIcon="@mipmap/app_icon_star_4"
             android:targetActivity=".MainActivity">
             <intent-filter>
@@ -516,7 +518,7 @@
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/app_icon_star_5"
-            android:label="@string/app_name"
+            android:label="@string/dezzy_app_label"
             android:roundIcon="@mipmap/app_icon_star_5"
             android:targetActivity=".MainActivity">
             <intent-filter>
@@ -532,7 +534,7 @@
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/app_icon_star_6"
-            android:label="@string/app_name"
+            android:label="@string/dezzy_app_label"
             android:roundIcon="@mipmap/app_icon_star_6"
             android:targetActivity=".MainActivity">
             <intent-filter>
@@ -548,7 +550,7 @@
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/app_icon_star_7"
-            android:label="@string/app_name"
+            android:label="@string/dezzy_app_label"
             android:roundIcon="@mipmap/app_icon_star_7"
             android:targetActivity=".MainActivity">
             <intent-filter>
@@ -564,7 +566,7 @@
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/app_icon_star_8"
-            android:label="@string/app_name"
+            android:label="@string/dezzy_app_label"
             android:roundIcon="@mipmap/app_icon_star_8"
             android:targetActivity=".MainActivity">
             <intent-filter>
@@ -580,7 +582,7 @@
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/app_icon_star_9"
-            android:label="@string/app_name"
+            android:label="@string/dezzy_app_label"
             android:roundIcon="@mipmap/app_icon_star_9"
             android:targetActivity=".MainActivity">
             <intent-filter>
@@ -596,7 +598,7 @@
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/app_icon_star_10"
-            android:label="@string/app_name"
+            android:label="@string/dezzy_app_label"
             android:roundIcon="@mipmap/app_icon_star_10"
             android:targetActivity=".MainActivity">
             <intent-filter>
@@ -612,7 +614,7 @@
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/app_icon_anime_white"
-            android:label="@string/app_name"
+            android:label="@string/dezzy_app_label"
             android:roundIcon="@mipmap/app_icon_anime_white"
             android:targetActivity=".MainActivity">
             <intent-filter>
@@ -628,7 +630,7 @@
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/app_icon_anime_dark"
-            android:label="@string/app_name"
+            android:label="@string/dezzy_app_label"
             android:roundIcon="@mipmap/app_icon_anime_dark"
             android:targetActivity=".MainActivity">
             <intent-filter>
@@ -644,7 +646,7 @@
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/app_icon_anime_material"
-            android:label="@string/app_name"
+            android:label="@string/dezzy_app_label"
             android:roundIcon="@mipmap/app_icon_anime_material"
             android:targetActivity=".MainActivity">
             <intent-filter>
@@ -660,7 +662,7 @@
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/app_icon_anime_transparent"
-            android:label="@string/app_name"
+            android:label="@string/dezzy_app_label"
             android:roundIcon="@mipmap/app_icon_anime_transparent"
             android:targetActivity=".MainActivity">
             <intent-filter>
@@ -677,7 +679,7 @@
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/app_icon_d_custom_red"
-            android:label="@string/app_name"
+            android:label="@string/dezzy_app_label"
             android:roundIcon="@mipmap/app_icon_d_custom_red"
             android:targetActivity=".MainActivity">
             <intent-filter>
@@ -693,7 +695,7 @@
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/app_icon_d_custom_orange"
-            android:label="@string/app_name"
+            android:label="@string/dezzy_app_label"
             android:roundIcon="@mipmap/app_icon_d_custom_orange"
             android:targetActivity=".MainActivity">
             <intent-filter>
@@ -709,7 +711,7 @@
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/app_icon_d_custom_yellow"
-            android:label="@string/app_name"
+            android:label="@string/dezzy_app_label"
             android:roundIcon="@mipmap/app_icon_d_custom_yellow"
             android:targetActivity=".MainActivity">
             <intent-filter>
@@ -725,7 +727,7 @@
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/app_icon_d_custom_green"
-            android:label="@string/app_name"
+            android:label="@string/dezzy_app_label"
             android:roundIcon="@mipmap/app_icon_d_custom_green"
             android:targetActivity=".MainActivity">
             <intent-filter>
@@ -741,7 +743,7 @@
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/app_icon_d_custom_teal"
-            android:label="@string/app_name"
+            android:label="@string/dezzy_app_label"
             android:roundIcon="@mipmap/app_icon_d_custom_teal"
             android:targetActivity=".MainActivity">
             <intent-filter>
@@ -757,7 +759,7 @@
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/app_icon_d_custom_sky"
-            android:label="@string/app_name"
+            android:label="@string/dezzy_app_label"
             android:roundIcon="@mipmap/app_icon_d_custom_sky"
             android:targetActivity=".MainActivity">
             <intent-filter>
@@ -773,7 +775,7 @@
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/app_icon_d_custom_blue"
-            android:label="@string/app_name"
+            android:label="@string/dezzy_app_label"
             android:roundIcon="@mipmap/app_icon_d_custom_blue"
             android:targetActivity=".MainActivity">
             <intent-filter>
@@ -789,7 +791,7 @@
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/app_icon_d_custom_indigo"
-            android:label="@string/app_name"
+            android:label="@string/dezzy_app_label"
             android:roundIcon="@mipmap/app_icon_d_custom_indigo"
             android:targetActivity=".MainActivity">
             <intent-filter>
@@ -805,7 +807,7 @@
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/app_icon_d_custom_purple"
-            android:label="@string/app_name"
+            android:label="@string/dezzy_app_label"
             android:roundIcon="@mipmap/app_icon_d_custom_purple"
             android:targetActivity=".MainActivity">
             <intent-filter>
@@ -821,7 +823,7 @@
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/app_icon_d_custom_pink"
-            android:label="@string/app_name"
+            android:label="@string/dezzy_app_label"
             android:roundIcon="@mipmap/app_icon_d_custom_pink"
             android:targetActivity=".MainActivity">
             <intent-filter>
@@ -837,7 +839,7 @@
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/app_icon_d_custom_graphite"
-            android:label="@string/app_name"
+            android:label="@string/dezzy_app_label"
             android:roundIcon="@mipmap/app_icon_d_custom_graphite"
             android:targetActivity=".MainActivity">
             <intent-filter>
@@ -853,7 +855,7 @@
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/app_icon_d_custom_cream"
-            android:label="@string/app_name"
+            android:label="@string/dezzy_app_label"
             android:roundIcon="@mipmap/app_icon_d_custom_cream"
             android:targetActivity=".MainActivity">
             <intent-filter>
@@ -869,7 +871,7 @@
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/app_icon_star_custom_red"
-            android:label="@string/app_name"
+            android:label="@string/dezzy_app_label"
             android:roundIcon="@mipmap/app_icon_star_custom_red"
             android:targetActivity=".MainActivity">
             <intent-filter>
@@ -885,7 +887,7 @@
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/app_icon_star_custom_orange"
-            android:label="@string/app_name"
+            android:label="@string/dezzy_app_label"
             android:roundIcon="@mipmap/app_icon_star_custom_orange"
             android:targetActivity=".MainActivity">
             <intent-filter>
@@ -901,7 +903,7 @@
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/app_icon_star_custom_yellow"
-            android:label="@string/app_name"
+            android:label="@string/dezzy_app_label"
             android:roundIcon="@mipmap/app_icon_star_custom_yellow"
             android:targetActivity=".MainActivity">
             <intent-filter>
@@ -917,7 +919,7 @@
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/app_icon_star_custom_green"
-            android:label="@string/app_name"
+            android:label="@string/dezzy_app_label"
             android:roundIcon="@mipmap/app_icon_star_custom_green"
             android:targetActivity=".MainActivity">
             <intent-filter>
@@ -933,7 +935,7 @@
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/app_icon_star_custom_teal"
-            android:label="@string/app_name"
+            android:label="@string/dezzy_app_label"
             android:roundIcon="@mipmap/app_icon_star_custom_teal"
             android:targetActivity=".MainActivity">
             <intent-filter>
@@ -949,7 +951,7 @@
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/app_icon_star_custom_sky"
-            android:label="@string/app_name"
+            android:label="@string/dezzy_app_label"
             android:roundIcon="@mipmap/app_icon_star_custom_sky"
             android:targetActivity=".MainActivity">
             <intent-filter>
@@ -965,7 +967,7 @@
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/app_icon_star_custom_blue"
-            android:label="@string/app_name"
+            android:label="@string/dezzy_app_label"
             android:roundIcon="@mipmap/app_icon_star_custom_blue"
             android:targetActivity=".MainActivity">
             <intent-filter>
@@ -981,7 +983,7 @@
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/app_icon_star_custom_indigo"
-            android:label="@string/app_name"
+            android:label="@string/dezzy_app_label"
             android:roundIcon="@mipmap/app_icon_star_custom_indigo"
             android:targetActivity=".MainActivity">
             <intent-filter>
@@ -997,7 +999,7 @@
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/app_icon_star_custom_purple"
-            android:label="@string/app_name"
+            android:label="@string/dezzy_app_label"
             android:roundIcon="@mipmap/app_icon_star_custom_purple"
             android:targetActivity=".MainActivity">
             <intent-filter>
@@ -1013,7 +1015,7 @@
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/app_icon_star_custom_pink"
-            android:label="@string/app_name"
+            android:label="@string/dezzy_app_label"
             android:roundIcon="@mipmap/app_icon_star_custom_pink"
             android:targetActivity=".MainActivity">
             <intent-filter>
@@ -1029,7 +1031,7 @@
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/app_icon_star_custom_graphite"
-            android:label="@string/app_name"
+            android:label="@string/dezzy_app_label"
             android:roundIcon="@mipmap/app_icon_star_custom_graphite"
             android:targetActivity=".MainActivity">
             <intent-filter>
@@ -1045,7 +1047,7 @@
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/app_icon_star_custom_cream"
-            android:label="@string/app_name"
+            android:label="@string/dezzy_app_label"
             android:roundIcon="@mipmap/app_icon_star_custom_cream"
             android:targetActivity=".MainActivity">
             <intent-filter>
@@ -1061,7 +1063,7 @@
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/app_icon_anime_custom_red"
-            android:label="@string/app_name"
+            android:label="@string/dezzy_app_label"
             android:roundIcon="@mipmap/app_icon_anime_custom_red"
             android:targetActivity=".MainActivity">
             <intent-filter>
@@ -1077,7 +1079,7 @@
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/app_icon_anime_custom_orange"
-            android:label="@string/app_name"
+            android:label="@string/dezzy_app_label"
             android:roundIcon="@mipmap/app_icon_anime_custom_orange"
             android:targetActivity=".MainActivity">
             <intent-filter>
@@ -1093,7 +1095,7 @@
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/app_icon_anime_custom_yellow"
-            android:label="@string/app_name"
+            android:label="@string/dezzy_app_label"
             android:roundIcon="@mipmap/app_icon_anime_custom_yellow"
             android:targetActivity=".MainActivity">
             <intent-filter>
@@ -1109,7 +1111,7 @@
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/app_icon_anime_custom_green"
-            android:label="@string/app_name"
+            android:label="@string/dezzy_app_label"
             android:roundIcon="@mipmap/app_icon_anime_custom_green"
             android:targetActivity=".MainActivity">
             <intent-filter>
@@ -1125,7 +1127,7 @@
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/app_icon_anime_custom_teal"
-            android:label="@string/app_name"
+            android:label="@string/dezzy_app_label"
             android:roundIcon="@mipmap/app_icon_anime_custom_teal"
             android:targetActivity=".MainActivity">
             <intent-filter>
@@ -1141,7 +1143,7 @@
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/app_icon_anime_custom_sky"
-            android:label="@string/app_name"
+            android:label="@string/dezzy_app_label"
             android:roundIcon="@mipmap/app_icon_anime_custom_sky"
             android:targetActivity=".MainActivity">
             <intent-filter>
@@ -1157,7 +1159,7 @@
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/app_icon_anime_custom_blue"
-            android:label="@string/app_name"
+            android:label="@string/dezzy_app_label"
             android:roundIcon="@mipmap/app_icon_anime_custom_blue"
             android:targetActivity=".MainActivity">
             <intent-filter>
@@ -1173,7 +1175,7 @@
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/app_icon_anime_custom_indigo"
-            android:label="@string/app_name"
+            android:label="@string/dezzy_app_label"
             android:roundIcon="@mipmap/app_icon_anime_custom_indigo"
             android:targetActivity=".MainActivity">
             <intent-filter>
@@ -1189,7 +1191,7 @@
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/app_icon_anime_custom_purple"
-            android:label="@string/app_name"
+            android:label="@string/dezzy_app_label"
             android:roundIcon="@mipmap/app_icon_anime_custom_purple"
             android:targetActivity=".MainActivity">
             <intent-filter>
@@ -1205,7 +1207,7 @@
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/app_icon_anime_custom_pink"
-            android:label="@string/app_name"
+            android:label="@string/dezzy_app_label"
             android:roundIcon="@mipmap/app_icon_anime_custom_pink"
             android:targetActivity=".MainActivity">
             <intent-filter>
@@ -1221,7 +1223,7 @@
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/app_icon_anime_custom_graphite"
-            android:label="@string/app_name"
+            android:label="@string/dezzy_app_label"
             android:roundIcon="@mipmap/app_icon_anime_custom_graphite"
             android:targetActivity=".MainActivity">
             <intent-filter>
@@ -1237,7 +1239,7 @@
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/app_icon_anime_custom_cream"
-            android:label="@string/app_name"
+            android:label="@string/dezzy_app_label"
             android:roundIcon="@mipmap/app_icon_anime_custom_cream"
             android:targetActivity=".MainActivity">
             <intent-filter>
@@ -1464,6 +1466,11 @@
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
         </service>
+
+        <service
+            android:name="androidx.work.impl.foreground.SystemForegroundService"
+            android:foregroundServiceType="dataSync"
+            tools:node="merge" />
 
         <receiver
             android:name="androidx.media3.session.MediaButtonReceiver"

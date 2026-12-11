@@ -2,6 +2,7 @@
 
 package com.mochyy.mochymusic.ui.player.menu
 
+import android.widget.Toast
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.CubicBezierEasing
@@ -38,6 +39,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -63,6 +65,7 @@ import com.mochyy.mochymusic.LocalDatabase
 import com.mochyy.mochymusic.LocalDownloadUtil
 import com.mochyy.mochymusic.LocalPlayerConnection
 import com.mochyy.mochymusic.R
+import com.mochyy.mochymusic.ui.screens.musicmap.wherePlaysRoute
 import com.mochyy.mochymusic.constants.CanvasBestQualityKey
 import com.mochyy.mochymusic.constants.KeepScreenOn
 import com.mochyy.mochymusic.constants.PlayVideoBackgroundKey
@@ -71,7 +74,11 @@ import com.mochyy.mochymusic.constants.VideoQualityKey
 import com.mochyy.mochymusic.ui.menu.songedit.SongEditSheet
 import com.mochyy.mochymusic.ui.menu.songedit.VideoPickerSheet
 import com.mochyy.mochymusic.ui.player.PlayerCanvasPlayback
+import com.mochyy.mochymusic.ui.player.YouTubeVideoUrlCache
+import com.mochyy.mochymusic.ui.player.findOfficialMusicVideoId
 import com.mochyy.mochymusic.ui.player.hasFoundVideo
+import com.mochyy.mochymusic.ui.screens.Screens
+import com.mochyy.mochymusic.ui.screens.video.VideoLaunchBridge
 import com.mochyy.mochymusic.ui.player.video.TrailingValue
 import com.mochyy.mochymusic.ui.player.video.VideoQualitySheet
 import com.mochyy.mochymusic.ui.player.video.YouTubeVideoSessions
@@ -88,6 +95,7 @@ import com.mochyy.mochymusic.ui.utils.resize
 import com.mochyy.mochymusic.utils.rememberEnumPreference
 import com.mochyy.mochymusic.utils.rememberPreference
 import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.launch
 import com.mochyy.mochymusic.ui.component.RemoteFocus
 import com.mochyy.mochymusic.ui.component.sheetHandleRoom
 
@@ -342,11 +350,56 @@ fun PlayerActionMenu(
                                 onOpenRoute("song_dna/${metadata.id}")
                             },
                         )
+                        Spacer(modifier = Modifier.height(SectionGap))
+                        MenuRow(
+                            icon = R.drawable.globe,
+                            title = androidx.compose.ui.res.stringResource(R.string.where_plays_menu),
+                            onClick = {
+                                onDismiss()
+                                onOpenRoute(wherePlaysRoute(metadata.id, metadata.title, metadata.artists.joinToString { it.name }, metadata.thumbnailUrl))
+                            },
+                        )
                     }
                 }
 
-                if (onFullVideo != null) {
+                val watchInVideosScope = rememberCoroutineScope()
+                var resolvingVideoForTab by remember { mutableStateOf(false) }
+                val canWatchInVideos = onOpenRoute != null && currentMetadata != null
+                if (canWatchInVideos) {
+                    val metadata = currentMetadata!!
                     Spacer(modifier = Modifier.height(SectionGap))
+                    MenuRow(
+                        icon = R.drawable.vid_ic_play,
+                        title = androidx.compose.ui.res.stringResource(R.string.watch_in_videos),
+                        onClick = {
+                            if (resolvingVideoForTab) return@MenuRow
+                            resolvingVideoForTab = true
+                            watchInVideosScope.launch {
+                                try {
+                                    val artistText = metadata.artists.joinToString(", ") { it.name }
+                                    val resolvedId =
+                                        YouTubeVideoSessions.showing?.videoId
+                                            ?: if (metadata.isVideoSong) metadata.id else null
+                                            ?: YouTubeVideoUrlCache.get(metadata.id)?.videoId
+                                            ?: findOfficialMusicVideoId(metadata.title, artistText)
+                                    if (resolvedId != null) {
+                                        playerConnection.player.pause()
+                                        VideoLaunchBridge.requestPlay(resolvedId, 0L)
+                                        onDismiss()
+                                        onOpenRoute!!(Screens.Videos.route)
+                                    } else {
+                                        Toast.makeText(context, R.string.watch_in_videos_not_found, Toast.LENGTH_SHORT).show()
+                                    }
+                                } finally {
+                                    resolvingVideoForTab = false
+                                }
+                            }
+                        },
+                    )
+                }
+
+                if (onFullVideo != null) {
+                    Spacer(modifier = Modifier.height(if (canWatchInVideos) 8.dp else SectionGap))
                     MenuRow(
                         icon = R.drawable.fullscreen,
                         title = androidx.compose.ui.res.stringResource(R.string.video_mode),
@@ -357,7 +410,7 @@ fun PlayerActionMenu(
                     )
                 }
 
-                var videoRowsShown = onFullVideo != null
+                var videoRowsShown = onFullVideo != null || canWatchInVideos
                 // with videos on, the song's video can be put right: "wrong video?" once one was found, "find video" when none was
                 val videoSong = currentMetadata
                 if (videoSong != null && (videoBackgroundOn || videoSong.isVideoSong)) {

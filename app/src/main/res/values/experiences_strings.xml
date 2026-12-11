@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="exp_tab_experiences">Experiences</string>
+    <string name="exp_header_subtitle">%1$s · %2$d things for today</string>
+    <string name="exp_live">LIVE</string>
+    <string name="exp_countries_count">%1$d countries</string>
+    <string name="exp_more_no1">+%1$d #1s</string>
+    <string name="exp_open">Open</string>
+    <string name="exp_continue_audiobook">Continue · Audiobook</string>
+    <string name="exp_chapter_short">Chapter %1$d</string>
+    <string name="exp_min_left">%1$d min left</string>
+    <string name="exp_all_section">All</string>
+    <string name="exp_soon_badge">Soon</string>
+
+    <string name="exp_title_map">Music map</string>
+    <string name="exp_sub_map">What\'s playing around the world</string>
+    <string name="exp_title_time_machine">Time machine</string>
+    <string name="exp_sub_time_machine">Travel through your years</string>
+    <string name="exp_title_dna">Song DNA</string>
+    <string name="exp_sub_dna">Where it comes from</string>
+    <string name="exp_sub_dna_empty">Listen to something first</string>
+    <string name="exp_title_audiobooks">Audiobooks</string>
+    <string name="exp_sub_audiobooks">Free on LibriVox</string>
+    <string name="exp_title_podcasts">Podcasts</string>
+    <string name="exp_sub_podcasts">Your shows</string>
+    <string name="exp_title_your_week">Your week</string>
+    <string name="exp_sub_your_week_empty">No plays this week</string>
+    <string name="exp_title_roulette">Roulette</string>
+    <string name="exp_sub_roulette">Let luck decide</string>
+    <string name="exp_title_dj">DJ Dezzy</string>
+    <string name="exp_sub_dj">Plays something &amp; tells you</string>
+
+    <string name="map_your_music_plays_in">What you listen to plays in</string>
+    <string name="map_countries_plural">countries</string>
+    <string name="map_country_singular">country</string>
+    <string name="map_mode_your_music">Your music</string>
+    <string name="map_mode_no1">#1</string>
+    <string name="map_mode_nearby">Nearby</string>
+    <string name="map_chip_world">World</string>
+    <string name="map_chip_near_you">Near you</string>
+    <string name="map_top50_hours_ago">Top 50 · %1$dh ago</string>
+    <string name="map_top50_today">Top 50 · today</string>
+    <string name="map_source_apple_kworb">Apple Music chart · Spotify streams via kworb</string>
+    <string name="map_source_apple">Apple Music chart</string>
+    <string name="map_source_yt">YouTube Music Top Songs</string>
+    <string name="map_source_kworb">Spotify streams via kworb</string>
+    <string name="map_streams_today_delta">%1$s streams today · %2$s</string>
+    <string name="map_streams_today">%1$s streams today</string>
+    <string name="map_see_all">See all</string>
+    <string name="map_radio">Radio</string>
+    <string name="map_search_hint">Search country or song</string>
+    <string name="map_loading">Loading world charts…</string>
+
+    <string name="where_plays_menu">Where it plays</string>
+    <string name="where_plays_label">Where it plays</string>
+    <string name="where_plays_countries_in_top">countries in top</string>
+    <string name="where_plays_in_country">in %1$s</string>
+    <string name="where_plays_consecutive_days">consecutive days</string>
+    <string name="where_plays_streams_today">streams today</string>
+    <string name="where_plays_on_map">On the map</string>
+    <string name="where_plays_greener_better">Greener = higher rank</string>
+    <string name="where_plays_this_week">This week</string>
+    <string name="where_plays_rank_today">#%1$d today</string>
+    <string name="where_plays_empty">Today it isn\'t in the tops of the %1$d countries Dezzy checks</string>
+    <string name="where_plays_disclaimer">Apple Music ranks and Spotify streams (kworb). Updated once a day.</string>
+
+    <string name="roulette_you_got">You got</string>
+    <string name="roulette_from_pool">From your %1$d songs</string>
+    <string name="roulette_play">Play</string>
+    <string name="roulette_spin_again">Spin again</string>
+    <string name="roulette_empty">Listen to a few songs first to spin the roulette</string>
+</resources>

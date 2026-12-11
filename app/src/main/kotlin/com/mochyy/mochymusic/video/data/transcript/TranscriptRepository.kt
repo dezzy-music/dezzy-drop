@@ -1,6 +1,7 @@
 // Adapted from Flow by A-EDev (https://github.com/Flow-Tube/Flow), GPL-3.0
 package com.mochyy.mochymusic.video.data.transcript
 
+import com.mochyy.mochymusic.video.di.VideoScope
 import android.util.Log
 import android.util.LruCache
 import kotlinx.coroutines.Dispatchers
@@ -23,7 +24,7 @@ private const val CACHE_SIZE = 4
 class TranscriptRepository
     @Inject
     constructor(
-        private val httpClient: OkHttpClient,
+        @VideoScope private val httpClient: OkHttpClient,
     ) {
         private val cache = LruCache<String, List<TranscriptCue>>(CACHE_SIZE)
 

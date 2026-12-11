@@ -29,7 +29,7 @@ enum class PlayerMenuAction(val label: String, @param:StringRes val labelRes: In
     EQUALIZER("Equalizer", R.string.ps_action_equalizer, R.drawable.equalizer),
     OUTPUT("Device output", R.string.ps_action_output, R.drawable.cast),
     // the player turned sideways around the song's youtube video
-    FULL_VIDEO("Full video", R.string.ps_action_full_video, R.drawable.fullscreen),
+    FULL_VIDEO("Switch to landscape", R.string.ps_action_full_video, R.drawable.fullscreen),
 
     // the ones below are worked by PlayerMenuExtras
     KEEP_AWAKE("Keep screen on", R.string.ps_action_keep_awake, R.drawable.lock_open),

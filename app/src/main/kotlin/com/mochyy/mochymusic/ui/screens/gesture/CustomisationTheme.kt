@@ -2,7 +2,16 @@
 
 package com.mochyy.mochymusic.ui.screens.gesture
 
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
+import coil3.compose.AsyncImage
+import com.mochyy.mochymusic.ui.theme.CustomBackgroundConfig
+import com.mochyy.mochymusic.ui.theme.CustomBackgroundStore
+import java.io.File
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
@@ -74,17 +83,22 @@ private object TextStyleFactory {
 
 @Composable
 internal fun ThemeSection(modifier: Modifier = Modifier) {
+    val context = LocalContext.current
+    LaunchedEffect(Unit) { CustomBackgroundStore.init(context) }
+    val customBgCfg by CustomBackgroundStore.config.collectAsState()
+    val isDezzy = customBgCfg.enabled
+
     val (darkMode, onDarkMode) = rememberEnumPreference(DarkModeKey, defaultValue = DarkMode.AUTO)
     val (pureBlack, onPureBlack) = rememberPreference(PureBlackKey, defaultValue = false)
     val (warmPaper, onWarmPaper) = rememberPreference(LightWarmPaperKey, defaultValue = true)
     val (cardBorder, onCardBorder) = rememberPreference(LightCardBorderKey, defaultValue = true)
     val systemDark = isSystemInDarkTheme()
-    val effectiveDark = when (darkMode) {
+    val effectiveDark = if (isDezzy) true else when (darkMode) {
         DarkMode.ON -> true
         DarkMode.OFF -> false
         DarkMode.AUTO -> systemDark
     }
-    val changed = darkMode != DarkMode.AUTO || pureBlack || !warmPaper || !cardBorder
+    val changed = isDezzy || darkMode != DarkMode.AUTO || pureBlack || !warmPaper || !cardBorder
     val previewPalette = remember(effectiveDark, pureBlack, warmPaper, cardBorder) {
         AppPalette.create(
             darkTheme = effectiveDark,
@@ -111,6 +125,7 @@ internal fun ThemeSection(modifier: Modifier = Modifier) {
                 title = stringResource(R.string.customise_theme),
                 canReset = changed,
                 onReset = {
+                    CustomBackgroundStore.update(context) { it.copy(enabled = false) }
                     onDarkMode(DarkMode.AUTO)
                     onPureBlack(false)
                     onWarmPaper(true)
@@ -119,7 +134,8 @@ internal fun ThemeSection(modifier: Modifier = Modifier) {
             )
             Text(
                 text = stringResource(
-                    when (darkMode) {
+                    if (isDezzy) R.string.customise_theme_dezzy
+                    else when (darkMode) {
                         DarkMode.AUTO -> R.string.customise_theme_system
                         DarkMode.OFF -> R.string.customise_theme_light
                         DarkMode.ON -> R.string.customise_theme_dark
@@ -145,7 +161,7 @@ internal fun ThemeSection(modifier: Modifier = Modifier) {
                 .fillMaxWidth()
                 .padding(horizontal = CardTextInset),
         ) {
-            ThemeLiveMiniPreview(palette = previewPalette)
+            ThemeLiveMiniPreview(palette = previewPalette, customBg = if (isDezzy) customBgCfg else null)
 
             Column(
                 verticalArrangement = Arrangement.spacedBy(8.dp),
@@ -166,60 +182,116 @@ internal fun ThemeSection(modifier: Modifier = Modifier) {
                     Spacer(Modifier.height(6.dp))
                     ThemeModeSegmented(
                         selected = darkMode,
-                        onSelect = onDarkMode,
+                        isDezzy = isDezzy,
+                        onSelect = { mode ->
+                            CustomBackgroundStore.update(context) { it.copy(enabled = false) }
+                            onDarkMode(mode)
+                        },
+                        onSelectDezzy = {
+                            CustomBackgroundStore.update(context) { it.copy(enabled = true) }
+                            onDarkMode(DarkMode.ON)
+                        },
                     )
                 }
 
                 // Dynamic contextual switch: OLED pure black when Dark, Warm paper when Light
-                ThemePillSwitchRow(
-                    title = stringResource(
-                        if (effectiveDark) R.string.customise_theme_pure_black else R.string.customise_theme_warm_paper,
-                    ),
-                    subtitle = stringResource(
-                        if (effectiveDark) R.string.customise_theme_pure_black_desc else R.string.customise_theme_warm_paper_desc,
-                    ),
-                    checked = if (effectiveDark) pureBlack else warmPaper,
-                    onCheckedChange = { checked ->
-                        if (effectiveDark) onPureBlack(checked) else onWarmPaper(checked)
-                    },
-                )
-
-                if (!effectiveDark) {
+                if (!isDezzy) {
                     ThemePillSwitchRow(
-                        title = stringResource(R.string.customise_theme_card_border),
-                        subtitle = stringResource(R.string.customise_theme_card_border_desc),
-                        checked = cardBorder,
-                        onCheckedChange = onCardBorder,
+                        title = stringResource(
+                            if (effectiveDark) R.string.customise_theme_pure_black else R.string.customise_theme_warm_paper,
+                        ),
+                        subtitle = stringResource(
+                            if (effectiveDark) R.string.customise_theme_pure_black_desc else R.string.customise_theme_warm_paper_desc,
+                        ),
+                        checked = if (effectiveDark) pureBlack else warmPaper,
+                        onCheckedChange = { checked ->
+                            if (effectiveDark) onPureBlack(checked) else onWarmPaper(checked)
+                        },
                     )
+
+                    if (!effectiveDark) {
+                        ThemePillSwitchRow(
+                            title = stringResource(R.string.customise_theme_card_border),
+                            subtitle = stringResource(R.string.customise_theme_card_border_desc),
+                            checked = cardBorder,
+                            onCheckedChange = onCardBorder,
+                        )
+                    }
                 }
             }
+        }
+
+        AnimatedVisibility(visible = isDezzy) {
+            CustomBackgroundSection(embedded = true)
         }
     }
 }
 
 @Composable
-private fun ThemeLiveMiniPreview(palette: AppPalette) {
+private fun ThemeLiveMiniPreview(
+    palette: AppPalette,
+    customBg: CustomBackgroundConfig? = null,
+) {
     val bg by animateColorAsState(palette.page, tween(240), label = "themePreviewBg")
-    val card by animateColorAsState(palette.card, tween(240), label = "themePreviewCard")
-    val row by animateColorAsState(palette.row, tween(240), label = "themePreviewRow")
-    val fg by animateColorAsState(palette.primary, tween(240), label = "themePreviewFg")
-    val muted by animateColorAsState(palette.secondary, tween(240), label = "themePreviewMuted")
+    val cardAlpha = if (customBg != null) (1f - customBg.glassStrength * 0.65f).coerceIn(0.24f, 0.92f) else 1f
+    val cardBase = if (customBg != null) Color(0xFF16161A).copy(alpha = cardAlpha) else palette.card
+    val card by animateColorAsState(cardBase, tween(240), label = "themePreviewCard")
+    val rowBase = if (customBg != null) Color(0xFF1C1C22).copy(alpha = cardAlpha) else palette.row
+    val row by animateColorAsState(rowBase, tween(240), label = "themePreviewRow")
+    val fg by animateColorAsState(if (customBg != null) Color.White else palette.primary, tween(240), label = "themePreviewFg")
+    val muted by animateColorAsState(if (customBg != null) Color.White.copy(alpha = 0.72f) else palette.secondary, tween(240), label = "themePreviewMuted")
     val border by animateColorAsState(
-        if (palette.isDark) Color.White.copy(alpha = 0.1f) else Color.Black.copy(alpha = 0.12f),
+        if (palette.isDark || customBg != null) Color.White.copy(alpha = 0.14f) else Color.Black.copy(alpha = 0.12f),
         tween(240),
         label = "themePreviewBorder",
     )
 
-    Column(
-        verticalArrangement = Arrangement.SpaceBetween,
+    Box(
         modifier = Modifier
             .width(102.dp)
             .height(148.dp)
             .clip(RoundedCornerShape(18.dp))
             .background(bg)
-            .border(1.dp, border, RoundedCornerShape(18.dp))
-            .padding(10.dp),
+            .border(1.dp, border, RoundedCornerShape(18.dp)),
     ) {
+        val bgPath = customBg?.localFilePath
+        if (customBg != null && !bgPath.isNullOrBlank() && File(bgPath).exists()) {
+            AsyncImage(
+                model = File(bgPath),
+                contentDescription = null,
+                contentScale = ContentScale.Crop,
+                modifier = Modifier.matchParentSize(),
+            )
+            val scrim = customBg.scrimStrength.coerceIn(0f, 0.85f)
+            Box(
+                modifier = Modifier
+                    .matchParentSize()
+                    .background(
+                        Brush.verticalGradient(
+                            0.0f to Color.Black.copy(alpha = (scrim + 0.18f).coerceAtMost(0.9f)),
+                            0.45f to Color.Black.copy(alpha = scrim * 0.25f),
+                            1.0f to Color.Black.copy(alpha = (scrim + 0.14f).coerceAtMost(0.88f)),
+                        )
+                    )
+            )
+        } else if (customBg != null) {
+            Box(
+                modifier = Modifier
+                    .matchParentSize()
+                    .background(
+                        Brush.linearGradient(
+                            listOf(Color(0xFF1D5D82), Color(0xFF2B6F63), Color(0xFF121824))
+                        )
+                    )
+            )
+        }
+
+        Column(
+            verticalArrangement = Arrangement.SpaceBetween,
+            modifier = Modifier
+                .matchParentSize()
+                .padding(10.dp),
+        ) {
         Row(
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically,
@@ -287,21 +359,25 @@ private fun ThemeLiveMiniPreview(palette: AppPalette) {
             Box(Modifier.width(34.dp).height(4.dp).clip(CircleShape).background(fg.copy(alpha = 0.7f)))
             Box(Modifier.size(6.dp).clip(CircleShape).background(fg))
         }
+        }
     }
 }
 
 @Composable
 private fun ThemeModeSegmented(
     selected: DarkMode,
+    isDezzy: Boolean,
     onSelect: (DarkMode) -> Unit,
+    onSelectDezzy: () -> Unit,
 ) {
-    val modes = listOf(DarkMode.AUTO, DarkMode.OFF, DarkMode.ON)
+    val modes = listOf(DarkMode.AUTO, DarkMode.OFF, DarkMode.ON, null)
     val labels = listOf(
         stringResource(R.string.customise_theme_system),
         stringResource(R.string.customise_theme_light),
         stringResource(R.string.customise_theme_dark),
+        stringResource(R.string.customise_theme_dezzy),
     )
-    val selectedIndex = modes.indexOf(selected).coerceAtLeast(0)
+    val selectedIndex = if (isDezzy) 3 else modes.indexOf(selected).coerceIn(0, 2)
     val palette = com.mochyy.mochymusic.ui.theme.AppThemeState.palette
 
     BoxWithConstraints(
@@ -338,7 +414,9 @@ private fun ThemeModeSegmented(
                     modifier = Modifier
                         .weight(1f)
                         .fillMaxHeight()
-                        .clickable(remember { MutableInteractionSource() }, null) { onSelect(mode) },
+                        .clickable(remember { MutableInteractionSource() }, null) {
+                            if (mode == null) onSelectDezzy() else onSelect(mode)
+                        },
                 ) {
                     Text(
                         text = labels[index],

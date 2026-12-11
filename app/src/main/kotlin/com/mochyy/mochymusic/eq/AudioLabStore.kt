@@ -3,6 +3,7 @@ package com.mochyy.mochymusic.eq
 import android.content.Context
 import androidx.core.content.edit
 import com.mochyy.mochymusic.eq.audio.Biquad
+import com.mochyy.mochymusic.eq.audio.DezzySoundMode
 import com.mochyy.mochymusic.eq.audio.EightDParams
 import com.mochyy.mochymusic.eq.audio.LoudnessParams
 import com.mochyy.mochymusic.eq.audio.PeakLimiter
@@ -157,6 +158,8 @@ data class EightDSettings(
     fun toParams() = EightDParams(enabled, rotationSpeedHz, depth, reverbLevel)
 }
 
+private const val DezzySoundKey = "dezzy_sound"
+
 /** everything audio lab sets (equalizer and audio fx), each change goes to the players live and is saved a moment later, so a slider can be dragged freely */
 @Singleton
 class AudioLabStore @Inject constructor(
@@ -168,6 +171,14 @@ class AudioLabStore @Inject constructor(
     val mixer: MixerStore,
 ) {
     private val prefs = context.getSharedPreferences("audio_lab", Context.MODE_PRIVATE)
+    private val _dezzySound = MutableStateFlow(
+        if (prefs.contains(DezzySoundKey)) prefs.getBoolean(DezzySoundKey, false)
+        else prefs.all.isEmpty() && runCatching {
+            val packageInfo = context.packageManager.getPackageInfo(context.packageName, 0)
+            packageInfo.lastUpdateTime == packageInfo.firstInstallTime
+        }.getOrDefault(false),
+    )
+    val dezzySound = _dezzySound.asStateFlow()
     private val json = Json {
         ignoreUnknownKeys = true
         encodeDefaults = true
@@ -234,12 +245,30 @@ class AudioLabStore @Inject constructor(
         stage,
         eightD,
         mixer.state.map { it.enabled },
-    ) { others, stage, eightD, mixerOn -> others || stage.enabled || eightD.enabled || mixerOn }.distinctUntilChanged()
+    ) { others, stage, eightD, mixerOn -> others || stage.enabled || eightD.enabled || mixerOn }
+        .combine(dezzySound) { others, dezzy -> others || dezzy }
+        .distinctUntilChanged()
 
     init {
+        if (!prefs.contains(DezzySoundKey)) prefs.edit { putBoolean(DezzySoundKey, _dezzySound.value) }
         migrateLegacyEqualizer()
         pushEq()
         pushFx()
+    }
+
+    fun setDezzySound(enabled: Boolean) {
+        _dezzySound.value = enabled
+        prefs.edit { putBoolean(DezzySoundKey, enabled) }
+        pushDezzySound()
+    }
+
+    private fun pushDezzySound() {
+        val eq = _eq.value
+        val ownEq = eq.enabled || (eq.correctionEnabled && eq.correction != null) || _songPreset.value != null
+        val output = _stageOutput.value
+        val headphones = (_stage.value.outputKinds[output.key]?.let { !it } ?: output.confirmedHeadphones) &&
+            !_spatial.value.enabled && !_spatial.value.mono && !_stage.value.enabled
+        equalizerService.setDezzySound(DezzySoundMode.select(_dezzySound.value, ownEq, headphones))
     }
 
     fun updateReverb(transform: (ReverbSettings) -> ReverbSettings) {
@@ -453,9 +482,11 @@ class AudioLabStore @Inject constructor(
         val song = _songPreset.value
         val playing = if (song == null) _eq.value else _eq.value.copy(enabled = true, nodes = song.nodes, preamp = song.preamp, presetId = song.id)
         equalizerService.apply(design(playing))
+        pushDezzySound()
     }
 
     private fun pushFx() {
+        pushDezzySound()
         audioFx.reverb = _reverb.value.toParams()
         audioFx.loudness = _loudness.value.toParams()
         audioFx.spatial = _spatial.value.toParams()

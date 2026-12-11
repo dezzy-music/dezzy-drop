@@ -28,6 +28,8 @@ internal fun HomeChipRow(
     state: HomeChipsState,
     onSelect: (String) -> Unit,
     modifier: Modifier = Modifier,
+    onOpenLocalMedia: (() -> Unit)? = null,
+    onOpenMovies: (() -> Unit)? = null,
 ) {
     LazyRow(
         modifier =
@@ -38,6 +40,24 @@ internal fun HomeChipRow(
         horizontalArrangement = Arrangement.spacedBy(ChipSpacing),
         verticalAlignment = Alignment.CenterVertically,
     ) {
+        if (onOpenLocalMedia != null) {
+            item(key = "local_videos") {
+                FlowFilterChip(
+                    label = stringResource(R.string.link_download_your_videos),
+                    selected = false,
+                    onClick = onOpenLocalMedia,
+                )
+            }
+        }
+        if (onOpenMovies != null) {
+            item(key = "movies") {
+                FlowFilterChip(
+                    label = stringResource(R.string.movies_and_series),
+                    selected = false,
+                    onClick = onOpenMovies,
+                )
+            }
+        }
         items(state.chips, key = { it.key }) { chip ->
             val label = chip.label()
             val description = stringResource(R.string.vid_home_chip_description, label)

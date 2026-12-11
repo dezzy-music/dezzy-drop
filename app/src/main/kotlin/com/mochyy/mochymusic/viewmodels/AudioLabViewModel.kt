@@ -58,6 +58,8 @@ class AudioLabViewModel @Inject constructor(
 ) : ViewModel() {
 
     val eq = store.eq
+    val dezzySound = store.dezzySound
+    fun setDezzySound(enabled: Boolean) = store.setDezzySound(enabled)
     val presets = store.presets
     val fxPresets = store.fxPresets
     val fxPresetId = store.fxPresetId

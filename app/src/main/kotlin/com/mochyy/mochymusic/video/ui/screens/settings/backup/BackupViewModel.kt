@@ -16,7 +16,9 @@ import com.mochyy.mochymusic.video.data.profile.ProfileRepository
 import com.mochyy.mochymusic.video.notification.AutoBackupWorker
 import com.mochyy.mochymusic.video.notification.periodDays
 import com.mochyy.mochymusic.video.ui.screens.settings.SettingsViewModel
+import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 /** Backup & restore: manual exports and imports through the coordinator, and the automatic schedule. */
@@ -29,7 +31,28 @@ class BackupViewModel
         private val preferences: PlayerPreferences,
         localDataManager: LocalDataManager,
         profiles: ProfileRepository,
+        private val accountImport: com.mochyy.mochymusic.video.data.backup.YouTubeAccountImportUseCase,
     ) : SettingsViewModel() {
+        val accountImportBusy = kotlinx.coroutines.flow.MutableStateFlow(false)
+        val accountImportResult = kotlinx.coroutines.flow.MutableStateFlow<com.mochyy.mochymusic.video.data.backup.AccountImportResult?>(null)
+
+        suspend fun isYouTubeSignedIn(): Boolean = accountImport.isSignedIn()
+
+        fun importFromYouTubeAccount(selection: com.mochyy.mochymusic.video.data.backup.AccountImportSelection) {
+            if (accountImportBusy.value) return
+            viewModelScope.launch {
+                accountImportBusy.value = true
+                try {
+                    accountImportResult.value = accountImport.importSelected(selection)
+                } finally {
+                    accountImportBusy.value = false
+                }
+            }
+        }
+
+        fun consumeAccountImportResult() {
+            accountImportResult.value = null
+        }
         val operation = coordinator.operation
         val frequency = preferences.autoBackupFrequency.asState(AutoBackupFrequency.NONE)
         val type = preferences.autoBackupType.asState(AutoBackupType.APP_DATA)

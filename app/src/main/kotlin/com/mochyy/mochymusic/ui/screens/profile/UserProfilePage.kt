@@ -7,7 +7,11 @@
 
 package com.mochyy.mochymusic.ui.screens.profile
 
+import com.mochyy.mochymusic.social.SocialFeatures
+
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.horizontalScroll
@@ -20,6 +24,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.asPaddingValues
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -32,16 +37,26 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
@@ -91,35 +106,38 @@ import com.mochyy.mochymusic.viewmodels.ListenTotal
 import com.mochyy.mochymusic.viewmodels.UserProfileViewModel
 
 internal val ProfilePhotoSize = 98.dp
-internal val ProfilePhotoGrey = Color(0xFF4F4F4F)
+internal val ProfilePhotoGrey get() = ProfilePalette.let { if (it.isDark) Color(0xFF4F4F4F) else it.rowSelected }
+private val ProfilePalette get() = com.mochyy.mochymusic.ui.theme.AppThemeState.palette
 
 // both match the ID card's name and number (weight, tracking), so the copies flying between them
 // are the same text at both ends, only bigger or smaller
 private val ProfileNameStyleCache = com.mochyy.mochymusic.ui.theme.headingTextStyle(
-    TextStyle(fontWeight = FontWeight.Bold, fontSize = 60.sp, lineHeight = 1.1.em, letterSpacing = (-0.05).em, color = Color.White),
+    TextStyle(fontWeight = FontWeight.Bold, fontSize = 60.sp, lineHeight = 1.1.em, letterSpacing = (-0.05).em),
 )
-internal val ProfileNameStyle: TextStyle get() = ProfileNameStyleCache.current()
+internal val ProfileNameStyle: TextStyle
+    get() = ProfileNameStyleCache.current().copy(color = com.mochyy.mochymusic.ui.theme.AppThemeState.palette.primary)
 
-internal val ProfileTagStyle = TextStyle(
+internal val ProfileTagStyle get() = TextStyle(
     fontFamily = FontFamily.Monospace,
     fontWeight = FontWeight.SemiBold,
     fontSize = 11.sp,
     letterSpacing = (-0.05).em,
-    color = Color(0xFFB5B5B5),
+    color = if (ProfilePalette.isDark) Color(0xFFB5B5B5) else ProfilePalette.secondary,
 )
 
 internal fun profileTag(cardNumber: String) = "PROFILE USR#$cardNumber"
 
 private val NameTagGap = 10.dp
-private val PillGrey = Color(0xFF2E2E2E)
-private val DividerGrey = Color(0xFF262626)
-private val ListensCardGrey = Color(0xFF111111)
-private val FigureGrey = Color(0xFF707070)
+private val PillGrey: Color get() = com.mochyy.mochymusic.ui.theme.AppThemeState.palette.chip
+private val DividerGrey: Color get() = com.mochyy.mochymusic.ui.theme.AppThemeState.palette.divider
+private val ListensCardGrey: Color get() = com.mochyy.mochymusic.ui.theme.AppThemeState.palette.card
+private val FigureGrey get() = if (ProfilePalette.isDark) Color(0xFF707070) else ProfilePalette.secondary
 
 private val EmptyStyleCache = com.mochyy.mochymusic.ui.theme.globalTextStyle(
-    TextStyle(fontWeight = FontWeight.Medium, fontSize = 13.sp, color = Color.White.copy(alpha = 0.45f)),
+    TextStyle(fontWeight = FontWeight.Medium, fontSize = 13.sp),
 )
-private val EmptyStyle: TextStyle get() = EmptyStyleCache.current()
+private val EmptyStyle: TextStyle
+    get() = EmptyStyleCache.current().copy(color = com.mochyy.mochymusic.ui.theme.AppThemeState.palette.faint)
 
 @Composable
 internal fun UserProfilePage(
@@ -134,87 +152,376 @@ internal fun UserProfilePage(
     val popup = LocalZoomOutOverlayState.current
     val statusBarTop = WindowInsets.stableSystemBars.asPaddingValues().calculateTopPadding()
     val name = idCardName(username)
-    val openEditor = { popup.showEditProfileSheet(currentName = username, currentPhoto = photo) }
+    val openEditor = {
+        popup.showEditProfileSheet(
+            currentName = username,
+            currentPhoto = photo,
+            onOpenSocialWelcome = if (SocialFeatures.Enabled) ({ navController.navigate(com.mochyy.mochymusic.ui.screens.social.SocialRoutes.Welcome) }) else null,
+        )
+    }
 
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .verticalScroll(rememberScrollState()),
-    ) {
-        Spacer(Modifier.height(statusBarTop + 64.dp))
-        Box(
-            modifier = Modifier
-                .padding(start = HomeContentInset)
-                .size(ProfilePhotoSize)
-                .onPlaced { state.target.photo = it }
-                .landedOnly(state)
-                .clip(CircleShape)
-                .background(ProfilePhotoGrey)
-                .clickable(onClick = openEditor),
-        ) {
-            if (photo != null) {
-                AsyncImage(
-                    model = photo,
-                    contentDescription = stringResource(R.string.profile_picture_cd),
-                    contentScale = ContentScale.Crop,
-                    modifier = Modifier.fillMaxSize(),
-                )
+    val socialPubkey by viewModel.socialPubkey.collectAsState()
+    val socialProfile by viewModel.socialProfile.collectAsState()
+    val localCover = rememberLocalProfileCover().takeIf { socialPubkey == null }
+    val coverImage = socialProfile?.banner ?: localCover?.image
+    val coverVideo = socialProfile?.bannerVideo ?: localCover?.video
+    val followersCount by viewModel.socialFollowersCount.collectAsState()
+    val followingCount by viewModel.socialFollowingCount.collectAsState()
+    val unreadChats by viewModel.unreadChats.collectAsState()
+    val privacy by viewModel.privacy.collectAsState()
+    val myPosts by viewModel.myPosts.collectAsState()
+
+    LaunchedEffect(socialPubkey) {
+        if (socialPubkey != null) viewModel.refreshSocialProfile()
+    }
+    val lifecycleOwner = androidx.lifecycle.compose.LocalLifecycleOwner.current
+    androidx.compose.runtime.DisposableEffect(lifecycleOwner, socialPubkey) {
+        val observer = androidx.lifecycle.LifecycleEventObserver { _, event ->
+            if (event == androidx.lifecycle.Lifecycle.Event.ON_RESUME && socialPubkey != null) {
+                viewModel.refreshSocialProfile()
             }
         }
-        Spacer(Modifier.height(12.dp))
-        NameLine(
-            modifier = Modifier.padding(horizontal = HomeContentInset),
-            name = {
-                Text(
-                    text = name,
-                    style = nameStyle,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                    onTextLayout = { state.target.nameLayout = it },
-                    modifier = Modifier
-                        .onPlaced { state.target.name = it }
-                        .landedOnly(state),
-                )
-            },
-            tag = {
-                Text(
-                    text = stringResource(R.string.profile_tag, cardNumber),
-                    style = ProfileTagStyle,
-                    maxLines = 1,
-                    softWrap = false,
-                    onTextLayout = { state.target.numberLayout = it },
-                    modifier = Modifier
-                        .onPlaced { state.target.number = it }
-                        .landedOnly(state),
-                )
-            },
-        )
-        Spacer(Modifier.height(18.dp))
-        EditProfilePill(
-            onClick = openEditor,
+        lifecycleOwner.lifecycle.addObserver(observer)
+        onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
+    }
+
+    var selectedTab by rememberSaveable(socialPubkey) {
+        mutableIntStateOf(if (myPosts.isNotEmpty()) 0 else 1)
+    }
+    var userPickedTab by rememberSaveable(socialPubkey) { mutableStateOf(false) }
+    LaunchedEffect(myPosts.isNotEmpty(), socialPubkey) {
+        if (!userPickedTab && socialPubkey != null) {
+            selectedTab = if (myPosts.isNotEmpty()) 0 else 1
+        }
+    }
+
+    var showMenu by remember { mutableStateOf(false) }
+    var confirmSignOut by remember { mutableStateOf(false) }
+    val pageBg = com.mochyy.mochymusic.ui.theme.AppThemeState.palette.page
+
+    Box(modifier = Modifier.fillMaxSize()) {
+        Column(
             modifier = Modifier
-                .padding(start = HomeContentInset)
-                .reveal(state, row = 0),
+                .fillMaxSize()
+                .verticalScroll(rememberScrollState()),
+        ) {
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(statusBarTop + 64.dp + ProfilePhotoSize),
+            ) {
+                if (!coverImage.isNullOrBlank() || !coverVideo.isNullOrBlank()) {
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(statusBarTop + 64.dp + ProfilePhotoSize / 2f),
+                    ) {
+                        com.mochyy.mochymusic.ui.screens.social.FadedCoverMedia(
+                            pubkey = socialPubkey.orEmpty(),
+                            imageUrl = coverImage,
+                            videoUrl = coverVideo,
+                            modifier = Modifier.fillMaxSize(),
+                        )
+                    }
+                }
+                Box(
+                    modifier = Modifier
+                        .align(Alignment.BottomStart)
+                        .padding(start = HomeContentInset)
+                        .size(ProfilePhotoSize)
+                        .onPlaced { state.target.photo = it }
+                        .landedOnly(state)
+                        .clip(CircleShape)
+                        .then(
+                            if (socialPubkey != null || localCover != null) Modifier.border(4.dp, pageBg, CircleShape) else Modifier,
+                        )
+                        .background(ProfilePhotoGrey)
+                        .clickable(onClick = openEditor),
+                ) {
+                    if (photo != null) {
+                        AsyncImage(
+                            model = photo,
+                            contentDescription = stringResource(R.string.profile_picture_cd),
+                            contentScale = ContentScale.Crop,
+                            modifier = Modifier.fillMaxSize(),
+                        )
+                    }
+                }
+            }
+            Spacer(Modifier.height(12.dp))
+            NameLine(
+                modifier = Modifier.padding(horizontal = HomeContentInset),
+                name = {
+                    Text(
+                        text = name,
+                        style = nameStyle,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        onTextLayout = { state.target.nameLayout = it },
+                        modifier = Modifier
+                            .onPlaced { state.target.name = it }
+                            .landedOnly(state),
+                    )
+                },
+                tag = {
+                    Text(
+                        text = stringResource(R.string.profile_tag, cardNumber),
+                        style = ProfileTagStyle,
+                        maxLines = 1,
+                        softWrap = false,
+                        onTextLayout = { state.target.numberLayout = it },
+                        modifier = Modifier
+                            .onPlaced { state.target.number = it }
+                            .landedOnly(state),
+                    )
+                },
+            )
+            if (!SocialFeatures.Enabled) {
+                socialProfile?.about?.takeIf { it.isNotBlank() }?.let { bio ->
+                    Spacer(Modifier.height(10.dp))
+                    Text(
+                        text = bio,
+                        color = ProfilePalette.secondary,
+                        modifier = Modifier.padding(horizontal = HomeContentInset).reveal(state, row = 0),
+                    )
+                }
+            }
+            if (SocialFeatures.Enabled && socialPubkey != null) {
+                Spacer(Modifier.height(14.dp))
+                Row(
+                    horizontalArrangement = Arrangement.spacedBy(26.dp),
+                    modifier = Modifier
+                        .padding(horizontal = HomeContentInset)
+                        .reveal(state, row = 0),
+                ) {
+                    ProfileStat(count = myPosts.size, label = stringResource(R.string.profile_posts_tab))
+                    ProfileStat(count = followersCount, label = stringResource(R.string.profile_followers_tab))
+                    ProfileStat(count = followingCount, label = stringResource(R.string.profile_following_tab))
+                }
+            }
+            Spacer(Modifier.height(16.dp))
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier
+                    .padding(horizontal = HomeContentInset)
+                    .reveal(state, row = 0),
+            ) {
+                EditProfilePill(onClick = openEditor)
+                if (SocialFeatures.Enabled && socialPubkey != null && privacy.isPrivate) {
+                    PrivateAccountPill()
+                }
+            }
+
+            if (!SocialFeatures.Enabled || socialPubkey != null) {
+                Spacer(Modifier.height(22.dp))
+                ProfileTabsRow(
+                    selected = if (SocialFeatures.Enabled) selectedTab else 0,
+                    onSelect = {
+                        userPickedTab = true
+                        selectedTab = it
+                    },
+                    modifier = Modifier.reveal(state, row = 1),
+                )
+                androidx.compose.animation.AnimatedContent(
+                    targetState = if (SocialFeatures.Enabled) selectedTab else 1,
+                    transitionSpec = {
+                        val dir = if (targetState > initialState) 1 else -1
+                        (androidx.compose.animation.slideInHorizontally { dir * it / 4 } + androidx.compose.animation.fadeIn(androidx.compose.animation.core.tween(220))) togetherWith
+                            (androidx.compose.animation.slideOutHorizontally { -dir * it / 4 } + androidx.compose.animation.fadeOut(androidx.compose.animation.core.tween(180)))
+                    },
+                    label = "profileTab",
+                ) { tab ->
+                    Column(Modifier.fillMaxWidth()) {
+                        if (SocialFeatures.Enabled && tab == 0) {
+                            Spacer(Modifier.height(12.dp))
+                            Row(
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.Center,
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(horizontal = HomeContentInset)
+                                    .clip(RoundedCornerShape(22.dp))
+                                    .background(com.mochyy.mochymusic.ui.theme.AppThemeState.palette.pillActiveBg)
+                                    .clickable { navController.navigate(com.mochyy.mochymusic.ui.screens.social.SocialRoutes.Compose) }
+                                    .padding(vertical = 12.dp),
+                            ) {
+                                Icon(
+                                    painter = painterResource(R.drawable.add),
+                                    contentDescription = null,
+                                    tint = com.mochyy.mochymusic.ui.theme.AppThemeState.palette.pillActiveText,
+                                    modifier = Modifier.size(18.dp),
+                                )
+                                Spacer(Modifier.width(8.dp))
+                                Text(
+                                    text = stringResource(R.string.social_compose_title),
+                                    color = com.mochyy.mochymusic.ui.theme.AppThemeState.palette.pillActiveText,
+                                    fontSize = 14.sp,
+                                    fontWeight = FontWeight.SemiBold,
+                                )
+                            }
+                            Spacer(Modifier.height(12.dp))
+                            ProfilePostsGrid(
+                                posts = myPosts,
+                                onOpenPost = { postId -> navController.navigate("social/post/$postId") },
+                            )
+                        } else {
+                            Spacer(Modifier.height(24.dp))
+                            ListensRow(state, viewModel, onOpenStats = { navController.navigate("stats") })
+                            Spacer(Modifier.height(30.dp))
+                            RecentSection(state, viewModel, navController)
+                            Spacer(Modifier.height(24.dp))
+                            PlaylistsSection(state, viewModel, navController)
+                            Spacer(Modifier.height(24.dp))
+                            ArtistsSection(state, viewModel, navController)
+                        }
+                    }
+                }
+            } else if (SocialFeatures.Enabled) {
+                Spacer(Modifier.height(28.dp))
+                CreateSocialProfileCard(
+                    onClick = { navController.navigate(com.mochyy.mochymusic.ui.screens.social.SocialRoutes.Welcome) },
+                    modifier = Modifier
+                        .padding(horizontal = HomeContentInset)
+                        .reveal(state, row = 1),
+                )
+                Spacer(Modifier.height(24.dp))
+                Box(
+                    modifier = Modifier
+                        .reveal(state, row = 1)
+                        .padding(horizontal = 30.dp)
+                        .fillMaxWidth()
+                        .height(1.dp)
+                        .background(DividerGrey),
+                )
+                Spacer(Modifier.height(24.dp))
+                ListensRow(state, viewModel, onOpenStats = { navController.navigate("stats") })
+                Spacer(Modifier.height(30.dp))
+                RecentSection(state, viewModel, navController)
+                Spacer(Modifier.height(24.dp))
+                PlaylistsSection(state, viewModel, navController)
+                Spacer(Modifier.height(24.dp))
+                ArtistsSection(state, viewModel, navController)
+            }
+            // room to scroll the last row clear of the mini player and the nav bar
+            Spacer(Modifier.height(180.dp))
+        }
+
+        if (SocialFeatures.Enabled && socialPubkey != null) {
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier
+                    .align(Alignment.TopEnd)
+                    .padding(top = statusBarTop + 12.dp, end = 16.dp),
+            ) {
+                com.mochyy.mochymusic.ui.screens.social.SocialIconButton(
+                    icon = R.drawable.globe,
+                    description = stringResource(R.string.social_feed_title),
+                    onClick = { navController.navigate(com.mochyy.mochymusic.ui.screens.social.SocialRoutes.Feed) },
+                )
+                Box {
+                    com.mochyy.mochymusic.ui.screens.social.SocialIconButton(
+                        icon = R.drawable.social_messages,
+                        description = stringResource(R.string.social_chats_title),
+                        onClick = { navController.navigate(com.mochyy.mochymusic.ui.screens.social.SocialRoutes.Chats) },
+                    )
+                    if (unreadChats > 0) {
+                        Box(
+                            contentAlignment = Alignment.Center,
+                            modifier = Modifier
+                                .align(Alignment.TopEnd)
+                                .size(18.dp)
+                                .clip(CircleShape)
+                                .background(com.mochyy.mochymusic.ui.screens.social.SocialColors.Peach),
+                        ) {
+                            Text(
+                                text = if (unreadChats > 9) "9+" else unreadChats.toString(),
+                                style = com.mochyy.mochymusic.ui.screens.social.socialTextStyle(11, FontWeight.Bold, Color.Black),
+                            )
+                        }
+                    }
+                }
+                Box {
+                    com.mochyy.mochymusic.ui.screens.social.SocialIconButton(
+                        icon = R.drawable.more_vert,
+                        description = stringResource(R.string.social_more),
+                        onClick = { showMenu = true },
+                    )
+                    DropdownMenu(
+                        expanded = showMenu,
+                        onDismissRequest = { showMenu = false },
+                        containerColor = com.mochyy.mochymusic.ui.theme.AppThemeState.palette.menuSurface,
+                    ) {
+                        DropdownMenuItem(
+                            text = { Text(stringResource(R.string.social_my_card)) },
+                            onClick = {
+                                showMenu = false
+                                navController.navigate(com.mochyy.mochymusic.ui.screens.social.SocialRoutes.Card)
+                            },
+                        )
+                        DropdownMenuItem(
+                            text = { Text(stringResource(R.string.social_settings_title)) },
+                            onClick = {
+                                showMenu = false
+                                navController.navigate(com.mochyy.mochymusic.ui.screens.social.SocialRoutes.Settings)
+                            },
+                        )
+                        DropdownMenuItem(
+                            text = { Text(stringResource(R.string.social_privacy_title)) },
+                            onClick = {
+                                showMenu = false
+                                navController.navigate(com.mochyy.mochymusic.ui.screens.social.SocialRoutes.Privacy)
+                            },
+                        )
+                        DropdownMenuItem(
+                            text = { Text(stringResource(R.string.social_liked_title)) },
+                            leadingIcon = {
+                                Icon(
+                                    painter = painterResource(R.drawable.favorite),
+                                    contentDescription = null,
+                                    modifier = Modifier.size(18.dp),
+                                )
+                            },
+                            onClick = {
+                                showMenu = false
+                                navController.navigate(com.mochyy.mochymusic.ui.screens.social.SocialRoutes.Liked)
+                            },
+                        )
+                        DropdownMenuItem(
+                            text = { Text(stringResource(R.string.social_sign_out), color = com.mochyy.mochymusic.ui.screens.social.SocialColors.Danger) },
+                            onClick = {
+                                showMenu = false
+                                confirmSignOut = true
+                            },
+                        )
+                    }
+                }
+            }
+        }
+    }
+
+    if (SocialFeatures.Enabled && confirmSignOut) {
+        AlertDialog(
+            onDismissRequest = { confirmSignOut = false },
+            title = { Text(stringResource(R.string.social_sign_out_title)) },
+            text = { Text(stringResource(R.string.social_sign_out_body)) },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        confirmSignOut = false
+                        viewModel.signOutSocial()
+                    },
+                ) {
+                    Text(stringResource(R.string.social_sign_out_confirm))
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { confirmSignOut = false }) {
+                    Text(stringResource(R.string.social_cancel))
+                }
+            },
         )
-        Spacer(Modifier.height(40.dp))
-        Box(
-            modifier = Modifier
-                .reveal(state, row = 1)
-                .padding(horizontal = 30.dp)
-                .fillMaxWidth()
-                .height(1.dp)
-                .background(DividerGrey),
-        )
-        Spacer(Modifier.height(24.dp))
-        ListensRow(state, viewModel, onOpenStats = { navController.navigate("stats") })
-        Spacer(Modifier.height(30.dp))
-        RecentSection(state, viewModel, navController)
-        Spacer(Modifier.height(24.dp))
-        PlaylistsSection(state, viewModel, navController)
-        Spacer(Modifier.height(24.dp))
-        ArtistsSection(state, viewModel, navController)
-        // room to scroll the last row clear of the mini player and the nav bar
-        Spacer(Modifier.height(180.dp))
     }
 }
 
@@ -264,7 +571,7 @@ private fun EditProfilePill(onClick: () -> Unit, modifier: Modifier = Modifier) 
             fontWeight = FontWeight.SemiBold,
             fontSize = 12.5.sp,
             letterSpacing = (-0.03).em,
-            color = Color.White,
+            color = com.mochyy.mochymusic.ui.theme.AppThemeState.palette.primary,
         ),
         modifier = modifier
             .clip(CircleShape)
@@ -314,13 +621,13 @@ private fun ListensCard(total: ListenTotal, width: Dp, onClick: () -> Unit, modi
         Row {
             Text(
                 text = stringResource(R.string.profile_total_listens),
-                style = TextStyle(fontFamily = InterFontFamily, fontWeight = FontWeight.Bold, fontSize = 17.sp, letterSpacing = (-0.04).em, color = Color.White),
+                style = TextStyle(fontFamily = InterFontFamily, fontWeight = FontWeight.Bold, fontSize = 17.sp, letterSpacing = (-0.04).em, color = com.mochyy.mochymusic.ui.theme.AppThemeState.palette.primary),
                 modifier = Modifier.alignByBaseline(),
             )
             Spacer(Modifier.width(6.dp))
             Text(
                 text = total.label,
-                style = TextStyle(fontFamily = FontFamily.Monospace, fontSize = 9.5.sp, color = Color(0xFF8A8A8A)),
+                style = TextStyle(fontFamily = FontFamily.Monospace, fontSize = 9.5.sp, color = if (ProfilePalette.isDark) Color(0xFF8A8A8A) else ProfilePalette.secondary),
                 modifier = Modifier.alignByBaseline(),
             )
         }
@@ -536,5 +843,251 @@ private fun ArtistsSection(state: ProfileMorphState, viewModel: UserProfileViewM
                     },
                 ),
         )
+    }
+}
+
+@Composable
+private fun ProfileStat(count: Int, label: String) {
+    val palette = com.mochyy.mochymusic.ui.theme.AppThemeState.palette
+    Column {
+        Text(
+            text = count.toString(),
+            style = TextStyle(
+                fontFamily = InterFontFamily,
+                fontWeight = FontWeight.Bold,
+                fontSize = 20.sp,
+                color = palette.primary,
+            ),
+        )
+        Text(
+            text = label,
+            style = TextStyle(
+                fontFamily = InterFontFamily,
+                fontWeight = FontWeight.Medium,
+                fontSize = 12.5.sp,
+                color = palette.secondary,
+            ),
+        )
+    }
+}
+
+@Composable
+private fun PrivateAccountPill() {
+    val palette = com.mochyy.mochymusic.ui.theme.AppThemeState.palette
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(5.dp),
+        modifier = Modifier
+            .clip(CircleShape)
+            .background(PillGrey)
+            .padding(horizontal = 13.dp, vertical = 8.dp),
+    ) {
+        Icon(
+            painter = painterResource(R.drawable.lock),
+            contentDescription = null,
+            tint = palette.primary,
+            modifier = Modifier.size(13.dp),
+        )
+        Text(
+            text = stringResource(R.string.profile_private_pill),
+            style = TextStyle(
+                fontFamily = InterFontFamily,
+                fontWeight = FontWeight.SemiBold,
+                fontSize = 12.5.sp,
+                letterSpacing = (-0.03).em,
+                color = palette.primary,
+            ),
+        )
+    }
+}
+
+@Composable
+private fun ProfileTabsRow(
+    selected: Int,
+    onSelect: (Int) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val palette = com.mochyy.mochymusic.ui.theme.AppThemeState.palette
+    val icons = if (SocialFeatures.Enabled) listOf(R.drawable.grid_view, R.drawable.star) else listOf(R.drawable.star)
+    Column(modifier = modifier.fillMaxWidth()) {
+        Row(modifier = Modifier.fillMaxWidth()) {
+            icons.forEachIndexed { index, iconRes ->
+                val isSelected = selected == index
+                Column(
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    modifier = Modifier
+                        .weight(1f)
+                        .then(if (SocialFeatures.Enabled) Modifier.clickable { onSelect(index) } else Modifier)
+                        .padding(top = 10.dp),
+                ) {
+                    Icon(
+                        painter = painterResource(iconRes),
+                        contentDescription = null,
+                        tint = if (isSelected) palette.primary else palette.faint,
+                        modifier = Modifier.size(22.dp),
+                    )
+                    Spacer(Modifier.height(10.dp))
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(2.dp)
+                            .background(if (isSelected) palette.primary else Color.Transparent),
+                    )
+                }
+            }
+        }
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(1.dp)
+                .background(DividerGrey),
+        )
+    }
+}
+
+@Composable
+private fun ProfilePostsGrid(
+    posts: List<com.mochyy.mochymusic.social.SocialPost>,
+    onOpenPost: (String) -> Unit,
+) {
+    val palette = com.mochyy.mochymusic.ui.theme.AppThemeState.palette
+    if (posts.isEmpty()) {
+        Box(
+            contentAlignment = Alignment.Center,
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = HomeContentInset, vertical = 48.dp),
+        ) {
+            Text(
+                text = stringResource(R.string.profile_posts_empty),
+                style = EmptyStyle,
+            )
+        }
+        return
+    }
+    Column(
+        verticalArrangement = Arrangement.spacedBy(2.dp),
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        posts.chunked(3).forEach { row ->
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(2.dp),
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                row.forEach { post ->
+                    val thumb = post.song?.thumbnail
+                    Box(
+                        modifier = Modifier
+                            .weight(1f)
+                            .aspectRatio(1f)
+                            .background(palette.card)
+                            .clickable { onOpenPost(post.id) },
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        if (!thumb.isNullOrBlank()) {
+                            AsyncImage(
+                                model = thumb,
+                                contentDescription = post.song.title,
+                                contentScale = ContentScale.Crop,
+                                modifier = Modifier.fillMaxSize(),
+                            )
+                        } else {
+                            Text(
+                                text = post.text,
+                                style = TextStyle(
+                                    fontFamily = InterFontFamily,
+                                    fontSize = 12.sp,
+                                    lineHeight = 16.sp,
+                                    color = palette.primary,
+                                ),
+                                maxLines = 4,
+                                overflow = TextOverflow.Ellipsis,
+                                modifier = Modifier.padding(10.dp),
+                            )
+                        }
+                    }
+                }
+                repeat(3 - row.size) {
+                    Spacer(modifier = Modifier.weight(1f))
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun CreateSocialProfileCard(
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val palette = com.mochyy.mochymusic.ui.theme.AppThemeState.palette
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.SpaceBetween,
+        modifier = modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(18.dp))
+            .background(palette.card)
+            .clickable(onClick = onClick)
+            .padding(horizontal = 18.dp, vertical = 16.dp),
+    ) {
+        Text(
+            text = stringResource(R.string.profile_create_social),
+            style = TextStyle(
+                fontFamily = InterFontFamily,
+                fontWeight = FontWeight.SemiBold,
+                fontSize = 15.sp,
+                color = palette.primary,
+            ),
+        )
+        Icon(
+            painter = painterResource(R.drawable.chevron_right_px),
+            contentDescription = null,
+            tint = palette.secondary,
+            modifier = Modifier.size(18.dp),
+        )
+    }
+}
+
+@Composable
+fun UserProfileScreenRoute(
+    navController: NavController,
+    viewModel: UserProfileViewModel = androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel(),
+) {
+    val (localUsername) = com.mochyy.mochymusic.utils.rememberPreference(com.mochyy.mochymusic.constants.UsernameKey, "")
+    val (profilePicUri) = com.mochyy.mochymusic.utils.rememberPreference(com.mochyy.mochymusic.constants.ProfilePicUriKey, "")
+    val (cardNumber) = com.mochyy.mochymusic.utils.rememberPreference(com.mochyy.mochymusic.constants.ProfileCardNumberKey, "")
+    val photo: Any? = remember(profilePicUri) {
+        profilePicUri.takeIf { it.isNotBlank() }?.let { if (it.contains("://")) it else "file://$it" }
+    }
+    val morphScope = rememberCoroutineScope()
+    val state = remember { ProfileMorphState(startOpen = true, scope = morphScope) }
+    val statusBarTop = WindowInsets.stableSystemBars.asPaddingValues().calculateTopPadding()
+
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(com.mochyy.mochymusic.ui.theme.AppThemeState.palette.page),
+    ) {
+        UserProfilePage(
+            state = state,
+            username = localUsername,
+            photo = photo,
+            cardNumber = cardNumber.ifBlank { "0000000000" },
+            nameStyle = ProfileNameStyle,
+            navController = navController,
+            viewModel = viewModel,
+        )
+        Box(
+            modifier = Modifier
+                .align(Alignment.TopStart)
+                .padding(top = statusBarTop + 12.dp, start = 16.dp),
+        ) {
+            com.mochyy.mochymusic.ui.screens.social.SocialIconButton(
+                icon = R.drawable.arrow_back,
+                description = stringResource(R.string.social_back),
+                onClick = { navController.popBackStack() },
+            )
+        }
     }
 }

@@ -2,6 +2,8 @@
 
 package com.mochyy.mochymusic.viewmodels
 
+import com.mochyy.mochymusic.social.SocialFeatures
+
 import android.content.Context
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateMapOf
@@ -22,8 +24,14 @@ import com.mochyy.mochymusic.models.ItemsPage
 import com.mochyy.mochymusic.utils.dataStore
 import com.mochyy.mochymusic.utils.get
 import com.mochyy.mochymusic.utils.reportException
+import com.mochyy.mochymusic.social.FollowState
+import com.mochyy.mochymusic.social.SocialFeed
+import com.mochyy.mochymusic.social.SocialPost
+import com.mochyy.mochymusic.social.SocialRepository
+import com.mochyy.mochymusic.social.SocialUser
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.launch
 import javax.inject.Inject
@@ -34,14 +42,40 @@ class OnlineSearchViewModel
 constructor(
     @ApplicationContext val context: Context,
     savedStateHandle: SavedStateHandle,
+    private val flowYouTubeRepository: com.mochyy.mochymusic.video.data.repository.YouTubeRepository,
+    val socialRepository: SocialRepository,
+    val socialFeed: SocialFeed,
 ) : ViewModel() {
     // navigation already decoded it, decoding again turned a typed + into a space
     val query = savedStateHandle.get<String>("query").orEmpty()
     val filter = MutableStateFlow<YouTube.SearchFilter?>(null)
     var summaryPage by mutableStateOf<SearchSummaryPage?>(null)
+    var videoResults by mutableStateOf<List<com.mochyy.mochymusic.video.data.model.Video>>(emptyList())
     val viewStateMap = mutableStateMapOf<String, ItemsPage?>()
+    var socialPeople by mutableStateOf<List<SocialUser>>(emptyList())
+    var socialPosts by mutableStateOf<List<SocialPost>>(emptyList())
 
     init {
+        viewModelScope.launch {
+            if (SocialFeatures.Enabled && query.isNotBlank()) {
+                delay(400)
+                launch {
+                    socialPeople = runCatching { socialRepository.searchUsers(query) }.getOrDefault(emptyList())
+                }
+                launch {
+                    socialPosts = runCatching { socialFeed.searchPosts(query) }.getOrDefault(emptyList())
+                }
+            }
+        }
+        viewModelScope.launch {
+            if (query.isNotBlank()) {
+                runCatching {
+                    flowYouTubeRepository.searchVideos(query).first.take(5)
+                }.onSuccess { videos ->
+                    videoResults = videos
+                }
+            }
+        }
         viewModelScope.launch {
             filter.collect { filter ->
                 if (filter == null) {

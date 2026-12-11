@@ -193,7 +193,7 @@
     <string name="ps_action_speed">Playback speed</string>
     <string name="ps_action_equalizer">Equalizer</string>
     <string name="ps_action_output">Device output</string>
-    <string name="ps_action_full_video">Full video</string>
+    <string name="ps_action_full_video">Switch to landscape</string>
     <string name="ps_action_keep_awake">Keep screen on</string>
     <string name="ps_action_translate_lyrics">Translate lyrics</string>
     <string name="ps_action_download">Download</string>

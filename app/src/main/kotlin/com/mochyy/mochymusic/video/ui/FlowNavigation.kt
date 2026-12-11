@@ -64,9 +64,11 @@ fun NavGraphBuilder.flowAppGraph(
     onMusicStarted: () -> Unit = {},
     openDownloads: () -> Unit = {},
     openLocalMedia: () -> Unit = {},
+    openMovies: (() -> Unit)? = null,
     searchExitTab: () -> FlowTab = { FlowTab.Home },
     searchIsTab: () -> Boolean = { false },
     showTopBarSearch: () -> Boolean = { true },
+    onOpenDrawer: () -> Unit = {},
 ) {
     val openSearch: () -> Unit = {
         // With a Search tab in the bar, the icon opens that tab, so Search keeps its state like any other tab.
@@ -86,6 +88,12 @@ fun NavGraphBuilder.flowAppGraph(
             },
             onSearchClick = openSearch,
             showSearchAction = showTopBarSearch(),
+            onOpenDrawer = onOpenDrawer,
+            onOpenYou = {
+                navController.navigate("library") {
+                    launchSingleTop = true
+                }
+            },
             onNavigateToHistory = {
                 navController.navigate("history")
             },
@@ -94,6 +102,8 @@ fun NavGraphBuilder.flowAppGraph(
             },
             onPlayMix = { videos, title -> playerViewModel.playPlaylist(videos, 0, title, false) },
             onOpenDownloads = openDownloads,
+            onOpenLocalMedia = openLocalMedia,
+            onOpenMovies = openMovies,
             viewModel = homeViewModel,
         )
     }
@@ -293,6 +303,7 @@ fun NavGraphBuilder.flowAppGraph(
             onOpenDonations = {},
             onOpenRecap = { navController.navigate(RecapRoutes.stats()) },
             onOpenUpdate = {},
+            onOpenCloudBackup = { navController.navigate(com.mochyy.mochymusic.ui.screens.settings.integrations.backup.BackupRoute) },
         )
     }
 

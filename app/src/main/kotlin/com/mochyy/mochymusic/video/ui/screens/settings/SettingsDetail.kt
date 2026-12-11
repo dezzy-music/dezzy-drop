@@ -41,6 +41,7 @@ internal fun SettingsDetail(
     onBack: (() -> Unit)?,
     onNavigate: (SettingsTarget) -> Unit,
     onOpenRecap: () -> Unit,
+    onOpenCloudBackup: () -> Unit = {},
     options: SettingsHostOptions = SettingsHostOptions(),
 ) {
     options.pages[target.destination]?.let { page ->
@@ -121,7 +122,12 @@ internal fun SettingsDetail(
         }
 
         SettingsDestination.BACKUP -> {
-            BackupScreen(onBack = onBack, highlight = target.highlight, tab = target.tab)
+            BackupScreen(
+                onBack = onBack,
+                highlight = target.highlight,
+                tab = target.tab,
+                onOpenCloudBackup = onOpenCloudBackup,
+            )
         }
 
         SettingsDestination.PROFILES -> {

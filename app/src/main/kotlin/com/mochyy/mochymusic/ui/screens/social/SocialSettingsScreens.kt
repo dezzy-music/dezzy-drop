@@ -88,7 +88,7 @@ fun SocialSettingsScreen(navController: NavController, viewModel: SocialNetworkV
             title = stringResource(R.string.social_write_title),
             description = stringResource(R.string.social_settings_write_desc),
             value = stringResource(if (privacy.whoCanWrite == WhoCanWrite.EVERYONE) R.string.social_write_everyone else R.string.social_write_friends),
-            icon = R.drawable.chat_msg,
+            icon = R.drawable.social_messages,
             onClick = { askWho = true },
         )
         SettingToggle(

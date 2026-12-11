@@ -3,6 +3,8 @@
 
 package com.mochyy.mochymusic.calls
 
+import com.mochyy.mochymusic.social.SocialFeatures
+
 import android.Manifest
 import android.content.Context
 import android.content.pm.PackageManager
@@ -154,7 +156,7 @@ class CallManager @Inject constructor(
 
     /** Called once when the app starts. Listens for calls while the app is open, or while the "receive calls" service runs. */
     fun start() {
-        if (started) return
+        if (!SocialFeatures.Enabled || started) return
         started = true
         scope.launch { settings.who.collect { who = it } }
         scope.launch(Dispatchers.Main) {
@@ -224,6 +226,7 @@ class CallManager @Inject constructor(
 
     /** Starts a call to a friend. The microphone (and, for [video], the camera) permission is asked by the screen before this. */
     suspend fun startCall(peer: String, video: Boolean = false): StartResult {
+        if (!SocialFeatures.Enabled) return StartResult.NOT_ALLOWED
         val keys = identity.keys.value ?: return StartResult.NOT_ALLOWED
         if (peer == keys.publicKey || peer !in repository.friends.value || peer in repository.blocked.value) return StartResult.NOT_ALLOWED
         if (!hasMic()) return StartResult.NO_MIC
@@ -373,6 +376,7 @@ class CallManager @Inject constructor(
     // ───────────────────────────── Effects ─────────────────────────────
 
     private suspend fun perform(effect: CallEffect) {
+        if (!SocialFeatures.Enabled) return
         when (effect) {
             is CallEffect.Ring -> {
                 resetExtras()

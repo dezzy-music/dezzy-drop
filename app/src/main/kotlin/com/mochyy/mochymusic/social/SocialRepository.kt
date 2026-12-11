@@ -81,6 +81,7 @@ class SocialRepository @Inject constructor(
 
     val friends: StateFlow<List<String>> = state.map { it.friends.sorted() }.distinctUntilChanged().share(emptyList())
     val following: StateFlow<Set<String>> = state.map { it.following }.distinctUntilChanged().share(emptySet())
+    val followers: StateFlow<Set<String>> = state.map { it.followers }.distinctUntilChanged().share(emptySet())
 
     /** Requests other people sent me. */
     val incomingRequests: StateFlow<List<SocialRequest>> = state.map { it.incoming }.distinctUntilChanged().share(emptyList())
@@ -163,8 +164,10 @@ class SocialRepository @Inject constructor(
             runCatching { stateFile.takeIf { it.isFile }?.readText()?.let { json.decodeFromString<SocialState>(it) } }.getOrNull()
         }
         // the chats load first, so "the saved copy is ready" also means the chats are
-        chatStore.open(keys.publicKey)
-        groupStore.open(keys.publicKey)
+        if (SocialFeatures.Enabled) {
+            chatStore.open(keys.publicKey)
+            groupStore.open(keys.publicKey)
+        }
         state.value = if (saved?.owner == keys.publicKey) saved else SocialState(owner = keys.publicKey)
         if (wanted) begin()
     }
@@ -200,7 +203,12 @@ class SocialRepository @Inject constructor(
 
     private fun remember(users: Collection<SocialUser>, current: SocialState): SocialState {
         if (users.isEmpty()) return current
-        val merged = current.profiles + users.associateBy { it.pubkey }
+        val fresh = users.filter { u ->
+            val existing = current.profiles[u.pubkey]
+            existing == null || u.updatedAt >= existing.updatedAt
+        }
+        if (fresh.isEmpty()) return current
+        val merged = current.profiles + fresh.associateBy { it.pubkey }
         val keep = current.following + current.followers.take(100) + current.incoming.map { it.pubkey } + listOfNotNull(current.owner)
         return current.copy(profiles = cap(merged, keep.toSet()))
     }
@@ -209,6 +217,7 @@ class SocialRepository @Inject constructor(
 
     /** Opens the relays, refreshes my lists once and listens to my private inbox. Safe to call again. */
     fun start() {
+        if (!SocialFeatures.Enabled) return
         wanted = true
         val k = keys ?: return
         if (state.value.owner == k.publicKey) begin()
@@ -239,11 +248,13 @@ class SocialRepository @Inject constructor(
     /** Asks the relays for my profile, contacts, followers, mute list and inbox. Failures keep the saved copy. */
     suspend fun refresh() = withContext(Dispatchers.IO) {
         val k = ready() ?: return@withContext
-        runCatching { syncContacts(k) }
+        if (SocialFeatures.Enabled) runCatching { syncContacts(k) }
         runCatching { syncMyProfile(k) }
-        runCatching { syncMuteList(k) }
-        runCatching { syncInboxOnce(k) }
-        runCatching { publishDmRelaysOnce(k) }
+        if (SocialFeatures.Enabled) {
+            runCatching { syncMuteList(k) }
+            runCatching { syncInboxOnce(k) }
+            runCatching { publishDmRelaysOnce(k) }
+        }
     }
 
     private suspend fun syncMyProfile(k: NostrKeys) {
@@ -350,6 +361,70 @@ class SocialRepository @Inject constructor(
         publishResult(event)
     }
 
+    enum class CoverStage { PREPARING, UPLOADING }
+
+    /**
+     * Uploads any new avatar/cover, updates privacy, and publishes the profile.
+     * Returns null on success or a string resource id on upload/publish failure.
+     */
+    suspend fun saveEditedProfile(
+        name: String,
+        username: String?,
+        about: String?,
+        newAvatar: Uri?,
+        newCover: Uri?,
+        newCoverIsVideo: Boolean,
+        privacyUpdate: (PrivacySettings) -> PrivacySettings,
+        onCoverStage: ((CoverStage) -> Unit)? = null,
+    ): Int? {
+        val current = myProfile.value
+        var picture = current?.picture
+        var banner = current?.banner
+        var bannerVideo = current?.bannerVideo
+        return try {
+            newAvatar?.let { picture = uploadAvatar(it) ?: return com.mochyy.mochymusic.R.string.social_upload_failed }
+            newCover?.let { cover ->
+                if (newCoverIsVideo) {
+                    val (video, poster) = uploadCoverVideo(cover, onCoverStage) ?: return com.mochyy.mochymusic.R.string.social_upload_failed
+                    bannerVideo = video
+                    banner = poster
+                } else {
+                    banner = uploadCoverPhoto(cover) ?: return com.mochyy.mochymusic.R.string.social_upload_failed
+                    bannerVideo = null
+                }
+            }
+            setPrivacy(republish = false, edit = privacyUpdate)
+            val result = updateMyProfile {
+                it.copy(
+                    name = name.trim(),
+                    username = username ?: it.username,
+                    about = about?.trim() ?: it.about,
+                    picture = picture,
+                    banner = banner,
+                    bannerVideo = bannerVideo,
+                )
+            }
+            if (result == ActionResult.REJECTED) return com.mochyy.mochymusic.R.string.social_upload_failed
+            if (result == ActionResult.OFFLINE) {
+                withContext(Dispatchers.Main) {
+                    android.widget.Toast.makeText(context, com.mochyy.mochymusic.R.string.social_saved_offline, android.widget.Toast.LENGTH_LONG).show()
+                }
+            }
+            null
+        } catch (e: MediaProblem) {
+            when (e.reason) {
+                MediaProblem.Reason.TOO_BIG -> com.mochyy.mochymusic.R.string.social_media_too_big
+                MediaProblem.Reason.TOO_LONG -> com.mochyy.mochymusic.R.string.social_media_too_long
+                MediaProblem.Reason.UNREADABLE -> com.mochyy.mochymusic.R.string.social_media_unreadable
+                MediaProblem.Reason.NO_CONNECTION -> com.mochyy.mochymusic.R.string.social_upload_no_connection
+                MediaProblem.Reason.SERVER_REJECTED -> com.mochyy.mochymusic.R.string.social_upload_server_rejected
+            }
+        } catch (e: Exception) {
+            if (e is kotlinx.coroutines.CancellationException) throw e
+            com.mochyy.mochymusic.R.string.social_upload_failed
+        }
+    }
+
     /** First profile after the key is made: the name and picture the person already has in the app. */
     fun createInitialProfile(name: String, pictureUri: Uri?) {
         scope.launch {
@@ -386,11 +461,13 @@ class SocialRepository @Inject constructor(
     }
 
     /** Checks and uploads a cover video and its first frame. Returns (video url, frame url) or null on failure. Throws [MediaProblem]. */
-    suspend fun uploadCoverVideo(uri: Uri): Pair<String, String>? = withContext(Dispatchers.IO) {
+    suspend fun uploadCoverVideo(uri: Uri, onStage: ((CoverStage) -> Unit)? = null): Pair<String, String>? = withContext(Dispatchers.IO) {
         val k = ready() ?: return@withContext null
-        val prepared = SocialMedia.prepareVideo(context, uri)
-        val video = SocialMedia.upload(k, prepared.video, prepared.mime) ?: return@withContext null
-        val poster = SocialMedia.upload(k, prepared.poster, "image/jpeg") ?: return@withContext null
+        onStage?.invoke(CoverStage.PREPARING)
+        val prepared = SocialMedia.prepareCoverVideo(context, uri)
+        onStage?.invoke(CoverStage.UPLOADING)
+        val video = SocialMedia.uploadDetailed(k, prepared.video, prepared.mime)
+        val poster = SocialMedia.uploadDetailed(k, prepared.poster, "image/jpeg")
         video to poster
     }
 

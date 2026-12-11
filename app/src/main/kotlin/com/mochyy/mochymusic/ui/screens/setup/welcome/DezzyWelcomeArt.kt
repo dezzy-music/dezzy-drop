@@ -1,17 +1,21 @@
-// the welcome page's art: Dezzy's character over the graffiti, stars orbiting her, all drawn by hand on one canvas at ~30 fps
+// the welcome page's art: Dezzy's character holding a phone with the app's star, drawn by hand on one canvas at ~30 fps
 
 package com.mochyy.mochymusic.ui.screens.setup.welcome
 
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.Canvas
+import android.graphics.Color
 import android.graphics.LinearGradient
+import android.graphics.Matrix
 import android.graphics.Paint
 import android.graphics.Path
 import android.graphics.PorterDuff
 import android.graphics.PorterDuffXfermode
 import android.graphics.Shader
+import androidx.core.graphics.PathParser
 import android.provider.Settings
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
@@ -31,6 +35,7 @@ import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.lifecycle.Lifecycle
@@ -44,26 +49,27 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.withContext
 import kotlin.math.PI
-import kotlin.math.abs
+import kotlin.math.atan2
 import kotlin.math.cos
+import kotlin.math.hypot
 import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.roundToInt
 import kotlin.math.sin
 import kotlin.random.Random
 
-private const val CanvasW = 896f
-private const val CanvasH = 1200f
-private const val SplitX = 645
+private const val CanvasW = 875f
+private const val CanvasH = 1520f
+private const val SplitX = 622
 // the left piece reads 2px past the split so the two columns never leave a hairline where they meet
 private const val LeftW = SplitX + 2
 private const val Rows = 40
 private const val ArmCols = 8
-private const val EyesX = 362f
-private const val EyesY = 194f
-private const val MouthX = 403f
-private const val MouthY = 265f
-private const val HeadTop = 70f
+private const val EyesX = 228f
+private const val EyesY = 372f
+private const val MouthX = 300f
+private const val MouthY = 468f
+private const val HeadTop = 120f
 private const val Levels = 16
 
 private class DezzyBits(
@@ -72,26 +78,50 @@ private class DezzyBits(
     val right: Bitmap,
     val eyes: Bitmap,
     val mouth: Bitmap,
-    val graffiti: Bitmap,
 )
 
 private suspend fun loadDezzy(resources: android.content.res.Resources): DezzyBits = withContext(Dispatchers.IO) {
     val options = BitmapFactory.Options().apply { inScaled = false }
     fun load(res: Int) = BitmapFactory.decodeResource(resources, res, options)
-    val base = load(R.drawable.dezzy_girl_base)
+    val base = load(R.drawable.dezzy_girl_base).let { it.copy(Bitmap.Config.ARGB_8888, true).also { _ -> it.recycle() } }
+    paintPhoneScreen(Canvas(base))
     val baseLeft = Bitmap.createBitmap(base, 0, 0, LeftW, base.height)
     val right = Bitmap.createBitmap(base, SplitX, 0, base.width - SplitX, base.height)
     base.recycle()
     val composed = Bitmap.createBitmap(baseLeft.width, baseLeft.height, Bitmap.Config.ARGB_8888)
     Canvas(composed).drawBitmap(baseLeft, 0f, 0f, null)
-    val bits = DezzyBits(baseLeft, composed, right, load(R.drawable.dezzy_girl_eyes_closed), load(R.drawable.dezzy_girl_mouth_open), load(R.drawable.dezzy_graffiti))
+    val bits = DezzyBits(baseLeft, composed, right, load(R.drawable.dezzy_girl_eyes_closed), load(R.drawable.dezzy_girl_mouth_open))
     composed.prepareToDraw()
     right.prepareToDraw()
-    bits.graffiti.prepareToDraw()
     bits
 }
 
-// Dezzy and her graffiti, sized from the screen; decorative, only the graffiti reads as the app's name
+// the phone's screen is painted once into the base: a dark quad with the "Medianoche" star (res/drawable/ic_app_fg_star_1.xml), so it moves with the arm for free
+private fun paintPhoneScreen(canvas: Canvas) {
+    val corners = floatArrayOf(653f, 103f, 779f, 89f, 829f, 394f, 694f, 412f)
+    val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.parseColor("#0B0B10") }
+    canvas.drawPath(Path().apply { moveTo(corners[0], corners[1]); lineTo(corners[2], corners[3]); lineTo(corners[4], corners[5]); lineTo(corners[6], corners[7]); close() }, paint)
+    val edge = Math.toDegrees(atan2(corners[3] - corners[1], corners[2] - corners[0]).toDouble()).toFloat()
+    val topX = (corners[0] + corners[2]) / 2f
+    val topY = (corners[1] + corners[3]) / 2f
+    val botX = (corners[4] + corners[6]) / 2f
+    val botY = (corners[5] + corners[7]) / 2f
+    val matrix = Matrix().apply {
+        postTranslate(-480f, -480f)
+        postScale(0.66f * hypot(corners[2] - corners[0], corners[3] - corners[1]) / 800f, 0.66f * hypot(corners[2] - corners[0], corners[3] - corners[1]) / 800f)
+        postRotate(edge)
+        postTranslate(topX + 0.46f * (botX - topX), topY + 0.46f * (botY - topY))
+    }
+    val outer = PathParser.createPathFromPathData("M233,840L298,559L80,370L368,345L480,80L592,345L880,370L662,559L727,840L480,691L233,840Z M354,673L480,597L606,674L573,530L684,434L538,421L480,285L422,420L276,433L387,530L354,673Z")
+    val inner = PathParser.createPathFromPathData("M354,673L480,597L606,674L573,530L684,434L538,421L480,285L422,420L276,433L387,530L354,673Z")
+    outer.fillType = Path.FillType.EVEN_ODD
+    outer.transform(matrix)
+    inner.transform(matrix)
+    canvas.drawPath(outer, paint.apply { color = Color.parseColor("#F7F5FF") })
+    canvas.drawPath(inner, paint.apply { color = Color.parseColor("#7C3AED") })
+}
+
+// Dezzy, sized from the screen; decorative, only the graffiti reads as the app's name
 @Composable
 internal fun DezzyWelcomeArt(modifier: Modifier = Modifier) {
     val context = LocalContext.current
@@ -132,18 +162,22 @@ internal fun DezzyWelcomeArt(modifier: Modifier = Modifier) {
                 }
             }
     }
-    val name = stringResource(R.string.app_name)
-    Spacer(
-        modifier
-            .fillMaxSize()
-            .semantics { contentDescription = name }
-            .drawBehind {
-                // the clock is read here and only here: a new frame redraws, it never recomposes
-                val t = clock.floatValue
-                val loaded = bits ?: return@drawBehind
-                drawIntoCanvas { painter.draw(it.nativeCanvas, size.width, size.height, density, statusTop, t, loaded) }
-            },
-    )
+    val name = stringResource(R.string.dezzy_app_label)
+    val statusTopDp = with(LocalDensity.current) { statusTop.toDp() }
+    Box(modifier.fillMaxSize()) {
+        WelcomeWords(clock, fontSize = 64.dp, firstRowTop = statusTopDp + 150.dp)
+        Spacer(
+            Modifier
+                .fillMaxSize()
+                .semantics { contentDescription = name }
+                .drawBehind {
+                    // the clock is read here and only here: a new frame redraws, it never recomposes
+                    val t = clock.floatValue
+                    val loaded = bits ?: return@drawBehind
+                    drawIntoCanvas { painter.draw(it.nativeCanvas, size.width, size.height, density, statusTop, t, loaded) }
+                },
+        )
+    }
 }
 
 private fun smooth(a: Float, b: Float, x: Float): Float {
@@ -155,26 +189,11 @@ private class DezzyPainter {
     private val paint = Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG)
     private val srcPaint = Paint().apply { xfermode = PorterDuffXfermode(PorterDuff.Mode.SRC) }
     private val patchPaint = Paint(Paint.FILTER_BITMAP_FLAG)
-    private val starPaint = Paint(Paint.ANTI_ALIAS_FLAG)
     private val gradient = Paint()
     private var gradientH = -1f
     private var composeCanvas: Canvas? = null
     private val leftVerts = FloatArray((Rows + 1) * 2 * 2)
     private val rightVerts = FloatArray((Rows + 1) * (ArmCols + 1) * 2)
-    private val star = Path().apply {
-        moveTo(0f, -1f)
-        quadTo(0.14f, -0.14f, 1f, 0f)
-        quadTo(0.14f, 0.14f, 0f, 1f)
-        quadTo(-0.14f, 0.14f, -1f, 0f)
-        quadTo(-0.14f, -0.14f, 0f, -1f)
-        close()
-    }
-    private val moon = Path().apply {
-        val disc = Path().apply { addCircle(0f, 0f, 1f, Path.Direction.CW) }
-        val bite = Path().apply { addCircle(0.42f, -0.18f, 0.82f, Path.Direction.CW) }
-        op(disc, bite, Path.Op.DIFFERENCE)
-    }
-
     // animation state that has to survive between frames
     private var lastT = 0f
     private var nextBlink = 1.5f
@@ -208,13 +227,12 @@ private class DezzyPainter {
         val mouth = if (s9 < 4f) min(1f, 1.6f * max(0f, sin(9f * s9)) * min(1f, (4f - s9) * 2f)) else 0f
         composeFace(bits, closed, mouth)
 
-        // one scale for everything; the reserve keeps the graffiti under the title on short or wide screens
-        val reserve = statusTop + 80f * density
-        val bottom = h + 70f * density
-        val fit = (bottom - reserve) / (CanvasH - HeadTop + 0.7f * GraffitiRatio * GraffitiW * CanvasW)
-        val s = min(min(1.26f * w / CanvasW, 640f * density / CanvasW), fit).coerceAtLeast(0.05f)
+        // the title sits statusTop + 110dp from the top: her head never rises above it
+        val bottom = h
+        val fit = (h - statusTop - 110f * density) / (CanvasH - HeadTop)
+        val s = min(min(1.15f * w, 560f * density) / CanvasW, fit).coerceAtLeast(0.05f)
         val girlW = CanvasW * s
-        val cx = w / 2f - 0.04f * girlW
+        val cx = w / 2f
         val left = cx - girlW / 2f
         val top = bottom - CanvasH * s
         val ph = t * 2f * PI.toFloat() / 9f
@@ -226,19 +244,8 @@ private class DezzyPainter {
         canvas.translate(left, top)
         canvas.scale(s, s)
 
-        // graffiti: its lower 30% tucks behind the head
-        val gW = GraffitiW * CanvasW
-        val gH = gW * GraffitiRatio
-        canvas.save()
-        canvas.translate(CanvasW / 2f - gW / 2f, HeadTop + 0.3f * gH - gH)
-        canvas.scale(gW / bits.graffiti.width, gW / bits.graffiti.width)
-        canvas.drawBitmap(bits.graffiti, 0f, 0f, paint)
-        canvas.restore()
-
         val k = 1f + 0.8f * sing
-        drawStars(canvas, t, false)
         drawGirl(canvas, t, k, bits)
-        drawStars(canvas, t, true)
         canvas.restore()
 
         val fadeH = h * 0.3f
@@ -276,9 +283,9 @@ private class DezzyPainter {
         for (i in 0..Rows) {
             val y = CanvasH * i / Rows
             val yy = y - br * (1f - y / CanvasH)
-            val hx = head * (1f - smooth(230f, 480f, y)) +
+            val hx = head * (1f - smooth(0f, 620f, y)) +
                 sin(2f * w - y / 70f) * 1.6f * smooth(240f, 400f, y) * (1f - smooth(430f, 500f, y))
-            val ax = arm * (1f - smooth(440f, 640f, y))
+            val ax = arm * (1f - smooth(0f, 650f, y))
             val l = i * 4
             leftVerts[l] = hx
             leftVerts[l + 1] = yy
@@ -295,38 +302,5 @@ private class DezzyPainter {
         }
         canvas.drawBitmapMesh(bits.composed, 1, Rows, leftVerts, 0, null, 0, paint)
         canvas.drawBitmapMesh(bits.right, ArmCols, Rows, rightVerts, 0, null, 0, paint)
-    }
-
-    private fun drawStars(canvas: Canvas, t: Float, front: Boolean) {
-        for (i in 0 until 18) {
-            val a = i * 2.399f
-            val ang = a + t * (0.16f + (i % 5) * 0.035f)
-            val z = sin(ang)
-            if ((z > 0f) != front) continue
-            val x = 448f + cos(ang) * (300f + (i * 53) % 130)
-            val y = 130f + (i * 337) % 860 + z * 34f + sin(0.8f * t + a) * 10f
-            var alpha = (0.6f + 0.4f * sin(2f * t + 3f * a)) * (if (front) 0.95f else 0.55f)
-            if (front && y < 520f) alpha *= smooth(170f, 250f, abs(x - 448f))
-            if (alpha <= 0.01f) continue
-            val size = (9 + (i * 7) % 17) * (1f + 0.3f * z) * (1f + 0.35f * sing)
-            starPaint.color = when (i % 4) {
-                1 -> 0xFF8E2B4B.toInt()
-                2 -> 0xFFB9B9C4.toInt()
-                else -> 0xFFFFFFFF.toInt()
-            }
-            starPaint.alpha = (alpha.coerceAtMost(1f) * 255f).roundToInt()
-            canvas.save()
-            canvas.translate(x, y)
-            canvas.rotate(Math.toDegrees((sin(0.5f * t + a) * 0.5f).toDouble()).toFloat())
-            canvas.scale(size, size)
-            canvas.drawPath(if (i % 6 == 5) moon else star, starPaint)
-            canvas.restore()
-        }
-    }
-
-    private companion object {
-        // the graffiti is 0.98 of a screen wide where she is 1.26, so 0.98/1.26 of her width, and 592/1072 as tall
-        const val GraffitiW = 0.98f / 1.26f
-        const val GraffitiRatio = 592f / 1072f
     }
 }

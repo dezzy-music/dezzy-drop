@@ -45,6 +45,7 @@ class SocialEntryViewModel @Inject constructor(private val identity: SocialIdent
 
 @Composable
 fun SocialEntryCard(navController: NavController, viewModel: SocialEntryViewModel = hiltViewModel()) {
+    if (!com.mochyy.mochymusic.social.SocialFeatures.Enabled) return
     val scope = rememberCoroutineScope()
     Row(
         verticalAlignment = Alignment.CenterVertically,

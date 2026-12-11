@@ -11,7 +11,7 @@ import kotlin.math.pow
 /** the equalizer: biquads over 16-bit pcm up to 7.1, a new design crossfades in so nothing resets or re-seeks, the peak limiter always runs since toggling its delay would make the music skip */
 @UnstableApi
 @Suppress("DEPRECATION")
-class CustomEqualizerAudioProcessor : AudioProcessor {
+class CustomEqualizerAudioProcessor(private val exclusiveOutput: () -> Boolean = { false }) : AudioProcessor {
 
     private var pendingFormat = AudioProcessor.AudioFormat.NOT_SET
     private var sampleRate = 0
@@ -33,6 +33,15 @@ class CustomEqualizerAudioProcessor : AudioProcessor {
     // the pcm on its way in and out, moved in one copy: a getShort or putShort per sample was a native call each
     private var pcm = ShortArray(0)
     private val limiter = PeakLimiter()
+    private val dezzyTone = DezzyTone()
+    private val dezzyDither = TpdfDither()
+    @Volatile private var dezzySound = DezzySoundMode.Off
+
+    private fun currentSound() = if (exclusiveOutput()) DezzySoundMode.Off else dezzySound
+
+    internal fun setDezzySound(mode: DezzySoundMode) {
+        dezzySound = mode
+    }
 
     private var buffer: ByteBuffer = EMPTY_BUFFER
     private var outputBuffer: ByteBuffer = EMPTY_BUFFER
@@ -76,7 +85,8 @@ class CustomEqualizerAudioProcessor : AudioProcessor {
         }
         syncDesign()
         // with no eq to apply the chain is only the limiter's delay, so the pcm is copied through it as it is
-        if (bank == null && !fading && limiter.isResting && !AudioTap.wanted) {
+        val sound = currentSound()
+        if (bank == null && !fading && !sound.enabled && dezzyTone.canBypass(sound) && limiter.isResting && !AudioTap.wanted) {
             limiter.delayPcm(inputBuffer, replaceOutputBuffer(bytes))
             outputBuffer.flip()
             return
@@ -101,11 +111,18 @@ class CustomEqualizerAudioProcessor : AudioProcessor {
         }
         bank?.process(work, frames)
         if (fading) mixFade(frames)
-        limiter.process(work, frames)
+        val sound = currentSound()
+        if (exclusiveOutput()) dezzyTone.reset()
+        dezzyTone.process(work, frames, channels, sound)
+        limiter.process(work, frames, truePeak = sound.enabled)
 
         if (AudioTap.wanted) AudioTap.write(tapId, work, frames, channels, sampleRate)
 
-        for (i in 0 until count) pcm[i] = toPcm(work[i])
+        if (sound.enabled) {
+            for (i in 0 until count) pcm[i] = toPcm(work[i], dezzyDither.nextLsb())
+        } else {
+            for (i in 0 until count) pcm[i] = toPcm(work[i])
+        }
         out.asShortBuffer().put(pcm, 0, count)
         out.position(out.position() + count * 2)
         out.flip()
@@ -209,10 +226,12 @@ class CustomEqualizerAudioProcessor : AudioProcessor {
             bank = null
             builtVersion = -1
             limiter.configure(sampleRate, channels)
+            dezzyTone.configure(sampleRate)
         }
         // after a seek the filters start clean, and the first design lands without a fade
         bank?.reset()
         limiter.reset()
+        dezzyTone.reset()
         fading = false
         fadingFrom = null
         if (bank == null) snapNextDesign = true
@@ -304,5 +323,5 @@ class CustomEqualizerAudioProcessor : AudioProcessor {
 }
 
 /** rounded, not cut toward zero: cutting adds a faint grit to quiet passages */
-internal fun toPcm(sample: Double): Short =
-    Math.round(sample * 32768.0).coerceIn(-32768L, 32767L).toShort()
+internal fun toPcm(sample: Double, dither: Double = 0.0): Short =
+    Math.round(sample * 32768.0 + dither).coerceIn(-32768L, 32767L).toShort()

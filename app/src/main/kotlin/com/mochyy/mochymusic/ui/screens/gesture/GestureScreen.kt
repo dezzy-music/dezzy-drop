@@ -128,7 +128,7 @@ fun GestureScreen(navController: NavController) = CustomisationScreen(navControl
 
 // the customize page's parts in order, with what a search or a settings result can find each one by
 private enum class CustomiseSection(@StringRes val titleRes: Int, val keys: List<String>, val words: String) {
-    THEME(R.string.customise_theme, listOf("Theme", "Dark mode", "Light mode", "Pure black"), "theme dark light system warm paper pure black oled appearance"),
+    THEME(R.string.customise_theme, listOf("Theme", "Dark mode", "Light mode", "Pure black", "Dezzy", "Custom background", "Fondo propio"), "theme dark light system warm paper pure black oled appearance dezzy background custom wallpaper transparent gallery pinterest clip video vertical"),
     ICONS(R.string.customise_icons, listOf("Icons", "App icon"), "icon icons app launcher home screen dezzy d star anime svg material you white black dark transparent"),
     FONT(R.string.customise_font, listOf(FontHighlightKey), "font typeface ttf otf import system heading subheading global bold italic light customizer 폰트 글꼴"),
     ROUNDING(R.string.customise_cover_rounding, listOf("Cover rounding"), "cover rounding corner radius square rounded art"),

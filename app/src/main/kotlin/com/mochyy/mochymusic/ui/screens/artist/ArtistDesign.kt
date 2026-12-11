@@ -398,6 +398,7 @@ internal fun ArtistActions(
     onPlay: () -> Unit,
     onLike: () -> Unit,
     onSubscribe: () -> Unit,
+    onViewChannel: (() -> Unit)? = null,
     modifier: Modifier = Modifier,
 ) {
     Row(verticalAlignment = Alignment.CenterVertically, modifier = modifier) {
@@ -426,11 +427,23 @@ internal fun ArtistActions(
                 SubscribePill(subscribed = subscribed == true, onClick = onSubscribe)
             }
         }
+        if (onViewChannel != null) {
+            Spacer(Modifier.width(9.dp))
+            SubscribePill(
+                subscribed = true,
+                label = stringResource(R.string.artist_view_channel),
+                onClick = onViewChannel,
+            )
+        }
     }
 }
 
 @Composable
-private fun SubscribePill(subscribed: Boolean, onClick: () -> Unit) {
+private fun SubscribePill(
+    subscribed: Boolean,
+    onClick: () -> Unit,
+    label: String? = null,
+) {
     val interaction = remember { MutableInteractionSource() }
     val fill by androidx.compose.animation.animateColorAsState(
         if (subscribed) Color.White.copy(alpha = 0.16f) else PillFill,
@@ -451,14 +464,20 @@ private fun SubscribePill(subscribed: Boolean, onClick: () -> Unit) {
             .padding(start = 14.dp, end = 17.dp)
     ) {
         Icon(
-            painter = painterResource(if (subscribed) R.drawable.subscribed else R.drawable.subscribe),
+            painter = painterResource(
+                when {
+                    label != null -> R.drawable.vid_ic_play
+                    subscribed -> R.drawable.subscribed
+                    else -> R.drawable.subscribe
+                },
+            ),
             contentDescription = null,
             tint = content,
             modifier = Modifier.size(16.dp),
         )
         Spacer(Modifier.width(7.dp))
         Text(
-            text = stringResource(if (subscribed) R.string.subscribed else R.string.subscribe),
+            text = label ?: stringResource(if (subscribed) R.string.subscribed else R.string.subscribe),
             style = TrackTitleStyle.copy(fontSize = 15.sp, fontWeight = FontWeight.Bold),
             color = content,
         )
@@ -689,7 +708,7 @@ internal fun ArtistShelfTitle(
                     expanded = menuOpen,
                     onDismissRequest = { menuOpen = false },
                     shape = RoundedCornerShape(18.dp),
-                    containerColor = Color(0xFF1E1F23),
+                    containerColor = com.mochyy.mochymusic.ui.theme.AppThemeState.palette.menuSurface,
                 ) {
                     menu { menuOpen = false }
                 }

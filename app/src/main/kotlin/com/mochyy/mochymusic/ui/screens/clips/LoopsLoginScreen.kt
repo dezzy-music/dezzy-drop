@@ -157,7 +157,7 @@ fun LoopsLoginScreen(navController: NavController, viewModel: LoopsLoginViewMode
     val top = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
     val bottom = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
 
-    Box(Modifier.fillMaxSize().background(Color(0xFF121212))) {
+    Box(Modifier.fillMaxSize().background(com.mochyy.mochymusic.ui.theme.AppThemeState.palette.page)) {
         Column(
             Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(top = top + 72.dp, bottom = bottom + 24.dp, start = 24.dp, end = 24.dp),
         ) {
@@ -237,8 +237,8 @@ fun LoopsLoginScreen(navController: NavController, viewModel: LoopsLoginViewMode
         var bad by remember { mutableStateOf(false) }
         AlertDialog(
             onDismissRequest = { serverDialog = false },
-            containerColor = Color(0xFF1C1C1E),
-            title = { Text(stringResource(R.string.clips_login_change_server), color = Color.White) },
+            containerColor = com.mochyy.mochymusic.ui.theme.AppThemeState.palette.menuSurface,
+            title = { Text(stringResource(R.string.clips_login_change_server), color = com.mochyy.mochymusic.ui.theme.AppThemeState.palette.primary) },
             text = {
                 Column {
                     OutlinedTextField(

@@ -3,6 +3,10 @@ package com.mochyy.mochymusic.eq
 import androidx.media3.common.C
 import androidx.media3.common.audio.AudioProcessor
 import com.mochyy.mochymusic.eq.audio.CustomEqualizerAudioProcessor
+import com.mochyy.mochymusic.eq.audio.DezzySoundMode
+import com.mochyy.mochymusic.eq.audio.DezzyTone
+import com.mochyy.mochymusic.eq.audio.PeakLimiter
+import com.mochyy.mochymusic.eq.audio.TruePeakMeter
 import com.mochyy.mochymusic.eq.audio.EightDAudioProcessor
 import com.mochyy.mochymusic.eq.audio.EightDParams
 import com.mochyy.mochymusic.eq.audio.LoudnessAudioProcessor
@@ -83,6 +87,74 @@ class AudioLabDspTest {
         var m = 0
         for (i in (2 + channel) until s.size step 2) m = maxOf(m, abs(s[i] - s[i - 2]))
         return m
+    }
+
+    @Test
+    fun dezzyTruePeakCatchesSixDbAndIntersamplePeaks() {
+        val rate = 48_000
+        val samples = DoubleArray(rate * 2) { index ->
+            2.0 * sin(PI / 2 * (index / 2) + PI / 4)
+        }
+        val limiter = PeakLimiter().apply { configure(rate, 2) }
+        limiter.process(samples, rate, truePeak = true)
+        val meter = TruePeakMeter(2)
+        var peak = 0.0
+        for (i in samples.indices step 2) peak = maxOf(peak, meter.frame(samples, i))
+        val db = 20.0 * log10(peak)
+        assertTrue("Measured peak $db dBTP", db <= -0.31)
+    }
+
+    @Test
+    fun dezzyDisabledAndExclusiveAreBitExactAfterTheExistingDelay() {
+        val input = sine(16_000.0, 0.99, rate / 2)
+        for (exclusive in listOf(false, true)) {
+            val eq = CustomEqualizerAudioProcessor { exclusive }
+            eq.setDezzySound(if (exclusive) DezzySoundMode.Headphones else DezzySoundMode.Off)
+            configure(eq)
+            val out = run(eq, input)
+            eq.queueEndOfStream()
+            eq.queueInput(ByteBuffer.allocateDirect(0))
+            val tail = eq.output
+            val all = out + ShortArray(tail.remaining() / 2) { tail.short }
+            assertArrayEquals(input, all.copyOfRange(all.size - input.size, all.size))
+        }
+    }
+
+    @Test
+    fun dezzySubBassAndZeroWidth() {
+        val eq = CustomEqualizerAudioProcessor().apply { setDezzySound(DezzySoundMode.Speaker) }
+        configure(eq)
+        val low = sine(68.0, 0.1, rate)
+        val mid = sine(1000.0, 0.1, rate)
+        assertEquals(2.0, rmsDb(run(eq, low)) - rmsDb(low), 0.18)
+        assertEquals(0.0, rmsDb(run(eq, mid)) - rmsDb(mid), 0.03)
+        // Start a separate signal so the limiter does not still hold the previous stereo tone.
+        eq.flush()
+        val leftOnly = stereo(rate / 2) { i -> 0.25 * sin(2 * PI * 440 * i / rate) to 0.0 }
+        val out = run(eq, leftOnly)
+        assertTrue((1 until out.size step 2).all { abs(out[it].toInt()) <= 1 })
+    }
+
+    @Test
+    fun dezzyKotlinBlockCost() {
+        val rate = 48_000
+        val frames = 512
+        val tone = DezzyTone().apply { configure(rate) }
+        val limiter = PeakLimiter().apply { configure(rate, 2) }
+        val input = DoubleArray(frames * 2) { 0.8 * sin(it * PI / 27.0) }
+        val work = DoubleArray(input.size)
+        val times = LongArray(160)
+        repeat(200) { block ->
+            input.copyInto(work)
+            val start = System.nanoTime()
+            tone.process(work, frames, 2, DezzySoundMode.Headphones)
+            limiter.process(work, frames, truePeak = true)
+            if (block >= 40) times[block - 40] = System.nanoTime() - start
+        }
+        times.sort()
+        val median = times[times.size / 2]
+        println("Dezzy Kotlin, stereo 512 frames: median " + median / 1_000.0 + " us")
+        assertTrue("Median per block must fit within its playback time", median < frames * 1_000_000_000L / rate)
     }
 
     @Test

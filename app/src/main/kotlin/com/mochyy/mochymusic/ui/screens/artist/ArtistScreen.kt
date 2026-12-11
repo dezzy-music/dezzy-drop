@@ -404,6 +404,9 @@ fun ArtistScreen(
                             }
                             Spacer(Modifier.height(14.dp))
                             val isThisQueue = name.isNotEmpty() && queueTitleState.value == name
+                            val channelIdForVideos =
+                                page?.artist?.channelId?.takeIf { it.isNotBlank() }
+                                    ?: viewModel.artistId.takeIf { it.startsWith("UC") }
                             ArtistActions(
                                 isPlaying = isThisQueue && isPlayingState.value,
                                 liked = liked,
@@ -412,6 +415,13 @@ fun ArtistScreen(
                                 onPlay = { if (isThisQueue) playerConnection.togglePlayPause() else playTopSongs() },
                                 onLike = viewModel::toggleLike,
                                 onSubscribe = viewModel::toggleSubscribe,
+                                onViewChannel =
+                                    channelIdForVideos?.let { chId ->
+                                        {
+                                            com.mochyy.mochymusic.ui.screens.video.VideoLaunchBridge.requestChannel(chId)
+                                            navController.navigate(com.mochyy.mochymusic.ui.screens.Screens.Videos.route)
+                                        }
+                                    },
                             )
                         }
                         }

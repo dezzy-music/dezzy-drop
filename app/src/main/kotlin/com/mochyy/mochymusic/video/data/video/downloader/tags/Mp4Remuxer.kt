@@ -1,7 +1,6 @@
 // Adapted from Flow by A-EDev (https://github.com/Flow-Tube/Flow), GPL-3.0
 package com.mochyy.mochymusic.video.data.video.downloader.tags
 
-import android.media.MediaCodec
 import android.media.MediaExtractor
 import android.media.MediaFormat
 import android.os.Build
@@ -12,6 +11,7 @@ import androidx.media3.common.MimeTypes
 import androidx.media3.common.util.MediaFormatUtil
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.container.MdtaMetadataEntry
+import androidx.media3.muxer.BufferInfo
 import androidx.media3.muxer.Mp4Muxer
 import com.mochyy.mochymusic.video.data.video.downloader.transfer.DiskFull
 import java.io.File
@@ -191,7 +191,7 @@ class Mp4Remuxer
                 }
                 buffer.position(0).limit(size)
                 val flags = if (extractor.sampleFlags and MediaExtractor.SAMPLE_FLAG_SYNC != 0) C.BUFFER_FLAG_KEY_FRAME else 0
-                val info = MediaCodec.BufferInfo().apply { set(0, size, timeUs, flags) }
+                val info = BufferInfo(timeUs, size, flags)
                 muxer.writeSampleData(next.muxerTrack, buffer, info)
                 samples++
                 extractor.advance()

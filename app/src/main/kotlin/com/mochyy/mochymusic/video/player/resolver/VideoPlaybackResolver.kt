@@ -93,6 +93,7 @@ class VideoPlaybackResolver(
                         loadErrorHandlingPolicy,
                         playlistParserFactory,
                         cmcdConfiguration,
+                        downloadExecutorSupplier,
                         ->
                         DefaultHlsPlaylistTracker(
                             dataSourceFactory,
@@ -100,6 +101,7 @@ class VideoPlaybackResolver(
                             playlistParserFactory,
                             cmcdConfiguration,
                             PLAYLIST_STUCK_TARGET_DURATION_COEFFICIENT,
+                            downloadExecutorSupplier,
                         )
                     }.createMediaSource(liveItem)
             } catch (e: Exception) {

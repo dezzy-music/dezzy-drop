@@ -235,7 +235,7 @@ internal fun ConfirmSheet(
     ModalBottomSheet(
         onDismissRequest = onDismiss,
         sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
-        containerColor = Color(0xFF1A1A1C),
+        containerColor = SocialColors.SheetSurface,
     ) {
         Column(
             Modifier.padding(horizontal = 24.dp).padding(bottom = ltBottomInset() + 16.dp).verticalScroll(rememberScrollState()),

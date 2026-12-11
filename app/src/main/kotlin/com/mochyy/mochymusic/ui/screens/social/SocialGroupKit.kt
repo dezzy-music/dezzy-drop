@@ -236,7 +236,7 @@ internal fun GroupMenuSheet(
     onMute: () -> Unit,
     onLeave: () -> Unit,
 ) {
-    ModalBottomSheet(onDismissRequest = onDismiss, sheetState = rememberModalBottomSheetState(), containerColor = Color(0xFF1A1A1C)) {
+    ModalBottomSheet(onDismissRequest = onDismiss, sheetState = rememberModalBottomSheetState(), containerColor = SocialColors.SheetSurface) {
         Column(Modifier.padding(horizontal = 20.dp).padding(bottom = ltBottomInset() + 16.dp)) {
             Text(group.name, style = socialTextStyle(17, FontWeight.Bold), modifier = Modifier.padding(bottom = 8.dp))
             fun item(action: () -> Unit) = { onDismiss(); action() }
@@ -257,7 +257,7 @@ internal fun GroupMenuSheet(
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun GroupMembersSheet(group: ChatGroup, me: String?, profiles: Map<String, SocialUser>, onDismiss: () -> Unit, onOpen: (String) -> Unit) {
-    ModalBottomSheet(onDismissRequest = onDismiss, sheetState = rememberModalBottomSheetState(), containerColor = Color(0xFF1A1A1C)) {
+    ModalBottomSheet(onDismissRequest = onDismiss, sheetState = rememberModalBottomSheetState(), containerColor = SocialColors.SheetSurface) {
         Column(Modifier.padding(horizontal = 20.dp).padding(bottom = ltBottomInset() + 16.dp).verticalScroll(rememberScrollState())) {
             Text(
                 stringResource(R.string.social_group_members_title, group.members.size, GroupRules.MAX_MEMBERS),
@@ -317,7 +317,7 @@ internal fun GroupAddSheet(
     onAdd: (List<String>) -> Unit,
 ) {
     var picked by remember { mutableStateOf(emptyList<String>()) }
-    ModalBottomSheet(onDismissRequest = onDismiss, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true), containerColor = Color(0xFF1A1A1C)) {
+    ModalBottomSheet(onDismissRequest = onDismiss, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true), containerColor = SocialColors.SheetSurface) {
         Column(Modifier.padding(horizontal = 20.dp).padding(bottom = ltBottomInset() + 16.dp)) {
             Text(stringResource(R.string.social_group_add_title), style = socialTextStyle(17, FontWeight.Bold), modifier = Modifier.padding(bottom = 8.dp))
             if (candidates.isEmpty() || room <= 0) {

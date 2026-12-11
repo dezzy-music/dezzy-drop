@@ -86,7 +86,7 @@ fun SocialEditScreen(navController: NavController, viewModel: SocialEditViewMode
     }
     BackHandler(enabled = !state.saving) { close() }
 
-    Box(Modifier.fillMaxSize().background(Color(0xFF111112))) {
+    Box(Modifier.fillMaxSize().background(SocialColors.Ink)) {
         Column(Modifier.fillMaxSize()) {
             // top bar: close, title, save (stays in place while the form scrolls)
             Row(

@@ -3,6 +3,7 @@
 package com.mochyy.mochymusic.ui.screens.recognize
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -28,7 +29,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
@@ -42,19 +45,21 @@ import com.mochyy.mochymusic.db.entities.RecognitionHistory
 // the round button next to the search field
 @Composable
 fun RecognizeSearchButton(onClick: () -> Unit, modifier: Modifier = Modifier) {
+    val shape = RoundedCornerShape(16.dp)
     Box(
         modifier
             .size(48.dp)
-            .clip(CircleShape)
-            .background(MaterialTheme.colorScheme.primary)
+            .clip(shape)
+            .background(com.mochyy.mochymusic.ui.theme.AppThemeState.palette.row)
+            .border(1.dp, Color.White.copy(alpha = 0.08f), shape)
             .clickable(role = Role.Button, onClick = onClick),
         contentAlignment = Alignment.Center,
     ) {
         Icon(
-            Icons.Rounded.Mic,
+            painterResource(R.drawable.ic_nav_mic),
             contentDescription = stringResource(R.string.recognize_title),
-            tint = MaterialTheme.colorScheme.onPrimary,
-            modifier = Modifier.size(24.dp),
+            tint = com.mochyy.mochymusic.ui.theme.AppThemeState.palette.primary,
+            modifier = Modifier.size(22.dp),
         )
     }
 }

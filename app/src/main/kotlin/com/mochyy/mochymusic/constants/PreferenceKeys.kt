@@ -303,6 +303,9 @@ const val CrossmixStyleAuto = "AUTO"
 val CrossmixStuntsKey = booleanPreferencesKey("crossmixStunts")
 // every hand-over a real blend of both songs, never a drop right at the end and never a plain fade
 val CrossmixAlwaysMixKey = booleanPreferencesKey("crossmixAlwaysMix")
+// cover art crossfade during Crossmix / crossfade (full player and mini player), on by default
+val CrossmixArtTransitionKey = booleanPreferencesKey("crossmixArtTransition")
+val CrossmixMiniArtTransitionKey = booleanPreferencesKey("crossmixMiniArtTransition")
 /** how long play() takes to be heard on this phone, learnt from each mix's first beat-lock reading */
 val CrossmixStartLatencyKey = floatPreferencesKey("crossmixStartLatencyMs")
 
@@ -416,6 +419,8 @@ val ScrobbleDelaySecondsKey = intPreferencesKey("scrobbleDelaySeconds")
 val CloudBackupAutoKey = booleanPreferencesKey("cloudBackupAuto")
 val CloudBackupEveryMinutesKey = intPreferencesKey("cloudBackupEveryMinutes")
 val CloudBackupKeepKey = intPreferencesKey("cloudBackupKeep")
+val CloudBackupDownloadsKey = booleanPreferencesKey("cloudBackupDownloads")
+val CloudBackupWifiChargingKey = booleanPreferencesKey("cloudBackupWifiCharging")
 
 val ChipSortTypeKey = stringPreferencesKey("chipSortType")
 val SongSortTypeKey = stringPreferencesKey("songSortType")

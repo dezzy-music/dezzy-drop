@@ -260,6 +260,9 @@
     <string name="pause_listen_history">Pausar historial de reproducciones</string>
     <string name="clear_listen_history">Borrar historial de reproducciones</string>
     <string name="clear_listen_history_confirm">¿Confirma que quiere borrar todo el historial de reproducciones?</string>
+    <string name="search_radio">Radio</string>
+    <string name="search_your_mixes">Tus mixes</string>
+    <string name="search_mix_of">Mix de %1$s</string>
     <string name="search_history">Historial de búsqueda</string>
     <string name="pause_search_history">Pausar historial de búsquedas</string>
     <string name="clear_search_history">Borrar historial de búsquedas</string>
@@ -289,4 +292,22 @@
     <string name="new_version_available">Nueva versión disponible</string>
     <string name="translation_models">Modelos de traducción</string>
     <string name="clear_translation_models">Borrar modelos de traducción</string>
+    <string name="profile_preparing_video">Preparando el video…</string>
+    <string name="social_posts_label">Publicaciones</string>
+    <string name="social_followers_label">Seguidores</string>
+    <string name="social_following_label">Seguidos</string>
+    <string name="social_nothing_listening">No está escuchando nada ahora</string>
+    <string name="search_category_people">Personas</string>
+    <string name="search_category_posts">Publicaciones</string>
+    <string name="social_liked_title">Te gustaron</string>
+    <string name="social_liked_empty">Todavía no te ha gustado nada</string>
+    <string name="social_stories_you">Tú</string>
+    <plurals name="social_likes_count">
+        <item quantity="one">%d me gusta</item>
+        <item quantity="other">%d me gusta</item>
+    </plurals>
+    <plurals name="social_comments_view">
+        <item quantity="one">Ver %d comentario</item>
+        <item quantity="other">Ver los %d comentarios</item>
+    </plurals>
 </resources>

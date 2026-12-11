@@ -326,13 +326,13 @@ internal fun ProfileRowFace(profile: MochyProfile, modifier: Modifier = Modifier
         Spacer(Modifier.width(16.dp))
         Box(contentAlignment = Alignment.Center) {
             ProfileCircle(profile, size = 50.dp, photo = photo)
-            if (busy) CircularProgressIndicator(color = Color.White, strokeWidth = 2.5.dp, modifier = Modifier.size(22.dp))
+            if (busy) CircularProgressIndicator(color = ProfileRowInk, strokeWidth = 2.5.dp, modifier = Modifier.size(22.dp))
         }
         Spacer(Modifier.width(20.dp))
         Column(Modifier.weight(1f)) {
             Text(
                 profile.name.ifBlank { stringResource(R.string.profiles_unnamed) },
-                color = Color.White,
+                color = ProfileRowInk,
                 fontSize = 16.sp,
                 fontWeight = FontWeight.Bold,
                 maxLines = 1,
@@ -340,7 +340,7 @@ internal fun ProfileRowFace(profile: MochyProfile, modifier: Modifier = Modifier
             )
             Text(
                 profile.cardNumber.ifBlank { profile.id }.uppercase(),
-                color = Onb.Muted,
+                color = ProfileRowMuted,
                 fontSize = 10.sp,
                 fontWeight = FontWeight.SemiBold,
                 letterSpacing = 0.6.sp,
@@ -351,12 +351,12 @@ internal fun ProfileRowFace(profile: MochyProfile, modifier: Modifier = Modifier
             Icon(
                 painterResource(R.drawable.lock),
                 contentDescription = stringResource(R.string.profiles_locked_cd),
-                tint = Onb.Muted,
+                tint = ProfileRowMuted,
                 modifier = Modifier.size(16.dp),
             )
             Spacer(Modifier.width(12.dp))
         }
-        Box(Modifier.width(22.dp).fillMaxHeight().background(Color(0xFF4F4F4F)))
+        Box(Modifier.width(22.dp).fillMaxHeight().background(ProfileRowStrip))
     }
 }
 

@@ -406,43 +406,54 @@ fun SocialChatScreen(navController: NavController, viewModel: SocialChatViewMode
 
     Column(Modifier.fillMaxSize().background(SocialColors.Ink)) {
         // top bar: back, the person (opens their profile), the three dots
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-            modifier = Modifier.fillMaxWidth().padding(top = ltTopInset() + 8.dp, start = 16.dp, end = 16.dp, bottom = 8.dp),
-        ) {
-            SocialIconButton(R.drawable.arrow_back, stringResource(R.string.social_back), { navController.popBackStack() })
-            if (g != null) {
-                val others = g.members.filter { it != me }.joinToString(", ") { nameOfKey(context, profiles, it) }
-                GroupHeaderChip(g, stringResource(R.string.social_group_members_line, others), { showMembers = true }, Modifier.weight(1f))
-            } else Row(
+        Box(modifier = Modifier.fillMaxWidth()) {
+            val peerUser = user
+            if (g == null && peerUser != null && (!peerUser.banner.isNullOrBlank() || !peerUser.bannerVideo.isNullOrBlank())) {
+                FadedCoverMedia(
+                    pubkey = peer,
+                    imageUrl = peerUser.banner,
+                    videoUrl = peerUser.bannerVideo,
+                    modifier = Modifier.matchParentSize(),
+                )
+            }
+            Row(
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(10.dp),
-                modifier = Modifier
-                    .weight(1f)
-                    .heightIn(min = 48.dp)
-                    .clip(RoundedCornerShape(24.dp))
-                    .background(SocialColors.Glass)
-                    .clickable(role = Role.Button) { navController.navigate(SocialRoutes.user(peer)) }
-                    .padding(horizontal = 8.dp, vertical = 4.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                modifier = Modifier.fillMaxWidth().padding(top = ltTopInset() + 8.dp, start = 16.dp, end = 16.dp, bottom = 10.dp),
             ) {
-                SocialAvatar(peer, name, user?.picture, 40.dp)
-                Column(Modifier.weight(1f)) {
-                    Text(name, style = socialTextStyle(16, FontWeight.Bold), maxLines = 1, overflow = TextOverflow.Ellipsis)
-                    val live = status?.takeIf { it.isLive(com.mochyy.mochymusic.p2p.nostr.NostrEvent.now()) }
-                    if (live != null) {
-                        Text(stringResource(R.string.social_listening_now, live.text), style = socialTextStyle(12, color = SocialColors.Peach), maxLines = 1, overflow = TextOverflow.Ellipsis)
-                    } else {
-                        user?.handle?.let { Text(it, style = socialTextStyle(12, color = SocialColors.Soft), maxLines = 1, overflow = TextOverflow.Ellipsis) }
+                SocialIconButton(R.drawable.arrow_back, stringResource(R.string.social_back), { navController.popBackStack() })
+                if (g != null) {
+                    val others = g.members.filter { it != me }.joinToString(", ") { nameOfKey(context, profiles, it) }
+                    GroupHeaderChip(g, stringResource(R.string.social_group_members_line, others), { showMembers = true }, Modifier.weight(1f))
+                } else Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(10.dp),
+                    modifier = Modifier
+                        .weight(1f)
+                        .heightIn(min = 48.dp)
+                        .clip(RoundedCornerShape(24.dp))
+                        .background(SocialColors.Glass)
+                        .clickable(role = Role.Button) { navController.navigate(SocialRoutes.user(peer)) }
+                        .padding(horizontal = 8.dp, vertical = 4.dp),
+                ) {
+                    SocialAvatar(peer, name, user?.picture, 40.dp)
+                    Column(Modifier.weight(1f)) {
+                        Text(name, style = socialTextStyle(16, FontWeight.Bold), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        val live = status?.takeIf { it.isLive(com.mochyy.mochymusic.p2p.nostr.NostrEvent.now()) }
+                        if (live != null) {
+                            Text(stringResource(R.string.social_listening_now, live.text), style = socialTextStyle(12, color = SocialColors.Peach), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        } else {
+                            user?.handle?.let { Text(it, style = socialTextStyle(12, color = SocialColors.Soft), maxLines = 1, overflow = TextOverflow.Ellipsis) }
+                        }
                     }
                 }
+                // a voice call: only with a friend in a chat of two, and never with someone blocked
+                if (viewModel.valid && g == null && peer in friends && !blocked) {
+                    SocialIconButton(R.drawable.call, stringResource(R.string.call_button_cd, name), { navController.navigate(com.mochyy.mochymusic.ui.screens.calls.CallRoutes.to(peer)) })
+                    SocialIconButton(R.drawable.videocam, stringResource(R.string.call_button_video_cd, name), { navController.navigate(com.mochyy.mochymusic.ui.screens.calls.CallRoutes.to(peer, video = true)) })
+                }
+                if (viewModel.valid) SocialIconButton(R.drawable.more_vert, stringResource(R.string.social_more), { showMenu = true })
             }
-            // a voice call: only with a friend in a chat of two, and never with someone blocked
-            if (viewModel.valid && g == null && peer in friends && !blocked) {
-                SocialIconButton(R.drawable.call, stringResource(R.string.call_button_cd, name), { navController.navigate(com.mochyy.mochymusic.ui.screens.calls.CallRoutes.to(peer)) })
-                SocialIconButton(R.drawable.videocam, stringResource(R.string.call_button_video_cd, name), { navController.navigate(com.mochyy.mochymusic.ui.screens.calls.CallRoutes.to(peer, video = true)) })
-            }
-            if (viewModel.valid) SocialIconButton(R.drawable.more_vert, stringResource(R.string.social_more), { showMenu = true })
         }
         OfflineBanner(offline, Modifier.padding(horizontal = 16.dp))
 
@@ -473,32 +484,34 @@ fun SocialChatScreen(navController: NavController, viewModel: SocialChatViewMode
             verticalArrangement = Arrangement.spacedBy(6.dp),
         ) {
             items(rows.asReversed(), key = { row -> if (row is ChatRow.Msg) row.message.id else "day-${(row as ChatRow.Day).date}" }) { row ->
-                when (row) {
-                    is ChatRow.Day -> DaySeparator(dayLabel(context, row.date))
-                    is ChatRow.Msg -> if (row.message.call != null) CallLogCard(
-                        log = row.message.call,
-                        canCall = g == null && peer in friends && !blocked,
-                        onCall = { navController.navigate(com.mochyy.mochymusic.ui.screens.calls.CallRoutes.to(peer, video = row.message.call.video)) },
-                    ) else if (row.message.event != null) SystemLine(groupEventText(context, row.message, profiles)) else MessageBubble(
-                        message = row.message,
-                        name = if (g != null) nameOfKey(context, profiles, row.message.sender) else name,
-                        authorKey = if (g != null && !row.message.fromMe) row.message.sender else null,
-                        authorUser = if (g != null) profiles[row.message.sender] else null,
-                        onPlay = { song -> viewModel.play(song, player) },
-                        onJoin = { code ->
-                            scope.launch {
-                                when (viewModel.openInvite(code)) {
-                                    InviteResult.OPEN_ROOM -> navController.navigate(LtRoutes.Room)
-                                    InviteResult.JOINING -> navController.navigate(LtRoutes.Entry)
-                                    InviteResult.OTHER_ROOM -> notice = R.string.social_chat_other_room
+                Box(Modifier.animateItem()) {
+                    when (row) {
+                        is ChatRow.Day -> DaySeparator(dayLabel(context, row.date))
+                        is ChatRow.Msg -> if (row.message.call != null) CallLogCard(
+                            log = row.message.call,
+                            canCall = g == null && peer in friends && !blocked,
+                            onCall = { navController.navigate(com.mochyy.mochymusic.ui.screens.calls.CallRoutes.to(peer, video = row.message.call.video)) },
+                        ) else if (row.message.event != null) SystemLine(groupEventText(context, row.message, profiles)) else MessageBubble(
+                            message = row.message,
+                            name = if (g != null) nameOfKey(context, profiles, row.message.sender) else name,
+                            authorKey = if (g != null && !row.message.fromMe) row.message.sender else null,
+                            authorUser = if (g != null) profiles[row.message.sender] else null,
+                            onPlay = { song -> viewModel.play(song, player) },
+                            onJoin = { code ->
+                                scope.launch {
+                                    when (viewModel.openInvite(code)) {
+                                        InviteResult.OPEN_ROOM -> navController.navigate(LtRoutes.Room)
+                                        InviteResult.JOINING -> navController.navigate(LtRoutes.Entry)
+                                        InviteResult.OTHER_ROOM -> notice = R.string.social_chat_other_room
+                                    }
                                 }
-                            }
-                        },
-                        onRetry = { viewModel.retry(row.message.id) },
-                        playingId = playingVoice,
-                        voiceProgress = voiceProgress,
-                        onVoice = { viewModel.toggleVoice(row.message) { notice = R.string.social_voice_unavailable } },
-                    )
+                            },
+                            onRetry = { viewModel.retry(row.message.id) },
+                            playingId = playingVoice,
+                            voiceProgress = voiceProgress,
+                            onVoice = { viewModel.toggleVoice(row.message) { notice = R.string.social_voice_unavailable } },
+                        )
+                    }
                 }
             }
             // last in the code = first at the top of the screen
@@ -747,8 +760,9 @@ private fun MessageBubble(
     } else {
         stringResource(R.string.social_chat_bubble_cd, sender, ChatNotifier.preview(context, message), time)
     }
-    val bubbleColor = if (mine) Color.White else SocialColors.Glass
-    val textColor = if (mine) Color.Black else Color.White
+    val palette = com.mochyy.mochymusic.ui.theme.AppThemeState.palette
+    val bubbleColor = if (mine) palette.pillActiveBg else palette.card
+    val textColor = if (mine) palette.pillActiveText else palette.primary
     val shape = RoundedCornerShape(
         topStart = 22.dp,
         topEnd = 22.dp,
@@ -1046,7 +1060,7 @@ private fun ChatMenuSheet(
     ModalBottomSheet(
         onDismissRequest = onDismiss,
         sheetState = rememberModalBottomSheetState(),
-        containerColor = Color(0xFF1A1A1C),
+        containerColor = SocialColors.SheetSurface,
     ) {
         Column(Modifier.padding(horizontal = 20.dp).padding(bottom = ltBottomInset() + 16.dp)) {
             Text(name, style = socialTextStyle(17, FontWeight.Bold), modifier = Modifier.padding(bottom = 8.dp))
@@ -1077,7 +1091,7 @@ private fun AttachSheet(
     ModalBottomSheet(
         onDismissRequest = onDismiss,
         sheetState = rememberModalBottomSheetState(),
-        containerColor = Color(0xFF1A1A1C),
+        containerColor = SocialColors.SheetSurface,
     ) {
         Column(Modifier.padding(horizontal = 20.dp).padding(bottom = ltBottomInset() + 16.dp)) {
             SettingRow(

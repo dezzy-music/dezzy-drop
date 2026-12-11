@@ -115,7 +115,7 @@ private fun DonateSheetContent() {
                 lineHeight = 40.sp,
                 fontWeight = FontWeight.Bold,
                 letterSpacing = (-1.2).sp,
-                color = Color.White,
+                color = com.mochyy.mochymusic.ui.theme.AppThemeState.palette.primary,
             )
             Spacer(Modifier.height(4.dp))
             Text(

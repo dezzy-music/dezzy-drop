@@ -35,6 +35,15 @@ internal fun localMediaPermissions(): Array<String> =
         }
     }
 
+internal fun localMediaPermissions(forVideos: Boolean): Array<String> =
+    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
+        localMediaPermissions()
+    } else if (forVideos) {
+        localMediaPermissions().filter { it != Manifest.permission.READ_MEDIA_AUDIO }.toTypedArray()
+    } else {
+        arrayOf(Manifest.permission.READ_MEDIA_AUDIO)
+    }
+
 private fun Context.granted(permission: String): Boolean =
     ContextCompat.checkSelfPermission(this, permission) == PackageManager.PERMISSION_GRANTED
 

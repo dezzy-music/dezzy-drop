@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="link_downloads">Descargas</string>
+    <string name="link_download_paste">Pegar un enlace</string>
+    <string name="link_download_detect">Sugerir enlaces del portapapeles</string>
+    <string name="link_download_link">Enlace público</string>
+    <string name="link_download_inspect">Ver opciones</string>
+    <string name="link_download_later">Ahora no</string>
+    <string name="link_download_private">Este enlace es privado</string>
+    <string name="link_download_unsupported">No hay una descarga compatible y sin marca de agua para este enlace</string>
+    <string name="link_download_network">Sin conexión. La descarga se reanuda al volver.</string>
+    <string name="link_download_waiting">En espera para descargar</string>
+    <string name="link_download_no_space">No hay espacio</string>
+    <string name="link_download_storage">Permite el acceso al almacenamiento para guardar el archivo</string>
+    <string name="link_download_progress">Descargas: %1$d · %2$d %%</string>
+    <string name="link_download_all_posts">Elegir todas</string>
+    <string name="link_download_video">Videos</string>
+    <string name="link_download_audio">Audio</string>
+    <string name="link_download_mp3">MP3 320</string>
+    <string name="link_download_m4a">M4A</string>
+    <string name="link_download_opus">Opus</string>
+    <string name="link_download_photos">Fotos</string>
+    <string name="link_download_best">Mejor</string>
+    <string name="link_download_remember">Recordar mi elección</string>
+    <string name="link_download_save_song">Guardar como canción</string>
+    <string name="link_download_start">Descargar</string>
+    <string name="link_download_back">Volver</string>
+    <string name="link_download_flow">Descargas de Videos</string>
+    <string name="link_download_all">Todo</string>
+    <string name="link_download_wallpaper">Usar como fondo</string>
+    <string name="link_download_wallpaper_ok">Fondo aplicado</string>
+    <string name="link_download_your_videos">Tus videos</string>
+    <string name="link_download_import">Importar archivos</string>
+    <string name="link_download_scan">Volver a buscar</string>
+    <string name="link_download_pick_folder">Elegir carpeta</string>
+    <string name="link_download_pick_files">Elegir archivos</string>
+    <string name="link_download_import_video">Importar videos</string>
+    <string name="link_download_import_music">Importar música</string>
+    <string name="link_download_copied">Videos importados</string>
+</resources>

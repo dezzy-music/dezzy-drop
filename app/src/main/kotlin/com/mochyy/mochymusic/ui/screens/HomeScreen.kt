@@ -2,6 +2,8 @@
 
 package com.mochyy.mochymusic.ui.screens
 
+import com.mochyy.mochymusic.social.SocialFeatures
+
 import com.mochyy.mochymusic.ui.utils.stableSystemBars
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.core.FastOutSlowInEasing
@@ -138,7 +140,6 @@ import com.mochyy.mochymusic.ui.component.coverTintBackground
 import com.mochyy.mochymusic.ui.component.HeroCarousel
 import com.mochyy.mochymusic.ui.screens.dj.DjHomeCard
 import com.mochyy.mochymusic.ui.screens.timemachine.TimeMachineHomeCard
-import com.mochyy.mochymusic.ui.screens.social.SocialHomeChatsButton
 import com.mochyy.mochymusic.ui.screens.social.SocialHomeRow
 import com.mochyy.mochymusic.ui.screens.listentogether.ListenTogetherHomeCard
 import com.mochyy.mochymusic.ui.screens.recap.showRewrapCard
@@ -1355,7 +1356,9 @@ fun HomeScreen(
                 modifier = Modifier
                     .fillMaxSize()
             ) {
-                val backgroundColor = com.mochyy.mochymusic.ui.theme.AppThemeState.palette.page
+                val customBgCfg by com.mochyy.mochymusic.ui.theme.CustomBackgroundStore.config.collectAsState()
+                val hasCustomBg = customBgCfg.enabled && !customBgCfg.localFilePath.isNullOrBlank()
+                val backgroundColor = if (hasCustomBg) Color.Transparent else com.mochyy.mochymusic.ui.theme.AppThemeState.palette.page
                 CompositionLocalProvider(
                     com.mochyy.mochymusic.ui.component.LocalGridItemPadding provides 0.dp
                 ) {
@@ -1402,7 +1405,7 @@ fun HomeScreen(
                             val glowCoverUrls = remember(startListeningSongs, launchHold) {
                                 if (launchHold) emptyList() else startListeningSongs.mapNotNull { it.thumbnailUrl }.take(2)
                             }
-                            HomeCompactTop(glowCoverUrls, topGlowVisibility, social = { SocialHomeRow(navController) }) {
+                            HomeCompactTop(glowCoverUrls, topGlowVisibility, social = { if (SocialFeatures.Enabled) SocialHomeRow(navController) }) {
                                 if (launchHold || (isFirstLoad && startListeningSongs.isEmpty())) {
                                     BonesHost {
                                         HomeCompactTopBones(isHopIn = false)
@@ -1437,7 +1440,7 @@ fun HomeScreen(
                                 if (launchHold) emptyList()
                                 else hopInLocalItems.mapNotNull { (it as? Playlist)?.thumbnails?.firstOrNull() ?: it.thumbnailUrl }.take(2)
                             }
-                            HomeCompactTop(glowCoverUrls, topGlowVisibility, social = { SocialHomeRow(navController) }) {
+                            HomeCompactTop(glowCoverUrls, topGlowVisibility, social = { if (SocialFeatures.Enabled) SocialHomeRow(navController) }) {
                                 if (launchHold || (isFirstLoad && hopInLocalItems.isEmpty())) {
                                     BonesHost {
                                         HomeCompactTopBones(isHopIn = true)
@@ -1914,7 +1917,6 @@ fun HomeScreen(
                     }
 
                     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                    SocialHomeChatsButton(navController)
                     Box(
                         modifier = Modifier
                             .launchRise(order = 0, distance = HomeTopBarRise)

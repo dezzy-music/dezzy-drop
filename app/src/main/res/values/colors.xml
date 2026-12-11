@@ -7,4 +7,6 @@
     <color name="widget_text_primary">#1C1B1F</color>
     <color name="widget_text_secondary">#49454F</color>
     <color name="window_background">#000000</color>
+    <!-- Videos (Flow): fondo rojo del icono "segmented", lo usa vid_splash_icon_expressive_segmented.xml -->
+    <color name="vid_icon_bg_expressive_segmented">#EB0000</color>
 </resources>

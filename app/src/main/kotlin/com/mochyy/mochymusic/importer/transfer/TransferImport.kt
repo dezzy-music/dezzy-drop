@@ -197,9 +197,10 @@ class TransferImporter @Inject constructor(
     }
 
     private fun isWanted(name: String): Boolean = when {
-        name == TransferArchive.LibraryEntry || name == TransferArchive.MediaEntry -> true
+        name == TransferArchive.LibraryEntry || name == TransferArchive.MediaEntry || name == TransferArchive.VideoEntry -> true
         name == TransferArchive.SettingsEntry || name == TransferArchive.LocalSongsEntry -> true
         name.startsWith(TransferArchive.PrefsPrefix) -> name.endsWith(".json")
+        name.startsWith(TransferArchive.VideoSettingsPrefix) -> name.endsWith(".preferences_pb")
         name.startsWith(TransferArchive.FilesPrefix) -> TransferArchive.carriesFile(name.removePrefix(TransferArchive.FilesPrefix).substringBefore('/'))
         else -> false
     }

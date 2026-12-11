@@ -77,11 +77,6 @@ internal fun SettingsListScope.tasteContent(
         nav(TasteIndex.recap, onClick = actions.onOpenRecap, icon = Icons.Outlined.Insights)
         nav(TasteIndex.hidden, onClick = actions.onOpenHidden, value = hiddenLabel, icon = Icons.Outlined.VisibilityOff)
         nav(
-            DestinationIndex.entry(SettingsDestination.FAVOURITE_ARTISTS),
-            onClick = actions.onOpenFavouriteArtists,
-            icon = Icons.Outlined.LibraryMusic,
-        )
-        nav(
             DestinationIndex.entry(SettingsDestination.DISCOVER_CHANNELS),
             onClick = actions.onOpenDiscoverChannels,
             icon = Icons.Outlined.PersonSearch,

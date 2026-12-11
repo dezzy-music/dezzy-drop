@@ -15,8 +15,10 @@ import com.mochyy.mochymusic.backup.CloudKind
 import com.mochyy.mochymusic.backup.CloudLogin
 import com.mochyy.mochymusic.backup.CloudProblem
 import com.mochyy.mochymusic.backup.CloudSignIn
+import com.mochyy.mochymusic.backup.DownloadMirror
 import com.mochyy.mochymusic.constants.CloudBackupAutoKey
 import com.mochyy.mochymusic.constants.CloudBackupEveryMinutesKey
+import com.mochyy.mochymusic.constants.CloudBackupWifiChargingKey
 import com.mochyy.mochymusic.importer.transfer.TransferRestore
 import com.mochyy.mochymusic.utils.dataStore
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -51,6 +53,11 @@ class CloudBackupViewModel @Inject constructor(
     val account: StateFlow<CloudAccount?> = manager.account
     val step: StateFlow<CloudBackupStep> = manager.step
     val login: StateFlow<CloudLogin> = signIn.login
+    val downloadsRestoreOffer: StateFlow<Boolean> = manager.downloadsRestoreOffer
+    val needsRestartForDownloads: StateFlow<Boolean> = manager.needsRestartForDownloads
+
+    private val _downloadSizes = MutableStateFlow(DownloadMirror.Sizes(0L, 0L))
+    val downloadSizes: StateFlow<DownloadMirror.Sizes> = _downloadSizes.asStateFlow()
 
     private val _backups = MutableStateFlow<CloudBackupList>(CloudBackupList.Loading)
     val backups: StateFlow<CloudBackupList> = _backups.asStateFlow()
@@ -60,13 +67,25 @@ class CloudBackupViewModel @Inject constructor(
         viewModelScope.launch {
             combine(context.dataStore.data, account) { prefs, account ->
                 val on = (prefs[CloudBackupAutoKey] ?: false) && account != null
-                on to (prefs[CloudBackupEveryMinutesKey] ?: CloudBackupSchedule.DefaultEveryMinutes)
+                Triple(
+                    on,
+                    prefs[CloudBackupEveryMinutesKey] ?: CloudBackupSchedule.DefaultEveryMinutes,
+                    prefs[CloudBackupWifiChargingKey] ?: true,
+                )
             }
                 .distinctUntilChanged()
                 // the first value is what's already scheduled, only changes after it need workmanager
                 .drop(1)
                 .debounce(600)
-                .collect { (on, everyMinutes) -> CloudBackupSchedule.apply(context, on, everyMinutes) }
+                .collect { (on, everyMinutes, wifiCharging) ->
+                    CloudBackupSchedule.apply(context, on, everyMinutes, wifiCharging)
+                }
+        }
+    }
+
+    fun refreshDownloadSizes() {
+        viewModelScope.launch {
+            _downloadSizes.value = manager.downloadSizes()
         }
     }
 
@@ -91,7 +110,16 @@ class CloudBackupViewModel @Inject constructor(
     // a scheduled backup already running shows its own progress here, so a tap meanwhile does nothing
     fun backUpNow() {
         if (step.value != CloudBackupStep.Idle) return
-        viewModelScope.launch { manager.backUpNow() }
+        CloudBackupSchedule.enqueueBackUpNow(context)
+    }
+
+    fun restoreDownloadsNow() {
+        manager.dismissDownloadsRestoreOffer()
+        CloudBackupSchedule.enqueueRestoreDownloads(context)
+    }
+
+    fun restartToFinishDownloads() {
+        TransferRestore.restartToFinish(context)
     }
 
     fun acknowledge() = manager.acknowledge()

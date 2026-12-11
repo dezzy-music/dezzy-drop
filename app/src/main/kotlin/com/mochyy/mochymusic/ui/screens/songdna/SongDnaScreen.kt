@@ -86,7 +86,7 @@ fun SongDnaScreen(navController: NavController, songId: String) {
     val (colorA, colorB) = rememberStrandColors((mix as? MixState.Ready)?.result)
     BackHandler(sharing) { sharing = false }
 
-    Box(Modifier.fillMaxSize().background(Color.Black)) {
+    Box(Modifier.fillMaxSize().background(com.mochyy.mochymusic.ui.theme.AppThemeState.palette.page)) {
         DnaBackdrop(tone)
         Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
             DnaTopBar(

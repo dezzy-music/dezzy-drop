@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="customise_theme_dezzy">Dezzy</string>
+    <string name="cbg_section_title">Custom background</string>
+    <string name="cbg_enable_title">Background behind the app</string>
+    <string name="cbg_enable_desc">Shows your vertical image or video across tabs</string>
+    <string name="cbg_source_gallery">Gallery</string>
+    <string name="cbg_source_pinterest">Pinterest</string>
+    <string name="cbg_source_clip">Clip</string>
+    <string name="cbg_pick_media">Choose photo or video</string>
+    <string name="cbg_change">Change</string>
+    <string name="cbg_frame">Frame</string>
+    <string name="cbg_vertical_only_hint">Vertical only (9:16). Videos: 3–8 s trim, muted, 720p.</string>
+    <string name="cbg_horizontal_rejected">Only vertical images and videos (9:16) are accepted</string>
+    <string name="cbg_pinterest_hint">Paste a Pinterest pin link (image or vertical video)</string>
+    <string name="cbg_pinterest_placeholder">https://pin.it/…</string>
+    <string name="cbg_pinterest_apply">Apply pin</string>
+    <string name="cbg_pinterest_error">Could not load a vertical image or video from that pin</string>
+    <string name="cbg_clip_coming_soon">Coming soon</string>
+    <string name="cbg_clip_coming_soon_desc">Use short vertical Clips or song Canvas loops right here soon.</string>
+    <string name="cbg_scrim_title">Darken behind text</string>
+    <string name="cbg_glass_title">Card glass (GlassKit)</string>
+    <string name="cbg_colors_title">Colors from background</string>
+    <string name="cbg_colors_desc">Buttons and bars pick up the photo tone</string>
+    <string name="cbg_breathing_title">Music breathing</string>
+    <string name="cbg_breathing_desc">Subtle light pulse with the beat (off on reduce motion)</string>
+    <string name="cbg_frame_title">Vertical frame &amp; trim</string>
+    <string name="cbg_frame_tap_hint">Tap the focal point so it never gets covered</string>
+    <string name="cbg_trim_label">Video trim (3–8 s · muted)</string>
+    <string name="cbg_apply">Apply background</string>
+    <string name="cbg_cancel">Cancel</string>
+    <string name="cbg_vertical_badge">Vertical only · 9:16</string>
+</resources>

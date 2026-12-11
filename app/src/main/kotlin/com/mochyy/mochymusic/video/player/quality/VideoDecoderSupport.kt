@@ -164,7 +164,7 @@ internal object VideoDecoderSupport {
                     .build()
             val decoders = MediaCodecUtil.getDecoderInfos(mime, false, false)
             decodableForAuto(
-                decoders.map { DecoderAnswer(it.hardwareAccelerated, it.isFormatSupported(format)) },
+                decoders.map { DecoderAnswer(it.hardwareAccelerated, it.isFormatSupported(context.applicationContext, format)) },
                 width,
                 height,
                 fps,

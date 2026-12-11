@@ -84,9 +84,11 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.compose.ui.unit.lerp
 import androidx.media3.common.Player
 import coil3.compose.AsyncImage
+import coil3.imageLoader
 import coil3.request.ImageRequest
 import coil3.request.allowHardware
 import coil3.request.crossfade
@@ -119,6 +121,8 @@ import com.mochyy.mochymusic.canvas.CanvasArtwork
 import com.mochyy.mochymusic.LocalGlassState
 import com.mochyy.mochymusic.constants.CanvasThumbnailAnimationKey
 import com.mochyy.mochymusic.constants.CanvasWifiOnlyKey
+import com.mochyy.mochymusic.constants.CrossmixArtTransitionKey
+import com.mochyy.mochymusic.constants.CrossmixMiniArtTransitionKey
 import com.mochyy.mochymusic.constants.DisableBlurKey
 import com.mochyy.mochymusic.constants.ForceYtBackdropBlur1500Key
 import com.mochyy.mochymusic.constants.PlayVideoBackgroundKey
@@ -468,6 +472,19 @@ fun MorphingCover(
     val coverZoom = rememberPreference(PlayerCoverZoomKey, defaultValue = 1f).value
         .takeIf { !coverStyle.isDisc && !alternateStyle && it < 1f }
     val disableVideoAutoplay = rememberPreference(DisableVideoAutoplayKey, defaultValue = false).value || dataSaving
+    val artTransition = rememberPreference(CrossmixArtTransitionKey, defaultValue = true).value
+    val miniArtTransition = rememberPreference(CrossmixMiniArtTransitionKey, defaultValue = true).value
+    val mixProgress by (playerConnection?.crossmixProgress ?: remember { kotlinx.coroutines.flow.MutableStateFlow<Float?>(null) })
+        .collectAsState()
+    var lastMixTrack by remember { mutableStateOf(trackInfo) }
+    var outgoingTrack by remember { mutableStateOf<TrackInfo?>(null) }
+    if (trackInfo.mediaId != lastMixTrack.mediaId) {
+        outgoingTrack = if (mixProgress != null) lastMixTrack else null
+        lastMixTrack = trackInfo
+    }
+    if (mixProgress == null && outgoingTrack != null) {
+        outgoingTrack = null
+    }
     val currentMetadata by (playerConnection?.mediaMetadata ?: remember { kotlinx.coroutines.flow.MutableStateFlow(null) })
         .collectAsState()
     // a track that is a video itself (a music video or live row, the Videos search tab) plays that
@@ -490,6 +507,25 @@ fun MorphingCover(
     }
 
     val isVideoActive = !isDiscStyle && playVideoBackground && videoInfo != null
+    val preloadContext = LocalContext.current
+    val nextCarouselArtwork = LocalSongCarousel.current?.let { row ->
+        row.slots.firstOrNull { it.step == row.step + 1 }?.artworkUrl
+    }
+    LaunchedEffect(nextCarouselArtwork, trackInfo.thumbnailUrl, mixProgress != null) {
+        val urls = listOfNotNull(
+            nextCarouselArtwork,
+            if (mixProgress != null) trackInfo.thumbnailUrl else null,
+        ).distinct()
+        for (url in urls) {
+            preloadContext.imageLoader.enqueue(
+                ImageRequest.Builder(preloadContext)
+                    .data(url.resize(1200, 1200))
+                    .size(CoilSize(1200, 1200))
+                    .precision(Precision.INEXACT)
+                    .build()
+            )
+        }
+    }
     // the ambient backdrop takes its colours from the video and the animated cover, so neither is mirrored under the cover then
     val ambientBackdrop = ambient != null && !alternateStyle && backgroundStyle == PlayerBackgroundStyle.AMBIENT
     // the new flagship keeps the moving mirrors: its veil washes them in the colours instead
@@ -776,6 +812,9 @@ fun MorphingCover(
             warpShader = warpShader,
             warpTimeState = warpTimeState,
             lyricsProgressProvider = lyricsProgressProvider,
+            outgoingThumbnailUrl = outgoingTrack?.thumbnailUrl,
+            mixProgress = mixProgress,
+            artTransition = artTransition,
         )
 
         // kept between frames: a new shape and a new colour filter each frame cost the layer more than they should
@@ -1075,6 +1114,15 @@ fun MorphingCover(
                         )
                 ) {
 
+                if (com.mochyy.mochymusic.audiobook.isAudiobookMediaId(trackInfo.mediaId) && progressProvider() < 0.05f) {
+                    com.mochyy.mochymusic.ui.screens.audiobook.MiniBookThumbnail(
+                        title = trackInfo.title,
+                        author = trackInfo.artist,
+                        coverUrl = trackInfo.thumbnailUrl,
+                        modifier = Modifier.fillMaxSize(),
+                    )
+                } else {
+                val canBlendArt = mixProgress != null && outgoingTrack != null && !isVideoActive && !liveCanvasShown
                 CarouselPictures(
                     carousel = carousel,
                     fallbackUrl = trackInfo.thumbnailUrl,
@@ -1096,6 +1144,45 @@ fun MorphingCover(
                             }
                         },
                     )
+                }
+                if (canBlendArt && (artTransition || miniArtTransition)) {
+                    val outgoing = outgoingTrack
+                    val p = mixProgress ?: 1f
+                    if (outgoing != null) {
+                        Box(
+                            modifier = Modifier
+                                .fillMaxSize()
+                                .graphicsLayer {
+                                    val enabled = if (progressProvider() < 0.05f) miniArtTransition else artTransition
+                                    alpha = if (enabled) 1f else 0f
+                                },
+                        ) {
+                            val zoomLambda = coverZoom?.let { zoom ->
+                                {
+                                    val open = ((progressProvider() - 0.5f) / 0.45f).coerceIn(0f, 1f) *
+                                        (1f - lyricsProgressProvider()).coerceIn(0f, 1f)
+                                    1f - (1f - zoom) * open
+                                }
+                            }
+                            CoverPicture(
+                                thumbnailUrl = outgoing.thumbnailUrl,
+                                modifier = if (squaredCards) Modifier.fillMaxSize().clip(artShape).then(cardGreyFilter) else Modifier.fillMaxSize(),
+                                zoom = zoomLambda,
+                            )
+                            CoverPicture(
+                                thumbnailUrl = trackInfo.thumbnailUrl,
+                                modifier = (if (squaredCards) Modifier.fillMaxSize().clip(artShape).then(cardGreyFilter) else Modifier.fillMaxSize())
+                                    .graphicsLayer {
+                                        alpha = p
+                                        val open = progressProvider() >= 0.05f
+                                        val s = if (open) 1.04f - 0.04f * p else 1f
+                                        scaleX = s
+                                        scaleY = s
+                                    },
+                                zoom = zoomLambda,
+                            )
+                        }
+                    }
                 }
 
                 // Each song's canvas rides on its own cover's page, pinned to that song's place in the
@@ -1164,6 +1251,7 @@ fun MorphingCover(
                     }
                 }
                 }
+                }
 
                 if (isDiscStyle) {
                     DiscCoverStack(
@@ -1211,6 +1299,8 @@ fun MorphingCover(
                 progressProvider = progressProvider,
                 horizontalOffsetProvider = horizontalOffsetProvider,
                 endpointsPx = endpointsPx,
+                outgoingTrack = if (miniArtTransition && mixProgress != null) outgoingTrack else null,
+                mixProgress = if (miniArtTransition) mixProgress else null,
             )
 
             if (pillFrame.withPrevious) {
@@ -1273,21 +1363,50 @@ fun MorphingCover(
             ) {
                 val skipScope = rememberCoroutineScope()
                 val skipCycle = remember { SkipCycleState() }
+                val isAudiobook = com.mochyy.mochymusic.audiobook.isAudiobookMediaId(trackInfo.mediaId)
                 MiniPlayerButton(
                     onClick = {
-                        skipScope.launch { skipCycle.step() }
-                        playerConnection?.let { connection ->
-                            // through the same skip as every other button (its fade, the cast), with the row gliding first so the song change can't make it stutter
-                            val row = currentCarousel
-                            if (row == null) {
-                                connection.seekToNext()
-                            } else {
-                                row.skipToNext(connection.player, connection.service.transport.skipDelayMs()) { connection.seekToNext() }
+                        if (isAudiobook) {
+                            playerConnection?.let { connection ->
+                                val dur = connection.player.duration.takeIf { it > 0L } ?: Long.MAX_VALUE
+                                val target = (connection.player.currentPosition + 30_000L).coerceAtMost(dur)
+                                connection.player.seekTo(target)
+                            }
+                        } else {
+                            skipScope.launch { skipCycle.step() }
+                            playerConnection?.let { connection ->
+                                // through the same skip as every other button (its fade, the cast), with the row gliding first so the song change can't make it stutter
+                                val row = currentCarousel
+                                if (row == null) {
+                                    connection.seekToNext()
+                                } else {
+                                    row.skipToNext(connection.player, connection.service.transport.skipDelayMs()) { connection.seekToNext() }
+                                }
                             }
                         }
                     },
                 ) {
-                    AnimatedSkipGlyph(cycle = skipCycle, backwards = false, color = MaterialTheme.colorScheme.onSurface, width = MiniSkipWidth)
+                    if (isAudiobook) {
+                        Box(contentAlignment = Alignment.Center) {
+                            Icon(
+                                painter = painterResource(R.drawable.replay),
+                                contentDescription = null,
+                                tint = MaterialTheme.colorScheme.onSurface,
+                                modifier = Modifier
+                                    .size(22.dp)
+                                    .graphicsLayer { scaleX = -1f },
+                            )
+                            Text(
+                                text = "30",
+                                color = MaterialTheme.colorScheme.onSurface,
+                                fontSize = 7.5.sp,
+                                fontWeight = FontWeight.ExtraBold,
+                                modifier = Modifier.padding(top = 2.dp),
+                            )
+                        }
+                    } else {
+                        AnimatedSkipGlyph(cycle = skipCycle, backwards = false, color = MaterialTheme.colorScheme.onSurface, width = MiniSkipWidth)
+                    }
                 }
             }
         }
@@ -1380,11 +1499,14 @@ private fun MiniSongInfo(
     progressProvider: () -> Float,
     horizontalOffsetProvider: () -> Float,
     endpointsPx: MorphEndpointsPx,
+    outgoingTrack: TrackInfo? = null,
+    mixProgress: Float? = null,
 ) {
     // The mini player's title is fully faded once the sheet is halfway open, yet it was still
     // measured at a new width (re-laying its text out) and drawn through its offscreen fade
     // layer on every frame of the rest of the open and close.
-    val miniTextShown by remember { derivedStateOf { progressProvider() < 0.5f } }
+    val pillFold = com.mochyy.mochymusic.ui.component.LocalMiniPillFrame.current.foldProgress
+    val miniTextShown by remember { derivedStateOf { progressProvider() < 0.5f && pillFold < 0.99f } }
     if (miniTextShown) Box(
         modifier = Modifier
             .morphLayout(
@@ -1394,7 +1516,9 @@ private fun MiniSongInfo(
                 element = MorphElement.TEXT,
             )
             .graphicsLayer {
-                alpha = (1f - (progressProvider() / 0.5f)).coerceIn(0f, 1f)
+                val openFade = (1f - (progressProvider() / 0.5f)).coerceIn(0f, 1f)
+                val foldFade = (1f - (pillFold / 0.45f)).coerceIn(0f, 1f)
+                alpha = openFade * foldFade
 
                 compositingStrategy = CompositingStrategy.Offscreen
             }
@@ -1413,7 +1537,16 @@ private fun MiniSongInfo(
         contentAlignment = Alignment.CenterStart,
     ) {
         // the leaving and arriving songs' lines ride the row with the cover
-        if (carousel == null) {
+        if (mixProgress != null && outgoingTrack != null) {
+            AnimatedContent(
+                targetState = mixProgress >= 0.5f,
+                transitionSpec = { fadeIn(tween(220)) togetherWith fadeOut(tween(220)) },
+                label = "miniMixText",
+            ) { showIncoming ->
+                val shown = if (showIncoming) trackInfo else outgoingTrack
+                MiniSongLines(shown.title, shown.artist, shown.album, Modifier)
+            }
+        } else if (carousel == null) {
             MiniSongLines(trackInfo.title, trackInfo.artist, trackInfo.album, Modifier)
         } else {
             for (slot in rememberTextSlots(carousel)) {
@@ -1501,6 +1634,9 @@ private fun PlayerBackdropCrossfade(
     lyricsProgressProvider: () -> Float = { 0f },
     // false while the sheet is collapsed: the backdrop is invisible then, but its blurs still re-rendered on every video frame
     sheetShown: () -> Boolean = { true },
+    outgoingThumbnailUrl: String? = null,
+    mixProgress: Float? = null,
+    artTransition: Boolean = true,
     modifier: Modifier = Modifier,
 ) {
     // The video's backdrop is a blurred reflection of it. Without blur there's nothing to draw it
@@ -1561,6 +1697,9 @@ private fun PlayerBackdropCrossfade(
                     height = maxHeight,
                     warpShader = warpShader,
                     warpTimeState = warpTimeState,
+                    outgoingThumbnailUrl = outgoingThumbnailUrl,
+                    mixProgress = mixProgress,
+                    artTransition = artTransition,
                 )
             }
         }
@@ -1606,7 +1745,37 @@ private fun CoverBackdropFade(
     height: Dp,
     warpShader: Any?,
     warpTimeState: androidx.compose.runtime.MutableFloatState,
+    outgoingThumbnailUrl: String? = null,
+    mixProgress: Float? = null,
+    artTransition: Boolean = true,
 ) {
+    if (mixProgress != null && outgoingThumbnailUrl != null && artTransition) {
+        Box(modifier = Modifier.fillMaxSize()) {
+            CoverGradientBackdrop(
+                thumbnailUrl = outgoingThumbnailUrl,
+                width = width,
+                height = height,
+                animate = false,
+                shader = warpShader,
+                timeProvider = { warpTimeState.floatValue },
+            )
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .graphicsLayer { alpha = mixProgress },
+            ) {
+                CoverGradientBackdrop(
+                    thumbnailUrl = thumbnailUrl,
+                    width = width,
+                    height = height,
+                    animate = false,
+                    shader = warpShader,
+                    timeProvider = { warpTimeState.floatValue },
+                )
+            }
+        }
+        return
+    }
     CarouselCrossfade(
         carousel = LocalSongCarousel.current,
         fallbackUrl = thumbnailUrl,
@@ -1971,6 +2140,9 @@ private fun SheetBackdrop(
     warpShader: Any?,
     warpTimeState: androidx.compose.runtime.MutableFloatState,
     lyricsProgressProvider: () -> Float,
+    outgoingThumbnailUrl: String? = null,
+    mixProgress: Float? = null,
+    artTransition: Boolean = true,
 ) {
     // The cover gradient is composed even while the player is collapsed - at alpha 0 none of it is
     // drawn - so its picture is loaded and it's built before the open's first frame. Built as the
@@ -2022,6 +2194,9 @@ private fun SheetBackdrop(
                 lyricsProgressProvider = lyricsProgressProvider,
                 // the collapsed mini player keeps playing the video, and this full-screen blur of it sat at alpha 0 re-blurring every frame
                 sheetShown = { progressProvider() > 0f },
+                outgoingThumbnailUrl = outgoingThumbnailUrl,
+                mixProgress = mixProgress,
+                artTransition = artTransition,
                 modifier = Modifier.fillMaxSize()
             )
             // the Turntable sits in a dim room: the cover's colours only as a glow

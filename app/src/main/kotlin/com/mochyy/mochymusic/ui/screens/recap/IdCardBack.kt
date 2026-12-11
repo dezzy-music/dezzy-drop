@@ -56,7 +56,12 @@ import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.mochyy.mochymusic.ui.screens.setup.onboarding.IdCardAspect
+import com.mochyy.mochymusic.ui.screens.setup.onboarding.LightIdCardAspect
 import com.mochyy.mochymusic.ui.screens.setup.onboarding.MarqueeStrip
+import com.mochyy.mochymusic.ui.screens.setup.onboarding.profileCoverVeil
+import com.mochyy.mochymusic.ui.screens.setup.onboarding.silverSurface
+import com.mochyy.mochymusic.ui.screens.social.CoverMedia
+import com.mochyy.mochymusic.ui.theme.AppThemeState
 import kotlin.math.hypot
 import kotlin.math.max
 import kotlin.math.min
@@ -176,7 +181,16 @@ internal fun IdCardBack(
     verdict: () -> ScanVerdict? = { null },
     onScratchProgress: (Float) -> Unit = {},
     marqueeRunning: () -> Boolean = { true },
+    profileAppearance: Boolean = false,
+    sheen: () -> Float = { 0.5f },
+    bannerUrl: String? = null,
+    bannerVideoUrl: String? = null,
+    bannerKey: String? = null,
 ) {
+    val palette = AppThemeState.palette
+    val light = profileAppearance && !palette.isDark
+    val cover = light && (!bannerUrl.isNullOrBlank() || !bannerVideoUrl.isNullOrBlank())
+    val ink = if (light) palette.primary else Color(0xFFD9D9D9)
     val name = username.trim().ifEmpty { "{username}" }
     val modules = remember(payload) { Code128.encode(payload) }
     val measurer = rememberTextMeasurer()
@@ -187,15 +201,19 @@ internal fun IdCardBack(
     BoxWithConstraints(
         modifier = modifier
             .fillMaxWidth()
-            .aspectRatio(IdCardAspect)
+            .aspectRatio(if (light) LightIdCardAspect else IdCardAspect)
             .clip(RoundedCornerShape(22.dp))
-            .background(Color(0xFF303030)),
+            .then(if (light && !cover) Modifier.silverSurface(sheen) else Modifier.background(Color(0xFF303030))),
     ) {
+        if (cover) {
+            CoverMedia(bannerKey.orEmpty(), bannerUrl, bannerVideoUrl, Modifier.matchParentSize())
+            Box(Modifier.matchParentSize().background(profileCoverVeil(1f)))
+        }
         val unit = maxWidth / 332f
         Row(modifier = Modifier.fillMaxSize()) {
             Box(modifier = Modifier.weight(1f).fillMaxHeight()) {
-                val captionStyle = remember(unit) {
-                    TextStyle(color = Color(0xFFD9D9D9), fontFamily = FontFamily.Monospace, fontSize = (unit.value * 8.6f).sp)
+                val captionStyle = remember(unit, ink) {
+                    TextStyle(color = ink, fontFamily = FontFamily.Monospace, fontSize = (unit.value * 8.6f).sp)
                 }
                 val stampStyle = remember(unit) {
                     TextStyle(fontFamily = FontFamily.Monospace, fontWeight = FontWeight.Bold, fontSize = (unit.value * 22f).sp, letterSpacing = (unit.value * 3f).sp)
@@ -206,7 +224,7 @@ internal fun IdCardBack(
                     val bars = Rect(30f * u, 46f * u, size.width - 30f * u, 118f * u)
                     val s = scan()
                     val v = verdict()
-                    drawBarcode(modules, bars, Color(0xFFD9D9D9))
+                    drawBarcode(modules, bars, ink)
                     val captionLayout = measurer.measure(caption, captionStyle, softWrap = false, maxLines = 1)
                     drawText(captionLayout, topLeft = Offset((size.width - captionLayout.size.width) / 2f, bars.bottom + 6f * u))
                     if (s > 0f) drawScanner(modules, bars, s, v, u)
@@ -242,10 +260,10 @@ internal fun IdCardBack(
             }
             MarqueeStrip(
                 text = "${name}`s CARD",
-                color = Color(0xFF4B4B4B),
-                background = Color(0xFF131313),
+                color = if (light) palette.secondary else Color(0xFF4B4B4B),
+                background = if (light) palette.stageLine else Color(0xFF131313),
                 modifier = Modifier
-                    .width(unit * 40f)
+                    .width(unit * if (light) 24f else 40f)
                     .fillMaxHeight(),
                 fontSizeSp = unit.value * 17f,
                 running = marqueeRunning,

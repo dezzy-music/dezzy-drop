@@ -170,6 +170,9 @@ internal fun DownloadSettingsScreen(
         onBack = onBack,
         highlight = highlight,
     ) {
+        group(key = "downloads.clipboard", header = R.string.link_downloads) {
+            row("downloads.clipboard.suggest") { com.mochyy.mochymusic.downloader.ClipboardDownloadToggle() }
+        }
         group(key = "downloads.storage", header = R.string.vid_storage_header) {
             nav(DownloadsIndex.videoLocation, value = videoPath, icon = Icons.Outlined.VideoFile, showChevron = false, onClick = {
                 locationTarget = DownloadTarget.VIDEO

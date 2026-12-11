@@ -240,9 +240,20 @@ fun Modifier.launchMarkTarget(): Modifier {
  * pieces above it. Read in the draw phase only, so the rise never recomposes anything.
  */
 @Composable
-fun Modifier.launchRise(order: Int, distance: Dp = RiseDistance): Modifier {
-    val state = LocalLaunchIntro.current ?: return this
-    if (state.done) return this
+fun Modifier.launchRise(order: Int, distance: Dp = RiseDistance, whenOpened: Boolean = false): Modifier {
+    val state = LocalLaunchIntro.current
+    if (state == null || state.done) {
+        if (!whenOpened) return this
+        val rise = remember { Animatable(0f) }
+        LaunchedEffect(order) {
+            rise.animateTo(1f, tween(RiseMillis, (order - 1).coerceAtLeast(0) * RiseStaggerMillis, RiseEasing))
+        }
+        return graphicsLayer {
+            alpha = rise.value
+            translationY = (1f - rise.value) * distance.toPx()
+            compositingStrategy = CompositingStrategy.ModulateAlpha
+        }
+    }
     return graphicsLayer {
         val e = state.riseAt(order)
         alpha = e

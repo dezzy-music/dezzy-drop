@@ -64,6 +64,30 @@ class BackupRestoreViewModel @Inject constructor(
                         outputStream.putNextEntry(ZipEntry(InternalDatabase.DB_NAME))
                         inputStream.copyTo(outputStream)
                     }
+                    runCatching {
+                        val videoDb = com.mochyy.mochymusic.video.data.local.AppDatabase.device(context)
+                        val liveVideo = videoDb.openHelper.writableDatabase
+                        runBlocking(Dispatchers.IO) {
+                            liveVideo.query("PRAGMA wal_checkpoint(TRUNCATE)").use { it.moveToFirst() }
+                        }
+                        val videoPath = liveVideo.path
+                        if (!videoPath.isNullOrBlank()) {
+                            FileInputStream(videoPath).use { inputStream ->
+                                outputStream.putNextEntry(ZipEntry(com.mochyy.mochymusic.video.data.local.AppDatabase.DEFAULT_NAME))
+                                inputStream.copyTo(outputStream)
+                            }
+                        }
+                    }
+                    val datastoreDir = context.filesDir / "datastore"
+                    com.mochyy.mochymusic.importer.transfer.TransferArchive.VideoDataStores.forEach { name ->
+                        val storeFile = java.io.File(datastoreDir, "$name.preferences_pb")
+                        if (storeFile.exists()) {
+                            storeFile.inputStream().use { inputStream ->
+                                outputStream.putNextEntry(ZipEntry("video_datastore/$name.preferences_pb"))
+                                inputStream.copyTo(outputStream)
+                            }
+                        }
+                    }
                 }
             }
         }.onSuccess {
@@ -105,8 +129,39 @@ class BackupRestoreViewModel @Inject constructor(
                                 }
                                 Timber.tag("RESTORE").i("DB overwrite complete")
                             }
+                            com.mochyy.mochymusic.video.data.local.AppDatabase.DEFAULT_NAME -> {
+                                foundAny = true
+                                val videoDb = com.mochyy.mochymusic.video.data.local.AppDatabase.device(context)
+                                val videoDbPath = context.getDatabasePath(com.mochyy.mochymusic.video.data.local.AppDatabase.DEFAULT_NAME).path
+                                runCatching {
+                                    runBlocking(Dispatchers.IO) {
+                                        videoDb.openHelper.writableDatabase.query("PRAGMA wal_checkpoint(TRUNCATE)").use { it.moveToFirst() }
+                                    }
+                                    videoDb.close()
+                                }
+                                listOf("-wal", "-shm", "-journal").forEach { suffix ->
+                                    java.io.File(videoDbPath + suffix).delete()
+                                }
+                                java.io.File(videoDbPath).parentFile?.mkdirs()
+                                FileOutputStream(videoDbPath).use { outputStream ->
+                                    inputStream.copyTo(outputStream)
+                                }
+                            }
                             else -> {
-                                Timber.tag("RESTORE").i("Skipping unexpected entry: ${entry.name}")
+                                if (entry.name.startsWith("video_datastore/")) {
+                                    val fileName = entry.name.removePrefix("video_datastore/")
+                                    val allowed = com.mochyy.mochymusic.importer.transfer.TransferArchive.VideoDataStores.map { "$it.preferences_pb" }.toSet()
+                                    if (fileName in allowed) {
+                                        foundAny = true
+                                        val target = java.io.File(context.filesDir / "datastore", fileName)
+                                        target.parentFile?.mkdirs()
+                                        target.outputStream().use { outputStream ->
+                                            inputStream.copyTo(outputStream)
+                                        }
+                                    }
+                                } else {
+                                    Timber.tag("RESTORE").i("Skipping unexpected entry: ${entry.name}")
+                                }
                             }
                         }
                         entry = tryOrNull { inputStream.nextEntry }

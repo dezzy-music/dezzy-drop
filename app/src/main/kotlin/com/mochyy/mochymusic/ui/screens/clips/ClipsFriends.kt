@@ -3,6 +3,8 @@
 
 package com.mochyy.mochymusic.ui.screens.clips
 
+import com.mochyy.mochymusic.social.SocialFeatures
+
 import android.content.Context
 import android.graphics.Color as AndroidColor
 import android.net.Uri
@@ -110,6 +112,7 @@ internal fun FriendsClipsContent(
     onClipStarts: () -> Unit = {},
     viewModel: ClipsFriendsViewModel = hiltViewModel(),
 ) {
+    if (!SocialFeatures.Enabled) return
     val clips by viewModel.clips.collectAsState()
     val me by viewModel.me.collectAsState()
     val refreshing by viewModel.refreshing.collectAsState()

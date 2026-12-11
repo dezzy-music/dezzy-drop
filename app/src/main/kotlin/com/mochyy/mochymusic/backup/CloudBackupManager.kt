@@ -6,6 +6,7 @@ import android.content.Context
 import android.net.Uri
 import android.os.Build
 import com.mochyy.mochymusic.R
+import com.mochyy.mochymusic.constants.CloudBackupDownloadsKey
 import com.mochyy.mochymusic.constants.CloudBackupKeepKey
 import com.mochyy.mochymusic.db.InternalDatabase
 import com.mochyy.mochymusic.importer.transfer.TransferArchive
@@ -35,7 +36,19 @@ sealed interface CloudBackupStep {
     data object Idle : CloudBackupStep
     data class Packing(val progress: Float) : CloudBackupStep
     data class Uploading(val progress: Float) : CloudBackupStep
+    data class UploadingDownloads(
+        val doneBytes: Long,
+        val totalBytes: Long,
+        val doneFiles: Int,
+        val totalFiles: Int,
+    ) : CloudBackupStep
     data class Downloading(val progress: Float) : CloudBackupStep
+    data class DownloadingDownloads(
+        val doneBytes: Long,
+        val totalBytes: Long,
+        val doneFiles: Int,
+        val totalFiles: Int,
+    ) : CloudBackupStep
     data class Unpacking(val progress: Float) : CloudBackupStep
     data object BackedUp : CloudBackupStep
     data object Restored : CloudBackupStep
@@ -52,6 +65,7 @@ class CloudBackupManager @Inject constructor(
     private val accounts: CloudAccountStore,
     private val exporter: TransferExporter,
     private val importer: TransferImporter,
+    private val downloadMirror: DownloadMirror,
 ) {
     private val busy = Mutex()
     private val device = BackupNames.thisDevice(Build.MODEL)
@@ -59,13 +73,37 @@ class CloudBackupManager @Inject constructor(
     private val _step = MutableStateFlow<CloudBackupStep>(CloudBackupStep.Idle)
     val step: StateFlow<CloudBackupStep> = _step.asStateFlow()
 
+    private val _downloadsRestoreOffer = MutableStateFlow(false)
+    val downloadsRestoreOffer: StateFlow<Boolean> = _downloadsRestoreOffer.asStateFlow()
+
+    private val _needsRestartForDownloads = MutableStateFlow(false)
+    val needsRestartForDownloads: StateFlow<Boolean> = _needsRestartForDownloads.asStateFlow()
+
     val account: StateFlow<CloudAccount?> get() = accounts.account
 
+    suspend fun downloadSizes(): DownloadMirror.Sizes = downloadMirror.measureSizes()
+
+    fun dismissDownloadsRestoreOffer() {
+        _downloadsRestoreOffer.value = false
+    }
+
+    suspend fun checkPendingDownloadsRestoreAfterStartup(enqueueRestore: () -> Unit) {
+        val marker = File(context.noBackupFilesDir, PendingDownloadsRestoreMarker)
+        if (!marker.exists()) return
+        marker.delete()
+        val autoDownloads = runCatching { context.dataStore.data.first()[CloudBackupDownloadsKey] ?: false }.getOrDefault(false)
+        if (autoDownloads) {
+            enqueueRestore()
+        } else {
+            _downloadsRestoreOffer.value = true
+        }
+    }
+
     /** the page's button: always backs up, and says how it went */
-    suspend fun backUpNow(): BackupOutcome = backUp(automatic = false)
+    suspend fun backUpNow(onStep: (CloudBackupStep) -> Unit = {}): BackupOutcome = backUp(automatic = false, onStep = onStep)
 
     /** the scheduled run: quiet, and skipped when nothing a backup holds has changed since the last one */
-    suspend fun backUpOnSchedule(): BackupOutcome = backUp(automatic = true)
+    suspend fun backUpOnSchedule(onStep: (CloudBackupStep) -> Unit = {}): BackupOutcome = backUp(automatic = true, onStep = onStep)
 
     /** every backup in the cloud, from any phone, newest first */
     suspend fun backups(): Result<List<CloudBackupFile>> = runCatching {
@@ -83,6 +121,12 @@ class CloudBackupManager @Inject constructor(
             cloudFor(account).download(backup, zip) { _step.value = CloudBackupStep.Downloading(whole(it)) }
             _step.value = CloudBackupStep.Unpacking(0f)
             importer.stage(Uri.fromFile(zip)) { _step.value = CloudBackupStep.Unpacking(whole(it)) }.getOrThrow()
+            if (account.kind == CloudKind.WebDav) {
+                val hasDownloads = runCatching { WebDavCloud(account).folderExists(DownloadMirror.DownloadsRemoteDir) }.getOrDefault(false)
+                if (hasDownloads) {
+                    File(context.noBackupFilesDir, PendingDownloadsRestoreMarker).writeText("1")
+                }
+            }
             _step.value = CloudBackupStep.Restored
             return true
         } catch (e: CancellationException) {
@@ -150,7 +194,34 @@ class CloudBackupManager @Inject constructor(
         },
     )
 
-    private suspend fun backUp(automatic: Boolean): BackupOutcome {
+    /** restores downloaded songs and videos from WebDAV in the background; returns true when an app restart is needed for songs */
+    suspend fun restoreDownloads(onStep: (CloudBackupStep) -> Unit = {}): Boolean {
+        if (!busy.tryLock()) return false
+        try {
+            val account = accounts.current() ?: throw CloudException(CloudProblem.SignedOut)
+            if (account.kind != CloudKind.WebDav) return false
+            _downloadsRestoreOffer.value = false
+            val stagedSongs = downloadMirror.downloadAll(WebDavCloud(account)) { doneBytes, totalBytes, doneFiles, totalFiles ->
+                val s = CloudBackupStep.DownloadingDownloads(doneBytes, totalBytes, doneFiles, totalFiles)
+                _step.value = s
+                onStep(s)
+            }
+            if (stagedSongs) _needsRestartForDownloads.value = true
+            _step.value = CloudBackupStep.Idle
+            return stagedSongs
+        } catch (e: CancellationException) {
+            _step.value = CloudBackupStep.Idle
+            throw e
+        } catch (e: Exception) {
+            Timber.tag(Tag).w(e, "Downloads restore from WebDAV failed")
+            _step.value = CloudBackupStep.Failed(messageOf(e))
+            return false
+        } finally {
+            busy.unlock()
+        }
+    }
+
+    private suspend fun backUp(automatic: Boolean, onStep: (CloudBackupStep) -> Unit = {}): BackupOutcome {
         if (!busy.tryLock()) return BackupOutcome.Skipped
         val zip = File(workDir(), BackupNames.newName(device, LocalDateTime.now().format(StampFormat)))
         try {
@@ -158,13 +229,38 @@ class CloudBackupManager @Inject constructor(
             if (automatic && withContext(Dispatchers.IO) { lastChangeAt() } < account.lastBackupAt) return BackupOutcome.Skipped
             // stamped with when packing began, so a song played during a long upload still counts as new next time
             val packedAt = System.currentTimeMillis()
-            _step.value = CloudBackupStep.Packing(0f)
-            exporter.exportBackup(zip) { _step.value = CloudBackupStep.Packing(whole(it)) }.getOrThrow()
+            val packing = CloudBackupStep.Packing(0f)
+            _step.value = packing
+            onStep(packing)
+            exporter.exportBackup(zip) {
+                val s = CloudBackupStep.Packing(whole(it))
+                _step.value = s
+                onStep(s)
+            }.getOrThrow()
             val cloud = cloudFor(account)
-            _step.value = CloudBackupStep.Uploading(0f)
-            cloud.upload(zip, zip.name) { _step.value = CloudBackupStep.Uploading(whole(it)) }
+            val uploading = CloudBackupStep.Uploading(0f)
+            _step.value = uploading
+            onStep(uploading)
+            cloud.upload(zip, zip.name) {
+                val s = CloudBackupStep.Uploading(whole(it))
+                _step.value = s
+                onStep(s)
+            }
             accounts.update { it.copy(lastBackupAt = packedAt, lastBackupBytes = zip.length(), lastProblem = null) }
-            trimOld(cloud, keep = context.dataStore.data.first()[CloudBackupKeepKey] ?: CloudBackupSchedule.DefaultKeep)
+            val prefs = context.dataStore.data.first()
+            trimOld(cloud, keep = prefs[CloudBackupKeepKey] ?: CloudBackupSchedule.DefaultKeep)
+            if (account.kind == CloudKind.WebDav && (prefs[CloudBackupDownloadsKey] == true)) {
+                runCatching {
+                    downloadMirror.uploadAll(cloud as WebDavCloud) { doneBytes, totalBytes, doneFiles, totalFiles ->
+                        val s = CloudBackupStep.UploadingDownloads(doneBytes, totalBytes, doneFiles, totalFiles)
+                        _step.value = s
+                        onStep(s)
+                    }
+                }.onFailure {
+                    // a failure in downloads never marks the data backup as failed: data already succeeded
+                    Timber.tag(Tag).w(it, "Downloads mirror upload failed")
+                }
+            }
             _step.value = if (automatic) CloudBackupStep.Idle else CloudBackupStep.BackedUp
             return BackupOutcome.Done
         } catch (e: CancellationException) {
@@ -228,6 +324,7 @@ class CloudBackupManager @Inject constructor(
 
     private companion object {
         const val Tag = "CloudBackup"
+        const val PendingDownloadsRestoreMarker = "pending_downloads_restore"
         val StampFormat: DateTimeFormatter = DateTimeFormatter.ofPattern("yyyyMMdd-HHmmss")
     }
 }

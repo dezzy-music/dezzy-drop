@@ -102,6 +102,7 @@ fun MiniPillFrame.pulledIn(t: Float): MiniPillFrame =
         merged = merged,
         withPrevious = withPrevious,
         height = height,
+        foldProgress = t.coerceIn(0f, 1f),
     )
 
 /**
@@ -160,10 +161,11 @@ private fun CollapsedNavButton(
     val accentWash = rememberChromeAccentWash()
     val moduleGlass = rememberChromeModuleGlass()
     // the same two icons as the tab itself; the filled one is the "you are here" look
-    val (_, litIcon) = if (screen == Screens.Settings) {
-        rememberAppTabPainters()
-    } else {
-        coil3.compose.rememberAsyncImagePainter(model = screen.iconIdInactive) to
+    val (_, litIcon) = when (screen) {
+        Screens.Settings -> rememberAppTabPainters()
+        Screens.Experiences -> androidx.compose.ui.res.painterResource(screen.iconIdInactive) to
+            androidx.compose.ui.res.painterResource(screen.iconIdActive)
+        else -> coil3.compose.rememberAsyncImagePainter(model = screen.iconIdInactive) to
             coil3.compose.rememberAsyncImagePainter(model = screen.iconIdActive)
     }
     val title = stringResource(screen.titleId)

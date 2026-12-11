@@ -1024,7 +1024,7 @@
     <string name="most_played_genre">Most played %1$s</string>
     <string name="add_music">Add Music</string>
     <!-- the full video mode and youtube video quality -->
-    <string name="video_mode">Full video</string>
+    <string name="video_mode">Switch to landscape</string>
     <string name="video_mode_exit">Exit video mode</string>
     <string name="video_mode_close_player">Close player</string>
     <string name="video_mode_exit_full_screen">Exit full screen</string>

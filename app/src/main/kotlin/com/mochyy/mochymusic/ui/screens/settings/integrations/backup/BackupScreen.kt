@@ -63,6 +63,13 @@ fun BackupScreen(
     val account by viewModel.account.collectAsState()
     val login by viewModel.login.collectAsState()
     val step by viewModel.step.collectAsState()
+    val downloadSizes by viewModel.downloadSizes.collectAsState()
+    val downloadsRestoreOffer by viewModel.downloadsRestoreOffer.collectAsState()
+    val needsRestartForDownloads by viewModel.needsRestartForDownloads.collectAsState()
+
+    LaunchedEffect(Unit) {
+        viewModel.refreshDownloadSizes()
+    }
 
     LaunchedEffect(login) {
         (login as? CloudLogin.Failed)?.let {
@@ -149,6 +156,17 @@ fun BackupScreen(
             )
         }
         Spacer(Modifier.height(16.dp))
+        WhatToBackUpCard(
+            account = account,
+            step = step,
+            songsBytes = downloadSizes.songsBytes,
+            videosBytes = downloadSizes.videosBytes,
+            downloadsRestoreOffer = downloadsRestoreOffer,
+            needsRestartForDownloads = needsRestartForDownloads,
+            onRestoreDownloads = viewModel::restoreDownloadsNow,
+            onRestartForDownloads = viewModel::restartToFinishDownloads,
+        )
+        Spacer(Modifier.height(12.dp))
         BackupScheduleCards(connected = account != null)
         Spacer(Modifier.height(140.dp))
     }
@@ -269,7 +287,9 @@ private fun BackupsGroup(
 internal fun stepText(step: CloudBackupStep): String? = when (step) {
     is CloudBackupStep.Packing -> stringResource(R.string.backup_packing, percent(step.progress))
     is CloudBackupStep.Uploading -> stringResource(R.string.backup_uploading, percent(step.progress))
+    is CloudBackupStep.UploadingDownloads -> stringResource(R.string.backup_uploading_downloads)
     is CloudBackupStep.Downloading -> stringResource(R.string.backup_downloading, percent(step.progress))
+    is CloudBackupStep.DownloadingDownloads -> stringResource(R.string.backup_downloading_downloads)
     is CloudBackupStep.Unpacking -> stringResource(R.string.backup_unpacking, percent(step.progress))
     CloudBackupStep.Restored -> stringResource(R.string.backup_restored)
     else -> null

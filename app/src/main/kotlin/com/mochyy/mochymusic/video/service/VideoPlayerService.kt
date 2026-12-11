@@ -75,7 +75,7 @@ class VideoPlayerService : MediaSessionService() {
                 .setChannelName(R.string.vid_notification_channel_video_playback)
                 .setNotificationId(NotificationHelper.NOTIFICATION_PLAYBACK)
                 .build()
-                .apply { setSmallIcon(R.drawable.vid_ic_notification_logo) }
+                .apply { setSmallIcon(com.mochyy.mochymusic.utils.AppIcons.smallIconRes(this@VideoPlayerService)) }
         setMediaNotificationProvider(notificationProvider)
         recordForegroundStartFailures("video-service")
 

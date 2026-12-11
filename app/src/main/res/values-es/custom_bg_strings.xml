@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="customise_theme_dezzy">Dezzy</string>
+    <string name="cbg_section_title">Fondo propio</string>
+    <string name="cbg_enable_title">Fondo detrás de la app</string>
+    <string name="cbg_enable_desc">Muestra tu imagen o video vertical en todas las pestañas</string>
+    <string name="cbg_source_gallery">Galería</string>
+    <string name="cbg_source_pinterest">Pinterest</string>
+    <string name="cbg_source_clip">Clip</string>
+    <string name="cbg_pick_media">Elegir foto o video</string>
+    <string name="cbg_change">Cambiar</string>
+    <string name="cbg_frame">Encuadrar</string>
+    <string name="cbg_vertical_only_hint">Solo formato vertical (9:16). Si es video: recorte 3–8 s, sin audio.</string>
+    <string name="cbg_horizontal_rejected">Solo se aceptan imágenes y videos verticales (9:16)</string>
+    <string name="cbg_pinterest_hint">Pega el enlace de un pin de Pinterest (imagen o video vertical)</string>
+    <string name="cbg_pinterest_placeholder">https://pin.it/…</string>
+    <string name="cbg_pinterest_apply">Aplicar pin</string>
+    <string name="cbg_pinterest_error">No se pudo obtener una imagen o video vertical de ese pin</string>
+    <string name="cbg_clip_coming_soon">Próximamente</string>
+    <string name="cbg_clip_coming_soon_desc">Muy pronto podrás usar Clips verticales o Canvas de canciones como fondo.</string>
+    <string name="cbg_scrim_title">Oscurecer detrás del texto</string>
+    <string name="cbg_glass_title">Vidrio de tarjetas (GlassKit)</string>
+    <string name="cbg_colors_title">Colores del fondo</string>
+    <string name="cbg_colors_desc">Botones y barra toman el tono de la imagen</string>
+    <string name="cbg_breathing_title">Respiración con la música</string>
+    <string name="cbg_breathing_desc">Brillo sutil al ritmo (se apaga con reducir movimiento)</string>
+    <string name="cbg_frame_title">Encuadre y recorte vertical</string>
+    <string name="cbg_frame_tap_hint">Toca el punto clave para que nunca quede tapado</string>
+    <string name="cbg_trim_label">Recorte de video (3–8 s · sin sonido)</string>
+    <string name="cbg_apply">Aplicar fondo</string>
+    <string name="cbg_cancel">Cancelar</string>
+    <string name="cbg_vertical_badge">Solo vertical · 9:16</string>
+</resources>

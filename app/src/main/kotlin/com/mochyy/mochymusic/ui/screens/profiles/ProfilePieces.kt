@@ -67,7 +67,7 @@ internal object ProfileLook {
     val Circle = Color(0xFFD9D9D9)
     val CircleInk = Color(0xFF1C1C1C)
     val CodeBox = Color(0xFF4A4A4A)
-    val Pill = Color(0xFF2C2C2C)
+    val Pill: Color get() = com.mochyy.mochymusic.ui.theme.AppThemeState.palette.chip
 }
 
 /** a profile's picture in a circle, or the first letter of their name when they have none */
@@ -110,7 +110,7 @@ internal fun ProfileCircle(
 internal fun ProfileTitle(text: String, modifier: Modifier = Modifier, center: Boolean = false) {
     Text(
         text,
-        color = Color.White,
+        color = com.mochyy.mochymusic.ui.theme.AppThemeState.palette.primary,
         fontSize = 30.sp,
         lineHeight = 34.sp,
         fontWeight = FontWeight.Bold,
@@ -131,7 +131,13 @@ internal fun OrPill(text: String, onClick: () -> Unit, modifier: Modifier = Modi
 }
 
 @Composable
-internal fun ProfilePill(text: String, onClick: () -> Unit, modifier: Modifier = Modifier, enabled: Boolean = true, textColor: Color = Color.White) {
+internal fun ProfilePill(
+    text: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true,
+    textColor: Color = com.mochyy.mochymusic.ui.theme.AppThemeState.palette.primary,
+) {
     val interaction = remember { MutableInteractionSource() }
     val pressed by interaction.collectIsPressedAsState()
     val scale by animateFloatAsState(

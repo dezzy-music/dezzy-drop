@@ -2,6 +2,8 @@
 package com.mochyy.mochymusic.video.di
 
 import android.content.Context
+import coil3.ImageLoader
+import coil3.SingletonImageLoader
 import com.mochyy.mochymusic.video.data.recommendation.FlowNeuroEngine
 import com.mochyy.mochymusic.video.innertube.YouTube
 import dagger.Module
@@ -23,5 +25,11 @@ object AppModule {
     fun provideFlowNeuroEngine(
         @ApplicationContext context: Context,
     ): FlowNeuroEngine = FlowNeuroEngine.getInstance(context)
-    // Video ImageLoader is wired in Block D once player cache modules are copied.
+
+    /** Videos shares Dezzy's own image loader (App.newImageLoader) instead of building a second one. */
+    @Provides
+    @Singleton
+    fun provideImageLoader(
+        @ApplicationContext context: Context,
+    ): ImageLoader = SingletonImageLoader.get(context)
 }

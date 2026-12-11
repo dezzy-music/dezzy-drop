@@ -87,6 +87,8 @@ class SocialChatsViewModel @Inject constructor(
     val profiles: StateFlow<Map<String, SocialUser>> = repository.profiles
     val groups: StateFlow<Map<String, ChatGroup>> = repository.groups
     val offline: StateFlow<Boolean> = repository.offline
+    val me: StateFlow<String?> = repository.me
+    val myProfile: StateFlow<SocialUser?> = repository.myProfile
 
     /** Friends listening to something now, by key. */
     val statuses: StateFlow<Map<String, ListeningStatus>> = feed.statuses
@@ -159,6 +161,8 @@ fun SocialChatsScreen(navController: NavController, viewModel: SocialChatsViewMo
     val groups by viewModel.groups.collectAsStateWithLifecycle()
     val offline by viewModel.offline.collectAsStateWithLifecycle()
     val statuses by viewModel.statuses.collectAsStateWithLifecycle()
+    val meKey by viewModel.me.collectAsStateWithLifecycle()
+    val myProfile by viewModel.myProfile.collectAsStateWithLifecycle()
     val context = LocalContext.current
     var query by rememberSaveable { mutableStateOf("") }
     // it is worked out again when the text, the chats or the names change (new messages show up while searching)
@@ -197,6 +201,47 @@ fun SocialChatsScreen(navController: NavController, viewModel: SocialChatsViewMo
             // a new chat starts from a friend
             SocialIconButton(R.drawable.edit, stringResource(R.string.social_chats_new), { navController.navigate(SocialRoutes.Friends) })
         }
+        if (meKey != null) {
+            val myName = myProfile?.name?.takeIf { it.isNotBlank() }
+                ?: stringResource(R.string.social_user_short, meKey!!.take(6))
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 16.dp, vertical = 6.dp)
+                    .height(68.dp)
+                    .clip(RoundedCornerShape(22.dp))
+                    .background(com.mochyy.mochymusic.ui.theme.AppThemeState.palette.card)
+                    .clickable(role = Role.Button) { navController.navigate(SocialRoutes.Me) },
+            ) {
+                if (!myProfile?.banner.isNullOrBlank() || !myProfile?.bannerVideo.isNullOrBlank()) {
+                    FadedCoverMedia(
+                        pubkey = meKey.orEmpty(),
+                        imageUrl = myProfile?.banner,
+                        videoUrl = myProfile?.bannerVideo,
+                        modifier = Modifier.fillMaxSize(),
+                    )
+                }
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                    modifier = Modifier.fillMaxSize().padding(horizontal = 14.dp),
+                ) {
+                    SocialAvatar(meKey.orEmpty(), myName, myProfile?.picture, 44.dp)
+                    Column(Modifier.weight(1f)) {
+                        Text(myName, style = socialTextStyle(16, FontWeight.Bold), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        myProfile?.handle?.let {
+                            Text(it, style = socialTextStyle(12, color = SocialColors.Soft), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        }
+                    }
+                    Icon(
+                        painter = painterResource(R.drawable.arrow_forward),
+                        contentDescription = null,
+                        tint = SocialColors.Soft,
+                        modifier = Modifier.size(18.dp),
+                    )
+                }
+            }
+        }
         SearchField(query, { query = it.take(100) }, Modifier.padding(horizontal = 16.dp, vertical = 4.dp))
         OfflineBanner(offline, Modifier.padding(horizontal = 16.dp))
         if (found != null) {
@@ -226,7 +271,9 @@ fun SocialChatsScreen(navController: NavController, viewModel: SocialChatsViewMo
                     if (chats.isNotEmpty()) item(key = "chats-label") { SocialSectionLabel(stringResource(R.string.social_chats_title)) }
                 }
                 items(chats, key = { "chat-${it.peer}" }) { summary ->
-                    ChatRow(summary, profiles[summary.peer], context, onClick = { openChat(summary.peer) }, group = groups[summary.peer], profiles = profiles)
+                    Box(Modifier.animateItem()) {
+                        ChatRow(summary, profiles[summary.peer], context, onClick = { openChat(summary.peer) }, group = groups[summary.peer], profiles = profiles)
+                    }
                 }
             }
         }
@@ -343,6 +390,7 @@ private fun ListeningStrip(statuses: Map<String, ListeningStatus>, profiles: Map
             Column(
                 horizontalAlignment = Alignment.CenterHorizontally,
                 modifier = Modifier
+                    .animateItem()
                     .width(76.dp)
                     .heightIn(min = 48.dp)
                     .clip(androidx.compose.foundation.shape.RoundedCornerShape(16.dp))
@@ -414,7 +462,7 @@ private fun EmptyChats(onFriends: () -> Unit) {
         modifier = Modifier.fillMaxWidth().padding(horizontal = 32.dp).heightIn(min = 320.dp),
     ) {
         Box(Modifier.size(72.dp).clip(CircleShape).background(SocialColors.Glass), contentAlignment = Alignment.Center) {
-            Icon(painterResource(R.drawable.chat_msg), contentDescription = null, tint = androidx.compose.ui.graphics.Color.White, modifier = Modifier.size(32.dp))
+            Icon(painterResource(R.drawable.social_messages), contentDescription = null, tint = androidx.compose.ui.graphics.Color.White, modifier = Modifier.size(32.dp))
         }
         Spacer(Modifier.height(16.dp))
         Text(

@@ -1,6 +1,7 @@
 // Adapted from Flow by A-EDev (https://github.com/Flow-Tube/Flow), GPL-3.0
 package com.mochyy.mochymusic.video.data.repository
 
+import com.mochyy.mochymusic.video.di.VideoScope
 import com.mochyy.mochymusic.video.di.NetworkIoDispatcher
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
@@ -35,7 +36,7 @@ import javax.inject.Singleton
 class OriginalTitleRepository
     @Inject
     constructor(
-        private val client: OkHttpClient,
+        @VideoScope private val client: OkHttpClient,
         @NetworkIoDispatcher private val dispatcher: CoroutineDispatcher,
     ) {
         private val answers = BoundedCache(CAPACITY)

@@ -216,14 +216,15 @@ internal fun OnbTextField(
     modifier: Modifier = Modifier,
     keyboardType: KeyboardType = KeyboardType.Text,
     onDone: (() -> Unit)? = null,
+    palette: com.mochyy.mochymusic.ui.theme.AppPalette? = null,
     trailing: (@Composable () -> Unit)? = null,
 ) {
     BasicTextField(
         value = value,
         onValueChange = onValueChange,
         singleLine = true,
-        textStyle = TextStyle(color = Color.White, fontFamily = InterFontFamily, fontSize = 16.sp, fontWeight = FontWeight.SemiBold, letterSpacing = (-0.03).em),
-        cursorBrush = SolidColor(Color.White),
+        textStyle = TextStyle(color = palette?.primary ?: Color.White, fontFamily = InterFontFamily, fontSize = 16.sp, fontWeight = FontWeight.SemiBold, letterSpacing = (-0.03).em),
+        cursorBrush = SolidColor(palette?.primary ?: Color.White),
         keyboardOptions = KeyboardOptions(keyboardType = keyboardType, imeAction = ImeAction.Done),
         keyboardActions = if (onDone != null) KeyboardActions(onDone = { onDone() }) else KeyboardActions.Default,
         modifier = modifier,
@@ -233,12 +234,12 @@ internal fun OnbTextField(
                 modifier = Modifier
                     .fillMaxWidth()
                     .clip(CircleShape)
-                    .background(Onb.Field)
+                    .background(palette?.field ?: Onb.Field)
                     .padding(start = 20.dp, end = if (trailing != null) 8.dp else 20.dp)
                     .heightIn(min = 50.dp),
             ) {
                 Box(modifier = Modifier.weight(1f).padding(vertical = 14.dp)) {
-                    if (value.isEmpty()) Text(placeholder, color = Onb.Faint, fontSize = 16.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    if (value.isEmpty()) Text(placeholder, color = palette?.secondary ?: Onb.Faint, fontSize = 16.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
                     inner()
                 }
                 trailing?.invoke()

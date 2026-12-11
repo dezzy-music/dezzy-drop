@@ -1,6 +1,7 @@
 // Adapted from Flow by A-EDev (https://github.com/Flow-Tube/Flow), GPL-3.0
 package com.mochyy.mochymusic.video.ui.components.library
 
+import com.mochyy.mochymusic.video.ui.theme.flowPageBackground
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.combinedClickable
@@ -39,7 +40,7 @@ internal fun LibraryVideoCard(
 ) {
     val interactionSource = remember { MutableInteractionSource() }
     Surface(
-        color = if (selected) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.background,
+        color = if (selected) MaterialTheme.colorScheme.secondaryContainer else flowPageBackground(),
         shape = MaterialTheme.shapes.large,
         modifier =
             modifier

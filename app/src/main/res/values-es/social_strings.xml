@@ -116,6 +116,9 @@
     <string name="social_write_friends">Solo amigos</string>
     <string name="social_saving">Guardando…</string>
     <string name="social_upload_failed">No se pudo subir la foto o el video. Revisa tu conexión e inténtalo de nuevo.</string>
+    <string name="social_upload_no_connection">Sin conexión a internet. Revisa tu red e inténtalo de nuevo.</string>
+    <string name="social_upload_server_rejected">El servidor rechazó la subida. Inténtalo de nuevo o elige otro video.</string>
+    <string name="profile_uploading_video">Subiendo video…</string>
     <string name="social_media_too_big">Ese video pesa demasiado. Elige uno de menos de 30 MB.</string>
     <string name="social_media_too_long">Ese video dura más de 15 segundos. Recórtalo en la galería y vuelve a elegirlo.</string>
     <string name="social_media_unreadable">No se pudo leer ese archivo.</string>

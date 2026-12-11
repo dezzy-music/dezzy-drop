@@ -1,6 +1,7 @@
 // Adapted from Flow by A-EDev (https://github.com/Flow-Tube/Flow), GPL-3.0
 package com.mochyy.mochymusic.video.ui.screens.library
 
+import com.mochyy.mochymusic.video.ui.theme.flowPageBackground
 import android.app.Activity
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -220,7 +221,7 @@ fun DownloadsScreen(
                 },
             )
         },
-        containerColor = MaterialTheme.colorScheme.background,
+        containerColor = flowPageBackground(),
         snackbarHost = { if (shellSnackbar == null) SnackbarHost(snackbarHostState) },
     ) { padding ->
         Box(Modifier.fillMaxSize().padding(padding)) {

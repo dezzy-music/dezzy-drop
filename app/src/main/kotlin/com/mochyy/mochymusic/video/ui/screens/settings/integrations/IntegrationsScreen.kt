@@ -83,13 +83,6 @@ internal fun IntegrationsScreen(
             onEditUserId = { dialog = IntegrationsDialog.USER_ID },
             onPickColour = { colourCategory = it },
         )
-        group(key = "integrations.scrobbling.group", header = R.string.vid_scrobbling_title) {
-            nav(
-                DestinationIndex.entry(SettingsDestination.SCROBBLING),
-                icon = Icons.Outlined.GraphicEq,
-                onClick = { onNavigate(SettingsTarget(SettingsDestination.SCROBBLING)) },
-            )
-        }
         group(key = "integrations.dearrow.group", header = R.string.vid_player_settings_dearrow) {
             switch(IntegrationsIndex.deArrow, viewModel.deArrow, viewModel::setDeArrow, icon = Icons.Outlined.AutoFixHigh)
             // With thumbnails only, a frame is the only fallback left, so the row reads on; the stored value is kept.

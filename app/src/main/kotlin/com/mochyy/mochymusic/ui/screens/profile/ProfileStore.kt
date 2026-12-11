@@ -7,15 +7,35 @@ package com.mochyy.mochymusic.ui.screens.profile
 
 import android.content.Context
 import android.net.Uri
+import androidx.compose.runtime.Composable
 import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.stringPreferencesKey
 import com.mochyy.mochymusic.constants.ProfilePicUriKey
 import com.mochyy.mochymusic.constants.UsernameKey
 import com.mochyy.mochymusic.utils.dataStore
+import com.mochyy.mochymusic.utils.rememberPreference
+import com.mochyy.mochymusic.social.SocialFeatures
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.withContext
 import timber.log.Timber
 import java.io.File
+import java.util.UUID
+
+private const val CoverPrefix = "profile_cover_"
+private val CoverImageKey = stringPreferencesKey("profileCoverImage")
+private val CoverVideoKey = stringPreferencesKey("profileCoverVideo")
+
+internal data class LocalProfileCover(val image: String?, val video: String?)
+
+@Composable
+internal fun rememberLocalProfileCover(): LocalProfileCover? {
+    if (SocialFeatures.Enabled) return null
+    val (image) = rememberPreference(CoverImageKey, "")
+    val (video) = rememberPreference(CoverVideoKey, "")
+    if (image.isBlank() && video.isBlank()) return null
+    return LocalProfileCover(image.ifBlank { null }, video.ifBlank { null })
+}
 
 object ProfileStore {
 
@@ -48,6 +68,38 @@ object ProfileStore {
         }
         oldPath?.let { deleteOldPhoto(app, it) }
     }
+
+    /** A cover picked without a Nostr account stays in this profile's local settings. */
+    internal suspend fun saveCover(context: Context, cover: Uri, video: Boolean): Boolean =
+        withContext(NonCancellable + Dispatchers.IO) {
+            val app = context.applicationContext
+            val file = File(app.filesDir, CoverPrefix + UUID.randomUUID())
+            var previous: List<String> = emptyList()
+            try {
+                val input = app.contentResolver.openInputStream(cover) ?: return@withContext false
+                input.use { source -> file.outputStream().use { source.copyTo(it) } }
+                if (file.length() == 0L) {
+                    file.delete()
+                    return@withContext false
+                }
+                app.dataStore.edit { prefs ->
+                    previous = listOfNotNull(prefs[CoverImageKey], prefs[CoverVideoKey])
+                    prefs.remove(CoverImageKey)
+                    prefs.remove(CoverVideoKey)
+                    prefs[if (video) CoverVideoKey else CoverImageKey] = Uri.fromFile(file).toString()
+                }
+            } catch (e: Exception) {
+                file.delete()
+                Timber.w(e, "Couldn't save the profile cover")
+                return@withContext false
+            }
+            previous.forEach { old ->
+                Uri.parse(old).path?.let(::File)?.takeIf {
+                    it.parentFile == app.filesDir && it.name.startsWith(CoverPrefix)
+                }?.delete()
+            }
+            true
+        }
 
     /** Removes a picture this class copied earlier; anything else (a content uri, someone else's file) stays. */
     private fun deleteOldPhoto(context: Context, path: String) {

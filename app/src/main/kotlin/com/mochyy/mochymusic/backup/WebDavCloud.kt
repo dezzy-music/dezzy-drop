@@ -15,8 +15,10 @@ import java.io.File
 import java.time.ZonedDateTime
 import java.time.format.DateTimeFormatter
 
-/** backups in a mochy backups folder on any webdav server: nextcloud, owncloud, pcloud, koofr, yandex disk, a nas at home */
+    /** backups in a mochy backups folder on any webdav server: nextcloud, owncloud, pcloud, koofr, yandex disk, a nas at home */
 internal class WebDavCloud(account: CloudAccount) : BackupCloud {
+    internal data class RemoteEntry(val name: String, val bytes: Long, val isFolder: Boolean)
+
     private val folder: HttpUrl = folderOf(requireNotNull(addressOf(account.serverUrl)) { "saved webdav address doesn't parse" })
     private val login = Credentials.basic(account.username, account.password)
 
@@ -51,10 +53,103 @@ internal class WebDavCloud(account: CloudAccount) : BackupCloud {
         if (!reply.ok && reply.code != 404) throw CloudException(problemOf(reply.code))
     }
 
+    suspend fun folderExists(relativePath: String): Boolean {
+        val url = pathUrl(relativePath, trailingSlash = true)
+        val reply = CloudHttp.text(
+            request(url).header("Depth", "0").method("PROPFIND", PropfindBody.toRequestBody(XmlType)).build(),
+        )
+        return reply.code == 207 || reply.ok
+    }
+
+    suspend fun ensureFolder(relativePath: String) {
+        makeFolder(folder, login)
+        var current = folder
+        for (segment in relativePath.split('/').filter { it.isNotEmpty() }) {
+            current = current.newBuilder().addPathSegment(segment).addPathSegment("").build()
+            makeFolder(current, login)
+        }
+    }
+
+    suspend fun listPath(relativePath: String): List<RemoteEntry> {
+        val target = pathUrl(relativePath, trailingSlash = true)
+        val reply = CloudHttp.text(
+            request(target).header("Depth", "1").method("PROPFIND", PropfindBody.toRequestBody(XmlType)).build(),
+        )
+        if (reply.code == 404) return emptyList()
+        if (!reply.ok) throw CloudException(problemOf(reply.code))
+        val selfPath = Uri.decode(target.encodedPath).trimEnd('/')
+        return parseEntries(reply.body, selfPath)
+    }
+
+    suspend fun uploadPath(relativePath: String, file: File, onSent: (Long) -> Unit) {
+        val parent = relativePath.substringBeforeLast('/', "")
+        if (parent.isNotEmpty()) ensureFolder(parent) else makeFolder(folder, login)
+        val size = file.length()
+        val reply = CloudHttp.text(
+            request(pathUrl(relativePath, trailingSlash = false))
+                .put(FileSliceBody(file, 0L, size, onSent))
+                .build(),
+        )
+        if (!reply.ok) throw CloudException(problemOf(reply.code))
+    }
+
+    suspend fun downloadPath(relativePath: String, into: File, expectedBytes: Long = 0L, onProgress: (Float) -> Unit = {}) {
+        into.parentFile?.mkdirs()
+        CloudHttp.send(request(pathUrl(relativePath, trailingSlash = false)).build()).use { response ->
+            if (!response.isSuccessful) throw CloudException(problemOf(response.code))
+            response.saveTo(into, expectedBytes, onProgress)
+        }
+    }
+
+    private fun pathUrl(relativePath: String, trailingSlash: Boolean): HttpUrl {
+        val builder = folder.newBuilder()
+        for (segment in relativePath.split('/').filter { it.isNotEmpty() }) {
+            builder.addPathSegment(segment)
+        }
+        if (trailingSlash) builder.addPathSegment("")
+        return builder.build()
+    }
+
     // the folder ends in a slash, and okhttp puts a new piece in that empty last spot
     private fun fileUrl(name: String): HttpUrl = folder.newBuilder().addPathSegment(name).build()
 
     private fun request(url: HttpUrl) = Request.Builder().url(url).header("Authorization", login)
+
+    private fun parseEntries(xml: String, selfDecodedPath: String): List<RemoteEntry> {
+        val parser = Xml.newPullParser().apply {
+            setFeature(XmlPullParser.FEATURE_PROCESS_NAMESPACES, true)
+            setInput(xml.reader())
+        }
+        val found = mutableListOf<RemoteEntry>()
+        var href = ""
+        var bytes = 0L
+        var isFolder = false
+        var reading = ""
+        while (parser.next() != XmlPullParser.END_DOCUMENT) {
+            when (parser.eventType) {
+                XmlPullParser.START_TAG -> when (parser.name) {
+                    "response" -> { href = ""; bytes = 0L; isFolder = false }
+                    "collection" -> isFolder = true
+                    else -> reading = parser.name
+                }
+                XmlPullParser.TEXT -> when (reading) {
+                    "href" -> href += parser.text.trim()
+                    "getcontentlength" -> bytes = parser.text.trim().toLongOrNull() ?: 0L
+                }
+                XmlPullParser.END_TAG -> {
+                    reading = ""
+                    if (parser.name == "response") {
+                        val decodedPath = Uri.decode(href).trimEnd('/')
+                        if (decodedPath != selfDecodedPath) {
+                            val name = decodedPath.substringAfterLast('/')
+                            if (name.isNotEmpty()) found += RemoteEntry(name = name, bytes = bytes, isFolder = isFolder)
+                        }
+                    }
+                }
+            }
+        }
+        return found
+    }
 
     // each <response> in the folder's listing, the folder itself and anything inside that's a folder left out
     private fun parseListing(xml: String): List<CloudBackupFile> {

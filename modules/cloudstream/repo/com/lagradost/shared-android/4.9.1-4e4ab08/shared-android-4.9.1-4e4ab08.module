@@ -1,0 +1,209 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "url": "../../shared/4.9.1-4e4ab08/shared-4.9.1-4e4ab08.module",
+    "group": "com.lagradost",
+    "module": "shared",
+    "version": "4.9.1-4e4ab08",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.4.1"
+    }
+  },
+  "variants": [
+    {
+      "name": "androidApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "android",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-api",
+        "org.jetbrains.kotlin.platform.type": "androidJvm"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.4.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "shared.aar",
+          "url": "shared-android-4.9.1-4e4ab08.aar",
+          "size": 1492808,
+          "sha512": "f78447d3713c8c34fa81fc94b497214912420c0a4e32c735767400caa1647c37dc633abf1685f826a2102f1a5dab6471174ebbdd2c579eb9f0df182ab7dca614",
+          "sha256": "de303619336da333bd5a4a6ec464e602786140de60969910dc59ed32432185d1",
+          "sha1": "994efadcc3505840645e362254f9e4de3dbc3cd5",
+          "md5": "c78d79acd5893c6cc26542b8d78eeff7"
+        }
+      ]
+    },
+    {
+      "name": "androidRuntimeElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "android",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "androidJvm"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.4.0"
+          }
+        },
+        {
+          "group": "androidx.activity",
+          "module": "activity-compose",
+          "version": {
+            "requires": "1.13.0"
+          }
+        },
+        {
+          "group": "androidx.preference",
+          "module": "preference-ktx",
+          "version": {
+            "requires": "1.2.1"
+          }
+        },
+        {
+          "group": "io.ktor",
+          "module": "ktor-client-android",
+          "version": {
+            "requires": "3.5.0"
+          }
+        },
+        {
+          "group": "io.coil-kt.coil3",
+          "module": "coil-network-ktor3",
+          "version": {
+            "strictly": "3.3.0",
+            "requires": "3.3.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.compose.foundation",
+          "module": "foundation",
+          "version": {
+            "requires": "1.12.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.compose.material3",
+          "module": "material3",
+          "version": {
+            "requires": "1.12.0-alpha03"
+          }
+        },
+        {
+          "group": "org.jetbrains.compose.components",
+          "module": "components-resources",
+          "version": {
+            "requires": "1.12.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.compose.runtime",
+          "module": "runtime",
+          "version": {
+            "requires": "1.12.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.compose.ui",
+          "module": "ui",
+          "version": {
+            "requires": "1.12.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.compose.ui",
+          "module": "ui-tooling",
+          "version": {
+            "requires": "1.12.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.compose.ui",
+          "module": "ui-tooling-preview",
+          "version": {
+            "requires": "1.12.0"
+          }
+        },
+        {
+          "group": "androidx.lifecycle",
+          "module": "lifecycle-viewmodel-compose",
+          "version": {
+            "requires": "2.11.0"
+          }
+        },
+        {
+          "group": "io.coil-kt.coil3",
+          "module": "coil-compose",
+          "version": {
+            "strictly": "3.3.0",
+            "requires": "3.3.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-collections-immutable",
+          "version": {
+            "requires": "0.5.2"
+          }
+        },
+        {
+          "group": "com.lagradost",
+          "module": "library",
+          "version": {
+            "requires": "4.9.1-4e4ab08"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "shared.aar",
+          "url": "shared-android-4.9.1-4e4ab08.aar",
+          "size": 1492808,
+          "sha512": "f78447d3713c8c34fa81fc94b497214912420c0a4e32c735767400caa1647c37dc633abf1685f826a2102f1a5dab6471174ebbdd2c579eb9f0df182ab7dca614",
+          "sha256": "de303619336da333bd5a4a6ec464e602786140de60969910dc59ed32432185d1",
+          "sha1": "994efadcc3505840645e362254f9e4de3dbc3cd5",
+          "md5": "c78d79acd5893c6cc26542b8d78eeff7"
+        }
+      ]
+    },
+    {
+      "name": "androidSourcesElements-published",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.jvm.environment": "android",
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "androidJvm"
+      },
+      "files": [
+        {
+          "name": "shared-android-4.9.1-4e4ab08-sources.jar",
+          "url": "shared-android-4.9.1-4e4ab08-sources.jar",
+          "size": 106741,
+          "sha512": "c793c0e2971240170a2372a9fe73945128fb9deba057051c558adedc63d85a386074e1d77da623619a154bf9c76e49cba8b836ae21c9df0b92c147df43c98ded",
+          "sha256": "7480e70b02c812569f0adb0bc3cff5bd9d9dab2465d7c371e5a142f4d014cbb9",
+          "sha1": "d931abfe2e164f8c79bd9c9b5bfc60019c98051d",
+          "md5": "f430df5400ee526c787a34fc3b6e6405"
+        }
+      ]
+    }
+  ]
+}

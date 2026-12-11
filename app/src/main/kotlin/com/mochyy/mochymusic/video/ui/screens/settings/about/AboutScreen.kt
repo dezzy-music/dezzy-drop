@@ -139,7 +139,7 @@ private fun AboutHeader() {
         verticalArrangement = Arrangement.spacedBy(HeaderSpacing),
     ) {
         Icon(
-            painter = painterResource(R.drawable.vid_ic_notification_logo),
+            painter = painterResource(R.drawable.nav_d_filled),
             contentDescription = null,
             modifier = Modifier.size(LogoSize),
             tint = MaterialTheme.colorScheme.onSurface,

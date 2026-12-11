@@ -1,6 +1,7 @@
 // Adapted from Flow by A-EDev (https://github.com/Flow-Tube/Flow), GPL-3.0
 package com.mochyy.mochymusic.video.data.video
 
+import com.mochyy.mochymusic.video.di.VideoScope
 import android.content.Context
 import android.util.Log
 import dagger.hilt.android.qualifiers.ApplicationContext
@@ -32,7 +33,7 @@ class OfflineSubtitleStore
     @Inject
     constructor(
         @ApplicationContext private val context: Context,
-        private val httpClient: OkHttpClient,
+        @VideoScope private val httpClient: OkHttpClient,
     ) {
         private val rootDir: File
             get() = File(context.filesDir, ROOT_DIR)

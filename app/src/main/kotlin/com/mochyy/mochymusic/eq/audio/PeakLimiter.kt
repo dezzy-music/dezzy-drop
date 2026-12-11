@@ -41,9 +41,12 @@ class PeakLimiter {
     private var envelope = 1.0
     private var holdLeft = 0
     private var frame = 0L
+    private var trueMeter = TruePeakMeter(0)
+    private var measuringTruePeak = false
 
     fun configure(sampleRate: Int, channels: Int) {
         this.channels = channels
+        trueMeter = TruePeakMeter(channels)
         latencyFrames = (sampleRate * LookaheadSeconds).toInt().coerceAtLeast(1)
         window = latencyFrames + 1
         holdFrames = (sampleRate * HoldSeconds).toInt()
@@ -69,25 +72,39 @@ class PeakLimiter {
         envelope = 1.0
         holdLeft = 0
         frame = 0
+        trueMeter.reset()
+        measuringTruePeak = false
     }
 
     /** nothing is being turned down, so all the limiter does right now is delay */
     val isResting: Boolean get() = envelope == 1.0 && heldOnes == window
 
     /** limits the first frames frames of buffer in place, what comes out is latencyFrames older */
-    fun process(buffer: DoubleArray, frames: Int) {
+    fun process(buffer: DoubleArray, frames: Int, truePeak: Boolean = false) {
         if (channels == 0) return
         if (inPcm) pcmToDoubles()
+        if (truePeak && !measuringTruePeak) trueMeter.reset()
+        measuringTruePeak = truePeak
         // the usual case, nothing near full scale: skip the gain maths and only delay
-        if (envelope == 1.0 && heldOnes == window && peak(buffer, frames) <= Ceiling) {
+        if (!truePeak && envelope == 1.0 && heldOnes == window && peak(buffer, frames) <= Ceiling) {
             delayOnly(buffer, frames)
             return
         }
         var i = 0
         for (f in 0 until frames) {
-            var peak = 0.0
-            for (c in 0 until channels) peak = max(peak, abs(buffer[i + c]))
-            val needed = if (peak > Ceiling) Ceiling / peak else 1.0
+            val needed = if (truePeak) {
+                val peak = trueMeter.frame(buffer, i)
+                val excess = peak - (TruePeakTarget - Knee)
+                when {
+                    excess <= 0.0 -> 1.0
+                    excess >= Knee * 2.0 -> TruePeakTarget / peak
+                    else -> 1.0 - (excess * excess / (4.0 * Knee)) / peak
+                }
+            } else {
+                var peak = 0.0
+                for (c in 0 until channels) peak = max(peak, abs(buffer[i + c]))
+                if (peak > Ceiling) Ceiling / peak else 1.0
+            }
             if (needed < 1.0) holdLeft = holdFrames else if (holdLeft > 0) holdLeft--
             // drop at once, hold, then recover slowly; the window below turns the drop into a ramp
             val recovered = envelope + (1.0 - envelope) * releaseStep
@@ -103,7 +120,8 @@ class PeakLimiter {
                 val d = delayPos + c
                 val late = delay[d]
                 delay[d] = buffer[i + c]
-                buffer[i + c] = late * gain
+                val value = late * gain
+                buffer[i + c] = if (truePeak) value.coerceIn(-TruePeakTarget, TruePeakTarget) else value
             }
             delayPos += channels
             if (delayPos == delay.size) delayPos = 0
@@ -159,6 +177,7 @@ class PeakLimiter {
             input.get(pcmDelay, held - bytes, bytes)
         }
         frame += bytes / (2 * channels)
+        measuringTruePeak = false
         minSize = 0
     }
 
@@ -223,6 +242,9 @@ class PeakLimiter {
         private const val HoldSeconds = 0.025
         private const val ReleaseSeconds = 0.15
         private const val Ceiling = 1.0
+        // A small margin under -0.31 dBFS covers the gain ramp and final 16-bit rounding.
+        private const val TruePeakTarget = 0.957
+        private const val Knee = 0.055
         private const val Settled = 1e-6
 
         /** how much of a bass or mid boost the limiter takes without the song sounding squashed */

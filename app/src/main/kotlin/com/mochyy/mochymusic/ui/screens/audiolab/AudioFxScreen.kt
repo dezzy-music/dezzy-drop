@@ -64,6 +64,7 @@ fun AudioFxScreen(
     viewModel: AudioLabViewModel = hiltViewModel(),
 ) {
     ListenToAudio()
+    val dezzySound by viewModel.dezzySound.collectAsState()
     val reverb by viewModel.reverb.collectAsState()
     val loudness by viewModel.loudness.collectAsState()
     val spatial by viewModel.spatial.collectAsState()
@@ -78,6 +79,15 @@ fun AudioFxScreen(
         onBack = { navController.navigateUp() },
         art = { hidden -> FxCardStack(effects, hidden) },
     ) {
+        LabCard {
+            LabToggleRow(
+                title = stringResource(R.string.audio_engine_dezzy_sound),
+                subtitle = stringResource(R.string.audio_engine_dezzy_description),
+                checked = dezzySound,
+                onCheckedChange = viewModel::setDezzySound,
+            )
+        }
+        Spacer(Modifier.height(14.dp))
         FxPresetsSection(viewModel)
         Spacer(Modifier.height(24.dp))
         com.mochyy.mochymusic.ui.screens.audiolab.stage.StageCard(viewModel) { navController.navigate("audio_stage") }
@@ -393,6 +403,7 @@ private val SpeedPresets = listOf(
 @Composable
 private fun SpeedCard(viewModel: AudioLabViewModel) {
     val playback by viewModel.playback.collectAsState()
+    val dezzySound by viewModel.dezzySound.collectAsState()
     val reverb by viewModel.reverb.collectAsState()
     EffectCard(
         picture = { SpeedPicture(playback) },

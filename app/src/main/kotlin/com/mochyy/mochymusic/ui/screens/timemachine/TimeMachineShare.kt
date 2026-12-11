@@ -3,6 +3,8 @@
 
 package com.mochyy.mochymusic.ui.screens.timemachine
 
+import com.mochyy.mochymusic.social.SocialFeatures
+
 import android.graphics.Bitmap
 import android.os.Build
 import androidx.compose.foundation.background
@@ -232,10 +234,10 @@ internal fun TimeMachineShareView(stats: ListeningStats, tone: Int, onClose: () 
                     Switch(checked = showName, onCheckedChange = null)
                 }
                 Spacer(Modifier.size(8.dp))
-                if (me != null) {
+                if (SocialFeatures.Enabled && me != null) {
                     Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                         DnaTile(
-                            icon = R.drawable.chat_msg,
+                            icon = R.drawable.social_messages,
                             text = stringResource(R.string.timemachine_to_friend),
                             onClick = { picking = true },
                             enabled = !busy,
@@ -281,7 +283,7 @@ internal fun TimeMachineShareView(stats: ListeningStats, tone: Int, onClose: () 
         }
     }
 
-    if (picking) {
+    if (SocialFeatures.Enabled && picking) {
         Dialog(onDismissRequest = { picking = false }) {
             Column(Modifier.clip(RoundedCornerShape(28.dp)).background(SocialColors.Ink).padding(vertical = 16.dp)) {
                 Text(

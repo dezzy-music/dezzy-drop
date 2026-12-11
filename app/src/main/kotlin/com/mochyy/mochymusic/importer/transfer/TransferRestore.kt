@@ -103,9 +103,16 @@ object TransferRestore {
             val json = JSONObject(settings.readText())
             runBlocking { context.dataStore.edit { TransferArchive.jsonIntoPreferences(json, it) } }
         }
+        restoreVideoDataStores(context, File(staging, TransferArchive.VideoSettingsPrefix))
+        replaceDatabase(
+            context.getDatabasePath(com.mochyy.mochymusic.video.data.local.AppDatabase.DEFAULT_NAME),
+            File(staging, TransferArchive.VideoEntry),
+        )
         replaceDatabase(context.getDatabasePath(InternalDatabase.DB_NAME), File(staging, TransferArchive.LibraryEntry))
         markOnboardedOnThisInstall(context)
-        File(context.noBackupFilesDir, NoteName).writeText(ready.toString())
+        if (!ready.optBoolean("downloadsOnly", false)) {
+            File(context.noBackupFilesDir, NoteName).writeText(ready.toString())
+        }
     }
 
     private fun moveFiles(context: Context, from: File) {
@@ -125,6 +132,19 @@ object TransferRestore {
         listOf("", "-wal", "-shm", "-journal").forEach { File(target.path + it).delete() }
         if (!staged.renameTo(target)) {
             staged.copyTo(target, overwrite = true)
+        }
+    }
+
+    private fun restoreVideoDataStores(context: Context, folder: File) {
+        if (!folder.exists()) return
+        val allowed = TransferArchive.VideoDataStores.map { "$it.preferences_pb" }.toSet()
+        val datastoreDir = File(context.filesDir, "datastore").apply { mkdirs() }
+        for (file in folder.listFiles().orEmpty()) {
+            if (file.name !in allowed) continue
+            val target = File(datastoreDir, file.name)
+            if (!file.renameTo(target)) {
+                file.copyTo(target, overwrite = true)
+            }
         }
     }
 

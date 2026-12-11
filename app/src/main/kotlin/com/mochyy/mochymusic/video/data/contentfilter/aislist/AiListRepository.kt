@@ -31,6 +31,7 @@ import kotlinx.serialization.Serializable
 import kotlinx.serialization.builtins.ListSerializer
 import okhttp3.OkHttpClient
 import java.io.File
+import com.mochyy.mochymusic.video.di.VideoScope
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -99,7 +100,7 @@ class AiListRepository
         @ApplicationContext private val context: Context,
         private val preferences: PlayerPreferences,
         private val subscriptions: SubscriptionRepository,
-        private val client: OkHttpClient,
+        @VideoScope private val client: OkHttpClient,
         private val hideTally: AiHideTally,
         @ApplicationScope private val scope: CoroutineScope,
     ) {

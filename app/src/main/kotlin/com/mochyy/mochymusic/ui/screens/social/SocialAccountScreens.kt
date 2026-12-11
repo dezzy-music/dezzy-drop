@@ -83,6 +83,7 @@ internal object SocialRoutes {
     const val Requests = "social/requests"
     const val Chats = "social/chats"
     const val Chat = "social/chat/{pubkey}"
+    const val Liked = "social/liked"
     fun chat(pubkey: String) = "social/chat/$pubkey"
     const val GroupNew = "social/group/new"
     const val Group = "social/group/{id}"

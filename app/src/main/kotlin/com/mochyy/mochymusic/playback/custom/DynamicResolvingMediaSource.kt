@@ -115,11 +115,11 @@ class DynamicResolvingMediaSource(
             } else if (!result.decryptionKey.isNullOrBlank()) {
 
                 val drmCallback = object : MediaDrmCallback {
-                    override fun executeProvisionRequest(uuid: UUID, request: ExoMediaDrm.ProvisionRequest): ByteArray {
-                        return ByteArray(0)
+                    override fun executeProvisionRequest(uuid: UUID, request: ExoMediaDrm.ProvisionRequest): MediaDrmCallback.Response {
+                        return MediaDrmCallback.Response(ByteArray(0))
                     }
 
-                    override fun executeKeyRequest(uuid: UUID, request: ExoMediaDrm.KeyRequest): ByteArray {
+                    override fun executeKeyRequest(uuid: UUID, request: ExoMediaDrm.KeyRequest): MediaDrmCallback.Response {
                         try {
                             val requestStr = String(request.data, Charsets.UTF_8)
                             val requestJson = JSONObject(requestStr)
@@ -139,7 +139,7 @@ class DynamicResolvingMediaSource(
                                 })
                                 put("type", "temporary")
                             }
-                            return responseJson.toString().toByteArray(Charsets.UTF_8)
+                            return MediaDrmCallback.Response(responseJson.toString().toByteArray(Charsets.UTF_8))
                         } catch (e: Exception) {
                             Timber.e(e, "Failed to generate ClearKey response")
                             throw RuntimeException(e)

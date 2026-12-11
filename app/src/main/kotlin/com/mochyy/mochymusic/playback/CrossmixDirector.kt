@@ -77,6 +77,8 @@ class CrossmixDirector(
         fun baseParameters(): PlaybackParameters
         /** two songs are playing together (true) or the outgoing one has gone (false) */
         fun onMixingChanged(mixing: Boolean)
+        /** 0..1 progress of the active transition from the audio clock, or null when idle */
+        fun onMixingProgress(progress: Float?) {}
         /** what Crossmix is doing now, in a line, for the settings screen */
         fun onStatus(status: String)
         /** the album of the song at [index], for telling continuous albums apart */
@@ -665,6 +667,7 @@ class CrossmixDirector(
         planningJob = null
         planningKey = null
 
+        host.onMixingProgress(0f)
         host.promote(incoming, outgoing)
         incoming.play()
         host.onMixingChanged(true)
@@ -672,6 +675,7 @@ class CrossmixDirector(
         session.lastSetSpeed = incoming.playbackParameters.speed
 
         session.jobs += scope.launch { lockBeat(session) }
+        session.jobs += scope.launch { trackMixProgress(session) }
         session.jobs += scope.launch { releaseOutgoingWhenDone(session) }
         // Immediately look ahead for the next track so short chained transitions (T1 -> T2 -> T3) prepare in time
         schedule()
@@ -772,6 +776,25 @@ class CrossmixDirector(
         relaxTempo(session)
     }
 
+    private suspend fun trackMixProgress(session: Running) {
+        val plan = session.plan
+        val totalBeats = plan.effectiveLengthBeats.takeIf { it > 0f } ?: return
+        while (scope.isActive && running === session && !session.released) {
+            val inBeat = session.inProcessor.currentBeat
+            val outBeat = session.outProcessor.currentBeat
+            val beat = when {
+                !inBeat.isNaN() -> inBeat
+                !outBeat.isNaN() -> outBeat
+                else -> {
+                    val outHeard = session.outgoing.currentPosition - session.outProcessor.currentDelayMs
+                    ((outHeard - plan.outStartMs) / plan.outBeatMs).toFloat()
+                }
+            }
+            host.onMixingProgress((beat / totalBeats).coerceIn(0f, 1f))
+            delay(33)
+        }
+    }
+
     /** back to the listener's own tempo in steps too small to hear, once the renderer is idle */
     private suspend fun relaxTempo(session: Running) {
         val incoming = session.incoming
@@ -825,6 +848,7 @@ class CrossmixDirector(
         session.released = true
         host.release(outgoing)
         if (running === session) {
+            host.onMixingProgress(null)
             host.onMixingChanged(false)
             letIncomingThrough(session)
             report("Mixed with ${plan.displayLabel}")
@@ -859,6 +883,7 @@ class CrossmixDirector(
         running = null
         cancelPending(clearCurrentProcessor = false)
         session.jobs.forEach { it.cancel() }
+        host.onMixingProgress(null)
         host.onMixingChanged(false)
         session.inProcessor.finish()
         if (!session.released) {

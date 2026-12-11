@@ -1,6 +1,7 @@
 // Adapted from Flow by A-EDev (https://github.com/Flow-Tube/Flow), GPL-3.0
 package com.mochyy.mochymusic.video.ui.components.layout.topbar
 
+import com.mochyy.mochymusic.video.ui.theme.flowPageBackground
 import androidx.compose.animation.core.AnimationSpec
 import androidx.compose.animation.core.animate
 import androidx.compose.animation.rememberSplineBasedDecay
@@ -118,7 +119,7 @@ fun FlowScrollAwayLayout(
     val headerHeight =
         if (headerHeightPx > 0) with(density) { headerHeightPx.toDp() } else statusBarTop + TopAppBarDefaults.TopAppBarExpandedHeight
     val scrim = MaterialTheme.colorScheme.statusBarScrim
-    val ground = MaterialTheme.colorScheme.background
+    val ground = flowPageBackground()
 
     Box(
         modifier =

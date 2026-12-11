@@ -14,6 +14,10 @@
     <string name="xmix_crossmix_desc_unavailable">Still being tuned, so it can\'t be turned on yet. DJ-style mixes that read each song\'s tempo, beats, key and voice</string>
     <string name="xmix_gapless">Keep gapless albums intact</string>
     <string name="xmix_gapless_desc">Album tracks that run straight into each other play through unmixed</string>
+    <string name="xmix_art_transition">Cover transition</string>
+    <string name="xmix_art_transition_desc">The cover fades in gradually while songs mix</string>
+    <string name="xmix_mini_art_transition">Cover transition in mini player</string>
+    <string name="xmix_mini_art_transition_desc">The same in the mini player</string>
     <string name="xmix_in_progress">In progress</string>
     <string name="xmix_transport_title">Pause, play, forward and backward transition</string>
     <string name="xmix_fade_enable">Enable fade</string>

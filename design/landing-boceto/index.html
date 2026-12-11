@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dezzy: tu música, sin un solo corte</title>
+<meta name="description" content="Dezzy es un reproductor de música libre y gratis para Android. Mezcla cada canción con la siguiente, sin anuncios y sin cuenta.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500&family=Figtree:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="page.css">
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+
+<header class="slab">
+  <nav class="container slab__row" aria-label="Principal">
+    <a class="wordmark" href="#main">Dezzy</a>
+    <div class="slab__links">
+      <a href="#funciones">Funciones</a>
+      <a href="https://github.com/dezzy-music/dezzy-drop">Código</a>
+      <a class="btn btn--primary btn--small" href="#descargar">Descargar</a>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+
+  <section class="hero" aria-labelledby="hero-title">
+    <canvas class="hero__night" data-night aria-hidden="true"></canvas>
+    <div class="hero__glow hero__glow--b" aria-hidden="true"></div>
+    <div class="container hero__grid">
+      <div class="hero__text">
+        <h1 id="hero-title">Tu música, sin un solo corte.</h1>
+        <p class="lead">Dezzy mezcla cada canción con la siguiente, gratis y sin anuncios.</p>
+        <div class="actions">
+          <a class="btn btn--primary" href="#descargar">Descargar para Android</a>
+          <a class="btn btn--ghost" href="https://github.com/dezzy-music/dezzy-drop">Ver el código</a>
+        </div>
+      </div>
+
+      <div class="panel mixer" data-mixer>
+        <div class="mixer__head">
+          <p class="mixer__name">CrossMix</p>
+          <p class="mixer__hint">Arrastra la barra</p>
+        </div>
+        <div class="decks">
+          <div class="deck deck--a">
+            <p class="deck__song">Amazing Grace</p>
+            <p class="deck__artist">USAF Band Airmen of Note</p>
+            <p class="deck__level"><span data-level-a>100</span></p>
+          </div>
+          <div class="deck deck--b">
+            <p class="deck__song">Maple Leaf Rag</p>
+            <p class="deck__artist">Scott Joplin</p>
+            <p class="deck__level"><span data-level-b>0</span></p>
+          </div>
+        </div>
+        <div class="bed">
+          <label class="visually-hidden" for="xfade">Mezcla entre las dos canciones</label>
+          <input id="xfade" class="xfade" type="range" min="0" max="100" value="0" step="1" aria-valuetext="Suena Amazing Grace">
+          <div class="ticks" aria-hidden="true"></div>
+        </div>
+        <p class="mixer__note">En la app, CrossMix lee el ritmo de las dos y elige el momento.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="manifesto container" aria-labelledby="manifesto-title">
+    <h2 id="manifesto-title" class="visually-hidden">Lo que Dezzy no tiene</h2>
+    <ul class="levels" role="list">
+      <li><span class="levels__big">Sin anuncios.</span><span class="levels__line">Ni antes, ni entre canciones, ni nunca.</span></li>
+      <li><span class="levels__big">Sin cuenta.</span><span class="levels__line">La abres y escuchas.</span></li>
+      <li><span class="levels__big">Sin pagar.</span><span class="levels__line">Todo es gratis, para todos.</span></li>
+      <li><span class="levels__big">Sin rastrearte.</span><span class="levels__line">Tu historial se queda en tu teléfono.</span></li>
+    </ul>
+  </section>
+
+  <section id="funciones" class="switcher container" aria-labelledby="funciones-title" data-switcher>
+    <h2 id="funciones-title">Lo que solo hace Dezzy</h2>
+    <div class="switcher__tabs" role="tablist" aria-label="Funciones">
+      <button role="tab" id="t-mix" aria-controls="p-mix" aria-selected="true">CrossMix</button>
+      <button role="tab" id="t-dj" aria-controls="p-dj" aria-selected="false" tabindex="-1">DJ</button>
+      <button role="tab" id="t-tiempo" aria-controls="p-tiempo" aria-selected="false" tabindex="-1">Máquina del tiempo</button>
+      <button role="tab" id="t-adn" aria-controls="p-adn" aria-selected="false" tabindex="-1">ADN de la canción</button>
+      <button role="tab" id="t-muro" aria-controls="p-muro" aria-selected="false" tabindex="-1">Muro</button>
+    </div>
+
+    <div class="switcher__panel" role="tabpanel" id="p-mix" aria-labelledby="t-mix">
+      <figure class="shot" data-slot="crossmix" data-alt="El reproductor de Dezzy mezclando dos canciones"><img src="img/05-crossmix.jpg" alt="El reproductor de Dezzy mezclando dos canciones" width="720" height="1640"></figure>
+      <div class="switcher__text"><h3>Mezcla como un DJ</h3><p>Lee el ritmo y las frases de cada canción y las une donde encajan. La portada cambia con la mezcla.</p></div>
+    </div>
+    <div class="switcher__panel" role="tabpanel" id="p-dj" aria-labelledby="t-dj">
+      <figure class="shot" data-slot="dj" data-alt="El DJ de Dezzy presentando la siguiente canción"><span class="shot__missing">Captura del DJ, 720 × 1640</span></figure>
+      <div class="switcher__text"><h3>Un DJ que te habla</h3><p>Entre canción y canción, una voz presenta lo que viene, con tu propia clave.</p></div>
+    </div>
+    <div class="switcher__panel" role="tabpanel" id="p-tiempo" aria-labelledby="t-tiempo">
+      <figure class="shot" data-slot="tiempo" data-alt="La Máquina del tiempo de Dezzy"><img src="img/07-maquina.jpg" alt="La Máquina del tiempo de Dezzy" width="720" height="1640" loading="lazy"></figure>
+      <div class="switcher__text"><h3>Vuelve a cualquier mes</h3><p>Elige un mes o un año y escucha lo que sonaba en tu vida entonces.</p></div>
+    </div>
+    <div class="switcher__panel" role="tabpanel" id="p-adn" aria-labelledby="t-adn">
+      <figure class="shot" data-slot="adn" data-alt="El ADN de una canción en Dezzy"><img src="img/06-adn.jpg" alt="El ADN de una canción en Dezzy" width="720" height="1640" loading="lazy"></figure>
+      <div class="switcher__text"><h3>Tu historia con cada canción</h3><p>Cuántas veces la oíste, cuándo fue tu mes fuerte y qué otras se le parecen.</p></div>
+    </div>
+    <div class="switcher__panel" role="tabpanel" id="p-muro" aria-labelledby="t-muro">
+      <figure class="shot" data-slot="muro" data-alt="El Muro de Dezzy"><img src="img/08-social.jpg" alt="El Muro de Dezzy" width="720" height="1640" loading="lazy"></figure>
+      <div class="switcher__text"><h3>Comparte lo que escuchas</h3><p>Publica canciones y sigue a tus amigos, sin una empresa en medio.</p></div>
+    </div>
+  </section>
+
+  <section class="needs container" aria-labelledby="needs-title">
+    <h2 id="needs-title">Lo que necesitas</h2>
+    <dl class="needs__rows">
+      <div><dt>Teléfono</dt><dd>Android 7.0 o superior</dd></div>
+      <div><dt>Descarga</dt><dd>Un APK de 60 MB</dd></div>
+      <div><dt>Licencia</dt><dd>Código libre, GPL-3.0</dd></div>
+    </dl>
+  </section>
+
+  <section id="descargar" class="close" aria-labelledby="close-title">
+    <div class="container close__grid">
+      <div class="close__text">
+        <h2 id="close-title">Descárgala y escucha esta noche.</h2>
+        <p class="lead">Instala el APK desde GitHub. Android te pedirá permiso la primera vez.</p>
+        <div class="actions">
+          <a class="btn btn--primary" href="https://github.com/dezzy-music/dezzy-drop/releases/latest">Descargar el APK</a>
+          <a class="btn btn--ghost" href="https://github.com/dezzy-music/dezzy-drop">Ver el código en GitHub</a>
+        </div>
+        <div class="qr">
+          <div class="qr__code" data-qr aria-hidden="true"></div>
+          <p>Desde la computadora, escanéalo con tu teléfono.</p>
+        </div>
+      </div>
+      <figure class="shot shot--close" data-slot="letras" data-alt="La letra sincronizada en Dezzy"><img src="img/03-letras.jpg" alt="La letra sincronizada en Dezzy" width="720" height="1640" loading="lazy"></figure>
+    </div>
+  </section>
+
+</main>
+
+<footer class="colophon container">
+  <p><span class="wordmark">Dezzy</span> nació como fork de <a href="https://github.com/realidkroo/mochy-music">Mochy Music</a>, de realidkroo, que a su vez viene de ViviMusic y Metrolist. La pestaña de videos se basa en Flow, de A-EDev. Software libre con licencia GPL-3.0; el código está en <a href="https://github.com/dezzy-music/dezzy-drop">github.com/dezzy-music/dezzy-drop</a>. Canciones de la demo: grabaciones de dominio público.</p>
+</footer>
+
+<script src="qr.js"></script>
+<script src="page.js"></script>
+<script>window.hallmarkSlots = (m) => { for (const [k, v] of Object.entries(m)) { const s = document.querySelector(`[data-slot="${k}"]`); if (!s) continue; const im = new Image(); im.src = typeof v === 'string' ? v : v.src; im.alt = (typeof v === 'object' && v.alt) || s.dataset.alt || ''; s.querySelectorAll(':scope > img').forEach((o) => o.remove()); s.prepend(im); } };
+document.querySelectorAll('[data-slot] img').forEach((i) => { if (i.complete && !i.naturalWidth) i.remove(); else i.addEventListener('error', () => i.remove(), { once: true }); });</script>
+</body>
+</html>

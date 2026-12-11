@@ -160,7 +160,7 @@ fun ListenTogetherRoomScreen(navController: NavController, viewModel: ListenToge
                     LtText(stringResource(R.string.lt_write_to_room), size = 15.sp, color = LtSoft, maxLines = 1)
                 }
                 LtIconButton(
-                    icon = R.drawable.chat_msg,
+                    icon = R.drawable.social_messages,
                     description = stringResource(R.string.lt_open_chat),
                     onClick = openChat,
                     size = 56.dp,

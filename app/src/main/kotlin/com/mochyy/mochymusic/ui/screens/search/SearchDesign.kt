@@ -4,6 +4,7 @@ package com.mochyy.mochymusic.ui.screens.search
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
@@ -108,9 +109,12 @@ object SearchColors {
     val Secondary: Color get() = com.mochyy.mochymusic.ui.theme.AppThemeState.palette.secondary
     val Placeholder: Color get() = com.mochyy.mochymusic.ui.theme.AppThemeState.palette.placeholder
 
-    fun page(pureBlack: Boolean): Color =
-        if (pureBlack && com.mochyy.mochymusic.ui.theme.AppThemeState.palette.isDark) Color.Black
+    fun page(pureBlack: Boolean): Color {
+        val bgCfg = com.mochyy.mochymusic.ui.theme.CustomBackgroundStore.config.value
+        if (bgCfg.enabled && !bgCfg.localFilePath.isNullOrBlank()) return Color.Transparent
+        return if (pureBlack && com.mochyy.mochymusic.ui.theme.AppThemeState.palette.isDark) Color.Black
         else com.mochyy.mochymusic.ui.theme.AppThemeState.palette.page
+    }
 }
 
 val SearchCollapseEasing = CubicBezierEasing(0.57f, 0.53f, 0f, 1f)
@@ -483,8 +487,13 @@ fun SearchField(
         modifier = modifier
             .fillMaxWidth()
             .height(SearchFieldHeight)
-            .clip(RoundedCornerShape(50))
+            .clip(RoundedCornerShape(16.dp))
             .background(if (focused) SearchColors.FieldFocused else SearchColors.Field)
+            .border(
+                width = 1.dp,
+                color = Color.White.copy(alpha = 0.07f),
+                shape = RoundedCornerShape(16.dp),
+            )
             .then(
                 if (readOnlyClick != null) {
                     Modifier.clickable(
@@ -605,7 +614,7 @@ fun SearchCategoryRow(
                 modifier = Modifier
                     .height(34.dp)
                     .clip(RoundedCornerShape(50))
-                    .background(if (selected) Color.White else SearchColors.Tile)
+                    .background(if (selected) com.mochyy.mochymusic.ui.theme.AppThemeState.palette.pillActiveBg else SearchColors.Tile)
                     .clickable { onSelect(index) }
                     .padding(horizontal = 16.dp),
                 contentAlignment = Alignment.Center,
@@ -616,7 +625,7 @@ fun SearchCategoryRow(
                         fontSize = 14.sp,
                         fontWeight = FontWeight.Medium,
                     ),
-                    color = if (selected) Color.Black else SearchColors.Primary,
+                    color = if (selected) com.mochyy.mochymusic.ui.theme.AppThemeState.palette.pillActiveText else SearchColors.Primary,
                     maxLines = 1,
                 )
             }
@@ -775,7 +784,7 @@ fun SearchLoadingDots(modifier: Modifier = Modifier) {
                         scaleY = s
                     }
                     .clip(CircleShape)
-                    .background(Color.White)
+                    .background(SearchColors.Primary)
             )
         }
     }
@@ -783,6 +792,6 @@ fun SearchLoadingDots(modifier: Modifier = Modifier) {
 
 fun Modifier.searchCardBorder(radius: Dp = 16.dp): Modifier = this.border(
     width = androidx.compose.ui.unit.Dp.Hairline,
-    color = Color.White.copy(alpha = 0.05f),
+    color = com.mochyy.mochymusic.ui.theme.AppThemeState.palette.divider,
     shape = RoundedCornerShape(radius),
 )

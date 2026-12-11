@@ -866,9 +866,33 @@ private fun HeroPager(
     // a single card has nothing to peek at, so it takes the whole width
     val peek = isWideLayout() && !isLandscapeWindow() && !isSingleItem
 
+    val customBgCfg by com.mochyy.mochymusic.ui.theme.CustomBackgroundStore.config.collectAsState()
+    val hasCustomBg = customBgCfg.enabled && !customBgCfg.localFilePath.isNullOrBlank()
+
     // the hero animates nearly all the time (video, gacha drift, the switch); bounded, that only
     // ever repaints the hero instead of the whole screen and every glass surface sampling it
-    Box(modifier = Modifier.fillMaxSize().damageBoundary()) {
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .damageBoundary()
+            .then(
+                if (hasCustomBg) {
+                    Modifier
+                        .graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.Offscreen }
+                        .drawWithContent {
+                            drawContent()
+                            drawRect(
+                                brush = Brush.verticalGradient(
+                                    0.0f to Color.Black,
+                                    0.70f to Color.Black,
+                                    1.0f to Color.Transparent,
+                                ),
+                                blendMode = androidx.compose.ui.graphics.BlendMode.DstIn,
+                            )
+                        }
+                } else Modifier
+            )
+    ) {
         androidx.compose.runtime.CompositionLocalProvider(LocalHeroPeek provides peek) {
         HorizontalPager(
             state = pagerState,
@@ -1185,12 +1209,24 @@ private fun BoxScope.HeroBlurBand(
  */
 @Composable
 internal fun BoxScope.HeroScrims() {
+    val customBgCfg by com.mochyy.mochymusic.ui.theme.CustomBackgroundStore.config.collectAsState()
+    val hasCustomBg = customBgCfg.enabled && !customBgCfg.localFilePath.isNullOrBlank()
     Box(
         modifier = Modifier
             .matchParentSize()
             .drawWithCache {
                 val palette = com.mochyy.mochymusic.ui.theme.AppThemeState.palette
-                val scrim = if (palette.isDark) {
+                val scrim = if (hasCustomBg) {
+                    Brush.verticalGradient(
+                        0f to heroScrimBlack(0.55f),
+                        0.28f to Color.Transparent,
+                        0.55f to heroScrimBlack(0.28f),
+                        0.84f to heroScrimBlack(0.18f),
+                        1f to Color.Transparent,
+                        startY = 0f,
+                        endY = size.height,
+                    )
+                } else if (palette.isDark) {
                     val topEnd = 0.463f
                     val bottomStart = 0.533f
                     val bottomEnd = 0.989f

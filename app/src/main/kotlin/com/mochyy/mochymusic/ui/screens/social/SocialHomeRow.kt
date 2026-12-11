@@ -472,7 +472,7 @@ private fun FriendSheet(
             SettingRow(
                 title = stringResource(R.string.social_home_write),
                 description = stringResource(R.string.social_home_write_desc),
-                icon = R.drawable.chat_msg,
+                icon = R.drawable.social_messages,
                 onClick = { onDismiss(); onWrite() },
             )
             SettingRow(

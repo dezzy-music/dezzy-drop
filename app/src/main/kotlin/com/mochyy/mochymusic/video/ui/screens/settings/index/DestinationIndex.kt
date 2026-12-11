@@ -39,11 +39,33 @@ internal object DestinationIndex {
                 },
         )
 
+    private val hiddenDestinations =
+        setOf(
+            SettingsDestination.FAVOURITE_ARTISTS,
+            SettingsDestination.THEME,
+            SettingsDestination.FONT,
+            SettingsDestination.CUSTOM_THEME,
+            SettingsDestination.CUSTOM_THEME_EDIT,
+            SettingsDestination.MUSIC_HOME,
+            SettingsDestination.PLAYER_APPEARANCE,
+            SettingsDestination.EQUALIZER,
+            SettingsDestination.SCROBBLING,
+            SettingsDestination.SYNC,
+            SettingsDestination.SECURITY,
+            SettingsDestination.WIDGETS,
+            SettingsDestination.REMOTE_GUIDE,
+        )
+
     /** Whether [option] can be reached on a TV ([tv]) or elsewhere: it and every page above it exist there. */
     fun isReachable(
         option: SettingEntry,
         tv: Boolean,
-    ): Boolean = option.availability.shownOn(tv) && option.destination.path.all { entry(it).availability.shownOn(tv) }
+    ): Boolean =
+        option.destination !in hiddenDestinations &&
+            destinationOf(option) !in hiddenDestinations &&
+            option.destination.path.none { it in hiddenDestinations } &&
+            option.availability.shownOn(tv) &&
+            option.destination.path.all { entry(it).availability.shownOn(tv) }
 
     /** The page a destination entry stands for, or null for an option entry. */
     fun destinationOf(entry: SettingEntry): SettingsDestination? =
@@ -56,7 +78,7 @@ internal object DestinationIndex {
     val all: List<SettingEntry> =
         SettingsDestination.entries
             .filter {
-                it != SettingsDestination.HOME && it != SettingsDestination.CUSTOM_THEME_EDIT &&
+                it != SettingsDestination.HOME && it !in hiddenDestinations &&
                     it != SettingsDestination.PROFILE_EDIT
             }.map(::entry)
 

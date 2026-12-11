@@ -65,7 +65,17 @@ constructor(
     private val database: MusicDatabase,
     private val importService: MusicImportService,
     private val cachedSongs: CachedSongs,
+    private val videoDownloadDao: com.mochyy.mochymusic.video.data.local.dao.DownloadDao,
 ) : ViewModel() {
+
+    val downloadedVideos =
+        videoDownloadDao.getVideoDownloads()
+            .map { list ->
+                list.filter {
+                    it.overallStatus == com.mochyy.mochymusic.video.data.local.entity.DownloadItemStatus.COMPLETED
+                }
+            }
+            .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
 
     val pinnedItems = database.pinnedItems()
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())

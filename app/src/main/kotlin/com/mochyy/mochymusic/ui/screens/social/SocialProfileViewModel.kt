@@ -8,9 +8,15 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.mochyy.mochymusic.R
 import com.mochyy.mochymusic.p2p.crypto.isHex64
+import com.mochyy.mochymusic.p2p.nostr.Kinds
+import com.mochyy.mochymusic.p2p.nostr.NostrFilter
+import com.mochyy.mochymusic.p2p.nostr.RelayPool
 import com.mochyy.mochymusic.social.ActionResult
 import com.mochyy.mochymusic.social.FollowState
+import com.mochyy.mochymusic.social.ListeningStatus
+import com.mochyy.mochymusic.social.SocialFeed
 import com.mochyy.mochymusic.social.SocialIdentity
+import com.mochyy.mochymusic.social.SocialPost
 import com.mochyy.mochymusic.social.SocialRepository
 import com.mochyy.mochymusic.social.SocialUser
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -29,6 +35,7 @@ class SocialProfileViewModel @Inject constructor(
     savedStateHandle: SavedStateHandle,
     private val repository: SocialRepository,
     private val identity: SocialIdentity,
+    private val feed: SocialFeed,
 ) : ViewModel() {
 
     /** The key in the route, or null on my own profile. */
@@ -59,6 +66,44 @@ class SocialProfileViewModel @Inject constructor(
     val friendCount: StateFlow<Int> = repository.friends.map { it.size }.keep(0)
 
     val offline: StateFlow<Boolean> = repository.offline
+
+    val posts: StateFlow<List<SocialPost>> =
+        if (argKey != null && argKey.isHex64()) feed.postsByAuthor(argKey).keep(emptyList())
+        else MutableStateFlow(emptyList())
+
+    val listeningStatus: StateFlow<ListeningStatus?> =
+        if (argKey != null) feed.statuses.map { it[argKey] }.keep(null)
+        else MutableStateFlow(null)
+
+    private val _followersCount = MutableStateFlow<Int?>(null)
+    val followersCount: StateFlow<Int?> = _followersCount.asStateFlow()
+
+    private val _followingCount = MutableStateFlow<Int?>(null)
+    val followingCount: StateFlow<Int?> = _followingCount.asStateFlow()
+
+    fun refreshOther() {
+        val key = argKey ?: return
+        if (!key.isHex64()) return
+        viewModelScope.launch {
+            runCatching { feed.refreshAuthor(key) }
+        }
+        viewModelScope.launch(kotlinx.coroutines.Dispatchers.IO) {
+            runCatching {
+                val contacts = RelayPool.query(
+                    listOf(NostrFilter(authors = listOf(key), kinds = listOf(Kinds.CONTACTS), limit = 1)),
+                    timeoutMs = 5000,
+                ).maxByOrNull { it.createdAt }
+                if (contacts != null) {
+                    _followingCount.value = contacts.tags.count { it.firstOrNull() == "p" }
+                }
+                val followers = RelayPool.query(
+                    listOf(NostrFilter(kinds = listOf(Kinds.CONTACTS), tags = mapOf("#p" to listOf(key)), limit = 501)),
+                    timeoutMs = 6000,
+                )
+                _followersCount.value = followers.map { it.pubkey }.distinct().size
+            }
+        }
+    }
 
     private val _busy = MutableStateFlow(false)
     val busy: StateFlow<Boolean> = _busy.asStateFlow()

@@ -4,6 +4,8 @@ package com.mochyy.mochymusic.ui.screens.setup.onboarding
 
 import androidx.compose.ui.res.stringResource
 import com.mochyy.mochymusic.ui.theme.InterFontFamily
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
 import androidx.compose.animation.core.withInfiniteAnimationFrameNanos
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
@@ -37,6 +39,7 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.dropShadow
 import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.Offset
@@ -46,6 +49,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.graphics.shadow.Shadow
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.LayoutCoordinates
 import androidx.compose.ui.layout.onPlaced
@@ -58,14 +63,17 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil3.compose.AsyncImage
 import com.mochyy.mochymusic.R
+import com.mochyy.mochymusic.ui.theme.AppThemeState
 import kotlinx.coroutines.flow.first
 
 /** width to height of the card, from the mock (332 x 176) */
 internal const val IdCardAspect = 1.89f
+internal const val LightIdCardAspect = 346f / 166f
 
 /** the name the card shows, shared with the profile page so the two always say the same thing */
 internal fun idCardName(username: String): String = username.trim().ifEmpty { "{username}" }
@@ -107,17 +115,43 @@ internal fun ProfileIdCard(
     showEditHint: Boolean = false,
     /** true while a finger is down on the card, the whole card lights up a little */
     pressed: () -> Boolean = { false },
+    bannerUrl: String? = null,
+    bannerVideoUrl: String? = null,
+    bannerKey: String? = null,
+    profileAppearance: Boolean = false,
 ) {
     val name = idCardName(username)
     val shape = RoundedCornerShape(22.dp)
-    val bodyText = if (silver) Color(0xFF111114) else Color.White
-    val mutedText = if (silver) Color(0xFF3A3A40) else Color(0xFFB5B5B5)
+    val palette = AppThemeState.palette
+    val light = profileAppearance && !palette.isDark
+    val hasBanner = !silver && (!bannerUrl.isNullOrBlank() || !bannerVideoUrl.isNullOrBlank())
+    val lightBlend = if (profileAppearance) {
+        animateFloatAsState(if (light) 1f else 0f, tween(400), label = "idCardTheme").value
+    } else 0f
+    val bodyText = when {
+        silver -> Color(0xFF111114)
+        lightBlend == 0f -> Color.White
+        else -> lerp(Color.White, Color(0xFF111114), lightBlend)
+    }
+    val lightDetail = if (hasBanner) Color(0xFF2B2B30) else Color(0xFF3A3A40)
+    val mutedText = when {
+        silver -> Color(0xFF3A3A40)
+        lightBlend == 0f -> Color(0xFFB5B5B5)
+        else -> lerp(Color(0xFFB5B5B5), lightDetail, lightBlend)
+    }
+    val darkJoined = (if (silver) bodyText else Color.White).copy(alpha = 0.85f)
+    val joinedColor = if (lightBlend == 0f) darkJoined else lerp(darkJoined, lightDetail, lightBlend)
 
     BoxWithConstraints(
         modifier = modifier
             .fillMaxWidth()
-            .aspectRatio(IdCardAspect)
+            .aspectRatio(if (light) LightIdCardAspect else IdCardAspect)
             .then(if (anchors != null) Modifier.onPlaced { anchors.root = it } else Modifier)
+            .then(if (light) Modifier.dropShadow(shape, Shadow(
+                radius = 30.dp,
+                color = Color.Black.copy(alpha = if (hasBanner) 0.16f else 0.18f),
+                offset = DpOffset(0.dp, 12.dp),
+            )) else Modifier)
             .clip(shape)
             .then(if (silver) Modifier.silverSurface(sheen) else Modifier.background(Color(0xFF2F2F2F)))
             .drawWithContent {
@@ -125,6 +159,24 @@ internal fun ProfileIdCard(
                 if (pressed()) drawRect(Color.White.copy(alpha = if (silver) 0.28f else 0.14f))
             },
     ) {
+        if (profileAppearance && !hasBanner && lightBlend > 0f) {
+            Box(Modifier.matchParentSize().graphicsLayer { alpha = lightBlend }.silverSurface(sheen))
+        }
+        if (hasBanner) {
+            com.mochyy.mochymusic.ui.screens.social.CoverMedia(
+                pubkey = bannerKey.orEmpty(),
+                imageUrl = bannerUrl,
+                videoUrl = bannerVideoUrl,
+                modifier = Modifier.matchParentSize(),
+            )
+            Box(
+                modifier = Modifier
+                    .matchParentSize()
+                    .background(
+                        profileCoverVeil(lightBlend),
+                    ),
+            )
+        }
         // everything scales with the card, so it reads the same on a narrow phone and a tablet
         val unit = maxWidth / 332f
         Row(modifier = Modifier.fillMaxSize()) {
@@ -150,7 +202,7 @@ internal fun ProfileIdCard(
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Box(
                         modifier = Modifier
-                            .size(unit * 96f)
+                            .size(unit * if (light) 82f else 96f)
                             .flyingPart(anchors, photoAlpha) { this.photo = it }
                             .clip(CircleShape)
                             .background(if (silver) Color(0xFF5A5A60) else Color(0xFF4F4F4F))
@@ -205,7 +257,7 @@ internal fun ProfileIdCard(
                         }
                         Text(
                             text = joinedText,
-                            color = bodyText.copy(alpha = 0.85f),
+                            color = joinedColor,
                             fontSize = (unit.value * 10.5f).sp,
                             fontWeight = FontWeight.SemiBold,
                             maxLines = 1,
@@ -216,10 +268,10 @@ internal fun ProfileIdCard(
             }
             MarqueeStrip(
                 text = stringResource(R.string.onb_card_of_name, name),
-                color = if (silver) Color(0xFF2B2B30).copy(alpha = 0.75f) else Color(0xFF8A8A8A),
-                background = if (silver) Color.Black.copy(alpha = 0.18f) else Color(0xFF1B1B1B),
+                color = if (light) palette.secondary else if (silver) Color(0xFF2B2B30).copy(alpha = 0.75f) else Color(0xFF8A8A8A),
+                background = if (light) palette.stageLine else if (silver) Color.Black.copy(alpha = 0.18f) else Color(0xFF1B1B1B),
                 modifier = Modifier
-                    .width(unit * 40f)
+                    .width(unit * if (light) 24f else 40f)
                     .fillMaxHeight(),
                 fontSizeSp = unit.value * 17f,
                 running = marqueeRunning,
@@ -301,7 +353,14 @@ internal fun MarqueeStrip(
 }
 
 /** brushed silver with a soft diagonal highlight at sheen, 0..1 across the card */
-private fun Modifier.silverSurface(sheen: () -> Float): Modifier = drawWithCache {
+internal fun profileCoverVeil(lightBlend: Float): Brush = Brush.horizontalGradient(
+    listOf(
+        lerp(Color.Black.copy(alpha = 0.55f), Color.White.copy(alpha = 0.78f), lightBlend),
+        lerp(Color.Black.copy(alpha = 0.15f), Color.White.copy(alpha = 0.20f), lightBlend),
+    ),
+)
+
+internal fun Modifier.silverSurface(sheen: () -> Float): Modifier = drawWithCache {
     val base = Brush.linearGradient(
         0f to Color(0xFFBFC1C6),
         0.35f to Color(0xFFE9EAEE),

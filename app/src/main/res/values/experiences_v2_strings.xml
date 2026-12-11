@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mapv2_back">Back</string>
+    <string name="mapv2_close">Close</string>
+    <string name="mapv2_today">TODAY IN THE WORLD</string>
+    <string name="mapv2_progress">of %1$d countries</string>
+    <string name="mapv2_number_ones">The No. 1s</string>
+    <string name="mapv2_your_music">Your music · %1$d</string>
+    <string name="mapv2_checking_music">Looking for your music in the charts…</string>
+    <string name="mapv2_no_matches">Your songs are not in these charts yet. Explore the world’s No. 1s.</string>
+    <string name="mapv2_unavailable">Charts are unavailable</string>
+    <string name="mapv2_offline">Offline</string>
+    <string name="mapv2_try_later">Country charts will appear when a connection is available.</string>
+    <string name="mapv2_saved">Showing saved charts. They’ll update when available again.</string>
+    <string name="mapv2_retry">Retry</string>
+    <string name="mapv2_country_rank">%1$s · No. %2$d</string>
+    <string name="mapv2_country_empty">There is no chart available for this country yet.</string>
+    <string name="mapv2_youtube_music">YouTube Music</string>
+    <string name="mapv2_country_top">TOP %1$d · TODAY</string>
+    <string name="mapv2_preparing">Getting songs…</string>
+    <string name="mapv2_play_all">Play all</string>
+    <string name="mapv2_unplayable">Some songs could not be found for playback.</string>
+    <string name="mapv2_artist_streams">%1$s · %2$s streams on latest day</string>
+    <string name="expv2_duration">%1$d h %2$d min</string>
+    <string name="expv2_top_song">No. 1 in %1$s: %2$s</string>
+    <string name="expv2_one_year">1 year ago</string>
+    <string name="expv2_no_past">What you listened to a year ago will appear here.</string>
+    <string name="expv2_no_week">Listen a little to see your week here.</string>
+    <string name="expv2_no_book">Start a book and return here to keep listening.</string>
+    <string name="expv2_resume">CONTINUE LISTENING</string>
+    <string name="expv2_today_experience">TODAY · %1$s</string>
+    <string name="expv2_world_headline">What’s playing\nin %1$d countries</string>
+</resources>

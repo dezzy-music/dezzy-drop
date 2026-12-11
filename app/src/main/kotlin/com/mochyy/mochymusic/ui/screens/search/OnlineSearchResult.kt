@@ -2,6 +2,8 @@
 
 package com.mochyy.mochymusic.ui.screens.search
 
+import com.mochyy.mochymusic.social.SocialFeatures
+
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -65,6 +67,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import android.os.Build
 import androidx.navigation.NavController
 import coil3.compose.AsyncImage
@@ -109,16 +112,25 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import com.mochyy.mochymusic.ui.component.navigateToTab
 import com.mochyy.mochymusic.ui.component.RemoteFocus
+import com.mochyy.mochymusic.ui.screens.social.playSong
+
+private data class SearchCategory(
+    val titleRes: Int,
+    val ytFilter: YouTube.SearchFilter? = null,
+    val socialKey: String? = null,
+)
 
 private val SearchCategories = listOf(
-    R.string.search_category_all to null,
-    R.string.search_category_music to FILTER_SONG,
-    R.string.search_category_artist to FILTER_ARTIST,
-    R.string.search_category_video to FILTER_VIDEO,
-    R.string.search_category_album to FILTER_ALBUM,
-    R.string.search_category_playlist to FILTER_COMMUNITY_PLAYLIST,
-    R.string.search_category_featured to FILTER_FEATURED_PLAYLIST,
-)
+    SearchCategory(R.string.search_category_all, null, null),
+    SearchCategory(R.string.search_category_music, FILTER_SONG, null),
+    SearchCategory(R.string.search_category_artist, FILTER_ARTIST, null),
+    SearchCategory(R.string.search_category_video, FILTER_VIDEO, null),
+    SearchCategory(R.string.search_category_album, FILTER_ALBUM, null),
+    SearchCategory(R.string.search_category_playlist, FILTER_COMMUNITY_PLAYLIST, null),
+    SearchCategory(R.string.search_category_featured, FILTER_FEATURED_PLAYLIST, null),
+    SearchCategory(R.string.search_category_people, null, "people"),
+    SearchCategory(R.string.search_category_posts, null, "posts"),
+).filter { SocialFeatures.Enabled || it.socialKey == null }
 
 @Composable
 fun OnlineSearchResult(
@@ -153,11 +165,17 @@ fun OnlineSearchResult(
     val collapse = rememberCollapseProgress(listState)
     val progressProvider = remember(collapse) { { collapse.value } }
 
-    val selectedIndex = remember(searchFilter) {
-        SearchCategories.indexOfFirst { it.second?.value == searchFilter?.value }.coerceAtLeast(0)
+    var savedSocialCategory by androidx.compose.runtime.saveable.rememberSaveable { androidx.compose.runtime.mutableStateOf<String?>(null) }
+    val socialCategory = savedSocialCategory.takeIf { SocialFeatures.Enabled }
+    val selectedIndex = remember(searchFilter, socialCategory) {
+        if (socialCategory != null) {
+            SearchCategories.indexOfFirst { it.socialKey == socialCategory }.coerceAtLeast(0)
+        } else {
+            SearchCategories.indexOfFirst { it.socialKey == null && it.ytFilter?.value == searchFilter?.value }.coerceAtLeast(0)
+        }
     }
 
-    LaunchedEffect(searchFilter) { listState.scrollToItem(0) }
+    LaunchedEffect(searchFilter, socialCategory) { listState.scrollToItem(0) }
 
     LaunchedEffect(listState, itemsPage) {
         snapshotFlow {
@@ -255,7 +273,99 @@ fun OnlineSearchResult(
                     bottom = bottomInset + 24.dp,
                 ),
             ) {
-                if (searchFilter == null) {
+                if (socialCategory == "people") {
+                    items(items = viewModel.socialPeople, key = { "sp_${it.pubkey}" }) { person ->
+                        val followFlow = remember(person.pubkey) { viewModel.socialRepository.observeFollowState(person.pubkey) }
+                        val followState by followFlow.collectAsStateWithLifecycle(
+                            initialValue = viewModel.socialRepository.followState(person.pubkey),
+                        )
+                        SocialPersonRow(
+                            user = person,
+                            followState = followState,
+                            onOpen = { navController.navigate("social/user/${person.pubkey}") },
+                            onFollow = {
+                                if (followState != com.mochyy.mochymusic.social.FollowState.NONE) {
+                                    navController.navigate("social/user/${person.pubkey}")
+                                } else if (viewModel.socialRepository.me.value == null) {
+                                    navController.navigate(com.mochyy.mochymusic.ui.screens.social.SocialRoutes.Welcome)
+                                } else {
+                                    coroutineScope.launch { viewModel.socialRepository.add(person.pubkey) }
+                                }
+                            },
+                        )
+                    }
+                } else if (socialCategory == "posts") {
+                    items(items = viewModel.socialPosts, key = { "post_${it.id}" }) { post ->
+                        val author = viewModel.socialRepository.profiles.value[post.author]
+                        val initialItem = remember(post) {
+                            com.mochyy.mochymusic.social.FeedItem(post = post, likes = 0, comments = 0, liked = false)
+                        }
+                        val postFlow = remember(post.id) { viewModel.socialFeed.observePost(post.id) }
+                        val observed by postFlow.collectAsStateWithLifecycle(initialValue = initialItem)
+                        val feedItem = observed ?: initialItem
+                        Box(Modifier.padding(horizontal = 16.dp, vertical = 6.dp)) {
+                            com.mochyy.mochymusic.ui.screens.social.PostCard(
+                                item = feedItem,
+                                user = author,
+                                onOpen = { navController.navigate(com.mochyy.mochymusic.ui.screens.social.SocialRoutes.post(post.id)) },
+                                onLike = { coroutineScope.launch { viewModel.socialFeed.setLiked(post, !feedItem.liked) } },
+                                onComment = { navController.navigate(com.mochyy.mochymusic.ui.screens.social.SocialRoutes.post(post.id)) },
+                                onShare = { com.mochyy.mochymusic.ui.screens.social.sharePost(recentContext, feedItem) },
+                                onPlay = { song -> coroutineScope.playSong(song, playerConnection) },
+                                onMenu = { navController.navigate(com.mochyy.mochymusic.ui.screens.social.SocialRoutes.post(post.id)) },
+                            )
+                        }
+                    }
+                } else if (searchFilter == null) {
+                    if (SocialFeatures.Enabled && viewModel.socialPeople.isNotEmpty()) {
+                        item(key = "social_people_header") {
+                            Text(
+                                text = stringResource(R.string.search_category_people),
+                                style = MaterialTheme.typography.titleMedium,
+                                fontWeight = FontWeight.Bold,
+                                modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+                            )
+                        }
+                        item(key = "social_people_row") {
+                            androidx.compose.foundation.lazy.LazyRow(
+                                contentPadding = PaddingValues(horizontal = 16.dp),
+                                horizontalArrangement = Arrangement.spacedBy(14.dp),
+                            ) {
+                                items(viewModel.socialPeople.take(8).size, key = { "spr_${viewModel.socialPeople[it].pubkey}" }) { idx ->
+                                    val person = viewModel.socialPeople[idx]
+                                    Column(
+                                        horizontalAlignment = Alignment.CenterHorizontally,
+                                        modifier = Modifier
+                                            .width(72.dp)
+                                            .clickable { navController.navigate("social/user/${person.pubkey}") },
+                                    ) {
+                                        com.mochyy.mochymusic.ui.screens.social.SocialAvatar(
+                                            pubkey = person.pubkey,
+                                            name = person.name.ifBlank { person.pubkey.take(6) },
+                                            picture = person.picture,
+                                            size = 56.dp,
+                                        )
+                                        Spacer(Modifier.height(4.dp))
+                                        Text(
+                                            text = person.name.ifBlank { person.pubkey.take(6) },
+                                            fontSize = 12.sp,
+                                            maxLines = 1,
+                                            overflow = TextOverflow.Ellipsis,
+                                        )
+                                        person.handle?.let {
+                                            Text(
+                                                text = it,
+                                                fontSize = 10.sp,
+                                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                                maxLines = 1,
+                                                overflow = TextOverflow.Ellipsis,
+                                            )
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
 
                     val page = summary
                     if (page == null) {
@@ -314,6 +424,103 @@ fun OnlineSearchResult(
                                 }
                                 item(key = "summary_gap_$index") {
                                     Spacer(modifier = Modifier.height(18.dp))
+                                }
+                            }
+                        }
+
+                        if (viewModel.videoResults.isNotEmpty()) {
+                            item(key = "videos_section_header") {
+                                SearchSectionHeader(
+                                    title = stringResource(R.string.videos_tab),
+                                    ruleAbove = !renderedSection,
+                                )
+                            }
+                            items(
+                                items = viewModel.videoResults,
+                                key = { "video_res_${it.id}" },
+                                contentType = { "videoResultRow" },
+                            ) { video ->
+                                VideoSearchResultRow(
+                                    video = video,
+                                    onClick = {
+                                        com.mochyy.mochymusic.ui.screens.video.VideoLaunchBridge.requestPlay(video.id)
+                                        navController.navigate(com.mochyy.mochymusic.ui.screens.Screens.Videos.route)
+                                    },
+                                )
+                            }
+                            item(key = "videos_see_more") {
+                                Row(
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .clickable {
+                                            com.mochyy.mochymusic.ui.screens.video.VideoLaunchBridge.requestSearch(viewModel.query)
+                                            navController.navigate(com.mochyy.mochymusic.ui.screens.Screens.Videos.route)
+                                        }
+                                        .padding(horizontal = SearchHorizontalPadding, vertical = 10.dp),
+                                    verticalAlignment = Alignment.CenterVertically,
+                                ) {
+                                    Text(
+                                        text = stringResource(R.string.search_see_more_in_videos),
+                                        style = MaterialTheme.typography.bodyMedium,
+                                        fontWeight = FontWeight.SemiBold,
+                                        color = SearchColors.Primary,
+                                    )
+                                }
+                            }
+                            item(key = "videos_section_gap") {
+                                Spacer(modifier = Modifier.height(18.dp))
+                            }
+                        }
+                    }
+                    if (SocialFeatures.Enabled && viewModel.socialPosts.isNotEmpty()) {
+                        item(key = "social_posts_header") {
+                            Text(
+                                text = stringResource(R.string.search_category_posts),
+                                style = MaterialTheme.typography.titleMedium,
+                                fontWeight = FontWeight.Bold,
+                                modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+                            )
+                        }
+                        items(items = viewModel.socialPosts.take(3), key = { "all_post_${it.id}" }) { post ->
+                            val author = viewModel.socialRepository.profiles.value[post.author]
+                            Row(
+                                verticalAlignment = Alignment.CenterVertically,
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .clickable { navController.navigate(com.mochyy.mochymusic.ui.screens.social.SocialRoutes.post(post.id)) }
+                                    .padding(horizontal = 16.dp, vertical = 8.dp),
+                            ) {
+                                com.mochyy.mochymusic.ui.screens.social.SocialAvatar(
+                                    pubkey = post.author,
+                                    name = author?.name ?: post.author.take(6),
+                                    picture = author?.picture,
+                                    size = 40.dp,
+                                )
+                                Spacer(Modifier.width(12.dp))
+                                Column(Modifier.weight(1f)) {
+                                    Text(
+                                        text = author?.name ?: post.author.take(8),
+                                        fontWeight = FontWeight.SemiBold,
+                                        fontSize = 14.sp,
+                                        maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis,
+                                    )
+                                    Text(
+                                        text = post.text,
+                                        fontSize = 13.sp,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                        maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis,
+                                    )
+                                }
+                                post.song?.thumbnail?.let { thumb ->
+                                    Spacer(Modifier.width(10.dp))
+                                    coil3.compose.AsyncImage(
+                                        model = thumb,
+                                        contentDescription = null,
+                                        contentScale = androidx.compose.ui.layout.ContentScale.Crop,
+                                        modifier = Modifier.size(44.dp).clip(RoundedCornerShape(8.dp)),
+                                    )
                                 }
                             }
                         }
@@ -376,9 +583,13 @@ fun OnlineSearchResult(
                     .padding(top = statusTop + SearchTopClearance - 4.dp, bottom = 14.dp),
             ) {
                 SearchCategoryRow(
-                    categories = SearchCategories.map { stringResource(it.first) },
+                    categories = SearchCategories.map { stringResource(it.titleRes) },
                     selectedIndex = selectedIndex,
-                    onSelect = { index -> viewModel.filter.value = SearchCategories[index].second },
+                    onSelect = { index ->
+                        val cat = SearchCategories[index]
+                        savedSocialCategory = cat.socialKey
+                        if (cat.socialKey == null) viewModel.filter.value = cat.ytFilter
+                    },
                 )
             }
         } else SearchGlassTopBar(
@@ -391,9 +602,13 @@ fun OnlineSearchResult(
             },
             below = {
                 SearchCategoryRow(
-                    categories = SearchCategories.map { stringResource(it.first) },
+                    categories = SearchCategories.map { stringResource(it.titleRes) },
                     selectedIndex = selectedIndex,
-                    onSelect = { index -> viewModel.filter.value = SearchCategories[index].second },
+                    onSelect = { index ->
+                        val cat = SearchCategories[index]
+                        savedSocialCategory = cat.socialKey
+                        if (cat.socialKey == null) viewModel.filter.value = cat.ytFilter
+                    },
                 )
             },
         ) {
@@ -739,4 +954,109 @@ private fun formatDuration(seconds: Int): String {
     val minutes = seconds / 60
     val remainder = seconds % 60
     return "$minutes:${remainder.toString().padStart(2, '0')}"
+}
+
+@Composable
+private fun VideoSearchResultRow(
+    video: com.mochyy.mochymusic.video.data.model.Video,
+    onClick: () -> Unit,
+) {
+    val subtitle = listOfNotNull(
+        video.channelName.takeIf { it.isNotBlank() },
+        video.duration.takeIf { it > 0 }?.let { formatDuration(it) },
+    ).joinToString("  •  ")
+
+    Column(modifier = Modifier.fillMaxWidth()) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .clickable(onClick = onClick)
+                .padding(horizontal = SearchHorizontalPadding, vertical = 8.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            SearchArtwork(
+                url = video.thumbnailUrl,
+                size = 46.dp,
+                circle = false,
+                corner = 6.dp,
+            )
+            Spacer(modifier = Modifier.width(12.dp))
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    text = video.title,
+                    style = MaterialTheme.typography.bodyMedium,
+                    fontWeight = FontWeight.Medium,
+                    color = SearchColors.Primary,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+                if (subtitle.isNotBlank()) {
+                    Spacer(modifier = Modifier.height(2.dp))
+                    Text(
+                        text = subtitle,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = SearchColors.Secondary,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
+            }
+        }
+        SearchRule(horizontalPadding = SearchHorizontalPadding)
+    }
+}
+
+@Composable
+private fun SocialPersonRow(
+    user: com.mochyy.mochymusic.social.SocialUser,
+    followState: com.mochyy.mochymusic.social.FollowState,
+    onOpen: () -> Unit,
+    onFollow: () -> Unit,
+) {
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable(onClick = onOpen)
+            .padding(horizontal = 16.dp, vertical = 10.dp),
+    ) {
+        com.mochyy.mochymusic.ui.screens.social.SocialAvatar(
+            pubkey = user.pubkey,
+            name = user.name.ifBlank { user.pubkey.take(6) },
+            picture = user.picture,
+            size = 46.dp,
+        )
+        Spacer(Modifier.width(12.dp))
+        Column(Modifier.weight(1f)) {
+            Text(
+                text = user.name.ifBlank { user.pubkey.take(8) },
+                fontWeight = FontWeight.SemiBold,
+                fontSize = 15.sp,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+            user.handle?.let {
+                Text(
+                    text = it,
+                    fontSize = 13.sp,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
+        }
+        Spacer(Modifier.width(8.dp))
+        val labelRes = when (followState) {
+            com.mochyy.mochymusic.social.FollowState.NONE -> R.string.social_add
+            com.mochyy.mochymusic.social.FollowState.REQUESTED -> R.string.social_request_sent
+            com.mochyy.mochymusic.social.FollowState.FOLLOWING -> R.string.social_following
+            com.mochyy.mochymusic.social.FollowState.FRIENDS -> R.string.social_friends
+        }
+        androidx.compose.material3.OutlinedButton(
+            onClick = onFollow,
+            contentPadding = PaddingValues(horizontal = 14.dp, vertical = 4.dp),
+        ) {
+            Text(stringResource(labelRes), fontSize = 12.sp)
+        }
+    }
 }

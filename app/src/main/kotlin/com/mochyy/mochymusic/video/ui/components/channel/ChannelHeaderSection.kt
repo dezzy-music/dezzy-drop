@@ -12,10 +12,13 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -40,9 +43,12 @@ import androidx.compose.ui.unit.dp
 import com.mochyy.mochymusic.R
 import com.mochyy.mochymusic.video.data.contentfilter.aislist.AiVerdict
 import com.mochyy.mochymusic.video.innertube.pages.channel.ChannelHeader
+import com.mochyy.mochymusic.video.ui.components.layout.navigation.LocalMediaNavigator
 import com.mochyy.mochymusic.video.ui.components.shared.ChannelAvatarImage
 import com.mochyy.mochymusic.video.ui.components.shared.FlowNoteCard
 import com.mochyy.mochymusic.video.ui.components.shared.FlowNoticeBanner
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import com.mochyy.mochymusic.video.ui.components.shared.FlowSubscribeButton
 import com.mochyy.mochymusic.video.ui.components.shared.FullSizeImageDialog
 import com.mochyy.mochymusic.video.ui.theme.extendedColors
@@ -107,6 +113,32 @@ internal fun ChannelHeaderSection(
             )
 
             Spacer(modifier = Modifier.weight(1f))
+
+            val mediaNavigator = LocalMediaNavigator.current
+            var isMusicArtist by remember(header.id) { mutableStateOf(false) }
+            LaunchedEffect(header.id) {
+                isMusicArtist =
+                    header.id.startsWith("UC") &&
+                        withContext(Dispatchers.IO) {
+                            com.music.innertube.YouTube
+                                .artist(header.id)
+                                .getOrNull()
+                                ?.let { page -> page.sections.isNotEmpty() && !page.artist.title.isNullOrBlank() } == true
+                        }
+            }
+
+            if (isMusicArtist && mediaNavigator != null) {
+                FilledTonalButton(
+                    onClick = { mediaNavigator.openArtist(header.id) },
+                ) {
+                    Text(
+                        text = stringResource(R.string.channel_open_in_music),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
+                Spacer(modifier = Modifier.width(8.dp))
+            }
 
             FlowSubscribeButton(
                 isSubscribed = isSubscribed,

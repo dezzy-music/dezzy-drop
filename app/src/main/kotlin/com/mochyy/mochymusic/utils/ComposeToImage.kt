@@ -258,7 +258,7 @@ object ComposeToImage {
             canvas.drawBitmap(it, null, logoRect, logoPaint)
         }
 
-        val appName = context.getString(R.string.app_name)
+        val appName = context.getString(R.string.dezzy_app_label)
         val appNamePaint = TextPaint().apply {
             color = secondaryTxtColor
             textSize = 14f * scale

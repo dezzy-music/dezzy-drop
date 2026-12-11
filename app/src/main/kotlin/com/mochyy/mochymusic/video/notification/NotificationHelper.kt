@@ -255,7 +255,7 @@ object NotificationHelper {
         val builder =
             NotificationCompat
                 .Builder(context, CHANNEL_IMPORTS)
-                .setSmallIcon(R.drawable.vid_ic_notification_logo)
+                .setSmallIcon(com.mochyy.mochymusic.utils.AppIcons.smallIconRes(context))
                 .setContentTitle(context.getString(R.string.vid_notification_importing, label))
                 .setContentText(contentText)
                 .apply {
@@ -284,7 +284,7 @@ object NotificationHelper {
         val builder =
             NotificationCompat
                 .Builder(context, CHANNEL_IMPORTS)
-                .setSmallIcon(R.drawable.vid_ic_notification_logo)
+                .setSmallIcon(com.mochyy.mochymusic.utils.AppIcons.smallIconRes(context))
                 .setContentTitle(context.getString(R.string.vid_notification_import_complete))
                 .setContentText(message ?: context.getString(R.string.vid_notification_imported, count, label.lowercase()))
                 .setAutoCancel(true)
@@ -337,7 +337,7 @@ object NotificationHelper {
         val builder =
             NotificationCompat
                 .Builder(context, CHANNEL_DOWNLOADS)
-                .setSmallIcon(R.drawable.vid_ic_notification_logo)
+                .setSmallIcon(com.mochyy.mochymusic.utils.AppIcons.smallIconRes(context))
                 .setContentTitle(context.getString(R.string.vid_notification_downloading, videoTitle))
                 .setContentText(contentText)
                 .setProgress(100, progress, false)
@@ -387,7 +387,7 @@ object NotificationHelper {
         val builder =
             NotificationCompat
                 .Builder(context, CHANNEL_DOWNLOADS)
-                .setSmallIcon(R.drawable.vid_ic_notification_logo)
+                .setSmallIcon(com.mochyy.mochymusic.utils.AppIcons.smallIconRes(context))
                 .setContentTitle(context.getString(R.string.vid_notification_download_complete))
                 .setContentText(videoTitle)
                 .setContentIntent(openPendingIntent)
@@ -438,7 +438,7 @@ object NotificationHelper {
         val notification =
             NotificationCompat
                 .Builder(context, CHANNEL_DOWNLOADS)
-                .setSmallIcon(R.drawable.vid_ic_notification_logo)
+                .setSmallIcon(com.mochyy.mochymusic.utils.AppIcons.smallIconRes(context))
                 .setContentTitle(context.getString(R.string.vid_notification_download_failed))
                 .setContentText(videoTitle)
                 .setStyle(
@@ -481,7 +481,7 @@ object NotificationHelper {
         val notification =
             NotificationCompat
                 .Builder(context, CHANNEL_GENERAL)
-                .setSmallIcon(R.drawable.vid_ic_notification_logo)
+                .setSmallIcon(com.mochyy.mochymusic.utils.AppIcons.smallIconRes(context))
                 .setContentTitle(context.getString(R.string.vid_linked_join_notification_title))
                 .setContentText(text)
                 .setStyle(NotificationCompat.BigTextStyle().bigText(text))
@@ -521,7 +521,7 @@ object NotificationHelper {
         val notification =
             NotificationCompat
                 .Builder(context, CHANNEL_GENERAL)
-                .setSmallIcon(R.drawable.vid_ic_notification_logo)
+                .setSmallIcon(com.mochyy.mochymusic.utils.AppIcons.smallIconRes(context))
                 .setContentTitle(title)
                 .setContentText(message)
                 .setContentIntent(pendingIntent)
@@ -562,7 +562,7 @@ object NotificationHelper {
         val notification =
             NotificationCompat
                 .Builder(context, CHANNEL_GENERAL)
-                .setSmallIcon(R.drawable.vid_ic_notification_logo)
+                .setSmallIcon(com.mochyy.mochymusic.utils.AppIcons.smallIconRes(context))
                 .setContentTitle(context.getString(R.string.vid_notification_watch_later_reminder))
                 .setContentText(videoTitle)
                 .setContentIntent(watchPendingIntent)
@@ -658,7 +658,7 @@ object NotificationHelper {
         val builder =
             NotificationCompat
                 .Builder(context, CHANNEL_REMINDERS)
-                .setSmallIcon(R.drawable.vid_ic_notification_logo)
+                .setSmallIcon(com.mochyy.mochymusic.utils.AppIcons.smallIconRes(context))
                 .setContentTitle(context.getString(R.string.vid_notification_video_live))
                 .setContentText(liveText)
                 .setStyle(NotificationCompat.BigTextStyle().bigText(liveText))

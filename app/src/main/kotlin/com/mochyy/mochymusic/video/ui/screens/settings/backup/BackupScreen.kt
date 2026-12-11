@@ -4,14 +4,22 @@ package com.mochyy.mochymusic.video.ui.screens.settings.backup
 import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.FileDownload
 import androidx.compose.material.icons.outlined.FileUpload
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.Schedule
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Checkbox
 import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.ui.Alignment
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -56,6 +64,7 @@ internal fun BackupScreen(
     onBack: (() -> Unit)?,
     highlight: String?,
     tab: String?,
+    onOpenCloudBackup: () -> Unit = {},
     viewModel: BackupViewModel = hiltViewModel(),
 ) {
     val operation by viewModel.operation.collectAsStateWithLifecycle()
@@ -64,7 +73,25 @@ internal fun BackupScreen(
     val severalProfiles by viewModel.severalProfiles.collectAsStateWithLifecycle()
     val folder by viewModel.folder.collectAsStateWithLifecycle()
     val lastRun by viewModel.lastRun.collectAsStateWithLifecycle()
-    var selectedTab by rememberSaveable { mutableStateOf(tab ?: SettingsTabs.BACKUP_EXPORT) }
+    val accountImportBusy by viewModel.accountImportBusy.collectAsStateWithLifecycle()
+    val accountImportResult by viewModel.accountImportResult.collectAsStateWithLifecycle()
+    var showAccountImportDialog by remember { mutableStateOf(false) }
+    var accountSignedIn by remember { mutableStateOf(true) }
+    var importSubs by rememberSaveable { mutableStateOf(true) }
+    var importPlaylists by rememberSaveable { mutableStateOf(true) }
+    var importLikes by rememberSaveable { mutableStateOf(true) }
+    var importWatchLater by rememberSaveable { mutableStateOf(true) }
+    var importHistory by rememberSaveable { mutableStateOf(false) }
+    var selectedTab by rememberSaveable {
+        mutableStateOf(
+            if (tab == SettingsTabs.BACKUP_AUTO) SettingsTabs.BACKUP_EXPORT else (tab ?: SettingsTabs.BACKUP_EXPORT),
+        )
+    }
+    LaunchedEffect(tab) {
+        if (tab == SettingsTabs.BACKUP_AUTO) {
+            onOpenCloudBackup()
+        }
+    }
     var pendingExport by rememberSaveable { mutableStateOf<ExportKind?>(null) }
     var pendingImport by rememberSaveable { mutableStateOf<ImportKind?>(null) }
     val snackbarHostState = remember { SnackbarHostState() }
@@ -92,6 +119,92 @@ internal fun BackupScreen(
         viewModel.dismiss()
         // Dismissing changes this effect's key, which would cancel a snackbar shown from here.
         scope.launch { snackbarHostState.showSnackbar(message) }
+    }
+
+    LaunchedEffect(accountImportResult) {
+        val res = accountImportResult ?: return@LaunchedEffect
+        viewModel.consumeAccountImportResult()
+        val msg =
+            if (res.notSignedIn) {
+                ""
+            } else {
+                val summary =
+                    buildString {
+                        append("subs=${res.subscriptionsAdded}, ")
+                        append("playlists=${res.playlistsSynced}, ")
+                        append("likes=${res.likesAdded}, ")
+                        append("watchLater=${res.watchLaterAdded}, ")
+                        append("history=${res.historyAdded}")
+                        if (res.failedSections.isNotEmpty()) {
+                            append(" (failed: ${res.failedSections.joinToString()})")
+                        }
+                    }
+                summary
+            }
+        if (msg.isNotEmpty()) {
+            scope.launch { snackbarHostState.showSnackbar(msg) }
+        }
+    }
+
+    if (showAccountImportDialog) {
+        AlertDialog(
+            onDismissRequest = { if (!accountImportBusy) showAccountImportDialog = false },
+            title = { Text(stringResource(R.string.vid_import_youtube_account_title)) },
+            text = {
+                if (!accountSignedIn) {
+                    Text(stringResource(R.string.vid_import_youtube_account_not_signed_in))
+                } else {
+                    Column {
+                        val rows =
+                            listOf(
+                                Triple(R.string.vid_import_youtube_account_subscriptions, importSubs) { v: Boolean -> importSubs = v },
+                                Triple(R.string.vid_import_youtube_account_playlists, importPlaylists) { v: Boolean -> importPlaylists = v },
+                                Triple(R.string.vid_import_youtube_account_likes, importLikes) { v: Boolean -> importLikes = v },
+                                Triple(R.string.vid_import_youtube_account_watch_later, importWatchLater) { v: Boolean -> importWatchLater = v },
+                                Triple(R.string.vid_import_youtube_account_history, importHistory) { v: Boolean -> importHistory = v },
+                            )
+                        rows.forEach { (labelRes, checked, onChange) ->
+                            Row(
+                                modifier = Modifier.fillMaxWidth().clickable(enabled = !accountImportBusy) { onChange(!checked) },
+                                verticalAlignment = Alignment.CenterVertically,
+                            ) {
+                                Checkbox(checked = checked, onCheckedChange = { if (!accountImportBusy) onChange(it) })
+                                Text(stringResource(labelRes))
+                            }
+                        }
+                    }
+                }
+            },
+            confirmButton = {
+                if (accountSignedIn) {
+                    TextButton(
+                        enabled = !accountImportBusy && (importSubs || importPlaylists || importLikes || importWatchLater || importHistory),
+                        onClick = {
+                            viewModel.importFromYouTubeAccount(
+                                com.mochyy.mochymusic.video.data.backup.AccountImportSelection(
+                                    subscriptions = importSubs,
+                                    playlists = importPlaylists,
+                                    likes = importLikes,
+                                    watchLater = importWatchLater,
+                                    history = importHistory,
+                                ),
+                            )
+                            showAccountImportDialog = false
+                        },
+                    ) {
+                        Text(stringResource(R.string.vid_import_youtube_account_action))
+                    }
+                }
+            },
+            dismissButton = {
+                TextButton(
+                    enabled = !accountImportBusy,
+                    onClick = { showAccountImportDialog = false },
+                ) {
+                    Text(stringResource(android.R.string.cancel))
+                }
+            },
+        )
     }
 
     val onExported: (Uri?) -> Unit = { uri ->
@@ -170,7 +283,13 @@ internal fun BackupScreen(
                             ),
                         ),
                     selected = selectedTab,
-                    onSelected = { selectedTab = it },
+                    onSelected = { pickedTab ->
+                        if (pickedTab == SettingsTabs.BACKUP_AUTO) {
+                            onOpenCloudBackup()
+                        } else {
+                            selectedTab = pickedTab
+                        }
+                    },
                     modifier = Modifier.padding(bottom = HeaderSpacing),
                 )
                 (operation as? BackupOperation.Running)?.let { running ->
@@ -191,10 +310,18 @@ internal fun BackupScreen(
             }
 
             selectedTab == SettingsTabs.BACKUP_IMPORT -> {
-                importPage { kind ->
-                    pendingImport = kind
-                    if (kind.takesSeveralFiles) multiImportPicker.launch(kind.mimeTypes) else importPicker.launch(kind.mimeTypes)
-                }
+                importPage(
+                    onImport = { kind ->
+                        pendingImport = kind
+                        if (kind.takesSeveralFiles) multiImportPicker.launch(kind.mimeTypes) else importPicker.launch(kind.mimeTypes)
+                    },
+                    onImportFromYouTubeAccount = {
+                        scope.launch {
+                            accountSignedIn = viewModel.isYouTubeSignedIn()
+                            showAccountImportDialog = true
+                        }
+                    },
+                )
             }
 
             selectedTab == SettingsTabs.BACKUP_AUTO -> {

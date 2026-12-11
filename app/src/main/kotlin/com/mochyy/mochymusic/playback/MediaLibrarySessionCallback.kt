@@ -762,7 +762,7 @@ constructor(
         .setMediaMetadata(
             MediaMetadata
                 .Builder()
-                .setTitle(context.getString(R.string.app_name))
+                .setTitle(context.getString(R.string.dezzy_app_label))
                 .setIsPlayable(false)
                 .setIsBrowsable(true)
                 .setMediaType(MediaMetadata.MEDIA_TYPE_FOLDER_MIXED)

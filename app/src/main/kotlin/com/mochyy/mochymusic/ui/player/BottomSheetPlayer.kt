@@ -990,8 +990,10 @@ private fun PlayerSheet(
                 }
         )
 
-        BottomSheet(
-            state = state,
+            val currentMediaMeta by playerConnection.mediaMetadata.collectAsState()
+            val activeAudiobookId = com.mochyy.mochymusic.audiobook.parseAudiobookBookId(currentMediaMeta?.id)
+            BottomSheet(
+                state = state,
 
             modifier = modifier
                 .graphicsLayer {
@@ -1019,7 +1021,10 @@ private fun PlayerSheet(
                 onHold = holdToStudio,
             ),
 
-            isExpandable = !studioEngaged,
+            isExpandable = !studioEngaged && activeAudiobookId == null,
+            onCollapsedClick = activeAudiobookId?.let { bookId ->
+                { navController.navigate("audiobook_reader/$bookId") }
+            },
             isPillTransition = true,
             expandedSwipe = swipe,
             collapsedSwipe = miniSwipe,

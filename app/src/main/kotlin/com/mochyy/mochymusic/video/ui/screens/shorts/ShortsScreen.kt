@@ -63,6 +63,7 @@ import com.mochyy.mochymusic.video.ui.components.shorts.ShortsTopBar
 import com.mochyy.mochymusic.video.ui.components.shorts.rememberShortsReelSettings
 import com.mochyy.mochymusic.video.ui.components.shorts.rememberShortsSheetInsetState
 import com.mochyy.mochymusic.video.ui.theme.PlayerScrim
+import com.mochyy.mochymusic.video.ui.theme.LocalFlowBackdrop
 import com.mochyy.mochymusic.video.ui.utils.rememberIsOnWifi
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.launch
@@ -157,7 +158,7 @@ fun ShortsScreen(
         modifier =
             modifier
                 .fillMaxSize()
-                .background(PlayerScrim),
+                .background(if (LocalFlowBackdrop.current) androidx.compose.ui.graphics.Color.Transparent else PlayerScrim),
     ) {
         val canShrinkReel = maxHeight > maxWidth
         val sheetExpandedHeight = (maxHeight * SHORTS_SHEET_HEIGHT_FRACTION).takeIf { canShrinkReel }

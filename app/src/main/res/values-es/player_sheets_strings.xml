@@ -193,7 +193,7 @@
     <string name="ps_action_speed">Velocidad de reproducción</string>
     <string name="ps_action_equalizer">Ecualizador</string>
     <string name="ps_action_output">Salida de dispositivo</string>
-    <string name="ps_action_full_video">Video completo</string>
+    <string name="ps_action_full_video">Cambiar pantalla a horizontal</string>
     <string name="ps_action_keep_awake">Mantener pantalla encendida</string>
     <string name="ps_action_translate_lyrics">Traducir letras</string>
     <string name="ps_action_download">Descargar</string>

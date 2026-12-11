@@ -65,6 +65,7 @@ import com.mochyy.mochymusic.LocalDownloadUtil
 import com.mochyy.mochymusic.LocalPlayerConnection
 import com.mochyy.mochymusic.LocalSyncUtils
 import com.mochyy.mochymusic.R
+import com.mochyy.mochymusic.ui.screens.musicmap.wherePlaysRoute
 import com.mochyy.mochymusic.constants.ListItemHeight
 import com.mochyy.mochymusic.constants.ListThumbnailSize
 import com.mochyy.mochymusic.db.entities.ArtistEntity
@@ -270,6 +271,11 @@ fun SongMenu(
                         update(s)
                     }
                     syncUtils.likeSong(s)
+                    com.mochyy.mochymusic.video.data.engagement.SharedLikeBridge.syncFromMusic(
+                        context,
+                        s,
+                        song.artists.joinToString(", ") { it.name },
+                    )
                 },
             )
         },
@@ -404,6 +410,19 @@ fun SongMenu(
                         onClick = {
                             onDismiss()
                             navController.navigate("song_dna/${song.id}")
+                        }
+                    ),
+                    Material3MenuItemData(
+                        title = { Text(text = stringResource(R.string.where_plays_menu)) },
+                        icon = {
+                            Icon(
+                                painter = painterResource(R.drawable.globe),
+                                contentDescription = null,
+                            )
+                        },
+                        onClick = {
+                            onDismiss()
+                            navController.navigate(wherePlaysRoute(song.id, song.song.title, song.artists.joinToString { it.name }, song.song.thumbnailUrl))
                         }
                     ),
                 )

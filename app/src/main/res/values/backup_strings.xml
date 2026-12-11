@@ -3,7 +3,7 @@
     <!-- integrations: the backup row and its page -->
     <string name="integration_backup_name">Backup</string>
     <string name="integration_backup_desc">Keep your library and stats safe in your own cloud</string>
-    <string name="backup_page_subtitle">Your playlists, likes, listening stats, recap, profile and settings, kept in your own cloud. Songs stay out, so backups stay small.</string>
+    <string name="backup_page_subtitle">Your playlists, likes, listening stats, recap, profile, settings, and your videos in your personal cloud.</string>
 
     <!-- where backups go -->
     <string name="backup_group_where">Back up to</string>
@@ -94,4 +94,26 @@
     <string name="cloud_problem_busy">The cloud is having a moment. Try again in a bit.</string>
     <string name="cloud_problem_denied">You said no on the sign-in page, so nothing\'s connected.</string>
     <string name="cloud_problem_expired">That sign-in link had expired. Try signing in again.</string>
+
+    <!-- what to back up & downloads mirror -->
+    <string name="backup_what_title">What to back up</string>
+    <string name="backup_what_data_title">Your data</string>
+    <string name="backup_what_data_music">Music: playlists, likes, stats, profile and settings</string>
+    <string name="backup_what_data_videos">Videos: subscriptions, likes, history, playlists and notes</string>
+    <string name="backup_what_downloads_title">Include downloads</string>
+    <string name="backup_what_downloads_sizes">Songs %1$s · Videos %2$s</string>
+    <string name="backup_what_downloads_webdav_only">Downloads are only backed up to WebDAV (your server or NAS): free Dropbox and OneDrive don\'t have enough room.</string>
+    <string name="backup_wifi_charging_title">Only on Wi-Fi and charging</string>
+    <string name="backup_wifi_charging_desc">Saves your mobile data and battery</string>
+    <string name="backup_uploading_downloads">Uploading downloads</string>
+    <string name="backup_downloading_downloads">Downloading downloads</string>
+    <string name="backup_downloads_progress">%1$d of %2$d files · keeps going even if you close the app</string>
+    <string name="backup_downloads_bytes">%1$s / %2$s</string>
+    <string name="backup_downloads_notif_channel">Cloud downloads</string>
+    <string name="backup_downloads_notif_upload">Backing up downloads</string>
+    <string name="backup_downloads_notif_download">Restoring downloads</string>
+    <string name="backup_downloads_notif_restart">Restart Dezzy to finish restoring your downloaded songs</string>
+    <string name="backup_downloads_restore_offer_title">Downloads found on WebDAV</string>
+    <string name="backup_downloads_restore_offer_desc">Bring your backed-up songs and videos back to this phone in the background.</string>
+    <string name="backup_downloads_restore_offer_btn">Restore downloads</string>
 </resources>

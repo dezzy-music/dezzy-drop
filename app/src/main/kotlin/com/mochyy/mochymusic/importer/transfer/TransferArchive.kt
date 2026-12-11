@@ -61,10 +61,27 @@ internal object TransferArchive {
     const val ManifestEntry = "manifest.json"
     const val LibraryEntry = "database/library.db"
     const val MediaEntry = "database/media.db"
+    const val VideoEntry = "database/video.db"
     const val SettingsEntry = "settings/settings.json"
     const val PrefsPrefix = "settings/prefs/"
+    const val VideoSettingsPrefix = "settings/video/"
     const val LocalSongsEntry = "local_songs.json"
     const val FilesPrefix = "files/"
+
+    val VideoDataStores = listOf(
+        "player_preferences",
+        "flow_preferences",
+        "liked_videos",
+        "subscriptions",
+        "view_history",
+        "search_history",
+        "saved_playlist_sync",
+        "device_preferences",
+        "watch_later_metadata_migration",
+        "local_media",
+        "flow_recap",
+        "flow_recap_images",
+    )
 
     // media3's own database, it holds the list of downloads and the index of the download folder
     const val MediaDatabaseName = "exoplayer_internal.db"

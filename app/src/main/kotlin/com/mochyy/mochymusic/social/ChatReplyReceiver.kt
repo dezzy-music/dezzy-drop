@@ -16,7 +16,7 @@ import kotlinx.coroutines.withTimeoutOrNull
 
 class ChatReplyReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
-        if (intent.action != ChatNotifier.ActionReply) return
+        if (!SocialFeatures.Enabled || intent.action != ChatNotifier.ActionReply) return
         val peer = intent.getStringExtra(ChatNotifier.ExtraPeer)?.takeIf { it.length == 64 } ?: return
         val text = RemoteInput.getResultsFromIntent(intent)?.getCharSequence(ChatNotifier.KeyReply)?.toString()?.trim().orEmpty()
         if (text.isEmpty()) return

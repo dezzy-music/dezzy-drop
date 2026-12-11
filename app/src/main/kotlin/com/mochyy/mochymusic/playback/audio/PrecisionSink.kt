@@ -47,7 +47,7 @@ class PrecisionSink(
     private var planes = Array(2) { FloatArray(0) }
     private var resampled = Array(2) { FloatArray(0) }
     private var out: ByteBuffer? = null
-    private var dither = 0x2545F491
+    private val dither = com.mochyy.mochymusic.eq.audio.TpdfDither()
 
     // the decoder is asked for float only when float would make it all the way to the track AND the source actually has >16-bit depth;
     // 16-bit lossless and lossy sources stay 16-bit from the decoder so vendor decoders (like samsung's) don't distort on float
@@ -236,18 +236,13 @@ class PrecisionSink(
 
     // tpdf dither: two random halves of a step added before rounding, soft-clamped first so dolby float peaks above 1.0 never crackle
     private fun ditherTo16(sample: Float): Short {
-        dither = dither xor (dither shl 13)
-        dither = dither xor (dither ushr 17)
-        dither = dither xor (dither shl 5)
-        val a = (dither and 0xFFFF) / 65536f
-        val b = ((dither ushr 16) and 0xFFFF) / 65536f
         val clamped = when {
             !sample.isFinite() -> 0f
             sample > 0.98f -> 0.98f + 0.02f * kotlin.math.tanh((sample - 0.98f) / 0.02f)
             sample < -0.98f -> -0.98f + 0.02f * kotlin.math.tanh((sample + 0.98f) / 0.02f)
             else -> sample
         }
-        val value = (clamped * 32768f + a - b).roundToInt()
+        val value = (clamped * 32768f + dither.nextLsb().toFloat()).roundToInt()
         return value.coerceIn(Short.MIN_VALUE.toInt(), Short.MAX_VALUE.toInt()).toShort()
     }
 

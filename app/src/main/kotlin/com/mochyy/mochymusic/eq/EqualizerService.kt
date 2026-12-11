@@ -3,6 +3,7 @@ package com.mochyy.mochymusic.eq
 import androidx.annotation.OptIn
 import androidx.media3.common.util.UnstableApi
 import com.mochyy.mochymusic.eq.audio.CustomEqualizerAudioProcessor
+import com.mochyy.mochymusic.eq.audio.DezzySoundMode
 import com.mochyy.mochymusic.eq.data.ParametricEQ
 import java.util.concurrent.CopyOnWriteArrayList
 import javax.inject.Inject
@@ -16,10 +17,12 @@ class EqualizerService @Inject constructor() {
     private val audioProcessors = CopyOnWriteArrayList<CustomEqualizerAudioProcessor>()
 
     @Volatile private var current: ParametricEQ? = null
+    @Volatile private var dezzySound = DezzySoundMode.Off
 
     fun addAudioProcessor(processor: CustomEqualizerAudioProcessor) {
         audioProcessors.add(processor)
         current?.let(processor::applyProfile) ?: processor.disable()
+        processor.setDezzySound(dezzySound)
     }
 
     fun removeAudioProcessor(processor: CustomEqualizerAudioProcessor) {
@@ -32,6 +35,11 @@ class EqualizerService @Inject constructor() {
         audioProcessors.forEach { processor ->
             if (eq != null) processor.applyProfile(eq) else processor.disable()
         }
+    }
+
+    internal fun setDezzySound(mode: DezzySoundMode) {
+        dezzySound = mode
+        audioProcessors.forEach { it.setDezzySound(mode) }
     }
 
     fun disable() = apply(null)

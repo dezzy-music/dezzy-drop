@@ -65,4 +65,18 @@
     <string name="profile_your_playlists">Your playlists</string>
     <string name="profile_top_artists">Top artists</string>
     <string name="profile_top_artists_empty">The artists you play the most will show up here.</string>
+    <string name="profile_view_full">View full profile</string>
+    <string name="profile_stats_summary">%1$d posts · %2$d followers</string>
+    <string name="profile_create_social">Create your social profile</string>
+    <string name="profile_edit_photo_and_cover">photo and cover</string>
+    <string name="profile_edit_cover_label">Cover</string>
+    <string name="profile_edit_privacy_label">privacy</string>
+    <string name="profile_edit_private_title">Private account</string>
+    <string name="profile_edit_private_subtitle">Only people who follow you see your music and posts</string>
+    <string name="profile_edit_create_social_hint">Create your social profile to use a cover</string>
+    <string name="profile_private_pill">Private</string>
+    <string name="profile_posts_tab">Posts</string>
+    <string name="profile_followers_tab">Followers</string>
+    <string name="profile_following_tab">Following</string>
+    <string name="profile_posts_empty">You haven\'t posted anything yet</string>
 </resources>

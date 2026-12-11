@@ -431,6 +431,11 @@ fun SelectionSongMenu(
                                             val s = song.song.toggleLike()
                                             update(s)
                                             syncUtils.likeSong(s)
+                                            com.mochyy.mochymusic.video.data.engagement.SharedLikeBridge.syncFromMusic(
+                                                context,
+                                                s,
+                                                song.artists.joinToString(", ") { it.name },
+                                            )
                                         }
                                     }
                                 }

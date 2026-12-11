@@ -209,6 +209,8 @@ internal val SettingsIndex = listOf(
     SettingsEntry("Audio Lab", "Audio Lab", "audio_lab", "sound effects equalizer fx quality"),
     SettingsEntry("DJ", "DJ", "dj_settings", "dj radio voice gemini key elevenlabs openai host talk assistant", R.string.dj_title, R.string.dj_title),
     SettingsEntry("Transition", "Audio Lab", "crossmix_settings", "crossfade crossmix automix transition gapless blend"),
+    SettingsEntry("Cover transition", "Audio Lab", "crossmix_settings", "portada cover automix crossmix transition blend", R.string.xmix_art_transition),
+    SettingsEntry("Cover transition in mini player", "Audio Lab", "crossmix_settings", "portada cover automix crossmix transition mini player", R.string.xmix_mini_art_transition),
     SettingsEntry("Blend skips", "Audio Lab", "crossmix_settings", "skip next previous back crossfade seamless preload transition fade blend"),
     SettingsEntry("Equalizer", "Audio Lab", "equalizer", "eq bass treble band parametric graph autoeq headphones correction preset"),
     SettingsEntry("AutoEQ", "Audio Lab", "equalizer", "headphones earbuds correction harman database model"),

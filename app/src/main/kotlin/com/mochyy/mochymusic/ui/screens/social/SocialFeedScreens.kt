@@ -10,6 +10,7 @@ package com.mochyy.mochymusic.ui.screens.social
 
 import androidx.annotation.StringRes
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -24,6 +25,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
@@ -67,7 +69,9 @@ import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
@@ -119,6 +123,12 @@ class SocialFeedViewModel @Inject constructor(
     val endReached: StateFlow<Boolean> = feed.endReached
     val offline: StateFlow<Boolean> = repository.offline
     val unseen: StateFlow<Boolean> = feed.hasUnseen
+    val statuses = feed.statuses
+    val friends = repository.friends
+
+    suspend fun likedByMe() = feed.likedByMe()
+
+    fun observePost(postId: String): Flow<FeedItem?> = feed.observePost(postId)
 
     private val _notice = MutableStateFlow<Int?>(null)
     val notice: StateFlow<Int?> = _notice.asStateFlow()
@@ -182,7 +192,11 @@ fun SocialFeedScreen(navController: NavController, viewModel: SocialFeedViewMode
         if (nearEnd && items.isNotEmpty() && !loadingMore && !endReached) viewModel.loadMore()
     }
 
-    Column(Modifier.fillMaxSize().background(SocialColors.Ink)) {
+    val palette = com.mochyy.mochymusic.ui.theme.AppThemeState.palette
+    val statuses by viewModel.statuses.collectAsStateWithLifecycle()
+    val friends by viewModel.friends.collectAsStateWithLifecycle()
+
+    Column(Modifier.fillMaxSize().background(palette.page)) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -190,7 +204,7 @@ fun SocialFeedScreen(navController: NavController, viewModel: SocialFeedViewMode
         ) {
             SocialIconButton(R.drawable.arrow_back, stringResource(R.string.social_back), { navController.popBackStack() })
             SocialHeading(stringResource(R.string.social_feed_title), Modifier.weight(1f), size = 30)
-            SocialIconButton(R.drawable.refresh, stringResource(R.string.social_feed_refresh), { viewModel.refresh() })
+            SocialIconButton(R.drawable.add, stringResource(R.string.social_compose_title), { navController.navigate(SocialRoutes.Compose) })
             Box {
                 SocialIconButton(
                     R.drawable.notification,
@@ -210,45 +224,55 @@ fun SocialFeedScreen(navController: NavController, viewModel: SocialFeedViewMode
                 modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp).semantics { liveRegion = LiveRegionMode.Polite },
             )
         }
-        LazyColumn(
-            state = listState,
+        androidx.compose.material3.pulltorefresh.PullToRefreshBox(
+            isRefreshing = refreshing,
+            onRefresh = { viewModel.refresh() },
             modifier = Modifier.weight(1f).fillMaxWidth(),
-            contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 4.dp, bottom = ltBottomInset() + 24.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            item(key = "composer") {
-                ComposerBar(
-                    me = me,
-                    user = me?.let { profiles[it] },
-                    onOpen = { navController.navigate(SocialRoutes.Compose) },
-                    onWithSong = { navController.navigate(SocialRoutes.ComposeWithSong) },
-                )
-            }
-            when {
-                items.isEmpty() && refreshing -> item(key = "loading") { FeedLoading() }
-                items.isEmpty() && offline -> item(key = "offline") { FeedMessage(R.string.social_feed_offline_title, R.string.social_feed_offline_body, R.string.social_retry, R.drawable.refresh) { viewModel.refresh() } }
-                items.isEmpty() -> item(key = "empty") {
-                    FeedMessage(R.string.social_feed_empty_title, R.string.social_feed_empty_body, R.string.social_feed_empty_action, R.drawable.group) { navController.navigate(SocialRoutes.Add) }
+            LazyColumn(
+                state = listState,
+                modifier = Modifier.fillMaxSize(),
+                contentPadding = PaddingValues(top = 4.dp, bottom = ltBottomInset() + 24.dp),
+                verticalArrangement = Arrangement.spacedBy(14.dp),
+            ) {
+                item(key = "stories") {
+                    StoriesRow(
+                        me = me,
+                        profiles = profiles,
+                        friends = friends.toSet(),
+                        statuses = statuses,
+                        onCompose = { navController.navigate(SocialRoutes.Compose) },
+                        onOpenUser = { pk -> navController.navigate(SocialRoutes.user(pk)) },
+                    )
                 }
-                else -> {
-                    items(items, key = { it.post.id }) { item ->
-                        val author = profiles[item.post.author]
-                        PostCard(
-                            item = item,
-                            user = author,
-                            onOpen = { navController.navigate(SocialRoutes.post(item.post.id)) },
-                            onLike = { viewModel.like(item.post, !item.liked) },
-                            onComment = { navController.navigate(SocialRoutes.post(item.post.id)) },
-                            onShare = { sharePost(context, item) },
-                            onPlay = { song -> scope.playSong(song, player) },
-                            onMenu = { menuFor = item },
-                        )
+                when {
+                    items.isEmpty() && refreshing -> item(key = "loading") { FeedLoading() }
+                    items.isEmpty() && offline -> item(key = "offline") { FeedMessage(R.string.social_feed_offline_title, R.string.social_feed_offline_body, R.string.social_retry, R.drawable.refresh) { viewModel.refresh() } }
+                    items.isEmpty() -> item(key = "empty") {
+                        FeedMessage(R.string.social_feed_empty_title, R.string.social_feed_empty_body, R.string.social_feed_empty_action, R.drawable.group) { navController.navigate(SocialRoutes.Add) }
                     }
-                    item(key = "footer") {
-                        Box(Modifier.fillMaxWidth().padding(vertical = 8.dp), contentAlignment = Alignment.Center) {
-                            when {
-                                loadingMore -> CircularProgressIndicator(color = Color.White, modifier = Modifier.size(28.dp))
-                                endReached -> Text(stringResource(R.string.social_feed_end), style = socialTextStyle(13, color = SocialColors.Soft))
+                    else -> {
+                        items(items, key = { it.post.id }) { item ->
+                            val author = profiles[item.post.author]
+                            WallPostCard(
+                                item = item,
+                                user = author,
+                                onOpen = { navController.navigate(SocialRoutes.post(item.post.id)) },
+                                onOpenAuthor = { navController.navigate(SocialRoutes.user(item.post.author)) },
+                                onLike = { viewModel.like(item.post, !item.liked) },
+                                onComment = { navController.navigate(SocialRoutes.post(item.post.id)) },
+                                onShare = { sharePost(context, item) },
+                                onPlay = { song -> scope.playSong(song, player) },
+                                onMenu = { menuFor = item },
+                                modifier = Modifier.animateItem(),
+                            )
+                        }
+                        item(key = "footer") {
+                            Box(Modifier.fillMaxWidth().padding(vertical = 8.dp), contentAlignment = Alignment.Center) {
+                                when {
+                                    loadingMore -> CircularProgressIndicator(color = palette.ink, modifier = Modifier.size(28.dp))
+                                    endReached -> Text(stringResource(R.string.social_feed_end), style = socialTextStyle(13, color = SocialColors.Soft))
+                                }
                             }
                         }
                     }
@@ -700,7 +724,7 @@ fun SocialComposeScreen(navController: NavController, viewModel: SocialComposeVi
         ModalBottomSheet(
             onDismissRequest = { pickFriend = false },
             sheetState = rememberModalBottomSheetState(),
-            containerColor = Color(0xFF1A1A1C),
+            containerColor = SocialColors.SheetSurface,
         ) {
             Column(Modifier.padding(horizontal = 20.dp).padding(bottom = ltBottomInset() + 16.dp)) {
                 Text(stringResource(R.string.social_compose_pick_friend), style = socialTextStyle(18, FontWeight.Bold), modifier = Modifier.padding(bottom = 8.dp).semantics { heading() })
@@ -735,5 +759,183 @@ private fun AudienceOption(icon: Int, @StringRes title: Int, @StringRes descript
         Icon(painterResource(icon), contentDescription = null, tint = fore, modifier = Modifier.size(20.dp))
         Text(stringResource(title), style = socialTextStyle(16, FontWeight.Bold, fore), modifier = Modifier.padding(top = 6.dp))
         Text(stringResource(description), style = socialTextStyle(13, color = fore.copy(alpha = 0.7f)))
+    }
+}
+
+@Composable
+private fun StoriesRow(
+    me: String?,
+    profiles: Map<String, com.mochyy.mochymusic.social.SocialUser>,
+    friends: Set<String>,
+    statuses: Map<String, com.mochyy.mochymusic.social.ListeningStatus>,
+    onCompose: () -> Unit,
+    onOpenUser: (String) -> Unit,
+) {
+    val palette = com.mochyy.mochymusic.ui.theme.AppThemeState.palette
+    val sortedFriends = remember(friends, statuses) {
+        friends.sortedByDescending { it in statuses }
+    }
+    Column {
+        androidx.compose.foundation.lazy.LazyRow(
+            contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp),
+            horizontalArrangement = Arrangement.spacedBy(14.dp),
+        ) {
+            item(key = "story_you") {
+                val meUser = me?.let { profiles[it] }
+                Column(
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    modifier = Modifier.width(68.dp).clickable(onClick = onCompose),
+                ) {
+                    Box(Modifier.size(62.dp)) {
+                        SocialAvatar(
+                            pubkey = me.orEmpty(),
+                            name = meUser?.name ?: stringResource(R.string.social_stories_you),
+                            picture = meUser?.picture,
+                            size = 62.dp,
+                        )
+                        Box(
+                            contentAlignment = Alignment.Center,
+                            modifier = Modifier
+                                .align(Alignment.BottomEnd)
+                                .size(22.dp)
+                                .clip(CircleShape)
+                                .background(Color.White)
+                                .border(2.dp, palette.page, CircleShape),
+                        ) {
+                            Icon(
+                                painter = painterResource(R.drawable.add),
+                                contentDescription = null,
+                                tint = Color.Black,
+                                modifier = Modifier.size(14.dp),
+                            )
+                        }
+                    }
+                    Spacer(Modifier.height(4.dp))
+                    Text(
+                        text = stringResource(R.string.social_stories_you),
+                        color = palette.ink,
+                        fontSize = 12.sp,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
+            }
+            items(sortedFriends.size, key = { "story_${sortedFriends[it]}" }) { idx ->
+                val pk = sortedFriends[idx]
+                val user = profiles[pk]
+                val listening = pk in statuses
+                val ringColor = if (listening) Color(0xFF1DB954) else SocialColors.Soft.copy(alpha = 0.4f)
+                Column(
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    modifier = Modifier.animateItem().width(68.dp).clickable { onOpenUser(pk) },
+                ) {
+                    Box(
+                        contentAlignment = Alignment.Center,
+                        modifier = Modifier
+                            .size(66.dp)
+                            .border(2.dp, ringColor, CircleShape)
+                            .padding(3.dp),
+                    ) {
+                        SocialAvatar(
+                            pubkey = pk,
+                            name = user?.name ?: pk.take(6),
+                            picture = user?.picture,
+                            size = 58.dp,
+                        )
+                    }
+                    Spacer(Modifier.height(4.dp))
+                    Text(
+                        text = user?.name?.takeIf { it.isNotBlank() } ?: pk.take(6),
+                        color = palette.ink,
+                        fontSize = 12.sp,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
+            }
+        }
+        androidx.compose.material3.HorizontalDivider(
+            color = palette.ink.copy(alpha = 0.08f),
+            thickness = 0.5.dp,
+        )
+    }
+}
+
+@Composable
+fun LikedPostsScreen(
+    navController: NavController,
+    viewModel: SocialFeedViewModel = hiltViewModel(),
+) {
+    val palette = com.mochyy.mochymusic.ui.theme.AppThemeState.palette
+    val profiles by viewModel.profiles.collectAsStateWithLifecycle()
+    val player = LocalPlayerConnection.current
+    val scope = rememberCoroutineScope()
+    val context = LocalContext.current
+
+    var likedPosts by remember { mutableStateOf<List<com.mochyy.mochymusic.social.SocialPost>>(emptyList()) }
+    var loading by remember { mutableStateOf(true) }
+
+    LaunchedEffect(Unit) {
+        loading = true
+        likedPosts = runCatching { viewModel.likedByMe() }.getOrDefault(emptyList())
+        loading = false
+    }
+
+    Column(Modifier.fillMaxSize().background(palette.page)) {
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            modifier = Modifier.fillMaxWidth().padding(top = ltTopInset() + 8.dp, start = 16.dp, end = 16.dp, bottom = 8.dp),
+        ) {
+            SocialIconButton(R.drawable.arrow_back, stringResource(R.string.social_back), { navController.popBackStack() })
+            SocialHeading(stringResource(R.string.social_liked_title), Modifier.weight(1f), size = 26)
+        }
+        when {
+            loading -> FeedLoading()
+            likedPosts.isEmpty() -> {
+                Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                    Text(
+                        text = stringResource(R.string.social_liked_empty),
+                        style = socialTextStyle(15, color = SocialColors.Soft),
+                    )
+                }
+            }
+            else -> {
+                LazyColumn(
+                    modifier = Modifier.fillMaxSize(),
+                    contentPadding = PaddingValues(top = 4.dp, bottom = ltBottomInset() + 24.dp),
+                    verticalArrangement = Arrangement.spacedBy(14.dp),
+                ) {
+                    items(likedPosts, key = { it.id }) { post ->
+                        val initialItem = remember(post) {
+                            FeedItem(
+                                post = post,
+                                likes = 1,
+                                comments = 0,
+                                liked = true,
+                            )
+                        }
+                        val postFlow = remember(post.id) { viewModel.observePost(post.id) }
+                        val observed by postFlow.collectAsStateWithLifecycle(initialValue = initialItem)
+                        val item = observed ?: initialItem
+                        WallPostCard(
+                            item = item,
+                            user = profiles[post.author],
+                            onOpen = { navController.navigate(SocialRoutes.post(post.id)) },
+                            onOpenAuthor = { navController.navigate(SocialRoutes.user(post.author)) },
+                            onLike = {
+                                viewModel.like(post, false)
+                                likedPosts = likedPosts.filterNot { it.id == post.id }
+                            },
+                            onComment = { navController.navigate(SocialRoutes.post(post.id)) },
+                            onShare = { sharePost(context, item) },
+                            onPlay = { song -> scope.playSong(song, player) },
+                            onMenu = { navController.navigate(SocialRoutes.post(post.id)) },
+                            modifier = Modifier.animateItem(),
+                        )
+                    }
+                }
+            }
+        }
     }
 }

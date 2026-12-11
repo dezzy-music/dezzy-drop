@@ -1,0 +1,29 @@
+[
+ {
+  "shape": "Narrative Workflow",
+  "theme": "ribbon",
+  "axes": "light/grotesk-sans/chromatic-teal",
+  "hero": "instrument",
+  "nav": "slab",
+  "footer": "colophon block",
+  "imagery": "product",
+  "photos": [],
+  "entry": "mixer",
+  "sections": [
+   "hero",
+   "manifesto",
+   "switcher",
+   "needs",
+   "close",
+   "colophon"
+  ],
+  "signature": "crossfader that mixes the hero night teal to amber",
+  "waived": [
+   "47b",
+   "26b"
+  ],
+  "prompt": "Dezzy landing boceto",
+  "date": "2026-12-06",
+  "mode": "build"
+ }
+]

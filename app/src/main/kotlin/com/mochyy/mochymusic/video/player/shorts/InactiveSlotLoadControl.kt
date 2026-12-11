@@ -42,18 +42,18 @@ internal class InactiveSlotLoadControl(
 
     override fun onReleased(playerId: PlayerId) = delegate.onReleased(playerId)
 
-    @Deprecated("Deprecated in Java")
-    override fun getAllocator(): Allocator = delegate.getAllocator()
+    override fun getAllocator(playerId: PlayerId): Allocator = delegate.getAllocator(playerId)
 
     override fun getBackBufferDurationUs(playerId: PlayerId): Long = delegate.getBackBufferDurationUs(playerId)
 
     override fun retainBackBufferFromKeyframe(playerId: PlayerId): Boolean = delegate.retainBackBufferFromKeyframe(playerId)
 
     override fun shouldContinuePreloading(
+        playerId: PlayerId,
         timeline: Timeline,
         mediaPeriodId: MediaSource.MediaPeriodId,
         bufferedDurationUs: Long,
-    ): Boolean = delegate.shouldContinuePreloading(timeline, mediaPeriodId, bufferedDurationUs)
+    ): Boolean = delegate.shouldContinuePreloading(playerId, timeline, mediaPeriodId, bufferedDurationUs)
 
     override fun shouldStartPlayback(parameters: LoadControl.Parameters): Boolean = delegate.shouldStartPlayback(parameters)
 

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="vid_app_name">Flow</string>
+    <string name="vid_app_name">Dezzy</string>
     <string name="vid_app_launcher_name" translatable="false">Flow</string>
     <string name="vid_subscriptions_search_placeholder">Search subscriptions ...</string>
     <string name="vid_subscriptions_sort_label">Sort channels</string>
@@ -52,7 +52,7 @@
     <string name="vid_copy_logs">Copy logs</string>
     <string name="vid_logs_copied">Logs copied</string>
     <string name="vid_logs_copy_failed">Couldn\'t copy logs</string>
-    <string name="vid_channel_error_log_clip_label">Flow channel error log</string>
+    <string name="vid_channel_error_log_clip_label">Dezzy channel error log</string>
     <string name="vid_shorts">Shorts</string>
     <string name="vid_failed_to_load_channel">Failed to load channel</string>
     <string name="vid_subscribers">Subscribers</string>
@@ -83,7 +83,7 @@
     <string name="vid_local_media_empty_title">No %1$s found</string>
     <string name="vid_local_media_empty_body">Videos and music stored on this device will appear here.</string>
     <string name="vid_local_media_permission_title">Permission needed</string>
-    <string name="vid_local_media_permission_body">Allow access to your media so Flow can find and play local videos and music.</string>
+    <string name="vid_local_media_permission_body">Allow access to your media so Dezzy can find and play local videos and music.</string>
     <string name="vid_local_media_grant">Grant access</string>
     <string name="vid_library_settings_data_header"><![CDATA[Settings & Data]]></string>
     <string name="vid_library_manage_data_label">Manage Data</string>
@@ -400,7 +400,7 @@
     <string name="vid_check_out_video_template">Check out this video: %1$s\nhttps://youtube.com/watch?v=%2$s</string>
     <string name="vid_share_link_only_template">https://youtube.com/watch?v=%1$s</string>
     <string name="vid_check_out_short_template">Check out this short: %1$s\nhttps://youtube.com/shorts/%2$s</string>
-    <string name="vid_link_not_supported">Flow can\'t open this kind of link</string>
+    <string name="vid_link_not_supported">Dezzy can\'t open this kind of link</string>
     <string name="vid_content_settings_share_without_text_title">Share links without text</string>
     <string name="vid_content_settings_share_without_text_subtitle">Share just the video link, without the “Check out this video” message</string>
     <string name="vid_related_videos">Related Videos</string>
@@ -637,7 +637,7 @@
     <string name="vid_channel_links">Links</string>
     <string name="vid_artist">Artist</string>
     <string name="vid_playlist">Playlist</string>
-    <string name="vid_app_name_uppercase">FLOW</string>
+    <string name="vid_app_name_uppercase">DEZZY</string>
     <string name="vid_notification_badge_9_plus">9+</string>
     <string name="vid_personalized_feed">Your personalized feed</string>
     <plurals name="vid_videos_curated_template">
@@ -970,7 +970,7 @@
     <string name="vid_settings_header_about">About</string>
     <string name="vid_settings_header_notifications">Notifications</string>
     <string name="vid_settings_item_notifications">Notification Preferences</string>
-    <string name="vid_settings_item_notifications_subtitle">Control which notifications Flow can send</string>
+    <string name="vid_settings_item_notifications_subtitle">Control which notifications Dezzy can send</string>
     <string name="vid_notif_settings_title">Notification Preferences</string>
     <string name="vid_notif_type_new_videos">New Videos</string>
     <string name="vid_notif_type_new_videos_subtitle">Notify when subscribed channels upload new videos</string>
@@ -992,15 +992,15 @@
     <string name="vid_notif_system_settings_subtitle">Open Android settings to manage per-channel permissions</string>
     <string name="vid_notif_check_interval_section_header">Feed Check Schedule</string>
     <string name="vid_notif_master_toggle">Enable notifications</string>
-    <string name="vid_notif_master_toggle_subtitle">Let Flow check for new videos in the background</string>
+    <string name="vid_notif_master_toggle_subtitle">Let Dezzy check for new videos in the background</string>
     <string name="vid_notif_background_restricted_title">Background checks are restricted</string>
-    <string name="vid_notif_background_restricted_subtitle">Android blocks checks while Flow is closed. Tap to allow background activity.</string>
+    <string name="vid_notif_background_restricted_subtitle">Android blocks checks while Dezzy is closed. Tap to allow background activity.</string>
     <string name="vid_notif_check_interval">New Video Check Interval</string>
     <string name="vid_notif_check_interval_subtitle_template">Check every %s</string>
     <string name="vid_notif_check_interval_disabled">Background notification checks are disabled</string>
     <string name="vid_notif_check_interval_off_new_videos">Off while New Videos is off</string>
     <string name="vid_notif_check_interval_dialog_title">Check Interval</string>
-    <string name="vid_notif_check_interval_dialog_body">How often Flow checks your subscriptions for new videos.</string>
+    <string name="vid_notif_check_interval_dialog_body">How often Dezzy checks your subscriptions for new videos.</string>
     <string name="vid_notif_interval_15m">15 minutes</string>
     <string name="vid_notif_interval_30m">30 minutes</string>
     <string name="vid_notif_interval_1h">1 hour</string>
@@ -4818,14 +4818,14 @@
     <string name="vid_settings_section_sharing">Sharing</string>
     <string name="vid_settings_section_links">Links</string>
     <string name="vid_settings_section_channels">Channels</string>
-    <string name="vid_content_settings_open_links_title">Open YouTube links in Flow</string>
+    <string name="vid_content_settings_open_links_title">Open YouTube links in Dezzy</string>
     <string name="vid_content_settings_open_links_subtitle">Choose which links open here</string>
     <string name="vid_content_settings_open_links_all">On for every YouTube address</string>
     <string name="vid_content_settings_open_links_some">On for %1$d of %2$d addresses</string>
     <string name="vid_content_settings_open_links_off">Off. Links open in another app</string>
     <string name="vid_content_settings_open_links_system_asks">Android asks which app to use</string>
     <string name="vid_content_settings_shared_links_title">Shared links</string>
-    <string name="vid_content_settings_shared_links_subtitle">What a video shared to Flow does</string>
+    <string name="vid_content_settings_shared_links_subtitle">What a video shared to Dezzy does</string>
     <string name="vid_content_settings_search_keyboard_title">Open keyboard on search</string>
     <string name="vid_content_settings_search_keyboard_subtitle">Focus the search field as soon as search opens</string>
     <string name="vid_content_settings_explore_start_title">Open Explore on</string>
@@ -5041,9 +5041,9 @@
     <string name="vid_settings_custom_theme_export_failed">The theme could not be saved</string>
     <!-- Your taste -->
     <string name="vid_taste_title">Your taste</string>
-    <string name="vid_taste_summary">How Flow sees you, and what shapes your feed</string>
+    <string name="vid_taste_summary">How Dezzy sees you, and what shapes your feed</string>
     <string name="vid_taste_keywords">persona, profile, algorithm, recommendations, interests, brain, engine, control center</string>
-    <string name="vid_taste_card_hint">See how Flow sees you</string>
+    <string name="vid_taste_card_hint">See how Dezzy sees you</string>
     <string name="vid_taste_card_loading">Reading your profile</string>
     <string name="vid_taste_shape_header">Taste shape</string>
     <string name="vid_taste_shape_description">Your profile against what you watch at this time of day</string>

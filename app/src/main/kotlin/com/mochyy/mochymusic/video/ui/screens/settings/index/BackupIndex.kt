@@ -52,6 +52,17 @@ internal object BackupIndex {
     val lastRun = auto("last_run", R.string.vid_auto_backup_last_run_label)
     val backUpNow = auto("now", R.string.vid_auto_backup_run_now)
 
+    val youtubeAccountImport =
+        SettingEntry(
+            key = "backup.import.youtube_account",
+            title = R.string.vid_import_youtube_account_title,
+            summary = R.string.vid_import_youtube_account_summary,
+            keywords = R.string.vid_settings_keywords_backup,
+            section = R.string.vid_import_youtube_account_header,
+            tab = SettingsTabs.BACKUP_IMPORT,
+            destination = page,
+        )
+
     val all: List<SettingEntry> =
-        ExportKind.entries.map(::exportEntry) + ImportKind.entries.map(::importEntry) + listOf(schedule, type, folder, lastRun, backUpNow)
+        ExportKind.entries.map(::exportEntry) + ImportKind.entries.map(::importEntry) + listOf(schedule, type, folder, lastRun, backUpNow, youtubeAccountImport)
 }

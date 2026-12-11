@@ -92,6 +92,122 @@ class SocialFeed @Inject constructor(
             PostCodec.thread(postId, comments, hidden)
         }
 
+    /** Cached posts authored by [pubkey], newest first. */
+    fun postsByAuthor(pubkey: String): Flow<List<SocialPost>> =
+        cache.map { c ->
+            c.posts.asSequence()
+                .filter { it.author == pubkey }
+                .sortedByDescending { it.createdAt }
+                .toList()
+        }.distinctUntilChanged()
+
+    /** Queries the relays for posts authored by [pubkey] and merges them into the local feed cache. */
+    suspend fun refreshAuthor(pubkey: String) = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+        val events = RelayPool.query(
+            listOf(
+                NostrFilter(
+                    authors = listOf(pubkey),
+                    kinds = listOf(Kinds.TEXT_NOTE),
+                    tags = mapOf("#t" to listOf(SocialUser.APP_TAG)),
+                    limit = 40,
+                ),
+            ),
+            timeoutMs = 9000,
+        )
+        val posts = events.mapNotNull(PostCodec::parsePost)
+        if (posts.isNotEmpty()) {
+            edit { merge(it, posts = posts) }
+            runCatching { fetchCounts(posts.map { it.id }) }
+        }
+    }
+
+    /** Searches posts on [RelayPool.SEARCH_RELAY] plus local cache matches, newest first. */
+    suspend fun searchPosts(query: String): List<SocialPost> = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+        val q = query.trim()
+        if (q.isEmpty()) return@withContext emptyList()
+        val remote = runCatching {
+            RelayPool.query(
+                listOf(
+                    NostrFilter(
+                        kinds = listOf(Kinds.TEXT_NOTE),
+                        tags = mapOf("#t" to listOf(SocialUser.APP_TAG)),
+                        search = q,
+                        limit = 20,
+                    ),
+                ),
+                relayUrls = listOf(RelayPool.SEARCH_RELAY),
+                timeoutMs = 6000,
+            ).mapNotNull(PostCodec::parsePost)
+        }.getOrDefault(emptyList())
+
+        val local = cache.value.posts.filter {
+            it.text.contains(q, ignoreCase = true) ||
+                it.song?.title?.contains(q, ignoreCase = true) == true ||
+                it.song?.artist?.contains(q, ignoreCase = true) == true
+        }
+        val hidden = repository.hidden.value
+        val friends = repository.friends.value
+        val me = repository.me.value
+        val users = repository.profiles.value
+        val result = (remote + local)
+            .distinctBy { it.id }
+            .filter { post ->
+                if (post.author in hidden) return@filter false
+                val authorUser = users[post.author]
+                if (authorUser?.isPrivate == true && post.author != me && post.author !in friends) {
+                    return@filter false
+                }
+                true
+            }
+            .sortedByDescending { it.createdAt }
+        if (result.isNotEmpty()) {
+            edit { merge(it, posts = result) }
+            runCatching { fetchCounts(result.map { it.id }) }
+        }
+        result
+    }
+
+    /** Posts the current user has liked, newest like first. */
+    suspend fun likedByMe(): List<SocialPost> = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+        val me = repository.me.value ?: return@withContext emptyList()
+        val found = RelayPool.query(
+            listOf(NostrFilter(kinds = listOf(Kinds.REACTION, Kinds.DELETION), authors = listOf(me), limit = 200)),
+            timeoutMs = 7000,
+        )
+        // an unlike is a deletion of the like (setLiked), so a deleted like is not a like any more
+        val deleted = found.filter { it.kind == Kinds.DELETION }.flatMap { it.tagValues("e") }.toSet()
+        val likedIds = found.asSequence()
+            .filter { it.id !in deleted }
+            .mapNotNull(PostCodec::parseReaction)
+            .sortedByDescending { it.createdAt }
+            .map { it.postId }
+            .distinct()
+            .toList()
+        if (likedIds.isEmpty()) return@withContext emptyList()
+
+        val events = RelayPool.query(
+            listOf(
+                NostrFilter(
+                    ids = likedIds,
+                    kinds = listOf(Kinds.TEXT_NOTE),
+                    tags = mapOf("#t" to listOf(SocialUser.APP_TAG)),
+                    limit = likedIds.size,
+                ),
+            ),
+            timeoutMs = 7000,
+        )
+        val hidden = repository.hidden.value
+        val byId = events.mapNotNull(PostCodec::parsePost)
+            .filter { it.author !in hidden }
+            .associateBy { it.id }
+
+        if (byId.isNotEmpty()) {
+            edit { merge(it, posts = byId.values.toList()) }
+            runCatching { fetchCounts(byId.keys.toList()) }
+        }
+        likedIds.mapNotNull { byId[it] }
+    }
+
     /** One post with its counts; null when this phone does not have it (yet) or it is hidden. */
     fun observePost(postId: String): Flow<FeedItem?> =
         combine(cache, repository.me, repository.hidden, repository.hiddenPosts) { c, me, hidden, hiddenPosts ->
@@ -479,9 +595,9 @@ class SocialFeed @Inject constructor(
 
     // Starts last, once every property above exists (the coroutines below read them).
     init {
-        scope.launch { repository.me.collectLatest { load(it) } }
+        if (SocialFeatures.Enabled) scope.launch { repository.me.collectLatest { load(it) } }
         // "listening now": one status per change of song, never more than one every MIN_GAP_MS
-        scope.launch {
+        if (SocialFeatures.Enabled) scope.launch {
             combine(wish, repository.privacy.map { it.listeningOn }.distinctUntilChanged(), identity.keys) { _, _, _ -> effective()?.song?.videoId }
                 .distinctUntilChanged()
                 .conflate()

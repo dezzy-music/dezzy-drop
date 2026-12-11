@@ -43,9 +43,22 @@ internal fun LazyListScope.libraryLocalTab(
     navController: NavController,
 ) {
     item(key = "local_import") {
+        val importSheet = com.mochyy.mochymusic.ui.component.LocalBottomSheetPageState.current
         LocalImportCard(
             count = data.files.size,
-            onClick = onImport,
+            onClick = {
+                importSheet.show {
+                    androidx.compose.material3.TextButton(onClick = {
+                        importSheet.dismiss()
+                        onImport()
+                    }) { Text(stringResource(R.string.link_download_import_music)) }
+                    androidx.compose.material3.TextButton(onClick = {
+                        importSheet.dismiss()
+                        com.mochyy.mochymusic.ui.screens.video.VideoLaunchBridge.requestLocalLibrary()
+                        navController.navigate(com.mochyy.mochymusic.ui.screens.Screens.Videos.route) { launchSingleTop = true }
+                    }) { Text(stringResource(R.string.link_download_import_video)) }
+                }
+            },
             modifier = Modifier.padding(horizontal = SearchHorizontalPadding),
         )
     }

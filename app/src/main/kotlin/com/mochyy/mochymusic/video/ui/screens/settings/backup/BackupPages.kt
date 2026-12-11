@@ -44,7 +44,13 @@ internal fun SettingsListScope.exportPage(onExport: (ExportKind) -> Unit) {
     }
 }
 
-internal fun SettingsListScope.importPage(onImport: (ImportKind) -> Unit) {
+internal fun SettingsListScope.importPage(
+    onImport: (ImportKind) -> Unit,
+    onImportFromYouTubeAccount: () -> Unit = {},
+) {
+    group(key = "backup.import.youtube_account", header = R.string.vid_import_youtube_account_header) {
+        nav(BackupIndex.youtubeAccountImport, onClick = onImportFromYouTubeAccount, showChevron = false)
+    }
     ImportSource.entries.forEachIndexed { index, source ->
         group(key = "backup.import.section.$index", header = source.titleRes) {
             source.kinds.forEach { kind -> nav(BackupIndex.importEntry(kind), onClick = { onImport(kind) }, showChevron = false) }

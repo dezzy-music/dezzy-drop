@@ -32,6 +32,8 @@ import com.mochyy.mochymusic.constants.CrossmixTestToolsKey
 import com.mochyy.mochymusic.constants.HideSettingsDescriptionsKey
 import com.mochyy.mochymusic.constants.DefaultTransitionMode
 import com.mochyy.mochymusic.constants.CrossmixAlwaysMixKey
+import com.mochyy.mochymusic.constants.CrossmixArtTransitionKey
+import com.mochyy.mochymusic.constants.CrossmixMiniArtTransitionKey
 import com.mochyy.mochymusic.crossmix.CrossmixStyle
 import com.mochyy.mochymusic.crossmix.StyleUse
 import com.mochyy.mochymusic.ui.component.SettingsGroup
@@ -71,6 +73,14 @@ fun CrossmixSettingsScreen(navController: NavController) {
     )
     val (disableForGapless, onDisableForGaplessChange) = rememberPreference(
         CrossfadeGaplessKey,
+        defaultValue = true,
+    )
+    val (artTransition, onArtTransitionChange) = rememberPreference(
+        CrossmixArtTransitionKey,
+        defaultValue = true,
+    )
+    val (miniArtTransition, onMiniArtTransitionChange) = rememberPreference(
+        CrossmixMiniArtTransitionKey,
         defaultValue = true,
     )
     val (testTools, _) = rememberPreference(CrossmixTestToolsKey, defaultValue = false)
@@ -157,13 +167,33 @@ fun CrossmixSettingsScreen(navController: NavController) {
         Spacer(Modifier.height(12.dp))
 
         LabCollapsible(selectedMode != CrossmixMode.OFF) {
-            LabCard(padding = 10.dp) {
-                LabToggleRow(
-                    title = stringResource(R.string.xmix_gapless),
-                    subtitle = stringResource(R.string.xmix_gapless_desc),
-                    checked = disableForGapless,
-                    onCheckedChange = onDisableForGaplessChange,
-                )
+            Column {
+                LabCard(padding = 10.dp) {
+                    LabToggleRow(
+                        title = stringResource(R.string.xmix_gapless),
+                        subtitle = stringResource(R.string.xmix_gapless_desc),
+                        checked = disableForGapless,
+                        onCheckedChange = onDisableForGaplessChange,
+                    )
+                }
+                Spacer(Modifier.height(10.dp))
+                LabCard(padding = 10.dp) {
+                    Column {
+                        LabToggleRow(
+                            title = stringResource(R.string.xmix_art_transition),
+                            subtitle = stringResource(R.string.xmix_art_transition_desc),
+                            checked = artTransition,
+                            onCheckedChange = onArtTransitionChange,
+                        )
+                        Spacer(Modifier.height(6.dp))
+                        LabToggleRow(
+                            title = stringResource(R.string.xmix_mini_art_transition),
+                            subtitle = stringResource(R.string.xmix_mini_art_transition_desc),
+                            checked = miniArtTransition,
+                            onCheckedChange = onMiniArtTransitionChange,
+                        )
+                    }
+                }
             }
         }
 

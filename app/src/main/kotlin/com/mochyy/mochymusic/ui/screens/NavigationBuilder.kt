@@ -2,6 +2,9 @@
 
 package com.mochyy.mochymusic.ui.screens
 
+import com.mochyy.mochymusic.social.SocialFeatures
+import kotlinx.coroutines.flow.first
+
 import android.app.Activity
 import android.content.Intent
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -86,6 +89,9 @@ import com.mochyy.mochymusic.db.entities.SongArtistMap
 import com.mochyy.mochymusic.db.entities.SongEntity
 import com.mochyy.mochymusic.ui.component.ContainerCloseEasing
 import com.mochyy.mochymusic.ui.component.ContainerCloseMillis
+import com.mochyy.mochymusic.ui.component.containerTransformTarget
+import com.mochyy.mochymusic.ui.screens.experiences.experienceTransformKey
+import com.mochyy.mochymusic.ui.screens.experiences.rememberReduceMotion
 import com.mochyy.mochymusic.ui.component.ContainerOpenDamping
 import com.mochyy.mochymusic.ui.component.ContainerOpenStiffness
 import com.mochyy.mochymusic.ui.component.LocalNavAnimatedContentScope
@@ -118,7 +124,7 @@ import java.util.UUID
 
 private val CoverRoutes = listOf("album/", "local_playlist/", "online_playlist/", "auto_playlist/", "module_store/")
 
-private fun String?.opensFromCover(): Boolean = this != null && CoverRoutes.any { startsWith(it) }
+private fun String?.opensFromCover(): Boolean = this != null && (CoverRoutes.any { startsWith(it) } || experienceTransformKey(this) != null)
 
 // Home moves on the card's clocks: the open spring going out, the close ease coming back. the
 // tiny threshold keeps the spring from snapping the last 1% of the scale at the end.
@@ -190,6 +196,7 @@ private fun NavGraphBuilder.composable(
     exitTransition: NavExit? = null,
     popEnterTransition: NavEnter? = enterTransition,
     popExitTransition: NavExit? = exitTransition,
+    useModuleTakeover: Boolean = true,
     content: @Composable androidx.compose.animation.AnimatedContentScope.(androidx.navigation.NavBackStackEntry) -> Unit,
 ) = navigationComposable(
     route = route,
@@ -201,7 +208,47 @@ private fun NavGraphBuilder.composable(
     // a module's page can stand in for any page here, every route at once (ModuleTakeover)
     content = { entry ->
         val scope = this
-        com.mochyy.mochymusic.ui.screens.settings.modules.ModuleTakeover(route, entry) { scope.content(entry) }
+        val experience = experienceTransformKey(route)
+        val page: @Composable () -> Unit = {
+            if (experience == null || rememberReduceMotion()) {
+                scope.content(entry)
+            } else {
+                CompositionLocalProvider(LocalNavAnimatedContentScope provides scope) {
+                    Box(Modifier.fillMaxSize().containerTransformTarget(experience, 24.dp)) { scope.content(entry) }
+                }
+            }
+        }
+        if (useModuleTakeover) {
+            com.mochyy.mochymusic.ui.screens.settings.modules.ModuleTakeover(route, entry) { page() }
+        } else {
+            page()
+        }
+    },
+)
+
+private fun NavGraphBuilder.socialComposable(
+    navController: NavHostController,
+    route: String,
+    arguments: List<androidx.navigation.NamedNavArgument> = emptyList(),
+    socialTransitions: Boolean = true,
+    content: @Composable androidx.compose.animation.AnimatedContentScope.(androidx.navigation.NavBackStackEntry) -> Unit,
+) = composable(
+    route = route,
+    arguments = arguments,
+    enterTransition = if (socialTransitions) ({ fadeIn(tween(250)) + slideInHorizontally { it / 6 } }) else null,
+    exitTransition = if (socialTransitions) ({ fadeOut(tween(200)) }) else null,
+    popEnterTransition = if (socialTransitions) ({ fadeIn(tween(250)) }) else null,
+    popExitTransition = if (socialTransitions) ({ fadeOut(tween(200)) + slideOutHorizontally { it / 6 } }) else null,
+    useModuleTakeover = SocialFeatures.Enabled,
+    content = { entry ->
+        if (SocialFeatures.Enabled) {
+            content(entry)
+        } else {
+            androidx.compose.runtime.LaunchedEffect(entry) {
+                navController.currentBackStackEntryFlow.first { it == entry }
+                navController.popBackStack()
+            }
+        }
     },
 )
 
@@ -318,6 +365,13 @@ fun NavGraphBuilder.navigationBuilder(
         com.mochyy.mochymusic.ui.screens.library.LibraryRecentlyAddedScreen(navController = navController)
     }
 
+    composable(com.mochyy.mochymusic.downloader.LinkDownloadsRoute) {
+        com.mochyy.mochymusic.downloader.LinkDownloadsScreen(navController)
+    }
+    coverSourceComposable("library/downloaded_videos") {
+        com.mochyy.mochymusic.ui.screens.library.LibraryDownloadedVideosScreen(navController = navController)
+    }
+
     // one genre from the Library's Genres tab: the songs on the phone tagged with it
     coverSourceComposable(
         route = "local_genre/{name}",
@@ -391,7 +445,84 @@ fun NavGraphBuilder.navigationBuilder(
     }
 
     composable(Screens.Videos.route) {
-        com.mochyy.mochymusic.ui.screens.video.VideosScreen()
+        com.mochyy.mochymusic.ui.screens.video.VideosScreen(
+            onOpenMusicArtist = { artistId ->
+                navController.navigate("artist/$artistId")
+            },
+        )
+    }
+
+    coverSourceComposable(Screens.Experiences.route) {
+        com.mochyy.mochymusic.ui.screens.experiences.ExperiencesScreen(navController = navController)
+    }
+
+    composable(
+        route = "audiobooks?tab={tab}",
+        arguments = listOf(navArgument("tab") { type = NavType.IntType; defaultValue = -1 }),
+    ) { entry ->
+        val pureBlackEnabled by rememberPreference(PureBlackKey, defaultValue = false)
+        val usePureBlack = pureBlackEnabled && isSystemInDarkTheme()
+        val tabArg = entry.arguments?.getInt("tab") ?: -1
+        com.mochyy.mochymusic.ui.screens.audiobook.AudiobooksHubScreen(
+            navController = navController,
+            pureBlack = usePureBlack,
+            initialTab = tabArg.takeIf { it >= 0 },
+        )
+    }
+
+    composable(
+        route = "music_map?search={search}",
+        arguments = listOf(navArgument("search") { type = NavType.BoolType; defaultValue = false }),
+    ) { entry ->
+        com.mochyy.mochymusic.ui.screens.musicmap.MusicMapScreen(
+            navController = navController,
+            startSearch = entry.arguments?.getBoolean("search") == true,
+        )
+    }
+
+    composable("roulette") {
+        com.mochyy.mochymusic.ui.screens.experiences.ExperiencesRouletteScreen(navController = navController)
+    }
+
+    composable(
+        route = "where_plays/{songId}?title={title}&artist={artist}&thumb={thumb}",
+        arguments = listOf(
+            navArgument("songId") { type = NavType.StringType },
+            navArgument("title") { type = NavType.StringType; defaultValue = "" },
+            navArgument("artist") { type = NavType.StringType; defaultValue = "" },
+            navArgument("thumb") { type = NavType.StringType; defaultValue = "" },
+        ),
+    ) { entry ->
+        com.mochyy.mochymusic.ui.screens.musicmap.WhereSongPlaysScreen(
+            navController = navController,
+            songId = entry.arguments?.getString("songId").orEmpty(),
+            titleHint = entry.arguments?.getString("title").orEmpty(),
+            artistHint = entry.arguments?.getString("artist").orEmpty(),
+            thumbHint = entry.arguments?.getString("thumb").orEmpty(),
+        )
+    }
+
+    composable(
+        route = "audiobook/{bookId}",
+        arguments = listOf(navArgument("bookId") { type = NavType.StringType }),
+    ) { entry ->
+        val pureBlackEnabled by rememberPreference(PureBlackKey, defaultValue = false)
+        val usePureBlack = pureBlackEnabled && isSystemInDarkTheme()
+        com.mochyy.mochymusic.ui.screens.audiobook.AudiobookDetailScreen(
+            bookId = entry.arguments?.getString("bookId").orEmpty(),
+            navController = navController,
+            pureBlack = usePureBlack,
+        )
+    }
+
+    composable(
+        route = "audiobook_reader/{bookId}",
+        arguments = listOf(navArgument("bookId") { type = NavType.StringType }),
+    ) { entry ->
+        com.mochyy.mochymusic.ui.screens.audiobook.AudiobookReaderScreen(
+            bookId = entry.arguments?.getString("bookId").orEmpty(),
+            navController = navController,
+        )
     }
 
     composable("stats") {
@@ -611,90 +742,92 @@ fun NavGraphBuilder.navigationBuilder(
     }
 
     // Clips: short music videos from Loops ("Para ti"); create and Loops sign-in are their own pages
-    composable("clips") {
+    socialComposable(navController, "clips", socialTransitions = false) {
         com.mochyy.mochymusic.ui.screens.clips.ClipsScreen(navController = navController)
     }
 
-    composable("clips/create") {
+    socialComposable(navController, "clips/create", socialTransitions = false) {
         com.mochyy.mochymusic.ui.screens.clips.ClipsCreateScreen(navController = navController)
     }
 
-    composable("clips/loops-login") {
+    socialComposable(navController, "clips/loops-login", socialTransitions = false) {
         com.mochyy.mochymusic.ui.screens.clips.LoopsLoginScreen(navController = navController)
     }
 
-    composable("social/welcome") {
+    socialComposable(navController, "social/welcome") {
         com.mochyy.mochymusic.ui.screens.social.SocialWelcomeScreen(navController = navController)
     }
 
-    composable("social/key") {
+    socialComposable(navController, "social/key") {
         com.mochyy.mochymusic.ui.screens.social.SocialKeyScreen(navController = navController)
     }
 
-    composable("social/restore") {
+    socialComposable(navController, "social/restore") {
         com.mochyy.mochymusic.ui.screens.social.SocialRestoreScreen(navController = navController)
     }
 
-    composable("social/me") {
-        com.mochyy.mochymusic.ui.screens.social.SocialProfileScreen(navController = navController)
+    socialComposable(navController, "social/me") {
+        com.mochyy.mochymusic.ui.screens.profile.UserProfileScreenRoute(navController = navController)
     }
 
-    composable("social/edit") {
+    socialComposable(navController, "social/edit") {
         com.mochyy.mochymusic.ui.screens.social.SocialEditScreen(navController = navController)
     }
 
-    composable("social/user/{pubkey}") {
+    socialComposable(navController, "social/user/{pubkey}") {
         com.mochyy.mochymusic.ui.screens.social.SocialProfileScreen(navController = navController)
     }
 
-    composable("social/card") {
+    socialComposable(navController, "social/card") {
         com.mochyy.mochymusic.ui.screens.social.SocialCardScreen(navController = navController)
     }
 
-    composable("social/card/{pubkey}") {
+    socialComposable(navController, "social/card/{pubkey}") {
         com.mochyy.mochymusic.ui.screens.social.SocialCardScreen(navController = navController)
     }
 
-    composable("social/scan") {
+    socialComposable(navController, "social/scan") {
         com.mochyy.mochymusic.ui.screens.social.SocialScanScreen(navController = navController)
     }
 
-    composable("social/friends") {
+    socialComposable(navController, "social/friends") {
         com.mochyy.mochymusic.ui.screens.social.SocialFriendsScreen(navController = navController)
     }
 
-    composable("social/add") {
+    socialComposable(navController, "social/add") {
         com.mochyy.mochymusic.ui.screens.social.SocialAddScreen(navController = navController)
     }
 
-    composable("social/requests") {
+    socialComposable(navController, "social/requests") {
         com.mochyy.mochymusic.ui.screens.social.SocialRequestsScreen(navController = navController)
     }
 
-    composable("social/chats") {
+    socialComposable(navController, "social/chats") {
         com.mochyy.mochymusic.ui.screens.social.SocialChatsScreen(navController = navController)
     }
 
-    composable("social/chat/{pubkey}") {
+    socialComposable(navController, "social/chat/{pubkey}") {
         com.mochyy.mochymusic.ui.screens.social.SocialChatScreen(navController = navController)
     }
 
-    composable("social/group/new") {
+    socialComposable(navController, "social/group/new") {
         com.mochyy.mochymusic.ui.screens.social.SocialNewGroupScreen(navController = navController)
     }
 
     // the chat of a group: the same screen as a chat with one person, which shows the group parts when the id is a group
-    composable("social/group/{id}") {
+    socialComposable(navController, "social/group/{id}") {
         com.mochyy.mochymusic.ui.screens.social.SocialChatScreen(navController = navController)
     }
 
-    composable("social/settings/calls") {
+    socialComposable(navController, "social/settings/calls") {
         com.mochyy.mochymusic.ui.screens.calls.CallSettingsScreen(navController = navController)
     }
 
     // a voice call: "new" with ?peer= starts one, an id opens the ringing or running one
-    composable(
+    socialComposable(
+        navController,
         route = "call/{id}?answer={answer}&peer={peer}&video={video}",
+        socialTransitions = false,
         arguments = listOf(
             navArgument("id") { type = NavType.StringType },
             navArgument("answer") { type = NavType.BoolType; defaultValue = false },
@@ -705,54 +838,59 @@ fun NavGraphBuilder.navigationBuilder(
         com.mochyy.mochymusic.ui.screens.calls.CallScreen(navController = navController)
     }
 
-    composable("social/settings") {
+    socialComposable(navController, "social/settings") {
         com.mochyy.mochymusic.ui.screens.social.SocialSettingsScreen(navController = navController)
     }
 
-    composable("social/privacy") {
+    socialComposable(navController, "social/privacy") {
         com.mochyy.mochymusic.ui.screens.social.SocialPrivacyScreen(navController = navController)
     }
 
-    composable("social/notifications") {
+    socialComposable(navController, "social/notifications") {
         com.mochyy.mochymusic.ui.screens.social.SocialNotificationsScreen(navController = navController)
     }
 
-    composable("social/feed") {
+    socialComposable(navController, "social/feed") {
         com.mochyy.mochymusic.ui.screens.social.SocialFeedScreen(navController = navController)
     }
 
-    composable("social/post/{id}") {
+    socialComposable(navController, "social/liked") {
+        com.mochyy.mochymusic.ui.screens.social.LikedPostsScreen(navController = navController)
+    }
+
+    socialComposable(navController, "social/post/{id}") {
         com.mochyy.mochymusic.ui.screens.social.SocialPostScreen(navController = navController)
     }
 
-    composable(
+    socialComposable(
+        navController,
         route = "social/compose?song={song}",
         arguments = listOf(navArgument("song") { type = NavType.BoolType; defaultValue = false }),
     ) {
         com.mochyy.mochymusic.ui.screens.social.SocialComposeScreen(navController = navController)
     }
 
-    composable("social/activity") {
+    socialComposable(navController, "social/activity") {
         com.mochyy.mochymusic.ui.screens.social.SocialActivityScreen(navController = navController)
     }
 
-    composable("social/nearby") {
+    socialComposable(navController, "social/nearby") {
         com.mochyy.mochymusic.ui.screens.social.SocialNearbyScreen(navController = navController)
     }
 
-    composable("social/map") {
+    socialComposable(navController, "social/map") {
         com.mochyy.mochymusic.ui.screens.social.SocialMapScreen(navController = navController)
     }
 
-    composable("social/report/{pubkey}") {
+    socialComposable(navController, "social/report/{pubkey}") {
         com.mochyy.mochymusic.ui.screens.social.SocialReportScreen(navController = navController)
     }
 
-    composable("social/blocked") {
+    socialComposable(navController, "social/blocked") {
         com.mochyy.mochymusic.ui.screens.social.SocialPeopleListScreen(navController = navController, blocked = true)
     }
 
-    composable("social/muted") {
+    socialComposable(navController, "social/muted") {
         com.mochyy.mochymusic.ui.screens.social.SocialPeopleListScreen(navController = navController, blocked = false)
     }
 

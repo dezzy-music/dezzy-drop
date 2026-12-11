@@ -150,6 +150,18 @@ internal fun FullscreenEffect(
         } else {
             insetsController.show(WindowInsetsCompat.Type.systemBars())
         }
+        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.P) {
+            val attrs = act.window.attributes
+            val desired = if (hideSystemBars) {
+                WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES
+            } else {
+                WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_DEFAULT
+            }
+            if (attrs.layoutInDisplayCutoutMode != desired) {
+                attrs.layoutInDisplayCutoutMode = desired
+                act.window.attributes = attrs
+            }
+        }
     }
 
     val lockActivity = activity
@@ -224,6 +236,13 @@ internal fun OrientationResetEffect(activity: Activity?) {
                 WindowCompat.setDecorFitsSystemWindows(activity.window, false)
                 val insetsController = WindowCompat.getInsetsController(activity.window, activity.window.decorView)
                 insetsController.show(WindowInsetsCompat.Type.systemBars())
+                if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.P) {
+                    val attrs = activity.window.attributes
+                    if (attrs.layoutInDisplayCutoutMode != WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_DEFAULT) {
+                        attrs.layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_DEFAULT
+                        activity.window.attributes = attrs
+                    }
+                }
             }
         }
     }

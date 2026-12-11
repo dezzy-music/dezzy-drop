@@ -112,6 +112,8 @@
 -dontwarn java.beans.IntrospectionException
 -dontwarn java.beans.Introspector
 -dontwarn java.beans.PropertyDescriptor
+-dontwarn java.beans.ConstructorProperties
+-dontwarn java.beans.Transient
 
 # Keep all classes within the kuromoji package so Japanese kanji tokenization and dictionary loading work in release builds
 -keep class com.atilika.kuromoji.** { *; }
@@ -176,3 +178,30 @@
 ## WebRTC (voice calls): the native side looks these classes up by name
 -keep class org.webrtc.** { *; }
 -dontwarn org.webrtc.**
+
+# youtubedl-android (descargador): unzips Python with commons-compress, which builds its zip classes by reflection
+-keep class com.yausername.** { *; }
+-keep class org.apache.commons.compress.archivers.zip.** { *; }
+-dontwarn org.apache.commons.compress.**
+
+# MediaPipe (genre card cutouts): its native code looks classes up by name
+-keep class com.google.mediapipe.** { *; }
+-dontwarn com.google.mediapipe.**
+-dontwarn com.google.protobuf.**
+
+# CloudStream extensions link against the host classes and their public dependency APIs.
+-keep class com.lagradost.** { *; }
+-keep class kotlin.** { *; }
+-keep class kotlinx.** { *; }
+-keep class okhttp3.** { *; }
+-keep class okio.** { *; }
+-keep class org.jsoup.** { *; }
+-keep class com.fleeksoft.ksoup.** { *; }
+-keep class com.fasterxml.jackson.** { *; }
+-keep class org.mozilla.** { *; }
+-keep class org.schabi.newpipe.** { *; }
+-keep class com.google.gson.** { *; }
+-keep class me.xdrop.fuzzywuzzy.** { *; }
+-keep class torrServer.** { *; }
+-keep class go.** { *; }
+-keepattributes Signature,*Annotation*,InnerClasses,EnclosingMethod,RuntimeVisible*

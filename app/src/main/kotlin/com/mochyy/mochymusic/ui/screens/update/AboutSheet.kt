@@ -218,6 +218,36 @@ private val MoreCredits =
             githubUser = "A-EDev",
             url = "https://github.com/Flow-Tube/Flow",
         ),
+        CreditEntry(
+            name = "Google MediaPipe",
+            subtitle = "On-device image segmentation for genre cards (Apache 2.0)",
+            githubUser = "google-ai-edge",
+            url = "https://github.com/google-ai-edge/mediapipe",
+        ),
+        CreditEntry(
+            name = "yt-dlp",
+            subtitle = "Public media extraction",
+            githubUser = "yt-dlp",
+            url = "https://github.com/yt-dlp/yt-dlp",
+        ),
+        CreditEntry(
+            name = "youtubedl-android",
+            subtitle = "Android integration for yt-dlp",
+            githubUser = "yausername",
+            url = "https://github.com/yausername/youtubedl-android",
+        ),
+        CreditEntry(
+            name = "FFmpeg",
+            subtitle = "Media muxing and audio conversion",
+            githubUser = "FFmpeg",
+            url = "https://ffmpeg.org/",
+        ),
+        CreditEntry(
+            name = "gallery-dl",
+            subtitle = "Image-gallery downloader",
+            githubUser = "mikf",
+            url = "https://github.com/mikf/gallery-dl",
+        ),
     )
 
 private val Licenses =
@@ -757,6 +787,13 @@ private fun ColumnScope.CreditsSheetContent() {
                     .background(MenuRowSurface)
                     .padding(vertical = 6.dp),
         ) {
+            PersonRow(
+                name = "CloudStream",
+                subtitle = stringResource(R.string.cloudstream_movies_credit),
+                avatarUrl = githubAvatarUrl("recloudstream"),
+                showArrow = true,
+                onClick = { context.openUrl("https://github.com/recloudstream/cloudstream") },
+            )
             (BaseCredits + MoreCredits).forEach { credit ->
                 PersonRow(
                     name = credit.name,

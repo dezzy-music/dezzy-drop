@@ -1,6 +1,7 @@
 // Adapted from Flow by A-EDev (https://github.com/Flow-Tube/Flow), GPL-3.0
 package com.mochyy.mochymusic.video.data.translation
 
+import com.mochyy.mochymusic.video.di.VideoScope
 import androidx.collection.LruCache
 import com.mochyy.mochymusic.video.data.local.PlayerPreferences
 import com.mochyy.mochymusic.video.innertube.YouTube
@@ -52,7 +53,7 @@ sealed interface TranslationResult {
 class TextTranslator
     @Inject
     constructor(
-        private val client: OkHttpClient,
+        @VideoScope private val client: OkHttpClient,
         private val preferences: PlayerPreferences,
     ) {
         private val cache = TranslationCache()

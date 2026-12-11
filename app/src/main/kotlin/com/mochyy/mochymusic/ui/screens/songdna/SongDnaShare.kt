@@ -4,6 +4,8 @@
 
 package com.mochyy.mochymusic.ui.screens.songdna
 
+import com.mochyy.mochymusic.social.SocialFeatures
+
 import android.graphics.Bitmap
 import android.os.Build
 import androidx.compose.foundation.background
@@ -200,10 +202,10 @@ internal fun DnaShareView(data: DnaShareData, onClose: () -> Unit, viewModel: Ti
                         Switch(checked = showName, onCheckedChange = null)
                     }
                 }
-                if (me != null) {
+                if (SocialFeatures.Enabled && me != null) {
                     Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                         DnaTile(
-                            R.drawable.chat_msg,
+                            R.drawable.social_messages,
                             stringResource(R.string.songdna_to_friend),
                             onClick = { picking = true },
                             modifier = Modifier.weight(1f),
@@ -248,7 +250,7 @@ internal fun DnaShareView(data: DnaShareData, onClose: () -> Unit, viewModel: Ti
         }
     }
 
-    if (picking) {
+    if (SocialFeatures.Enabled && picking) {
         Dialog(onDismissRequest = { picking = false }) {
             Column(Modifier.clip(RoundedCornerShape(28.dp)).background(SocialColors.Ink).padding(vertical = 16.dp)) {
                 Text(

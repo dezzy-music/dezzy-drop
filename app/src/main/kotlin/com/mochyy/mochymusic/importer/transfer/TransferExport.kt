@@ -146,10 +146,30 @@ class TransferExporter @Inject constructor(
         val prefs = TransferArchive.PrefsToCarry.mapValues { (_, fileName) ->
             TransferArchive.sharedPreferencesToJson(context.getSharedPreferences(fileName, Context.MODE_PRIVATE))
         }
+        val videoDb = File(work, "video.db")
+        val hasVideoDb = runCatching {
+            val liveVideo = com.mochyy.mochymusic.video.data.local.AppDatabase.device(context).openHelper.writableDatabase
+            snapshotDatabase(
+                source = File(requireNotNull(liveVideo.path)),
+                target = videoDb,
+                begin = liveVideo::beginTransaction,
+                end = liveVideo::endTransaction,
+                vacuumInto = { path -> liveVideo.execSQL("VACUUM INTO ?", arrayOf(path)) },
+                checkpoint = { liveVideo.query("PRAGMA wal_checkpoint(TRUNCATE)").use { it.moveToFirst() } },
+            )
+        }.isSuccess
+        val datastoreDir = File(context.filesDir, "datastore")
+        val videoDataStores = TransferArchive.VideoDataStores.mapNotNull { name ->
+            File(datastoreDir, "$name.preferences_pb").takeIf { it.exists() }?.let { "$name.preferences_pb" to it }
+        }
         val localSongs = describeLocalSongs(library)
         val files = carriedFiles(withSongs)
 
-        val totalBytes = library.length() + (if (hasMedia) media.length() else 0L) + files.sumOf { it.second.length() }
+        val totalBytes = library.length() +
+            (if (hasMedia) media.length() else 0L) +
+            (if (hasVideoDb) videoDb.length() else 0L) +
+            videoDataStores.sumOf { it.second.length() } +
+            files.sumOf { it.second.length() }
         val manifest = readManifest(library, totalBytes, localSongs = localSongs.length())
 
         val stream = open()
@@ -178,6 +198,10 @@ class TransferExporter @Inject constructor(
             zip.putText(TransferArchive.LocalSongsEntry, localSongs.toString())
             zip.putFile(TransferArchive.LibraryEntry, library, copyBuffer, report)
             if (hasMedia) zip.putFile(TransferArchive.MediaEntry, media, copyBuffer, report)
+            if (hasVideoDb) zip.putFile(TransferArchive.VideoEntry, videoDb, copyBuffer, report)
+            for ((fileName, storeFile) in videoDataStores) {
+                zip.putFile(TransferArchive.VideoSettingsPrefix + fileName, storeFile, copyBuffer, report)
+            }
             for ((relative, file) in files) {
                 // songs are already squeezed, so they go in as they are and the export stays quick
                 val wantedLevel = if (relative.substringBefore('/') in TransferArchive.SongFolders) Deflater.NO_COMPRESSION else Deflater.BEST_SPEED

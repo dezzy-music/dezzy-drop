@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Boceto interactivo — Fixes Mochy + Audiolibros</title>
+<style>
+  * { box-sizing: border-box; margin: 0; font-family: system-ui, -apple-system, sans-serif; }
+  body { background: #0d0d10; color: #fff; display: flex; flex-direction: column; align-items: center; padding: 24px 16px; gap: 20px; }
+  h1 { font-size: 20px; font-weight: 700; text-align: center; }
+  .tabs { display: flex; gap: 6px; background: #18181c; padding: 4px; border-radius: 20px; }
+  .tabs button { border: 0; background: transparent; color: #9a9aa0; padding: 8px 16px; border-radius: 16px; font-size: 13px; font-weight: 600; cursor: pointer; }
+  .tabs button.on { background: #34343a; color: #fff; }
+  .phone { position: relative; width: 360px; height: 740px; border-radius: 42px; overflow: hidden; background: #000; box-shadow: 0 0 0 1px #2e2e34, 0 24px 60px rgba(0,0,0,.65); }
+  .bg-layer { position: absolute; inset: 0; background-size: cover; background-position: center; transition: background-image .35s ease; }
+  .scroll-pane { position: relative; height: 100%; overflow-y: auto; z-index: 2; padding-bottom: 120px; scrollbar-width: none; }
+  .scroll-pane::-webkit-scrollbar { display: none; }
+  /* Hero Mochyy sin corte negro: fade suave con mask-image */
+  .hero { position: relative; height: 390px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding-bottom: 24px; }
+  .hero-wash { position: absolute; inset: 0; background: radial-gradient(circle at 50% 35%, rgba(160,120,70,.75), rgba(20,25,20,.65) 60%, transparent 100%);
+    -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 70%, transparent 100%);
+    mask-image: linear-gradient(180deg, #000 0%, #000 70%, transparent 100%); pointer-events: none; }
+  .hero-cover { position: relative; width: 160px; height: 160px; border-radius: 22px; background: linear-gradient(135deg,#2c3e2e,#111612); box-shadow: 0 16px 36px rgba(0,0,0,.6); display: grid; place-items: center; font-weight: 700; font-size: 13px; color: #d9e6d5; }
+  .hero h2 { position: relative; margin-top: 14px; font-size: 20px; }
+  .hero p { position: relative; font-size: 13px; color: rgba(255,255,255,.78); margin-top: 2px; }
+  .dock { position: relative; display: flex; gap: 8px; margin-top: 14px; background: rgba(24,24,28,.55); backdrop-filter: blur(22px); padding: 4px; border-radius: 22px; }
+  .dock span { padding: 8px 16px; border-radius: 18px; font-size: 12.5px; font-weight: 600; }
+  .dock span:first-child { background: rgba(255,255,255,.22); }
+  .section { padding: 12px 18px; }
+  .section h3 { font-size: 16px; margin-bottom: 10px; text-shadow: 0 1px 6px rgba(0,0,0,.6); }
+  .cards { display: flex; gap: 12px; }
+  .sq { width: 132px; height: 132px; border-radius: 18px; background: rgba(22,22,26,.52); backdrop-filter: blur(22px); padding: 12px; display: flex; align-items: flex-end; font-size: 13px; font-weight: 600; }
+  .controls { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; max-width: 420px; }
+  .btn { border: 0; border-radius: 18px; padding: 9px 14px; font-size: 12.5px; font-weight: 600; cursor: pointer; background: #26262a; color: #fff; }
+  .btn.pri { background: #fff; color: #000; }
+  .toast { position: absolute; top: 18px; left: 20px; right: 20px; z-index: 20; background: #9B2B23; color: #fff; padding: 10px 14px; border-radius: 14px; font-size: 12.5px; font-weight: 600; text-align: center; display: none; }
+  /* Audiobook Night Reader */
+  .paper { position: absolute; inset: 0; background: #F4EEE2; color: #2B2118; padding: 54px 26px; font-family: Georgia, serif; }
+  .paper h4 { font-size: 13px; font-style: italic; color: #8A7356; }
+  .paper h2 { font-size: 20px; font-weight: 400; margin: 4px 0 16px; }
+  .paper p { font-size: 16px; line-height: 1.6; text-align: justify; margin-bottom: 10px; }
+  .hl { background: rgba(240,190,80,.42); }
+  .night-mask { position: absolute; inset: 0; pointer-events: none; z-index: 4;
+    background: radial-gradient(230px 62px at 50% 42%, rgba(255,214,150,.10) 0%, rgba(14,11,8,0) 45%, rgba(14,11,8,.78) 75%, rgba(10,8,6,.95) 100%);
+    transition: opacity .25s ease; }
+  .tray { position: absolute; left: 10px; right: 10px; bottom: 16px; z-index: 10; background: #F3EADA; color: #2B2118; border-radius: 28px; padding: 18px; box-shadow: 0 14px 34px rgba(0,0,0,.35); transition: transform .22s ease, opacity .22s ease; }
+  .tray.hidden { transform: translateY(30px); opacity: 0; pointer-events: none; }
+  .tray-row { display: flex; justify-content: space-around; align-items: center; margin: 12px 0; font-weight: 700; font-size: 15px; }
+  .tray-pills { display: flex; gap: 8px; }
+  .tray-pills span { flex: 1; background: #E6D9C1; border-radius: 18px; text-align: center; padding: 9px 0; font-size: 12.5px; font-weight: 600; }
+</style>
+</head>
+<body>
+<h1>Boceto interactivo de las correcciones</h1>
+<div class="tabs">
+  <button class="on" onclick="showTab(0,this)">1 · Inicio Mochy (scroll)</button>
+  <button onclick="showTab(1,this)">2 · Audiolibro de noche</button>
+</div>
+
+<div class="phone" id="phone0">
+  <div class="toast" id="toast">Solo se aceptan imágenes y videos verticales (9:16)</div>
+  <div class="bg-layer" id="bgLayer" style="background-image:linear-gradient(160deg,#1d5d82,#56b4e9 55%,#1b3554)"></div>
+  <div class="scroll-pane">
+    <div class="hero">
+      <div class="hero-wash"></div>
+      <div class="hero-cover">CIGARETTES</div>
+      <h2>CIGARETTES - imar</h2>
+      <p>Continuar escuchando</p>
+      <div class="dock"><span>Reproducir</span><span>Aleatorio</span><span>Radio</span></div>
+    </div>
+    <div class="section">
+      <h3>Escuchado recientemente</h3>
+      <div class="cards">
+        <div class="sq">Favoritas</div>
+        <div class="sq">Noche</div>
+      </div>
+    </div>
+    <div class="section">
+      <h3>Para ti</h3>
+      <div class="cards">
+        <div class="sq">Mix 1</div>
+        <div class="sq">Mix 2</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="phone" id="phone1" style="display:none" onclick="toggleTray()">
+  <div class="paper">
+    <h4>Capítulo VII</h4>
+    <h2>De la segunda salida</h2>
+    <p>Estando en esto, comenzó a dar voces don Quijote, diciendo: —¡Aquí, aquí, valerosos caballeros!</p>
+    <p><span class="hl">Por acudir a este ruido y estruendo, no se pasó adelante con el escrutinio</span> de los demás libros que quedaban.</p>
+  </div>
+  <div class="night-mask" id="nightMask"></div>
+  <div class="tray" id="tray" onclick="event.stopPropagation()">
+    <div style="height:4px;background:#d8c9ad;border-radius:2px"><div style="width:35%;height:4px;background:#2B2118;border-radius:2px"></div></div>
+    <div class="tray-row"><span>↺ 15</span><span style="font-size:24px">⏸</span><span>30 ↻</span></div>
+    <div class="tray-pills"><span>1.25×</span><span>Índice</span><span>Dormir</span></div>
+  </div>
+</div>
+
+<div class="controls" id="ctrl0">
+  <button class="btn pri" onclick="setBg(0)">Fondo 1 (Azul)</button>
+  <button class="btn pri" onclick="setBg(1)">Cambiar a Fondo 2 (Verde)</button>
+  <button class="btn" onclick="rejectHorizontal()">Probar imagen horizontal</button>
+</div>
+<div class="controls" id="ctrl1" style="display:none">
+  <button class="btn pri" onclick="toggleTray()">Tocar hoja (mostrar/ocultar bandeja)</button>
+  <button class="btn" onclick="toggleNight()">Alternar Día / Noche</button>
+</div>
+
+<script>
+const bgs = [
+  'linear-gradient(160deg,#1d5d82,#56b4e9 55%,#1b3554)',
+  'linear-gradient(160deg,#173b2c,#469d73 55%,#0e2219)'
+];
+function showTab(idx, btn) {
+  document.querySelectorAll('.tabs button').forEach(b => b.classList.remove('on'));
+  btn.classList.add('on');
+  document.getElementById('phone0').style.display = idx === 0 ? 'block' : 'none';
+  document.getElementById('phone1').style.display = idx === 1 ? 'block' : 'none';
+  document.getElementById('ctrl0').style.display = idx === 0 ? 'flex' : 'none';
+  document.getElementById('ctrl1').style.display = idx === 1 ? 'flex' : 'none';
+}
+function setBg(i) { document.getElementById('bgLayer').style.backgroundImage = bgs[i]; }
+function rejectHorizontal() {
+  const t = document.getElementById('toast');
+  t.style.display = 'block';
+  setTimeout(() => t.style.display = 'none', 2200);
+}
+function toggleTray() { document.getElementById('tray').classList.toggle('hidden'); }
+function toggleNight() {
+  const m = document.getElementById('nightMask');
+  m.style.opacity = m.style.opacity === '0' ? '1' : '0';
+}
+</script>
+</body>
+</html>

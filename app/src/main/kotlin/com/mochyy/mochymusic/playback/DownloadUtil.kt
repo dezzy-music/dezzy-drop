@@ -144,6 +144,11 @@ constructor(
         ) { dataSpec ->
             val mediaId = dataSpec.key ?: error("No media id")
 
+            // Audiobook chapters use their direct LibriVox / Internet Archive URL as dataSpec.uri
+            if (com.mochyy.mochymusic.audiobook.isAudiobookMediaId(mediaId)) {
+                return@Factory dataSpec
+            }
+
             // an imported file has no online copy: looking it up by name downloaded some other recording under its id
             if (mediaId.startsWith("LOCAL_")) throw java.io.IOException("$mediaId is a file on this phone, there's nothing to download")
 

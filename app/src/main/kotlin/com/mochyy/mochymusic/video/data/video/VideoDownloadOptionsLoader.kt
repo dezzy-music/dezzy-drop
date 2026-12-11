@@ -48,7 +48,14 @@ class VideoDownloadOptionsLoader
                 if (videoFormats.isEmpty()) return@withContext null
                 val audioFormats = result.playableAudioFormats()
                 VideoDownloadOptions(
-                    video = video,
+                    video = result.playerResponse.videoDetails?.let { details ->
+                        video.copy(
+                            title = details.title ?: video.title,
+                            channelName = details.author ?: video.channelName,
+                            channelId = details.channelId,
+                            duration = details.lengthSeconds.toIntOrNull() ?: video.duration,
+                        )
+                    } ?: video,
                     videoFormats = videoFormats,
                     audioFormats = audioFormats,
                     streamSizes = StreamSizeEstimator.fromInnerTubeFormats(videoFormats, audioFormats, result.durationMs() ?: 0L),

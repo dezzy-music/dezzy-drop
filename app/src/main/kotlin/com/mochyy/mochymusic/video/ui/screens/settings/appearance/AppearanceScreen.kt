@@ -182,7 +182,6 @@ internal fun AppearanceScreen(
             listOf(
                 SettingsDestination.NAVIGATION_BAR,
                 SettingsDestination.DATE_TIME,
-                SettingsDestination.PLAYER_APPEARANCE,
             ).forEach { destination ->
                 nav(DestinationIndex.entry(destination), onClick = { onNavigate(SettingsTarget(destination)) })
             }

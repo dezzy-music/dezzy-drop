@@ -149,13 +149,13 @@ fun ListenTogetherEntryScreen(navController: NavController, viewModel: ListenTog
 
 /* ---------------- the character ---------------- */
 
-/** the character from the original files; asleep she gets the closed eyes laid on the same spot (362,194 of 896x1200) */
+/** the character from the original files; asleep she gets the closed eyes laid on the same spot (228,372 of 875x1520) */
 @Composable
 internal fun DezzyGirl(modifier: Modifier = Modifier, sleeping: Boolean = false) {
     val desaturate = remember { ColorFilter.colorMatrix(ColorMatrix().apply { setToSaturation(0.5f) }) }
     BoxWithConstraints(modifier) {
         val w = maxWidth
-        val h = maxWidth * 1200f / 896f
+        val h = maxWidth * 1520f / 875f
         // the fade is applied once to the whole girl, so the eyes layer stays opaque and hides the open eyes under it
         Box(Modifier.width(w).height(h).alpha(if (sleeping) 0.8f else 1f)) {
             Image(
@@ -172,8 +172,8 @@ internal fun DezzyGirl(modifier: Modifier = Modifier, sleeping: Boolean = false)
                     contentScale = ContentScale.FillBounds,
                     colorFilter = desaturate,
                     modifier = Modifier
-                        .offset(x = w * 362f / 896f, y = h * 194f / 1200f)
-                        .size(width = w * 175f / 896f, height = h * 59f / 1200f),
+                        .offset(x = w * 228f / 875f, y = h * 372f / 1520f)
+                        .size(width = w * 290f / 875f, height = h * 86f / 1520f),
                 )
             }
         }

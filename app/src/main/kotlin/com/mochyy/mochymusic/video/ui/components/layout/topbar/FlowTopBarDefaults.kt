@@ -1,6 +1,8 @@
 // Adapted from Flow by A-EDev (https://github.com/Flow-Tube/Flow), GPL-3.0
 package com.mochyy.mochymusic.video.ui.components.layout.topbar
 
+import com.mochyy.mochymusic.video.ui.theme.flowPageBackground
+import com.mochyy.mochymusic.video.ui.theme.LocalFlowBackdrop
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
@@ -31,8 +33,8 @@ object FlowTopBarDefaults {
     @Composable
     internal fun colors(): TopAppBarColors =
         TopAppBarDefaults.topAppBarColors(
-            containerColor = MaterialTheme.colorScheme.background,
-            scrolledContainerColor = MaterialTheme.colorScheme.surface,
+            containerColor = flowPageBackground(),
+            scrolledContainerColor = if (LocalFlowBackdrop.current) androidx.compose.ui.graphics.Color.Transparent else MaterialTheme.colorScheme.surface,
             titleContentColor = MaterialTheme.colorScheme.onBackground,
             navigationIconContentColor = MaterialTheme.colorScheme.onSurfaceVariant,
             actionIconContentColor = MaterialTheme.colorScheme.onSurfaceVariant,

@@ -1,7 +1,16 @@
 // Adapted from Flow by A-EDev (https://github.com/Flow-Tube/Flow), GPL-3.0
 package com.mochyy.mochymusic.video.ui.screens.library
 
+import com.mochyy.mochymusic.video.ui.theme.flowPageBackground
 import android.app.Activity
+import android.widget.Toast
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.rememberCoroutineScope
+import com.mochyy.mochymusic.downloader.importVideoSelection
+import com.mochyy.mochymusic.ui.component.LocalBottomSheetPageState
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.launch
 import android.net.Uri
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -94,8 +103,47 @@ fun LocalMediaScreen(
             accessCheck++
             viewModel.refresh()
         }
-    val askForAccess = { permissionLauncher.launch(localMediaPermissions()) }
-    LaunchedEffect(Unit) { if (videoAccess == MediaAccess.NONE && musicAccess == MediaAccess.NONE && !askedOnce) askForAccess() }
+    val askForAccess = { permissionLauncher.launch(localMediaPermissions(isVideos)) }
+    val scope = rememberCoroutineScope()
+    val sheet = LocalBottomSheetPageState.current
+    var importing by remember { mutableStateOf(false) }
+    fun importPicked(files: List<Uri>, folder: Uri? = null) {
+        if ((files.isEmpty() && folder == null) || importing) return
+        scope.launch {
+            importing = true
+            try {
+                importVideoSelection(context, files, folder)
+                Toast.makeText(context, R.string.link_download_copied, Toast.LENGTH_SHORT).show()
+            } catch (cancel: CancellationException) {
+                throw cancel
+            } catch (_: Exception) {
+                Toast.makeText(context, R.string.link_download_storage, Toast.LENGTH_SHORT).show()
+            } finally {
+                viewModel.refresh()
+                importing = false
+            }
+        }
+    }
+    val filePicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenMultipleDocuments()) { importPicked(it) }
+    val folderPicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocumentTree()) { folder ->
+        if (folder != null) importPicked(emptyList(), folder)
+    }
+    val showImport = {
+        sheet.show {
+            TextButton(onClick = {
+                sheet.dismiss()
+                if (access == MediaAccess.NONE) askForAccess() else viewModel.refresh()
+            }) { Text(stringResource(R.string.link_download_scan)) }
+            TextButton(onClick = {
+                sheet.dismiss()
+                folderPicker.launch(null)
+            }) { Text(stringResource(R.string.link_download_pick_folder)) }
+            TextButton(onClick = {
+                sheet.dismiss()
+                filePicker.launch(arrayOf("video/*"))
+            }) { Text(stringResource(R.string.link_download_pick_files)) }
+        }
+    }
     // Access granted in app settings arrives while this screen is paused; look again on return.
     LifecycleResumeEffect(Unit) {
         val before = context.videoAccess() to context.musicAccess()
@@ -219,7 +267,7 @@ fun LocalMediaScreen(
                     when {
                         selectionMode -> pluralStringResource(R.plurals.vid_selected_count_template, selectedIds.size, selectedIds.size)
                         openFolder != null && !twoPaneFolders -> openFolder.name
-                        else -> stringResource(R.string.vid_local_media_title)
+                        else -> stringResource(if (isVideos) R.string.link_download_your_videos else R.string.vid_local_media_title)
                     },
                 onBack =
                     when {
@@ -240,7 +288,7 @@ fun LocalMediaScreen(
                 onOpenSettings = onOpenSettings,
             )
         },
-        containerColor = MaterialTheme.colorScheme.background,
+        containerColor = flowPageBackground(),
     ) { padding ->
         Box(Modifier.fillMaxSize().padding(padding)) {
             Column(Modifier.fillMaxSize()) {
@@ -254,7 +302,12 @@ fun LocalMediaScreen(
                         viewModel.selectKind(it)
                     },
                 )
-                if (access != MediaAccess.NONE) {
+                if (isVideos && !selectionMode) {
+                    TextButton(onClick = showImport, enabled = !importing) {
+                        Text(stringResource(R.string.link_download_import_video))
+                    }
+                }
+                if (access != MediaAccess.NONE || state.items.isNotEmpty()) {
                     LocalMediaFilterBar(
                         isVideos = isVideos,
                         view = state.selection.view,
@@ -271,7 +324,7 @@ fun LocalMediaScreen(
                     modifier = Modifier.weight(1f).dismissKeyboardOnPress { focusManager.clearFocus() },
                 ) {
                     when {
-                        access == MediaAccess.NONE -> {
+                        access == MediaAccess.NONE && state.items.isEmpty() && state.folders.isEmpty() -> {
                             val activity = context as? Activity
                             LocalMediaPermissionState(
                                 canAsk = !askedOnce || activity?.canStillAsk() == true,

@@ -1,6 +1,7 @@
 // Adapted from Flow by A-EDev (https://github.com/Flow-Tube/Flow), GPL-3.0
 package com.mochyy.mochymusic.video.data.contentfilter.aislist
 
+import com.mochyy.mochymusic.video.di.VideoScope
 import com.mochyy.mochymusic.BuildConfig
 import com.mochyy.mochymusic.video.data.local.PlayerPreferences
 import com.mochyy.mochymusic.video.data.model.Video
@@ -69,7 +70,7 @@ class AiChannelReporter
     constructor(
         private val preferences: PlayerPreferences,
         private val aiList: AiListRepository,
-        private val client: OkHttpClient,
+        @VideoScope private val client: OkHttpClient,
     ) {
         val enabled: Flow<Boolean> = preferences.aiListReportEnabled
 

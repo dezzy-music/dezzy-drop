@@ -83,6 +83,7 @@ fun LibraryHomeScreen(
     val albums by viewModel.albums.collectAsState()
     val playlists by viewModel.playlists.collectAsState()
     val likedSongs by viewModel.likedSongs.collectAsState()
+    val downloadedVideos by viewModel.downloadedVideos.collectAsState()
     val importedSources by viewModel.importedSources.collectAsState()
     val playlistSources by viewModel.playlistSources.collectAsState()
     val importedAlbums by viewModel.importedAlbums.collectAsState()
@@ -197,6 +198,7 @@ fun LibraryHomeScreen(
                         playlists = playlists.size,
                         playlistCovers = playlists.take(2).flatMap { it.thumbnails },
                         likedSongs = likedSongs,
+                        downloadedVideos = downloadedVideos,
                         importBanner = if (!hideImportBanner || importProgress.isRunning) {
                             {
                                 LibraryImportBanner(
@@ -308,6 +310,7 @@ private fun LazyListScope.libraryAllTab(
     playlists: Int,
     playlistCovers: List<String?>,
     likedSongs: List<Song>,
+    downloadedVideos: List<com.mochyy.mochymusic.video.data.local.entity.DownloadWithItems>,
     importBanner: (@Composable () -> Unit)?,
     onOpen: (YTItem) -> Unit,
     onUnpin: (String) -> Unit,
@@ -323,7 +326,7 @@ private fun LazyListScope.libraryAllTab(
     }
 
     // A completely empty library gets one honest message instead of four zero-count cards.
-    if (songs.isEmpty() && albums == 0 && artists == 0 && playlists == 0 && pinnedItems.isEmpty()) {
+    if (songs.isEmpty() && albums == 0 && artists == 0 && playlists == 0 && pinnedItems.isEmpty() && downloadedVideos.isEmpty()) {
         item(key = "empty") { LibraryEmptyState(text = stringResource(R.string.library_empty_import)) }
         return
     }
@@ -403,6 +406,35 @@ private fun LazyListScope.libraryAllTab(
                 onClick = { navController.navigate("auto_playlist/liked") },
                 sharedElementKey = "playlist-liked",
                 art = { LikedCover(it) },
+                modifier = Modifier.padding(horizontal = SearchHorizontalPadding),
+            )
+        }
+    }
+
+    item(key = "link_downloads") {
+        androidx.compose.material3.TextButton(onClick = { navController.navigate(com.mochyy.mochymusic.downloader.LinkDownloadsRoute) }) {
+            androidx.compose.material3.Text(stringResource(R.string.link_downloads))
+        }
+    }
+    item(key = "local_videos") {
+        androidx.compose.material3.TextButton(onClick = {
+            com.mochyy.mochymusic.ui.screens.video.VideoLaunchBridge.requestLocalLibrary()
+            navController.navigate(com.mochyy.mochymusic.ui.screens.Screens.Videos.route) { launchSingleTop = true }
+        }) {
+            androidx.compose.material3.Text(stringResource(R.string.link_download_your_videos))
+        }
+    }
+
+    if (downloadedVideos.isNotEmpty()) {
+        item(key = "downloaded_videos") {
+            if (likedSongs.isNotEmpty()) {
+                Spacer(modifier = Modifier.height(10.dp))
+            }
+            LibraryWideCard(
+                title = stringResource(R.string.library_downloaded_videos),
+                count = downloadedVideos.size,
+                covers = downloadedVideos.take(4).map { it.download.thumbnailUrl },
+                onClick = { navController.navigate("library/downloaded_videos") },
                 modifier = Modifier.padding(horizontal = SearchHorizontalPadding),
             )
         }

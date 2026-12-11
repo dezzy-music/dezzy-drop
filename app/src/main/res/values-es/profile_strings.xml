@@ -68,4 +68,18 @@
     <string name="profile_your_playlists">Tus listas de reproducción</string>
     <string name="profile_top_artists">Artistas principales</string>
     <string name="profile_top_artists_empty">Los artistas que más escuches aparecerán aquí.</string>
+    <string name="profile_view_full">Ver perfil completo</string>
+    <string name="profile_stats_summary">%1$d publicaciones · %2$d seguidores</string>
+    <string name="profile_create_social">Crea tu perfil social</string>
+    <string name="profile_edit_photo_and_cover">foto y portada</string>
+    <string name="profile_edit_cover_label">Portada</string>
+    <string name="profile_edit_privacy_label">privacidad</string>
+    <string name="profile_edit_private_title">Cuenta privada</string>
+    <string name="profile_edit_private_subtitle">Solo quien te sigue ve tu música y tus publicaciones</string>
+    <string name="profile_edit_create_social_hint">Crea tu perfil social para usar portada</string>
+    <string name="profile_private_pill">Privada</string>
+    <string name="profile_posts_tab">Publicaciones</string>
+    <string name="profile_followers_tab">Seguidores</string>
+    <string name="profile_following_tab">Seguidos</string>
+    <string name="profile_posts_empty">Aún no has publicado nada</string>
 </resources>

@@ -7,6 +7,8 @@
 
 package com.mochyy.mochymusic.ui.screens.settings
 
+import com.mochyy.mochymusic.social.SocialFeatures
+
 import com.mochyy.mochymusic.ui.component.BlurEffectCache
 import com.mochyy.mochymusic.ui.component.rememberDeviceTilt
 import androidx.activity.compose.BackHandler
@@ -183,6 +185,9 @@ import com.mochyy.mochymusic.ui.screens.settings.devspace.DevAvatar
 import com.mochyy.mochymusic.ui.screens.settings.devspace.DevPeople
 import com.mochyy.mochymusic.ui.screens.settings.devspace.openDevUrl
 import com.mochyy.mochymusic.ui.screens.setup.onboarding.IdCardAspect
+import com.mochyy.mochymusic.ui.screens.setup.onboarding.LightIdCardAspect
+import com.mochyy.mochymusic.ui.screens.profile.showEditProfileSheet
+import com.mochyy.mochymusic.ui.screens.profile.rememberLocalProfileCover
 import com.mochyy.mochymusic.ui.screens.setup.onboarding.ProfileIdCard
 import com.mochyy.mochymusic.ui.screens.update.UpdateHeadline
 import com.mochyy.mochymusic.ui.screens.update.rememberUpdateState
@@ -238,6 +243,7 @@ private object MochyGreeting {
 /** Where the header is in its pull-down / scratch / recap life. */
 private enum class HeaderStage { Collapsed, Pulling, Expanding, Expanded, Scanning, Invalid, Story }
 
+private val ProfilePalette get() = com.mochyy.mochymusic.ui.theme.AppThemeState.palette
 private val PageCard: Color get() = com.mochyy.mochymusic.ui.theme.AppThemeState.palette.card
 
 @Composable
@@ -253,7 +259,14 @@ fun ProfileScreen(navController: NavController) {
     val windowHeight = LocalWindowInfo.current.containerSize.height.toFloat()
     val statusBarTop = WindowInsets.stableSystemBars.asPaddingValues().calculateTopPadding()
     val topPx = with(density) { statusBarTop.toPx() }
-    val cornerPx = with(density) { 26.dp.toPx() }
+    val palette = ProfilePalette
+    val light = !palette.isDark
+    val cardAspect = if (light) LightIdCardAspect else IdCardAspect
+    val cardTop = if (light) 154.dp else CardTopDp.dp
+    val cardStart = if (light) 38.dp else HomeContentInset
+    val cardEnd = if (light) 6.dp else HomeContentInset
+    val hintRoom = if (light) 56.dp else 49.dp
+    val cornerPx = with(density) { (if (light) 36.dp else 26.dp).toPx() }
 
     val (localUsername) = rememberPreference(UsernameKey, "")
     val (innerTubeCookie) = rememberPreference(InnerTubeCookieKey, "")
@@ -268,6 +281,16 @@ fun ProfileScreen(navController: NavController) {
     val cardPress = remember { MutableInteractionSource() }
     val cardPressed by cardPress.collectIsPressedAsState()
     val profileViewModel: UserProfileViewModel = hiltViewModel()
+    val socialPubkey by profileViewModel.socialPubkey.collectAsState()
+    val socialProfile by profileViewModel.socialProfile.collectAsState()
+    val localCover = rememberLocalProfileCover().takeIf { socialPubkey == null }
+    val coverImage = socialProfile?.banner ?: localCover?.image
+    val coverVideo = socialProfile?.bannerVideo ?: localCover?.video
+    val socialFollowersCount by profileViewModel.socialFollowersCount.collectAsState()
+    val myPosts by profileViewModel.myPosts.collectAsState()
+    LaunchedEffect(socialPubkey) {
+        if (socialPubkey != null) profileViewModel.refreshSocialProfile()
+    }
 
     var liveAccountName by remember { mutableStateOf<String?>(null) }
     LaunchedEffect(innerTubeCookie) {
@@ -292,9 +315,10 @@ fun ProfileScreen(navController: NavController) {
     val photo: Any? = profilePicUri.takeIf { it.isNotBlank() }?.let { if (it.contains("://")) it else "file://$it" }
 
     // keep the morphing card's look current if Edit Profile changes the active profile while the sheet is open
-    LaunchedEffect(profileSheet.isOpen, accountName, photo, cardNumber, joinedText) {
+    val cardLook = CardLook(accountName, photo, cardNumber, joinedText, coverImage, coverVideo, socialPubkey)
+    LaunchedEffect(profileSheet.isOpen, cardLook) {
         if (profileSheet.isOpen) {
-            profileSheet.updateLook(CardLook(accountName, photo, cardNumber, joinedText))
+            profileSheet.updateLook(cardLook)
         }
     }
 
@@ -325,9 +349,12 @@ fun ProfileScreen(navController: NavController) {
     // the player covering the page is a hold, not a stop, so opening it doesn't recompose the whole page
     val time = rememberRecapTime(running = !storyCovering, held = { profile.holdsPage || obscured.value })
     val measurer = rememberTextMeasurer()
-    val giant = remember {
-        GiantTextState("DEZZY", filledRows = 0..0).apply { color = { lerp(HeaderText, StoryTextDark, expand) } }
+    val giant = remember(light) {
+        GiantTextState("DEZZY", filledRows = 0..0).apply {
+            color = { lerp(if (light) Color.Transparent else HeaderText, StoryTextDark, expand) }
+        }
     }
+    val cardSheen = { (0.5f + deviceTilt.rotationY / 28f).coerceIn(0f, 1f) }
 
     // whether there's a recap waiting, so the pull hint can say so now and then
     var recapWaiting by remember { mutableStateOf(false) }
@@ -425,10 +452,10 @@ fun ProfileScreen(navController: NavController) {
                     ) to RecapAnchors(
                         expandedCard = cardOnScreen,
                         headerCard = Rect(
-                            offset = Offset(cardOnScreen.left, headerTop + top + with(density) { CardTopDp.dp.toPx() }),
+                            offset = Offset(cardOnScreen.left, headerTop + top + with(density) { cardTop.toPx() }),
                             size = cardOnScreen.size,
                         ),
-                        headerHeight = headerTop + collapsedHeaderPx(top, cardOnScreen.height, density.density),
+                        headerHeight = headerTop + top + cardOnScreen.height + with(density) { (cardTop + hintRoom).toPx() },
                         topInset = headerTop + top,
                     )
                 }
@@ -463,7 +490,6 @@ fun ProfileScreen(navController: NavController) {
     val glassState = remember { GlassState() }
     val bottomBarInset = LocalPlayerAwareWindowInsets.current.asPaddingValues().calculateBottomPadding()
 
-    val palette = com.mochyy.mochymusic.ui.theme.AppThemeState.palette
     // the Mochy page, and over it the profile page when the card has been tapped
     Box(modifier = Modifier.fillMaxSize().background(palette.page)) {
         BoxWithConstraints(
@@ -483,6 +509,7 @@ fun ProfileScreen(navController: NavController) {
         ) {
             val viewportH = constraints.maxHeight.toFloat()
             val inset = with(density) { HomeContentInset.toPx() }
+            val portraitMargins = cardStart + cardEnd
             // on its side the header is the left pane, the card as big as fits between the logo and the bottom bar
             // upright on a tablet the id card stops at 380dp instead of stretching across the screen
             val maxCardW = with(density) { 380.dp.toPx() }
@@ -490,16 +517,16 @@ fun ProfileScreen(navController: NavController) {
             val landscapeTop = topPx + with(density) { LandscapeCardTop.toPx() }
             val landscapeBottom = viewportH - with(density) { (bottomBarInset + LandscapeHintRoom).toPx() }
             val cardW = if (landscape) {
-                minOf(paneW - 2 * inset, (landscapeBottom - landscapeTop).coerceAtLeast(1f) * IdCardAspect)
+                minOf(paneW - 2 * inset, (landscapeBottom - landscapeTop).coerceAtLeast(1f) * cardAspect)
             } else {
-                minOf(constraints.maxWidth - 2 * inset, maxCardW)
+                minOf(constraints.maxWidth - with(density) { portraitMargins.toPx() }, maxCardW)
             }
-            val cardH = cardW / IdCardAspect
-            val collapsedH = if (landscape) viewportH else collapsedHeaderPx(topPx, cardH, density.density)
+            val cardH = cardW / cardAspect
+            val collapsedH = if (landscape) viewportH else topPx + cardH + with(density) { (cardTop + hintRoom).toPx() }
             val cardTopCollapsed = if (landscape) {
                 landscapeTop + ((landscapeBottom - landscapeTop - cardH) / 2f).coerceAtLeast(0f)
             } else {
-                topPx + with(density) { CardTopDp.dp.toPx() }
+                topPx + with(density) { cardTop.toPx() }
             }
             val cardTopExpanded = viewportH * 0.49f - cardH / 2f
             val pullRange = (viewportH - collapsedH).coerceAtLeast(1f)
@@ -593,18 +620,45 @@ fun ProfileScreen(navController: NavController) {
                                 }
                             }
                             .then(if (landscape) Modifier.clipEndRounded(cornerPx) else Modifier.clipBottomRounded { cornerPx * (1f - expand) })
-                            .drawBehind { drawRect(lerp(HeaderGrey, StoryDark, expand)) }
+                            .drawBehind { drawRect(lerp(if (light) palette.stage else HeaderGrey, StoryDark, expand)) }
                             .giantText(giant, time, measurer, centerY = { windowHeight / 2f - rootOnScreen.y })
-                            .recapDots(color = { lerp(HeaderDots, StoryDots, expand) }),
+                            .recapDots(
+                                color = { lerp(if (light) Color.Black.copy(alpha = 0.08f) else HeaderDots, StoryDots, expand) },
+                                spacing = if (light) 18.dp else 17.dp,
+                                radius = if (light) 1.dp else 1.3.dp,
+                            ),
                     ) {
+                        if (light) {
+                            Text(
+                                text = "Z",
+                                color = Color.Black.copy(alpha = 0.035f),
+                                fontSize = 330.sp,
+                                fontWeight = FontWeight.ExtraBold,
+                                maxLines = 1,
+                                modifier = Modifier.align(Alignment.TopEnd).offset(x = 30.dp, y = (-54).dp)
+                                    .graphicsLayer { alpha = 1f - expand },
+                            )
+                            if (!landscape) Icon(
+                                painterResource(R.drawable.star),
+                                contentDescription = null,
+                                tint = palette.primary,
+                                modifier = Modifier
+                                    .offset(x = cardStart, y = statusBarTop + 48.dp)
+                                    .size(34.dp)
+                                    .graphicsLayer {
+                                        alpha = ((1f - expand * 3f) * (1f - collapseProgress * 1.6f)).coerceIn(0f, 1f) * contentIn.value
+                                        translationY = (1f - contentIn.value) * 24.dp.toPx()
+                                    },
+                            )
+                        }
                         // greeting (in the header; its scrolled-away twin lives in the top bar); on its side it heads the cards at the right
                         if (!landscape) Text(
                             text = stringResource(R.string.profile_greeting_format, stringResource(MochyGreeting.currentRes), accountName.ifBlank { stringResource(R.string.profile_greeting_fallback) }),
-                            style = PageTitle,
+                            style = if (light) PageTitle.copy(fontSize = 24.sp, letterSpacing = (-0.9).sp) else PageTitle,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
                             modifier = Modifier
-                                .padding(start = HomeContentInset, end = HomeContentInset, top = statusBarTop + 80.dp)
+                                .padding(start = cardStart, end = HomeContentInset, top = statusBarTop + if (light) 96.dp else 80.dp)
                                 .graphicsLayer {
                                     alpha = ((1f - expand * 3f) * (1f - collapseProgress * 1.6f)).coerceIn(0f, 1f) * contentIn.value
                                     translationY = (1f - contentIn.value) * 24.dp.toPx()
@@ -629,12 +683,12 @@ fun ProfileScreen(navController: NavController) {
                                     } else {
                                         Modifier
                                             .align(Alignment.TopCenter)
-                                            .widthIn(max = 380.dp + HomeContentInset * 2)
+                                            .widthIn(max = 380.dp + portraitMargins)
                                             .fillMaxWidth()
-                                            .padding(horizontal = HomeContentInset)
+                                            .padding(start = cardStart, end = cardEnd)
                                     }
                                 )
-                                .aspectRatio(IdCardAspect)
+                                .aspectRatio(cardAspect)
                                 .offset { androidx.compose.ui.unit.IntOffset(0, lerpF(cardTopCollapsed, cardTopExpanded, expand).roundToInt()) }
                                 .onPlaced { profile.cardSlot = it }
                                 .onGloballyPositioned { coords ->
@@ -682,7 +736,7 @@ fun ProfileScreen(navController: NavController) {
                                         profileSheet.open(
                                             popup = zoomOutState,
                                             from = from,
-                                            look = CardLook(accountName, photo, cardNumber, joinedText),
+                                            look = cardLook,
                                             tiltX = profile.cardTiltX,
                                             tiltY = profile.cardTiltY,
                                             pressScale = cardPressScale,
@@ -692,7 +746,11 @@ fun ProfileScreen(navController: NavController) {
                                 ) {
                                     if (expand > 0f) return@combinedClickable
                                     haptics.performHapticFeedback(HapticFeedbackType.ContextClick)
-                                    profile.open()
+                                    zoomOutState.showEditProfileSheet(
+                                        currentName = accountName,
+                                        currentPhoto = photo,
+                                        onOpenSocialWelcome = if (SocialFeatures.Enabled) ({ navController.navigate("social/welcome") }) else null,
+                                    )
                                 },
                         ) {
                             if (!showBack) {
@@ -707,6 +765,11 @@ fun ProfileScreen(navController: NavController) {
                                     marqueeRunning = { !profile.holdsPage && !profileSheet.isOpen && !obscured.value },
                                     showEditHint = true,
                                     pressed = { cardPressed && stage == HeaderStage.Collapsed && !profileSheet.isOpen },
+                                    bannerUrl = coverImage,
+                                    bannerVideoUrl = coverVideo,
+                                    bannerKey = socialPubkey,
+                                    profileAppearance = true,
+                                    sheen = cardSheen,
                                 )
                             } else {
                                 val range = (recap as? RecapAvailability.Ready)?.stats?.range
@@ -722,6 +785,11 @@ fun ProfileScreen(navController: NavController) {
                                     onScratchProgress = { if (it >= 0.55f) onScratched() },
                                     marqueeRunning = { !profile.holdsPage && !obscured.value },
                                     modifier = Modifier.graphicsLayer { rotationY = 180f },
+                                    profileAppearance = true,
+                                    sheen = cardSheen,
+                                    bannerUrl = coverImage,
+                                    bannerVideoUrl = coverVideo,
+                                    bannerKey = socialPubkey,
                                 )
                             }
                         }
@@ -751,7 +819,7 @@ fun ProfileScreen(navController: NavController) {
                             Icon(
                                 painter = painterResource(R.drawable.expand_more),
                                 contentDescription = stringResource(R.string.profile_pull_down_cd),
-                                tint = palette.secondary,
+                                tint = if (light) palette.faint else palette.secondary,
                                 modifier = Modifier
                                     .size(30.dp)
                                     .graphicsLayer {
@@ -765,7 +833,7 @@ fun ProfileScreen(navController: NavController) {
                             if (recapWaiting) {
                                 Text(
                                     text = if (landscape) stringResource(R.string.recap_tap_hint) else stringResource(R.string.profile_swipe_down_hint),
-                                    style = MonoSmall.copy(color = palette.secondary),
+                                    style = MonoSmall.copy(color = if (light) palette.faint else palette.secondary),
                                     maxLines = 1,
                                     modifier = Modifier.graphicsLayer {
                                         val w = hintWords.value
@@ -834,7 +902,21 @@ fun ProfileScreen(navController: NavController) {
                                 modifier = Modifier.graphicsLayer { alpha = 1f - collapseProgress },
                             )
                         }
-                        Spacer(Modifier.height(24.dp))
+                        Spacer(Modifier.height(if (light) 20.dp else 24.dp))
+                        ViewFullProfileCard(
+                            photo = photo,
+                            subtitle =
+                                if (!SocialFeatures.Enabled) {
+                                    val minutes = (totalListeningMs / 60_000L).coerceAtLeast(0L)
+                                    stringResource(R.string.profile_light_listening_summary, minutes / 60, minutes % 60)
+                                } else if (socialPubkey != null) {
+                                    stringResource(R.string.profile_stats_summary, myPosts.size, socialFollowersCount)
+                                } else {
+                                    stringResource(R.string.profile_create_social)
+                                },
+                            onClick = { profile.open() },
+                        )
+                        Spacer(Modifier.height(16.dp))
                         ListeningTimeCard(totalListeningMs, onViewStats = { navController.navigate("stats") })
                         Spacer(Modifier.height(16.dp))
                         val openDevSpace: (Int) -> Unit = { personIndex ->
@@ -859,8 +941,6 @@ fun ProfileScreen(navController: NavController) {
                         DeveloperCard(onClick = { navController.navigate("developer_space") })
                         Spacer(Modifier.height(16.dp))
                         DiscordCard(onClick = { context.openDevUrl(DiscordUrl) })
-                        Spacer(Modifier.height(16.dp))
-                        com.mochyy.mochymusic.ui.screens.social.SocialEntryCard(navController)
                         Spacer(Modifier.height(28.dp))
                         Text(stringResource(R.string.profile_settings_title), style = PageTitle.copy(fontSize = 15.sp), modifier = Modifier.padding(start = 2.dp, bottom = 10.dp))
                         OpenSettingsRow(onClick = { navController.navigate("mochy_settings") })
@@ -1039,9 +1119,6 @@ private val TopBarLogoTop = 32.dp
 /** Inner padding every card on this page shares. */
 private val CardPadding = PaddingValues(horizontal = 20.dp, vertical = 20.dp)
 
-/** The collapsed header: inset, logo, greeting, the card, and room for the pull hint. */
-private fun collapsedHeaderPx(top: Float, cardH: Float, density: Float): Float = top + CardTopDp * density + cardH + 49f * density
-
 /** Clips to the bounds with only the bottom corners rounded, by a radius that can change every frame. */
 private fun Modifier.clipBottomRounded(radius: () -> Float): Modifier = graphicsLayer {
     val r = radius()
@@ -1153,7 +1230,7 @@ private fun VersionCard(
                     overflow = TextOverflow.Ellipsis,
                 )
                 if (updateHeadline != null) {
-                    Text(updateHeadline, style = TextStyle(fontFamily = InterFontFamily, fontSize = 12.sp, color = Color(0xFF88FF76)), maxLines = 2)
+                    Text(updateHeadline, style = TextStyle(fontFamily = InterFontFamily, fontSize = 12.sp, color = if (ProfilePalette.isDark) Color(0xFF88FF76) else Color(0xFF2E8B1F)), maxLines = 2)
                 }
             }
             Spacer(Modifier.width(10.dp))
@@ -1264,7 +1341,7 @@ private fun DeveloperCard(onClick: () -> Unit) {
         Spacer(Modifier.width(12.dp))
         Text(
             stringResource(R.string.profile_meet_dev_contributors),
-            style = TextStyle(fontFamily = InterFontFamily, fontWeight = FontWeight.Bold, fontSize = 15.sp, letterSpacing = (-0.6).sp, color = Color(0xFF9A9A9A)),
+            style = TextStyle(fontFamily = InterFontFamily, fontWeight = FontWeight.Bold, fontSize = 15.sp, letterSpacing = (-0.6).sp, color = if (ProfilePalette.isDark) Color(0xFF9A9A9A) else ProfilePalette.secondary),
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier.weight(1f),
@@ -1319,7 +1396,7 @@ private fun DiscordCard(onClick: () -> Unit) {
             modifier = Modifier
                 .size(face)
                 .clip(CircleShape)
-                .background(Color.White),
+                .background(if (ProfilePalette.isDark) Color.White else ProfilePalette.card),
         )
         Spacer(Modifier.width(12.dp))
         Text(
@@ -1349,11 +1426,89 @@ private fun OpenSettingsRow(onClick: () -> Unit) {
             modifier = Modifier
                 .size(36.dp)
                 .clip(CircleShape)
-                .background(Color(0xFFD9D9D9)),
+                .background(if (ProfilePalette.isDark) Color(0xFFD9D9D9) else ProfilePalette.pillTrack),
             contentAlignment = Alignment.Center,
         ) {
-            Icon(painterResource(R.drawable.settings), contentDescription = null, tint = Color(0xFF232323), modifier = Modifier.size(18.dp))
+            Icon(painterResource(R.drawable.settings), contentDescription = null, tint = if (ProfilePalette.isDark) Color(0xFF232323) else ProfilePalette.primary, modifier = Modifier.size(18.dp))
         }
         Text(stringResource(R.string.profile_open_settings), style = PageTitle.copy(fontSize = 17.sp, fontWeight = FontWeight.SemiBold))
+    }
+}
+
+@Composable
+private fun ViewFullProfileCard(
+    photo: Any?,
+    subtitle: String,
+    onClick: () -> Unit,
+) {
+    val palette = com.mochyy.mochymusic.ui.theme.AppThemeState.palette
+    val bg = palette.pillActiveBg
+    val fg = palette.pillActiveText
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(14.dp),
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(22.dp))
+            .background(bg)
+            .clickable(onClick = onClick)
+            .padding(horizontal = 14.dp, vertical = 12.dp),
+    ) {
+        Box(
+            modifier = Modifier
+                .size(44.dp)
+                .clip(CircleShape)
+                .background(fg.copy(alpha = 0.14f)),
+            contentAlignment = Alignment.Center,
+        ) {
+            if (photo != null) {
+                coil3.compose.AsyncImage(
+                    model = photo,
+                    contentDescription = null,
+                    contentScale = ContentScale.Crop,
+                    modifier = Modifier.fillMaxSize(),
+                )
+            } else {
+                Icon(
+                    painter = painterResource(R.drawable.person),
+                    contentDescription = null,
+                    tint = fg,
+                    modifier = Modifier.size(22.dp),
+                )
+            }
+        }
+        Column(modifier = Modifier.weight(1f)) {
+            Text(
+                text = stringResource(R.string.profile_view_full),
+                style = PageTitle.copy(fontSize = 16.sp, fontWeight = FontWeight.Bold, color = fg),
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+            Spacer(Modifier.height(2.dp))
+            Text(
+                text = subtitle,
+                style = TextStyle(
+                    fontFamily = FontFamily.Monospace,
+                    fontSize = 11.5.sp,
+                    color = fg.copy(alpha = 0.65f),
+                ),
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
+        Box(
+            modifier = Modifier
+                .size(36.dp)
+                .clip(CircleShape)
+                .background(fg),
+            contentAlignment = Alignment.Center,
+        ) {
+            Icon(
+                painter = painterResource(R.drawable.chevron_right_px),
+                contentDescription = null,
+                tint = bg,
+                modifier = Modifier.size(18.dp),
+            )
+        }
     }
 }

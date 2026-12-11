@@ -16,3 +16,10 @@ https://github.com/Flow-Tube/Flow
 Flow itself builds on or includes code from NewPipe, NewPipeExtractor,
 PipePipe, LibreTube, Metrolist, and Snowball (org.tartarus.snowball,
 BSD-3-Clause).
+
+CloudStream
+-----------
+
+Dezzy includes Android code from the recloudstream project (GPL-3.0),
+based on commit 4e4ab08. Its license and source are in modules/cloudstream.
+https://github.com/recloudstream/cloudstream

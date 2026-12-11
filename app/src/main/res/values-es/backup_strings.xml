@@ -3,7 +3,7 @@
     <!-- integraciones: copias de seguridad -->
     <string name="integration_backup_name">Copia de seguridad</string>
     <string name="integration_backup_desc">Mantén tu biblioteca y estadísticas a salvo en tu nube</string>
-    <string name="backup_page_subtitle">Tus listas, me gusta, estadísticas de escucha, recap, perfil y ajustes en tu nube personal.</string>
+    <string name="backup_page_subtitle">Tus listas, me gusta, estadísticas de escucha, recap, perfil, ajustes y tus videos en tu nube personal.</string>
 
     <!-- destino de las copias -->
     <string name="backup_group_where">Guardar copia en</string>
@@ -99,4 +99,26 @@
     <string name="cloud_problem_busy">La nube está ocupada en este momento.</string>
     <string name="cloud_problem_denied">Cancelaste el acceso en la página de inicio de sesión.</string>
     <string name="cloud_problem_expired">El enlace de inicio de sesión ha expirado.</string>
+
+    <!-- qué copiar y descargas -->
+    <string name="backup_what_title">Qué copiar</string>
+    <string name="backup_what_data_title">Tus datos</string>
+    <string name="backup_what_data_music">Música: listas, me gusta, estadísticas, perfil y ajustes</string>
+    <string name="backup_what_data_videos">Videos: suscripciones, me gusta, historial, playlists y notas</string>
+    <string name="backup_what_downloads_title">Incluir descargas</string>
+    <string name="backup_what_downloads_sizes">Canciones %1$s · Videos %2$s</string>
+    <string name="backup_what_downloads_webdav_only">Las descargas solo se guardan en WebDAV (tu servidor o NAS): en Dropbox y OneDrive gratis no caben.</string>
+    <string name="backup_wifi_charging_title">Solo con Wi-Fi y cargando</string>
+    <string name="backup_wifi_charging_desc">Así no gasta tus datos ni tu batería</string>
+    <string name="backup_uploading_downloads">Subiendo descargas</string>
+    <string name="backup_downloading_downloads">Bajando descargas</string>
+    <string name="backup_downloads_progress">%1$d de %2$d archivos · sigue aunque cierres la app</string>
+    <string name="backup_downloads_bytes">%1$s / %2$s</string>
+    <string name="backup_downloads_notif_channel">Descargas en la nube</string>
+    <string name="backup_downloads_notif_upload">Respaldando descargas</string>
+    <string name="backup_downloads_notif_download">Restaurando descargas</string>
+    <string name="backup_downloads_notif_restart">Reinicia Dezzy para terminar</string>
+    <string name="backup_downloads_restore_offer_title">Descargas disponibles en WebDAV</string>
+    <string name="backup_downloads_restore_offer_desc">Baja tus canciones y videos respaldados a este teléfono en segundo plano.</string>
+    <string name="backup_downloads_restore_offer_btn">Restaurar descargas</string>
 </resources>

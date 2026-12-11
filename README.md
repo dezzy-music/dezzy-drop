@@ -255,6 +255,12 @@ Forks are welcome, that's what open source is for! Just two asks:
 - **lrc.red** ([Web](https://lrc.red)) -- Word-timed lyrics for millions of songs, free for everyone
 - **InnertubeX** by [nyxiereal](https://github.com/nyxiereal) [Their repo](https://github.com/metrolistGroup/innertubex) For The Youtube stream extration lib
 - **Flow** by [A-EDev](https://github.com/A-EDev) ([Repository](https://github.com/Flow-Tube/Flow)) -- For the Videos tab, video player, Shorts, subscriptions, feeds and video downloads (GPL-3.0).
+- [CloudStream](https://github.com/recloudstream/cloudstream) by recloudstream contributors powers Movies and Series in Dezzy (GPL-3.0).
+- [yt-dlp](https://github.com/yt-dlp/yt-dlp) and [youtubedl-android](https://github.com/yausername/youtubedl-android) for public media extraction on Android.
+- [FFmpeg](https://ffmpeg.org/) for muxing and audio conversion.
+- [gallery-dl](https://github.com/mikf/gallery-dl) for its open-source image gallery downloader.
+- **BitChord** by [ayhamo](https://github.com/ayhamo) ([Repository](https://github.com/ayhamo/BitChord)) -- Inspiration for the Automix-style cover art transition during CrossMix (GPL-3.0).
+- **MediaPipe** by [Google](https://github.com/google-ai-edge/mediapipe) -- On-device image segmentation that cuts the artist out of genre cards in Search (Apache 2.0).
 
 ---
 

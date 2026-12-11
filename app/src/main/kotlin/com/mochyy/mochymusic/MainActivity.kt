@@ -2,6 +2,9 @@
 
 package com.mochyy.mochymusic
 
+import com.mochyy.mochymusic.social.SocialFeatures
+import com.mochyy.mochymusic.ui.screens.experiences.LocalExperienceWallpaper
+
 import android.Manifest
 import android.annotation.SuppressLint
 import android.app.PendingIntent
@@ -692,6 +695,7 @@ class MainActivity : ComponentActivity() {
             ) {
                 val glassState = remember { GlassState().also { rootGlassState = it } }
                 val hideAppChrome = remember { mutableStateOf(false) }
+                val hideMusicMiniPlayer = remember { mutableStateOf(false) }
                 val detailAccentColor = remember { mutableStateOf<Color?>(null) }
                 val focusManager = LocalFocusManager.current
                 val density = LocalDensity.current
@@ -958,7 +962,7 @@ class MainActivity : ComponentActivity() {
                 }
 
                 // a call that rings or starts from outside the app opens its screen
-                com.mochyy.mochymusic.ui.screens.calls.CallRouter(navController)
+                if (SocialFeatures.Enabled) com.mochyy.mochymusic.ui.screens.calls.CallRouter(navController)
 
                 val currentTitleRes = remember(navBackStackEntry) {
                     when (navBackStackEntry?.destination?.route) {
@@ -1006,6 +1010,8 @@ class MainActivity : ComponentActivity() {
                     LocalPlayerConnection provides playerConnection,
                     LocalGlassState provides glassState,
                     LocalHideAppChrome provides hideAppChrome,
+                    LocalHideMusicMiniPlayer provides hideMusicMiniPlayer,
+                    LocalAppBarHeight provides navPadding,
                     LocalDetailAccentColor provides detailAccentColor,
                     LocalArtworkColor provides themeColor,
                     LocalPlayerAwareWindowInsets provides playerAwareWindowInsets,
@@ -1213,6 +1219,7 @@ class MainActivity : ComponentActivity() {
                                             )
                                         }
 
+                                        if (!hideAppChrome.value && !hideMusicMiniPlayer.value) {
                                         // folded bar: the mini player pulls in from both sides and drops into the tabs' row
                                         val foldedMiniPill = if (wideBar == null) miniPill.pulledIn(navFoldProgress.value) else miniPill
                                         CompositionLocalProvider(com.mochyy.mochymusic.ui.component.LocalMiniPillFrame provides foldedMiniPill) {
@@ -1226,6 +1233,7 @@ class MainActivity : ComponentActivity() {
                                                         (1f - playerBottomSheetState.progress.coerceIn(0f, 1f))
                                                 },
                                             )
+                                        }
                                         }
 
                                         if (wideBar != null) {
@@ -1312,9 +1320,16 @@ class MainActivity : ComponentActivity() {
                                     val appContentObscured = remember(playerBottomSheetState) {
                                         derivedStateOf { playerBottomSheetState.progress > 0.001f }
                                     }
+                                    val wallpaperConfig by com.mochyy.mochymusic.ui.theme.CustomBackgroundStore.config.collectAsState()
+                                    val wallpaperGlass = remember { GlassState() }
+                                    val experienceWallpaper = wallpaperConfig.enabled && !wallpaperConfig.localFilePath.isNullOrBlank() &&
+                                        currentRoute?.substringBefore('?')?.substringBefore('/') in setOf(
+                                            Screens.Experiences.route, "music_map", "where_plays",
+                                        )
                                     SharedTransitionLayout {
                                     CompositionLocalProvider(
                                         LocalSharedTransitionScope provides this,
+                                        LocalExperienceWallpaper provides wallpaperGlass.takeIf { experienceWallpaper },
                                         LocalAppContentObscured provides appContentObscured,
                                         // a module page standing in for one of mochy's opens things the way the page it replaces would
                                         com.mochyy.mochymusic.ui.screens.settings.modules.LocalModuleNavController provides navController,
@@ -1332,6 +1347,14 @@ class MainActivity : ComponentActivity() {
                                     com.mochyy.mochymusic.ui.screens.settings.modules.ModuleAppBackground(
                                         currentRoute = currentRoute,
                                         modifier = Modifier.fillMaxSize(),
+                                    )
+                                    val isMusicPlayingNow by (playerConnection?.isPlaying?.collectAsState() ?: remember { mutableStateOf(false) })
+                                    com.mochyy.mochymusic.ui.theme.CustomBackgroundOverlay(
+                                        isMusicPlaying = isMusicPlayingNow,
+                                        playerExpandProgress = { playerBottomSheetState.progress },
+                                        modifier = Modifier.fillMaxSize().then(
+                                            if (experienceWallpaper) Modifier.glassRoot(wallpaperGlass) else Modifier,
+                                        ),
                                     )
                                     Row(Modifier.fillMaxSize()) {
                                     if (settingsPane) {
@@ -1434,6 +1457,11 @@ class MainActivity : ComponentActivity() {
 
                     // "controlling living room tv" sits over the app at the top left, and steps aside while the player is open
                     val playerOpen by remember { derivedStateOf { playerBottomSheetState.progress > 0.2f } }
+                    com.mochyy.mochymusic.downloader.LinkDownloadHost(
+                        navController = navController,
+                        enabled = setupCompleted && !forceShowSetup,
+                        showProgress = !playerOpen,
+                    )
                     if (!playerOpen) {
                         Box(Modifier.fillMaxSize()) {
                             com.mochyy.mochymusic.ui.screens.devices.ControllingPill(
@@ -1693,7 +1721,22 @@ class MainActivity : ComponentActivity() {
         return true
     }
 
+    override fun onWindowFocusChanged(hasFocus: Boolean) {
+        super.onWindowFocusChanged(hasFocus)
+        if (hasFocus && !isTelevision()) {
+            runCatching { com.mochyy.mochymusic.downloader.LinkDownloadOpener.clipboard(this) }
+        }
+    }
+
     private fun handleDeepLinkIntent(intent: Intent, navController: NavHostController) {
+        if (intent.action == Intent.ACTION_SEND && intent.type == "text/plain") {
+            val text = intent.getCharSequenceExtra(Intent.EXTRA_TEXT)?.toString().orEmpty()
+            if (com.mochyy.mochymusic.downloader.LinkDownloadOpener.share(text)) {
+                intent.action = null
+                intent.removeExtra(Intent.EXTRA_TEXT)
+                return
+            }
+        }
         // the device link's notification opens its sheet
         if (intent.action == com.mochyy.mochymusic.link.phone.PhoneLinkService.ActionOpenTvLink) {
             intent.action = null
@@ -1708,7 +1751,7 @@ class MainActivity : ComponentActivity() {
             intent.action = null
             intent.removeExtra(com.mochyy.mochymusic.calls.CallNotifications.ExtraCallId)
             intent.removeExtra(com.mochyy.mochymusic.calls.CallNotifications.ExtraPeer)
-            when {
+            if (SocialFeatures.Enabled) when {
                 id != null -> navController.navigate("call/$id?answer=$answer")
                 peer != null -> navController.navigate("call/new?peer=$peer")
             }
@@ -1716,13 +1759,13 @@ class MainActivity : ComponentActivity() {
         }
         if (intent.action == com.mochyy.mochymusic.calls.CallNotifications.ActionOpenCallSettings) {
             intent.action = null
-            navController.navigate("social/settings/calls")
+            if (SocialFeatures.Enabled) navController.navigate("social/settings/calls")
             return
         }
         // a likes / comments notice opens Activity
         if (intent.action == com.mochyy.mochymusic.social.ChatNotifier.ActionOpenActivity) {
             intent.action = null
-            navController.navigate("social/activity")
+            if (SocialFeatures.Enabled) navController.navigate("social/activity")
             return
         }
         // a chat notification opens that chat (or the chats list for requests and the group)
@@ -1731,7 +1774,7 @@ class MainActivity : ComponentActivity() {
             val toChat = intent.action == com.mochyy.mochymusic.social.ChatNotifier.ActionOpenChat && peer?.matches(Regex("[0-9a-f]{64}")) == true
             intent.action = null
             intent.removeExtra(com.mochyy.mochymusic.social.ChatNotifier.ExtraPeer)
-            navController.navigate(if (toChat) "social/chat/$peer" else "social/chats")
+            if (SocialFeatures.Enabled) navController.navigate(if (toChat) "social/chat/$peer" else "social/chats")
             return
         }
         if (handleRecognitionIntent(intent, navController)) return
@@ -1741,8 +1784,10 @@ class MainActivity : ComponentActivity() {
         if (uri.scheme == "dezzy" && uri.host == "loops-callback") {
             intent.data = null
             intent.removeExtra(Intent.EXTRA_TEXT)
-            com.mochyy.mochymusic.clips.loops.LoopsCallback.offer(uri)
-            navController.navigate("clips/loops-login") { launchSingleTop = true }
+            if (SocialFeatures.Enabled) {
+                com.mochyy.mochymusic.clips.loops.LoopsCallback.offer(uri)
+                navController.navigate("clips/loops-login") { launchSingleTop = true }
+            }
             return
         }
         // dezzy://link?c=CODE only hands the code to the linking screen; nothing is linked without the person confirming
@@ -1867,6 +1912,8 @@ private object AppContentNeverObscured : androidx.compose.runtime.State<Boolean>
 }
 
 val LocalHideAppChrome = staticCompositionLocalOf { mutableStateOf(false) }
+val LocalHideMusicMiniPlayer = staticCompositionLocalOf { mutableStateOf(false) }
+val LocalAppBarHeight = androidx.compose.runtime.compositionLocalOf { NavigationBarHeight }
 
 private const val UpdateSnoozeWindowMillis = 24L * 60L * 60L * 1000L
 

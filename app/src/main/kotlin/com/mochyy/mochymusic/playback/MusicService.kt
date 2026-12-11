@@ -4,6 +4,8 @@
 
 package com.mochyy.mochymusic.playback
 
+import com.mochyy.mochymusic.social.SocialFeatures
+
 import android.app.Notification
 import android.app.NotificationChannel
 import android.app.NotificationManager
@@ -350,6 +352,23 @@ class MusicService :
     lateinit var songTuning: SongTuning
 
     @Inject
+    lateinit var audiobookRepository: com.mochyy.mochymusic.audiobook.AudiobookRepository
+
+    private fun saveAudiobookProgressIfPlaying() {
+        if (!playerInitialized.value) return
+        val item = player.currentMediaItem ?: return
+        val bookId = com.mochyy.mochymusic.audiobook.parseAudiobookBookId(item.mediaId) ?: return
+        val chIdx = com.mochyy.mochymusic.audiobook.parseAudiobookChapterIndex(item.mediaId)
+            ?: player.currentMediaItemIndex
+        audiobookRepository.saveProgress(
+            bookId = bookId,
+            chapterIndex = chIdx,
+            positionMs = player.currentPosition.coerceAtLeast(0L),
+            speed = player.playbackParameters.speed,
+        )
+    }
+
+    @Inject
     lateinit var scrobbler: Scrobbler
 
     /** the Discord status; it does nothing until the user signs in on the Discord page */
@@ -362,7 +381,7 @@ class MusicService :
 
     /** "Aparecer cerca": only here so it exists while music plays (it restores its 24 h switch and follows the song); it is off unless the person turned it on */
     @Inject
-    lateinit var nearbyManager: com.mochyy.mochymusic.social.NearbyManager
+    lateinit var nearbyManager: dagger.Lazy<com.mochyy.mochymusic.social.NearbyManager>
 
     /** source modules (Apple Music): asked for a stream before YouTube */
     @Inject
@@ -754,6 +773,8 @@ class MusicService :
     val transport by lazy { TransportTransitions({ scope }, TransportHost()) }
     /** Crossmix is playing two songs together right now, for the player's "Mixing…" note */
     val crossmixMixing = MutableStateFlow(false)
+    /** 0..1 progress of the active Crossmix or crossfade transition, or null when idle */
+    val crossmixProgress = MutableStateFlow<Float?>(null)
     /** what Crossmix last decided, in a line, for its test tools in Experimental */
     val crossmixStatus = MutableStateFlow("")
 
@@ -1047,6 +1068,7 @@ class MusicService :
 
     override fun onCreate() {
         super.onCreate()
+        if (SocialFeatures.Enabled) nearbyManager.get()
         isRunning = true
         activeInstance = this
 
@@ -1668,7 +1690,9 @@ class MusicService :
     }
 
     private fun createExoPlayer(publish: Boolean = true): ExoPlayer {
-        val eqProcessor = CustomEqualizerAudioProcessor()
+        val eqProcessor = CustomEqualizerAudioProcessor {
+            audioPass.status.value is AudioPass.Status.Playing
+        }
         equalizerService.addAudioProcessor(eqProcessor)
         // this player's song's ReplayGain, read from its file's tags when its tracks change
         val replayGain = com.mochyy.mochymusic.eq.audio.ReplayGainTags()
@@ -2693,6 +2717,7 @@ class MusicService :
      * those come first and are what keeps it going.
      */
     private fun wantsAutoplayPreview(): Boolean {
+        if (com.mochyy.mochymusic.audiobook.isAudiobookMediaId(player.currentMediaItem?.mediaId)) return false
         if (!isInfiniteQueueEnabled() || player.repeatMode != REPEAT_MODE_OFF) return false
         if (android.os.SystemClock.elapsedRealtime() < autoplayPreviewRetryAt) return false
         if (currentQueue.hasOwnNextPage()) return false
@@ -2760,6 +2785,7 @@ class MusicService :
      */
     private fun ensureQueueRunway() {
         if (!playerInitialized.value) return
+        if (com.mochyy.mochymusic.audiobook.isAudiobookMediaId(player.currentMediaItem?.mediaId)) return
         if (initialQueueLoading || runwayJob?.isActive == true) return
         if (player.mediaItemCount == 0) return
         if (dataStore.get(DisableLoadMoreWhenRepeatAllKey, false) && player.repeatMode == REPEAT_MODE_ALL) return
@@ -3257,6 +3283,11 @@ class MusicService :
                 database.query {
                     update(song)
                     syncUtils.likeSong(song)
+                    com.mochyy.mochymusic.video.data.engagement.SharedLikeBridge.syncFromMusic(
+                        this@MusicService,
+                        song,
+                        it.artists.joinToString(", ") { artist -> artist.name },
+                    )
 
                     if (dataStore.get(AutoDownloadOnLikeKey, false) && song.liked) {
 
@@ -3550,6 +3581,7 @@ class MusicService :
     }
 
     override fun onPlayWhenReadyChanged(playWhenReady: Boolean, reason: Int) {
+        if (!playWhenReady) saveAudiobookProgressIfPlaying()
 
         if (playWhenReady && castConnectionHandler?.isCasting?.value == true) {
             player.pause()
@@ -3567,6 +3599,7 @@ class MusicService :
         }
 
         if (playWhenReady) {
+            com.mochyy.mochymusic.movies.MoviesPlayback.pause()
             setupLoudnessEnhancer()
         }
     }
@@ -4313,6 +4346,7 @@ class MusicService :
 
     /** Tells the social network what's playing (NIP-38). It does nothing unless the account is public and "Show what I listen to" is on. */
     private fun publishListening() {
+        if (!SocialFeatures.Enabled) return
         val metadata = player.currentMetadata
         val state = player.playbackState
         val playing = metadata != null && player.playWhenReady && state != Player.STATE_IDLE && state != Player.STATE_ENDED &&
@@ -4543,6 +4577,16 @@ class MusicService :
 
             // a song streamed from the linked phone goes to the phone's address as it is
             if (mediaId.startsWith(com.mochyy.mochymusic.link.PhoneFiles.CacheKeyPrefix)) return@Factory dataSpec
+
+            if (com.mochyy.mochymusic.audiobook.isAudiobookMediaId(mediaId)) {
+                val scheme = dataSpec.uri.scheme
+                if (scheme == "content" || scheme == "file") return@Factory dataSpec
+                if (holdsWhole(downloadCache, mediaId, dataSpec) || holdsWhole(playerCache, mediaId, dataSpec)) {
+                    return@Factory dataSpec
+                }
+                if (com.mochyy.mochymusic.utils.OfflineMode.isOn) throw com.music.innertube.OfflineModeException()
+                return@Factory dataSpec
+            }
 
             val shouldBypassCache = bypassCacheForQualityChange.contains(mediaId)
 
@@ -5134,6 +5178,7 @@ class MusicService :
     }
 
     override fun onDestroy() {
+        saveAudiobookProgressIfPlaying()
         activeInstance = null
         isRunning = false
         djSession.stop()
@@ -5560,7 +5605,10 @@ class MusicService :
 
     // an imported file, a download or a song on the linked phone: it starts at once with nothing to fetch
     private fun onThePhone(mediaId: String): Boolean =
-        mediaId.startsWith("LOCAL_") || isFullyDownloaded(mediaId) || com.mochyy.mochymusic.link.PhoneFiles.has(mediaId)
+        mediaId.startsWith("LOCAL_") ||
+            com.mochyy.mochymusic.audiobook.isAudiobookMediaId(mediaId) ||
+            isFullyDownloaded(mediaId) ||
+            com.mochyy.mochymusic.link.PhoneFiles.has(mediaId)
 
     // a picked song's stream found and its first seconds cached; the fetch runs on its own, so a pick that stops waiting still leaves it to the player
     private suspend fun warmPick(mediaId: String) {
@@ -5716,6 +5764,7 @@ class MusicService :
 
         sleepTimer.player = player
         // nextPlayer seeked to the new song before this listener attached, so tell the service and scrobbler now
+        crossmixProgress.value = 0f
         currentMediaMetadata.value = player.currentMetadata
         onMediaItemTransition(player.currentMediaItem, Player.MEDIA_ITEM_TRANSITION_REASON_SEEK)
 
@@ -5757,6 +5806,8 @@ class MusicService :
         }
         // still silent after the wait: the ramp below would sit at zero heard time forever, so the cleanup takes over now
         if (started == null) return
+        crossmixProgress.value = 0f
+        try {
         // the new song in a format the renderer can't mix plays by untouched, so its volume brings it in instead
         val inFx = incomingFx?.takeIf { it.canRender && !it.idle }
         if (inFx == null) incomingFx?.clear()
@@ -5786,6 +5837,7 @@ class MusicService :
             lastClock = now
             lastPosition = position
             val progress = (heardMs.toFloat() / durationMs).coerceIn(0f, 1f)
+            crossmixProgress.value = progress
             val angle = progress * Math.PI / 2.0
             // a skip's own effect does the fading on its side; without one a skip eases on equal-gain s-curves, the end-of-song crossfade on equal-power ramps
             val inGain = when {
@@ -5810,6 +5862,9 @@ class MusicService :
         }
         // the new song steps out of its effect once the blend is over
         inFx?.finish()
+        } finally {
+            crossmixProgress.value = null
+        }
     }
 
     // one side of a blended skip's layered effect; null with no effect picked or a renderer that can't mix this song
@@ -5825,6 +5880,7 @@ class MusicService :
     }
 
     private fun cleanupCrossfade() {
+        crossmixProgress.value = null
         crossfadePairListener?.let { (p, l) -> runCatching { p.removeListener(l) } }
         crossfadePairListener = null
         fadingPlayer?.let { runCatching { announceEffectSession(it.audioSessionId, open = false) } }
@@ -6288,6 +6344,9 @@ class MusicService :
         }
 
         override fun crossmixBlocker(hasCustomTransition: Boolean): String? {
+            if (com.mochyy.mochymusic.audiobook.isAudiobookMediaId(player.currentMediaItem?.mediaId)) {
+                return "Audiobook playing"
+            }
             when {
                 isCrossfading -> return "A plain crossfade is running"
                 player.repeatMode == REPEAT_MODE_ONE -> return "Repeat one plays the song straight round"
@@ -6352,6 +6411,10 @@ class MusicService :
         override fun onMixingChanged(mixing: Boolean) {
             crossmixMixing.value = mixing
             updateFinePositionWake()
+        }
+
+        override fun onMixingProgress(progress: Float?) {
+            crossmixProgress.value = progress
         }
 
         override fun settings(): CrossmixSettings = crossmixSettings
@@ -6465,11 +6528,11 @@ class MusicService :
         @Volatile
         private var activeInstance: MusicService? = null
 
-        fun pauseFromVideo() {
+        fun pauseFromVideo(includeBuffering: Boolean = false) {
             val service = activeInstance ?: return
             android.os.Handler(android.os.Looper.getMainLooper()).post {
                 val p = service.player
-                if (p.isPlaying) p.pause()
+                if (p.isPlaying || (includeBuffering && p.playWhenReady)) p.pause()
             }
         }
     }

@@ -403,8 +403,8 @@ object AppIcons {
             action = Intent.ACTION_MAIN
         }
         return ShortcutInfoCompat.Builder(context, CustomSvgShortcutId)
-            .setShortLabel(context.getString(R.string.app_name))
-            .setLongLabel(context.getString(R.string.app_name))
+            .setShortLabel(context.getString(R.string.dezzy_app_label))
+            .setLongLabel(context.getString(R.string.dezzy_app_label))
             .setIcon(IconCompat.createWithAdaptiveBitmap(bmp))
             .setIntent(launchIntent)
             .build()

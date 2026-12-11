@@ -2,13 +2,16 @@
 
 package com.mochyy.mochymusic.ui.screens.social
 
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -24,6 +27,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -41,6 +45,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavController
@@ -75,7 +80,35 @@ fun SocialProfileScreen(navController: NavController, viewModel: SocialProfileVi
     // a private account shows only the basics until we are friends
     val locked = !viewModel.isMe && isPrivate && (followState == FollowState.NONE || followState == FollowState.REQUESTED)
 
-    Box(Modifier.fillMaxSize().background(SocialColors.Ink)) {
+    if (!viewModel.isMe && viewModel.valid) {
+        LaunchedEffect(key) { viewModel.refreshOther() }
+        val posts by viewModel.posts.collectAsStateWithLifecycle()
+        val followersCount by viewModel.followersCount.collectAsStateWithLifecycle()
+        val followingCount by viewModel.followingCount.collectAsStateWithLifecycle()
+        val listeningStatus by viewModel.listeningStatus.collectAsStateWithLifecycle()
+        OtherUserProfileContent(
+            navController = navController,
+            viewModel = viewModel,
+            key = key,
+            name = name,
+            user = user,
+            followState = followState,
+            theyRequested = theyRequested,
+            blocked = blocked,
+            isPrivate = isPrivate,
+            locked = locked,
+            offline = offline,
+            busy = busy,
+            notice = notice,
+            posts = posts,
+            followersCount = followersCount,
+            followingCount = followingCount,
+            listeningStatus = listeningStatus,
+            onShowMenu = { showMenu = true },
+            onConfirmRemove = { confirmRemove = true },
+        )
+    } else {
+        Box(Modifier.fillMaxSize().background(SocialColors.Ink)) {
         if (!viewModel.valid) {
             Text(
                 stringResource(R.string.social_invalid_user),
@@ -138,7 +171,7 @@ fun SocialProfileScreen(navController: NavController, viewModel: SocialProfileVi
                         text = stringResource(R.string.social_message),
                         onClick = { navController.navigate(SocialRoutes.chat(key)) },
                         primary = false,
-                        icon = R.drawable.chat_msg,
+                        icon = R.drawable.social_messages,
                         modifier = Modifier.fillMaxWidth(),
                     )
                 }
@@ -172,6 +205,7 @@ fun SocialProfileScreen(navController: NavController, viewModel: SocialProfileVi
                 }
             }
         }
+    }
     }
 
     if (showMenu) {
@@ -309,7 +343,7 @@ private fun MyActions(navController: NavController, viewModel: SocialProfileView
         text = stringResource(R.string.social_my_chats),
         onClick = { navController.navigate(SocialRoutes.Chats) },
         primary = false,
-        icon = R.drawable.chat_msg,
+        icon = R.drawable.social_messages,
         modifier = Modifier.fillMaxWidth(),
     )
     Spacer(Modifier.height(8.dp))
@@ -396,7 +430,7 @@ private fun ProfileMenuSheet(
     androidx.compose.material3.ModalBottomSheet(
         onDismissRequest = onDismiss,
         sheetState = androidx.compose.material3.rememberModalBottomSheetState(),
-        containerColor = Color(0xFF1A1A1C),
+        containerColor = SocialColors.SheetSurface,
     ) {
         Column(Modifier.padding(horizontal = 20.dp).padding(bottom = ltBottomInset() + 16.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp), modifier = Modifier.padding(bottom = 8.dp)) {
@@ -425,5 +459,290 @@ private fun ProfileMenuSheet(
             }
             SettingRow(stringResource(R.string.social_report_title), icon = R.drawable.social_flag, danger = true, onClick = item(onReport))
         }
+    }
+}
+
+@Composable
+private fun OtherUserProfileContent(
+    navController: NavController,
+    viewModel: SocialProfileViewModel,
+    key: String,
+    name: String,
+    user: com.mochyy.mochymusic.social.SocialUser?,
+    followState: FollowState,
+    theyRequested: Boolean,
+    blocked: Boolean,
+    isPrivate: Boolean,
+    locked: Boolean,
+    offline: Boolean,
+    busy: Boolean,
+    notice: Int?,
+    posts: List<com.mochyy.mochymusic.social.SocialPost>,
+    followersCount: Int?,
+    followingCount: Int?,
+    listeningStatus: com.mochyy.mochymusic.social.ListeningStatus?,
+    onShowMenu: () -> Unit,
+    onConfirmRemove: () -> Unit,
+) {
+    val pageBg = com.mochyy.mochymusic.ui.theme.AppThemeState.palette.page
+    val statusBarTop = ltTopInset()
+    val coverHeight = statusBarTop + 64.dp + 49.dp
+    var selectedTab by remember { mutableStateOf(0) }
+
+    Box(Modifier.fillMaxSize().background(pageBg)) {
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .verticalScroll(rememberScrollState()),
+        ) {
+            Box(Modifier.fillMaxWidth().height(coverHeight)) {
+                FadedCoverMedia(
+                    pubkey = key,
+                    imageUrl = user?.banner,
+                    videoUrl = user?.bannerVideo,
+                    modifier = Modifier.fillMaxSize(),
+                )
+            }
+
+            Column(Modifier.padding(horizontal = 20.dp)) {
+                OfflineBanner(offline)
+                if (offline) Spacer(Modifier.height(10.dp))
+
+                SocialAvatar(
+                    pubkey = key,
+                    name = name,
+                    picture = user?.picture,
+                    size = 98.dp,
+                    modifier = Modifier.border(3.dp, pageBg, CircleShape),
+                )
+                Spacer(Modifier.height(12.dp))
+                Text(
+                    text = name,
+                    color = com.mochyy.mochymusic.ui.theme.AppThemeState.palette.ink,
+                    fontSize = 26.sp,
+                    fontWeight = FontWeight.Bold,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+                Spacer(Modifier.height(4.dp))
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    Text(
+                        text = "PERFIL USR#${key.take(6).uppercase()}",
+                        color = SocialColors.Soft,
+                        fontSize = 12.sp,
+                        fontFamily = androidx.compose.ui.text.font.FontFamily.Monospace,
+                    )
+                    if (isPrivate) PrivacyChip(true)
+                }
+
+                user?.about?.takeIf { it.isNotBlank() }?.let {
+                    Spacer(Modifier.height(10.dp))
+                    Text(it, style = socialTextStyle(14))
+                }
+
+                Spacer(Modifier.height(16.dp))
+                Row(
+                    horizontalArrangement = Arrangement.spacedBy(24.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    OtherStatItem(posts.size.toString(), stringResource(R.string.social_posts_label))
+                    OtherStatItem(
+                        value = when {
+                            followersCount == null -> "—"
+                            followersCount > 500 -> "500+"
+                            else -> followersCount.toString()
+                        },
+                        label = stringResource(R.string.social_followers_label),
+                    )
+                    OtherStatItem(
+                        value = followingCount?.toString() ?: "—",
+                        label = stringResource(R.string.social_following_label),
+                    )
+                }
+
+                Spacer(Modifier.height(16.dp))
+                if (blocked) {
+                    Text(
+                        stringResource(R.string.social_blocked_note),
+                        style = socialTextStyle(15, color = SocialColors.Soft),
+                    )
+                } else {
+                    Row(
+                        horizontalArrangement = Arrangement.spacedBy(10.dp),
+                        modifier = Modifier.fillMaxWidth(),
+                    ) {
+                        Box(Modifier.weight(1f)) {
+                            OtherActions(
+                                viewModel = viewModel,
+                                name = name,
+                                state = followState,
+                                theyRequested = theyRequested,
+                                isPrivate = isPrivate,
+                                busy = busy,
+                                onRemove = onConfirmRemove,
+                            )
+                        }
+                        SocialButton(
+                            text = stringResource(R.string.social_message),
+                            onClick = { navController.navigate(SocialRoutes.chat(key)) },
+                            primary = false,
+                            icon = R.drawable.social_messages,
+                            modifier = Modifier.weight(1f),
+                        )
+                    }
+                }
+
+                notice?.let {
+                    Spacer(Modifier.height(10.dp))
+                    Text(
+                        stringResource(it),
+                        style = socialTextStyle(14, FontWeight.Medium, SocialColors.Peach),
+                        modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
+                    )
+                }
+            }
+
+            Spacer(Modifier.height(18.dp))
+            if (locked) {
+                Box(Modifier.padding(horizontal = 20.dp)) {
+                    LockedCard(pending = followState == FollowState.REQUESTED)
+                }
+            } else {
+                Row(Modifier.fillMaxWidth()) {
+                    listOf(R.drawable.grid_view, R.drawable.star).forEachIndexed { idx, iconRes ->
+                        val active = selectedTab == idx
+                        Box(
+                            contentAlignment = Alignment.Center,
+                            modifier = Modifier
+                                .weight(1f)
+                                .clickable { selectedTab = idx }
+                                .padding(vertical = 12.dp),
+                        ) {
+                            Icon(
+                                painter = painterResource(iconRes),
+                                contentDescription = null,
+                                tint = if (active) com.mochyy.mochymusic.ui.theme.AppThemeState.palette.ink else SocialColors.Soft,
+                                modifier = Modifier.size(22.dp),
+                            )
+                        }
+                    }
+                }
+                androidx.compose.animation.AnimatedContent(
+                    targetState = selectedTab,
+                    transitionSpec = {
+                        val dir = if (targetState > initialState) 1 else -1
+                        (androidx.compose.animation.slideInHorizontally { dir * it / 4 } + androidx.compose.animation.fadeIn(androidx.compose.animation.core.tween(220))) togetherWith
+                            (androidx.compose.animation.slideOutHorizontally { -dir * it / 4 } + androidx.compose.animation.fadeOut(androidx.compose.animation.core.tween(180)))
+                    },
+                    label = "otherProfileTab",
+                ) { tab ->
+                    Column(Modifier.fillMaxWidth()) {
+                        if (tab == 0) {
+                            if (posts.isEmpty()) {
+                                Box(
+                                    contentAlignment = Alignment.Center,
+                                    modifier = Modifier.fillMaxWidth().padding(vertical = 40.dp),
+                                ) {
+                                    Text(
+                                        stringResource(R.string.profile_posts_empty),
+                                        style = socialTextStyle(14, color = SocialColors.Soft),
+                                    )
+                                }
+                            } else {
+                                val rows = posts.chunked(3)
+                                Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                                    rows.forEach { row ->
+                                        Row(
+                                            horizontalArrangement = Arrangement.spacedBy(2.dp),
+                                            modifier = Modifier.fillMaxWidth(),
+                                        ) {
+                                            row.forEach { post ->
+                                                Box(
+                                                    modifier = Modifier
+                                                        .weight(1f)
+                                                        .aspectRatio(1f)
+                                                        .background(com.mochyy.mochymusic.ui.theme.AppThemeState.palette.card)
+                                                        .clickable { navController.navigate(SocialRoutes.post(post.id)) },
+                                                ) {
+                                                    val thumb = post.song?.thumbnail
+                                                    if (thumb != null) {
+                                                        coil3.compose.AsyncImage(
+                                                            model = thumb,
+                                                            contentDescription = null,
+                                                            contentScale = androidx.compose.ui.layout.ContentScale.Crop,
+                                                            modifier = Modifier.fillMaxSize(),
+                                                        )
+                                                    } else {
+                                                        Text(
+                                                            text = post.text,
+                                                            color = com.mochyy.mochymusic.ui.theme.AppThemeState.palette.ink,
+                                                            fontSize = 12.sp,
+                                                            maxLines = 4,
+                                                            overflow = TextOverflow.Ellipsis,
+                                                            modifier = Modifier.align(Alignment.Center).padding(8.dp),
+                                                        )
+                                                    }
+                                                }
+                                            }
+                                            repeat(3 - row.size) {
+                                                Spacer(Modifier.weight(1f))
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        } else {
+                            Column(Modifier.padding(horizontal = 20.dp, vertical = 16.dp)) {
+                                if (listeningStatus != null) {
+                                    Text(
+                                        text = listeningStatus.text,
+                                        style = socialTextStyle(15, FontWeight.SemiBold),
+                                    )
+                                } else {
+                                    Text(
+                                        text = stringResource(R.string.social_nothing_listening),
+                                        style = socialTextStyle(14, color = SocialColors.Soft),
+                                    )
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            Spacer(Modifier.height(120.dp))
+        }
+
+        SocialIconButton(
+            icon = R.drawable.arrow_back,
+            description = stringResource(R.string.social_back),
+            onClick = { navController.popBackStack() },
+            modifier = Modifier.padding(top = statusBarTop + 8.dp, start = 16.dp),
+        )
+        SocialIconButton(
+            icon = R.drawable.more_vert,
+            description = stringResource(R.string.social_more),
+            onClick = onShowMenu,
+            modifier = Modifier.align(Alignment.TopEnd).padding(top = statusBarTop + 8.dp, end = 16.dp),
+        )
+    }
+}
+
+@Composable
+private fun OtherStatItem(value: String, label: String) {
+    Column {
+        Text(
+            text = value,
+            color = com.mochyy.mochymusic.ui.theme.AppThemeState.palette.ink,
+            fontSize = 18.sp,
+            fontWeight = FontWeight.Bold,
+        )
+        Text(
+            text = label,
+            color = SocialColors.Soft,
+            fontSize = 12.sp,
+        )
     }
 }

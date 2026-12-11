@@ -1356,7 +1356,7 @@ fun <T : Enum<T>> PlaylistSortControl(
             expanded = expanded,
             onDismissRequest = { expanded = false },
             shape = RoundedCornerShape(18.dp),
-            containerColor = Color(0xFF1E1F23),
+            containerColor = com.mochyy.mochymusic.ui.theme.AppThemeState.palette.menuSurface,
         ) {
             options.forEach { option ->
                 DropdownMenuItem(

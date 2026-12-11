@@ -105,7 +105,7 @@ object SubscriptionNotifications {
             val builder =
                 NotificationCompat
                     .Builder(context, CHANNEL_SUBSCRIPTIONS)
-                    .setSmallIcon(R.drawable.vid_ic_notification_logo)
+                    .setSmallIcon(com.mochyy.mochymusic.utils.AppIcons.smallIconRes(context))
                     .setContentTitle(v.channelName)
                     .setContentText(text(v))
                     .setContentIntent(watchPendingIntent)
@@ -157,7 +157,7 @@ object SubscriptionNotifications {
         val summaryNotification =
             NotificationCompat
                 .Builder(context, CHANNEL_SUBSCRIPTIONS)
-                .setSmallIcon(R.drawable.vid_ic_notification_logo)
+                .setSmallIcon(com.mochyy.mochymusic.utils.AppIcons.smallIconRes(context))
                 .setContentTitle(context.getString(R.string.vid_notification_new_videos))
                 .setContentText(
                     context.resources.getQuantityString(

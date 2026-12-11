@@ -17,7 +17,10 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.ime
 import androidx.compose.foundation.layout.imePadding
@@ -38,6 +41,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
@@ -48,6 +52,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.mochyy.mochymusic.R
 import com.mochyy.mochymusic.models.toMediaMetadata
 import com.mochyy.mochymusic.playback.PlayerConnection
@@ -56,6 +61,7 @@ import com.mochyy.mochymusic.social.ChatSong
 import com.mochyy.mochymusic.social.FeedItem
 import com.mochyy.mochymusic.social.PostCodec
 import com.mochyy.mochymusic.social.SocialUser
+import com.mochyy.mochymusic.ui.component.pressBounce
 import com.mochyy.mochymusic.ui.screens.listentogether.ltBottomInset
 import com.mochyy.mochymusic.utils.reportException
 import com.music.innertube.YouTube
@@ -91,6 +97,7 @@ internal fun PostAction(
     tint: Color = SocialColors.Soft,
     count: Int? = null,
 ) {
+    val interaction = androidx.compose.runtime.remember { androidx.compose.foundation.interaction.MutableInteractionSource() }
     Row(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(6.dp),
@@ -98,7 +105,8 @@ internal fun PostAction(
             .heightIn(min = 48.dp)
             .widthIn(min = 48.dp)
             .clip(RoundedCornerShape(24.dp))
-            .clickable(role = Role.Button, onClick = onClick)
+            .pressBounce(interaction, pressedScale = 0.90f)
+            .clickable(interactionSource = interaction, indication = androidx.compose.material3.ripple(), role = Role.Button, onClick = onClick)
             .padding(horizontal = 8.dp)
             .semantics(mergeDescendants = true) { contentDescription = description },
     ) {
@@ -178,8 +186,256 @@ internal fun PostCard(
                 tint = if (item.liked) LikedColor else SocialColors.Soft,
                 count = item.likes,
             )
-            PostAction(R.drawable.chat_msg, stringResource(R.string.social_post_comments_cd, item.comments), onComment, count = item.comments)
+            PostAction(R.drawable.social_messages, stringResource(R.string.social_post_comments_cd, item.comments), onComment, count = item.comments)
             PostAction(R.drawable.share, stringResource(R.string.social_post_share_cd), onShare)
+        }
+    }
+}
+
+/** Instagram-style full-width post card for the Wall and Liked screens. */
+@Composable
+internal fun WallPostCard(
+    item: FeedItem,
+    user: SocialUser?,
+    onOpen: () -> Unit,
+    onOpenAuthor: () -> Unit,
+    onLike: () -> Unit,
+    onComment: () -> Unit,
+    onShare: () -> Unit,
+    onPlay: (ChatSong) -> Unit,
+    onMenu: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val post = item.post
+    val context = LocalContext.current
+    val name = nameOf(user, post.author, context)
+    val time = relativeTime(post.createdAt)
+    val palette = com.mochyy.mochymusic.ui.theme.AppThemeState.palette
+
+    Column(modifier = modifier.fillMaxWidth()) {
+        // Header
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 16.dp, vertical = 8.dp),
+        ) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
+                modifier = Modifier
+                    .weight(1f)
+                    .clickable(role = Role.Button, onClick = onOpenAuthor),
+            ) {
+                SocialAvatar(post.author, name, user?.picture, 34.dp)
+                Column {
+                    Text(
+                        text = name,
+                        color = palette.ink,
+                        fontSize = 15.sp,
+                        fontWeight = FontWeight.Bold,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                    Text(
+                        text = time,
+                        color = SocialColors.Soft,
+                        fontSize = 12.sp,
+                    )
+                }
+            }
+            Box(
+                contentAlignment = Alignment.Center,
+                modifier = Modifier
+                    .size(40.dp)
+                    .clip(CircleShape)
+                    .clickable(role = Role.Button, onClick = onMenu)
+                    .semantics { contentDescription = context.getString(R.string.social_post_menu_cd) },
+            ) {
+                Icon(
+                    painterResource(R.drawable.more_vert),
+                    contentDescription = null,
+                    tint = palette.ink,
+                    modifier = Modifier.size(20.dp),
+                )
+            }
+        }
+
+        // Square media / text box
+        val song = post.song
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .aspectRatio(1f)
+                .clickable(role = Role.Button, onClick = onOpen),
+        ) {
+            if (song != null) {
+                coil3.compose.AsyncImage(
+                    model = song.thumbnail,
+                    contentDescription = null,
+                    contentScale = androidx.compose.ui.layout.ContentScale.Crop,
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .background(palette.card),
+                )
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(10.dp),
+                    modifier = Modifier
+                        .align(Alignment.BottomCenter)
+                        .fillMaxWidth()
+                        .padding(12.dp)
+                        .height(56.dp)
+                        .clip(RoundedCornerShape(16.dp))
+                        .background(Color.Black.copy(alpha = 0.55f))
+                        .padding(horizontal = 10.dp),
+                ) {
+                    val playInteraction = androidx.compose.runtime.remember { androidx.compose.foundation.interaction.MutableInteractionSource() }
+                    Box(
+                        contentAlignment = Alignment.Center,
+                        modifier = Modifier
+                            .size(38.dp)
+                            .clip(CircleShape)
+                            .background(Color.White)
+                            .pressBounce(playInteraction, pressedScale = 0.88f)
+                            .clickable(interactionSource = playInteraction, indication = androidx.compose.material3.ripple(), role = Role.Button) { onPlay(song) },
+                    ) {
+                        Icon(
+                            painterResource(R.drawable.play),
+                            contentDescription = null,
+                            tint = Color.Black,
+                            modifier = Modifier.size(20.dp),
+                        )
+                    }
+                    Column(Modifier.weight(1f)) {
+                        Text(
+                            text = song.title,
+                            color = Color.White,
+                            fontSize = 14.sp,
+                            fontWeight = FontWeight.SemiBold,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                        Text(
+                            text = song.artist,
+                            color = Color.White.copy(alpha = 0.78f),
+                            fontSize = 12.sp,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                    }
+                }
+            } else {
+                Box(
+                    contentAlignment = Alignment.CenterStart,
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .background(
+                            androidx.compose.ui.graphics.Brush.verticalGradient(
+                                listOf(palette.card, Color(0xFF141416)),
+                            ),
+                        )
+                        .padding(24.dp),
+                ) {
+                    Text(
+                        text = post.text,
+                        color = palette.ink,
+                        fontSize = 26.sp,
+                        fontWeight = FontWeight.Bold,
+                        lineHeight = 32.sp,
+                        maxLines = 6,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
+            }
+        }
+
+        // Actions
+        val heartScale = androidx.compose.runtime.remember { androidx.compose.animation.core.Animatable(1f) }
+        val firstHeartPass = androidx.compose.runtime.remember(post.id) { androidx.compose.runtime.mutableStateOf(true) }
+        androidx.compose.runtime.LaunchedEffect(item.liked) {
+            if (firstHeartPass.value) {
+                firstHeartPass.value = false
+            } else if (item.liked) {
+                heartScale.snapTo(1.28f)
+                heartScale.animateTo(
+                    1f,
+                    androidx.compose.animation.core.spring(
+                        dampingRatio = 0.45f,
+                        stiffness = androidx.compose.animation.core.Spring.StiffnessMedium,
+                    ),
+                )
+            }
+        }
+        val likeInteraction = androidx.compose.runtime.remember { androidx.compose.foundation.interaction.MutableInteractionSource() }
+        Row(
+            horizontalArrangement = Arrangement.spacedBy(16.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            modifier = Modifier.padding(horizontal = 16.dp, vertical = 10.dp),
+        ) {
+            Icon(
+                painter = painterResource(if (item.liked) R.drawable.favorite else R.drawable.favorite_border),
+                contentDescription = stringResource(if (item.liked) R.string.social_post_unlike_cd else R.string.social_post_like_cd, item.likes),
+                tint = if (item.liked) LikedColor else palette.ink,
+                modifier = Modifier
+                    .size(24.dp)
+                    .pressBounce(likeInteraction, pressedScale = 0.85f)
+                    .graphicsLayer {
+                        scaleX = heartScale.value
+                        scaleY = heartScale.value
+                    }
+                    .clickable(interactionSource = likeInteraction, indication = null, role = Role.Button, onClick = onLike),
+            )
+            Icon(
+                painter = painterResource(R.drawable.social_messages),
+                contentDescription = stringResource(R.string.social_post_comments_cd, item.comments),
+                tint = palette.ink,
+                modifier = Modifier
+                    .size(24.dp)
+                    .clickable(role = Role.Button, onClick = onComment),
+            )
+            Icon(
+                painter = painterResource(R.drawable.share),
+                contentDescription = stringResource(R.string.social_post_share_cd),
+                tint = palette.ink,
+                modifier = Modifier
+                    .size(24.dp)
+                    .clickable(role = Role.Button, onClick = onShare),
+            )
+        }
+
+        // Likes, caption, comments
+        Column(
+            verticalArrangement = Arrangement.spacedBy(4.dp),
+            modifier = Modifier.padding(horizontal = 16.dp),
+        ) {
+            Text(
+                text = androidx.compose.ui.res.pluralStringResource(R.plurals.social_likes_count, item.likes, item.likes),
+                color = palette.ink,
+                fontSize = 14.sp,
+                fontWeight = FontWeight.Bold,
+            )
+            if (song != null && post.text.isNotBlank()) {
+                Text(
+                    text = androidx.compose.ui.text.buildAnnotatedString {
+                        pushStyle(androidx.compose.ui.text.SpanStyle(fontWeight = FontWeight.Bold))
+                        append(name)
+                        pop()
+                        append(" ")
+                        append(post.text)
+                    },
+                    color = palette.ink,
+                    fontSize = 14.sp,
+                )
+            }
+            if (item.comments > 0) {
+                Text(
+                    text = androidx.compose.ui.res.pluralStringResource(R.plurals.social_comments_view, item.comments, item.comments),
+                    color = SocialColors.Soft,
+                    fontSize = 13.sp,
+                    modifier = Modifier.clickable(role = Role.Button, onClick = onComment),
+                )
+            }
         }
     }
 }

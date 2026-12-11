@@ -206,7 +206,7 @@
     <string name="vid_artist">Artista</string>
     <string name="vid_comments">Comentarios</string>
     <string name="vid_filter_workout">Ejercicio</string>
-    <string name="vid_app_name">Flow</string>
+    <string name="vid_app_name">Dezzy</string>
     <string name="vid_download_all">Descargar todo</string>
     <string name="vid_saved">Guardadas</string>
     <string name="vid_resume">Reanudar</string>
@@ -228,7 +228,7 @@
     <string name="vid_album_art">Caratula del álbum</string>
     <string name="vid_views_template">%1$s visualizaciones</string>
     <string name="vid_chapters">Capítulos</string>
-    <string name="vid_app_name_uppercase">FLOW</string>
+    <string name="vid_app_name_uppercase">DEZZY</string>
     <string name="vid_notification_badge_9_plus">9+</string>
     <string name="vid_personalized_feed">Tu feed personal</string>
     <string name="vid_import_newpipe_backup">Importar respaldo de NewPipe</string>
@@ -371,7 +371,7 @@
     <string name="vid_settings_header_data_management">Gestión de datos</string>
     <string name="vid_settings_header_appearance">Apariencia</string>
     <string name="vid_settings_header_about">Acerca de</string>
-    <string name="vid_settings_item_notifications_subtitle">Controla qué notificaciones puede enviar Flow</string>
+    <string name="vid_settings_item_notifications_subtitle">Controla qué notificaciones puede enviar Dezzy</string>
     <string name="vid_settings_item_notifications">Preferencias de notificación</string>
     <string name="vid_settings_header_notifications">Notificaciones</string>
     <string name="vid_notif_settings_title">Preferencias de notificación</string>
@@ -495,7 +495,7 @@
     <string name="vid_notif_check_interval_section_header">Programación de actualización del feed</string>
     <string name="vid_notif_check_interval_subtitle_template">Revisa cada %s</string>
     <string name="vid_notif_check_interval_dialog_title">Intervalo de revisión</string>
-    <string name="vid_notif_check_interval_dialog_body">Frecuencia con la que Flow comprueba tus suscripciones en busca de nuevos videos.</string>
+    <string name="vid_notif_check_interval_dialog_body">Frecuencia con la que Dezzy comprueba tus suscripciones en busca de nuevos videos.</string>
     <string name="vid_notif_interval_15m">15 minutos</string>
     <string name="vid_notif_interval_1h">1 hora</string>
     <string name="vid_notif_interval_2h">2 horas</string>

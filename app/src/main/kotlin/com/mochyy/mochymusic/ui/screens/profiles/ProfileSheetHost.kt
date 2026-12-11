@@ -70,7 +70,15 @@ import kotlin.math.roundToInt
 
 /** the id card as the Mochy page draws it, for the morph copy that flies into the profile sheet */
 @Immutable
-data class CardLook(val username: String, val photo: Any?, val cardNumber: String, val joinedText: String)
+data class CardLook(
+    val username: String,
+    val photo: Any?,
+    val cardNumber: String,
+    val joinedText: String,
+    val bannerUrl: String? = null,
+    val bannerVideoUrl: String? = null,
+    val bannerKey: String? = null,
+)
 
 /**
  * Opens the profile sheet inside [PopupSheetState] out of the Mochy page's ID card.
@@ -168,9 +176,12 @@ class ProfileSheetController {
 val LocalProfileSheet = staticCompositionLocalOf { ProfileSheetController() }
 
 // the id card's own grey, which the sheet's rows share so the flying card never changes colour
-internal val ProfileRowSurface = Color(0xFF2F2F2F)
-private val CardStripColor = Color(0xFF1B1B1B)
-private val RowStripColor = Color(0xFF4F4F4F)
+internal val ProfileSheetPalette get() = com.mochyy.mochymusic.ui.theme.AppThemeState.palette
+internal val ProfileRowSurface get() = if (ProfileSheetPalette.isDark) Color(0xFF2F2F2F) else ProfileSheetPalette.row
+internal val ProfileRowStrip get() = if (ProfileSheetPalette.isDark) Color(0xFF4F4F4F) else ProfileSheetPalette.rowSelected
+internal val ProfileRowInk get() = if (ProfileSheetPalette.isDark) Color.White else ProfileSheetPalette.primary
+internal val ProfileRowMuted get() = if (ProfileSheetPalette.isDark) Onb.Muted else ProfileSheetPalette.secondary
+private val CardStripColor get() = if (ProfileSheetPalette.isDark) Color(0xFF1B1B1B) else ProfileSheetPalette.stageLine
 private val CardCorner = 22.dp
 
 /**
@@ -194,6 +205,7 @@ private class OriginHolder {
 @Composable
 private fun FlyingCard(controller: ProfileSheetController, origin: OriginHolder) {
     val look = controller.look ?: return
+    val light = !ProfileSheetPalette.isDark
     val profiles by Profiles.profiles.collectAsState()
     val activeId by Profiles.activeId.collectAsState()
     val active = profiles.firstOrNull { it.id == activeId } ?: Profiles.active()
@@ -205,7 +217,7 @@ private fun FlyingCard(controller: ProfileSheetController, origin: OriginHolder)
     val fromWidthDp = with(density) { from.width.toDp() }
     val fromHeightDp = with(density) { from.height.toDp() }
     val unitDp = fromWidthDp / 332f
-    val cardStripWidthPx = with(density) { (unitDp * 40f).toPx() }
+    val cardStripWidthPx = with(density) { (unitDp * if (light) 24f else 40f).toPx() }
     val rowStripWidthPx = with(density) { 22.dp.toPx() }
     val rowPhotoSizePx = with(density) { 50.dp.toPx() }
     val rowPhotoLeftPx = with(density) { 16.dp.toPx() }
@@ -290,6 +302,10 @@ private fun FlyingCard(controller: ProfileSheetController, origin: OriginHolder)
                 nameAlpha = { 0f },
                 marqueeRunning = { false },
                 showEditHint = true,
+                profileAppearance = light,
+                bannerUrl = look.bannerUrl.takeIf { light },
+                bannerVideoUrl = look.bannerVideoUrl.takeIf { light },
+                bannerKey = look.bannerKey,
             )
         }
 
@@ -308,7 +324,7 @@ private fun FlyingCard(controller: ProfileSheetController, origin: OriginHolder)
                 Modifier
                     .fillMaxSize()
                     .drawBehind {
-                        drawRect(lerpColor(CardStripColor, RowStripColor, progress()))
+                        drawRect(lerpColor(CardStripColor, ProfileRowStrip, progress()))
                     },
             )
             Box(
@@ -318,7 +334,7 @@ private fun FlyingCard(controller: ProfileSheetController, origin: OriginHolder)
             ) {
                 MarqueeStrip(
                     text = stringResource(R.string.onb_card_of_name, cardDisplayName),
-                    color = Color(0xFF8A8A8A),
+                    color = if (light) ProfileRowMuted else Color(0xFF8A8A8A),
                     background = Color.Transparent,
                     fontSizeSp = unitDp.value * 17f,
                     running = { false },
@@ -349,7 +365,7 @@ private fun FlyingCard(controller: ProfileSheetController, origin: OriginHolder)
                 }
                 .clip(CircleShape)
                 .drawBehind {
-                    drawRect(lerpColor(RowStripColor, ProfileLook.Circle, progress()))
+                    drawRect(lerpColor(ProfileRowStrip, ProfileLook.Circle, progress()))
                 },
         ) {
             if (avatarPicture != null) {
@@ -394,7 +410,7 @@ private fun FlyingCard(controller: ProfileSheetController, origin: OriginHolder)
         ) {
             Text(
                 text = rowDisplayName,
-                color = Color.White,
+                color = ProfileRowInk,
                 fontSize = 16.sp,
                 fontWeight = FontWeight.Bold,
                 maxLines = 1,
@@ -423,7 +439,7 @@ private fun FlyingCard(controller: ProfileSheetController, origin: OriginHolder)
                 )
                 Text(
                     rowIdText,
-                    color = Onb.Muted,
+                    color = ProfileRowMuted,
                     fontSize = 10.sp,
                     fontWeight = FontWeight.SemiBold,
                     letterSpacing = 0.6.sp,
@@ -434,7 +450,7 @@ private fun FlyingCard(controller: ProfileSheetController, origin: OriginHolder)
                 Icon(
                     painterResource(R.drawable.lock),
                     contentDescription = null,
-                    tint = Onb.Muted,
+                    tint = ProfileRowMuted,
                     modifier = Modifier.size(16.dp),
                 )
                 Spacer(Modifier.width(12.dp))

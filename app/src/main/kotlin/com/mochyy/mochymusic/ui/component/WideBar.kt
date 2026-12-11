@@ -63,6 +63,8 @@ class MiniPillFrame(
     val withPrevious: Boolean,
     // how tall the pill is: the phone's 64dp, or the wide bar's, which shrinks on a short screen
     val height: Dp = NavBarHeight,
+    // 0..1 how far the smart nav bar has folded around the mini player
+    val foldProgress: Float = 0f,
 )
 
 // the phone's mini player: the full width less 24dp each side, in its own glass

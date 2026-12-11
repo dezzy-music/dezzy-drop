@@ -2,6 +2,8 @@
 
 package com.mochyy.mochymusic
 
+import com.mochyy.mochymusic.social.SocialFeatures
+
 import android.app.Application
 import android.app.NotificationChannel
 import android.app.NotificationManager
@@ -84,6 +86,9 @@ class App : Application(), SingletonImageLoader.Factory {
         // the folders a move to another drive left behind, cleared once nothing has them open
         com.mochyy.mochymusic.playback.StoragePlaces.cleanUpLeftovers(this)
         super.onCreate()
+        com.lagradost.cloudstream3.CloudStreamApp.initFromHost(this)
+        com.mochyy.mochymusic.movies.installStreamSkin()
+        com.mochyy.mochymusic.movies.MoviesPlayback.initialize()
 
         AppLanguage.initialize(this)
         CrashHandler.install(this)
@@ -100,9 +105,27 @@ class App : Application(), SingletonImageLoader.Factory {
         PreferencesCache.start(this, applicationScope)
         com.mochyy.mochymusic.profiles.ProfileIdentity.start(this, applicationScope)
         if (!isTelevision() && isMainProcess(this)) AppFonts.start(this, applicationScope)
-        if (!isTelevision() && isMainProcess(this)) applicationScope.launch(Dispatchers.Default) { calls.get().start() }
+        if (isMainProcess(this)) {
+            if (!SocialFeatures.Enabled) {
+                runCatching { com.mochyy.mochymusic.social.ChatSyncWorker.cancel(this) }
+            } else if (!isTelevision()) {
+                applicationScope.launch(Dispatchers.Default) { calls.get().start() }
+            }
+        }
         // tokens saved before the vault existed are sealed on the first start after the update
         applicationScope.launch(kotlinx.coroutines.Dispatchers.IO) { (dataStore as? com.mochyy.mochymusic.utils.SecretPreferences)?.sealLeftovers() }
+        if (isMainProcess(this)) {
+            applicationScope.launch(Dispatchers.IO) {
+                runCatching {
+                    dagger.hilt.android.EntryPointAccessors
+                        .fromApplication(this@App, com.mochyy.mochymusic.di.CloudBackupEntryPoint::class.java)
+                        .cloudBackupManager()
+                        .checkPendingDownloadsRestoreAfterStartup {
+                            com.mochyy.mochymusic.backup.CloudBackupSchedule.enqueueRestoreDownloads(this@App)
+                        }
+                }
+            }
+        }
         com.mochyy.mochymusic.utils.NotRecommended.init(this)
 
         applicationScope.launch(Dispatchers.IO) {
@@ -354,6 +377,10 @@ class App : Application(), SingletonImageLoader.Factory {
                 add(coil3.network.okhttp.OkHttpNetworkFetcherFactory(callFactory = { AppProxy.sharedClient }))
                 add(SvgDecoder.Factory())
                 add(com.mochyy.mochymusic.utils.ImageRetry)
+                // Videos (Flow): its YouTube thumbnails pick their size here, and local video files get a frame as cover
+                add(com.mochyy.mochymusic.video.data.images.DrawnSizeImageInterceptor())
+                add(com.mochyy.mochymusic.video.data.localmedia.MediaRetrieverDecoderFactory(coil3.video.VideoFrameDecoder.Factory()))
+                add(com.mochyy.mochymusic.video.data.localmedia.MediaStoreThumbnailFetcher.Factory(this@App))
             }
             // covers ease in as they arrive; coil skips the fade for ones already in memory, so scrolling back never flickers
             crossfade(300)

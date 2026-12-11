@@ -2,6 +2,7 @@
 package com.mochyy.mochymusic.video.ui.screens.player
 
 import androidx.activity.ComponentActivity
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.adaptive.ExperimentalMaterial3AdaptiveApi
 import androidx.compose.material3.adaptive.layout.calculatePaneScaffoldDirective
@@ -331,7 +332,17 @@ fun VideoPlayerHost(
             ambient = rememberPlayerAmbient(prefs, fullscreenShown, expandedSurfacesMounted, localIsInPipMode, playerLayoutMode),
         )
 
-    BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
+    BoxWithConstraints(
+        modifier = Modifier
+            .fillMaxSize()
+            .then(
+                if (fullscreenShown) {
+                    Modifier.background(androidx.compose.ui.graphics.Color.Black)
+                } else {
+                    Modifier
+                },
+            ),
+    ) {
         val mediaSheetHeights =
             rememberMediaSheetHeights(
                 geometry = mediaSheetGeometry,

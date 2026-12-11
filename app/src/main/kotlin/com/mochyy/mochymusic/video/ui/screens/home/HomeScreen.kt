@@ -2,14 +2,18 @@
 package com.mochyy.mochymusic.video.ui.screens.home
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Menu
 import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -28,10 +32,15 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
@@ -39,7 +48,13 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import coil3.compose.AsyncImage
 import com.mochyy.mochymusic.R
+import com.mochyy.mochymusic.constants.ProfilePicUriKey
+import com.mochyy.mochymusic.constants.UsernameKey
+import com.mochyy.mochymusic.ui.theme.AppThemeState
+import com.mochyy.mochymusic.utils.rememberPreference
+import com.mochyy.mochymusic.viewmodels.UserProfileViewModel
 import com.mochyy.mochymusic.video.data.local.HomeFeedColumns
 import com.mochyy.mochymusic.video.data.local.HomeViewMode
 import com.mochyy.mochymusic.video.data.local.PlayerPreferences
@@ -80,6 +95,10 @@ fun HomeScreen(
     onOpenShortsFeed: () -> Unit = {},
     onPlayMix: (videos: List<Video>, title: String) -> Unit = { _, _ -> },
     onOpenDownloads: (() -> Unit)? = null,
+    onOpenLocalMedia: (() -> Unit)? = null,
+    onOpenMovies: (() -> Unit)? = null,
+    onOpenDrawer: () -> Unit = {},
+    onOpenYou: () -> Unit = {},
     modifier: Modifier = Modifier,
     viewModel: HomeViewModel = hiltViewModel(),
 ) {
@@ -170,17 +189,28 @@ fun HomeScreen(
                                 ),
                         )
                     },
-                    leading =
-                        if (showAppLogoIcon) {
-                            {
-                                FlowHeaderLogoIcon(
-                                    isDeepFlowActive = deepFlowActive,
-                                    modifier = Modifier.size(32.dp).then(logoClicks),
+                    leading = {
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(4.dp),
+                        ) {
+                            IconButton(onClick = onOpenDrawer) {
+                                Icon(
+                                    imageVector = Icons.Filled.Menu,
+                                    contentDescription = stringResource(R.string.videos_drawer_menu),
+                                    modifier = Modifier.size(24.dp),
                                 )
                             }
-                        } else {
-                            null
-                        },
+                            if (showAppLogoIcon) {
+                                Icon(
+                                    painter = painterResource(R.drawable.nav_d_filled),
+                                    contentDescription = null,
+                                    tint = MaterialTheme.colorScheme.onSurface,
+                                    modifier = Modifier.size(28.dp).then(logoClicks),
+                                )
+                            }
+                        }
+                    },
                     actions = {
                         if (showSearchAction) {
                             IconButton(onClick = onSearchClick) {
@@ -190,11 +220,47 @@ fun HomeScreen(
                                 )
                             }
                         }
+                        val profileVm: UserProfileViewModel = hiltViewModel()
+                        val socialProfile by profileVm.socialProfile.collectAsStateWithLifecycle()
+                        val profilePic by rememberPreference(ProfilePicUriKey, defaultValue = "")
+                        val username by rememberPreference(UsernameKey, defaultValue = "")
+                        val avatar = socialProfile?.picture?.takeIf { it.isNotBlank() }
+                            ?: profilePic.takeIf { it.isNotBlank() }
+                        val initial = (socialProfile?.name?.takeIf { it.isNotBlank() }
+                            ?: username.takeIf { it.isNotBlank() }
+                            ?: "M").first().uppercase()
+                        IconButton(onClick = onOpenYou) {
+                            if (avatar != null) {
+                                AsyncImage(
+                                    model = avatar,
+                                    contentDescription = stringResource(R.string.vid_library),
+                                    contentScale = ContentScale.Crop,
+                                    modifier = Modifier.size(30.dp).clip(CircleShape),
+                                )
+                            } else {
+                                androidx.compose.foundation.layout.Box(
+                                    contentAlignment = Alignment.Center,
+                                    modifier = Modifier
+                                        .size(30.dp)
+                                        .clip(CircleShape)
+                                        .background(AppThemeState.palette.pillActiveBg),
+                                ) {
+                                    Text(
+                                        text = initial,
+                                        color = AppThemeState.palette.pillActiveText,
+                                        fontSize = 13.sp,
+                                        fontWeight = FontWeight.Bold,
+                                    )
+                                }
+                            }
+                        }
                     },
                 )
-                if (homeFeedEnabled && chips.chips.size > 1) {
+                if (onOpenLocalMedia != null || onOpenMovies != null || (homeFeedEnabled && chips.chips.size > 1)) {
                     HomeChipRow(
                         state = chips,
+                        onOpenLocalMedia = onOpenLocalMedia,
+                        onOpenMovies = onOpenMovies,
                         onSelect = { key ->
                             coroutineScope.launch { headerState.show(headerSpec) }
                             viewModel.selectChip(key)

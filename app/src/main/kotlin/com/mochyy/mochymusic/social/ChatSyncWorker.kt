@@ -22,6 +22,7 @@ import java.util.concurrent.TimeUnit
 
 class ChatSyncWorker(context: Context, params: WorkerParameters) : CoroutineWorker(context, params) {
     override suspend fun doWork(): Result {
+        if (!SocialFeatures.Enabled) return Result.success()
         val social = EntryPointAccessors.fromApplication(applicationContext, SocialEntryPoint::class.java).social()
         social.syncInboxInBackground()
         // likes and comments on my posts ride on the same check (no second worker)
@@ -33,6 +34,7 @@ class ChatSyncWorker(context: Context, params: WorkerParameters) : CoroutineWork
         private const val WORK_NAME = "social_chat_sync"
 
         fun schedule(context: Context) {
+            if (!SocialFeatures.Enabled) return
             val request = PeriodicWorkRequestBuilder<ChatSyncWorker>(15, TimeUnit.MINUTES)
                 .setConstraints(Constraints.Builder().setRequiredNetworkType(NetworkType.CONNECTED).build())
                 .build()

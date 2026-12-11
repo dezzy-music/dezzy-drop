@@ -112,23 +112,15 @@ class SocialEditViewModel @Inject constructor(
         if (!s.canSave) return
         _state.update { it.copy(saving = true, error = null) }
         viewModelScope.launch {
-            try {
-                var picture = s.picture
-                var banner = s.banner
-                var bannerVideo = s.bannerVideo
-                s.newAvatar?.let { picture = repository.uploadAvatar(it) ?: throw UploadFailed() }
-                s.newCover?.let { cover ->
-                    if (s.newCoverIsVideo) {
-                        val (video, poster) = repository.uploadCoverVideo(cover) ?: throw UploadFailed()
-                        bannerVideo = video
-                        banner = poster
-                    } else {
-                        banner = repository.uploadCoverPhoto(cover) ?: throw UploadFailed()
-                        bannerVideo = null
-                    }
-                }
-                val f = s.form
-                repository.setPrivacy(republish = false) {
+            val f = s.form
+            val error = repository.saveEditedProfile(
+                name = f.name,
+                username = f.username,
+                about = f.about,
+                newAvatar = s.newAvatar,
+                newCover = s.newCover,
+                newCoverIsVideo = s.newCoverIsVideo,
+                privacyUpdate = {
                     it.copy(
                         isPrivate = f.isPrivate,
                         whoCanWrite = f.whoCanWrite,
@@ -136,31 +128,13 @@ class SocialEditViewModel @Inject constructor(
                         showFriends = f.showFriends,
                         appearNearby = f.appearNearby,
                     )
-                }
-                val result = repository.updateMyProfile {
-                    it.copy(
-                        name = f.name.trim(),
-                        username = f.username,
-                        about = f.about.trim(),
-                        picture = picture,
-                        banner = banner,
-                        bannerVideo = bannerVideo,
-                    )
-                }
-                if (result == ActionResult.REJECTED) throw UploadFailed()
-                if (result == ActionResult.OFFLINE) Toast.makeText(context, R.string.social_saved_offline, Toast.LENGTH_LONG).show()
+                },
+            )
+            if (error == null) {
                 _state.update { it.copy(saving = false) }
                 onDone()
-            } catch (e: MediaProblem) {
-                val message = when (e.reason) {
-                    MediaProblem.Reason.TOO_BIG -> R.string.social_media_too_big
-                    MediaProblem.Reason.TOO_LONG -> R.string.social_media_too_long
-                    MediaProblem.Reason.UNREADABLE -> R.string.social_media_unreadable
-                }
-                _state.update { it.copy(saving = false, error = message) }
-            } catch (e: Exception) {
-                if (e is kotlinx.coroutines.CancellationException) throw e
-                _state.update { it.copy(saving = false, error = R.string.social_upload_failed) }
+            } else {
+                _state.update { it.copy(saving = false, error = error) }
             }
         }
     }

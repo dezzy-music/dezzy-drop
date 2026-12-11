@@ -180,6 +180,7 @@ fun BottomSheet(
     expandedModifier: Modifier = Modifier,
     background: (@Composable BoxScope.() -> Unit)? = null,
     onDismiss: (() -> Unit)? = null,
+    onCollapsedClick: (() -> Unit)? = null,
     collapsedContent: @Composable BoxScope.() -> Unit,
     isExpandable: Boolean = true,
     isPillTransition: Boolean = false,
@@ -297,7 +298,13 @@ fun BottomSheet(
                             .clickable(
                                 interactionSource = remember { MutableInteractionSource() },
                                 indication = RemoteFocus,
-                                onClick = { if (isExpandable) state.expandSoft() },
+                                onClick = {
+                                    if (onCollapsedClick != null) {
+                                        onCollapsedClick()
+                                    } else if (isExpandable) {
+                                        state.expandSoft()
+                                    }
+                                },
                             )
                             .fillMaxWidth()
                             .height(state.collapsedBound),
@@ -746,7 +753,13 @@ fun BottomSheet(
                             .clickable(
                                 interactionSource = remember { MutableInteractionSource() },
                                 indication = RemoteFocus,
-                                onClick = { if (isExpandable) state.expandSoft() },
+                                onClick = {
+                                    if (onCollapsedClick != null) {
+                                        onCollapsedClick()
+                                    } else if (isExpandable) {
+                                        state.expandSoft()
+                                    }
+                                },
                             ),
                         contentAlignment = androidx.compose.ui.Alignment.TopStart
                     ) {

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mapv2_back">Volver</string>
+    <string name="mapv2_close">Cerrar</string>
+    <string name="mapv2_today">HOY EN EL MUNDO</string>
+    <string name="mapv2_progress">de %1$d países</string>
+    <string name="mapv2_number_ones">Los n.º 1</string>
+    <string name="mapv2_your_music">Tu música · %1$d</string>
+    <string name="mapv2_checking_music">Buscando tu música en los tops…</string>
+    <string name="mapv2_no_matches">Tus canciones aún no aparecen en estos tops. Explora los n.º 1 del mundo.</string>
+    <string name="mapv2_unavailable">Los tops no están disponibles</string>
+    <string name="mapv2_offline">Sin conexión</string>
+    <string name="mapv2_try_later">Cuando haya conexión podrás ver los tops de cada país.</string>
+    <string name="mapv2_saved">Estos son los tops guardados. Se actualizarán cuando vuelvan a estar disponibles.</string>
+    <string name="mapv2_retry">Reintentar</string>
+    <string name="mapv2_country_rank">%1$s · N.º %2$d</string>
+    <string name="mapv2_country_empty">Aún no hay un top disponible para este país.</string>
+    <string name="mapv2_youtube_music">YouTube Music</string>
+    <string name="mapv2_country_top">TOP %1$d · HOY</string>
+    <string name="mapv2_preparing">Preparando…</string>
+    <string name="mapv2_play_all">Poner todo</string>
+    <string name="mapv2_unplayable">No se pudieron encontrar todas las canciones para reproducir.</string>
+    <string name="mapv2_artist_streams">%1$s · %2$s reprod. del último día</string>
+    <string name="expv2_duration">%1$d h %2$d min</string>
+    <string name="expv2_top_song">N.º 1 en %1$s: %2$s</string>
+    <string name="expv2_one_year">Hace 1 año</string>
+    <string name="expv2_no_past">Aquí aparecerá lo que escuchabas hace un año.</string>
+    <string name="expv2_no_week">Escucha un poco y aquí aparecerá tu semana.</string>
+    <string name="expv2_no_book">Empieza un libro y vuelve aquí para seguir escuchando.</string>
+    <string name="expv2_resume">SIGUES EN</string>
+    <string name="expv2_today_experience">HOY · %1$s</string>
+    <string name="expv2_world_headline">Lo que suena\nen %1$d países</string>
+</resources>

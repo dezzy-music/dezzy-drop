@@ -1,6 +1,7 @@
 // Adapted from Flow by A-EDev (https://github.com/Flow-Tube/Flow), GPL-3.0
 package com.mochyy.mochymusic.video.data.repository
 
+import com.mochyy.mochymusic.video.di.VideoScope
 import com.mochyy.mochymusic.video.data.model.DeArrowContent
 import com.mochyy.mochymusic.video.di.NetworkIoDispatcher
 import kotlinx.coroutines.CoroutineDispatcher
@@ -33,7 +34,7 @@ class DeArrowRepository internal constructor(
 ) {
     @Inject
     constructor(
-        client: OkHttpClient,
+        @VideoScope client: OkHttpClient,
         @NetworkIoDispatcher dispatcher: CoroutineDispatcher,
     ) : this(client, dispatcher, { System.nanoTime() / 1_000_000 })
 

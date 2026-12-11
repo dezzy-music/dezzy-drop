@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="link_downloads">Downloads</string>
+    <string name="link_download_paste">Paste a link</string>
+    <string name="link_download_detect">Suggest links from the clipboard</string>
+    <string name="link_download_link">Public link</string>
+    <string name="link_download_inspect">See options</string>
+    <string name="link_download_later">Not now</string>
+    <string name="link_download_private">This link is private</string>
+    <string name="link_download_unsupported">There is no supported, watermark-free download for this link</string>
+    <string name="link_download_network">No connection. The download resumes when it comes back.</string>
+    <string name="link_download_waiting">Waiting to download</string>
+    <string name="link_download_no_space">Not enough space</string>
+    <string name="link_download_storage">Allow storage access to save the file</string>
+    <string name="link_download_progress">Downloads: %1$d · %2$d %%</string>
+    <string name="link_download_all_posts">Select all</string>
+    <string name="link_download_video">Videos</string>
+    <string name="link_download_audio">Audio</string>
+    <string name="link_download_mp3">MP3 320</string>
+    <string name="link_download_m4a">M4A</string>
+    <string name="link_download_opus">Opus</string>
+    <string name="link_download_photos">Photos</string>
+    <string name="link_download_best">Best</string>
+    <string name="link_download_remember">Remember my choice</string>
+    <string name="link_download_save_song">Save as a song</string>
+    <string name="link_download_start">Download</string>
+    <string name="link_download_back">Back</string>
+    <string name="link_download_flow">Video downloads</string>
+    <string name="link_download_all">All</string>
+    <string name="link_download_wallpaper">Set wallpaper</string>
+    <string name="link_download_wallpaper_ok">Wallpaper applied</string>
+    <string name="link_download_your_videos">Your videos</string>
+    <string name="link_download_import">Import files</string>
+    <string name="link_download_scan">Scan again</string>
+    <string name="link_download_pick_folder">Choose a folder</string>
+    <string name="link_download_pick_files">Choose files</string>
+    <string name="link_download_import_video">Import videos</string>
+    <string name="link_download_import_music">Import music</string>
+    <string name="link_download_copied">Videos imported</string>
+</resources>

@@ -40,9 +40,15 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.blur
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.CompositingStrategy
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
@@ -71,18 +77,24 @@ import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.ui.AspectRatioFrameLayout
 import coil3.compose.AsyncImage
 import com.mochyy.mochymusic.R
+import com.mochyy.mochymusic.ui.component.pressBounce
+import com.mochyy.mochymusic.ui.theme.AppThemeState
 import com.mochyy.mochymusic.ui.theme.InterFontFamily
 
 internal object SocialColors {
-    val Ink = Color(0xFF0B0B0C)
-    val Glass = Color.White.copy(alpha = 0.14f)
-    val Field = Color(0xFF1C1C1E)
-    val Soft = Color.White.copy(alpha = 0.72f)
+    val Ink: Color get() = AppThemeState.palette.page
+    val Glass: Color get() = AppThemeState.palette.tile
+    val Field: Color get() = AppThemeState.palette.field
+    val Soft: Color get() = AppThemeState.palette.secondary
+    val Primary: Color get() = AppThemeState.palette.primary
+    val SheetSurface: Color get() = AppThemeState.palette.menuSurface
+    val PillActiveBg: Color get() = AppThemeState.palette.pillActiveBg
+    val PillActiveText: Color get() = AppThemeState.palette.pillActiveText
     val Peach = Color(0xFFFFB38F)
     val Danger = Color(0xFFFF6B7A)
 }
 
-internal fun socialTextStyle(size: Int, weight: FontWeight = FontWeight.Medium, color: Color = Color.White) =
+internal fun socialTextStyle(size: Int, weight: FontWeight = FontWeight.Medium, color: Color = SocialColors.Primary) =
     TextStyle(fontFamily = InterFontFamily, fontWeight = weight, fontSize = size.coerceAtLeast(12).sp, color = color)
 
 /** A big screen title; read as a heading by TalkBack. */
@@ -98,13 +110,15 @@ internal fun SocialHeading(text: String, modifier: Modifier = Modifier, size: In
 /** A round 48 dp glass button holding an icon, with a spoken name. */
 @Composable
 internal fun SocialIconButton(@DrawableRes icon: Int, description: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
+    val interaction = androidx.compose.runtime.remember { androidx.compose.foundation.interaction.MutableInteractionSource() }
     Box(
         contentAlignment = Alignment.Center,
         modifier = modifier
             .size(48.dp)
             .clip(CircleShape)
             .background(Color.Black.copy(alpha = 0.38f))
-            .clickable(role = Role.Button, onClick = onClick)
+            .pressBounce(interaction, pressedScale = 0.88f)
+            .clickable(interactionSource = interaction, indication = androidx.compose.material3.ripple(), role = Role.Button, onClick = onClick)
             .semantics { contentDescription = description },
     ) {
         Icon(painterResource(icon), contentDescription = null, tint = Color.White, modifier = Modifier.size(22.dp))
@@ -123,14 +137,15 @@ internal fun SocialButton(
     danger: Boolean = false,
 ) {
     val container = when {
-        primary -> Color.White
+        primary -> SocialColors.PillActiveBg
         else -> SocialColors.Glass
     }
     val content = when {
-        primary -> Color.Black
+        primary -> SocialColors.PillActiveText
         danger -> SocialColors.Danger
-        else -> Color.White
+        else -> SocialColors.Primary
     }
+    val interaction = androidx.compose.runtime.remember { androidx.compose.foundation.interaction.MutableInteractionSource() }
     Row(
         horizontalArrangement = Arrangement.Center,
         verticalAlignment = Alignment.CenterVertically,
@@ -138,7 +153,8 @@ internal fun SocialButton(
             .heightIn(min = 52.dp)
             .clip(RoundedCornerShape(26.dp))
             .background(container.copy(alpha = if (enabled) container.alpha else container.alpha * 0.4f))
-            .clickable(enabled = enabled, role = Role.Button, onClick = onClick)
+            .pressBounce(interaction, pressedScale = 0.95f)
+            .clickable(interactionSource = interaction, indication = androidx.compose.material3.ripple(), enabled = enabled, role = Role.Button, onClick = onClick)
             .padding(horizontal = 20.dp, vertical = 12.dp),
     ) {
         if (icon != null) {
@@ -151,7 +167,7 @@ internal fun SocialButton(
 
 /** A plain text action (no background), 48 dp tall. */
 @Composable
-internal fun SocialTextButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier, color: Color = Color.White) {
+internal fun SocialTextButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier, color: Color = SocialColors.Primary) {
     Box(
         contentAlignment = Alignment.Center,
         modifier = modifier
@@ -214,11 +230,66 @@ internal fun SocialAvatar(pubkey: String, name: String, picture: String?, size: 
  */
 @Composable
 internal fun CoverMedia(pubkey: String, imageUrl: String?, videoUrl: String?, modifier: Modifier = Modifier) {
-    Box(modifier.background(fallbackBrush(pubkey))) {
+    Box(modifier.clipToBounds().background(fallbackBrush(pubkey))) {
         if (imageUrl != null) {
             AsyncImage(model = imageUrl, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
         }
         if (videoUrl != null) LoopingVideo(videoUrl, Modifier.fillMaxSize())
+    }
+}
+
+/**
+ * Cover banner that softens and fades to full transparency at the bottom so the page background
+ * (including dot patterns) shows through with no hard edge.
+ */
+@Composable
+internal fun FadedCoverMedia(pubkey: String, imageUrl: String?, videoUrl: String?, modifier: Modifier = Modifier) {
+    Box(
+        modifier = modifier
+            .clipToBounds()
+            .graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
+            .drawWithContent {
+                drawContent()
+                drawRect(
+                    brush = Brush.verticalGradient(
+                        0f to Color.Black,
+                        0.42f to Color.Black,
+                        0.76f to Color.Black.copy(alpha = 0.42f),
+                        1f to Color.Transparent,
+                    ),
+                    blendMode = BlendMode.DstIn,
+                )
+            },
+    ) {
+        CoverMedia(
+            pubkey = pubkey,
+            imageUrl = imageUrl,
+            videoUrl = videoUrl,
+            modifier = Modifier.fillMaxSize(),
+        )
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && imageUrl != null && videoUrl == null) {
+            AsyncImage(
+                model = imageUrl,
+                contentDescription = null,
+                contentScale = ContentScale.Crop,
+                modifier = Modifier
+                    .fillMaxSize()
+                    .blur(16.dp)
+                    .graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
+                    .drawWithContent {
+                        drawContent()
+                        drawRect(
+                            brush = Brush.verticalGradient(
+                                0f to Color.Transparent,
+                                0.38f to Color.Transparent,
+                                0.72f to Color.Black.copy(alpha = 0.85f),
+                                1f to Color.Transparent,
+                            ),
+                            blendMode = BlendMode.DstIn,
+                        )
+                    },
+            )
+        }
     }
 }
 

@@ -1,6 +1,7 @@
 // Adapted from Flow by A-EDev (https://github.com/Flow-Tube/Flow), GPL-3.0
 package com.mochyy.mochymusic.video.ui.screens.subscriptions
 
+import com.mochyy.mochymusic.video.ui.theme.flowPageBackground
 import android.net.Uri
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -193,7 +194,7 @@ fun SubscriptionsScreen(
         snackbarHost = {
             SnackbarHost(snackbarHostState, Modifier.floatAboveBottomChrome(LocalFlowBottomInsets.current))
         },
-        containerColor = MaterialTheme.colorScheme.background,
+        containerColor = flowPageBackground(),
         contentWindowInsets = WindowInsets(0.dp),
     ) { padding ->
         Column(

@@ -47,6 +47,7 @@ class VideoEngagementUseCase
         private val likedVideosRepository: LikedVideosRepository,
         private val signals: VideoEngagementSignals,
         private val videoStats: VideoStatsRecorder,
+        private val sharedLikeBridge: SharedLikeBridge,
     ) {
         fun subscriptionState(channelId: String): Flow<Boolean> = subscriptionRepository.isSubscribed(channelId)
 
@@ -148,6 +149,7 @@ class VideoEngagementUseCase
                 ),
             )
             onApplied()
+            sharedLikeBridge.onVideoLiked(video)
             videoStats.onAction(LedgerAction.LIKE)
             if (signalVideo == null) return
             try {
@@ -164,6 +166,7 @@ class VideoEngagementUseCase
         ) {
             likedVideosRepository.dislikeVideo(videoId)
             onApplied()
+            sharedLikeBridge.onVideoUnliked(videoId)
             videoStats.onDislike(
                 DislikedVideo(
                     videoId = videoId,
@@ -182,6 +185,7 @@ class VideoEngagementUseCase
 
         suspend fun removeLike(videoId: String) {
             likedVideosRepository.removeLikeState(videoId)
+            sharedLikeBridge.onVideoUnliked(videoId)
             videoStats.onDislikeRemoved(videoId)
         }
     }
