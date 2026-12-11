@@ -38,7 +38,7 @@ fun videoMetadataLine(
         return scheduled
             ?.let { stringResource(prefix, it) }
             ?: video.uploadDate.takeIf(String::isNotBlank)
-            ?: stringResource(R.string.vid_premiere_soon)
+            ?: stringResource(if (video.isScheduledLive) R.string.vid_upcoming_live_stream else R.string.vid_premiere_soon)
     }
 
     val labels = rememberDateLabels()

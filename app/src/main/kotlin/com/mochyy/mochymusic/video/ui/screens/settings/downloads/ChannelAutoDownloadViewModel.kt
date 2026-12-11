@@ -7,7 +7,7 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 import com.mochyy.mochymusic.video.data.local.ChannelSubscription
 import com.mochyy.mochymusic.video.data.local.PlayerPreferences
 import com.mochyy.mochymusic.video.data.local.SubscriptionRepository
-import com.mochyy.mochymusic.video.data.video.ChannelAutoDownloadQuality
+import com.mochyy.mochymusic.video.data.video.DownloadBatchQuality
 import com.mochyy.mochymusic.video.notification.BackgroundWorkPolicy
 import com.mochyy.mochymusic.video.notification.SubscriptionCheckWorker
 import com.mochyy.mochymusic.video.ui.screens.settings.SettingsViewModel
@@ -27,7 +27,7 @@ class ChannelAutoDownloadViewModel
         subscriptionRepository: SubscriptionRepository,
     ) : SettingsViewModel() {
         val enabled = preferences.channelAutoDownloadEnabled.asState(false)
-        val quality = preferences.channelAutoDownloadQuality.asState(ChannelAutoDownloadQuality.SAME_AS_DOWNLOADS)
+        val quality = preferences.channelAutoDownloadQuality.asState(DownloadBatchQuality.SAME_AS_DOWNLOADS)
         val shorts = preferences.channelAutoDownloadShorts.asState(false)
         val wifiOnly = preferences.channelAutoDownloadWifiOnly.asState(true)
         val intervalMinutes = preferences.subscriptionCheckIntervalMinutes.asState(NotificationSettingsViewModel.DEFAULT_INTERVAL_MINUTES)
@@ -52,7 +52,7 @@ class ChannelAutoDownloadViewModel
 
         fun setEnabled(value: Boolean) = write { preferences.setChannelAutoDownloadEnabled(value) }
 
-        fun setQuality(value: ChannelAutoDownloadQuality) = write { preferences.setChannelAutoDownloadQuality(value) }
+        fun setQuality(value: DownloadBatchQuality) = write { preferences.setChannelAutoDownloadQuality(value) }
 
         fun setShorts(value: Boolean) = write { preferences.setChannelAutoDownloadShorts(value) }
 

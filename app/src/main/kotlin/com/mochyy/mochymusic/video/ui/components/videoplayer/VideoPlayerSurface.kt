@@ -61,6 +61,7 @@ import com.mochyy.mochymusic.video.ui.components.shared.flowPlayerViewLayout
 import com.mochyy.mochymusic.video.ui.components.videoplayer.ambient.AmbientFrameCaptureEffect
 import com.mochyy.mochymusic.video.ui.components.videoplayer.ambient.AmbientFrameHolder
 import com.mochyy.mochymusic.video.ui.components.videoplayer.ambient.VideoAmbientBackground
+import com.mochyy.mochymusic.video.ui.components.videoplayer.surface.VideoFrameSource
 import com.mochyy.mochymusic.video.ui.utils.rememberIsInPipMode
 import kotlin.math.roundToInt
 
@@ -83,6 +84,7 @@ fun VideoPlayerSurface(
     sphericalZoom: () -> Float = { 1f },
     sphericalDragSpeed: Float = 1f,
     tvInterface: Boolean = false,
+    frameSource: VideoFrameSource? = null,
 ) {
     val ambientActive = ambientMode && resizeMode == 0 && !spherical
     val localAmbientFrames = remember { AmbientFrameHolder() }
@@ -122,6 +124,12 @@ fun VideoPlayerSurface(
         }
 
     val sphericalView = playerView.videoSurfaceView as? SphericalGLSurfaceView
+
+    DisposableEffect(playerView, frameSource) {
+        val surface = playerView.videoSurfaceView?.takeUnless { it is SphericalGLSurfaceView }
+        frameSource?.view = surface
+        onDispose { if (frameSource?.view === surface) frameSource?.view = null }
+    }
 
     DisposableEffect(playerView) {
         val surfaceView = playerView.videoSurfaceView?.takeUnless { it is SphericalGLSurfaceView } as? SurfaceView

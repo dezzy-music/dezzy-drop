@@ -298,8 +298,8 @@ fun ProfileScreen(navController: NavController) {
             liveAccountName = null
             return@LaunchedEffect
         }
-        com.music.innertube.YouTube.cookie = innerTubeCookie
-        com.music.innertube.YouTube.accountInfo().onSuccess { liveAccountName = it.name }
+        com.mochyy.mochymusic.backend.CatalogBackend.cookie = innerTubeCookie
+        com.mochyy.mochymusic.backend.CatalogBackend.accountInfo().onSuccess { liveAccountName = it.name }
     }
     val accountName = localUsername.ifBlank { liveAccountName.orEmpty() }
     val totalListeningMs by remember(database) { database.totalListeningTimeMs() }.collectAsState(initial = 0L)
@@ -332,7 +332,6 @@ fun ProfileScreen(navController: NavController) {
     val tiltX = remember { Animatable(0f) }
     val tiltY = remember { Animatable(0f) }
     var tiltTarget by remember { mutableStateOf(Offset.Zero) }
-    val deviceTilt = rememberDeviceTilt()
     var scratchKey by remember { mutableIntStateOf(0) }
     val scratch = remember(scratchKey) { ScratchState() }
     val scan = remember { Animatable(0f) }
@@ -341,6 +340,10 @@ fun ProfileScreen(navController: NavController) {
     var recap by remember { mutableStateOf<RecapAvailability?>(null) }
     var story by remember { mutableStateOf<Pair<RecapStoryData, RecapAnchors>?>(null) }
     var storyCovering by remember { mutableStateOf(false) }
+    val tiltActive by remember {
+        derivedStateOf { !profile.holdsPage && !profileSheet.isOpen && !obscured.value && !storyCovering }
+    }
+    val deviceTilt = rememberDeviceTilt(active = tiltActive)
     var cardHidden by remember { mutableStateOf(false) }
     val contentIn = remember { Animatable(1f) }
     var rootOnScreen by remember { mutableStateOf(Offset.Zero) }

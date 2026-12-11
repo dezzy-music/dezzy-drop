@@ -101,9 +101,9 @@ import com.mochyy.mochymusic.songdna.pickPartner
 import com.mochyy.mochymusic.ui.screens.calls.reducedMotion
 import com.mochyy.mochymusic.ui.screens.social.SocialIconButton
 import com.mochyy.mochymusic.ui.screens.social.socialTextStyle
-import com.music.innertube.YouTube
-import com.music.innertube.models.ArtistItem
-import com.music.innertube.models.SongItem
+import com.mochyy.mochymusic.backend.CatalogBackend
+import com.mochyy.mochymusic.module.catalog.ArtistItem
+import com.mochyy.mochymusic.module.catalog.SongItem
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
@@ -210,11 +210,11 @@ internal suspend fun fetchMix(database: MusicDatabase, info: DnaSongInfo, partne
     mixCache[key]?.let { return it }
     val result = withContext(Dispatchers.IO) {
         runCatching {
-            val seedPage = YouTube.artist(artistId).getOrNull() ?: return@runCatching null
+            val seedPage = CatalogBackend.artist(artistId).getOrNull() ?: return@runCatching null
             val seedItems = seedPage.sections.flatMap { it.items }
             val related = seedItems.filterIsInstance<ArtistItem>().filter { it.id != artistId }.distinctBy { it.id }.take(6)
             val partner = pickPartner(related, partnerIndex)
-            val partnerItems = partner?.let { YouTube.artist(it.id).getOrNull() }?.sections?.flatMap { it.items }.orEmpty()
+            val partnerItems = partner?.let { CatalogBackend.artist(it.id).getOrNull() }?.sections?.flatMap { it.items }.orEmpty()
             val seedSongs = seedItems.filterIsInstance<SongItem>()
             val partnerSongs = partnerItems.filterIsInstance<SongItem>()
             val genreSongs: List<Song> = info.genre?.let { database.songsOfGenre(it, info.id, 6) }.orEmpty()

@@ -37,6 +37,7 @@ import com.mochyy.mochymusic.video.data.model.Video
 import com.mochyy.mochymusic.video.ui.components.shared.DurationBadge
 import com.mochyy.mochymusic.video.ui.components.shared.MediaIconBadge
 import com.mochyy.mochymusic.video.ui.components.shared.VideoThumbnailImage
+import com.mochyy.mochymusic.video.ui.components.shared.card.rememberCardTitle
 import com.mochyy.mochymusic.video.ui.components.shared.feedStripCardWidth
 import com.mochyy.mochymusic.video.ui.components.shared.focusLift
 import com.mochyy.mochymusic.video.ui.components.shared.onMenuKey
@@ -91,7 +92,7 @@ internal fun LibraryShelfVideoCard(
 
         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Text(
-                text = video.title,
+                text = rememberCardTitle(video),
                 style = MaterialTheme.typography.bodyMedium,
                 fontWeight = FontWeight.SemiBold,
                 color = MaterialTheme.colorScheme.onSurface,

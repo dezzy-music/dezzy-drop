@@ -10,7 +10,6 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import com.mochyy.mochymusic.R
 import com.mochyy.mochymusic.video.data.engagement.LikedMediaUseCase
-import com.mochyy.mochymusic.video.data.local.LikedVideoInfo
 import com.mochyy.mochymusic.video.data.local.LikedVideosRepository
 import com.mochyy.mochymusic.video.data.local.PlayerPreferences
 import com.mochyy.mochymusic.video.data.local.PlaylistRepository
@@ -29,6 +28,7 @@ import com.mochyy.mochymusic.video.data.repository.YouTubePlaylistRepository
 import com.mochyy.mochymusic.video.data.repository.YouTubeRepository
 import com.mochyy.mochymusic.video.data.video.BackgroundDownloadQueuer
 import com.mochyy.mochymusic.video.data.video.DownloadBatch
+import com.mochyy.mochymusic.video.data.video.DownloadBatchQuality
 import com.mochyy.mochymusic.video.data.video.downloader.collection.DownloadedCollections
 import com.mochyy.mochymusic.video.data.video.downloader.collection.OfflineCollection
 import com.mochyy.mochymusic.video.innertube.pages.YouTubeAlertException
@@ -37,7 +37,6 @@ import com.mochyy.mochymusic.video.ui.components.library.PlaylistSortOrder
 import com.mochyy.mochymusic.video.ui.components.library.sortedForPlaylist
 import com.mochyy.mochymusic.video.ui.components.shared.quickactions.QuickActionUndo
 import com.mochyy.mochymusic.video.utils.NetworkState
-import com.mochyy.mochymusic.video.utils.PerformanceDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.Flow
@@ -54,12 +53,8 @@ import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.sync.Semaphore
 import javax.inject.Inject
 
-private const val ENRICHMENT_STUB_LIMIT = 50
-private const val ENRICHMENT_CHUNK_SIZE = 5
-private const val ENRICHMENT_CHUNK_DELAY_MS = 300L
 private const val SHARING_TIMEOUT_MS = 5_000L
 
 @HiltViewModel
@@ -84,8 +79,6 @@ class PlaylistDetailViewModel
     ) : ViewModel() {
         val playlistId: String = checkNotNull(savedStateHandle["playlistId"])
         private val sharing = SharingStarted.WhileSubscribed(stopTimeoutMillis = SHARING_TIMEOUT_MS)
-        private val attemptedEnrichment = HashSet<String>()
-        private val enrichSemaphore = Semaphore(1)
 
         private val _uiState = MutableStateFlow(PlaylistDetailUiState())
         val uiState: StateFlow<PlaylistDetailUiState> = _uiState.asStateFlow()
@@ -124,15 +117,32 @@ class PlaylistDetailViewModel
         private val remote = RemotePlaylistSession(viewModelScope, playlistId, playlistRepository, _uiState)
 
         private val downloads =
-            PlaylistDownloads(viewModelScope, playlistId, downloadQueuer, playlistRepository, collections) { _messages.send(it) }
+            PlaylistDownloads(
+                viewModelScope,
+                playlistId,
+                downloadQueuer,
+                playlistRepository,
+                collections,
+                playerPreferences,
+                _messages::send,
+            )
 
         private val savedRefresh = SavedPlaylistRefresh(playlistId, repository, playlistRepository, savedPlaylistChecks)
+
+        private val stubEnrichment = PlaylistStubEnrichment(viewModelScope, youTubeRepository, repository, likedVideos)
 
         /** This playlist as a downloaded collection, or null when it was never downloaded as one. */
         val downloadedCollection: StateFlow<DownloadCollectionSummary?> get() = downloads.downloaded
 
         /** The running or just-finished "Download all" for this playlist. */
         val downloadBatch: StateFlow<DownloadBatch?> get() = downloads.batch
+
+        /** The download waiting for its quality; see [PlaylistDownloads.start]. */
+        internal val downloadChoice: StateFlow<PlaylistDownloadChoice?> get() = downloads.choice
+
+        fun confirmDownload(quality: DownloadBatchQuality) = viewModelScope.launch { downloads.confirm(quality) }
+
+        fun dismissDownloadChoice() = downloads.dismissChoice()
 
         /** Videos added to this downloaded playlist since it was last downloaded. */
         val newSinceDownload: StateFlow<Int> =
@@ -310,13 +320,13 @@ class PlaylistDetailViewModel
         fun downloadAllExcept(leftOut: Set<String>) {
             viewModelScope.launch {
                 val state = loadedState()
-                downloads.download(state, state.videos.mapTo(HashSet()) { it.id } - leftOut)
+                downloads.start(state, state.videos.mapTo(HashSet()) { it.id } - leftOut)
             }
         }
 
-        /** Downloads the [picked] videos as the playlist; see [PlaylistDownloads.download]. */
+        /** Downloads the [picked] videos as the playlist; see [PlaylistDownloads.start]. */
         fun downloadVideos(picked: Set<String>) {
-            viewModelScope.launch { downloads.download(loadedState(), picked) }
+            viewModelScope.launch { downloads.start(loadedState(), picked) }
         }
 
         /**
@@ -378,7 +388,7 @@ class PlaylistDetailViewModel
                     viewModelScope.launch { watchLaterMetadataMigrator.migrate(videos) }
                     viewModelScope.launch { sweepWatched(videos) }
                 }
-                enrichStubs(videos)
+                stubEnrichment.enrichStubs(videos)
             }
         }
 
@@ -398,30 +408,7 @@ class PlaylistDetailViewModel
             likedVideos.getLikedVideosFlow().collect { likes ->
                 val videos = likes.map { it.toVideo() }
                 _uiState.update { it.copy(videos = videos, thumbnailUrl = videos.firstOrNull()?.thumbnailUrl.orEmpty()) }
-                completeLikeDetails(likes)
-            }
-        }
-
-        /**
-         * Likes saved before they carried a channel and length get them once, so rows show a
-         * duration and the channel opens; a like already filled in is never fetched again.
-         */
-        private fun completeLikeDetails(likes: List<LikedVideoInfo>) {
-            val sparse = likes.filter { it.channelId.isNullOrBlank() && it.videoId !in attemptedEnrichment }.take(ENRICHMENT_STUB_LIMIT)
-            if (sparse.isEmpty() || !enrichSemaphore.tryAcquire()) return
-            attemptedEnrichment.addAll(sparse.map { it.videoId })
-            viewModelScope.launch(PerformanceDispatcher.networkIO) {
-                try {
-                    sparse.chunked(ENRICHMENT_CHUNK_SIZE).forEach { chunk ->
-                        chunk.forEach { like ->
-                            val video = runCatching { youTubeRepository.getVideo(like.videoId) }.getOrNull() ?: return@forEach
-                            likedVideos.updateDetails(like.withDetailsOf(video))
-                        }
-                        kotlinx.coroutines.delay(ENRICHMENT_CHUNK_DELAY_MS)
-                    }
-                } finally {
-                    enrichSemaphore.release()
-                }
+                stubEnrichment.completeLikeDetails(likes)
             }
         }
 
@@ -460,7 +447,7 @@ class PlaylistDetailViewModel
             }
             repository.getPlaylistVideosWithAddedAtFlow(playlistId).collect { videos ->
                 _uiState.update { it.copy(videos = videos) }
-                enrichStubs(videos)
+                stubEnrichment.enrichStubs(videos)
             }
         }
 
@@ -524,34 +511,6 @@ class PlaylistDetailViewModel
                         thumbnailUrl = header.thumbnailUrl.ifBlank { state.thumbnailUrl },
                         hidesUnavailable = header.hidesUnavailable,
                     )
-                }
-            }
-        }
-
-        private fun enrichStubs(videos: List<Video>) {
-            val stubs =
-                videos
-                    .asSequence()
-                    .filter { it.title.isEmpty() && it.id !in attemptedEnrichment }
-                    .take(ENRICHMENT_STUB_LIMIT)
-                    .toList()
-            if (stubs.isEmpty()) return
-            if (!enrichSemaphore.tryAcquire()) return
-            attemptedEnrichment.addAll(stubs.map { it.id })
-            viewModelScope.launch(PerformanceDispatcher.networkIO) {
-                try {
-                    stubs.chunked(ENRICHMENT_CHUNK_SIZE).forEach { chunk ->
-                        chunk.forEach { video ->
-                            try {
-                                val refreshed = youTubeRepository.getVideo(video.id) ?: return@forEach
-                                repository.updateVideoMetadata(refreshed)
-                            } catch (_: Exception) {
-                            }
-                        }
-                        kotlinx.coroutines.delay(ENRICHMENT_CHUNK_DELAY_MS)
-                    }
-                } finally {
-                    enrichSemaphore.release()
                 }
             }
         }

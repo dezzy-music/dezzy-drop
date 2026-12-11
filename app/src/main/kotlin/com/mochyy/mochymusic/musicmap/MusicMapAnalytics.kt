@@ -1,7 +1,7 @@
 package com.mochyy.mochymusic.musicmap
 
 import com.mochyy.mochymusic.db.entities.Song
-import com.music.innertube.models.SongItem
+import com.mochyy.mochymusic.module.catalog.SongItem
 import java.time.LocalDate
 
 internal data class ChartMatch(

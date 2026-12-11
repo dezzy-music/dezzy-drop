@@ -52,12 +52,13 @@ internal fun LibraryMediaListRow(
             showWatchProgress = showWatchProgress,
         )
     }
-    if (showMenu) {
-        VideoQuickActionsBottomSheet(
-            video = video,
-            onDismiss = { showMenu = false },
-            onRemoveFromCollection = onRemove,
-            removeFromCollectionLabel = removeLabel,
+        if (showMenu) {
+            VideoQuickActionsBottomSheet(
+                video = video,
+                title = state.title.ifBlank { title },
+                onDismiss = { showMenu = false },
+                onRemoveFromCollection = onRemove,
+                removeFromCollectionLabel = removeLabel,
         )
     }
 }

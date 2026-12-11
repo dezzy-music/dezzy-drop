@@ -25,8 +25,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.itemsIndexed
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
@@ -43,6 +41,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.State
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.remember
@@ -80,10 +79,14 @@ import coil3.compose.AsyncImage
 import com.mochyy.mochymusic.R
 import com.mochyy.mochymusic.ui.component.BlurDirection
 import com.mochyy.mochymusic.ui.component.FlatBarScrimAlpha
+import com.mochyy.mochymusic.ui.component.lookCover
 import com.mochyy.mochymusic.ui.component.rememberProgressiveBlur
 import com.mochyy.mochymusic.ui.component.GlassState
 import com.mochyy.mochymusic.ui.component.LocalPlayerBottomSheetState
 import com.mochyy.mochymusic.ui.component.ProgressiveGlassBackground
+import com.mochyy.mochymusic.ui.theme.CircleShape
+import com.mochyy.mochymusic.ui.theme.LookTheme
+import com.mochyy.mochymusic.ui.theme.RoundedCornerShape
 import com.mochyy.mochymusic.ui.utils.resize
 import com.mochyy.mochymusic.ui.component.containerTransformSource
 import com.mochyy.mochymusic.ui.utils.stableStatusBars
@@ -121,13 +124,7 @@ val SearchCollapseEasing = CubicBezierEasing(0.57f, 0.53f, 0f, 1f)
 
 const val SearchCollapseDurationMs = 900
 
-/**
- * Same latch-and-settle collapse mechanics as [rememberCollapseProgress] but for a plain
- * [androidx.compose.foundation.ScrollState] (a `Column` + `verticalScroll`, e.g. the Settings
- * screens) instead of a `LazyList`. Crossing the threshold flips a binary target that
- * [animateFloatAsState] always eases all the way to 0 or 1, so the morph finishes smoothly even
- * after the user's finger lifts and scrolling stops, instead of being pinned 1:1 to scroll offset.
- */
+// same latch and settle collapse as the lazy list version but for a plain scroll state like the settings screens, crossing the threshold flips a target that always eases all the way to 0 or 1 so the morph finishes smoothly even after the finger lifts
 @Composable
 fun rememberScrollCollapseProgress(
     scrollState: androidx.compose.foundation.ScrollState,
@@ -152,10 +149,7 @@ fun rememberScrollCollapseProgress(
     }
     return animateFloatAsState(
         targetValue = if (collapsed) 1f else 0f,
-        animationSpec = tween(
-            durationMillis = SearchCollapseDurationMs,
-            easing = SearchCollapseEasing,
-        ),
+        animationSpec = com.mochyy.mochymusic.ui.utils.MochyMotion.Header,
         label = "scrollCollapse",
     )
 }
@@ -181,10 +175,7 @@ fun rememberCollapseProgress(listState: LazyListState): State<Float> {
     }
     return animateFloatAsState(
         targetValue = if (collapsed) 1f else 0f,
-        animationSpec = tween(
-            durationMillis = SearchCollapseDurationMs,
-            easing = SearchCollapseEasing,
-        ),
+        animationSpec = com.mochyy.mochymusic.ui.utils.MochyMotion.Header,
         label = "searchCollapse",
     )
 }
@@ -196,8 +187,9 @@ fun searchTopBarHeight(
     titleBlockHeight: Dp = SearchTitleBlockHeight,
 ): Dp {
     val statusBar = WindowInsets.stableStatusBars.asPaddingValues().calculateTopPadding()
+    val showTitle = withTitle && !LookTheme.hideTopBar
     return statusBar + SearchTopClearance +
-        (if (withTitle) titleBlockHeight else 0.dp) +
+        (if (showTitle) titleBlockHeight else 0.dp) +
         SearchFieldHeight + extra + 32.dp
 }
 
@@ -215,24 +207,16 @@ fun SearchGlassTopBar(
     /** Small line under the title, e.g. "All songs on your library listed here." */
     subtitle: String? = null,
 
-    /**
-     * Overrides what renders inside the title block (e.g. a logo mark) while keeping the same
-     * collapse fade/scale/translate/blur the plain text title gets. [title] must still be
-     * non-null to reserve the block's height; [subtitle] is ignored when this is set.
-     */
+    // overrides what renders inside the title block like a logo mark while keeping the same collapse fade, scale, translate and blur as the plain title, the title must still be non null to reserve the height and the subtitle is ignored when this is set
     titleContent: (@Composable () -> Unit)? = null,
 
-    /**
-     * Height of the title block. Defaults to the Search tab's title-only height; the Library
-     * screens pass a taller value because their block carries a subtitle line as well. This is the
-     * distance the block travels as it collapses, so it has to match what is actually rendered or
-     * the search field lands in the wrong place at rest.
-     */
+    // height of the title block, the search tab's title only height by default and library screens pass a taller one for their subtitle line, it's the distance the block travels as it collapses so it must match what's rendered or the search field lands in the wrong place at rest
     titleBlockHeight: Dp = SearchTitleBlockHeight,
 
     below: (@Composable () -> Unit)? = null,
     field: @Composable () -> Unit,
 ) {
+    val effectiveTitle = if (LookTheme.hideTopBar) null else title
     val statusBar = WindowInsets.stableStatusBars.asPaddingValues().calculateTopPadding()
     val pageColor = SearchColors.page(pureBlack)
     val density = LocalDensity.current
@@ -240,8 +224,6 @@ fun SearchGlassTopBar(
 
     val avatarReservePx = with(density) { (AvatarSize + 12.dp).toPx() }
     val avatarDropPx = with(density) { (SearchFieldHeight / 2 - titleBlockHeight / 2).toPx() }
-
-    val blurCache = remember { mutableMapOf<Int, androidx.compose.ui.graphics.RenderEffect>() }
 
     Box(modifier = modifier.fillMaxWidth()) {
 
@@ -254,7 +236,7 @@ fun SearchGlassTopBar(
             ) {
                 ProgressiveGlassBackground(
                     state = glassState,
-                    maxBlurRadius = { 42f * progressProvider().coerceIn(0f, 1f) },
+                    maxBlurRadius = { 42f },
                     foundationColor = pageColor,
                     direction = BlurDirection.BottomToTop,
 
@@ -270,29 +252,29 @@ fun SearchGlassTopBar(
                 modifier = Modifier
                     .matchParentSize()
                     .drawWithCache {
+                        // build the scrim brush once per size/theme and modulate its alpha while scrolling
+                        val boost = if (blurActive) 1f else 1.12f
+                        val grad = Brush.verticalGradient(
+                            0f to pageColor.copy(alpha = (0.95f * boost).coerceAtMost(1f)),
+                            0.45f to pageColor.copy(alpha = (0.72f * boost).coerceAtMost(1f)),
+                            0.78f to pageColor.copy(alpha = (0.34f * boost).coerceAtMost(1f)),
+                            1f to Color.Transparent,
+                        )
                         onDrawBehind {
                             val p = progressProvider().coerceIn(0f, 1f)
+                            if (p <= 0.001f) return@onDrawBehind
                             if (flatBar) {
                                 drawRect(pageColor.copy(alpha = p * FlatBarScrimAlpha))
-                                return@onDrawBehind
+                            } else {
+                                drawRect(brush = grad, alpha = p)
                             }
-
-                            val boost = if (blurActive) 1f else 1.12f
-                            drawRect(
-                                brush = Brush.verticalGradient(
-                                    0f to pageColor.copy(alpha = (p * 0.95f * boost).coerceAtMost(1f)),
-                                    0.45f to pageColor.copy(alpha = (p * 0.72f * boost).coerceAtMost(1f)),
-                                    0.78f to pageColor.copy(alpha = (p * 0.34f * boost).coerceAtMost(1f)),
-                                    1f to Color.Transparent,
-                                )
-                            )
                         }
                     }
             )
         }
 
         Column(modifier = Modifier.padding(top = statusBar + SearchTopClearance)) {
-            if (title != null) {
+            if (effectiveTitle != null) {
 
                 Box(
                     modifier = Modifier
@@ -301,22 +283,18 @@ fun SearchGlassTopBar(
                         .padding(horizontal = SearchHorizontalPadding)
                         .graphicsLayer {
                             val p = progressProvider().coerceIn(0f, 1f)
-                            alpha = (1f - p * 1.6f).coerceIn(0f, 1f)
+                            val a = (1f - p * 1.6f).coerceIn(0f, 1f)
+                            alpha = a
                             translationY = -p * titleTravelPx
                             val scale = 1f - p * 0.18f
                             scaleX = scale
                             scaleY = scale
                             transformOrigin = TransformOrigin(0f, 0.5f)
                             if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.S) {
-                                val quantised = ((p * 14f) / 3f).toInt() * 3
-                                renderEffect = if (quantised > 0 && com.mochyy.mochymusic.ui.utils.AppMotion.elementBlur) {
-                                    blurCache.getOrPut(quantised) {
-                                        android.graphics.RenderEffect.createBlurEffect(
-                                            quantised.toFloat(),
-                                            quantised.toFloat(),
-                                            android.graphics.Shader.TileMode.CLAMP,
-                                        ).asComposeRenderEffect()
-                                    }
+                                val quantised = ((p * 14f) / 3f).toInt() * 3f
+                                // drop the blur once alpha reaches zero so scrolled lists never hold an idle render target
+                                renderEffect = if (a > 0.001f && quantised > 0.5f) {
+                                    com.mochyy.mochymusic.ui.component.BlurEffectCache.element(quantised)
                                 } else {
                                     null
                                 }
@@ -329,7 +307,7 @@ fun SearchGlassTopBar(
                     } else {
                         Column(verticalArrangement = Arrangement.Center) {
                             Text(
-                                text = title,
+                                text = effectiveTitle,
                                 style = MaterialTheme.typography.displaySmall.copy(
                                     fontWeight = FontWeight.Bold,
                                     fontSize = 34.sp,
@@ -355,7 +333,7 @@ fun SearchGlassTopBar(
                 modifier = Modifier
                     .fillMaxWidth()
                     .graphicsLayer {
-                        if (title != null) {
+                        if (effectiveTitle != null) {
                             translationY = -progressProvider().coerceIn(0f, 1f) * titleTravelPx
                         }
                     },
@@ -395,8 +373,7 @@ fun SearchGlassTopBar(
                 modifier = Modifier
                     .align(Alignment.TopEnd)
                     .padding(top = statusBar + SearchTopClearance, end = SearchHorizontalPadding)
-                    // As tall as this page's title block (taller on Library pages with a subtitle),
-                    // so the drop below lands its centre on the search field's centre.
+                    // as tall as this page's title block, taller on library pages with a subtitle, so the drop below lands its centre on the search field's centre
                     .height(if (title == null) SearchFieldHeight else titleBlockHeight)
                     .graphicsLayer {
                         if (title != null) {
@@ -440,7 +417,7 @@ fun SearchAvatar(
                 model = model,
                 contentDescription = stringResource(R.string.profile_label),
                 contentScale = ContentScale.Crop,
-                modifier = Modifier.fillMaxSize(),
+                modifier = Modifier.lookCover().fillMaxSize(),
             )
         } else {
             Icon(
@@ -473,16 +450,17 @@ fun SearchField(
     val focusManager = LocalFocusManager.current
     var fieldHasFocus by remember { mutableStateOf(false) }
 
-    // The search page stays composed beneath the player. Once the player starts opening, a
-    // focused field there can leave Android's text-selection handle floating above the player.
-    // Clear only this field's focus, not focus in the player's own sheets (e.g. a lyrics editor).
+    // the search page stays composed beneath the player and once the player starts opening a focused field there can leave the text selection handle floating above it, so clear only this field's focus and not focus in the player's own sheets
     LaunchedEffect(playerSheet, focusManager) {
         val sheet = playerSheet ?: return@LaunchedEffect
-        snapshotFlow { sheet.progress > 0.001f }.collect { playerOpening ->
+        // only a real open counts: the keyboard coming up can change the nav bar inset, which rebuilds the sheet and nudges its progress a hair above zero, and that used to close the keyboard it had just opened
+        snapshotFlow { sheet.isExpandedOrExpanding || sheet.progress > 0.2f }.collect { playerOpening ->
             if (playerOpening && fieldHasFocus) focusManager.clearFocus()
         }
     }
 
+    val fieldShape = RoundedCornerShape(50)
+    val fieldBorder = LookTheme.border
     Row(
         modifier = modifier
             .fillMaxWidth()
@@ -739,7 +717,7 @@ fun SearchArtwork(
                 model = url.resize(requestPx, requestPx),
                 contentDescription = null,
                 contentScale = ContentScale.Crop,
-                modifier = Modifier.fillMaxSize(),
+                modifier = Modifier.lookCover().fillMaxSize(),
             )
         } else {
             Icon(
@@ -761,7 +739,7 @@ fun SearchLoadingDots(modifier: Modifier = Modifier) {
         verticalAlignment = Alignment.CenterVertically,
     ) {
         repeat(3) { index ->
-            val phase by transition.animateFloat(
+            val phaseState = transition.animateFloat(
                 initialValue = 0f,
                 targetValue = 1f,
                 animationSpec = androidx.compose.animation.core.infiniteRepeatable(
@@ -778,8 +756,9 @@ fun SearchLoadingDots(modifier: Modifier = Modifier) {
                 modifier = Modifier
                     .size(7.dp)
                     .graphicsLayer {
-                        alpha = 0.3f + 0.7f * phase
-                        val s = 0.75f + 0.25f * phase
+                        val p = phaseState.value
+                        alpha = 0.3f + 0.7f * p
+                        val s = 0.75f + 0.25f * p
                         scaleX = s
                         scaleY = s
                     }

@@ -43,6 +43,7 @@ import com.mochyy.mochymusic.video.data.repository.VideoCollaboratorResolver
 import com.mochyy.mochymusic.video.ui.components.shared.MediaTextBadge
 import com.mochyy.mochymusic.video.ui.components.shared.VideoThumbnailImage
 import com.mochyy.mochymusic.video.ui.components.shared.WatchProgressBar
+import com.mochyy.mochymusic.video.ui.components.shared.card.rememberCardTitle
 import com.mochyy.mochymusic.video.ui.components.shared.card.rememberCollaboratorChannelDisplayName
 import com.mochyy.mochymusic.video.ui.components.shared.dpadFocusGroup
 import com.mochyy.mochymusic.video.ui.components.shared.dpadReturnFocus
@@ -146,7 +147,7 @@ private fun ContinueWatchingCard(
     ShelfVideoCardContent(
         videoId = entry.videoId,
         thumbnailUrl = entry.thumbnailUrl,
-        title = entry.title,
+        title = rememberCardTitle(entry.videoId, entry.title),
         channelName = displayChannelName,
         durationText =
             entry.duration.takeIf { it > 0 }?.let { duration ->

@@ -26,6 +26,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -63,6 +64,7 @@ internal class ChannelTabController(
     private val scope: CoroutineScope,
     private val hidden: Flow<HiddenContent>,
     private val watched: Flow<WatchedIds>,
+    private val hideMembersOnly: StateFlow<Boolean> = MutableStateFlow(false),
 ) {
     private val _states = MutableStateFlow<Map<ChannelTabKind, ChannelTabState>>(emptyMap())
     val states: StateFlow<Map<ChannelTabKind, ChannelTabState>> = _states.asStateFlow()
@@ -79,6 +81,17 @@ internal class ChannelTabController(
 
     private var browseId: String = ""
     private var owner: FeedItemOwner = FeedItemOwner()
+
+    init {
+        scope.launch {
+            hideMembersOnly.drop(1).collect {
+                _states.value.forEach { (kind, tab) ->
+                    val source = tab.source ?: return@forEach
+                    build(kind, source.params, source.continuation, tab.selected)
+                }
+            }
+        }
+    }
 
     fun reset(
         browseId: String,
@@ -219,6 +232,7 @@ internal class ChannelTabController(
                         onPageLoaded = { page -> publish(kind, page.filters, page.sections) },
                         watchState = watchState,
                         watchedVideos = watchedLookup,
+                        hideMembersOnly = hideMembersOnly.value,
                     )
                 },
             ).flow

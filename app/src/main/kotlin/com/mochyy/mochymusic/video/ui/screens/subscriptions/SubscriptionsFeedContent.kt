@@ -17,9 +17,13 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.pulltorefresh.rememberPullToRefreshState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import com.mochyy.mochymusic.R
 import com.mochyy.mochymusic.video.data.local.HomeFeedColumns
 import com.mochyy.mochymusic.video.data.model.Channel
 import com.mochyy.mochymusic.video.data.model.Video
@@ -28,11 +32,13 @@ import com.mochyy.mochymusic.video.ui.components.FEED_MAX_AUTO_COLUMNS
 import com.mochyy.mochymusic.video.ui.components.FeedCardMinWidth
 import com.mochyy.mochymusic.video.ui.components.layout.flowBottomContentPadding
 import com.mochyy.mochymusic.video.ui.components.rememberFeedGridLayout
+import com.mochyy.mochymusic.video.ui.components.shared.FlowNewItemsButton
 import com.mochyy.mochymusic.video.ui.components.shared.FlowPullToRefreshBox
 import com.mochyy.mochymusic.video.ui.components.shared.MediaShortsShelf
 import com.mochyy.mochymusic.video.ui.components.shared.card.MediaVideoCard
 import com.mochyy.mochymusic.video.ui.components.shared.dpadFocusGroup
 import com.mochyy.mochymusic.video.ui.components.shared.rememberFeedGridPlan
+import kotlinx.coroutines.launch
 
 private val ShelfSpacing = 8.dp
 private val ErrorCardPadding = 4.dp
@@ -64,8 +70,10 @@ internal fun SubscriptionsFeedContent(
     pinnedCount: Int = 0,
     onTogglePin: ((Channel) -> Unit)? = null,
     topPadding: Dp = 0.dp,
+    onShowNewVideos: (() -> Unit)? = null,
 ) {
     val pullRefreshState = rememberPullToRefreshState()
+    val scope = rememberCoroutineScope()
 
     LaunchedEffect(state.isLoading) {
         if (!state.isLoading) {
@@ -167,6 +175,17 @@ internal fun SubscriptionsFeedContent(
                         onClick = { onVideoClick(video) },
                     )
                 }
+            }
+            if (onShowNewVideos != null) {
+                FlowNewItemsButton(
+                    visible = state.hasHeldVideos,
+                    label = stringResource(R.string.vid_home_new_videos),
+                    onClick = {
+                        onShowNewVideos()
+                        scope.launch { gridState.scrollToItem(0) }
+                    },
+                    modifier = Modifier.align(Alignment.TopCenter).padding(top = topPadding),
+                )
             }
         }
     }

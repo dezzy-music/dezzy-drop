@@ -4,6 +4,8 @@ package com.mochyy.mochymusic.video
 import android.content.Context
 import android.util.Log
 import com.mochyy.mochymusic.video.innertube.YouTube
+import com.mochyy.mochymusic.video.innertube.ChannelBrowseCache
+import com.mochyy.mochymusic.video.platform.memory.DeviceTier
 import com.mochyy.mochymusic.video.utils.cipher.CipherDeobfuscator
 import com.mochyy.mochymusic.video.utils.cipher.PipePipeNsigDecoder
 import com.mochyy.mochymusic.video.utils.potoken.VisitorIdentityStore
@@ -22,6 +24,9 @@ object VideoInit {
     fun start(context: Context) {
         val ctx = context.applicationContext
         appContext = ctx
+        if (DeviceTier(ctx).isSmallHeap) {
+            YouTube.limitChannelBrowseChars(ChannelBrowseCache.SMALL_HEAP_MAX_CHARS)
+        }
         scope.launch {
             runCatching { CipherDeobfuscator.initialize(ctx) }
                 .onFailure { Log.w(TAG, "CipherDeobfuscator init failed: ${it.message}") }

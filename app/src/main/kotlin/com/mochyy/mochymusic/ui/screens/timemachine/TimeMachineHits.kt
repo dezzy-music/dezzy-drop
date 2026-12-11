@@ -66,8 +66,9 @@ import com.mochyy.mochymusic.ui.screens.songdna.DnaSkeleton
 import com.mochyy.mochymusic.ui.screens.songdna.dnaBottomPadding
 import com.mochyy.mochymusic.ui.screens.songdna.dnaRise
 import com.mochyy.mochymusic.ui.screens.songdna.dnaTap
-import com.music.innertube.YouTube
-import com.music.innertube.models.SongItem
+import com.mochyy.mochymusic.backend.CatalogBackend
+import com.mochyy.mochymusic.module.catalog.SearchFilter
+import com.mochyy.mochymusic.module.catalog.SongItem
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -94,7 +95,7 @@ internal fun TimeMachineEmptyView(year: Int, message: String, goToLabel: String?
         songs = null
         failed = false
         val found = withContext(Dispatchers.IO) {
-            YouTube.search(TimeMachineRules.hitsQuery(year), YouTube.SearchFilter.FILTER_SONG)
+            CatalogBackend.search(TimeMachineRules.hitsQuery(year), SearchFilter.FILTER_SONG)
                 .getOrNull()?.items?.filterIsInstance<SongItem>()?.distinctBy { it.id }
         }
         if (found.isNullOrEmpty()) failed = true else songs = found

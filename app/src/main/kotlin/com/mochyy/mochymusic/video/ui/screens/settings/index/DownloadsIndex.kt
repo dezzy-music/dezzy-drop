@@ -33,7 +33,13 @@ internal object DownloadsIndex {
     ) = entry(key, title, R.string.vid_cache_group_header, keywords = R.string.vid_settings_keywords_cache)
 
     val videoLocation = entry("video_location", R.string.vid_video_download_location_label, R.string.vid_storage_header)
-    val musicLocation = entry("music_location", R.string.vid_music_download_location_label, R.string.vid_storage_header)
+    val musicLocation =
+        entry(
+            "music_location",
+            R.string.vid_music_download_location_label,
+            R.string.vid_storage_header,
+            summary = R.string.vid_music_download_location_summary,
+        )
     val usage = entry("usage", R.string.vid_internal_storage_label, R.string.vid_storage_header)
     val cacheUsage = cacheEntry("cache_usage", R.string.vid_cache_group_header)
     val videoCache = cacheEntry("cache_size", R.string.vid_cache_videos)

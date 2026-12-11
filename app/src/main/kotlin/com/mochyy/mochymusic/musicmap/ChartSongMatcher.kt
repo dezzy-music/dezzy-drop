@@ -1,8 +1,9 @@
 package com.mochyy.mochymusic.musicmap
 
 import android.content.Context
-import com.music.innertube.YouTube
-import com.music.innertube.models.SongItem
+import com.mochyy.mochymusic.backend.CatalogBackend
+import com.mochyy.mochymusic.module.catalog.SearchFilter
+import com.mochyy.mochymusic.module.catalog.SongItem
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.json.JSONObject
@@ -94,7 +95,7 @@ internal object ChartSongMatcher {
 
         val query = "$artist $title".trim()
         val found = runCatching {
-            val result = YouTube.search(query, YouTube.SearchFilter.FILTER_SONG).getOrThrow()
+            val result = CatalogBackend.search(query, SearchFilter.FILTER_SONG).getOrThrow()
             result.items.filterIsInstance<SongItem>().firstOrNull { !it.isVideoSong }
                 ?: result.items.filterIsInstance<SongItem>().firstOrNull()
         }.onFailure {

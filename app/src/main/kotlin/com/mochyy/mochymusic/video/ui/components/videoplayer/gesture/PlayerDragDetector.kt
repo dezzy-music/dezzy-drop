@@ -37,6 +37,7 @@ internal suspend fun PointerInputScope.detectPlayerDrags(
         if (!onDragStart(down.position)) return@awaitEachGesture
 
         var axis: PlayerDragAxis? = null
+        val seekClaimPx = SeekClaimTravel.toPx()
         val dragStart =
             awaitTouchSlopOrCancellation(down.id) { change, overSlop ->
                 val candidate =
@@ -45,10 +46,13 @@ internal suspend fun PointerInputScope.detectPlayerDrags(
                     } else {
                         PlayerDragAxis.VERTICAL
                     }
+                val farEnough =
+                    candidate == PlayerDragAxis.VERTICAL ||
+                        PlayerDragClaim.horizontalClaims(change.position - down.position, seekClaimPx)
                 // Consuming is what claims the gesture. Leaving it unconsumed makes
-                // awaitTouchSlopOrCancellation keep waiting, so a rejected axis neither steals the
-                // pointer nor ends the gesture.
-                if (onAxisAccepted(candidate)) {
+                // awaitTouchSlopOrCancellation keep waiting, so a rejected axis, or a sideways drift
+                // still short of a seek, neither steals the pointer nor ends the gesture.
+                if (farEnough && onAxisAccepted(candidate)) {
                     axis = candidate
                     change.consume()
                 }

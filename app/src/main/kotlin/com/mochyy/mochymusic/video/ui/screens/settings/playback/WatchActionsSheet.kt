@@ -24,6 +24,7 @@ import androidx.compose.material.icons.outlined.Share
 import androidx.compose.material.icons.outlined.StickyNote2
 import androidx.compose.material.icons.outlined.ThumbUp
 import androidx.compose.material.icons.outlined.Timer
+import androidx.compose.material.icons.outlined.Visibility
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LocalMinimumInteractiveComponentSize
@@ -222,6 +223,7 @@ internal val WatchAction.label: Int
             WatchAction.COPY_LINK -> R.string.vid_player_action_copy_link
             WatchAction.COPY_AT_TIME -> R.string.vid_player_action_copy_link_at_time
             WatchAction.REPORT_AI -> R.string.vid_player_action_report_ai
+            WatchAction.WATCHED -> R.string.vid_player_action_mark_watched
         }
 
 private val WatchAction.icon: ImageVector
@@ -236,4 +238,5 @@ private val WatchAction.icon: ImageVector
             WatchAction.COPY_LINK -> Icons.Outlined.Link
             WatchAction.COPY_AT_TIME -> Icons.Outlined.Timer
             WatchAction.REPORT_AI -> Icons.Outlined.Flag
+            WatchAction.WATCHED -> Icons.Outlined.Visibility
         }

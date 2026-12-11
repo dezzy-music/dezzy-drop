@@ -9,10 +9,10 @@ package com.mochyy.mochymusic.musicmap
 import android.content.Context
 import android.os.SystemClock
 import android.util.Log
-import com.music.innertube.YouTube
-import com.music.innertube.models.Artist
-import com.music.innertube.models.SongItem
-import com.music.innertube.models.YouTubeClient
+import com.mochyy.mochymusic.backend.CatalogBackend
+import com.mochyy.mochymusic.module.catalog.CatalogArtistRef as Artist
+import com.mochyy.mochymusic.module.catalog.SongItem
+import com.mochyy.mochymusic.video.innertube.models.YouTubeClient
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
@@ -441,7 +441,7 @@ object MusicMapCharts {
 
     private suspend fun fetchYouTubeCountry(context: Context, code: String): List<SongItem> {
         val playlistId = chartPlaylistId(context, code) ?: return emptyList()
-        val page = YouTube.playlist(playlistId).getOrThrow()
+        val page = CatalogBackend.playlist(playlistId).getOrThrow()
         return page.songs
             .distinctBy { it.id }
             .take(SONGS_PER_COUNTRY)

@@ -6,9 +6,12 @@ import com.mochyy.mochymusic.video.innertube.YouTube
 import com.mochyy.mochymusic.video.innertube.pages.arrayOrNull
 import com.mochyy.mochymusic.video.innertube.pages.objectOrNull
 import com.mochyy.mochymusic.video.innertube.pages.parseYouTubeViewCount
+import com.mochyy.mochymusic.video.innertube.pages.renderer.ContentSignals
 import com.mochyy.mochymusic.video.innertube.pages.renderer.FeedItem
 import com.mochyy.mochymusic.video.innertube.pages.renderer.FeedItemOwner
+import com.mochyy.mochymusic.video.innertube.pages.renderer.forEachObject
 import com.mochyy.mochymusic.video.innertube.pages.renderer.toFeedItem
+import com.mochyy.mochymusic.video.innertube.pages.stringOrNull
 import com.mochyy.mochymusic.video.utils.avatarImageIdentityKey
 import kotlinx.serialization.json.JsonElement
 import com.mochyy.mochymusic.video.innertube.models.response.ChannelSearchResponse.Contents.TwoColumnBrowseResultsRenderer.Tab as SearchTab
@@ -65,12 +68,13 @@ internal fun parseChannelSearchResponse(
 
     val videos = mutableListOf<com.mochyy.mochymusic.video.data.model.Video>()
     var continuation: String? = null
+    val membersOnlyLabels = element.membersOnlyLabels()
 
     tabContent?.richGridRenderer?.contents?.forEach { richItem ->
         richItem.richItemRenderer
             ?.content
             ?.videoRenderer
-            ?.let { parseVideoRenderer(it, channelId, channelName, channelThumbnailUrl) }
+            ?.let { parseVideoRenderer(it, channelId, channelName, channelThumbnailUrl, membersOnlyLabels) }
             ?.let { videos.add(it) }
         richItem.continuationItemRenderer
             ?.continuationEndpoint
@@ -85,7 +89,7 @@ internal fun parseChannelSearchResponse(
             .mapNotNull { it.itemSectionRenderer?.contents }
             .flatten()
             .mapNotNull { it.videoRenderer }
-            .mapNotNull { parseVideoRenderer(it, channelId, channelName, channelThumbnailUrl) }
+            .mapNotNull { parseVideoRenderer(it, channelId, channelName, channelThumbnailUrl, membersOnlyLabels) }
             .forEach { videos.add(it) }
         if (continuation == null) {
             continuation =
@@ -196,6 +200,7 @@ private fun parseVideoRenderer(
     channelId: String,
     channelName: String,
     channelThumbnailUrl: String,
+    membersOnlyLabels: Map<String, String>,
 ): com.mochyy.mochymusic.video.data.model.Video? {
     val videoId = r.videoId ?: return null
     val title =
@@ -223,7 +228,19 @@ private fun parseVideoRenderer(
         uploadDate = r.publishedTimeText?.simpleText ?: "",
         channelThumbnailUrl = avatarUrls.firstOrNull().orEmpty(),
         channelThumbnailUrls = avatarUrls,
+        membersOnlyText = membersOnlyLabels[videoId],
     )
+}
+
+/** The typed renderer has no badges, so the members-only label is read from the raw response, by video id. */
+private fun JsonElement.membersOnlyLabels(): Map<String, String> {
+    val labels = HashMap<String, String>()
+    forEachObject { node ->
+        val renderer = node["videoRenderer"].objectOrNull() ?: return@forEachObject
+        val videoId = renderer["videoId"].stringOrNull() ?: return@forEachObject
+        ContentSignals.of(renderer).membersOnlyLabel?.let { labels[videoId] = it }
+    }
+    return labels
 }
 
 private fun com.mochyy.mochymusic.video.innertube.models.response.ChannelSearchResponse.VideoRenderer.channelAvatarUrls(

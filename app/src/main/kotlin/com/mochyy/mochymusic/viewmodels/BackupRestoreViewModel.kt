@@ -247,7 +247,7 @@ class BackupRestoreViewModel @Inject constructor(
                                         id = "",
                                         title = title,
                                     ),
-                                    artists = artists,
+                                    unorderedArtists = artists,
                                 )
                                 songs.add(mockSong)
 
@@ -334,7 +334,7 @@ class BackupRestoreViewModel @Inject constructor(
                                     id = "",
                                     title = title,
                                 ),
-                                artists = artists.map { ArtistEntity("", it) },
+                                unorderedArtists = artists.map { ArtistEntity("", it) },
                             )
                             songs.add(mockSong)
 

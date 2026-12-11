@@ -15,7 +15,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.lifecycle.Lifecycle
@@ -42,7 +42,6 @@ import com.mochyy.mochymusic.constants.KeepCanvasesKey
 import com.mochyy.mochymusic.utils.followAppProxy
 import com.mochyy.mochymusic.utils.rememberDataSaverActive
 import com.mochyy.mochymusic.utils.rememberPreference
-import com.music.innertube.models.YouTubeClient
 import okhttp3.OkHttpClient
 import java.util.Locale
 import android.content.Context
@@ -100,46 +99,6 @@ private const val CanvasSampleMs = 1_500L
 private val CanvasHttpClient: OkHttpClient by lazy {
     com.mochyy.mochymusic.utils.AppProxy.sharedClient
         .newBuilder()
-        .addInterceptor { chain ->
-            val request = chain.request()
-            val host = request.url.host
-            val isYouTubeMediaHost =
-                host.endsWith("googlevideo.com") ||
-                    host.endsWith("googleusercontent.com") ||
-                    host.endsWith("youtube.com") ||
-                    host.endsWith("youtube-nocookie.com") ||
-                    host.endsWith("ytimg.com")
-
-            if (!isYouTubeMediaHost) return@addInterceptor chain.proceed(request)
-
-            val clientParam = request.url.queryParameter("c")?.trim().orEmpty()
-            val isWeb =
-                clientParam.startsWith("WEB", ignoreCase = true) ||
-                    clientParam.startsWith("WEB_REMIX", ignoreCase = true) ||
-                    request.url.toString().contains("c=WEB", ignoreCase = true)
-
-            val userAgent =
-                when {
-                    clientParam.startsWith("WEB", ignoreCase = true) ||
-                        clientParam.startsWith("WEB_REMIX", ignoreCase = true) -> YouTubeClient.USER_AGENT_WEB
-
-                    clientParam.startsWith("IOS", ignoreCase = true) -> YouTubeClient.IOS.userAgent
-
-                    clientParam.startsWith("ANDROID_VR", ignoreCase = true) -> YouTubeClient.ANDROID_VR_NO_AUTH.userAgent
-
-                    clientParam.startsWith("ANDROID", ignoreCase = true) -> YouTubeClient.MOBILE.userAgent
-
-                    else -> YouTubeClient.USER_AGENT_WEB
-                }
-
-            val builder = request.newBuilder().header("User-Agent", userAgent)
-            if (isWeb) {
-                builder.header("Origin", YouTubeClient.ORIGIN_YOUTUBE_MUSIC)
-                builder.header("Referer", YouTubeClient.REFERER_YOUTUBE_MUSIC)
-            }
-
-            chain.proceed(builder.build())
-        }
         .build()
 }
 
@@ -208,8 +167,7 @@ fun CanvasArtworkPlayer(
             setBackgroundColor(android.graphics.Color.TRANSPARENT)
         }
     }
-    // exactly the cover's size: given the zoomed view itself, compose shifted it left to centre it, and the cover's glass recorded it
-    // from that shifted corner, so its mirror and blurred copy lost their right side (the cut on animated covers)
+    // exactly the cover's size, given the zoomed view itself compose shifted it left to centre it and the cover's glass recorded it from that shifted corner so its mirror and blurred copy lost their right side, the cut on animated covers
     val frame = remember {
         android.widget.FrameLayout(context).apply {
             layoutParams = ViewGroup.LayoutParams(MATCH_PARENT, MATCH_PARENT)
@@ -232,19 +190,21 @@ fun CanvasArtworkPlayer(
         val listener =
             object : Player.Listener {
                 override fun onPlayerError(error: androidx.media3.common.PlaybackException) {
-                    val next =
-                        when (currentUrl) {
-                            primary -> fallback
-                            else -> null
+                    aspectRatioFrameLayout.post {
+                        val next =
+                            when (currentUrl) {
+                                primary -> fallback
+                                else -> null
+                            }
+                        if (!next.isNullOrBlank()) {
+                            currentUrl = next
+                            isVideoReady = false
                         }
-                    if (!next.isNullOrBlank()) {
-                        currentUrl = next
-                        isVideoReady = false
                     }
                 }
 
                 override fun onRenderedFirstFrame() {
-                    isVideoReady = true
+                    aspectRatioFrameLayout.post { isVideoReady = true }
                 }
 
                 override fun onVideoSizeChanged(videoSize: androidx.media3.common.VideoSize) {
@@ -281,9 +241,9 @@ fun CanvasArtworkPlayer(
         }
     }
 
-    val alpha by animateFloatAsState(
+    val alphaState = animateFloatAsState(
         targetValue = if (isVideoReady) 1f else 0f,
-        animationSpec = tween(durationMillis = 300),
+        animationSpec = com.mochyy.mochymusic.ui.utils.MochyMotion.NavFade,
         label = "canvasAlpha"
     )
 
@@ -330,7 +290,7 @@ fun CanvasArtworkPlayer(
                 )
             }
         },
-        modifier = modifier.alpha(alpha),
+        modifier = modifier.graphicsLayer { this.alpha = alphaState.value },
     )
 }
 

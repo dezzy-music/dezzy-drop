@@ -54,6 +54,7 @@ import com.mochyy.mochymusic.video.ui.components.shared.MediaRowDefaults
 import com.mochyy.mochymusic.video.ui.components.shared.MediaThumbnail
 import com.mochyy.mochymusic.video.ui.components.shared.MediaThumbnailDefaults
 import com.mochyy.mochymusic.video.ui.components.shared.card.LocalVideoCardPreferences
+import com.mochyy.mochymusic.video.ui.components.shared.card.rememberKnownCardTitle
 import com.mochyy.mochymusic.video.ui.components.shared.quickactions.VideoQuickActionsBottomSheet
 import com.mochyy.mochymusic.video.utils.formatYouTubeRelativeTime
 
@@ -91,11 +92,12 @@ internal fun VideoDownloadItem(
     rowThumbnailWidth: Dp = MediaThumbnailDefaults.VideoWidth,
 ) {
     var showMenu by remember { mutableStateOf(false) }
+    val title = rememberKnownCardTitle(video.video)
     val supporting = downloadSupportingLine(video.quality, video.fileSize, video.downloadedAt)
     val onLongClick = if (selectionMode) null else ({ showMenu = true })
     if (asCard) {
         LibraryVideoCard(
-            title = video.video.title,
+            title = title,
             subtitle = video.video.channelName,
             supporting = supporting,
             onClick = onClick,
@@ -115,7 +117,7 @@ internal fun VideoDownloadItem(
         }
     } else {
         MediaRow(
-            title = video.video.title,
+            title = title,
             modifier = modifier,
             subtitle = video.video.channelName,
             supporting = supporting,

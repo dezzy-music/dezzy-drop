@@ -46,6 +46,7 @@ import androidx.compose.ui.unit.dp
 import com.mochyy.mochymusic.R
 import com.mochyy.mochymusic.video.data.local.entity.NotificationEntity
 import com.mochyy.mochymusic.video.ui.components.shared.MediaThumbnail
+import com.mochyy.mochymusic.video.ui.components.shared.card.rememberCardTitle
 import kotlinx.coroutines.launch
 
 internal val NotificationThumbnailWidth = 120.dp
@@ -208,7 +209,7 @@ private fun NotificationContent(
         },
     ) {
         Text(
-            text = notification.title,
+            text = rememberCardTitle(notification.videoId, notification.title),
             maxLines = 2,
             overflow = TextOverflow.Ellipsis,
             fontWeight = if (isNew) FontWeight.SemiBold else null,

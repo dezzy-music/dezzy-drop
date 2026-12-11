@@ -31,6 +31,7 @@ object PlayerKeyboardShortcutHelp {
                 key(R.string.vid_previous, KeyEvent.KEYCODE_P, KeyEvent.META_SHIFT_ON),
                 key(R.string.vid_keyboard_shortcut_faster, KeyEvent.KEYCODE_PERIOD, KeyEvent.META_SHIFT_ON),
                 key(R.string.vid_keyboard_shortcut_slower, KeyEvent.KEYCODE_COMMA, KeyEvent.META_SHIFT_ON),
+                key(R.string.vid_player_frame_save, KeyEvent.KEYCODE_S, KeyEvent.META_SHIFT_ON),
                 key(R.string.vid_keyboard_shortcut_related_videos, KeyEvent.KEYCODE_TAB),
                 key(R.string.vid_keyboard_shortcut_back_to_player, KeyEvent.KEYCODE_TAB, KeyEvent.META_SHIFT_ON),
                 key(R.string.vid_keyboard_shortcut_play_pause, KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE),

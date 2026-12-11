@@ -9,6 +9,14 @@ import com.mochyy.mochymusic.video.ui.components.settings.SettingsDestination
 internal object ContentIndex {
     private val page = SettingsDestination.CONTENT
 
+    val hideMembersOnly =
+        SettingEntry(
+            key = "content.everywhere.hide_members_only",
+            title = R.string.vid_content_settings_hide_members_only_title,
+            summary = R.string.vid_content_settings_hide_members_only_subtitle,
+            section = R.string.vid_settings_section_everywhere,
+            destination = page,
+        )
     val homeFeed =
         SettingEntry(
             key = "content.home.feed",
@@ -180,6 +188,14 @@ internal object ContentIndex {
             section = R.string.vid_settings_section_subscriptions,
             destination = page,
         )
+    val subsRefreshWhenOpened =
+        SettingEntry(
+            key = "content.subs.refresh_when_opened",
+            title = R.string.vid_content_settings_subs_refresh_when_opened_title,
+            summary = R.string.vid_content_settings_subs_refresh_when_opened_subtitle,
+            section = R.string.vid_settings_section_subscriptions,
+            destination = page,
+        )
     val subsCheckedCount =
         SettingEntry(
             key = "content.subs.checked_count",
@@ -342,6 +358,7 @@ internal object ContentIndex {
 
     val all =
         listOf(
+            hideMembersOnly,
             homeFeed,
             refreshOnReselect,
             feedAutoplay,
@@ -363,6 +380,7 @@ internal object ContentIndex {
             hideWatchedSubs,
             hideUnplayableSubs,
             subsRefreshOnStartup,
+            subsRefreshWhenOpened,
             subsCheckedCount,
             subsSearchGlobal,
             channelVideosTab,

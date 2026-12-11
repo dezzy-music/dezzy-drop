@@ -14,6 +14,7 @@ import com.mochyy.mochymusic.video.data.engagement.VideoFeedbackUseCase
 import com.mochyy.mochymusic.video.data.local.PlaylistRepository
 import com.mochyy.mochymusic.video.data.local.entity.DownloadItemStatus
 import com.mochyy.mochymusic.video.data.model.Video
+import com.mochyy.mochymusic.video.data.model.VideoCollaborator
 import com.mochyy.mochymusic.video.data.repository.YouTubeRepository
 import com.mochyy.mochymusic.video.data.video.AutoDownloadTrigger
 import com.mochyy.mochymusic.video.data.video.VideoDownloadManager
@@ -180,10 +181,13 @@ class QuickActionsViewModel
             }
         }
 
-        fun blockChannel(video: Video) {
+        fun blockChannel(
+            video: Video,
+            collaborator: VideoCollaborator? = null,
+        ) {
             viewModelScope.launch {
                 runAction {
-                    val blocked = feedback.blockChannel(video)
+                    val blocked = feedback.blockChannel(video, collaborator)
                     emit(R.string.vid_channel_blocked_toast, blocked.channelName, QuickActionUndo.ChannelBlock(blocked.channelId))
                 }
             }

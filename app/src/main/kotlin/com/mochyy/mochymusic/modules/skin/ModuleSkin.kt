@@ -20,6 +20,8 @@ class ModuleSkin(
     val moduleName: String,
     /** every player the look brings, each its own style in the picker with its sub-styles under it */
     val players: List<SkinPlayer>,
+    /** lock screen players the look brings, each pickable in the lock screen selector with host safeguards */
+    val lockScreens: List<SkinPlayer> = emptyList(),
     val font: SkinFont?,
     val pages: List<SkinPage>,
     private val files: File?,
@@ -41,14 +43,16 @@ class ModuleSkin(
     val menuStyle: SkinMenuStyle? = null,
     /** the module's own sheets, any player block inside, opened with "openSheet" from a button, a box or a menu item */
     val sheets: List<SkinSheet> = emptyList(),
+    /** how the rest of the app looks while this look is on, not only its own player */
+    val theme: SkinTheme? = null,
 ) {
     /** the first player, the one the look switches to when it's turned on */
     val player: SkinPlayer? get() = players.firstOrNull()
 
-    // a player, a font, a glass, a nav bar, a mini player, floating lyrics, sheet/menu style or app background changes how mochy looks; pages and menu rows alone don't
+    // a player, lock screen, a font, a glass, a nav bar, a mini player, floating lyrics, sheet/menu style, app background or a theme changes how mochy looks; pages and menu rows alone don't
     val restyles: Boolean
-        get() = players.isNotEmpty() || font != null || glass != null || bar != null || mini != null ||
-            floating != null || sheet != null || appBackground != null || menuStyle != null
+        get() = players.isNotEmpty() || lockScreens.isNotEmpty() || font != null || glass != null || bar != null || mini != null ||
+            floating != null || sheet != null || appBackground != null || menuStyle != null || theme != null
 
     /** the pages that take one of mochy's own pages over */
     val takeovers: List<SkinPage> get() = pages.filter { it.replaces.isNotEmpty() }
@@ -70,12 +74,13 @@ class ModuleSkin(
             }
         }
         players.forEach { p -> p.withPages.forEach(::walk); p.variants.forEach { v -> v.player.withPages.forEach(::walk) } }
+        lockScreens.forEach { p -> p.withPages.forEach(::walk); p.variants.forEach { v -> v.player.withPages.forEach(::walk) } }
         mini?.let(::walk)
         sheets.forEach { walk(it.layout) }
         found
     }
 
-    /** every shader file the players, their sub-styles, their lyrics, boxes, app background and the nav bar draw with, so they compile off the main thread with the glass */
+    /** every shader file the players, their sub-styles, their lyrics, boxes, app background, the nav bar and the theme draw with, so they compile off the main thread with the glass */
     val playerShaders: Set<String> by lazy {
         val found = mutableSetOf<String>()
         fun background(b: SkinBackground) {
@@ -91,6 +96,7 @@ class ModuleSkin(
             p.all.forEach { block ->
                 when (block) {
                     is SkinBlock.Shader -> found += block.program.file
+                    is SkinBlock.Cover -> block.effect?.let { found += it.file }
                     is SkinBlock.Box -> block.glassConfig?.shader?.let { found += it.file }
                     is SkinBlock.BottomBar -> block.glassConfig?.shader?.let { found += it.file }
                     is SkinBlock.Lyrics -> block.custom?.let { style -> listOfNotNull(style.fill, style.effect).forEach { found += it.file } }
@@ -102,9 +108,14 @@ class ModuleSkin(
             p.withPages.forEach(::player)
             p.variants.forEach { v -> v.player.withPages.forEach(::player) }
         }
+        lockScreens.forEach { p ->
+            p.withPages.forEach(::player)
+            p.variants.forEach { v -> v.player.withPages.forEach(::player) }
+        }
         mini?.let(::player)
         sheets.forEach { player(it.layout) }
         bar?.shader?.let { found += it.file }
+        theme?.let { found += it.shaderFiles }
         appBackground?.let { bg ->
             pageBg(bg.background)
             bg.layers.forEach { pageBg(it.background) }
@@ -323,8 +334,8 @@ val SkinSongInfoField = Regex("""\{(about|genres?|released|year|writers|producer
 /** the queue placeholders: what's coming up, what played before, where we are and the queue's name */
 val SkinQueueField = Regex("""\{(next(?:[1-9]|10)?(?:artist|length)?|prev(?:artist|length)?|queue(?:size|position|left|title)?)\}""", RegexOption.IGNORE_CASE)
 
-/** the clock and queue placeholders: how far in, how long, what's next and where in the queue */
-val SkinPlayerField = Regex("""\{(elapsed|remaining|length|percent|next(?:[1-9]|10)?(?:artist|length)?|prev(?:artist|length)?|queue(?:size|position|left|title)?)\}""", RegexOption.IGNORE_CASE)
+/** the clock and queue placeholders: how far in, how long, wall clock/date for lock screens, what's next and where in the queue */
+val SkinPlayerField = Regex("""\{(elapsed|remaining|length|percent|time|clock|date|shortdate|hour|minute|period|next(?:[1-9]|10)?(?:artist|length)?|prev(?:artist|length)?|queue(?:size|position|left|title)?)\}""", RegexOption.IGNORE_CASE)
 
 @Immutable
 data class SkinCustomise(val title: String?, val keys: List<String>)
@@ -425,7 +436,7 @@ enum class ButtonKind {
     LyricsProvider, LyricsOffset, LyricsTranslation, LyricsEditor,
     SongEdit, VideoQuality, CanvasQuality, VideoPicker, Devices, EditPlayer,
     VolumeUp, VolumeDown, Mute, OpenPlayer,
-    Rotate, FullVideo, Settings, Search, Home, Back,
+    Rotate, FullVideo, Settings, Search, Home, Back, Unlock,
 }
 
 enum class ShapeKind { Rect, Circle, Pill, Line }
@@ -515,7 +526,7 @@ enum class GradientKind { Vertical, Horizontal, Diagonal, Radial }
 
 @Immutable
 sealed interface SkinBlock {
-    /** [size] is its share of the width unless [width] or [height] fix it in dp, [aspect] is width over height, [fit] shows all of a picture or video that isn't its shape, [media] moves over the picture */
+    /** [size] is its share of the width unless [width] or [height] fix it in dp, [aspect] is width over height, [fit] shows all of a picture or video that isn't its shape, [media] moves over the picture, [effect] is the module's shader over all of it */
     data class Cover(
         val shape: CoverShape,
         val corner: Dp,
@@ -529,6 +540,7 @@ sealed interface SkinBlock {
         val aspect: Float = 1f,
         val fit: Boolean = false,
         val media: List<CoverMedia> = emptyList(),
+        val effect: SkinShaderSource? = null,
     ) : SkinBlock
     data class Title(val text: SkinText) : SkinBlock
     data class Artist(val text: SkinText) : SkinBlock
@@ -579,6 +591,12 @@ sealed interface SkinBlock {
         val translation: Boolean = false,
         /** tap a flowing line to seek to it */
         val seek: Boolean = false,
+        /** terminal readout mode: timestamps, blinking cursor and optional inverted active highlight */
+        val terminal: Boolean = false,
+        val timestamps: Boolean = false,
+        val cursor: Boolean = false,
+        val activeFill: SkinColor? = null,
+        val activeInk: SkinColor? = null,
     ) : SkinBlock
     /** a standalone frosted or progressive blur band over the player's captured backdrop */
     data class Blur(
@@ -649,7 +667,7 @@ sealed interface SkinBlock {
         val gap: Dp,
         val glassConfig: SkinGlassConfig? = null,
     ) : SkinBlock
-    /** upcoming songs straight inside the player, each row tapping to jump there, open the queue, or just read */
+    /** upcoming songs (or full interactive ASCII tree) straight inside a module player or queuePage */
     data class QueueList(
         val limit: Int,
         val covers: Boolean,
@@ -663,6 +681,12 @@ sealed interface SkinBlock {
         val tap: QueueTap,
         val height: Dp?,
         val empty: String?,
+        val tree: Boolean = false,
+        val showCurrent: Boolean = false,
+        val showHistory: Boolean = false,
+        val collapsible: Boolean = true,
+        val reorder: Boolean = false,
+        val remove: Boolean = false,
     ) : SkinBlock
     /** a panel holding blocks in a column (or a row): a fill, a gradient or frosted glass of [glass] dp behind them, a border, round corners, and an optional tap [target] */
     data class Box(

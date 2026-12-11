@@ -1,7 +1,4 @@
-// EditProfileSheet.kt
-//
-// "Edit profile": the username, picture and passcode the profile already has, ready to change. Built from the
-// onboarding's own pieces, so it reads like the profile step you filled in on day one.
+// edit profile, the username, picture and passcode the profile already has ready to change, built from the onboarding's own pieces so it reads like the profile step you filled in on day one
 
 package com.mochyy.mochymusic.ui.screens.profile
 
@@ -30,7 +27,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -93,6 +89,7 @@ import kotlinx.coroutines.withContext
 import java.io.File
 import com.mochyy.mochymusic.ui.component.RemoteFocus
 import com.mochyy.mochymusic.ui.component.sheetHandleRoom
+import com.mochyy.mochymusic.ui.theme.CircleShape
 
 private val EditPage get() = AppThemeState.palette.let { if (it.isDark) Onb.Page else it.page }
 private val EditMuted get() = AppThemeState.palette.let { if (it.isDark) Onb.Muted else it.secondary }

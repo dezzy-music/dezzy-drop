@@ -55,6 +55,8 @@ import com.mochyy.mochymusic.video.player.config.VideoSizeCap
 import com.mochyy.mochymusic.video.player.config.resetVideoSizeTo
 import com.mochyy.mochymusic.video.player.error.PlayerDiagnostics
 import com.mochyy.mochymusic.video.player.error.PlayerErrorHandler
+import com.mochyy.mochymusic.video.player.error.ReloadBackoff
+import com.mochyy.mochymusic.video.player.error.awaitReloadTurn
 import com.mochyy.mochymusic.video.player.factory.BandwidthSeedRecorder
 import com.mochyy.mochymusic.video.player.factory.LoadControlFactory
 import com.mochyy.mochymusic.video.player.factory.PlayerFactory
@@ -112,9 +114,11 @@ import com.mochyy.mochymusic.video.player.surface.SurfaceManager
 import com.mochyy.mochymusic.video.player.surface.VideoSurfacePolicy
 import com.mochyy.mochymusic.video.player.tracker.PlaybackTracker
 import com.mochyy.mochymusic.video.utils.FlowCrashHandler
+import com.mochyy.mochymusic.video.utils.NetworkConnectivityObserver
 import com.mochyy.mochymusic.video.utils.NetworkState
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
@@ -130,6 +134,7 @@ import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.emptyFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.map
@@ -357,6 +362,7 @@ class EnhancedPlayerManager private constructor() {
         )
     private val mainHandler = Handler(Looper.getMainLooper())
     private var pendingReloadJob: Job? = null
+    private val reloadBackoff = ReloadBackoff()
     private var advanceWakeLock: PowerManager.WakeLock? = null
 
     private fun isOnMainThread(): Boolean = Looper.myLooper() == Looper.getMainLooper()
@@ -925,6 +931,7 @@ class EnhancedPlayerManager private constructor() {
                 sponsorBlockHandler?.setEnabled(isEnabled)
             }
         }
+        built.launch { prefs.sbStartOff.collect { sponsorBlockHandler?.setStartsOff(it) } }
         sponsorBlockHandler?.let { handler ->
             built.launch {
                 handler.muteEvent.collect { muted -> player?.volume = if (muted) 0f else 1f }
@@ -2413,6 +2420,7 @@ class EnhancedPlayerManager private constructor() {
                 preferredQuality = preferredQuality,
                 preferredAudioLanguage = preferredAudioLanguage,
                 preferredCodecKey = preferredCodecKey,
+                offered = VideoDecoderSupport::offers,
             )
         if (!beforeCommit()) return false
         setStreams(
@@ -2560,6 +2568,7 @@ class EnhancedPlayerManager private constructor() {
                     preferredQuality = preferredQuality,
                     preferredAudioLanguage = preferredAudioLanguage,
                     preferredCodecKey = preferredCodecKey,
+                    offered = VideoDecoderSupport::offers,
                 )
             ResolvedStreamData(
                 enrichedVideo = enrichedVideo,
@@ -2853,14 +2862,13 @@ class EnhancedPlayerManager private constructor() {
     private fun resolveSeekTarget(
         player: ExoPlayer,
         requestedPositionMs: Long,
-    ): Long {
-        val playerDuration =
-            player.duration
-                .takeIf { it > 0L && it != C.TIME_UNSET }
-                ?: return requestedPositionMs.coerceAtLeast(0L)
-
-        return requestedPositionMs.coerceIn(0L, playerDuration)
-    }
+    ): Long =
+        seekTarget(
+            requestedPositionMs = requestedPositionMs,
+            durationMs = player.duration,
+            isLive = currentIsLiveStream || player.isCurrentMediaItemLive,
+            lengthSeconds = currentDurationSeconds,
+        )
 
     fun seekToLiveEdge(resetSpeed: Boolean = true) {
         val p = player ?: return
@@ -3858,10 +3866,20 @@ class EnhancedPlayerManager private constructor() {
 
     private fun reloadPlaybackManager() {
         pendingReloadJob?.cancel()
-        pendingReloadJob =
-            scope.launch {
+        val videoId = currentVideoId
+        val waitMs = reloadBackoff.nextDelayMs(SystemClock.elapsedRealtime(), videoId)
+        val job =
+            scope.launch(start = CoroutineStart.LAZY) {
                 try {
-                    delay(PlayerConfig.ERROR_RETRY_DELAY_MS)
+                    if (reloadBackoff.isFirst(waitMs)) {
+                        delay(waitMs)
+                    } else {
+                        PlayerDiagnostics.logWarning(TAG, "Reloads keep failing; the next waits ${waitMs}ms or for the connection")
+                        awaitReloadTurn(waitMs, connectivityChanges())
+                        // A stream loaded meanwhile, by the user or another recovery, has done this reload's job.
+                        val loadedMeanwhile = player?.let { it.playbackState != Player.STATE_IDLE } == true
+                        if (currentVideoId != videoId || loadedMeanwhile) return@launch
+                    }
 
                     val pos = player?.currentPosition ?: 0L
                     player?.stop()
@@ -3889,14 +3907,21 @@ class EnhancedPlayerManager private constructor() {
                     }
 
                     currentVideoStream?.let { loadMediaInternal(it, currentAudioStream, pos) }
+                } catch (e: CancellationException) {
+                    throw e
                 } catch (e: Exception) {
                     Log.e(TAG, "Error reloading", e)
                     onPlaybackShutdown()
                 } finally {
-                    pendingReloadJob = null
+                    if (pendingReloadJob === coroutineContext[Job]) pendingReloadJob = null
                 }
             }
+        pendingReloadJob = job
+        job.start()
     }
+
+    private fun connectivityChanges(): Flow<Boolean> =
+        appContext?.let { NetworkConnectivityObserver(it).observeReachability() } ?: emptyFlow()
 
     private fun attemptQualityDowngrade() {
         val newStream = qualityManager?.attemptQualityDowngrade()

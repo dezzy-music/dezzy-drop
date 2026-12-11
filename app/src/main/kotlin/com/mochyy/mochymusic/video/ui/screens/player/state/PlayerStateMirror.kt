@@ -4,6 +4,7 @@ package com.mochyy.mochymusic.video.ui.screens.player.state
 import com.mochyy.mochymusic.video.data.engagement.FeedInvalidationBus
 import com.mochyy.mochymusic.video.data.engagement.HiddenPositions
 import com.mochyy.mochymusic.video.data.model.LiveChatMessage
+import com.mochyy.mochymusic.video.data.recommendation.featuresAnyChannel
 import com.mochyy.mochymusic.video.player.state.EnhancedPlayerState
 
 /*
@@ -66,7 +67,7 @@ internal fun VideoPlayerUiState.applyFeedInvalidation(
         }
 
         is FeedInvalidationBus.Event.ChannelBlocked -> {
-            copy(relatedVideos = relatedVideos.filter { it.id != event.videoId && it.channelId != event.channelId })
+            copy(relatedVideos = relatedVideos.filter { it.id != event.videoId && !it.featuresAnyChannel(setOf(event.channelId)) })
         }
 
         else -> {

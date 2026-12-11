@@ -48,6 +48,7 @@ import com.mochyy.mochymusic.video.ui.components.shared.RetryWhenBackOnline
 import com.mochyy.mochymusic.video.ui.components.shared.ShortCardDefaults
 import com.mochyy.mochymusic.video.ui.components.shared.card.MediaVideoCard
 import com.mochyy.mochymusic.video.ui.components.shared.rememberFeedGridPlan
+import com.mochyy.mochymusic.video.ui.utils.peekOrNull
 import com.mochyy.mochymusic.video.utils.filterBySearch
 
 /**
@@ -128,7 +129,7 @@ internal fun ChannelTabItems(
         val feedLayout = rememberFeedGridLayout(maxWidth, columnPreference)
         val isShorts = kind == ChannelTabKind.Shorts
         val itemCount = filtered?.size ?: pagingItems.itemCount
-        val peekAt: (Int) -> FeedItem? = if (filtered != null) filtered::get else pagingItems::peek
+        val peekAt: (Int) -> FeedItem? = if (filtered != null) filtered::get else pagingItems::peekOrNull
         val itemAt: (Int) -> FeedItem? = if (filtered != null) filtered::get else { index -> pagingItems[index] }
         val plan =
             rememberFeedGridPlan(

@@ -34,6 +34,7 @@ import com.mochyy.mochymusic.video.ui.components.shared.FlowErrorState
 import com.mochyy.mochymusic.video.ui.components.shared.RetryWhenBackOnline
 import com.mochyy.mochymusic.video.ui.components.shared.card.MediaVideoCard
 import com.mochyy.mochymusic.video.ui.components.shared.rememberFeedGridPlan
+import com.mochyy.mochymusic.video.ui.utils.peekOrNull
 import com.mochyy.mochymusic.video.utils.LoadErrorKind
 
 /** A destination shelf's "see all", paged. */
@@ -96,8 +97,8 @@ internal fun CategoryPagedGrid(
     ) {
         items(
             count = pagingItems.itemCount,
-            key = { index -> pagingItems.peek(index)?.gridKey() ?: "placeholder:$index" },
-            contentType = { index -> pagingItems.peek(index)?.gridContentType() ?: "placeholder" },
+            key = { index -> pagingItems.peekOrNull(index)?.gridKey() ?: "placeholder:$index" },
+            contentType = { index -> pagingItems.peekOrNull(index)?.gridContentType() ?: "placeholder" },
             span = { index -> plan.span(index, spansOwnRow = false, maxLineSpan = maxLineSpan) },
         ) { index ->
             when (val item = pagingItems[index]) {

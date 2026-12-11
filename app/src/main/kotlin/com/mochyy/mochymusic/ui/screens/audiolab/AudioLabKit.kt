@@ -49,8 +49,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.horizontalScroll
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -91,9 +89,13 @@ import com.mochyy.mochymusic.ui.component.DefaultPlayerSeekBarSlider
 import com.mochyy.mochymusic.ui.component.LocalNavAnimatedContentScope
 import com.mochyy.mochymusic.ui.component.damageBoundary
 import com.mochyy.mochymusic.ui.component.reveal
+import com.mochyy.mochymusic.ui.theme.CircleShape
 import com.mochyy.mochymusic.ui.theme.InterFontFamily
 import kotlinx.coroutines.flow.first
 import com.mochyy.mochymusic.ui.component.RemoteFocus
+import com.mochyy.mochymusic.ui.theme.LookTheme
+import com.mochyy.mochymusic.ui.theme.RoundedCornerShape
+import com.mochyy.mochymusic.ui.theme.squarable
 
 object LabColors {
     val Page: Color get() = com.mochyy.mochymusic.ui.theme.AppThemeState.palette.page
@@ -125,10 +127,12 @@ fun LabCard(
     padding: Dp = 14.dp,
     content: @Composable ColumnScope.() -> Unit,
 ) {
+    val shape = RoundedCornerShape(26.dp)
+    val border = LookTheme.border
     Column(
         modifier = modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(26.dp))
+            .clip(shape)
             .background(LabColors.Card)
             .then(
                 if (LabColors.CardBorder.alpha > 0f) Modifier.border(1.dp, LabColors.CardBorder, RoundedCornerShape(26.dp))
@@ -159,10 +163,11 @@ fun LabStage(
     }
 }
 
+// the subtitle is for a live value, like the curve that's on, not a line explaining the switch
 @Composable
 fun LabToggleRow(
     title: String,
-    subtitle: String?,
+    subtitle: String? = null,
     checked: Boolean,
     onCheckedChange: (Boolean) -> Unit,
     modifier: Modifier = Modifier,
@@ -170,10 +175,6 @@ fun LabToggleRow(
     leadingDot: Boolean = false,
     highlightKey: String? = null,
 ) {
-    val (hideDescriptions) = com.mochyy.mochymusic.utils.rememberPreference(
-        com.mochyy.mochymusic.constants.HideSettingsDescriptionsKey,
-        defaultValue = true,
-    )
     val requester = remember { BringIntoViewRequester() }
     val settingsScroll = com.mochyy.mochymusic.ui.component.LocalSettingsScroll.current
     val density = LocalDensity.current
@@ -236,7 +237,7 @@ fun LabToggleRow(
                 fontSize = 15.sp,
                 color = if (enabled) LabColors.Primary else LabColors.Faint,
             )
-            if (subtitle != null && !hideDescriptions) {
+            if (subtitle != null) {
                 Text(
                     text = subtitle,
                     fontFamily = InterFontFamily,
@@ -429,6 +430,7 @@ fun LabSegmented(
     onSelect: (Int) -> Unit,
     modifier: Modifier = Modifier,
     height: Dp = 48.dp,
+    bordered: Boolean = true,
 ) {
     val palette = com.mochyy.mochymusic.ui.theme.AppThemeState.palette
     BoxWithConstraints(
@@ -437,7 +439,7 @@ fun LabSegmented(
             .height(height)
             .clip(RoundedCornerShape(height / 2))
             .background(LabColors.Card)
-            .border(1.dp, LabColors.StageLine, RoundedCornerShape(height / 2))
+            .then(if (bordered) Modifier.border(1.dp, LabColors.StageLine, RoundedCornerShape(height / 2)) else Modifier)
             .padding(4.dp),
     ) {
         val segment = maxWidth / options.size

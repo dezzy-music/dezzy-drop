@@ -77,7 +77,7 @@ import com.mochyy.mochymusic.songdna.MixReason
 import com.mochyy.mochymusic.songdna.darkenForWhiteText
 import com.mochyy.mochymusic.ui.component.TopToaster
 import com.mochyy.mochymusic.ui.screens.social.socialTextStyle
-import com.music.innertube.models.ArtistItem
+import com.mochyy.mochymusic.module.catalog.ArtistItem
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch

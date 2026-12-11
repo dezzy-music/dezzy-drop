@@ -18,6 +18,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.ui.unit.Dp
+import com.mochyy.mochymusic.ui.theme.CircleShape
 import com.mochyy.mochymusic.ui.utils.stableStatusBars
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -30,7 +31,6 @@ import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -67,13 +67,13 @@ import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.navigation.NavController
 import com.mochyy.mochymusic.ui.screens.Screens
-import com.music.innertube.models.AlbumItem
-import com.music.innertube.models.ArtistItem
-import com.music.innertube.models.PlaylistItem
-import com.music.innertube.models.SongItem
-import com.music.innertube.models.WatchEndpoint
-import com.music.innertube.models.YTItem
-import com.music.innertube.utils.YouTubeUrlParser
+import com.mochyy.mochymusic.module.catalog.AlbumItem
+import com.mochyy.mochymusic.module.catalog.ArtistItem
+import com.mochyy.mochymusic.module.catalog.PlaylistItem
+import com.mochyy.mochymusic.module.catalog.SongItem
+import com.mochyy.mochymusic.module.catalog.WatchEndpoint
+import com.mochyy.mochymusic.module.catalog.CatalogItem
+import com.mochyy.mochymusic.module.catalog.MediaUrlParser
 import com.mochyy.mochymusic.LocalDatabase
 import com.mochyy.mochymusic.LocalPlayerAwareWindowInsets
 import com.mochyy.mochymusic.LocalPlayerConnection
@@ -86,7 +86,9 @@ import com.mochyy.mochymusic.models.toMediaMetadata
 import com.mochyy.mochymusic.playback.queues.ListQueue
 import com.mochyy.mochymusic.playback.queues.YouTubeQueue
 import com.mochyy.mochymusic.ui.component.GlassState
+import com.mochyy.mochymusic.ui.component.LocalMenuState
 import com.mochyy.mochymusic.ui.component.glassRoot
+import com.mochyy.mochymusic.ui.screens.profiles.rememberProfilePopupAnchor
 import com.mochyy.mochymusic.utils.rememberPreference
 import com.mochyy.mochymusic.viewmodels.MoodAndGenresViewModel
 import com.mochyy.mochymusic.viewmodels.OnlineSearchSuggestionViewModel
@@ -133,6 +135,17 @@ fun SearchScreen(
     val playerConnection = LocalPlayerConnection.current
     val pauseSearchHistory by rememberPreference(PauseSearchHistoryKey, defaultValue = false)
     val offlineMode by rememberPreference(com.mochyy.mochymusic.constants.OfflineModeKey, defaultValue = false)
+    val catalogAvailable by com.mochyy.mochymusic.backend.CatalogBackend.isAvailable.collectAsState()
+    // the app graph's search stack decides who search opens on; a sign in or out can change it too
+    val routePlan by com.mochyy.mochymusic.modules.graph.AppRoutes.plan.collectAsState()
+    val svcVersion by com.mochyy.mochymusic.backend.ServiceIntegrationBackend.stateVersion.collectAsState()
+    val activeServiceName = remember(routePlan, svcVersion) {
+        com.mochyy.mochymusic.viewmodels.ServiceHomeProvider.activeSearchModule()?.info?.name
+    }
+    // nothing in the search stack can answer (unplugged, emptied, or no catalog and no service): search stays on your library
+    val localOnlySearch = remember(offlineMode, routePlan, svcVersion, catalogAvailable) {
+        offlineMode || com.mochyy.mochymusic.modules.graph.AppRoutes.searchSources().isEmpty()
+    }
     val profilePicStr by rememberPreference(ProfilePicUriKey, defaultValue = "")
 
     var query by rememberSaveable(stateSaver = TextFieldValue.Saver) {
@@ -155,10 +168,7 @@ fun SearchScreen(
 
     val activeProgress = animateFloatAsState(
         targetValue = if (active) 1f else 0f,
-        animationSpec = tween(
-            durationMillis = SearchCollapseDurationMs,
-            easing = SearchCollapseEasing,
-        ),
+        animationSpec = com.mochyy.mochymusic.ui.utils.MochyMotion.Header,
         label = "searchActive",
     )
 
@@ -166,21 +176,27 @@ fun SearchScreen(
         { maxOf(collapse.value, activeProgress.value) }
     }
 
-    val commit: (String) -> Unit = remember(navController, pauseSearchHistory, offlineMode) {
+    val commit: (String) -> Unit = remember(navController, pauseSearchHistory, localOnlySearch) {
         { raw ->
             val text = raw.trim()
-            if (offlineMode && text.isNotEmpty()) {
-                // offline: the library results above are the whole search; stay on them
+            if (localOnlySearch && text.isNotEmpty()) {
+                // local-only mode: library matches stay on screen with zero online queries
                 focusManager.clearFocus()
             } else if (text.isNotEmpty()) {
                 focusManager.clearFocus()
                 active = false
-                when (val parsed = YouTubeUrlParser.parse(text)) {
-                    is YouTubeUrlParser.ParsedUrl.Video ->
+                when (val parsed = MediaUrlParser.parse(text)) {
+                    is MediaUrlParser.ParsedUrl.Track ->
                         playerConnection?.playQueue(YouTubeQueue.radio(parsed.id))
 
-                    is YouTubeUrlParser.ParsedUrl.Artist ->
+                    is MediaUrlParser.ParsedUrl.Artist ->
                         navController.navigate("artist/${parsed.id}")
+
+                    is MediaUrlParser.ParsedUrl.Album ->
+                        navController.navigate("album/${parsed.id}")
+
+                    is MediaUrlParser.ParsedUrl.Playlist ->
+                        navController.navigate("online_playlist/${parsed.id}")
 
                     null ->
                         navController.navigate(searchRoute(text))
@@ -203,13 +219,13 @@ fun SearchScreen(
     LaunchedEffect(active) {
         if (active) {
             runCatching { focusRequester.requestFocus() }
+            keyboardController?.show()
         } else {
             keyboardController?.hide()
         }
     }
 
-    // two taps on the Search tab ask for the field (requestSearchFocus). Read from this page's own
-    // entry, the one the tab flags, so other pages opening don't recompose the search page
+    // two taps on the search tab ask for the field, read from this page's own entry which the tab flags so other pages opening don't recompose the search page
     val backStackEntry = androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner.current
         as? androidx.navigation.NavBackStackEntry
     val focusAsked = remember(backStackEntry) {
@@ -227,8 +243,10 @@ fun SearchScreen(
         }
     }
 
+    // only lets go of focus this page's own field holds, a page leaving after the next one opened must not close that one's keyboard
+    var fieldFocused by remember { mutableStateOf(false) }
     DisposableEffect(Unit) {
-        onDispose { focusManager.clearFocus() }
+        onDispose { if (fieldFocused) focusManager.clearFocus() }
     }
 
     val showBrowse by remember { derivedStateOf { activeProgress.value < 0.995f } }
@@ -255,6 +273,7 @@ fun SearchScreen(
                     SearchBrowseContent(
                         listState = browseListState,
                         navController = navController,
+                        activeServiceName = activeServiceName,
                     )
                 }
             }
@@ -289,7 +308,18 @@ fun SearchScreen(
             pureBlack = pureBlack,
             title = stringResource(R.string.search),
             trailing = {
-                SearchAvatar(imageUrl = profilePicStr.ifBlank { null }, onClick = { navController.navigateToTab("settings") })
+                val menuState = LocalMenuState.current
+                val (anchorMod, openPopup) = rememberProfilePopupAnchor(
+                    anchorId = "search",
+                    navController = navController,
+                    popupSheets = menuState,
+                    showEditHome = false,
+                )
+                SearchAvatar(
+                    imageUrl = profilePicStr.ifBlank { null },
+                    onClick = openPopup,
+                    modifier = anchorMod,
+                )
             },
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -298,7 +328,11 @@ fun SearchScreen(
                 value = query,
                 onValueChange = { query = it },
                 onSearch = commit,
-                placeholder = stringResource(R.string.search_tracks_placeholder),
+                placeholder = if (activeServiceName != null) {
+                    stringResource(R.string.search_service_placeholder, activeServiceName)
+                } else {
+                    stringResource(R.string.search_tracks_placeholder)
+                },
                 focused = active,
                 leading = if (active) {
                     {
@@ -338,7 +372,10 @@ fun SearchScreen(
                     null
                 },
                 focusRequester = focusRequester,
-                onFocusChanged = { focused -> if (focused) active = true },
+                onFocusChanged = { focused ->
+                    fieldFocused = focused
+                    if (focused) active = true
+                },
                 readOnlyClick = if (!active) {
                     { active = true }
                 } else {
@@ -362,9 +399,11 @@ private fun SearchBrowseContent(
     // tiles in a row: two upright, three in the wider pane on its side
     columns: Int = 2,
     topPadding: Dp = searchTopBarHeight(withTitle = true),
+    activeServiceName: String? = null,
     recognizeViewModel: com.mochyy.mochymusic.ui.screens.recognize.RecognizeViewModel = hiltViewModel(),
 ) {
     val sections by viewModel.moodAndGenres.collectAsState()
+    val catalogAvailable by com.mochyy.mochymusic.backend.CatalogBackend.isAvailable.collectAsState()
     val genreCovers by viewModel.genreCovers.collectAsState()
     val genreCutouts by viewModel.genreCutouts.collectAsState()
     val mixes by viewModel.mixes.collectAsState()
@@ -400,7 +439,16 @@ private fun SearchBrowseContent(
             playerConnection?.playQueue(YouTubeQueue(mix.playEndpoint ?: mix.radioEndpoint ?: WatchEndpoint(playlistId = mix.id)))
         }
         val list = sections
-        if (list == null) {
+        if (!catalogAvailable && activeServiceName == null) {
+            item(key = "byos_search_notice") {
+                com.mochyy.mochymusic.ui.screens.ByosOfflineBanner(
+                    onOpenModules = {
+                        navController.navigate(com.mochyy.mochymusic.ui.screens.settings.modules.ModulesRoute)
+                    },
+                    modifier = Modifier.padding(horizontal = SearchHorizontalPadding, vertical = 16.dp),
+                )
+            }
+        } else if (list == null) {
             item(key = "loading") {
                 // empty cards of the real sizes that shine softly, never a made-up picture
                 Row(
@@ -419,6 +467,19 @@ private fun SearchBrowseContent(
                             }
                         }
                     }
+                }
+            }
+        } else if (list.isEmpty() && activeServiceName != null) {
+            item(key = "service_search_ready") {
+                Box(
+                    modifier = Modifier.fillMaxWidth().padding(horizontal = SearchHorizontalPadding, vertical = 48.dp),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Text(
+                        text = stringResource(R.string.svc_integration_search_empty, activeServiceName),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = SearchColors.Secondary,
+                    )
                 }
             }
         } else {
@@ -452,7 +513,7 @@ private fun SearchBrowseContent(
                                         val genre = section.items[slot.index]
                                         val coverKey = "${genre.endpoint.browseId}|${genre.endpoint.params.orEmpty()}"
                                         androidx.compose.runtime.LaunchedEffect(coverKey) {
-                                            viewModel.requestGenreCover(genre.endpoint.browseId, genre.endpoint.params)
+                                            viewModel.requestCovers(genre.endpoint.browseId, genre.endpoint.params)
                                         }
                                         GenreTile(
                                             title = genre.title,
@@ -511,6 +572,8 @@ internal fun SearchActiveContent(
             }
         }
     }
+    val catalogAvailable by com.mochyy.mochymusic.backend.CatalogBackend.isAvailable.collectAsState()
+    val localOnly = offlineMode || !catalogAvailable
     val bottomInset = LocalPlayerAwareWindowInsets.current
         .asPaddingValues()
         .calculateBottomPadding()
@@ -529,7 +592,7 @@ internal fun SearchActiveContent(
                     SearchSectionHeader(title = stringResource(R.string.search_history))
                 }
                 items(
-                    items = state.history,
+                    items = state.history.take(5),
                     key = { "history_${it.query}" },
                     contentType = { "history" },
                 ) { entry ->
@@ -547,13 +610,83 @@ internal fun SearchActiveContent(
                     )
                 }
             }
+            if (state.recommendedSongs.isNotEmpty()) {
+                item(key = "empty_recs_header") {
+                    if (state.history.isNotEmpty()) Spacer(modifier = Modifier.height(10.dp))
+                    SearchSectionHeader(title = stringResource(R.string.search_recommended_for_you))
+                }
+                items(
+                    items = state.recommendedSongs,
+                    key = { "empty_rec_${it.id}" },
+                    contentType = { "ytItem" },
+                ) { song ->
+                    SuggestionResultRow(
+                        item = song,
+                        onClick = {
+                            if (offlineMode) {
+                                playFromLibrary(song)
+                            } else {
+                                playerConnection?.playQueue(YouTubeQueue.radio(song.toMediaMetadata()))
+                            }
+                        },
+                    )
+                }
+            }
         } else {
+            if (state.topMatches.isNotEmpty()) {
+                item(key = "top_matches_header") {
+                    SearchSectionHeader(title = stringResource(R.string.search_top_matches))
+                }
+                items(
+                    items = state.topMatches,
+                    key = { "top_match_${it.id}" },
+                    contentType = { "topMatch" },
+                ) { song ->
+                    TopMatchSongPill(
+                        song = song,
+                        onClick = {
+                            if (offlineMode) {
+                                playFromLibrary(song)
+                            } else {
+                                playerConnection?.playQueue(YouTubeQueue.radio(song.toMediaMetadata()))
+                            }
+                        },
+                    )
+                }
+            }
+
+            if (state.recommendedSongs.isNotEmpty()) {
+                item(key = "song_recs_header") {
+                    Spacer(modifier = Modifier.height(10.dp))
+                    SearchSectionHeader(title = stringResource(R.string.search_recommended_songs))
+                }
+                items(
+                    items = state.recommendedSongs,
+                    key = { "song_rec_${it.id}" },
+                    contentType = { "ytItem" },
+                ) { song ->
+                    SuggestionResultRow(
+                        item = song,
+                        onClick = {
+                            if (offlineMode) {
+                                playFromLibrary(song)
+                            } else {
+                                playerConnection?.playQueue(YouTubeQueue.radio(song.toMediaMetadata()))
+                            }
+                        },
+                    )
+                }
+            }
+
             if (state.suggestions.isNotEmpty()) {
                 item(key = "suggestion_header") {
+                    if (state.topMatches.isNotEmpty() || state.recommendedSongs.isNotEmpty()) {
+                        Spacer(modifier = Modifier.height(10.dp))
+                    }
                     SearchSectionHeader(title = stringResource(R.string.suggestions))
                 }
                 items(
-                    items = state.suggestions,
+                    items = state.suggestions.take(5),
                     key = { "suggestion_$it" },
                     contentType = { "suggestion" },
                 ) { suggestion ->
@@ -595,14 +728,14 @@ internal fun SearchActiveContent(
                 }
             }
 
-            if (state.suggestions.isEmpty() && state.items.isEmpty()) {
+            if (state.suggestions.isEmpty() && state.items.isEmpty() && state.topMatches.isEmpty() && state.recommendedSongs.isEmpty()) {
                 item(key = "suggest_loading") {
                     Box(
                         modifier = Modifier.fillMaxWidth().height(180.dp),
                         contentAlignment = Alignment.Center,
                     ) {
-                        // offline there's nothing on its way: the library just has no match
-                        if (offlineMode) {
+                        // offline or without a catalog pack, nothing online is coming back
+                        if (localOnly) {
                             Text(
                                 text = stringResource(R.string.search_offline_no_matches),
                                 color = SearchColors.Secondary,
@@ -637,8 +770,69 @@ private fun RowGlyph(icon: Int, onClick: () -> Unit) {
 }
 
 @Composable
+private fun TopMatchSongPill(
+    song: SongItem,
+    onClick: () -> Unit,
+) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = SearchHorizontalPadding, vertical = 5.dp)
+            .clip(com.mochyy.mochymusic.ui.theme.RoundedCornerShape(18.dp))
+            .background(SearchColors.Tile)
+            .searchCardBorder(18.dp)
+            .clickable(onClick = onClick)
+            .padding(horizontal = 12.dp, vertical = 10.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        SearchArtwork(
+            url = song.thumbnail,
+            size = 48.dp,
+            circle = false,
+            sharedElementKey = com.mochyy.mochymusic.ui.component.coverTransitionKey(song),
+        )
+        Spacer(modifier = Modifier.width(13.dp))
+        Column(modifier = Modifier.weight(1f)) {
+            Text(
+                text = song.title,
+                style = MaterialTheme.typography.bodyLarge.copy(
+                    fontSize = 15.sp,
+                    fontWeight = FontWeight.Bold,
+                    letterSpacing = (-0.2).sp,
+                ),
+                color = SearchColors.Primary,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+            Text(
+                text = song.artists.joinToString { it.name },
+                style = MaterialTheme.typography.bodySmall.copy(fontSize = 12.5.sp),
+                color = SearchColors.Secondary,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
+        Spacer(modifier = Modifier.width(10.dp))
+        Box(
+            modifier = Modifier
+                .size(32.dp)
+                .clip(CircleShape)
+                .background(Color.White.copy(alpha = 0.12f)),
+            contentAlignment = Alignment.Center,
+        ) {
+            Icon(
+                painter = painterResource(R.drawable.play),
+                contentDescription = null,
+                tint = Color.White,
+                modifier = Modifier.size(16.dp),
+            )
+        }
+    }
+}
+
+@Composable
 private fun SuggestionResultRow(
-    item: YTItem,
+    item: CatalogItem,
     onClick: () -> Unit,
 ) {
     val subtitle = when (item) {

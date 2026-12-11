@@ -11,7 +11,7 @@ import com.mochyy.mochymusic.video.data.playlist.PlaylistListOrder
 import com.mochyy.mochymusic.video.data.profile.StoreScope
 import com.mochyy.mochymusic.video.data.translation.TranslationServerType
 import com.mochyy.mochymusic.video.data.translation.TranslationSettings
-import com.mochyy.mochymusic.video.data.video.ChannelAutoDownloadQuality
+import com.mochyy.mochymusic.video.data.video.DownloadBatchQuality
 import com.mochyy.mochymusic.video.data.video.PendingChannelDownload
 import com.mochyy.mochymusic.video.data.video.PendingChannelDownloads
 import com.mochyy.mochymusic.video.data.video.downloader.work.RetagResult
@@ -286,6 +286,7 @@ class PlayerPreferences(
         val SB_SUBMIT_ENABLED = booleanPreferencesKey("sb_submit_enabled")
         val SB_USER_ID = stringPreferencesKey("sb_user_id")
         val SB_SKIP_NOTICE_ENABLED = booleanPreferencesKey("sb_skip_notice_enabled")
+        val SB_START_OFF = booleanPreferencesKey("sb_start_off")
         val SB_SKIP_BUTTON_STYLE = stringPreferencesKey("sb_skip_button_style")
 
         // DeArrow
@@ -336,6 +337,7 @@ class PlayerPreferences(
         val SUBS_CHANNEL_SEEN_AT = stringPreferencesKey("subs_channel_seen_at")
         val SUBS_NEW_VIDEOS_SINCE = longPreferencesKey("subs_new_videos_since")
         val SUBS_REFRESH_ON_STARTUP = booleanPreferencesKey("subs_refresh_on_startup")
+        val SUBS_REFRESH_WHEN_OPENED = booleanPreferencesKey("subs_refresh_when_opened")
         val SUBS_LAST_REFRESH_TIME = longPreferencesKey("subs_last_refresh_time")
         val INBOX_FEED_SINCE = longPreferencesKey("inbox_feed_since")
         val INBOX_SOURCE = stringPreferencesKey("inbox_source")
@@ -410,6 +412,7 @@ class PlayerPreferences(
 
         // Video title display — max lines in the player info section (0 = no limit)
         val VIDEO_TITLE_MAX_LINES = intPreferencesKey("video_title_max_lines")
+        val VIDEO_HASHTAGS_ABOVE_TITLE = booleanPreferencesKey("video_hashtags_above_title")
         val WATCH_ACTION_ORDER = stringPreferencesKey("watch_action_order")
         val HIDDEN_WATCH_ACTIONS = stringSetPreferencesKey("hidden_watch_actions")
         val COMBINE_SHARE_ACTIONS = booleanPreferencesKey("combine_share_actions")
@@ -452,6 +455,7 @@ class PlayerPreferences(
 
         // Newest-first, newline-delimited so the list can be trimmed to a bounded size.
         val HIDE_UNPLAYABLE_SUBSCRIPTIONS = booleanPreferencesKey("hide_unplayable_subscriptions")
+        val HIDE_MEMBERS_ONLY = booleanPreferencesKey("hide_members_only")
 
         // Deep Flow (Incognito / No-Engine) mode
         val DEEP_FLOW_ACTIVE = booleanPreferencesKey("deep_flow_active")
@@ -542,6 +546,7 @@ class PlayerPreferences(
         val LAST_DOWNLOAD_CODEC = device(stringPreferencesKey("last_download_codec"))
         val LAST_DOWNLOAD_AUDIO_LABEL = device(stringPreferencesKey("last_download_audio_label"))
         val LAST_DOWNLOAD_SUBTITLE_LANGUAGE = device(stringPreferencesKey("last_download_subtitle_language"))
+        val LAST_BATCH_DOWNLOAD_QUALITY = device(stringPreferencesKey("last_batch_download_quality"))
         val DOWNLOAD_SUBTITLE_FILE = device(booleanPreferencesKey("download_subtitle_file"))
         val AUTO_DOWNLOAD_OPENED_VIDEOS = device(stringPreferencesKey("auto_download_opened_videos"))
         val PROXY_ENABLED = device(booleanPreferencesKey("proxy_enabled"))
@@ -1089,6 +1094,16 @@ class PlayerPreferences(
     suspend fun setSbSkipNoticeEnabled(enabled: Boolean) {
         context.playerPreferencesDataStore.edit { preferences ->
             preferences[Keys.SB_SKIP_NOTICE_ENABLED] = enabled
+        }
+    }
+
+    val sbStartOff: Flow<Boolean> =
+        context.playerPreferencesDataStore.data
+            .map { preferences -> preferences[Keys.SB_START_OFF] ?: false }
+
+    suspend fun setSbStartOff(off: Boolean) {
+        context.playerPreferencesDataStore.edit { preferences ->
+            preferences[Keys.SB_START_OFF] = off
         }
     }
 
@@ -3976,6 +3991,17 @@ class PlayerPreferences(
         }
     }
 
+    /** Off: Subscriptions refreshes only on a pull, a tab tap or Retry, and new uploads wait behind New videos (#2574). */
+    val subscriptionRefreshWhenOpened: Flow<Boolean> =
+        context.playerPreferencesDataStore.data
+            .map { preferences -> preferences[Keys.SUBS_REFRESH_WHEN_OPENED] ?: true }
+
+    suspend fun setSubscriptionRefreshWhenOpened(enabled: Boolean) {
+        context.playerPreferencesDataStore.edit { preferences ->
+            preferences[Keys.SUBS_REFRESH_WHEN_OPENED] = enabled
+        }
+    }
+
     val subscriptionLastRefreshTime: Flow<Long> =
         context.playerPreferencesDataStore.data
             .map { preferences -> preferences[Keys.SUBS_LAST_REFRESH_TIME] ?: 0L }
@@ -4461,13 +4487,23 @@ class PlayerPreferences(
         context.devicePreferencesDataStore.edit { it[DeviceKeys.CHANNEL_AUTO_DOWNLOAD_ENABLED] = enabled }
     }
 
-    val channelAutoDownloadQuality: Flow<ChannelAutoDownloadQuality> =
+    val channelAutoDownloadQuality: Flow<DownloadBatchQuality> =
         context.devicePreferencesDataStore.data.map {
-            ChannelAutoDownloadQuality.fromStorage(it[DeviceKeys.CHANNEL_AUTO_DOWNLOAD_QUALITY])
+            DownloadBatchQuality.fromStorage(it[DeviceKeys.CHANNEL_AUTO_DOWNLOAD_QUALITY])
         }
 
-    suspend fun setChannelAutoDownloadQuality(quality: ChannelAutoDownloadQuality) {
+    suspend fun setChannelAutoDownloadQuality(quality: DownloadBatchQuality) {
         context.devicePreferencesDataStore.edit { it[DeviceKeys.CHANNEL_AUTO_DOWNLOAD_QUALITY] = quality.name }
+    }
+
+    /** The quality a playlist download sheet last downloaded at, which it opens on next time. */
+    val lastBatchDownloadQuality: Flow<DownloadBatchQuality> =
+        context.devicePreferencesDataStore.data.map {
+            DownloadBatchQuality.fromStorage(it[DeviceKeys.LAST_BATCH_DOWNLOAD_QUALITY])
+        }
+
+    suspend fun setLastBatchDownloadQuality(quality: DownloadBatchQuality) {
+        context.devicePreferencesDataStore.edit { it[DeviceKeys.LAST_BATCH_DOWNLOAD_QUALITY] = quality.name }
     }
 
     val channelAutoDownloadShorts: Flow<Boolean> =
@@ -4572,6 +4608,16 @@ class PlayerPreferences(
     suspend fun setHideUnplayableVideosFromSubscriptions(enabled: Boolean) {
         context.playerPreferencesDataStore.edit { preferences ->
             preferences[Keys.HIDE_UNPLAYABLE_SUBSCRIPTIONS] = enabled
+        }
+    }
+
+    val hideMembersOnly: Flow<Boolean> =
+        context.playerPreferencesDataStore.data
+            .map { preferences -> preferences[Keys.HIDE_MEMBERS_ONLY] ?: false }
+
+    suspend fun setHideMembersOnly(enabled: Boolean) {
+        context.playerPreferencesDataStore.edit { preferences ->
+            preferences[Keys.HIDE_MEMBERS_ONLY] = enabled
         }
     }
 
@@ -4706,6 +4752,17 @@ class PlayerPreferences(
     suspend fun setVideoTitleMaxLines(lines: Int) {
         context.playerPreferencesDataStore.edit { preferences ->
             preferences[Keys.VIDEO_TITLE_MAX_LINES] = lines
+        }
+    }
+
+    /** The hashtags, or the place, YouTube prints above a video's title (#2665). */
+    val videoHashtagsAboveTitle: Flow<Boolean> =
+        context.playerPreferencesDataStore.data
+            .map { preferences -> preferences[Keys.VIDEO_HASHTAGS_ABOVE_TITLE] ?: true }
+
+    suspend fun setVideoHashtagsAboveTitle(show: Boolean) {
+        context.playerPreferencesDataStore.edit { preferences ->
+            preferences[Keys.VIDEO_HASHTAGS_ABOVE_TITLE] = show
         }
     }
 

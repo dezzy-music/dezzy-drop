@@ -42,8 +42,8 @@ import coil3.compose.AsyncImage
 import com.mochyy.mochymusic.R
 import com.mochyy.mochymusic.db.entities.Artist
 import com.mochyy.mochymusic.db.entities.Song
-import com.music.innertube.models.PlaylistItem
-import com.music.innertube.pages.BrowseResult
+import com.mochyy.mochymusic.module.catalog.PlaylistItem
+import com.mochyy.mochymusic.module.catalog.BrowseResult
 
 // the radio squares' colours, from the approved mockup
 private val RadioColors = listOf(

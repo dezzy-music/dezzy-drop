@@ -8,10 +8,11 @@ package com.mochyy.mochymusic.dj
 import androidx.media3.common.MediaItem
 import com.mochyy.mochymusic.dj.TasteProfile.Companion.soft
 import com.mochyy.mochymusic.extensions.toMediaItem
-import com.music.innertube.YouTube
-import com.music.innertube.models.PlaylistItem
-import com.music.innertube.models.SongItem
-import com.music.innertube.models.WatchEndpoint
+import com.mochyy.mochymusic.backend.CatalogBackend
+import com.mochyy.mochymusic.module.catalog.SearchFilter
+import com.mochyy.mochymusic.module.catalog.PlaylistItem
+import com.mochyy.mochymusic.module.catalog.SongItem
+import com.mochyy.mochymusic.module.catalog.WatchEndpoint
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
@@ -140,7 +141,7 @@ object DjSetBuilder {
     }
 
     private suspend fun radioOf(id: String): List<SongItem> =
-        runCatching { YouTube.next(WatchEndpoint(videoId = id)).getOrNull()?.items.orEmpty() }
+        runCatching { CatalogBackend.next(WatchEndpoint(videoId = id)).getOrNull()?.items.orEmpty() }
             .getOrDefault(emptyList())
             .filterIsInstance<SongItem>()
 
@@ -387,14 +388,14 @@ object DjSetBuilder {
 
     /** Canciones de las playlists que mejor encajan con [query]: traen el ambiente, no el texto. */
     private suspend fun vibeSongs(query: String): List<SongItem> = coroutineScope {
-        val lists = listOf(YouTube.SearchFilter.FILTER_FEATURED_PLAYLIST, YouTube.SearchFilter.FILTER_COMMUNITY_PLAYLIST)
-            .map { f -> async { runCatching { YouTube.search(query, f).getOrNull()?.items.orEmpty() }.getOrDefault(emptyList()) } }
+        val lists = listOf(SearchFilter.FILTER_FEATURED_PLAYLIST, SearchFilter.FILTER_COMMUNITY_PLAYLIST)
+            .map { f -> async { runCatching { CatalogBackend.search(query, f).getOrNull()?.items.orEmpty() }.getOrDefault(emptyList()) } }
             .awaitAll()
             .flatMap { it.filterIsInstance<PlaylistItem>().take(2) }
             .distinctBy { it.id }
             .take(3)
         val pages = lists.map { pl ->
-            async { runCatching { YouTube.playlist(pl.id).getOrNull()?.songs.orEmpty() }.getOrDefault(emptyList()).take(25) }
+            async { runCatching { CatalogBackend.playlist(pl.id).getOrNull()?.songs.orEmpty() }.getOrDefault(emptyList()).take(25) }
         }.awaitAll()
         // Intercaladas: una de cada playlist, para no depender de una sola.
         val out = ArrayList<SongItem>()
@@ -413,7 +414,7 @@ object DjSetBuilder {
             val words = requestWords(request)
             val vibe = vibeSongs(query)
             val songs = runCatching {
-                YouTube.search(query, YouTube.SearchFilter.FILTER_SONG).getOrNull()?.items?.filterIsInstance<SongItem>().orEmpty()
+                CatalogBackend.search(query, SearchFilter.FILTER_SONG).getOrNull()?.items?.filterIsInstance<SongItem>().orEmpty()
             }.getOrDefault(emptyList())
             val clean = (vibe + songs).distinctBy { it.id }.filterNot { literalMatch(it, words) }
             val set = buildFromRequest(query, clean.ifEmpty { songs }, profile)

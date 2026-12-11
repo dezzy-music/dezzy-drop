@@ -42,6 +42,7 @@ import com.mochyy.mochymusic.video.ui.TabScrollEventBus
 import com.mochyy.mochymusic.video.ui.components.FeedGridLayout
 import com.mochyy.mochymusic.video.ui.components.shared.BackOnlineEffect
 import com.mochyy.mochymusic.video.ui.components.shared.FeedGridSkeleton
+import com.mochyy.mochymusic.video.ui.components.shared.FlowNewItemsButton
 import com.mochyy.mochymusic.video.ui.components.shared.LocalNetworkOnline
 import com.mochyy.mochymusic.video.ui.screens.home.chips.HomeChipContent
 import com.mochyy.mochymusic.video.ui.screens.home.chips.HomeChipsState
@@ -261,8 +262,9 @@ internal fun HomeFeedBody(
                     showShorts = showShorts,
                     topPadding = topPadding,
                 )
-                HomeNewVideosButton(
+                FlowNewItemsButton(
                     visible = uiState.pendingFeed != null && newVideosButtonEnabled,
+                    label = stringResource(R.string.vid_home_new_videos),
                     onClick = {
                         viewModel.showNewVideos()
                         scope.launch { gridStates.feed.scrollToItem(0) }
@@ -274,7 +276,7 @@ internal fun HomeFeedBody(
                             IntOffset(0, top.roundToInt().coerceAtLeast(statusBars.getTop(this)))
                         },
                 )
-                HomeNewVideosButton(
+                FlowNewItemsButton(
                     visible = backOnline && uiState.pendingFeed == null,
                     onClick = {
                         backOnline = false

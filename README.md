@@ -43,6 +43,9 @@
 > [!WARNING]
 > Mochy is still in beta, expect some bugs! Reporting them helps a lot.
 
+> [!WARNING]
+> Only download from here or [Mochy web](https://mochy.fun) if you are visiting or from [Mochy.app-inpersonator](https://mochy.app) **This is not our site!!! if you are the owner please contact me, that just blatant mispersonating.. We DONT provide Flac/Hi res sources OFFICIALLY!**
+
 **Full documentation:** [mochy.fun/wiki](https://mochy.fun/wiki/),
 
 ---
@@ -261,6 +264,8 @@ Forks are welcome, that's what open source is for! Just two asks:
 - [gallery-dl](https://github.com/mikf/gallery-dl) for its open-source image gallery downloader.
 - **BitChord** by [ayhamo](https://github.com/ayhamo) ([Repository](https://github.com/ayhamo/BitChord)) -- Inspiration for the Automix-style cover art transition during CrossMix (GPL-3.0).
 - **MediaPipe** by [Google](https://github.com/google-ai-edge/mediapipe) -- On-device image segmentation that cuts the artist out of genre cards in Search (Apache 2.0).
+- **Kurl** by [John Shields](https://github.com/johnshields) [Their repo](https://github.com/johnshields/kurl) The default music link resolver for "Share to streaming apps", and it can be self-hosted (see [docs/notes/link-resolvers.md](docs/notes/link-resolvers.md))
+- **Redomi** by [acszo](https://github.com/acszo) [Their repo](https://github.com/acszo/Redomi) Inspiration for finding a song across streaming services
 
 ---
 

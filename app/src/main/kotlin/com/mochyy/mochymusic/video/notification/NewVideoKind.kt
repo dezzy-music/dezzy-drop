@@ -22,6 +22,9 @@ sealed interface NewVideoKind {
 
     data object Live : NewVideoKind
 
+    /** A stream that is set up but has no start time yet: it starts whenever the channel goes live. */
+    data object UpcomingStream : NewVideoKind
+
     data class ScheduledStream(
         val startMs: Long,
     ) : NewVideoKind
@@ -31,11 +34,13 @@ sealed interface NewVideoKind {
     ) : NewVideoKind
 
     companion object {
-        /** From a player lookup's row; no row, or an upcoming one with no start time, stays an upload. */
+        /** From a player lookup's row; no row, or an upcoming premiere with no start time, stays an upload. */
         fun of(lookedUp: Video?): NewVideoKind {
             if (lookedUp == null) return Upload
             if (lookedUp.isUpcoming) {
-                val start = lookedUp.timestamp.takeIf { it > 0 } ?: return Upload
+                val start =
+                    lookedUp.timestamp.takeIf { it > 0 }
+                        ?: return if (lookedUp.isScheduledLive) UpcomingStream else Upload
                 return if (lookedUp.isScheduledLive) ScheduledStream(start) else Premiere(start)
             }
             return if (lookedUp.isLive) Live else Upload
@@ -55,6 +60,7 @@ internal fun NewVideoKind.text(
     when (this) {
         NewVideoKind.Upload -> title
         NewVideoKind.Live -> string(R.string.vid_notification_new_video_live, arrayOf(title))
+        NewVideoKind.UpcomingStream -> string(R.string.vid_notification_new_video_upcoming_stream, arrayOf(title))
         is NewVideoKind.ScheduledStream -> string(R.string.vid_notification_new_video_scheduled, arrayOf(startText(startMs), title))
         is NewVideoKind.Premiere -> string(R.string.vid_notification_new_video_premiere, arrayOf(startText(startMs), title))
     }

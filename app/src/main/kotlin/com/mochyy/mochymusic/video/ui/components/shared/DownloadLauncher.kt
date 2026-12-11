@@ -11,7 +11,6 @@ import dagger.hilt.InstallIn
 import dagger.hilt.android.EntryPointAccessors
 import dagger.hilt.components.SingletonComponent
 import com.mochyy.mochymusic.R
-import com.mochyy.mochymusic.video.data.local.PlayerPreferences
 import com.mochyy.mochymusic.video.data.local.entity.DownloadFileType
 import com.mochyy.mochymusic.video.data.model.Video
 import com.mochyy.mochymusic.video.data.video.DownloadStreamPolicy
@@ -24,7 +23,6 @@ import com.mochyy.mochymusic.video.data.video.downloader.work.EnqueueOutcome
 import com.mochyy.mochymusic.video.data.video.storage.DownloadFiles
 import com.mochyy.mochymusic.video.innertube.models.response.PlayerResponse
 import com.mochyy.mochymusic.video.utils.PerformanceDispatcher
-import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withContext
 
 internal data class DownloadSaveFolder(
@@ -131,16 +129,22 @@ internal object DownloadLauncher {
             }.getOrDefault(false)
         }
 
-    /** Where a video download is saved and the space left there, or null when it can't be read. */
-    suspend fun videoSaveFolder(context: Context): DownloadSaveFolder? =
+    /** Where an [audio] or a video download is saved and the space left there, or null when it can't be read. */
+    suspend fun saveFolder(
+        context: Context,
+        audio: Boolean,
+    ): DownloadSaveFolder? =
         withContext(PerformanceDispatcher.diskIO) {
             runCatching {
-                val location = PlayerPreferences(context).downloadLocation.first()
-                val destination =
+                val downloads =
                     EntryPointAccessors
                         .fromApplication(context.applicationContext, Dependencies::class.java)
                         .videoDownloadManager()
-                        .resolveDestination(DownloadFileType.VIDEO, location)
+                val destination =
+                    downloads.resolveDestination(
+                        if (audio) DownloadFileType.AUDIO else DownloadFileType.VIDEO,
+                        downloads.savedLocation(isAudio = audio),
+                    )
                 val path =
                     destination.exportTreeUri?.let { DownloadFiles.treePath(it) }
                         ?: destination.directory.path

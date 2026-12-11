@@ -64,8 +64,8 @@ import com.mochyy.mochymusic.social.SocialUser
 import com.mochyy.mochymusic.ui.component.pressBounce
 import com.mochyy.mochymusic.ui.screens.listentogether.ltBottomInset
 import com.mochyy.mochymusic.utils.reportException
-import com.music.innertube.YouTube
-import com.music.innertube.models.WatchEndpoint
+import com.mochyy.mochymusic.backend.CatalogBackend
+import com.mochyy.mochymusic.module.catalog.WatchEndpoint
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -77,7 +77,7 @@ internal val LikedColor = Color(0xFFFF7A8A)
 internal fun CoroutineScope.playSong(song: ChatSong, player: PlayerConnection?) {
     if (player == null) return
     launch(Dispatchers.IO) {
-        YouTube.queue(listOf(song.videoId), null).onSuccess { queue ->
+        CatalogBackend.queue(listOf(song.videoId), null).onSuccess { queue ->
             withContext(Dispatchers.Main) {
                 player.playQueue(YouTubeQueue(WatchEndpoint(videoId = queue.firstOrNull()?.id), queue.firstOrNull()?.toMediaMetadata()))
             }

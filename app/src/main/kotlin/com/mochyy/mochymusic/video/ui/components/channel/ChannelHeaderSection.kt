@@ -120,7 +120,7 @@ internal fun ChannelHeaderSection(
                 isMusicArtist =
                     header.id.startsWith("UC") &&
                         withContext(Dispatchers.IO) {
-                            com.music.innertube.YouTube
+                            com.mochyy.mochymusic.backend.CatalogBackend
                                 .artist(header.id)
                                 .getOrNull()
                                 ?.let { page -> page.sections.isNotEmpty() && !page.artist.title.isNullOrBlank() } == true

@@ -12,6 +12,8 @@ import androidx.paging.filter
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import com.mochyy.mochymusic.R
+import com.mochyy.mochymusic.video.data.contentfilter.MembersOnlyFilter
+import com.mochyy.mochymusic.video.data.contentfilter.withoutMembersOnly
 import com.mochyy.mochymusic.video.data.local.PlayerPreferences
 import com.mochyy.mochymusic.video.data.model.Video
 import com.mochyy.mochymusic.video.data.paging.FeedTabPagingSource
@@ -77,6 +79,7 @@ class CategoriesViewModel
         private val repository: YouTubeRepository,
         private val preferences: PlayerPreferences,
         @ApplicationContext private val context: Context,
+        private val membersOnly: MembersOnlyFilter,
     ) : ViewModel() {
         private val _uiState = MutableStateFlow(CategoriesUiState(isLoading = true))
         val uiState: StateFlow<CategoriesUiState> = _uiState.asStateFlow()
@@ -85,10 +88,18 @@ class CategoriesViewModel
         private val shortsEnabled: StateFlow<Boolean?> =
             preferences.shortsContentEnabled.stateIn(viewModelScope, SharingStarted.WhileSubscribed(SUBSCRIPTION_GRACE_MS), null)
 
-        /** The shelves to draw: [CategoriesUiState.shelves] without Shorts while they are switched off (#1507). */
+        /**
+         * The shelves to draw: [CategoriesUiState.shelves] without Shorts while they are switched off (#1507), and
+         * without members-only videos while those are hidden (#2575).
+         */
         val visibleShelves: StateFlow<List<FeedShelf>> =
-            combine(_uiState.map { it.shelves }.distinctUntilChanged(), shortsEnabled.filterNotNull()) { shelves, shortsEnabled ->
-                if (shortsEnabled) shelves else shelves.withoutShorts()
+            combine(
+                _uiState.map { it.shelves }.distinctUntilChanged(),
+                shortsEnabled.filterNotNull(),
+                membersOnly.hides,
+            ) { shelves, shortsEnabled, hideMembersOnly ->
+                val withShorts = if (shortsEnabled) shelves else shelves.withoutShorts()
+                if (hideMembersOnly) withShorts.withoutMembersOnly() else withShorts
             }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(SUBSCRIPTION_GRACE_MS), emptyList())
 
         val trendingRegion: StateFlow<String> =
@@ -132,7 +143,8 @@ class CategoriesViewModel
         val gridItems: Flow<PagingData<FeedItem>> =
             gridKey
                 .filterNotNull()
-                .flatMapLatest { key ->
+                .combine(membersOnly.hides, ::Pair)
+                .flatMapLatest { (key, hideMembersOnly) ->
                     Pager(
                         config =
                             PagingConfig(
@@ -146,6 +158,7 @@ class CategoriesViewModel
                                 browseId = key.browseId,
                                 params = key.params,
                                 kind = ChannelTabKind.Videos,
+                                hideMembersOnly = hideMembersOnly,
                             )
                         },
                     ).flow

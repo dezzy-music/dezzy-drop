@@ -20,11 +20,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -36,7 +32,7 @@ import com.mochyy.mochymusic.R
 import com.mochyy.mochymusic.video.ui.theme.PlayerScrimContent
 import com.mochyy.mochymusic.video.ui.theme.PlayerScrimContentSecondary
 import com.mochyy.mochymusic.video.ui.theme.PlayerScrimPanel
-import kotlinx.coroutines.delay
+import com.mochyy.mochymusic.video.ui.utils.rememberWallClockUntil
 import java.util.Locale
 
 @Composable
@@ -47,18 +43,9 @@ internal fun UpcomingVideoOverlay(
     onToggleReminder: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    var nowMs by remember(releaseTimeMs) { mutableStateOf(System.currentTimeMillis()) }
-
-    // Stops once the premiere is due rather than ticking for the life of the composition: the
-    // overlay is mounted by a warm player tree and would otherwise keep waking the frame clock
-    // with the screen off, long after the countdown had run out.
-    LaunchedEffect(releaseTimeMs) {
-        if (releaseTimeMs == null) return@LaunchedEffect
-        while (nowMs < releaseTimeMs) {
-            delay(1000)
-            nowMs = System.currentTimeMillis()
-        }
-    }
+    // The overlay is mounted by a warm player tree, so the countdown must not tick behind a locked
+    // phone or after the premiere is due.
+    val nowMs by rememberWallClockUntil(releaseTimeMs)
 
     Surface(
         modifier =

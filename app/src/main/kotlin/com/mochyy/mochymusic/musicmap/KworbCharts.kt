@@ -1,7 +1,7 @@
 package com.mochyy.mochymusic.musicmap
 
 import android.content.Context
-import com.music.innertube.models.YouTubeClient
+import com.mochyy.mochymusic.video.innertube.models.YouTubeClient
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll

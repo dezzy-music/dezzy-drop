@@ -20,6 +20,8 @@ import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.WindowInsets
+import com.mochyy.mochymusic.ui.theme.CircleShape
+import com.mochyy.mochymusic.ui.theme.RoundedCornerShape
 import com.mochyy.mochymusic.ui.utils.stableStatusBars
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -31,8 +33,6 @@ import com.mochyy.mochymusic.ui.utils.isWideLayout
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -71,18 +71,24 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import android.os.Build
 import androidx.navigation.NavController
 import coil3.compose.AsyncImage
-import com.music.innertube.YouTube
-import com.music.innertube.YouTube.SearchFilter.Companion.FILTER_ALBUM
-import com.music.innertube.YouTube.SearchFilter.Companion.FILTER_ARTIST
-import com.music.innertube.YouTube.SearchFilter.Companion.FILTER_COMMUNITY_PLAYLIST
-import com.music.innertube.YouTube.SearchFilter.Companion.FILTER_FEATURED_PLAYLIST
-import com.music.innertube.YouTube.SearchFilter.Companion.FILTER_SONG
-import com.music.innertube.YouTube.SearchFilter.Companion.FILTER_VIDEO
-import com.music.innertube.models.AlbumItem
-import com.music.innertube.models.ArtistItem
-import com.music.innertube.models.PlaylistItem
-import com.music.innertube.models.SongItem
-import com.music.innertube.models.YTItem
+import com.mochyy.mochymusic.backend.CatalogBackend
+import com.mochyy.mochymusic.backend.ServiceLinkResolver
+import com.mochyy.mochymusic.module.IntegrationAlbum
+import com.mochyy.mochymusic.module.IntegrationArtist
+import com.mochyy.mochymusic.module.IntegrationPlaylist
+import com.mochyy.mochymusic.module.IntegrationSearchResult
+import com.mochyy.mochymusic.module.IntegrationTrack
+import com.mochyy.mochymusic.module.catalog.SearchFilter.Companion.FILTER_ALBUM
+import com.mochyy.mochymusic.module.catalog.SearchFilter.Companion.FILTER_ARTIST
+import com.mochyy.mochymusic.module.catalog.SearchFilter.Companion.FILTER_COMMUNITY_PLAYLIST
+import com.mochyy.mochymusic.module.catalog.SearchFilter.Companion.FILTER_FEATURED_PLAYLIST
+import com.mochyy.mochymusic.module.catalog.SearchFilter.Companion.FILTER_SONG
+import com.mochyy.mochymusic.module.catalog.SearchFilter.Companion.FILTER_VIDEO
+import com.mochyy.mochymusic.module.catalog.AlbumItem
+import com.mochyy.mochymusic.module.catalog.ArtistItem
+import com.mochyy.mochymusic.module.catalog.PlaylistItem
+import com.mochyy.mochymusic.module.catalog.SongItem
+import com.mochyy.mochymusic.module.catalog.CatalogItem
 import com.mochyy.mochymusic.LocalDatabase
 import com.mochyy.mochymusic.LocalPlayerAwareWindowInsets
 import com.mochyy.mochymusic.LocalPlayerConnection
@@ -96,6 +102,7 @@ import com.mochyy.mochymusic.models.toMediaMetadata
 import com.mochyy.mochymusic.playback.queues.YouTubeQueue
 import com.mochyy.mochymusic.ui.component.GlassState
 import com.mochyy.mochymusic.ui.component.LocalMenuState
+import com.mochyy.mochymusic.ui.screens.profiles.rememberProfilePopupAnchor
 import com.mochyy.mochymusic.ui.component.RoundedHighlight
 import com.mochyy.mochymusic.ui.component.SongSwipeBox
 import com.mochyy.mochymusic.ui.component.librarySwipeAction
@@ -105,6 +112,7 @@ import com.mochyy.mochymusic.ui.menu.YouTubeAlbumMenu
 import com.mochyy.mochymusic.ui.menu.YouTubeArtistMenu
 import com.mochyy.mochymusic.ui.menu.YouTubePlaylistMenu
 import com.mochyy.mochymusic.ui.menu.YouTubeSongMenu
+import com.mochyy.mochymusic.ui.component.TopToaster
 import com.mochyy.mochymusic.ui.utils.resize
 import com.mochyy.mochymusic.utils.rememberPreference
 import com.mochyy.mochymusic.viewmodels.OnlineSearchViewModel
@@ -116,7 +124,7 @@ import com.mochyy.mochymusic.ui.screens.social.playSong
 
 private data class SearchCategory(
     val titleRes: Int,
-    val ytFilter: YouTube.SearchFilter? = null,
+    val ytFilter: com.mochyy.mochymusic.module.catalog.SearchFilter? = null,
     val socialKey: String? = null,
 )
 
@@ -131,6 +139,14 @@ private val SearchCategories = listOf(
     SearchCategory(R.string.search_category_people, null, "people"),
     SearchCategory(R.string.search_category_posts, null, "posts"),
 ).filter { SocialFeatures.Enabled || it.socialKey == null }
+
+private val ServiceSearchCategories = listOf(
+    SearchCategory(R.string.search_category_all, null),
+    SearchCategory(R.string.search_category_music, FILTER_SONG),
+    SearchCategory(R.string.search_category_artist, FILTER_ARTIST),
+    SearchCategory(R.string.search_category_album, FILTER_ALBUM),
+    SearchCategory(R.string.search_category_playlist, FILTER_COMMUNITY_PLAYLIST),
+)
 
 @Composable
 fun OnlineSearchResult(
@@ -151,27 +167,45 @@ fun OnlineSearchResult(
     val mediaMetadata by playerConnection.mediaMetadata.collectAsState()
 
     val searchFilter by viewModel.filter.collectAsState()
+    val activeServiceName = viewModel.activeServiceName
+    val catalogAvailable by CatalogBackend.isAvailable.collectAsState()
     val summary = viewModel.summaryPage
+    val serviceResult = viewModel.serviceResult
+    val activeCategories = if (activeServiceName != null) ServiceSearchCategories else SearchCategories
+    val summaryFailed = viewModel.summaryFailed
     val itemsPage by remember(searchFilter) {
         derivedStateOf { searchFilter?.value?.let { viewModel.viewStateMap[it] } }
+    }
+    val filterFailed by remember(searchFilter) {
+        derivedStateOf { searchFilter?.value?.let { viewModel.failedFilters[it] == true } ?: false }
     }
 
     var query by rememberSaveable(stateSaver = TextFieldValue.Saver) {
         mutableStateOf(TextFieldValue(viewModel.query, TextRange(viewModel.query.length)))
     }
+    var searchActive by rememberSaveable { mutableStateOf(false) }
+    val suggestionViewModel: com.mochyy.mochymusic.viewmodels.OnlineSearchSuggestionViewModel = hiltViewModel()
+    val suggestionState by suggestionViewModel.viewState.collectAsState()
+    val activeListState = rememberLazyListState()
 
     val listState = rememberLazyListState()
     val glassState = remember { GlassState() }
     val collapse = rememberCollapseProgress(listState)
-    val progressProvider = remember(collapse) { { collapse.value } }
+    val progressProvider = remember(collapse, searchActive) { { if (searchActive) 1f else collapse.value } }
+
+    LaunchedEffect(searchActive, query.text) {
+        if (searchActive) {
+            suggestionViewModel.query.value = query.text
+        }
+    }
 
     var savedSocialCategory by androidx.compose.runtime.saveable.rememberSaveable { androidx.compose.runtime.mutableStateOf<String?>(null) }
     val socialCategory = savedSocialCategory.takeIf { SocialFeatures.Enabled }
-    val selectedIndex = remember(searchFilter, socialCategory) {
+    val selectedIndex = remember(activeCategories, searchFilter, socialCategory) {
         if (socialCategory != null) {
-            SearchCategories.indexOfFirst { it.socialKey == socialCategory }.coerceAtLeast(0)
+            activeCategories.indexOfFirst { it.socialKey == socialCategory }.coerceAtLeast(0)
         } else {
-            SearchCategories.indexOfFirst { it.socialKey == null && it.ytFilter?.value == searchFilter?.value }.coerceAtLeast(0)
+            activeCategories.indexOfFirst { it.socialKey == null && it.ytFilter?.value == searchFilter?.value }.coerceAtLeast(0)
         }
     }
 
@@ -187,13 +221,21 @@ fun OnlineSearchResult(
         }
     }
 
-    BackHandler { navController.navigateUp() }
+    BackHandler {
+        if (searchActive) {
+            searchActive = false
+            focusManager.clearFocus()
+        } else {
+            navController.navigateUp()
+        }
+    }
 
     val submit: (String) -> Unit = remember(navController, pauseSearchHistory) {
         { raw ->
             val text = raw.trim()
+            searchActive = false
+            focusManager.clearFocus()
             if (text.isNotEmpty() && text != viewModel.query) {
-                focusManager.clearFocus()
                 navController.navigate(searchRoute(text)) {
                     popUpTo(searchRoute(viewModel.query)) {
                         inclusive = true
@@ -209,7 +251,7 @@ fun OnlineSearchResult(
     }
 
     val recentContext = androidx.compose.ui.platform.LocalContext.current
-    val onItemClick: (YTItem) -> Unit = { item ->
+    val onItemClick: (CatalogItem) -> Unit = { item ->
         // kept for the search page's recent searches
         RecentSearches.add(recentContext, item)
         when (item) {
@@ -227,7 +269,7 @@ fun OnlineSearchResult(
         }
     }
 
-    val onItemLongClick: (YTItem) -> Unit = { item ->
+    val onItemLongClick: (CatalogItem) -> Unit = { item ->
         haptic.performHapticFeedback(HapticFeedbackType.LongPress)
         menuState.show {
             when (item) {
@@ -316,7 +358,211 @@ fun OnlineSearchResult(
                             )
                         }
                     }
+                } else if (activeServiceName != null) {
+                    val result = serviceResult
+                    if (viewModel.serviceSearching && result == null) {
+                        item(key = "service_loading") {
+                            Box(
+                                modifier = Modifier.fillMaxWidth().height(220.dp),
+                                contentAlignment = Alignment.Center,
+                            ) {
+                                SearchLoadingDots()
+                            }
+                        }
+                    } else if (result == null || (result.tracks.isEmpty() && result.artists.isEmpty() && result.albums.isEmpty() && result.playlists.isEmpty())) {
+                        item(key = "service_empty") {
+                            Box(
+                                modifier = Modifier.fillMaxWidth().height(220.dp),
+                                contentAlignment = Alignment.Center,
+                            ) {
+                                Text(
+                                    text = stringResource(R.string.search_no_results),
+                                    style = MaterialTheme.typography.bodyLarge.copy(fontSize = 15.sp),
+                                    color = SearchColors.Secondary,
+                                )
+                            }
+                        }
+                    } else {
+                        val showTracks = searchFilter == null || searchFilter == FILTER_SONG
+                        val showArtists = searchFilter == null || searchFilter == FILTER_ARTIST
+                        val showAlbums = searchFilter == null || searchFilter == FILTER_ALBUM
+                        val showPlaylists = searchFilter == null || searchFilter == FILTER_COMMUNITY_PLAYLIST
+
+                        // Native Top Result card on "All" tab
+                        if (searchFilter == null) {
+                            val topTrack = result.tracks.firstOrNull()
+                            val topArtist = result.artists.firstOrNull()?.takeIf {
+                                it.name.equals(viewModel.query.trim(), ignoreCase = true)
+                            }
+                            if (topArtist != null) {
+                                item(key = "svc_top_header") {
+                                    SearchSectionHeader(title = stringResource(R.string.search_top_results), ruleAbove = false)
+                                }
+                                item(key = "svc_top_card") {
+                                    ServiceTopResultCard(
+                                        title = topArtist.name,
+                                        subtitle = listOfNotNull("Artist", topArtist.genres.firstOrNull(), activeServiceName).joinToString(" · "),
+                                        artworkUrl = topArtist.artworkUrl,
+                                        circle = true,
+                                        onClick = { viewModel.startArtistRadio(topArtist, playerConnection) },
+                                        onSecondaryAction = { submit(topArtist.name) },
+                                    )
+                                    Spacer(modifier = Modifier.height(16.dp))
+                                }
+                            } else if (topTrack != null) {
+                                item(key = "svc_top_header") {
+                                    SearchSectionHeader(title = stringResource(R.string.search_top_results), ruleAbove = false)
+                                }
+                                item(key = "svc_top_card") {
+                                    ServiceTopResultCard(
+                                        title = topTrack.title,
+                                        subtitle = listOfNotNull(topTrack.artist.takeIf { it.isNotBlank() }, activeServiceName).joinToString(" · "),
+                                        artworkUrl = topTrack.artworkUrl,
+                                        circle = false,
+                                        onClick = { viewModel.playServiceTrack(topTrack, playerConnection) },
+                                        onSecondaryAction = { viewModel.startServiceRadio(topTrack, playerConnection) },
+                                    )
+                                    Spacer(modifier = Modifier.height(16.dp))
+                                }
+                            }
+                        }
+
+                        var renderedAny = searchFilter == null && (result.tracks.isNotEmpty() || result.artists.isNotEmpty())
+                        if (showTracks && result.tracks.isNotEmpty()) {
+                            val tracksToShow = if (searchFilter == null) result.tracks.take(10) else result.tracks
+                            item(key = "svc_tracks_header") {
+                                SearchSectionHeader(
+                                    title = stringResource(R.string.search_category_music),
+                                    ruleAbove = renderedAny,
+                                )
+                            }
+                            renderedAny = true
+                            items(
+                                items = tracksToShow,
+                                key = { t -> "svc_track_${t.id ?: "${t.title}_${t.artist}"}" },
+                            ) { track ->
+                                ServiceSearchTrackRow(
+                                    track = track,
+                                    busy = viewModel.serviceBusyTrackKey == viewModel.trackKey(track),
+                                    onPlay = { viewModel.playServiceTrack(track, playerConnection) },
+                                    onRadio = { viewModel.startServiceRadio(track, playerConnection) },
+                                    onCopyLink = {
+                                        val url = track.shareUrl ?: return@ServiceSearchTrackRow
+                                        if (ServiceLinkResolver.copyToClipboard(recentContext, track.title, url)) {
+                                            TopToaster.show(
+                                                recentContext.getString(R.string.song_share_service_link_copied, activeServiceName),
+                                                thumbnail = track.artworkUrl,
+                                            )
+                                        }
+                                    },
+                                )
+                            }
+                        }
+                        if (showArtists && result.artists.isNotEmpty()) {
+                            val artistsToShow = if (searchFilter == null) result.artists.take(6) else result.artists
+                            item(key = "svc_artists_header") {
+                                SearchSectionHeader(title = stringResource(R.string.search_category_artist), ruleAbove = renderedAny)
+                            }
+                            renderedAny = true
+                            items(
+                                items = artistsToShow,
+                                key = { a -> "svc_artist_${a.id}" },
+                            ) { artist ->
+                                ServiceSearchMetaRow(
+                                    title = artist.name,
+                                    subtitle = artist.genres.take(2).joinToString(" · ").ifBlank { activeServiceName },
+                                    artworkUrl = artist.artworkUrl,
+                                    circle = true,
+                                    shareUrl = artist.shareUrl,
+                                    onClick = { submit(artist.name) },
+                                    onRadio = { viewModel.startArtistRadio(artist, playerConnection) },
+                                    onCopyLink = { url ->
+                                        if (ServiceLinkResolver.copyToClipboard(recentContext, artist.name, url)) {
+                                            TopToaster.show(
+                                                recentContext.getString(R.string.song_share_service_link_copied, activeServiceName),
+                                                thumbnail = artist.artworkUrl,
+                                            )
+                                        }
+                                    },
+                                )
+                            }
+                        }
+                        if (showAlbums && result.albums.isNotEmpty()) {
+                            val albumsToShow = if (searchFilter == null) result.albums.take(6) else result.albums
+                            item(key = "svc_albums_header") {
+                                SearchSectionHeader(title = stringResource(R.string.search_category_album), ruleAbove = renderedAny)
+                            }
+                            renderedAny = true
+                            items(
+                                items = albumsToShow,
+                                key = { a -> "svc_album_${a.id}" },
+                            ) { album ->
+                                ServiceSearchMetaRow(
+                                    title = album.name,
+                                    subtitle = listOfNotNull(album.artist.takeIf { it.isNotBlank() }, album.releaseYear).joinToString(" · "),
+                                    artworkUrl = album.artworkUrl,
+                                    circle = false,
+                                    shareUrl = album.shareUrl,
+                                    onClick = { submit("${album.name} ${album.artist}".trim()) },
+                                    onCopyLink = { url ->
+                                        if (ServiceLinkResolver.copyToClipboard(recentContext, album.name, url)) {
+                                            TopToaster.show(
+                                                recentContext.getString(R.string.song_share_service_link_copied, activeServiceName),
+                                                thumbnail = album.artworkUrl,
+                                            )
+                                        }
+                                    },
+                                )
+                            }
+                        }
+                        if (showPlaylists && result.playlists.isNotEmpty()) {
+                            val playlistsToShow = if (searchFilter == null) result.playlists.take(6) else result.playlists
+                            item(key = "svc_playlists_header") {
+                                SearchSectionHeader(title = stringResource(R.string.search_category_playlist), ruleAbove = renderedAny)
+                            }
+                            items(
+                                items = playlistsToShow,
+                                key = { p -> "svc_playlist_${p.id}" },
+                            ) { playlist ->
+                                ServiceSearchMetaRow(
+                                    title = playlist.name,
+                                    subtitle = listOfNotNull(playlist.ownerName, playlist.trackCount?.let { "$it tracks" }).joinToString(" · "),
+                                    artworkUrl = playlist.artworkUrl,
+                                    circle = false,
+                                    shareUrl = playlist.shareUrl,
+                                    onClick = {
+                                        playlist.shareUrl?.let { url ->
+                                            if (ServiceLinkResolver.copyToClipboard(recentContext, playlist.name, url)) {
+                                                TopToaster.show(
+                                                    recentContext.getString(R.string.song_share_service_link_copied, activeServiceName),
+                                                    thumbnail = playlist.artworkUrl,
+                                                )
+                                            }
+                                        }
+                                    },
+                                    onCopyLink = { url ->
+                                        if (ServiceLinkResolver.copyToClipboard(recentContext, playlist.name, url)) {
+                                            TopToaster.show(
+                                                recentContext.getString(R.string.song_share_service_link_copied, activeServiceName),
+                                                thumbnail = playlist.artworkUrl,
+                                            )
+                                        }
+                                    },
+                                )
+                            }
+                        }
+                    }
+                } else if (!catalogAvailable) {
+                    item(key = "byos_online_search_notice") {
+                        com.mochyy.mochymusic.ui.screens.ByosOfflineBanner(
+                            onOpenModules = {
+                                navController.navigate(com.mochyy.mochymusic.ui.screens.settings.modules.ModulesRoute)
+                            },
+                            modifier = Modifier.padding(horizontal = SearchHorizontalPadding, vertical = 16.dp),
+                        )
+                    }
                 } else if (searchFilter == null) {
+
                     if (SocialFeatures.Enabled && viewModel.socialPeople.isNotEmpty()) {
                         item(key = "social_people_header") {
                             Text(
@@ -369,12 +615,22 @@ fun OnlineSearchResult(
 
                     val page = summary
                     if (page == null) {
-                        item(key = "loading") {
-                            Box(
-                                modifier = Modifier.fillMaxWidth().height(220.dp),
-                                contentAlignment = Alignment.Center,
-                            ) {
-                                SearchLoadingDots()
+                        if (summaryFailed) {
+                            item(key = "summary_error") {
+                                SearchStatusMessage(
+                                    message = stringResource(R.string.error_unknown),
+                                    actionLabel = stringResource(R.string.retry),
+                                    onAction = viewModel::retry,
+                                )
+                            }
+                        } else {
+                            item(key = "loading") {
+                                Box(
+                                    modifier = Modifier.fillMaxWidth().height(220.dp),
+                                    contentAlignment = Alignment.Center,
+                                ) {
+                                    SearchLoadingDots()
+                                }
                             }
                         }
                     } else {
@@ -528,26 +784,27 @@ fun OnlineSearchResult(
                 } else {
                     val page = itemsPage
                     if (page == null) {
-                        item(key = "filter_loading") {
-                            Box(
-                                modifier = Modifier.fillMaxWidth().height(220.dp),
-                                contentAlignment = Alignment.Center,
-                            ) {
-                                SearchLoadingDots()
+                        if (filterFailed) {
+                            item(key = "filter_error") {
+                                SearchStatusMessage(
+                                    message = stringResource(R.string.error_unknown),
+                                    actionLabel = stringResource(R.string.retry),
+                                    onAction = viewModel::retry,
+                                )
+                            }
+                        } else {
+                            item(key = "filter_loading") {
+                                Box(
+                                    modifier = Modifier.fillMaxWidth().height(220.dp),
+                                    contentAlignment = Alignment.Center,
+                                ) {
+                                    SearchLoadingDots()
+                                }
                             }
                         }
                     } else if (page.items.isEmpty()) {
                         item(key = "filter_empty") {
-                            Box(
-                                modifier = Modifier.fillMaxWidth().height(220.dp),
-                                contentAlignment = Alignment.Center,
-                            ) {
-                                Text(
-                                    text = stringResource(R.string.search_no_results),
-                                    style = MaterialTheme.typography.bodyLarge.copy(fontSize = 15.sp),
-                                    color = SearchColors.Secondary,
-                                )
-                            }
+                            SearchStatusMessage(message = stringResource(R.string.search_no_results))
                         }
                     } else {
                         val chunked = page.items.chunked(columns)
@@ -582,15 +839,7 @@ fun OnlineSearchResult(
                     )
                     .padding(top = statusTop + SearchTopClearance - 4.dp, bottom = 14.dp),
             ) {
-                SearchCategoryRow(
-                    categories = SearchCategories.map { stringResource(it.titleRes) },
-                    selectedIndex = selectedIndex,
-                    onSelect = { index ->
-                        val cat = SearchCategories[index]
-                        savedSocialCategory = cat.socialKey
-                        if (cat.socialKey == null) viewModel.filter.value = cat.ytFilter
-                    },
-                )
+                SearchHeaderRows(viewModel, activeCategories, selectedIndex) { savedSocialCategory = it }
             }
         } else SearchGlassTopBar(
             glassState = glassState,
@@ -600,43 +849,71 @@ fun OnlineSearchResult(
             trailing = {
                 SearchAvatar(imageUrl = profilePicStr.ifBlank { null }, onClick = { navController.navigateToTab("settings") })
             },
-            below = {
-                SearchCategoryRow(
-                    categories = SearchCategories.map { stringResource(it.titleRes) },
-                    selectedIndex = selectedIndex,
-                    onSelect = { index ->
-                        val cat = SearchCategories[index]
-                        savedSocialCategory = cat.socialKey
-                        if (cat.socialKey == null) viewModel.filter.value = cat.ytFilter
-                    },
-                )
+            below = if (searchActive) null else {
+                { SearchHeaderRows(viewModel, activeCategories, selectedIndex) { savedSocialCategory = it } }
             },
         ) {
-            SearchField(
-                value = query,
-                onValueChange = { query = it },
-                onSearch = submit,
-                placeholder = stringResource(R.string.search_placeholder_tracks_albums),
-                leading = {
-                    Icon(
-                        painter = painterResource(R.drawable.arrow_back),
-                        contentDescription = null,
-                        tint = SearchColors.Secondary,
-                        modifier = Modifier
-                            .size(20.dp)
-                            .clickable(
-                                interactionSource = remember { MutableInteractionSource() },
-                                indication = RemoteFocus,
-                            ) { navController.navigateUp() },
-                    )
-                },
-            )
+                SearchField(
+                    value = query,
+                    onValueChange = {
+                        query = it
+                        searchActive = true
+                    },
+                    onSearch = submit,
+                    focused = searchActive,
+                    onFocusChanged = { focused ->
+                        if (focused) searchActive = true
+                    },
+                    placeholder = if (activeServiceName != null) {
+                        stringResource(R.string.search_service_placeholder, activeServiceName)
+                    } else {
+                        stringResource(R.string.search_placeholder_tracks_albums)
+                    },
+                    leading = {
+                        Icon(
+                            painter = painterResource(R.drawable.arrow_back),
+                            contentDescription = null,
+                            tint = SearchColors.Secondary,
+                            modifier = Modifier
+                                .size(20.dp)
+                                .clickable(
+                                    interactionSource = remember { MutableInteractionSource() },
+                                    indication = RemoteFocus,
+                                ) {
+                                    if (searchActive) {
+                                        searchActive = false
+                                        focusManager.clearFocus()
+                                    } else {
+                                        navController.navigateUp()
+                                    }
+                                },
+                        )
+                    },
+                    trailing = if (query.text.isNotEmpty()) {
+                        {
+                            Icon(
+                                painter = painterResource(R.drawable.close),
+                                contentDescription = null,
+                                tint = SearchColors.Secondary,
+                                modifier = Modifier
+                                    .size(18.dp)
+                                    .clickable(
+                                        interactionSource = remember { MutableInteractionSource() },
+                                        indication = RemoteFocus,
+                                    ) {
+                                        query = TextFieldValue("")
+                                        searchActive = true
+                                    },
+                            )
+                        }
+                    } else null,
+                )
         }
     }
 }
 
 // youtube's own first pick, unless another result matches the typed words clearly better; taking the first song anywhere showed songs nobody searched for
-private fun pickTopResult(items: List<YTItem>, query: String): YTItem? {
+private fun pickTopResult(items: List<CatalogItem>, query: String): CatalogItem? {
     if (items.isEmpty()) return null
     val words = searchWords(query)
     if (words.isEmpty()) return items.first()
@@ -647,7 +924,7 @@ private fun pickTopResult(items: List<YTItem>, query: String): YTItem? {
         ?.let { return it }
 
     // the highest score wins, and on a tie the one youtube put first
-    var best: YTItem? = null
+    var best: CatalogItem? = null
     var bestScore = 0
     items.forEach { item ->
         val score = matchScore(item, words, typed)
@@ -660,7 +937,7 @@ private fun pickTopResult(items: List<YTItem>, query: String): YTItem? {
 }
 
 // how well an item's title and credits cover the typed words: all of them beats some, the exact title beats both, and a music video gives way to the song
-private fun matchScore(item: YTItem, words: List<String>, typed: String): Int {
+private fun matchScore(item: CatalogItem, words: List<String>, typed: String): Int {
     val title = searchWords(item.title)
     val credits = when (item) {
         is SongItem -> item.artists.flatMap { searchWords(it.name) }
@@ -688,7 +965,7 @@ private val WordBreaks = Regex("[^\\p{L}\\p{N}]+")
 
 @Composable
 private fun TopResultCard(
-    item: YTItem,
+    item: CatalogItem,
     isActive: Boolean,
     isPlaying: Boolean,
     onClick: () -> Unit,
@@ -817,11 +1094,11 @@ private fun TopResultCard(
 
 @Composable
 private fun ResultRowChunk(
-    items: List<YTItem>,
+    items: List<CatalogItem>,
     columns: Int,
     mediaMetadataId: String?,
-    onItemClick: (YTItem) -> Unit,
-    onItemLongClick: (YTItem) -> Unit,
+    onItemClick: (CatalogItem) -> Unit,
+    onItemLongClick: (CatalogItem) -> Unit,
 ) {
     if (columns > 1) {
         Row(
@@ -860,7 +1137,7 @@ private fun ResultRowChunk(
 // no play state here: rows only tint the active title, so a play or pause leaves every row alone
 @Composable
 private fun ResultRow(
-    item: YTItem,
+    item: CatalogItem,
     isActive: Boolean,
     onClick: () -> Unit,
     onLongClick: () -> Unit,
@@ -1057,6 +1334,350 @@ private fun SocialPersonRow(
             contentPadding = PaddingValues(horizontal = 14.dp, vertical = 4.dp),
         ) {
             Text(stringResource(labelRes), fontSize = 12.sp)
+        }
+    }
+}
+
+@Composable
+private fun ServiceTopResultCard(
+    title: String,
+    subtitle: String,
+    artworkUrl: String?,
+    circle: Boolean,
+    onClick: () -> Unit,
+    onSecondaryAction: () -> Unit,
+) {
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = SearchHorizontalPadding)
+            .clip(RoundedCornerShape(18.dp))
+            .background(Color.White.copy(alpha = 0.07f))
+            .clickable(
+                interactionSource = remember { MutableInteractionSource() },
+                indication = RemoteFocus,
+                onClick = onClick,
+            )
+            .padding(14.dp),
+    ) {
+        AsyncImage(
+            model = artworkUrl?.resize(240, 240),
+            contentDescription = null,
+            contentScale = ContentScale.Crop,
+            modifier = Modifier
+                .size(64.dp)
+                .clip(if (circle) CircleShape else RoundedCornerShape(12.dp))
+                .background(Color.White.copy(alpha = 0.08f)),
+        )
+        Spacer(modifier = Modifier.width(14.dp))
+        Column(modifier = Modifier.weight(1f)) {
+            Text(
+                text = title,
+                style = MaterialTheme.typography.titleMedium.copy(fontSize = 17.sp, fontWeight = FontWeight.Bold),
+                color = Color.White,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+            if (subtitle.isNotBlank()) {
+                Text(
+                    text = subtitle,
+                    style = MaterialTheme.typography.bodySmall.copy(fontSize = 13.sp),
+                    color = SearchColors.Secondary,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.padding(top = 2.dp),
+                )
+            }
+        }
+        Spacer(modifier = Modifier.width(8.dp))
+        Box(
+            contentAlignment = Alignment.Center,
+            modifier = Modifier
+                .size(38.dp)
+                .clip(CircleShape)
+                .background(Color.White.copy(alpha = 0.12f))
+                .clickable(
+                    interactionSource = remember { MutableInteractionSource() },
+                    indication = RemoteFocus,
+                    onClick = onSecondaryAction,
+                ),
+        ) {
+            Icon(
+                painter = painterResource(R.drawable.radio),
+                contentDescription = null,
+                tint = Color.White,
+                modifier = Modifier.size(18.dp),
+            )
+        }
+    }
+}
+
+@Composable
+private fun ServiceSearchTrackRow(
+    track: IntegrationTrack,
+    busy: Boolean,
+    onPlay: () -> Unit,
+    onRadio: () -> Unit,
+    onCopyLink: () -> Unit,
+) {
+    val subtitle = buildString {
+        append(track.artist)
+        track.durationMs?.takeIf { it > 0 }?.let { ms ->
+            if (isNotEmpty()) append(" · ")
+            append(formatDuration((ms / 1000L).toInt()))
+        }
+    }
+    Column {
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            modifier = Modifier
+                .fillMaxWidth()
+                .clickable(
+                    enabled = !busy,
+                    interactionSource = remember { MutableInteractionSource() },
+                    indication = ResultRowHighlight,
+                    onClick = onPlay,
+                )
+                .padding(horizontal = SearchHorizontalPadding, vertical = 8.dp),
+        ) {
+            AsyncImage(
+                model = track.artworkUrl?.resize(144, 144),
+                contentDescription = null,
+                contentScale = ContentScale.Crop,
+                modifier = Modifier
+                    .size(48.dp)
+                    .clip(RoundedCornerShape(8.dp))
+                    .background(Color.White.copy(alpha = 0.08f)),
+            )
+            Spacer(modifier = Modifier.width(12.dp))
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    text = track.title,
+                    style = MaterialTheme.typography.bodyMedium.copy(fontSize = 14.sp, fontWeight = FontWeight.Medium),
+                    color = if (busy) Color.White.copy(alpha = 0.55f) else Color.White,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+                if (subtitle.isNotBlank()) {
+                    Text(
+                        text = subtitle,
+                        style = MaterialTheme.typography.bodySmall.copy(fontSize = 12.sp),
+                        color = SearchColors.Secondary,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
+            }
+            if (track.id != null) {
+                Box(
+                    contentAlignment = Alignment.Center,
+                    modifier = Modifier
+                        .size(34.dp)
+                        .clip(CircleShape)
+                        .clickable(
+                            enabled = !busy,
+                            interactionSource = remember { MutableInteractionSource() },
+                            indication = RemoteFocus,
+                            onClick = onRadio,
+                        ),
+                ) {
+                    Icon(
+                        painter = painterResource(R.drawable.radio),
+                        contentDescription = null,
+                        tint = Color.White.copy(alpha = 0.72f),
+                        modifier = Modifier.size(18.dp),
+                    )
+                }
+            }
+            if (track.shareUrl != null) {
+                Box(
+                    contentAlignment = Alignment.Center,
+                    modifier = Modifier
+                        .size(34.dp)
+                        .clip(CircleShape)
+                        .clickable(
+                            interactionSource = remember { MutableInteractionSource() },
+                            indication = RemoteFocus,
+                            onClick = onCopyLink,
+                        ),
+                ) {
+                    Icon(
+                        painter = painterResource(R.drawable.link),
+                        contentDescription = null,
+                        tint = Color.White.copy(alpha = 0.72f),
+                        modifier = Modifier.size(18.dp),
+                    )
+                }
+            }
+        }
+        SearchRule(horizontalPadding = SearchHorizontalPadding)
+    }
+}
+
+@Composable
+private fun ServiceSearchMetaRow(
+    title: String,
+    subtitle: String,
+    artworkUrl: String?,
+    circle: Boolean,
+    shareUrl: String?,
+    onClick: () -> Unit,
+    onRadio: (() -> Unit)? = null,
+    onCopyLink: (String) -> Unit,
+) {
+    Column {
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            modifier = Modifier
+                .fillMaxWidth()
+                .clickable(
+                    interactionSource = remember { MutableInteractionSource() },
+                    indication = ResultRowHighlight,
+                    onClick = onClick,
+                )
+                .padding(horizontal = SearchHorizontalPadding, vertical = 8.dp),
+        ) {
+            AsyncImage(
+                model = artworkUrl?.resize(144, 144),
+                contentDescription = null,
+                contentScale = ContentScale.Crop,
+                modifier = Modifier
+                    .size(48.dp)
+                    .clip(if (circle) CircleShape else RoundedCornerShape(8.dp))
+                    .background(Color.White.copy(alpha = 0.08f)),
+            )
+            Spacer(modifier = Modifier.width(12.dp))
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    text = title,
+                    style = MaterialTheme.typography.bodyMedium.copy(fontSize = 14.sp, fontWeight = FontWeight.Medium),
+                    color = Color.White,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+                if (subtitle.isNotBlank()) {
+                    Text(
+                        text = subtitle,
+                        style = MaterialTheme.typography.bodySmall.copy(fontSize = 12.sp),
+                        color = SearchColors.Secondary,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
+            }
+            if (onRadio != null) {
+                Box(
+                    contentAlignment = Alignment.Center,
+                    modifier = Modifier
+                        .size(34.dp)
+                        .clip(CircleShape)
+                        .clickable(
+                            interactionSource = remember { MutableInteractionSource() },
+                            indication = RemoteFocus,
+                            onClick = onRadio,
+                        ),
+                ) {
+                    Icon(
+                        painter = painterResource(R.drawable.radio),
+                        contentDescription = null,
+                        tint = Color.White.copy(alpha = 0.72f),
+                        modifier = Modifier.size(18.dp),
+                    )
+                }
+            }
+            if (shareUrl != null) {
+                Box(
+                    contentAlignment = Alignment.Center,
+                    modifier = Modifier
+                        .size(34.dp)
+                        .clip(CircleShape)
+                        .clickable(
+                            interactionSource = remember { MutableInteractionSource() },
+                            indication = RemoteFocus,
+                            onClick = { onCopyLink(shareUrl) },
+                        ),
+                ) {
+                    Icon(
+                        painter = painterResource(R.drawable.link),
+                        contentDescription = null,
+                        tint = Color.White.copy(alpha = 0.72f),
+                        modifier = Modifier.size(18.dp),
+                    )
+                }
+            }
+        }
+        SearchRule(horizontalPadding = SearchHorizontalPadding)
+    }
+}
+
+// the sources in the app graph's search stack, when there's more than one, over the result kinds
+@Composable
+private fun SearchHeaderRows(
+    viewModel: OnlineSearchViewModel,
+    categories: List<SearchCategory>,
+    selectedIndex: Int,
+    onSocialCategory: (String?) -> Unit,
+) {
+    androidx.compose.foundation.layout.Column(verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(8.dp)) {
+        val sources = viewModel.sources
+        if (sources.size > 1) {
+            SearchCategoryRow(
+                categories = sources.map { it.second },
+                selectedIndex = sources.indexOfFirst { it.first == viewModel.selectedSource }.coerceAtLeast(0),
+                onSelect = { index -> viewModel.selectSource(sources[index].first) },
+            )
+        }
+        SearchCategoryRow(
+            categories = categories.map { stringResource(it.titleRes) },
+            selectedIndex = selectedIndex,
+            onSelect = { index ->
+                val category = categories[index]
+                onSocialCategory(category.socialKey)
+                if (category.socialKey == null) viewModel.filter.value = category.ytFilter
+            },
+        )
+    }
+}
+
+@Composable
+private fun SearchStatusMessage(
+    message: String,
+    actionLabel: String? = null,
+    onAction: (() -> Unit)? = null,
+) {
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(220.dp),
+        contentAlignment = Alignment.Center,
+    ) {
+        Column(
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.Center,
+            modifier = Modifier.padding(horizontal = 24.dp),
+        ) {
+            Text(
+                text = message,
+                style = MaterialTheme.typography.bodyLarge.copy(fontSize = 15.sp),
+                color = SearchColors.Secondary,
+            )
+            if (actionLabel != null && onAction != null) {
+                Spacer(modifier = Modifier.height(12.dp))
+                Text(
+                    text = actionLabel,
+                    style = MaterialTheme.typography.bodyMedium.copy(
+                        fontSize = 14.sp,
+                        fontWeight = FontWeight.SemiBold,
+                    ),
+                    color = SearchColors.Primary,
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(100.dp))
+                        .background(Color.White.copy(alpha = 0.10f))
+                        .clickable(onClick = onAction)
+                        .padding(horizontal = 18.dp, vertical = 8.dp),
+                )
+            }
         }
     }
 }

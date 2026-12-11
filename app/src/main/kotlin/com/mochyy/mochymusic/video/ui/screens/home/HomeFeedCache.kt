@@ -2,6 +2,7 @@
 package com.mochyy.mochymusic.video.ui.screens.home
 
 import com.mochyy.mochymusic.video.data.model.Video
+import com.mochyy.mochymusic.video.data.recommendation.featuresAnyChannel
 
 /**
  * Process-lifetime in-memory cache for the Home feed.
@@ -49,8 +50,8 @@ internal object HomeFeedCache {
         videoId: String? = null,
     ) {
         if (channelId != null) {
-            videos = videos.filter { it.channelId != channelId }
-            shorts = shorts.filter { it.channelId != channelId }
+            videos = videos.filterNot { it.featuresAnyChannel(setOf(channelId)) }
+            shorts = shorts.filterNot { it.featuresAnyChannel(setOf(channelId)) }
         }
         if (videoId != null) {
             videos = videos.filter { it.id != videoId }

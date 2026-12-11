@@ -30,6 +30,7 @@ import com.mochyy.mochymusic.video.ui.components.layout.flowBottomContentPadding
 import com.mochyy.mochymusic.video.ui.components.shared.FlowErrorState
 import com.mochyy.mochymusic.video.ui.components.shared.MediaRow
 import com.mochyy.mochymusic.video.ui.components.shared.MediaThumbnail
+import com.mochyy.mochymusic.video.ui.components.shared.card.rememberKnownCardTitle
 
 /**
  * Home's error state. With nothing cached and something downloaded, the downloads follow the
@@ -58,7 +59,7 @@ internal fun HomeErrorState(
         }
         items(downloads, key = { "download:${it.video.id}" }) { download ->
             MediaRow(
-                title = download.video.title,
+                title = rememberKnownCardTitle(download.video),
                 subtitle = download.video.channelName.ifBlank { null },
                 titleMaxLines = 2,
                 onClick = { onDownloadClick(download.video) },

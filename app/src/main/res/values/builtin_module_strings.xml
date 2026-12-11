@@ -13,4 +13,6 @@
     <string name="builtin_module_account_region">Your account\'s</string>
     <string name="builtin_module_account_region_description">Searches the catalog of your Apple account\'s country</string>
     <string name="builtin_module_region_description">Searches the %1$s catalog. Songs your account\'s country doesn\'t license may still be refused</string>
+
+    <string name="builtin_module_spotify_description">Connects your Spotify account for playlists, saved albums, listening history, link copy and Canvas</string>
 </resources>

@@ -9,6 +9,7 @@ import androidx.compose.ui.zIndex
 import androidx.media3.common.util.UnstableApi
 import com.mochyy.mochymusic.video.player.EnhancedPlayerManager
 import com.mochyy.mochymusic.video.ui.components.videoplayer.controls.LockModeTouchShield
+import com.mochyy.mochymusic.video.ui.opensInShortsPlayer
 import com.mochyy.mochymusic.video.ui.screens.player.EnhancedVideoPlayerScreen
 
 /** The scrollable page under the video, plus the shield that swallows taps while touch is locked. */
@@ -43,7 +44,7 @@ internal fun PlayerBodySlot(
             ambientGlowFrames = session.ambient.frames.takeIf { session.ambient.glow },
             ambientImmersive = session.ambient.immersive,
             onVideoClick = { clickedVideo ->
-                if (clickedVideo.isShort) {
+                if (opensInShortsPlayer(clickedVideo.isShort, session.prefs.disableShortsPlayer)) {
                     onClose()
                     EnhancedPlayerManager.getInstance().stop()
                     onNavigateToShorts(clickedVideo.id)

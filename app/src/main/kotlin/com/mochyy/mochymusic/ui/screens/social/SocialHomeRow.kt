@@ -79,7 +79,7 @@ import com.mochyy.mochymusic.social.SocialRequest
 import com.mochyy.mochymusic.social.SocialUser
 import com.mochyy.mochymusic.ui.screens.calls.CallRoutes
 import com.mochyy.mochymusic.utils.rememberPreference
-import com.music.innertube.models.WatchEndpoint
+import com.mochyy.mochymusic.module.catalog.WatchEndpoint
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.StateFlow

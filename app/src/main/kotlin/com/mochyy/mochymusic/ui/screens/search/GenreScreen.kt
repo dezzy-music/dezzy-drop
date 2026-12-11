@@ -27,8 +27,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -73,15 +71,18 @@ import com.mochyy.mochymusic.ui.component.ProgressiveGlassBackground
 import com.mochyy.mochymusic.ui.component.RemoteFocus
 import com.mochyy.mochymusic.ui.component.glassRoot
 import com.mochyy.mochymusic.ui.theme.AppThemeState
+import com.mochyy.mochymusic.ui.component.lookCover
+import com.mochyy.mochymusic.ui.theme.CircleShape
+import com.mochyy.mochymusic.ui.theme.RoundedCornerShape
 import com.mochyy.mochymusic.ui.utils.resize
 import com.mochyy.mochymusic.ui.utils.stableStatusBars
 import com.mochyy.mochymusic.viewmodels.CommunityPlaylistItem
 import com.mochyy.mochymusic.viewmodels.GenreViewModel
-import com.music.innertube.models.AlbumItem
-import com.music.innertube.models.ArtistItem
-import com.music.innertube.models.PlaylistItem
-import com.music.innertube.models.SongItem
-import com.music.innertube.models.YTItem
+import com.mochyy.mochymusic.module.catalog.AlbumItem
+import com.mochyy.mochymusic.module.catalog.ArtistItem
+import com.mochyy.mochymusic.module.catalog.PlaylistItem
+import com.mochyy.mochymusic.module.catalog.SongItem
+import com.mochyy.mochymusic.module.catalog.CatalogItem
 
 private val HeaderHeight = 300.dp
 private val ArtHeaderHeight = 380.dp
@@ -140,7 +141,7 @@ fun GenreScreen(
                 ?.items
                 ?.asSequence()
                 ?.flatMap { it.items.asSequence() }
-                ?.mapNotNull(YTItem::thumbnail)
+                ?.mapNotNull(CatalogItem::thumbnail)
                 ?.firstOrNull()
         }
 
@@ -352,6 +353,7 @@ private fun GenreHeader(
                 contentScale = ContentScale.Crop,
                 modifier =
                     Modifier
+                        .lookCover()
                         .fillMaxSize()
                         .graphicsLayer {
                             translationY = progressProvider() * parallaxPx
@@ -602,7 +604,7 @@ private fun GenreTopBar(
 
 @Composable
 private fun GenreItemCard(
-    item: YTItem,
+    item: CatalogItem,
     onClick: () -> Unit,
 ) {
     val subtitle =
@@ -704,7 +706,7 @@ private fun GenreCommunityCard(
                             model = song.thumbnail.resize(256, 256),
                             contentDescription = null,
                             contentScale = ContentScale.Crop,
-                            modifier = Modifier.size(82.dp).clip(RoundedCornerShape(12.dp)),
+                            modifier = Modifier.lookCover().size(82.dp).clip(RoundedCornerShape(12.dp)),
                         )
                     }
                 }
@@ -714,7 +716,7 @@ private fun GenreCommunityCard(
                             model = song.thumbnail.resize(256, 256),
                             contentDescription = null,
                             contentScale = ContentScale.Crop,
-                            modifier = Modifier.size(82.dp).clip(RoundedCornerShape(12.dp)),
+                            modifier = Modifier.lookCover().size(82.dp).clip(RoundedCornerShape(12.dp)),
                         )
                     }
                 }

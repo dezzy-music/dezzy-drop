@@ -3,6 +3,7 @@ package com.mochyy.mochymusic.video.data.paging
 
 import androidx.paging.PagingSource
 import androidx.paging.PagingState
+import com.mochyy.mochymusic.video.data.contentfilter.isMembersOnly
 import com.mochyy.mochymusic.video.data.local.WatchState
 import com.mochyy.mochymusic.video.data.model.DistinctKeyTracker
 import com.mochyy.mochymusic.video.innertube.YouTube
@@ -27,6 +28,7 @@ import kotlin.coroutines.CoroutineContext
  *
  * @param watchState the watched filter, applied here because YouTube has none: a page it thins out
  *   reads on, up to [MAX_REQUESTS_PER_LOAD] requests, rather than reaching the grid nearly empty.
+ * @param hideMembersOnly leaves out members-only videos, reading on the same way (#2575).
  *
  * The list ends when a page hands back the token it was loaded with, which Paging refuses as a key,
  * or after [MAX_EMPTY_LOADS] loads in a row that added nothing new.
@@ -49,6 +51,7 @@ class FeedTabPagingSource(
     private val loadContext: CoroutineContext = PerformanceDispatcher.networkIO,
     private val watchState: WatchState = WatchState.ANY,
     private val watchedVideos: WatchedVideoLookup = WatchedVideoLookup { emptySet() },
+    private val hideMembersOnly: Boolean = false,
 ) : PagingSource<String, FeedItem>() {
     private val seen = DistinctKeyTracker()
     private var emptyLoadsInARow = 0
@@ -73,9 +76,9 @@ class FeedTabPagingSource(
                 if ((params.key == null && requests == 0) || page.filters.isNotEmpty()) onPageLoaded(page)
                 requests++
 
-                results += seen.filter(page.items.watchFiltered()) { it.pagingKey() }
+                results += seen.filter(page.items.membersOnlyFiltered().watchFiltered()) { it.pagingKey() }
                 requested = page.continuation.takeUnless { it == requested }
-            } while (watchState != WatchState.ANY &&
+            } while ((watchState != WatchState.ANY || hideMembersOnly) &&
                 results.size < MIN_FILTERED_PAGE &&
                 requested != null &&
                 requests < MAX_REQUESTS_PER_LOAD
@@ -87,6 +90,8 @@ class FeedTabPagingSource(
                 nextKey = requested.takeUnless { emptyLoadsInARow >= MAX_EMPTY_LOADS },
             )
         }
+
+    private fun List<FeedItem>.membersOnlyFiltered(): List<FeedItem> = if (hideMembersOnly) filterNot(FeedItem::isMembersOnly) else this
 
     private suspend fun List<FeedItem>.watchFiltered(): List<FeedItem> {
         if (watchState == WatchState.ANY) return this

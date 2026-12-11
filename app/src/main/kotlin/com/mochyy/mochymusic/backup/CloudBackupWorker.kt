@@ -89,7 +89,9 @@ class CloudBackupWorker(context: Context, params: WorkerParameters) : CoroutineW
         if (prefs[CloudBackupDownloadsKey] == true) {
             runCatching { setForeground(buildForeground(applicationContext.getString(R.string.backup_downloads_notif_upload), null, 0, 0)) }
         }
-        return when (manager.backUpOnSchedule { step -> updateProgressNotification(step) }) {
+        val outcome = manager.backUpOnSchedule { step -> updateProgressNotification(step) }
+        runCatching { EntryPointAccessors.fromApplication(applicationContext, CloudBackupEntryPoint::class.java).phoneLinkHost().catchUpFromCloud() }
+        return when (outcome) {
             BackupOutcome.Retry -> if (runAttemptCount < MaxRetries) Result.retry() else Result.success()
             // signed out or nothing to do: the next run comes around on its own, after the user signs in again
             BackupOutcome.Done, BackupOutcome.Skipped, BackupOutcome.Stopped -> Result.success()

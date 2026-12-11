@@ -20,6 +20,7 @@ import android.content.Context
 import android.content.res.Configuration
 import android.util.Log
 import com.mochyy.mochymusic.video.data.contentfilter.aislist.AiListMatcher
+import com.mochyy.mochymusic.video.data.contentfilter.isMembersOnly
 import com.mochyy.mochymusic.video.data.local.PlayerPreferences
 import com.mochyy.mochymusic.video.data.model.Video
 import com.mochyy.mochymusic.video.utils.traced
@@ -474,6 +475,10 @@ class FlowNeuroEngine internal constructor(
     /** The AI channel list's current matcher, set once at app start (see FlowApplication). */
     @Volatile
     var aiListMatcher: () -> AiListMatcher = { AiListMatcher.NONE }
+
+    /** The "Hide members-only videos" switch, set once at app start like [aiListMatcher]. */
+    @Volatile
+    var hidesMembersOnly: () -> Boolean = { false }
 
     @Volatile
     private var isInitialized = false
@@ -1928,6 +1933,7 @@ class FlowNeuroEngine internal constructor(
                     NeuroScoring.isBlockedByText(title, channelName, matchers, tokenizer::keyOf)
             },
             ai = aiListMatcher(),
+            hideMembersOnly = hidesMembersOnly(),
         )
     }
 
@@ -2153,13 +2159,13 @@ class FlowNeuroEngine internal constructor(
 
             // Pre-filter blocked content
             val aiList = aiListMatcher()
+            val hideMembersOnly = hidesMembersOnly()
             val filtered =
                 candidates.filter { video ->
                     if (video.id in activeSuppressedVideos) return@filter false
+                    if (hideMembersOnly && video.isMembersOnly) return@filter false
                     if (video.channelId in activeSuppressedChannels) return@filter false
-                    if (brain.blockedChannels.contains(video.channelId)) {
-                        return@filter false
-                    }
+                    if (video.featuresAnyChannel(brain.blockedChannels)) return@filter false
                     if (aiList.blocks(video)) return@filter false
                     !NeuroScoring.isBlockedByText(
                         video.title,

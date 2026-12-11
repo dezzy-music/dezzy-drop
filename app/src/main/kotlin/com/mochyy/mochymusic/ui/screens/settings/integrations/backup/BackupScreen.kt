@@ -9,7 +9,6 @@ import android.widget.Toast
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -32,6 +31,7 @@ import com.mochyy.mochymusic.backup.CloudAccount
 import com.mochyy.mochymusic.backup.CloudBackupStep
 import com.mochyy.mochymusic.backup.CloudKind
 import com.mochyy.mochymusic.backup.CloudLogin
+import com.mochyy.mochymusic.backup.GoogleDriveSignIn
 import com.mochyy.mochymusic.ui.component.LocalZoomOutOverlayState
 import com.mochyy.mochymusic.ui.component.PopupSheetHandle
 import com.mochyy.mochymusic.ui.component.SettingsGroup
@@ -43,6 +43,7 @@ import com.mochyy.mochymusic.ui.screens.settings.storage.StorageDanger
 import com.mochyy.mochymusic.ui.screens.settings.storage.StorageMuted
 import com.mochyy.mochymusic.ui.screens.settings.storage.formatSize
 import com.mochyy.mochymusic.ui.screens.settings.storage.storageText
+import com.mochyy.mochymusic.ui.theme.CircleShape
 import com.mochyy.mochymusic.viewmodels.CloudBackupViewModel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -70,6 +71,13 @@ fun BackupScreen(
     LaunchedEffect(Unit) {
         viewModel.refreshDownloadSizes()
     }
+    val driveAvailable = GoogleDriveSignIn.available(context)
+    val signInToDrive = rememberGoogleDriveLogin(
+        onAuthorized = viewModel::connectGoogleDrive,
+        onProblem = { problem ->
+            Toast.makeText(context, viewModel.messageOf(problem), Toast.LENGTH_LONG).show()
+        },
+    )
 
     LaunchedEffect(login) {
         (login as? CloudLogin.Failed)?.let {
@@ -113,6 +121,10 @@ fun BackupScreen(
     }
 
     fun signIn(kind: CloudKind) {
+        if (kind == CloudKind.GoogleDrive) {
+            signInToDrive()
+            return
+        }
         if (kind == CloudKind.WebDav) {
             openWebDav()
             return
@@ -142,7 +154,10 @@ fun BackupScreen(
         CloudGroup(
             account = account,
             login = login,
-            isConfigured = viewModel::isConfigured,
+            showDrive = driveAvailable || account?.kind == CloudKind.GoogleDrive,
+            isConfigured = { kind ->
+                if (kind == CloudKind.GoogleDrive) driveAvailable else viewModel.isConfigured(kind)
+            },
             onSignIn = ::signIn,
             onDisconnect = viewModel::disconnect,
         )
@@ -177,11 +192,13 @@ fun BackupScreen(
 private fun CloudGroup(
     account: CloudAccount?,
     login: CloudLogin,
+    showDrive: Boolean,
     isConfigured: (CloudKind) -> Boolean,
     onSignIn: (CloudKind) -> Unit,
     onDisconnect: () -> Unit,
 ) {
-    val clouds = ShownClouds.map { kind ->
+    val providers = if (showDrive) ShownClouds + CloudKind.GoogleDrive else ShownClouds
+    val clouds = providers.map { kind ->
         val connected = account?.kind == kind
         val configured = isConfigured(kind)
         SettingsItem(
@@ -194,13 +211,7 @@ private fun CloudGroup(
                 connected && kind == CloudKind.WebDav -> stringResource(R.string.backup_webdav_connected, account?.name.orEmpty())
                 connected -> stringResource(R.string.backup_signed_in_as, account?.name.orEmpty())
                 !configured -> stringResource(R.string.backup_not_set_up)
-                else -> stringResource(
-                    when (kind) {
-                        CloudKind.Dropbox -> R.string.backup_dropbox_desc
-                        CloudKind.OneDrive -> R.string.backup_onedrive_desc
-                        CloudKind.WebDav -> R.string.backup_webdav_desc
-                    },
-                )
+                else -> null
             },
             icon = painterResource(if (kind == CloudKind.WebDav) R.drawable.storage else R.drawable.cloud),
             iconShape = CircleShape,
@@ -217,7 +228,6 @@ private fun CloudGroup(
     val disconnect = account?.let {
         SettingsItem(
             title = { Text(stringResource(R.string.backup_disconnect)) },
-            descriptionText = stringResource(R.string.backup_disconnect_desc, it.kind.label),
             icon = painterResource(R.drawable.logout),
             iconShape = CircleShape,
             onClick = onDisconnect,
@@ -272,7 +282,6 @@ private fun BackupsGroup(
             SettingsItem(
                 title = { Text(stringResource(R.string.backup_restore_title)) },
                 highlightKey = "Restore a backup",
-                descriptionText = stringResource(R.string.backup_restore_desc),
                 icon = painterResource(R.drawable.restore),
                 iconShape = CircleShape,
                 enabled = account != null && resting,

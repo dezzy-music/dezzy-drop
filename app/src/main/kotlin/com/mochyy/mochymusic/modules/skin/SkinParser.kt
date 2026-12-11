@@ -40,9 +40,13 @@ internal object SkinParser {
         sheet: JsonElement? = null,
         menu: JsonElement? = null,
         sheets: JsonElement? = null,
+        theme: JsonElement? = null,
+        lockScreen: JsonElement? = null,
+        lockScreens: JsonElement? = null,
     ): ModuleSkin? {
         val fromZip = files != null
         val parsedPlayers = SkinPlayerParser.players(player, players, moduleName, fromZip = fromZip)
+        val parsedLockScreens = SkinPlayerParser.lockScreens(lockScreen, lockScreens, moduleName, fromZip = fromZip)
         // a font has to be a file on the phone, so only a zip can bring one
         val parsedFont = (font as? JsonObject)?.let(::font)?.takeIf { fromZip }
         val parsedPages = (pages as? JsonArray).orEmpty().mapNotNull { (it as? JsonObject)?.let { o -> page(o, fromZip = fromZip) } }.distinctBy { it.id }.take(MaxPages)
@@ -60,14 +64,17 @@ internal object SkinParser {
             .mapNotNull { (id, o) -> id.trim().lowercase().takeIf { PageId.matches(it) }?.let { key -> (o as? JsonObject)?.let { SkinPlayerParser.sheet(key, it, moduleName, fromZip) } } }
             .distinctBy { it.id }
             .take(MaxSheets)
-        if (parsedPlayers.isEmpty() && parsedFont == null && parsedPages.isEmpty() && parsedActions.isEmpty() &&
+        val parsedTheme = SkinThemeParser.theme(theme, fromZip)
+        if (parsedPlayers.isEmpty() && parsedLockScreens.isEmpty() && parsedFont == null && parsedPages.isEmpty() && parsedActions.isEmpty() &&
             parsedGlass == null && parsedBar == null && parsedMini == null &&
-            parsedFloating == null && parsedSheet == null && parsedAppBg == null && parsedMenuStyle == null && parsedSheets.isEmpty()
+            parsedFloating == null && parsedSheet == null && parsedAppBg == null && parsedMenuStyle == null && parsedSheets.isEmpty() &&
+            parsedTheme == null
         ) return null
         return ModuleSkin(
             moduleId = moduleId,
             moduleName = moduleName,
             players = parsedPlayers,
+            lockScreens = parsedLockScreens,
             font = parsedFont,
             pages = parsedPages,
             files = files,
@@ -82,6 +89,7 @@ internal object SkinParser {
             appBackground = parsedAppBg,
             menuStyle = parsedMenuStyle,
             sheets = parsedSheets,
+            theme = parsedTheme,
         )
     }
 

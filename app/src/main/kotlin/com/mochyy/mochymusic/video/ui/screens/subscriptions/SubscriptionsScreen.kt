@@ -133,6 +133,7 @@ fun SubscriptionsScreen(
         feedGridState = feedGridState,
         videos = videos,
         isManagingSubs = isManagingSubs,
+        refreshWhenOpened = uiState.refreshWhenOpened,
     )
 
     Scaffold(
@@ -296,7 +297,7 @@ fun SubscriptionsScreen(
                                 topChannels = topChannels,
                                 gridState = feedGridState,
                                 columnPreference = columnPreference,
-                                onRefresh = viewModel::refreshFeed,
+                                onRefresh = viewModel::pullToRefresh,
                                 onVideoClick = onVideoClick,
                                 onShortClick = onShortClick,
                                 onChannelClick = onChannelClick,
@@ -310,6 +311,7 @@ fun SubscriptionsScreen(
                                 pinnedCount = channels.pinnedCount,
                                 onTogglePin = { viewModel.togglePin(it.id) },
                                 topPadding = topPadding,
+                                onShowNewVideos = viewModel::showNewVideos,
                             )
                         }
                     }

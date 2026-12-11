@@ -1,0 +1,107 @@
+// Adapted from Flow by A-EDev (https://github.com/Flow-Tube/Flow). SPDX-License-Identifier: GPL-3.0-only
+package com.mochyy.mochymusic.video.ui.screens.playlists
+
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
+import com.mochyy.mochymusic.R
+import com.mochyy.mochymusic.video.data.local.VideoQuality
+import com.mochyy.mochymusic.video.data.video.DownloadBatchQuality
+import com.mochyy.mochymusic.video.player.stream.VideoCodecUtils
+import com.mochyy.mochymusic.video.ui.components.shared.DownloadChoiceTile
+import com.mochyy.mochymusic.video.ui.components.shared.DownloadSheetButton
+import com.mochyy.mochymusic.video.ui.components.shared.DownloadSheetFrame
+import com.mochyy.mochymusic.video.ui.components.shared.DownloadSheetPadding
+import com.mochyy.mochymusic.video.ui.components.shared.DownloadTileGrid
+import com.mochyy.mochymusic.video.ui.components.shared.FlowSectionHeader
+import com.mochyy.mochymusic.video.ui.components.shared.resolutionBadge
+
+private val VideoChoices =
+    listOf(
+        DownloadBatchQuality.SAME_AS_DOWNLOADS,
+        DownloadBatchQuality.BEST,
+        DownloadBatchQuality.Q_1080P,
+        DownloadBatchQuality.Q_720P,
+        DownloadBatchQuality.Q_480P,
+    )
+private val AudioChoices = listOf(DownloadBatchQuality.AUDIO_ONLY)
+private const val COLUMNS = 3
+
+/** Asks what the picked videos of a playlist download as: a video quality, or audio only. */
+@Composable
+internal fun PlaylistDownloadSheet(
+    choice: PlaylistDownloadChoice,
+    onDownload: (DownloadBatchQuality) -> Unit,
+    onDismiss: () -> Unit,
+) {
+    var selected by remember(choice) {
+        mutableStateOf(choice.initial.takeIf { it in VideoChoices || it in AudioChoices } ?: DownloadBatchQuality.SAME_AS_DOWNLOADS)
+    }
+    val yourQuality =
+        if (choice.yourQuality == VideoQuality.AUTO) stringResource(R.string.vid_quality_auto) else choice.yourQuality.label
+
+    DownloadSheetFrame(
+        title = pluralStringResource(R.plurals.vid_playlist_download_sheet_title, choice.count, choice.count),
+        slot = null,
+        onDismiss = onDismiss,
+        footer = { sheet ->
+            DownloadSheetButton(
+                label = stringResource(R.string.vid_download),
+                enabled = true,
+                onClick = { sheet.hideThen { onDownload(selected) } },
+            )
+        },
+    ) {
+        FlowSectionHeader(text = stringResource(R.string.vid_video))
+        DownloadTileGrid(items = VideoChoices, columns = COLUMNS) { quality, modifier ->
+            DownloadChoiceTile(
+                title = videoChoiceTitle(quality),
+                detail = yourQuality.takeIf { quality == DownloadBatchQuality.SAME_AS_DOWNLOADS },
+                badge = quality.targetHeight?.let(::resolutionBadge)?.let { stringResource(it) },
+                checked = quality == selected,
+                onClick = { selected = quality },
+                modifier = modifier,
+            )
+        }
+        FlowSectionHeader(text = stringResource(R.string.vid_download_audio))
+        DownloadTileGrid(items = AudioChoices, columns = COLUMNS) { quality, modifier ->
+            DownloadChoiceTile(
+                title = stringResource(R.string.vid_ui_audio_only),
+                detail = null,
+                badge = null,
+                checked = quality == selected,
+                onClick = { selected = quality },
+                modifier = modifier,
+            )
+        }
+        if (choice.alreadyDownloaded > 0) {
+            Text(
+                text =
+                    pluralStringResource(
+                        R.plurals.vid_playlist_download_already_downloaded,
+                        choice.alreadyDownloaded,
+                        choice.alreadyDownloaded,
+                    ),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(start = DownloadSheetPadding, end = DownloadSheetPadding, top = DownloadSheetPadding),
+            )
+        }
+    }
+}
+
+@Composable
+private fun videoChoiceTitle(quality: DownloadBatchQuality): String =
+    when (val height = quality.targetHeight) {
+        null -> stringResource(R.string.vid_download_batch_your_quality)
+        0 -> stringResource(R.string.vid_download_quality_best)
+        else -> VideoCodecUtils.qualityLabelWithFrameRate(height, 0)
+    }

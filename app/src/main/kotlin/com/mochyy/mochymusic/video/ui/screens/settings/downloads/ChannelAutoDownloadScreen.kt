@@ -95,7 +95,7 @@ internal fun ChannelAutoDownloadScreen(
                 onClick = { picker = ChannelAutoDownloadPicker.QUALITY },
                 enabled = enabled,
                 icon = Icons.Outlined.HighQuality,
-            ) { stringResource(channelAutoDownloadQualityLabel(quality)) }
+            ) { stringResource(downloadBatchQualityLabel(quality)) }
             switch(
                 ChannelAutoDownloadIndex.shorts,
                 viewModel.shorts,

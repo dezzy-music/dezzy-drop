@@ -58,6 +58,7 @@ internal fun SettingsListScope.sponsorBlockSection(
 ) {
     group(key = "integrations.sponsorblock.group", header = R.string.vid_player_settings_sponsorblock) {
         switch(IntegrationsIndex.sponsorBlock, viewModel.sponsorBlock, viewModel::setSponsorBlock, iconRes = R.drawable.vid_ic_block)
+        switch(IntegrationsIndex.startOff, viewModel.startOff, viewModel::setStartOff, enabled = enabled)
         switch(IntegrationsIndex.skipNotice, viewModel.skipNotice, viewModel::setSkipNotice, enabled = enabled)
         choice(IntegrationsIndex.skipButtonStyle, onClick = onPickSkipButtonStyle, enabled = enabled) {
             stringResource(skipButtonStyleLabel(skipButtonStyle))

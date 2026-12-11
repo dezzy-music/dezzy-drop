@@ -17,6 +17,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.mochyy.mochymusic.R
 import com.mochyy.mochymusic.video.data.model.PlaylistInfo
 import com.mochyy.mochymusic.video.ui.components.shared.CollectionEditDialog
@@ -48,6 +49,9 @@ internal fun PlaylistDetailDialogs(
     onDeleted: () -> Unit,
     onRemovedSelected: () -> Unit,
 ) {
+    val downloadChoice by viewModel.downloadChoice.collectAsStateWithLifecycle()
+    downloadChoice?.let { PlaylistDownloadSheet(it, onDownload = viewModel::confirmDownload, onDismiss = viewModel::dismissDownloadChoice) }
+
     when (dialog) {
         null -> {
             Unit

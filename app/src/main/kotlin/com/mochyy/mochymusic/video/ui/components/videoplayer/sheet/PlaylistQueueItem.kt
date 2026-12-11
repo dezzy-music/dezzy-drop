@@ -47,6 +47,7 @@ import com.mochyy.mochymusic.video.ui.components.shared.LocalDpadNavigation
 import com.mochyy.mochymusic.video.ui.components.shared.MediaThumbnail
 import com.mochyy.mochymusic.video.ui.components.shared.ReorderHandle
 import com.mochyy.mochymusic.video.ui.components.shared.card.LocalVideoCardPreferences
+import com.mochyy.mochymusic.video.ui.components.shared.card.rememberCardTitle
 import com.mochyy.mochymusic.video.ui.components.shared.onMenuKey
 import com.mochyy.mochymusic.video.ui.components.shared.quickactions.VideoQuickActionsBottomSheet
 
@@ -177,7 +178,7 @@ private fun QueueRowContent(
                 verticalArrangement = Arrangement.spacedBy(2.dp),
             ) {
                 Text(
-                    text = video.title,
+                    text = rememberCardTitle(video),
                     style = MaterialTheme.typography.bodyLarge,
                     fontWeight = if (isPlaying) FontWeight.SemiBold else FontWeight.Medium,
                     color =

@@ -1,0 +1,138 @@
+// Adapted from Flow by A-EDev (https://github.com/Flow-Tube/Flow). SPDX-License-Identifier: GPL-3.0-only
+package com.mochyy.mochymusic.video.ui.screens.subscriptions
+
+import com.mochyy.mochymusic.video.data.model.Channel
+import com.mochyy.mochymusic.video.data.model.Video
+import com.mochyy.mochymusic.video.data.recommendation.FeedExclusions
+import com.mochyy.mochymusic.video.data.subscriptions.LookedUpRows
+import com.mochyy.mochymusic.video.data.subscriptions.channelsWithNewUploads
+import com.mochyy.mochymusic.video.data.subscriptions.withHighQualityThumbnails
+import com.mochyy.mochymusic.video.data.subscriptions.withPlayerMetadata
+import com.mochyy.mochymusic.video.utils.PerformanceDispatcher
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.channels.Channel.Factory.CONFLATED
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.channels.Channel as RenderRequests
+
+/**
+ * Turns the stored or refreshing feed into the screen's sections. Renders run one at a time from the newest inputs,
+ * so an older list can never land after a newer one, and lengths the player lookups found are kept on every list a
+ * refresh hands over, including rows it has not stored yet (#2573).
+ */
+internal class SubscriptionFeedPresenter(
+    scope: CoroutineScope,
+    private val uiState: MutableStateFlow<SubscriptionsUiState>,
+    private val exclusions: suspend () -> FeedExclusions,
+) {
+    @Volatile var latestFeedVideos: List<Video> = emptyList()
+        private set
+
+    @Volatile var watchedVideoIds: Set<String> = emptySet()
+
+    @Volatile var watchedShortIds: Set<String> = emptySet()
+
+    @Volatile var unplayableVideoIds: Set<String> = emptySet()
+
+    @Volatile var excludedShortsChannelIds: Set<String> = emptySet()
+
+    @Volatile var startedVideoIds: Set<String> = emptySet()
+
+    @Volatile var channelSeenAt: Map<String, Long> = emptyMap()
+
+    @Volatile var newVideosSince = 0L
+
+    @Volatile private var channels: List<Channel>? = null
+
+    @Volatile private var held: List<Video>? = null
+
+    private val lookedUp = LookedUpRows()
+    private val requests = RenderRequests<Unit>(CONFLATED)
+
+    init {
+        scope.launch(PerformanceDispatcher.diskIO) {
+            for (request in requests) render()
+        }
+    }
+
+    /** With [holdNew], uploads the screen does not have yet wait for [showHeld] (#2574). */
+    @Synchronized
+    fun show(
+        videos: List<Video>,
+        holdNew: Boolean = false,
+    ) {
+        val filled = lookedUp.fillMissing(videos)
+        if (holdNew) {
+            val arrivals = holdNewArrivals(latestFeedVideos, filled)
+            latestFeedVideos = arrivals.shown
+            held = arrivals.held
+        } else {
+            latestFeedVideos = filled
+            held = null
+        }
+        requests.trySend(Unit)
+    }
+
+    /** Shows the held uploads; false when nothing was held. */
+    @Synchronized
+    fun showHeld(): Boolean {
+        val videos = held ?: return false
+        held = null
+        latestFeedVideos = videos
+        requests.trySend(Unit)
+        return true
+    }
+
+    fun showChannels(channels: List<Channel>) {
+        this.channels = channels
+        requests.trySend(Unit)
+    }
+
+    fun refresh() {
+        if (latestFeedVideos.isNotEmpty()) requests.trySend(Unit)
+    }
+
+    @Synchronized
+    fun applyLookups(enrichedById: Map<String, Video>) {
+        lookedUp.remember(enrichedById.values)
+        latestFeedVideos = latestFeedVideos.map { video -> enrichedById[video.id]?.let(video::withPlayerMetadata) ?: video }
+        held = held?.map { video -> enrichedById[video.id]?.let(video::withPlayerMetadata) ?: video }
+        requests.trySend(Unit)
+    }
+
+    private suspend fun render() {
+        val videos = latestFeedVideos
+        val state = uiState.value
+        val filters =
+            SubscriptionFeedFilters(
+                showVideos = state.showSubscriptionVideos,
+                showShorts = state.showSubscriptionShorts,
+                showLive = state.showSubscriptionLive,
+                showUpcoming = state.showSubscriptionUpcoming,
+                watchedVideoIds = watchedVideoIds,
+                watchedShortIds = watchedShortIds,
+                unplayableVideoIds = unplayableVideoIds,
+                allowedChannelIds = state.selectedGroupScope(),
+                excludedShortsChannelIds = excludedShortsChannelIds,
+                exclusions = exclusions(),
+            )
+        val sections =
+            subscriptionFeedSections(
+                videos = videos.withHighQualityThumbnails().withSubscriptionAvatars(channels ?: uiState.value.subscribedChannels),
+                filters = filters,
+                now = System.currentTimeMillis(),
+            )
+        val newUploads = channelsWithNewUploads(videos.filter(filters::admits), channelSeenAt, newVideosSince, startedVideoIds)
+        val shownIds = videos.mapTo(HashSet(videos.size)) { it.id }
+        val hasHeld = held?.any { it.id !in shownIds && filters.admits(it) } == true
+        uiState.update {
+            it.copy(
+                recentVideos = sections.recentVideos,
+                shorts = sections.shorts,
+                newUploadChannelIds = newUploads,
+                hasHeldVideos = hasHeld,
+            )
+        }
+    }
+}

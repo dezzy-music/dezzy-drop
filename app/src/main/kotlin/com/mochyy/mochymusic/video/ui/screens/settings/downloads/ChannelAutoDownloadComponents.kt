@@ -14,7 +14,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.mochyy.mochymusic.R
 import com.mochyy.mochymusic.video.data.local.ChannelSubscription
-import com.mochyy.mochymusic.video.data.video.ChannelAutoDownloadQuality
+import com.mochyy.mochymusic.video.data.video.DownloadBatchQuality
 import com.mochyy.mochymusic.video.ui.components.shared.ChannelAvatarImage
 import com.mochyy.mochymusic.video.ui.components.shared.FlowChoice
 import com.mochyy.mochymusic.video.ui.components.shared.FlowChoiceDialog
@@ -23,27 +23,27 @@ import com.mochyy.mochymusic.video.ui.components.shared.FlowSwitchRow
 private val AvatarSize = 40.dp
 
 @StringRes
-internal fun channelAutoDownloadQualityLabel(quality: ChannelAutoDownloadQuality): Int =
+internal fun downloadBatchQualityLabel(quality: DownloadBatchQuality): Int =
     when (quality) {
-        ChannelAutoDownloadQuality.SAME_AS_DOWNLOADS -> R.string.vid_channel_auto_download_quality_same
-        ChannelAutoDownloadQuality.BEST -> R.string.vid_download_quality_best
-        ChannelAutoDownloadQuality.Q_2160P -> R.string.vid_quality_2160p_4k
-        ChannelAutoDownloadQuality.Q_1440P -> R.string.vid_quality_1440p_qhd
-        ChannelAutoDownloadQuality.Q_1080P -> R.string.vid_quality_1080p_full_hd
-        ChannelAutoDownloadQuality.Q_720P -> R.string.vid_quality_720p_hd
-        ChannelAutoDownloadQuality.Q_480P -> R.string.vid_quality_480p
-        ChannelAutoDownloadQuality.AUDIO_ONLY -> R.string.vid_ui_audio_only
+        DownloadBatchQuality.SAME_AS_DOWNLOADS -> R.string.vid_channel_auto_download_quality_same
+        DownloadBatchQuality.BEST -> R.string.vid_download_quality_best
+        DownloadBatchQuality.Q_2160P -> R.string.vid_quality_2160p_4k
+        DownloadBatchQuality.Q_1440P -> R.string.vid_quality_1440p_qhd
+        DownloadBatchQuality.Q_1080P -> R.string.vid_quality_1080p_full_hd
+        DownloadBatchQuality.Q_720P -> R.string.vid_quality_720p_hd
+        DownloadBatchQuality.Q_480P -> R.string.vid_quality_480p
+        DownloadBatchQuality.AUDIO_ONLY -> R.string.vid_ui_audio_only
     }
 
 @Composable
 internal fun ChannelAutoDownloadQualityDialog(
-    selected: ChannelAutoDownloadQuality,
-    onSelect: (ChannelAutoDownloadQuality) -> Unit,
+    selected: DownloadBatchQuality,
+    onSelect: (DownloadBatchQuality) -> Unit,
     onDismiss: () -> Unit,
 ) {
     FlowChoiceDialog(
         title = stringResource(R.string.vid_channel_auto_download_quality),
-        options = ChannelAutoDownloadQuality.entries.map { FlowChoice(it, stringResource(channelAutoDownloadQualityLabel(it))) },
+        options = DownloadBatchQuality.entries.map { FlowChoice(it, stringResource(downloadBatchQualityLabel(it))) },
         selected = selected,
         onSelect = onSelect,
         onDismiss = onDismiss,

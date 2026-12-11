@@ -56,7 +56,6 @@ import androidx.media3.common.Player
 import com.mochyy.mochymusic.LocalPlayerConnection
 import com.mochyy.mochymusic.R
 import com.mochyy.mochymusic.constants.FlagshipTransportLayout
-import com.mochyy.mochymusic.extensions.toggleRepeatMode
 import com.mochyy.mochymusic.ui.component.tapOrHold
 import com.mochyy.mochymusic.ui.player.HoldFastFactor
 import com.mochyy.mochymusic.ui.player.HoldSlowFactor
@@ -213,7 +212,7 @@ fun FlagshipTransportRow(
                         RepeatButton(
                             repeatMode = transportState.repeatMode,
                             iconSize = DpSize(unit * RepeatIconWidth, unit * RepeatIconHeight),
-                            onClick = playerConnection.player::toggleRepeatMode,
+                            onClick = playerConnection::toggleRepeat,
                             description = stringResource(R.string.flagship_repeat),
                             touch = fiveOuterTouch,
                         )
@@ -347,11 +346,12 @@ private fun SkipButton(
             kotlinx.coroutines.delay(holdPulseMs)
         }
     }
-    val badge by animateFloatAsState(
+    val badgeState = animateFloatAsState(
         targetValue = if (holding) 1f else 0f,
         animationSpec = spring(dampingRatio = 0.6f, stiffness = 520f),
         label = "flagshipHoldBadge",
     )
+    val showBadge by remember { androidx.compose.runtime.derivedStateOf { badgeState.value > 0.01f } }
     Box(
         contentAlignment = Alignment.Center,
         modifier = Modifier
@@ -388,7 +388,7 @@ private fun SkipButton(
                 .fillMaxSize()
                 .drawBehind { drawSkipGlyph(shapes, cycle.phase(), unit.toPx(), Color.White, backwards) },
         )
-        if (badge > 0.01f) {
+        if (showBadge) {
             Text(
                 text = holdLabel,
                 color = Color.Black,
@@ -397,11 +397,12 @@ private fun SkipButton(
                 modifier = Modifier
                     .align(Alignment.TopCenter)
                     .graphicsLayer {
-                        alpha = badge.coerceIn(0f, 1f)
-                        val s = 0.6f + 0.4f * badge
+                        val b = badgeState.value
+                        alpha = b.coerceIn(0f, 1f)
+                        val s = 0.6f + 0.4f * b
                         scaleX = s
                         scaleY = s
-                        translationY = -(4.dp.toPx() + 12.dp.toPx() * badge)
+                        translationY = -(4.dp.toPx() + 12.dp.toPx() * b)
                     }
                     .clip(RoundedCornerShape(50))
                     .background(Color.White.copy(alpha = 0.92f))
@@ -514,11 +515,12 @@ private fun RepeatButton(
         animationSpec = tween(durationMillis = 200, easing = FastOutSlowInEasing),
         label = "flagshipRepeatLit",
     )
-    val one by animateFloatAsState(
+    val oneState = animateFloatAsState(
         targetValue = if (repeatMode == Player.REPEAT_MODE_ONE) 1f else 0f,
         animationSpec = spring(dampingRatio = 0.6f, stiffness = 520f),
         label = "flagshipRepeatOne",
     )
+    val showOne by remember { androidx.compose.runtime.derivedStateOf { oneState.value > 0.01f } }
     Box(
         contentAlignment = Alignment.Center,
         modifier = Modifier
@@ -542,7 +544,7 @@ private fun RepeatButton(
     ) {
         Box(contentAlignment = Alignment.Center) {
             RepeatIcon(iconSize, spin = { spin.value * 28f })
-            if (one > 0.01f) {
+            if (showOne) {
                 Box(
                     contentAlignment = Alignment.Center,
                     modifier = Modifier
@@ -550,7 +552,7 @@ private fun RepeatButton(
                         .offset(x = 4.dp, y = 4.dp)
                         .size(13.dp)
                         .graphicsLayer {
-                            val s = one.coerceIn(0f, 1.2f)
+                            val s = oneState.value.coerceIn(0f, 1.2f)
                             alpha = s.coerceIn(0f, 1f)
                             scaleX = s
                             scaleY = s

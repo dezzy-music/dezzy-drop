@@ -68,14 +68,6 @@ object DlnaCastManager {
 
     private val proxy = StreamProxyServer.getInstance()
 
-    private val _castPosition = MutableStateFlow(0L)
-    val castPosition: StateFlow<Long> = _castPosition.asStateFlow()
-
-    private val _castDuration = MutableStateFlow(0L)
-    val castDuration: StateFlow<Long> = _castDuration.asStateFlow()
-
-    private var positionPollingJob: Job? = null
-
     private val _castsSong = MutableStateFlow(false)
 
     /** Whether the current cast is the music queue's song, which [DlnaMusicDriver] follows itself. */
@@ -269,7 +261,7 @@ object DlnaCastManager {
 
     /**
      * Plays one song of the music queue on [device]. [DlnaMusicDriver] asks the renderer for its
-     * state when it needs to, so no position poll runs here.
+     * state when it needs to.
      */
     internal suspend fun castSong(
         device: DlnaDevice,
@@ -278,9 +270,8 @@ object DlnaCastManager {
         item: CastItem,
     ) {
         castJob?.cancel()
-        positionPollingJob?.cancel()
         _castsSong.value = true
-        withContext(Dispatchers.IO) { startCast(device, item, url, contentType, pollPosition = false) }
+        withContext(Dispatchers.IO) { startCast(device, item, url, contentType) }
     }
 
     /** The renderer's transport state and position, or null when it didn't answer. */
@@ -305,7 +296,6 @@ object DlnaCastManager {
         item: CastItem,
         castUrl: String,
         contentType: String,
-        pollPosition: Boolean = true,
     ) {
         // Renderers still holding a previous session reject SetAVTransportURI with UPnP 701.
         runCatching { transport.stop(device) }
@@ -318,7 +308,6 @@ object DlnaCastManager {
         // Renderers that buffer before answering can time Play out and still start playback.
         runCatching { transport.play(device) }.onFailure { Log.w(TAG, "Play failed: ${it.message}") }
         _currentDevice.value = device
-        if (pollPosition) startPositionPolling(device)
     }
 
     private suspend fun awaitPlaying(device: DlnaDevice): Boolean =
@@ -336,11 +325,8 @@ object DlnaCastManager {
             } catch (e: Exception) {
                 Log.e(TAG, "stop failed: ${e.message}")
             } finally {
-                positionPollingJob?.cancel()
                 _castsSong.value = false
                 _currentDevice.value = null
-                _castPosition.value = 0
-                _castDuration.value = 0
             }
         }
     }
@@ -376,25 +362,5 @@ object DlnaCastManager {
                 Log.e(TAG, "seekTo failed: ${e.message}")
             }
         }
-    }
-
-    private fun startPositionPolling(device: DlnaDevice) {
-        positionPollingJob?.cancel()
-        positionPollingJob =
-            scope.launch {
-                while (_currentDevice.value != null) {
-                    try {
-                        parsePositionInfo(transport.position(device))
-                    } catch (e: Exception) {
-                        Log.d(TAG, "Position poll error: ${e.message}")
-                    }
-                    delay(1000)
-                }
-            }
-    }
-
-    private fun parsePositionInfo(info: CastPosition) {
-        info.position?.let { _castPosition.value = it }
-        info.duration?.let { _castDuration.value = it }
     }
 }

@@ -9,8 +9,10 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.media3.common.Player
 import androidx.media3.common.util.UnstableApi
 import com.mochyy.mochymusic.video.data.model.Video
+import com.mochyy.mochymusic.video.player.EnhancedPlayerManager
 import com.mochyy.mochymusic.video.player.GlobalPlayerState
 import com.mochyy.mochymusic.video.player.state.EnhancedPlayerState
 import com.mochyy.mochymusic.video.ui.components.videoplayer.PlayerDraggableState
@@ -35,6 +37,7 @@ internal fun VideoPlayerSessionEffects(
     prefs: VideoPlayerPreferencesState,
     isLandscape: Boolean,
     isLargeWindow: Boolean,
+    windowShared: Boolean,
     fullscreenShown: Boolean,
     effectiveVideoAspectRatio: Float,
     localIsInPipMode: Boolean,
@@ -61,14 +64,17 @@ internal fun VideoPlayerSessionEffects(
         suppressFullscreenRequest = pipForcedFullscreen.value,
         isPortrait = screenState.isFullscreenPortrait,
         isLargeWindow = isLargeWindow,
+        windowShared = windowShared,
         isSheetCollapsed = playerSheetState.currentValue == PlayerSheetValue.Collapsed,
+        // The bars belong to the whole screen and every app on it, not to a shared window.
         hideSystemBars =
-            isImmersivePlayer(
-                isExpanded = playerSheetState.currentValue == PlayerSheetValue.Expanded,
-                isFullscreen = fullscreenShown,
-                isLandscape = isLandscape,
-                isLargeWindow = isLargeWindow,
-            ),
+            !windowShared &&
+                isImmersivePlayer(
+                    isExpanded = playerSheetState.currentValue == PlayerSheetValue.Expanded,
+                    isFullscreen = fullscreenShown,
+                    isLandscape = isLandscape,
+                    isLargeWindow = isLargeWindow,
+                ),
     )
 
     OrientationResetEffect(activity)
@@ -80,6 +86,8 @@ internal fun VideoPlayerSessionEffects(
         duration = { screenState.duration },
         uiState = playerUiState,
         viewModel = playerViewModel,
+        isScreenStarted = { lifecycleOwner.isStarted() },
+        playerPosition = { playerPositionOrNull(video.id) },
     )
 
     if (!playerUiState.isRestoredSession) {
@@ -128,12 +136,16 @@ internal fun VideoPlayerSessionEffects(
 
     OrientationListenerEffect(
         context = context,
-        isExpanded = playerSheetState.currentValue == PlayerSheetValue.Expanded,
+        isExpanded =
+            tiltFollowsWindow(
+                isExpanded = playerSheetState.currentValue == PlayerSheetValue.Expanded,
+                windowShared = windowShared,
+                isLargeWindow = isLargeWindow,
+            ),
         isFullscreen = screenState.isFullscreen,
         videoAspectRatio = effectiveVideoAspectRatio,
         isPortraitFullscreen = screenState.isFullscreenPortrait,
-        ignoreRotationLock =
-            prefs.tiltFullscreenRotationLocked && !isLargeWindow && !context.orientationRequestIgnored(config),
+        ignoreRotationLock = prefs.tiltFullscreenRotationLocked && !context.orientationRequestIgnored(config),
         onEnterFullscreen = { screenState.isFullscreen = true },
         onExitFullscreen = {
             screenState.isFullscreen = false
@@ -176,9 +188,29 @@ internal fun VideoPlayerSessionEffects(
                 viewModel = playerViewModel,
                 video = video,
                 uiState = uiStateAtDispose,
-                position = screenState.currentPosition,
+                position =
+                    watchProgressPosition(
+                        screenStarted = lifecycleOwner.isStarted(),
+                        isLive = uiStateAtDispose.isCurrentLiveStream(),
+                        screenPosition = screenState.currentPosition,
+                        playerPosition = playerPositionOrNull(video.id),
+                    ),
                 duration = screenState.duration,
             )
         }
     }
+}
+
+private fun LifecycleOwner.isStarted(): Boolean = lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)
+
+@UnstableApi
+private fun playerPositionOrNull(videoId: String): Long? {
+    val manager = EnhancedPlayerManager.getInstance()
+    val player = manager.getPlayer() ?: return null
+    return playerPositionFor(
+        videoId = videoId,
+        playerVideoId = manager.playerState.value.currentVideoId,
+        playerIdle = player.playbackState == Player.STATE_IDLE,
+        position = player.currentPosition,
+    )
 }

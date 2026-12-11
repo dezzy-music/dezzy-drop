@@ -7,8 +7,10 @@ import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import com.mochyy.mochymusic.video.data.engagement.FeedInvalidationBus
+import com.mochyy.mochymusic.video.data.engagement.FeedbackUndo
 import com.mochyy.mochymusic.video.data.engagement.HiddenPositions
 import com.mochyy.mochymusic.video.data.engagement.VideoEngagementUseCase
+import com.mochyy.mochymusic.video.data.engagement.VideoFeedbackUseCase
 import com.mochyy.mochymusic.video.data.local.*
 import com.mochyy.mochymusic.video.data.localmedia.LocalMediaDetails
 import com.mochyy.mochymusic.video.data.localmedia.LocalMediaIds
@@ -36,6 +38,7 @@ import com.mochyy.mochymusic.video.player.stream.UpcomingPremiereProbe
 import com.mochyy.mochymusic.video.ui.components.videoplayer.info.WatchAction
 import com.mochyy.mochymusic.video.ui.components.videoplayer.info.WatchActionOrder
 import com.mochyy.mochymusic.video.ui.screens.player.state.*
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.flow.*
@@ -85,11 +88,13 @@ class VideoPlayerViewModel
         private val lifecyclePlayback: LifecyclePlaybackPreferences,
         private val autoDownload: AutoDownloadTrigger,
         private val resetYouTubeSession: ResetYouTubeSession,
+        private val feedback: VideoFeedbackUseCase,
         @NetworkIoDispatcher private val networkDispatcher: CoroutineDispatcher,
         @IoDispatcher private val ioDispatcher: CoroutineDispatcher,
     ) : ViewModel() {
         private val _uiState = MutableStateFlow(VideoPlayerUiState())
         val uiState: StateFlow<VideoPlayerUiState> = _uiState.asStateFlow()
+        val disableShortsPlayer = playerPreferences.effectiveDisableShortsPlayer
 
         private val notes = PlayerNotes(notesRepository, playerPreferences, viewModelScope)
 
@@ -213,6 +218,9 @@ class VideoPlayerViewModel
 
         val videoTitleMaxLines: StateFlow<Int> =
             playerPreferences.videoTitleMaxLines.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), 1)
+
+        val hashtagsAboveTitle: StateFlow<Boolean> =
+            playerPreferences.videoHashtagsAboveTitle.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), true)
 
         val combineShareActions: StateFlow<Boolean> =
             playerPreferences.combineShareActions.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), false)
@@ -371,6 +379,40 @@ class VideoPlayerViewModel
 
         /** The app is going to the background: the recap gets the open session's progress so far. */
         fun checkpointWatchSession() = watchSessions.checkpoint()
+
+        /**
+         * Marks the playing [video] watched, or takes the mark back, while it plays on (#2632).
+         * [onDone] gets the undo, or null when the change could not be saved.
+         */
+        fun setWatched(
+            video: Video,
+            watched: Boolean,
+            onDone: (FeedbackUndo?) -> Unit,
+        ) {
+            viewModelScope.launch {
+                if (watched) watchSessions.holdWatched(video.id) else watchSessions.releaseWatched(video.id)
+                val undo =
+                    try {
+                        if (watched) feedback.markWatched(video) else feedback.markUnwatched(video)
+                    } catch (e: CancellationException) {
+                        throw e
+                    } catch (e: Exception) {
+                        if (watched) watchSessions.releaseWatched(video.id)
+                        null
+                    }
+                onDone(undo)
+            }
+        }
+
+        fun undoWatched(
+            undo: FeedbackUndo,
+            wasMarked: Boolean,
+        ) {
+            viewModelScope.launch {
+                if (wasMarked) watchSessions.releaseWatched(undo.video.id) else watchSessions.holdWatched(undo.video.id)
+                feedback.undo(undo)
+            }
+        }
 
         /** Live streams keep no history row; their watching time goes to the recap only. */
         fun trackLivePlayback(

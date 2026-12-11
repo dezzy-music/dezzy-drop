@@ -32,9 +32,5 @@
     <string name="xmix_effect_far_away">Fade to far</string>
     <string name="xmix_effect_reverb">Reverb wash</string>
     <string name="xmix_effect_filter">Filter sweep</string>
-    <string name="xmix_status_title">Crossmix status</string>
-    <string name="xmix_status_empty">Nothing yet. Play a song with another queued after it</string>
     <string name="xmix_test_title">Test on this song</string>
-    <string name="xmix_test_desc">Mixes into the next song</string>
-    <string name="xmix_test_detail">Plans the mix into the next song, then jumps to a few seconds before it</string>
 </resources>

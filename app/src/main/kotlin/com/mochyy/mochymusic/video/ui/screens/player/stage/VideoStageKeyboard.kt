@@ -9,6 +9,7 @@ import androidx.compose.ui.Modifier
 import androidx.media3.common.util.UnstableApi
 import com.mochyy.mochymusic.video.data.local.PlayerPreferences
 import com.mochyy.mochymusic.video.player.EnhancedPlayerManager
+import com.mochyy.mochymusic.video.player.GlobalPlayerState
 import com.mochyy.mochymusic.video.player.PlayerHardwareController
 import com.mochyy.mochymusic.video.ui.components.shared.MediaKeyAction
 import com.mochyy.mochymusic.video.ui.components.shared.mediaKeyboardShortcuts
@@ -16,6 +17,7 @@ import com.mochyy.mochymusic.video.ui.components.shared.playbackSpeedOptions
 import com.mochyy.mochymusic.video.ui.components.shared.stepPlaybackSpeed
 import com.mochyy.mochymusic.video.ui.components.videoplayer.controls.PlayerControlActions
 import com.mochyy.mochymusic.video.ui.screens.player.saveChosenPlaybackSpeed
+import com.mochyy.mochymusic.video.ui.screens.player.saveVideoFrame
 import com.mochyy.mochymusic.video.ui.screens.player.state.PlayerSheet
 
 /**
@@ -128,6 +130,12 @@ internal fun Modifier.videoStageKeyboardShortcuts(
 
             MediaKeyAction.SpeedDown -> {
                 stepSpeed(faster = false)
+            }
+
+            MediaKeyAction.SaveFrame -> {
+                val canSave = !playerState.showsSpherical && !GlobalPlayerState.isVideoSoundOnly.value
+                if (canSave) session.scope.saveVideoFrame(session.context, screenState.videoFrames, session.video.title)
+                canSave
             }
 
             MediaKeyAction.FocusList -> {

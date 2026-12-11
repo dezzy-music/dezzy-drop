@@ -23,8 +23,9 @@ import com.mochyy.mochymusic.db.MusicDatabase
 import com.mochyy.mochymusic.lyrics.LyricsUtils
 import com.mochyy.mochymusic.social.ChatSong
 import com.mochyy.mochymusic.social.MediaProblem
-import com.music.innertube.YouTube
-import com.music.innertube.models.SongItem
+import com.mochyy.mochymusic.backend.CatalogBackend
+import com.mochyy.mochymusic.module.catalog.SearchFilter
+import com.mochyy.mochymusic.module.catalog.SongItem
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CancellationException
@@ -164,7 +165,7 @@ class ClipsCreateViewModel @Inject constructor(
         searchJob = viewModelScope.launch {
             kotlinx.coroutines.delay(350)
             _search.update { it.copy(searching = true) }
-            val found = runCatching { YouTube.search(query.trim(), YouTube.SearchFilter.FILTER_SONG).getOrThrow().items.filterIsInstance<SongItem>() }
+            val found = runCatching { CatalogBackend.search(query.trim(), SearchFilter.FILTER_SONG).getOrThrow().items.filterIsInstance<SongItem>() }
             _search.update { it.copy(searching = false, results = found.getOrDefault(emptyList()), failed = found.isFailure) }
         }
     }

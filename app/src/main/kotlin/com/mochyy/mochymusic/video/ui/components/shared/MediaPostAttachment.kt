@@ -42,6 +42,7 @@ import com.mochyy.mochymusic.video.innertube.pages.renderer.PostAttachment
 import com.mochyy.mochymusic.video.ui.components.PlaylistCard
 import com.mochyy.mochymusic.video.ui.components.PlaylistCardLayout
 import com.mochyy.mochymusic.video.ui.components.layout.navigation.LocalMediaNavigator
+import com.mochyy.mochymusic.video.ui.components.shared.card.rememberCardTitle
 import com.mochyy.mochymusic.video.ui.theme.extendedColors
 import com.mochyy.mochymusic.video.utils.ThumbnailUrlResolver
 import com.mochyy.mochymusic.video.utils.YouTubeLink
@@ -205,7 +206,7 @@ private fun PostSharedVideo(
         }
         Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Text(
-                text = video.title,
+                text = rememberCardTitle(video),
                 style = MaterialTheme.typography.bodyMedium,
                 fontWeight = FontWeight.Medium,
                 maxLines = 2,

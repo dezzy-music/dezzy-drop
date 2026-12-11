@@ -1,10 +1,13 @@
 // Adapted from Flow by A-EDev (https://github.com/Flow-Tube/Flow), GPL-3.0
 package com.mochyy.mochymusic.video.ui.screens.player
 
+import androidx.annotation.OptIn
+import androidx.media3.common.util.UnstableApi
 import com.mochyy.mochymusic.video.data.local.VideoQuality
 import com.mochyy.mochymusic.video.data.model.Video
 import com.mochyy.mochymusic.video.player.PlayerChannelMetadataPolicy
 import com.mochyy.mochymusic.video.player.live.LivePegPolicy
+import com.mochyy.mochymusic.video.player.quality.VideoDecoderSupport
 import com.mochyy.mochymusic.video.player.stream.CaptionTrackResolver
 import com.mochyy.mochymusic.video.player.stream.InnerTubeStreamBridge
 import com.mochyy.mochymusic.video.player.stream.InnerTubeVideoStreamExtractor
@@ -68,6 +71,7 @@ internal class PlaybackStreamPreparer(
         val ratingsAllowed: Boolean,
     )
 
+    @OptIn(UnstableApi::class)
     fun assembleVod(
         videoId: String,
         cached: Video?,
@@ -88,6 +92,7 @@ internal class PlaybackStreamPreparer(
                 preferredQuality = step.preferredQuality,
                 preferredAudioLanguage = step.preferredAudioLanguage,
                 preferredCodecKey = step.preferredCodecKey,
+                offered = VideoDecoderSupport::offers,
             )
         return VodStreams(
             identity = identity(videoId, cached, result, fallbackTitle = "", durationSeconds = durationSeconds),

@@ -89,10 +89,7 @@ fun PlayerControls(
 internal const val HoldFastFactor = 2f
 internal const val HoldSlowFactor = 0.5f
 
-/**
- * Temporary speed while a skip button is held. Relative to the speed the user set (and keeping
- * their pitch), and always put back exactly as it was on release.
- */
+// temporary speed while a skip button is held, relative to the speed the user set and keeping their pitch, and always put back exactly as it was on release
 internal class HoldSpeed(private val player: androidx.media3.exoplayer.ExoPlayer) {
     private var saved: androidx.media3.common.PlaybackParameters? = null
 
@@ -173,10 +170,7 @@ fun PlayerTransportRow(
             .fillMaxWidth()
             .padding(horizontal = PlayerHorizontalPadding)
     ) {
-        // Fixed 74dp buttons look right at the default display size and shrink into the layout at
-        // smaller ones, where the same dp covers a smaller share of a now-wider viewport. Sized
-        // against the row instead, clamped so they never grow silly or drop below a comfortable
-        // touch target.
+        // fixed 74dp buttons look right at the default display size and shrink into the layout at smaller ones, so size them against the row instead clamped so they never grow silly or drop below a comfortable touch target
         val buttonSize = (maxWidth * 0.21f).coerceIn(64.dp, 96.dp)
         val iconSize = buttonSize * 0.73f
         val gap = (maxWidth * 0.09f).coerceIn(22.dp, 40.dp)
@@ -273,11 +267,12 @@ internal fun AnimatedPressScaleSkipButton(
             kotlinx.coroutines.delay(holdPulseMs)
         }
     }
-    val badge by animateFloatAsState(
+    val badgeState = animateFloatAsState(
         targetValue = if (holding) 1f else 0f,
         animationSpec = spring(dampingRatio = 0.6f, stiffness = 520f),
         label = "holdBadge",
     )
+    val showBadge by remember { androidx.compose.runtime.derivedStateOf { badgeState.value > 0.01f } }
 
     Box(
         contentAlignment = Alignment.Center,
@@ -315,7 +310,7 @@ internal fun AnimatedPressScaleSkipButton(
                 interactionSource = interactionSource,
             )
     ) {
-        if (holdLabel != null && badge > 0.01f) {
+        if (holdLabel != null && showBadge) {
             androidx.compose.material3.Text(
                 text = holdLabel,
                 color = Color.Black,
@@ -324,11 +319,12 @@ internal fun AnimatedPressScaleSkipButton(
                 modifier = Modifier
                     .align(Alignment.TopCenter)
                     .graphicsLayer {
-                        alpha = badge.coerceIn(0f, 1f)
-                        val s = 0.6f + 0.4f * badge
+                        val b = badgeState.value
+                        alpha = b.coerceIn(0f, 1f)
+                        val s = 0.6f + 0.4f * b
                         scaleX = s
                         scaleY = s
-                        translationY = -(10.dp.toPx() + 12.dp.toPx() * badge)
+                        translationY = -(10.dp.toPx() + 12.dp.toPx() * b)
                     }
                     .clip(RoundedCornerShape(50))
                     .background(Color.White.copy(alpha = 0.92f))

@@ -14,6 +14,7 @@ import androidx.paging.cachedIn
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import com.mochyy.mochymusic.video.data.community.PostCommentsLoader
+import com.mochyy.mochymusic.video.data.contentfilter.MembersOnlyFilter
 import com.mochyy.mochymusic.video.data.engagement.HiddenContentStore
 import com.mochyy.mochymusic.video.data.local.HomeFeedColumns
 import com.mochyy.mochymusic.video.data.local.PlayerPreferences
@@ -82,6 +83,7 @@ class SearchViewModel
         private val privacyGate: PrivacyGate,
         private val savedState: SavedStateHandle,
         hiddenContent: HiddenContentStore,
+        membersOnly: MembersOnlyFilter,
     ) : ViewModel() {
         val postComments = PostCommentsLoader(viewModelScope)
 
@@ -103,9 +105,10 @@ class SearchViewModel
                 .filterNotNull()
                 .filter { it.query.isNotBlank() }
                 .combine(
-                    combine(shortsContentFilter.enabled, shortsContentFilter.keptInSearch, ::Pair),
-                ) { key, (master, keep) -> key to searchShowsShorts(master, keep, key.filter.contentType) }
-                .distinctUntilChanged()
+                    combine(shortsContentFilter.enabled, shortsContentFilter.keptInSearch, membersOnly.hides, ::Triple),
+                ) { key, (master, keep, hideMembersOnly) ->
+                    Triple(key, searchShowsShorts(master, keep, key.filter.contentType), hideMembersOnly)
+                }.distinctUntilChanged()
                 .flatMapLatest { (key, shortsEnabled) ->
                     Pager(
                         config =

@@ -33,6 +33,7 @@ import androidx.compose.ui.unit.dp
 import com.mochyy.mochymusic.R
 import com.mochyy.mochymusic.video.data.model.Video
 import com.mochyy.mochymusic.video.ui.components.shared.MediaThumbnail
+import com.mochyy.mochymusic.video.ui.components.shared.card.rememberCardTitle
 
 object PlaylistQueueDockDefaults {
     val Height: Dp = 76.dp
@@ -163,7 +164,7 @@ private fun QueueNextUpRow(
                 maxLines = 1,
             )
             Text(
-                text = nextVideo?.title ?: stringResource(R.string.vid_playlist_queue),
+                text = nextVideo?.let { rememberCardTitle(it) } ?: stringResource(R.string.vid_playlist_queue),
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.SemiBold,
                 maxLines = 1,

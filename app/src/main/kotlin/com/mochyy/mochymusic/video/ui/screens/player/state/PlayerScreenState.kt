@@ -9,11 +9,13 @@ import com.mochyy.mochymusic.video.ui.components.shared.CommentThreadState
 import com.mochyy.mochymusic.video.ui.components.videoplayer.overlay.ChapterSkipFeedback
 import com.mochyy.mochymusic.video.ui.components.videoplayer.settings.PlayerSettingsPage
 import com.mochyy.mochymusic.video.ui.components.videoplayer.subtitle.SubtitleStyle
+import com.mochyy.mochymusic.video.ui.components.videoplayer.surface.VideoFrameSource
 
 // Every property is snapshot state, so composables taking this instance can skip on identity.
 @Stable
 class PlayerScreenState {
     internal val relatedFocus = PlayerRelatedFocus()
+    val videoFrames = VideoFrameSource()
 
     // UI Visibility States
     var showControls by mutableStateOf(true)
@@ -50,6 +52,10 @@ class PlayerScreenState {
     // The tablet side column's own show/hide toggle, not a sheet: it survives a sheet dismissal.
     // Closed until tapped, because an open column is a running poll (#1042).
     var showLiveChatPanel by mutableStateOf(false)
+
+    // The tablet side pane's resting comments, once closed, stay closed for the next videos too:
+    // autoplay bringing them back was the same complaint (#2659). The Comments card still opens them.
+    var sidePaneCommentsClosed by mutableStateOf(false)
 
     // Comment Sorting
     var commentSortFilter by mutableStateOf(CommentSortFilter.TOP)

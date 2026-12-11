@@ -111,8 +111,8 @@ import com.mochyy.mochymusic.ui.screens.listentogether.ltBottomInset
 import com.mochyy.mochymusic.ui.screens.listentogether.ltTopInset
 import com.mochyy.mochymusic.utils.dataStore
 import com.mochyy.mochymusic.utils.reportException
-import com.music.innertube.YouTube
-import com.music.innertube.models.WatchEndpoint
+import com.mochyy.mochymusic.backend.CatalogBackend
+import com.mochyy.mochymusic.module.catalog.WatchEndpoint
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.Dispatchers
@@ -299,7 +299,7 @@ class SocialChatViewModel @Inject constructor(
     fun play(song: ChatSong, player: PlayerConnection?) {
         if (player == null) return
         viewModelScope.launch(Dispatchers.IO) {
-            YouTube.queue(listOf(song.videoId), null).onSuccess { queue ->
+            CatalogBackend.queue(listOf(song.videoId), null).onSuccess { queue ->
                 withContext(Dispatchers.Main) {
                     player.playQueue(
                         YouTubeQueue(

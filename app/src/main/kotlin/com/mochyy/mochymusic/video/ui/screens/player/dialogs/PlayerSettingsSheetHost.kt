@@ -22,12 +22,14 @@ import com.mochyy.mochymusic.R
 import com.mochyy.mochymusic.video.data.local.DEFAULT_SPHERICAL_DRAG_SPEED
 import com.mochyy.mochymusic.video.data.local.PlayerPreferences
 import com.mochyy.mochymusic.video.player.EnhancedPlayerManager
+import com.mochyy.mochymusic.video.player.GlobalPlayerState
 import com.mochyy.mochymusic.video.player.PictureInPictureHelper
 import com.mochyy.mochymusic.video.player.dlna.DlnaCastManager
 import com.mochyy.mochymusic.video.player.state.EnhancedPlayerState
 import com.mochyy.mochymusic.video.ui.components.videoplayer.settings.SettingsMenuDialog
 import com.mochyy.mochymusic.video.ui.screens.player.VideoPlayerViewModel
 import com.mochyy.mochymusic.video.ui.screens.player.saveChosenPlaybackSpeed
+import com.mochyy.mochymusic.video.ui.screens.player.saveVideoFrame
 import com.mochyy.mochymusic.video.ui.screens.player.state.PlayerResizeMode
 import com.mochyy.mochymusic.video.ui.screens.player.state.PlayerScreenState
 import com.mochyy.mochymusic.video.ui.screens.player.state.PlayerSheet
@@ -73,6 +75,7 @@ internal fun PlayerSettingsSheetHost(
     val sphericalMotion by playerPreferences.sphericalMotionEnabled.collectAsState(initial = true)
     val sphericalDragSpeed by playerPreferences.sphericalDragSpeed.collectAsState(initial = DEFAULT_SPHERICAL_DRAG_SPEED)
     val videoNotesEnabled by viewModel.videoNotesEnabled.collectAsState()
+    val soundOnly by GlobalPlayerState.isVideoSoundOnly.collectAsState()
     val subtitleFilePicker =
         rememberLauncherForActivityResult(OpenSubtitleFile()) { uri ->
             if (uri == null) return@rememberLauncherForActivityResult
@@ -180,6 +183,9 @@ internal fun PlayerSettingsSheetHost(
         onSponsorBlockToggle = playerManager::setSponsorBlockOffForVideo,
         notePositionMs = screenState.currentPosition.takeIf { videoNotesEnabled && !playerState.isLive },
         onAddNote = { screenState.open(PlayerSheet.Note) },
+        onSaveFrame =
+            { scope.saveVideoFrame(context, screenState.videoFrames, uiState.cachedVideo?.title) }
+                .takeIf { !playerState.showsSpherical && !soundOnly },
         expandedHeight = expandedHeight,
         collapsedHeight = collapsedHeight,
         enableVerticalDismiss = !asSidePanel,

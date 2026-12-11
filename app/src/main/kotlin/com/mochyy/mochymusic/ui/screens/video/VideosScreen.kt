@@ -225,6 +225,8 @@ fun VideosScreen(
         navController.navigate(searchRoute(searchQuery, SearchFilter(), 0))
     }
 
+    val disableShortsPlayer by playerViewModel.disableShortsPlayer.collectAsStateWithLifecycle(initialValue = false)
+    val currentDisableShortsPlayer = rememberUpdatedState(disableShortsPlayer)
     val mediaNavigator =
         remember(navController, playerViewModel, playerSheetState) {
             object : MediaNavigator {
@@ -257,7 +259,10 @@ fun VideosScreen(
                             true
                         }
                         is LinkDestination.Short -> {
-                            navController.openShortsOrPlayer(ShortsQueueSource.SeededFeed(dest.videoId), false)
+                            navController.openShortsOrPlayer(
+                                ShortsQueueSource.SeededFeed(dest.videoId),
+                                currentDisableShortsPlayer.value,
+                            )
                             true
                         }
                         is LinkDestination.Page -> {

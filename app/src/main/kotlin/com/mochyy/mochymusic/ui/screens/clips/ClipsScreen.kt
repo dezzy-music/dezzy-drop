@@ -121,7 +121,7 @@ import com.mochyy.mochymusic.ui.menu.AddToPlaylistDialog
 import com.mochyy.mochymusic.ui.screens.recognize.PillButton
 import com.mochyy.mochymusic.ui.screens.search.searchRoute
 import com.mochyy.mochymusic.utils.rememberPreference
-import com.music.innertube.models.WatchEndpoint
+import com.mochyy.mochymusic.module.catalog.WatchEndpoint
 import kotlinx.coroutines.delay
 
 private val Accent = Color(0xFFFFC2A3)

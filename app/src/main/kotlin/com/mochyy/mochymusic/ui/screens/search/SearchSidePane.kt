@@ -46,8 +46,10 @@ import com.mochyy.mochymusic.ui.component.navigateToTab
 import com.mochyy.mochymusic.ui.screens.Screens
 import com.mochyy.mochymusic.utils.rememberPreference
 import com.mochyy.mochymusic.viewmodels.OnlineSearchSuggestionViewModel
-import com.music.innertube.models.WatchEndpoint
-import com.music.innertube.utils.YouTubeUrlParser
+import com.mochyy.mochymusic.module.catalog.WatchEndpoint
+import com.mochyy.mochymusic.module.catalog.MediaUrlParser
+import com.mochyy.mochymusic.ui.component.LocalMenuState
+import com.mochyy.mochymusic.ui.screens.profiles.rememberProfilePopupAnchor
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 
@@ -78,6 +80,8 @@ fun SearchSidePane(
     val focusRequester = remember { FocusRequester() }
     val pauseSearchHistory by rememberPreference(PauseSearchHistoryKey, defaultValue = false)
     val offlineMode by rememberPreference(OfflineModeKey, defaultValue = false)
+    val catalogAvailable by com.mochyy.mochymusic.backend.CatalogBackend.isAvailable.collectAsState()
+    val localOnlySearch = offlineMode || !catalogAvailable
     val profilePicStr by rememberPreference(ProfilePicUriKey, defaultValue = "")
 
     val suggestionViewModel: OnlineSearchSuggestionViewModel = hiltViewModel()
@@ -93,13 +97,16 @@ fun SearchSidePane(
         val text = raw.trim()
         if (text.isNotEmpty()) {
             focusManager.clearFocus()
-            // offline the library matches under the field are the whole search
-            if (!offlineMode) {
-                when (val parsed = YouTubeUrlParser.parse(text)) {
-                    is YouTubeUrlParser.ParsedUrl.Video ->
+            if (!localOnlySearch) {
+                when (val parsed = MediaUrlParser.parse(text)) {
+                    is MediaUrlParser.ParsedUrl.Track ->
                         playerConnection?.playQueue(YouTubeQueue.radio(parsed.id))
-                    is YouTubeUrlParser.ParsedUrl.Artist ->
+                    is MediaUrlParser.ParsedUrl.Artist ->
                         navController.navigate("artist/${parsed.id}")
+                    is MediaUrlParser.ParsedUrl.Album ->
+                        navController.navigate("album/${parsed.id}")
+                    is MediaUrlParser.ParsedUrl.Playlist ->
+                        navController.navigate("online_playlist/${parsed.id}")
                     null -> navController.navigate(searchRoute(text)) {
                         popUpTo(Screens.Search.route)
                         launchSingleTop = true
@@ -155,7 +162,18 @@ fun SearchSidePane(
             pureBlack = pureBlack,
             title = stringResource(R.string.search),
             trailing = {
-                SearchAvatar(imageUrl = profilePicStr.ifBlank { null }, onClick = { navController.navigateToTab("settings") })
+                val menuState = LocalMenuState.current
+                val (anchorMod, openPopup) = rememberProfilePopupAnchor(
+                    anchorId = "search_side",
+                    navController = navController,
+                    popupSheets = menuState,
+                    showEditHome = false,
+                )
+                SearchAvatar(
+                    imageUrl = profilePicStr.ifBlank { null },
+                    onClick = openPopup,
+                    modifier = anchorMod,
+                )
             },
         ) {
             SearchField(

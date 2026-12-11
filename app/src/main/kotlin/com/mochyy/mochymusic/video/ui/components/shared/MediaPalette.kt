@@ -23,6 +23,7 @@ import coil3.request.ImageRequest
 import coil3.request.SuccessResult
 import coil3.request.allowHardware
 import coil3.toBitmap
+import com.mochyy.mochymusic.video.utils.decodeInSrgb
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
@@ -60,6 +61,7 @@ fun rememberMediaPalette(
                 .Builder(context)
                 .data(thumbnailUrl)
                 .allowHardware(false)
+                .decodeInSrgb()
                 .size(128)
                 .apply { if (cacheOnly) networkCachePolicy(CachePolicy.DISABLED) }
                 .build()
@@ -116,6 +118,7 @@ fun rememberArtworkAccent(thumbnailUrl: String?): Color? {
                 .Builder(context)
                 .data(thumbnailUrl)
                 .allowHardware(false)
+                .decodeInSrgb()
                 .size(ACCENT_SAMPLE_PX)
                 .networkCachePolicy(CachePolicy.DISABLED)
                 .build()
@@ -145,9 +148,17 @@ fun mediaPaletteOf(
     return MediaPalette(base = resolvedBase, accent = accent ?: fallbackAccent, onBase = onBaseFor(resolvedBase))
 }
 
-/** A dark swatch to sit under the content and a vivid one to draw with, either possibly missing. */
+/**
+ * A dark swatch to sit under the content and a vivid one to draw with, either possibly missing. A
+ * bitmap Palette can't scale gives neither, so the theme colours stand in.
+ */
 private fun artworkSwatches(bitmap: Bitmap): Pair<Color?, Color?> {
-    val palette = Palette.from(bitmap).generate()
+    val palette =
+        try {
+            Palette.from(bitmap).generate()
+        } catch (e: IllegalArgumentException) {
+            return null to null
+        }
     val base = palette.darkMutedSwatch ?: palette.darkVibrantSwatch ?: palette.dominantSwatch
     val accent = palette.vibrantSwatch ?: palette.lightVibrantSwatch ?: palette.lightMutedSwatch
     return base?.let { Color(it.rgb) } to accent?.let { Color(it.rgb) }

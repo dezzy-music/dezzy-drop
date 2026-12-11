@@ -18,6 +18,7 @@ import com.mochyy.mochymusic.video.data.model.Video
 import com.mochyy.mochymusic.video.data.recommendation.ChannelMemoryRepository
 import com.mochyy.mochymusic.video.data.recommendation.FlowNeuroEngine
 import com.mochyy.mochymusic.video.data.recommendation.NeighbourChannelsRepository
+import com.mochyy.mochymusic.video.data.recommendation.featuresAnyChannel
 import com.mochyy.mochymusic.video.data.repository.YouTubeRepository
 import com.mochyy.mochymusic.video.data.shorts.ShortsFeedRepository
 import com.mochyy.mochymusic.video.data.subscriptions.HomeSubscriptionUploads
@@ -385,8 +386,8 @@ class HomeViewModel
             }
             _uiState.update { state ->
                 state.copy(
-                    videos = state.videos.filter { it.id != videoId && it.channelId != channelId },
-                    shorts = state.shorts.filter { it.id != videoId && it.channelId != channelId },
+                    videos = state.videos.filter { it.id != videoId && !it.featuresAnyChannel(setOf(channelId)) },
+                    shorts = state.shorts.filter { it.id != videoId && !it.featuresAnyChannel(setOf(channelId)) },
                 )
             }
             // Targeted eviction — preserves other channel caches in discovery engine

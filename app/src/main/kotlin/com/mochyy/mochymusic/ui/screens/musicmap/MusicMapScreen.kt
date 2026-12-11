@@ -86,8 +86,9 @@ import com.mochyy.mochymusic.ui.screens.recap.OdometerText
 import com.mochyy.mochymusic.ui.theme.InterFontFamily
 import com.mochyy.mochymusic.ui.theme.LocalAppPalette
 import com.mochyy.mochymusic.utils.NetworkConnectivityObserver
-import com.music.innertube.YouTube
-import com.music.innertube.models.SongItem
+import com.mochyy.mochymusic.backend.CatalogBackend
+import com.mochyy.mochymusic.module.catalog.SearchFilter
+import com.mochyy.mochymusic.module.catalog.SongItem
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.drop
@@ -384,7 +385,7 @@ private fun MapSearch(
         if (q.length < 2) return@produceState
         delay(320)
         value = withContext(Dispatchers.IO) {
-            YouTube.search(q, YouTube.SearchFilter.FILTER_SONG).getOrNull()?.items.orEmpty()
+            CatalogBackend.search(q, SearchFilter.FILTER_SONG).getOrNull()?.items.orEmpty()
                 .filterIsInstance<SongItem>().filterNot { it.isVideoSong }.take(8).map {
                     SongSearchHit(it.id, it.title, it.artists.joinToString { artist -> artist.name }, it.thumbnail, platform)
                 }

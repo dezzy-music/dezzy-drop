@@ -5631,4 +5631,34 @@
     <string name="vid_search_instead_for">Search instead for %1$s</string>
     <string name="vid_search_did_you_mean">Did you mean %1$s</string>
     <string name="vid_search_age_check_music_results">YouTube asks to sign in for this search. Showing results from YouTube Music.</string>
+    <string name="vid_settings_section_everywhere">Everywhere</string>
+    <string name="vid_content_settings_hide_members_only_title">Hide members-only videos</string>
+    <string name="vid_content_settings_hide_members_only_subtitle">In search, channels, Home and suggestions</string>
+    <string name="vid_content_settings_subs_refresh_when_opened_title">Refresh when opened</string>
+    <string name="vid_content_settings_subs_refresh_when_opened_subtitle">Off: only a pull or a tab tap refreshes</string>
+    <string name="vid_settings_hashtags_above_title">Hashtags above the title</string>
+    <string name="vid_settings_hashtags_above_title_summary">The tags or place shown over a video title</string>
+    <string name="vid_settings_keywords_hashtags_above_title">hashtag, hashtags, tags, location, place, title</string>
+    <string name="vid_upcoming_live_stream">Upcoming live stream</string>
+    <string name="vid_notification_new_video_upcoming_stream">Upcoming live stream: %1$s</string>
+    <string name="vid_dont_show_which_channel">Don’t show which channel?</string>
+    <string name="vid_sb_start_off_title">Start videos with it off</string>
+    <string name="vid_sb_start_off_summary">Turn it on for a video from the player</string>
+    <string name="vid_player_frame_save">Save frame</string>
+    <string name="vid_player_frame_saved">Frame saved to Pictures/Flow</string>
+    <string name="vid_player_frame_save_failed">Couldn\'t save the frame</string>
+    <string name="vid_player_frame_not_ready">No frame to capture yet</string>
+    <string name="vid_music_download_location_summary">Songs and audio-only downloads</string>
+    <string name="vid_quality_codec_av1_no_hardware">%1$s. No hardware AV1 here, so another codec plays</string>
+    <string name="vid_download_batch_your_quality">Your quality</string>
+    <string name="vid_player_action_mark_watched">Mark watched</string>
+    <string name="vid_player_action_watched">Watched</string>
+    <plurals name="vid_playlist_download_sheet_title">
+        <item quantity="one">Download %1$d video</item>
+        <item quantity="other">Download %1$d videos</item>
+    </plurals>
+    <plurals name="vid_playlist_download_already_downloaded">
+        <item quantity="one">%1$d already downloaded, skipped</item>
+        <item quantity="other">%1$d already downloaded, skipped</item>
+    </plurals>
 </resources>

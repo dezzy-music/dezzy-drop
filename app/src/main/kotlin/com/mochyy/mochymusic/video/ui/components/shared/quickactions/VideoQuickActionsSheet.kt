@@ -8,7 +8,6 @@ import androidx.compose.material.icons.automirrored.outlined.PlaylistAdd
 import androidx.compose.material.icons.filled.DownloadDone
 import androidx.compose.material.icons.filled.WatchLater
 import androidx.compose.material.icons.outlined.Block
-import androidx.compose.material.icons.outlined.ChevronRight
 import androidx.compose.material.icons.outlined.ContentCopy
 import androidx.compose.material.icons.outlined.Download
 import androidx.compose.material.icons.outlined.Flag
@@ -24,13 +23,10 @@ import androidx.compose.material.icons.outlined.VerticalAlignTop
 import androidx.compose.material.icons.outlined.Visibility
 import androidx.compose.material.icons.outlined.VisibilityOff
 import androidx.compose.material.icons.outlined.WatchLater
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -45,30 +41,22 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.mochyy.mochymusic.R
 import com.mochyy.mochymusic.video.data.model.Video
 import com.mochyy.mochymusic.video.data.model.VideoCollaborator
-import com.mochyy.mochymusic.video.ui.components.layout.navigation.LocalMediaNavigator
-import com.mochyy.mochymusic.video.ui.components.shared.ChannelAvatarStack
-import com.mochyy.mochymusic.video.ui.components.shared.ChannelOrganizeTarget
 import com.mochyy.mochymusic.video.ui.components.shared.FlowNavRow
-import com.mochyy.mochymusic.video.ui.components.shared.FlowSubscribeButton
-import com.mochyy.mochymusic.video.ui.components.shared.FlowSubscribeButtonSize
 import com.mochyy.mochymusic.video.ui.components.shared.LocalYouTubeFramesOnly
 import com.mochyy.mochymusic.video.ui.components.shared.MediaThumbnail
 import com.mochyy.mochymusic.video.ui.components.shared.SaveVideoSheet
 import com.mochyy.mochymusic.video.ui.components.shared.card.LocalVideoCardPreferences
-import com.mochyy.mochymusic.video.ui.components.shared.card.channelAvatarUrls
 import com.mochyy.mochymusic.video.ui.components.shared.card.isWatchedProgress
 import com.mochyy.mochymusic.video.ui.components.shared.card.rememberCardTitle
 import com.mochyy.mochymusic.video.ui.components.shared.card.rememberCollaboratorChannelDisplayName
 import com.mochyy.mochymusic.video.ui.components.shared.card.rememberCollaboratorItems
 import com.mochyy.mochymusic.video.ui.components.shared.card.rememberWatchProgress
 import com.mochyy.mochymusic.video.ui.components.shared.collaboratorRows
-import com.mochyy.mochymusic.video.ui.components.shared.rememberChannelOrganizeActions
 import com.mochyy.mochymusic.video.ui.components.shared.rememberVideoShareAction
-import com.mochyy.mochymusic.video.ui.components.shared.sharedSubscriptionBellViewModel
 import com.mochyy.mochymusic.video.utils.youtubeWatchUrl
 import kotlinx.coroutines.launch
 
-private enum class VideoMenuPage { Actions, Details, Collaborators, Save, ReportAi }
+private enum class VideoMenuPage { Actions, Details, Collaborators, BlockChannel, Save, ReportAi }
 
 /**
  * A video's menu. [title], [thumbnailUrl] and [youTubeFrames] are what the card shows, so a DeArrow title stays the
@@ -113,7 +101,7 @@ fun VideoQuickActionsBottomSheet(
         when (page) {
             VideoMenuPage.Details -> {
                 QuickActionsPageHeader(title = stringResource(R.string.vid_details_metadata), onBack = toActions, onClose = close)
-                MediaDetailsPage(subject = video.toDetailsSubject(title, whyShown))
+                MediaDetailsPage(subject = video.toDetailsSubject(rememberCardTitle(video), whyShown))
             }
 
             VideoMenuPage.ReportAi -> {
@@ -123,6 +111,11 @@ fun VideoQuickActionsBottomSheet(
             VideoMenuPage.Collaborators -> {
                 QuickActionsPageHeader(title = stringResource(R.string.vid_collaborators), onBack = toActions, onClose = close)
                 QuickActionsGroup(title = null, rows = collaboratorRows(collaborators, onOpened = close, viewModel = viewModel))
+            }
+
+            VideoMenuPage.BlockChannel -> {
+                QuickActionsPageHeader(title = stringResource(R.string.vid_dont_show_which_channel), onBack = toActions, onClose = close)
+                QuickActionsGroup(title = null, rows = blockChannelRows(video, collaborators, viewModel, close))
             }
 
             else -> {
@@ -159,7 +152,15 @@ fun VideoQuickActionsBottomSheet(
                 }
                 QuickActionsGroup(
                     title = stringResource(R.string.vid_section_algorithm),
-                    rows = feedRows(video, viewModel, close, onReportAi = { page = VideoMenuPage.ReportAi }),
+                    rows =
+                        feedRows(
+                            video = video,
+                            viewModel = viewModel,
+                            onDismiss = close,
+                            onReportAi = { page = VideoMenuPage.ReportAi },
+                            onPickChannelToBlock =
+                                { page = VideoMenuPage.BlockChannel }.takeIf { collaborators.count { it.channelId.isNotBlank() } > 1 },
+                        ),
                 )
                 val removeRow =
                     if (onRemoveFromCollection != null && removeFromCollectionLabel != null) {
@@ -273,96 +274,13 @@ private fun playbackRows(
         },
     )
 
-/** The channel as one row, avatars stacked like the card's for a collaboration, with its subscribe button. */
-@Composable
-private fun channelRow(
-    video: Video,
-    collaborators: List<VideoCollaborator>,
-    viewModel: QuickActionsViewModel,
-    onDismiss: () -> Unit,
-    onOpenCollaborators: () -> Unit,
-): QuickActionRow {
-    val channelLabel = rememberCollaboratorChannelDisplayName(video.channelName, collaborators)
-    val subscribedChannelIds by viewModel.subscribedChannelIds.collectAsStateWithLifecycle()
-    val bell = sharedSubscriptionBellViewModel()
-    val notifyingChannelIds by bell.notifyingChannelIds.collectAsStateWithLifecycle()
-    val navigator = LocalMediaNavigator.current
-    val isCollaboration = collaborators.size > 1
-    val ringColor = MaterialTheme.colorScheme.surfaceContainerHigh
-    LaunchedEffect(video.channelId) { viewModel.loadSubscriptionState(video.channelId) }
-    val knownAvatars = remember(video, collaborators) { video.channelAvatarUrls(collaborators) }
-    // History, Liked and Downloads rows carry no avatar, so those look the channel up by id; the
-    // repository caches each one.
-    val avatars by produceState(knownAvatars, knownAvatars) {
-        if (knownAvatars.isNotEmpty()) return@produceState
-        val channelIds = if (isCollaboration) collaborators.map { it.channelId } else listOf(video.channelId)
-        val fetched = viewModel.channelAvatars(channelIds)
-        value = channelIds.mapNotNull { fetched[it]?.takeIf(String::isNotBlank) }
-    }
-
-    return QuickActionRow("channel") { shape ->
-        FlowNavRow(
-            title = channelLabel,
-            onClick = {
-                if (isCollaboration) {
-                    onOpenCollaborators()
-                } else {
-                    navigator.openChannel(video.channelId)
-                    onDismiss()
-                }
-            },
-            shape = shape,
-            leadingContent = {
-                ChannelAvatarStack(
-                    urls = avatars,
-                    contentDescription = null,
-                    avatarSize = QuickActionsDefaults.AvatarSize,
-                    ringColor = ringColor,
-                )
-            },
-            trailingContent =
-                if (isCollaboration) {
-                    { Icon(imageVector = Icons.Outlined.ChevronRight, contentDescription = null) }
-                } else {
-                    {
-                        val toggle = { viewModel.toggleSubscription(video.channelId, video.channelName, video.channelThumbnailUrl) }
-                        val isSubscribed = video.channelId in subscribedChannelIds
-                        val organize =
-                            rememberChannelOrganizeActions(
-                                target =
-                                    remember(video.channelId, video.channelName, avatars) {
-                                        ChannelOrganizeTarget(
-                                            channelId = video.channelId,
-                                            title = video.channelName,
-                                            avatarUrl = avatars.firstOrNull().orEmpty(),
-                                        )
-                                    },
-                                isSubscribed = isSubscribed,
-                                beforeOpen = onDismiss,
-                            )
-                        FlowSubscribeButton(
-                            isSubscribed = isSubscribed,
-                            onSubscribeClick = toggle,
-                            onUnsubscribeClick = toggle,
-                            isNotificationsEnabled = video.channelId in notifyingChannelIds,
-                            onNotificationChange = { bell.setNotifications(video.channelId, it) },
-                            size = FlowSubscribeButtonSize.Compact,
-                            showSubscribedLabel = false,
-                            onAddNote = organize.onAddNote,
-                            onManageGroups = organize.onManageGroups,
-                        )
-                    }
-                },
-        )
-    }
-}
-
 @Composable
 private fun feedRows(
     video: Video,
     viewModel: QuickActionsViewModel,
     onDismiss: () -> Unit,
     onReportAi: () -> Unit,
+    onPickChannelToBlock: (() -> Unit)?,
 ): List<QuickActionRow> {
     val haptics = LocalHapticFeedback.current
     val isWatched = isWatchedProgress(rememberWatchProgress(video.id))
@@ -392,15 +310,23 @@ private fun feedRows(
                 shape = shape,
             )
         },
-        actionRow(
-            key = "block",
-            icon = Icons.Outlined.Block,
-            title = stringResource(R.string.vid_dont_show_channel),
-            supporting = stringResource(R.string.vid_dont_show_channel_desc),
-            destructive = true,
-        ) {
-            viewModel.blockChannel(video)
-            onDismiss()
+        QuickActionRow("block") { shape ->
+            FlowNavRow(
+                title = stringResource(R.string.vid_dont_show_channel),
+                supportingText = stringResource(R.string.vid_dont_show_channel_desc),
+                leadingIcon = Icons.Outlined.Block,
+                onClick = {
+                    if (onPickChannelToBlock != null) {
+                        onPickChannelToBlock()
+                    } else {
+                        viewModel.blockChannel(video)
+                        onDismiss()
+                    }
+                },
+                showChevron = onPickChannelToBlock != null,
+                destructive = true,
+                shape = shape,
+            )
         },
         if (reportAi && video.channelId.isNotBlank()) {
             QuickActionRow("report_ai") { shape ->
@@ -427,14 +353,15 @@ private fun moreRows(
     val clipboard = LocalClipboard.current
     val scope = rememberCoroutineScope()
     val share = rememberVideoShareAction()
+    val title = rememberCardTitle(video)
     return listOf(
         actionRow("share", Icons.Outlined.Share, stringResource(R.string.vid_share)) {
-            share(video.id, video.title, video.isShort)
+            share(video.id, title, video.isShort)
             onDismiss()
         },
         actionRow("copy_link", Icons.Outlined.ContentCopy, stringResource(R.string.vid_copy_video_link)) {
             scope.launch {
-                clipboard.setClipEntry(ClipEntry(ClipData.newPlainText(video.title, youtubeWatchUrl(video.id))))
+                clipboard.setClipEntry(ClipEntry(ClipData.newPlainText(title, youtubeWatchUrl(video.id))))
                 if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) viewModel.announce(R.string.vid_link_copied)
                 onDismiss()
             }
