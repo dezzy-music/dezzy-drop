@@ -67,41 +67,65 @@ sin texto, y que sea **el mismo icono que eligió para el launcher**.
 
 ---
 
-## Bloque C: catálogo gratis de módulos de la comunidad
+## Bloque C: catálogo gratis de módulos, todo desde GitHub (estilo Orion Store)
 
-La tienda que trajo Mochy 10 (`modules/browser/ModuleFeed.kt`) depende del servidor de Mochy, de su Discord y de
-builds oficiales firmadas: en Dezzy sale como "no oficial". Dezzy tendrá **su propio catálogo**, gratis para todos,
-sin cuentas ni Discord (regla 2 de AGENTS.md).
+La tienda que trajo Mochy 10 (`modules/browser/ModuleFeed.kt`) pide el servidor de Mochy, su Discord y builds oficiales:
+en Dezzy sale "no oficial". **Conserva esa misma pantalla** (más descargados, filtros, botón Instalar, el botón de Ajustes)
+pero aliméntala con el catálogo de Dezzy. Gratis, sin cuentas ni Discord (regla 2 de AGENTS.md). El único "servidor" es GitHub.
 
-- Un archivo `app/src/main/assets/catalog/modules.json` con cada módulo: nombre, autor, descripción corta, tipo
-  (fuente, letras, tema, otro), enlace del repo y **de dónde se instala** (manifest o el zip de la última release del autor).
-  La app descarga siempre desde el repo del autor; Dezzy no copia ni guarda sus archivos.
-- Pantalla "Catálogo" dentro de Módulos: tarjetas con nombre, autor (crédito con enlace a su repo) y botón **Instalar**,
-  que usa el mismo camino de instalación por enlace/archivo que ya tiene la app (búscalo en `modules/`; no inventes uno nuevo).
-  Filtro por tipo. Si un enlace ya no responde: "No disponible por ahora", sin romper la lista.
-- Antes de meter cada módulo: abre su repo, confirma que existe, que tiene algo instalable y anota su licencia.
-  Fuera los que no tengan archivo instalable (Sol-Music-UI ya queda fuera). Pon en el informe la tabla:
-  módulo | autor | licencia | entra sí/no y por qué.
-- Lista que dio el usuario:
+**C1. Lista de fuentes en el repo** (`catalog/sources.json`, en la raíz)
+- Cada entrada: `owner/repo` y, si el repo trae varios módulos, cuáles. Los autores nuevos pueden mandar un pull request a este archivo.
+- Ya cargados, de la lista del usuario:
   - Oficiales (repo de Mochy): Monochrome, JioSaavn, Apple Music, Spotify, Navidrome
-  - Qtide: https://github.com/ggottes/qtide (Pool, Tidal, Qobuz, Deezer)
-  - Ultima: manifest https://mochy-freeflac.vercel.app/manifest.json, repo https://github.com/Ichiro786/ultima
-  - Navichy: https://github.com/1ofx9/navichy ; legacy https://github.com/1ofx9/mochy-navidrome-module
-  - Deezer preview y SoundCloud: https://github.com/enakypbek099-bot/mochy-modules
-  - Megalobiz y PetitLyrics: https://github.com/Rizky088/Mochy-Lyrics-Modules
-  - TasteFM: https://github.com/Darsh-A/TasteFM-Mochy
-  - Opux: manifest https://raw.githubusercontent.com/ngominhkhuan/Opux/main/manifest.json, repo https://github.com/ngominhkhuan/Opux
-  - Yeno's Orbit: https://github.com/BlurOnGit/Yeno-s-Orbit-Module-for-Mochy (zips teléfono/tablet/lite en sus releases)
-  - Bocchi Theme: https://github.com/ka1rw/Bocidarok-theme
-  - REZCHY EVOLUTION: https://github.com/therielvokk-eng/RezChy-Evolution
-  - Xeneize OS: https://github.com/valenelpequecorbalan/mochy-xeneize-os
-  - ChordWave, Kanso, VitroPlayer, AURORA MIRROR, Retro Deck, glitch theme: https://github.com/Rikki53/ChordWave-Modules
+  - ggottes/qtide (Pool, Tidal, Qobuz, Deezer)
+  - Ichiro786/ultima (manifest https://mochy-freeflac.vercel.app/manifest.json)
+  - 1ofx9/navichy ; 1ofx9/mochy-navidrome-module (legacy)
+  - enakypbek099-bot/mochy-modules (Deezer preview, SoundCloud)
+  - Rizky088/Mochy-Lyrics-Modules (Megalobiz, PetitLyrics)
+  - Darsh-A/TasteFM-Mochy
+  - ngominhkhuan/Opux
+  - BlurOnGit/Yeno-s-Orbit-Module-for-Mochy (zips teléfono/tablet/lite en releases)
+  - ka1rw/Bocidarok-theme
+  - therielvokk-eng/RezChy-Evolution
+  - valenelpequecorbalan/mochy-xeneize-os
+  - Rikki53/ChordWave-Modules (ChordWave, Kanso, VitroPlayer, AURORA MIRROR, Retro Deck, glitch theme)
+
+**C2. Robot diario: `.github/workflows/module-catalog.yml`** (CI nuevo, aprobado por el usuario el 11 dic 2026)
+- Corre una vez al día y a mano (`workflow_dispatch`). Usa solo el `GITHUB_TOKEN` del propio workflow; ningún secreto nuevo.
+- Script en `scripts/catalog/` (Python o Node, sin dependencias raras). Para cada fuente lee de la API de GitHub:
+  - **descripción**: la del repo y el primer párrafo útil del README (sin insignias ni HTML);
+  - **imagen**: la primera imagen del README (URL absoluta) o, si no hay, la imagen social del repo;
+  - **autor**: dueño del repo, su avatar y enlace (es el crédito);
+  - **instalable**: de la última release, el `.mochypck` o el zip con `manifest.json` (si no hay release, el `manifest.json` de la rama principal);
+  - **descargas**: la suma de `download_count` de los archivos de las releases (para "más descargados");
+  - **tipo** (fuente, letras, tema, otro): del `manifest.json` del módulo; si no lo dice, "otro";
+  - estrellas, licencia (`license.spdx_id`) y fecha de la última actualización.
+- Escribe `catalog/catalog.json` y lo sube solo si cambió.
+- **Descubrir nuevos**: busca repos con la etiqueta (topic) **`mochy-module`** que no estén en `sources.json`, revisa que tengan algo
+  instalable, y **abre un pull request** que los agrega. **Nunca los mete solos**: entran cuando el usuario aprueba el PR.
+- Un repo que deja de responder o pierde su instalable se marca `available: false` (no se borra).
+
+**C3. La app**
+- Descarga un solo archivo: `https://raw.githubusercontent.com/dezzy-music/dezzy-drop/<rama principal>/catalog/catalog.json`
+  (confirma la rama; deja la URL en una constante). Nada de llamadas a la API de GitHub desde el teléfono.
+- Guarda la última copia; si no hay internet, muestra esa. Copia de respaldo en `app/src/main/assets/catalog/catalog.json`
+  (la primera que genere el script), para el primer arranque sin red.
+- En la pantalla de la tienda: orden por más descargados, filtro por tipo, búsqueda, tarjeta con imagen, nombre,
+  descripción, autor (enlace a su repo) y **Instalar**, por el mismo camino que ya instala `.mochypck` / zip con `manifest.json`
+  (búscalo en `modules/`; no inventes otro). "No disponible por ahora" si `available: false`.
+- Las imágenes del README son de terceros: cargarlas con el cargador de imágenes de la app, con tamaño máximo, y si fallan,
+  un fondo neutro con la inicial del módulo.
+
+**C4. Para los autores**
+- Sección corta en el README de Dezzy: "¿Hiciste un módulo? Ponle la etiqueta `mochy-module` a tu repo y publica una release
+  con tu `.mochypck`, o manda un PR a `catalog/sources.json`".
+- En el informe, tabla: módulo | autor | licencia | instalable sí/no | entra sí/no y por qué.
 
 ---
 
 ## Lo que no se toca
 
-Versión, firma, app ID (`com.mochyy.mochymusic`), CI, esquema de base de datos (la bóveda usa su propio índice cifrado,
+Versión, firma, app ID (`com.mochyy.mochymusic`), los demás workflows de CI (solo se agrega `module-catalog.yml`), esquema de base de datos (la bóveda usa su propio índice cifrado,
 no tablas nuevas), traducciones `values-*/`, secretos, `local.properties`. Créditos de Mochy y de CloudStream intactos.
 
 ---
@@ -112,9 +136,10 @@ no tablas nuevas), traducciones `values-*/`, secretos, `local.properties`. Créd
 
 1. Si tocaste `modules/cloudstream` (bloque B lo toca), primero `sh scripts/build-cloudstream.sh`.
 2. `./gradlew :app:compileArm64FossDebugKotlin`. Debe terminar en BUILD SUCCESSFUL. No borres la caché ni las carpetas `build`.
-3. Revisa a mano lo que esa comprobación no ve: manifiesto (permisos o actividades nuevas, `tools:replace`),
+3. Corre el script del catálogo una vez en local (con red) para generar el primer `catalog/catalog.json` y la copia de `assets`.
+4. Revisa a mano lo que esa comprobación no ve: manifiesto (permisos o actividades nuevas, `tools:replace`),
    `app/proguard-rules.pro` (clases de biometric/Keystore si hace falta), Hilt (`@Inject`, `@Module`) en archivos nuevos,
    y reglas de backup que excluyan `vault/`.
-4. **Haz el commit** en `dezzy-novedades` (sin push). Confírmalo con `git log -1`; el encargo 28 se quedó sin commit.
-5. Informe en `design/informes/29-boveda-iconos-y-catalogo.md`: qué hiciste por bloque en palabras simples, la tabla
+5. **Haz el commit** en `dezzy-novedades` (sin push). Confírmalo con `git log -1`; el encargo 28 se quedó sin commit.
+6. Informe en `design/informes/29-boveda-iconos-y-catalogo.md`: qué hiciste por bloque en palabras simples, la tabla
    del catálogo, y qué no pudiste hacer y por qué.
