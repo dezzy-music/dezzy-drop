@@ -239,6 +239,10 @@ import android.os.Vibrator
 import android.os.VibratorManager
 import android.os.VibrationEffect
 import com.mochyy.mochymusic.playback.queues.EmptyQueue
+import com.mochyy.mochymusic.radio.RadioBrowser
+import com.mochyy.mochymusic.radio.RadioStation
+import com.mochyy.mochymusic.radio.RadioStore
+import com.mochyy.mochymusic.radio.isRadioMediaId
 import com.mochyy.mochymusic.playback.queues.ListQueue
 import kotlinx.coroutines.cancel
 import com.mochyy.mochymusic.playback.queues.Queue
@@ -2396,6 +2400,10 @@ class MusicService :
     }
 
     private fun updateNotification() {
+        if (player.currentMediaItem?.mediaId.isRadioMediaId()) {
+            mediaSession.setCustomLayout(emptyList())
+            return
+        }
         mediaSession.setCustomLayout(
             listOf(
                 CommandButton
@@ -2533,6 +2541,32 @@ class MusicService :
         } else {
             startQueue(queue, playWhenReady = false, fromConnect = fromConnect)
         }
+    }
+
+    internal fun playRadioQueue(station: RadioStation, queue: ListQueue) {
+        if (!playerInitialized.value) {
+            scope.launch {
+                playerInitialized.first { it }
+                playRadioQueue(station, queue)
+            }
+            return
+        }
+        transport.cancel()
+        crossfadeJob?.cancel()
+        crossfadeTriggerJob?.cancel()
+        resetQueueRunway()
+        currentQueue = EmptyQueue
+        initialQueueLoading = false
+        originalQueueSize = 0
+        radioByChoice = false
+        observeActivePlaylistMixIt(null)
+        queueTitle = queue.title
+        if (sleepTimer.pauseWhenSongEnd) sleepTimer.clear()
+        RadioStore.select(station)
+        player.setMediaItems(queue.items)
+        player.repeatMode = REPEAT_MODE_OFF
+        player.prepare()
+        player.play()
     }
 
     // gets a picked queue going while the old song still plays: a queue that only knows its first song once it's read is read now, and that song's start is fetched
@@ -2839,6 +2873,7 @@ class MusicService :
 
     // keeps a few songs queued ahead, from the queue's own pages first then from a radio, and resumes if playback already ended
     private fun ensureQueueRunway() {
+        if (player.currentMediaItem?.mediaId.isRadioMediaId()) return
         if (!playerInitialized.value) return
         if (com.mochyy.mochymusic.audiobook.isAudiobookMediaId(player.currentMediaItem?.mediaId)) return
         if (initialQueueLoading || runwayJob?.isActive == true) return
@@ -3022,6 +3057,7 @@ class MusicService :
 
     // "start radio", like spotify's song radio or apple music's station: the song keeps playing where it is, and everything after it becomes an endless run of songs like it
     fun startRadioSeamlessly() {
+        if (player.currentMediaItem?.mediaId.isRadioMediaId()) return
 
         if (!playerInitialized.value) {
             Timber.tag(TAG).w("startRadioSeamlessly called before player initialization")
@@ -3604,6 +3640,13 @@ class MusicService :
         mediaItem: MediaItem?,
         reason: Int,
     ) {
+        val wasLiveRadio = liveRadioItem
+        liveRadioItem = mediaItem?.mediaId.isRadioMediaId()
+        if (wasLiveRadio && !liveRadioItem) {
+            RadioStore.clearSelection()
+            player.repeatMode = dataStore.get(RepeatModeKey, REPEAT_MODE_OFF)
+        }
+        if (wasLiveRadio != liveRadioItem && ::mediaSession.isInitialized) updateNotification()
         clearStreamFailure()
         // a gapless change is already playing, only a song that has to load gets timed
         songLoadingSince = if (player.playbackState == Player.STATE_READY) 0L else android.os.SystemClock.elapsedRealtime()
@@ -3639,7 +3682,7 @@ class MusicService :
 
         scrobbleTimer.onSongStop()
         playReporter.onSongStop()
-        if (player.playWhenReady && player.playbackState == Player.STATE_READY) {
+        if (!liveRadioItem && player.playWhenReady && player.playbackState == Player.STATE_READY) {
             scrobbleTimer.onSongStart(player.currentMetadata, player.duration)
             playReporter.onSongStart(player.currentMetadata, player.duration)
         }
@@ -3667,6 +3710,17 @@ class MusicService :
         }
     }
 
+    private var liveRadioItem = false
+
+    override fun onMetadata(metadata: androidx.media3.common.Metadata) {
+        val mediaId = player.currentMediaItem?.mediaId
+        if (!mediaId.isRadioMediaId()) return
+        for (index in 0 until metadata.length()) {
+            val icy = metadata[index] as? androidx.media3.extractor.metadata.icy.IcyInfo ?: continue
+            icy.title?.let { RadioStore.onIcyTitle(this, mediaId, it) }
+        }
+    }
+
     override fun onPlaybackStateChanged(
         @Player.State playbackState: Int,
     ) {
@@ -3675,7 +3729,7 @@ class MusicService :
         // IDLE is where a failed stream sits; anything else means it's loading or playing again
         if (playbackState != Player.STATE_IDLE) clearStreamFailure()
 
-        if (playbackState == Player.STATE_ENDED) {
+        if (playbackState == Player.STATE_ENDED && !liveRadioItem) {
             val repeatMode = dataStore.get(RepeatModeKey, REPEAT_MODE_OFF)
             if (repeatMode == REPEAT_MODE_ALL && player.mediaItemCount > 0) {
                 player.seekTo(0, 0)
@@ -3692,6 +3746,7 @@ class MusicService :
         }
 
         if (playbackState == Player.STATE_READY) {
+            if (liveRadioItem) RadioStore.onReady(this, player.currentMediaItem?.mediaId)
             consecutivePlaybackErr = 0
             retryCount = 0
             waitingForNetworkConnection.value = false
@@ -3841,6 +3896,7 @@ class MusicService :
     }
 
     override fun onRepeatModeChanged(repeatMode: Int) {
+        if (player.currentMediaItem?.mediaId.isRadioMediaId()) return
         updateNotification()
         // a crossfade or mix planned before repeat one went on would still swap players at the end, and the song came round silent
         scheduleCrossfade()
@@ -4004,6 +4060,11 @@ class MusicService :
 
         if (!playerInitialized.value) {
             Timber.tag(TAG).e(error, "Player error occurred but player not initialized")
+            return
+        }
+        if (player.currentMediaItem?.mediaId.isRadioMediaId()) {
+            player.pause()
+            showBanner(getString(if (connectivityObserver.isCurrentlyConnected()) R.string.radio_station_down else R.string.radio_offline))
             return
         }
 
@@ -4946,9 +5007,14 @@ class MusicService :
             createDataSourceFactory(),
             androidx.media3.extractor.DefaultExtractorsFactory(),
         )
+        val radioFactory = DefaultMediaSourceFactory(
+            OkHttpDataSource.Factory(streamHttpClient.newBuilder().followSslRedirects(false).build())
+                .setUserAgent(RadioBrowser.userAgent),
+        )
 
         return object : androidx.media3.exoplayer.source.MediaSource.Factory by defaultFactory {
             override fun createMediaSource(mediaItem: androidx.media3.common.MediaItem): androidx.media3.exoplayer.source.MediaSource {
+                if (mediaItem.mediaId.isRadioMediaId()) return radioFactory.createMediaSource(mediaItem)
                 return com.mochyy.mochymusic.playback.custom.DynamicResolvingMediaSource(
                     originalMediaItem = mediaItem,
                     mediaSourceFactoryProvider = { drmManager ->
@@ -5181,6 +5247,7 @@ class MusicService :
         playbackStats: PlaybackStats,
     ) {
         val mediaItem = eventTime.timeline.getWindow(eventTime.windowIndex, Timeline.Window()).mediaItem
+        if (mediaItem.mediaId.isRadioMediaId()) return
         val historyDurationMs = dataStore[HistoryDuration]?.times(1000f) ?: 30000f
 
         if (playbackStats.totalPlayTimeMs >= historyDurationMs &&
@@ -5230,6 +5297,7 @@ class MusicService :
 
     // hands back the write, for a profile switch that has to wait for it before the app restarts
     private fun saveQueueToDisk(onlyChanges: Boolean = false): Job? {
+        if (player.currentMediaItem?.mediaId.isRadioMediaId()) return null
         if (player.mediaItemCount == 0) {
             Timber.tag(TAG).d("Skipping queue save - no media items")
             return null
@@ -5354,6 +5422,7 @@ class MusicService :
 
     override fun onDestroy() {
         saveAudiobookProgressIfPlaying()
+        if (liveRadioItem) RadioStore.clearSelection()
         activeInstance = null
         isRunning = false
         djSession.stop()
@@ -5669,6 +5738,7 @@ class MusicService :
     }
 
     private fun scheduleCrossfade() {
+        if (player.currentMediaItem?.mediaId.isRadioMediaId()) return
         // crossmix plans its own hand-overs, but not mid-blend: standing down then wiped the new song's effect, so it's asked again once the blend is over
         if (!isCrossfading) crossmixDirector.schedule()
         crossfadeTriggerJob?.cancel()
@@ -5728,7 +5798,8 @@ class MusicService :
 
     // "blend skips" can cross over right now: it's on, a song is really playing, and nothing else is mixing or casting; crossmix still gets the song endings
     private fun canBlendSkip(): Boolean =
-        skipBlend && !isCrossfading && !crossmixDirector.isTransitioning &&
+        !player.currentMediaItem?.mediaId.isRadioMediaId() &&
+            skipBlend && !isCrossfading && !crossmixDirector.isTransitioning &&
             castConnectionHandler?.isCasting?.value != true && player.isPlaying
 
     // the blend lasts as long as the fade's Length slider says, not a fixed second and a half

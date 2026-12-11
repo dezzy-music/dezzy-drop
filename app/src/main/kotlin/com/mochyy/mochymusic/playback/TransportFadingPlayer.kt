@@ -8,6 +8,7 @@ import androidx.media3.common.Player
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.exoplayer.ExoPlayer
 import com.mochyy.mochymusic.playback.audio.pass.AudioPass
+import com.mochyy.mochymusic.radio.isRadioMediaId
 import java.util.concurrent.CopyOnWriteArrayList
 import kotlin.math.roundToInt
 
@@ -113,12 +114,23 @@ class TransportFadingPlayer(
         if (dac != null) pass?.stepDacVolume(up = false) else super.decreaseDeviceVolume()
     }
 
-    override fun isCommandAvailable(command: Int): Boolean = (dac != null && command in DacCommands) || super.isCommandAvailable(command)
+    override fun isCommandAvailable(command: Int): Boolean =
+        when {
+            isLiveRadio && command in RadioHiddenCommands -> false
+            dac != null && command in DacCommands -> true
+            else -> super.isCommandAvailable(command)
+        }
 
     override fun getAvailableCommands(): Player.Commands {
         val commands = super.getAvailableCommands()
-        return if (dac != null) commands.buildUpon().addAll(*DacCommands.toIntArray()).build() else commands
+        if (!isLiveRadio && dac == null) return commands
+        return commands.buildUpon().apply {
+            if (isLiveRadio) removeAll(*RadioHiddenCommands)
+            if (dac != null) addAll(*DacCommands.toIntArray())
+        }.build()
     }
+
+    private val isLiveRadio: Boolean get() = exoPlayer.currentMediaItem?.mediaId.isRadioMediaId()
 
     private fun announceDacVolume() {
         val info = deviceInfo
@@ -132,6 +144,18 @@ class TransportFadingPlayer(
     }
 
     private companion object {
+        val RadioHiddenCommands = intArrayOf(
+            Player.COMMAND_SEEK_IN_CURRENT_MEDIA_ITEM,
+            Player.COMMAND_SEEK_TO_PREVIOUS_MEDIA_ITEM,
+            Player.COMMAND_SEEK_TO_PREVIOUS,
+            Player.COMMAND_SEEK_TO_NEXT_MEDIA_ITEM,
+            Player.COMMAND_SEEK_TO_NEXT,
+            Player.COMMAND_SEEK_BACK,
+            Player.COMMAND_SEEK_FORWARD,
+            Player.COMMAND_SET_REPEAT_MODE,
+            Player.COMMAND_SET_SHUFFLE_MODE,
+        )
+
         val DacDevice: DeviceInfo = DeviceInfo.Builder(DeviceInfo.PLAYBACK_TYPE_REMOTE).setMinVolume(0).setMaxVolume(AudioPass.VolumeSteps).build()
 
         @Suppress("DEPRECATION")

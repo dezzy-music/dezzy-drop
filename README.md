@@ -266,6 +266,8 @@ Forks are welcome, that's what open source is for! Just two asks:
 - **MediaPipe** by [Google](https://github.com/google-ai-edge/mediapipe) -- On-device image segmentation that cuts the artist out of genre cards in Search (Apache 2.0).
 - **Kurl** by [John Shields](https://github.com/johnshields) [Their repo](https://github.com/johnshields/kurl) The default music link resolver for "Share to streaming apps", and it can be self-hosted (see [docs/notes/link-resolvers.md](docs/notes/link-resolvers.md))
 - **Redomi** by [acszo](https://github.com/acszo) [Their repo](https://github.com/acszo/Redomi) Inspiration for finding a song across streaming services
+- **RadioDroid** by [segler-alex and contributors](https://github.com/segler-alex/RadioDroid) (GPL-3.0) for the radio directory and playback API reference.
+- **radio-browser.info** ([Community radio directory](https://www.radio-browser.info/)) provides the station catalog.
 
 ---
 

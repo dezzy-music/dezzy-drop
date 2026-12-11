@@ -192,10 +192,14 @@ fun DiscCover(
     textMeasurer: androidx.compose.ui.text.TextMeasurer? = null,
     // how much colour the pictures keep, 1 all and lower greyer while paused, only the pictures take it since greying the whole record put its layer offscreen and cut the big records and shadows flat at the bottom
     saturationProvider: () -> Float = { 1f },
+    labelFraction: Float? = null,
+    labelContent: (@Composable () -> Unit)? = null,
 ) {
     val context = LocalContext.current
     val density = LocalDensity.current
-    val geometry = remember(style) { discGeometryFor(style) }
+    val geometry = remember(style, labelFraction) {
+        discGeometryFor(style).let { if (labelFraction == null) it else it.copy(art = labelFraction) }
+    }
 
     BoxWithConstraints(modifier = modifier) {
         val boxSide = if (geometry.byWidth) maxWidth.value else min(maxWidth.value, maxHeight.value)
@@ -267,7 +271,9 @@ fun DiscCover(
                     .clip(androidx.compose.foundation.shape.CircleShape)
                     .background(LabelFallback),
             ) {
-                if (artworkUrl != null) {
+                if (labelContent != null) {
+                    labelContent()
+                } else if (artworkUrl != null) {
                     AsyncImage(
                         model = ImageRequest.Builder(context)
                             .data(artworkUrl.resize(1200, 1200))

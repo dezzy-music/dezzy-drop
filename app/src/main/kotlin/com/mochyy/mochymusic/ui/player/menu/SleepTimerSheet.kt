@@ -73,7 +73,7 @@ private val Muted: Color get() = com.mochyy.mochymusic.ui.theme.AppThemeState.pa
 private val PresetMinutes = listOf(1, 5, 10, 15, 25, 30, 45, 60)
 
 @Composable
-fun SleepTimerSheet(onDismiss: () -> Unit) {
+fun SleepTimerSheet(allowEndOfSong: Boolean = true, onDismiss: () -> Unit) {
     val playerConnection = LocalPlayerConnection.current ?: return
     val sleepTimer = playerConnection.service.sleepTimer
     val remote = rememberDevicesLink().remote
@@ -143,30 +143,32 @@ fun SleepTimerSheet(onDismiss: () -> Unit) {
             CustomTimeCard(onSet = ::startSeconds)
             Spacer(modifier = Modifier.height(16.dp))
 
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .clip(RoundedCornerShape(18.dp))
-                    .background(CardSurface)
-                    .padding(horizontal = 16.dp, vertical = 14.dp)
-            ) {
-                SheetIcon(R.drawable.music_note)
-                Spacer(modifier = Modifier.width(14.dp))
-                Text(
-                    text = stringResource(R.string.sleep_timer_end_after_song),
-                    color = primary,
-                    fontSize = 14.sp,
-                    fontWeight = FontWeight.SemiBold,
-                    modifier = Modifier.weight(1f),
-                )
-                // read from the timer itself, so picking a preset turns this off without the sheet tracking it
-                AppSwitch(
-                    checked = sleepTimer.pauseWhenSongEnd,
-                    onCheckedChange = { wanted -> if (wanted) startEndOfSong() else clearTimer() },
-                )
+            if (allowEndOfSong) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(18.dp))
+                        .background(CardSurface)
+                        .padding(horizontal = 16.dp, vertical = 14.dp)
+                ) {
+                    SheetIcon(R.drawable.music_note)
+                    Spacer(modifier = Modifier.width(14.dp))
+                    Text(
+                        text = stringResource(R.string.sleep_timer_end_after_song),
+                        color = primary,
+                        fontSize = 14.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        modifier = Modifier.weight(1f),
+                    )
+                    // read from the timer itself, so picking a preset turns this off without the sheet tracking it
+                    AppSwitch(
+                        checked = sleepTimer.pauseWhenSongEnd,
+                        onCheckedChange = { wanted -> if (wanted) startEndOfSong() else clearTimer() },
+                    )
+                }
+                Spacer(modifier = Modifier.height(14.dp))
             }
-            Spacer(modifier = Modifier.height(14.dp))
 
             SheetButton(
                 label = stringResource(R.string.sleep_timer_cancel),

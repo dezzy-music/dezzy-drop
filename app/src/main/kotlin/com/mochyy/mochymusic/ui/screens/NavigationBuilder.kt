@@ -516,6 +516,9 @@ fun NavGraphBuilder.navigationBuilder(
     coverSourceComposable(Screens.Experiences.route) {
         com.mochyy.mochymusic.ui.screens.experiences.ExperiencesScreen(navController = navController)
     }
+    composable("radio") {
+        com.mochyy.mochymusic.radio.RadioScreen(navController)
+    }
 
     composable(
         route = "audiobooks?tab={tab}",

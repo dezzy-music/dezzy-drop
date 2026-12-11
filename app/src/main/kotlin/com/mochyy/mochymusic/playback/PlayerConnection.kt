@@ -641,6 +641,13 @@ class PlayerConnection(
         }
     }
 
+    internal fun playRadioQueue(
+        station: com.mochyy.mochymusic.radio.RadioStation,
+        queue: com.mochyy.mochymusic.playback.queues.ListQueue,
+    ) {
+        service.playRadioQueue(station, queue)
+    }
+
     fun startRadioSeamlessly() {
         steering()?.let { it.startRadio(); return }
         if (!playerReadinessFlow.value) {

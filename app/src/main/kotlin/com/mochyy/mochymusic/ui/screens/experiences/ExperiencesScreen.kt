@@ -82,7 +82,7 @@ class ExperiencesViewModel @Inject constructor(repository: AudiobookRepository) 
     val progressMap: StateFlow<Map<String, AudiobookProgress>> = repository.progressMap
 }
 
-private enum class ExperienceId { MAP, TIME_MACHINE, SONG_DNA, AUDIOBOOKS, PODCASTS, YOUR_WEEK, ROULETTE, DJ }
+private enum class ExperienceId { MAP, TIME_MACHINE, SONG_DNA, AUDIOBOOKS, PODCASTS, RADIO, YOUR_WEEK, ROULETTE, DJ }
 
 private data class Experience(
     val id: ExperienceId,
@@ -194,12 +194,15 @@ fun ExperiencesScreen(navController: NavController, viewModel: ExperiencesViewMo
             Color(0xFFD95926), "roulette"),
         Experience(ExperienceId.DJ, stringResource(R.string.exp_title_dj),
             dnaName ?: stringResource(R.string.exp_sub_dj), Color(0xFFD55181), "dj"),
+        Experience(ExperienceId.RADIO, stringResource(R.string.radio_title), stringResource(R.string.radio_experience_detail),
+            Color(0xFFFF4F7B), "radio"),
     )
     val rows = listOf(
         listOf(ExperienceId.TIME_MACHINE, ExperienceId.YOUR_WEEK),
         listOf(ExperienceId.SONG_DNA),
         listOf(ExperienceId.DJ, ExperienceId.ROULETTE),
         listOf(ExperienceId.AUDIOBOOKS, ExperienceId.PODCASTS),
+        listOf(ExperienceId.RADIO),
         listOf(ExperienceId.MAP),
     )
     val daily = experiences[pickDailyFeaturedIndex(today, experiences.size)].takeIf { it.route != null } ?: experiences.first()
@@ -387,6 +390,10 @@ private fun ExperienceArt(
             BookCover(item.title, "", null, width = if (hero) 116.dp else 46.dp)
         }
         ExperienceId.PODCASTS -> WaveformVisual(Modifier.width(artSize).height(artSize * 0.65f))
+        ExperienceId.RADIO -> androidx.compose.material3.Icon(
+            androidx.compose.ui.res.painterResource(R.drawable.radio), contentDescription = null,
+            tint = item.accent, modifier = Modifier.size(if (hero) 132.dp else 58.dp),
+        )
         ExperienceId.YOUR_WEEK -> if (week.any { it > 0 }) {
             Canvas(Modifier.width(if (hero) 240.dp else 112.dp).height(if (hero) 120.dp else 50.dp)) {
                 val max = week.maxOrNull()?.coerceAtLeast(1) ?: 1L
