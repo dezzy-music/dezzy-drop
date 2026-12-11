@@ -268,6 +268,7 @@ Forks are welcome, that's what open source is for! Just two asks:
 - **Redomi** by [acszo](https://github.com/acszo) [Their repo](https://github.com/acszo/Redomi) Inspiration for finding a song across streaming services
 - **RadioDroid** by [segler-alex and contributors](https://github.com/segler-alex/RadioDroid) (GPL-3.0) for the radio directory and playback API reference.
 - **radio-browser.info** ([Community radio directory](https://www.radio-browser.info/)) provides the station catalog.
+- **AntennaPod** by [the AntennaPod contributors](https://github.com/AntennaPod/AntennaPod) (GPL-3.0) for the podcast feed, chapters, transcript and directory readers.
 
 ---
 

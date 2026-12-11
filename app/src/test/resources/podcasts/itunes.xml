@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:i="http://www.itunes.com/DTDs/Podcast-1.0.dtd">
+  <channel>
+    <title>Un taller al día</title>
+    <i:author>Equipo del taller</i:author>
+    <description><![CDATA[<p>Notas de trabajo.</p>]]></description>
+    <i:image href="https://example.org/cover.jpg" />
+    <i:category text="Education" />
+    <item>
+      <guid isPermaLink="false">temporary-tools-01</guid>
+      <title>Un martillo</title>
+      <i:duration>01:02:03</i:duration>
+      <pubDate>Fri, 04 Dec 2026 10:00:00 GMT</pubDate>
+      <enclosure type="audio/mpeg" url="sounds/ep1.mp3" />
+    </item>
+    <item>
+      <title>La cinta métrica</title>
+      <guid isPermaLink="false">temporary-tools-02</guid>
+      <enclosure type="audio/aac" url="sounds/ep2.aac" />
+      <pubDate>Fri, 11 Dec 2026 10:00:00 GMT</pubDate>
+      <i:duration>1800</i:duration>
+    </item>
+    <item>
+      <title>Solo un aviso</title>
+      <description>Esta entrada no tiene audio.</description>
+    </item>
+  </channel>
+</rss>

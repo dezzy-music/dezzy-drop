@@ -187,7 +187,7 @@ fun ExperiencesScreen(navController: NavController, viewModel: ExperiencesViewMo
             book?.let { "audiobook/${Uri.encode(it.id)}" } ?: "audiobooks?tab=1",
             if (book != null) stringResource(R.string.expv2_resume) else null),
         Experience(ExperienceId.PODCASTS, stringResource(R.string.exp_title_podcasts), stringResource(R.string.exp_sub_podcasts),
-            Color(0xFF3987E5), null, stringResource(R.string.exp_soon_badge)),
+            Color(0xFF3987E5), "podcasts"),
         Experience(ExperienceId.YOUR_WEEK, stringResource(R.string.exp_title_your_week),
             if (minutes > 0) weekTime else stringResource(R.string.expv2_no_week), MapGreen, "stats"),
         Experience(ExperienceId.ROULETTE, stringResource(R.string.exp_title_roulette), stringResource(R.string.exp_sub_roulette),

@@ -223,6 +223,11 @@ fun BottomSheetPlayer(
         com.mochyy.mochymusic.radio.RadioPlayerSheet(state, navController, modifier, pureBlack, playerConnection, it)
         return
     }
+    val podcast by com.mochyy.mochymusic.podcast.PodcastPlayback.current.collectAsState()
+    podcast?.let {
+        com.mochyy.mochymusic.podcast.PodcastPlayerSheet(state, navController, modifier, pureBlack, playerConnection, it)
+        return
+    }
     // one row of songs for every part of the player so they all slide together whichever style is showing
     val songCarousel = rememberSongCarousel(playerConnection)
     androidx.compose.runtime.CompositionLocalProvider(LocalSongCarousel provides songCarousel) {

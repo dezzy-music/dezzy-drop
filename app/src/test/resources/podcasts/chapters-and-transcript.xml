@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"
+     xmlns:extensions="https://github.com/Podcastindex-org/podcast-namespace/blob/main/docs/1.0.md"
+     xmlns:psc="http://podlove.org/simple-chapters">
+  <channel>
+    <title>Cuaderno de campo</title>
+    <item>
+      <title>Un paseo por la costa</title>
+      <guid isPermaLink="false">walk-001</guid>
+      <extensions:chapters url="parts/chapters.json" type="application/json+chapters" />
+      <extensions:transcript url="/transcripts/walk.vtt" type="text/vtt" language="es" />
+      <extensions:transcript url="/transcripts/walk.html" type="text/html" language="en" />
+      <psc:chapters version="1.2">
+        <psc:chapter start="00:03:12.500" title="Rocas" image="/rock.jpg" />
+        <psc:chapter start="00:00:00.000" title="Introducción" />
+        <psc:chapter start="bad timestamp" title="Descartar" />
+      </psc:chapters>
+      <enclosure type="audio/ogg" url="/sounds/field-notes.ogg" />
+    </item>
+  </channel>
+</rss>

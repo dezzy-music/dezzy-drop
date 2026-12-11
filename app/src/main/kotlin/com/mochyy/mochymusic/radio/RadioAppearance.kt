@@ -69,6 +69,8 @@ internal fun RadioBackdrop(
     modifier: Modifier = Modifier,
     expanded: Boolean = false,
     playing: Boolean = false,
+    artwork: String? = station?.logo,
+    title: String? = station?.name,
     content: @Composable BoxScope.() -> Unit,
 ) {
     val palette = LocalAppPalette.current
@@ -78,8 +80,8 @@ internal fun RadioBackdrop(
     val coverStyle = !imageStyle && !light && !palette.pureBlack && !LookTheme.noCoverTint
     val page = if (light) Color(0xFFF4F2F3) else Color.Black
     val foreground = if (light) Color(0xFF111111) else Color.White
-    val logo = station?.logo
-    val fallback = station?.let { radioHue(it.name) } ?: 340f
+    val logo = artwork
+    val fallback = title?.let(::radioHue) ?: 340f
     val localGlass = remember { GlassState() }
     val glass = if (imageStyle) {
         if (expanded) localGlass else LocalExperienceWallpaper.current
@@ -114,7 +116,7 @@ internal fun RadioBackdrop(
         DetailCoverBackground(logo, if (coverStyle) Modifier.matchParentSize() else Modifier.size(0.dp)) {
             extracted = it
         }
-        if (coverStyle && station != null) {
+        if (coverStyle && title != null) {
             AlbumGradient(logo, Modifier.matchParentSize())
             if (logo != null) {
                 AsyncImage(
@@ -142,11 +144,13 @@ internal fun RadioCard(
     modifier: Modifier,
     shape: Shape,
     station: RadioStation? = null,
+    artwork: String? = station?.logo,
+    title: String? = station?.name,
     content: @Composable BoxScope.() -> Unit,
 ) {
     val colors = LocalRadioColors.current
-    val tint = if (colors.coverStyle && station != null) {
-        Modifier.coverTintBackground(listOfNotNull(station.logo), station.name, floatArrayOf(0.68f, 0.76f, 0.84f))
+    val tint = if (colors.coverStyle && title != null) {
+        Modifier.coverTintBackground(listOfNotNull(artwork), title, floatArrayOf(0.68f, 0.76f, 0.84f))
     } else Modifier
     Box(modifier.clip(shape).then(tint)) {
         if (colors.glass != null) {

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:base="https://example.com/new/">
+  <id>urn:example:forest</id>
+  <title>El bosque</title>
+  <author><name>Estudio Jardín</name></author>
+  <logo>cover.png</logo>
+  <entry xml:base="../audio/">
+    <id>urn:example:forest:1</id>
+    <title>Los pinos</title>
+    <updated>2026-12-10T16:00:00-06:00</updated>
+    <summary type="html">&lt;p&gt;Identificación de pinos.&lt;/p&gt;</summary>
+    <link rel="alternate" href="/episodes/pinos" />
+    <link rel="enclosure" href="pinos.m4a" type="audio/mp4" />
+  </entry>
+</feed>

@@ -362,6 +362,11 @@ class MainActivity : ComponentActivity() {
 
     override fun onStart() {
         super.onStart()
+        lifecycleScope.launch {
+            com.mochyy.mochymusic.podcast.PodcastDirectory.available {
+                com.mochyy.mochymusic.podcast.PodcastWork.scheduleRefresh(this@MainActivity, appOpened = true)
+            }.onFailure { Timber.w(it, "Could not schedule podcast refresh") }
+        }
         playerConnection?.isUiVisible?.value = true
         // paired phones are checked on only when at least one device is paired, keeping PhoneLinkHost lazy otherwise
         if (!isTelevision() && com.mochyy.mochymusic.link.phone.PhoneLinkHost.hasPairedDevices(this)) {
@@ -1357,7 +1362,7 @@ class MainActivity : ComponentActivity() {
                                     val wallpaperGlass = remember { GlassState() }
                                     val experienceWallpaper = wallpaperConfig.enabled && !wallpaperConfig.localFilePath.isNullOrBlank() &&
                                         currentRoute?.substringBefore('?')?.substringBefore('/') in setOf(
-                                            Screens.Experiences.route, "music_map", "where_plays", "radio",
+                                            Screens.Experiences.route, "music_map", "where_plays", "radio", "podcasts",
                                         )
                                     SharedTransitionLayout {
                                     CompositionLocalProvider(

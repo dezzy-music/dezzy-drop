@@ -519,6 +519,17 @@ fun NavGraphBuilder.navigationBuilder(
     composable("radio") {
         com.mochyy.mochymusic.radio.RadioScreen(navController)
     }
+    composable("podcasts") {
+        com.mochyy.mochymusic.podcast.PodcastScreen(navController)
+    }
+    composable("podcasts/discover") {
+        com.mochyy.mochymusic.podcast.PodcastDiscoverScreen(navController)
+    }
+    composable("podcasts/show/{feed}", arguments = listOf(navArgument("feed") { type = NavType.StringType })) { entry ->
+        entry.arguments?.getString("feed")?.let { url ->
+            com.mochyy.mochymusic.podcast.PodcastShowScreen(navController, url)
+        }
+    }
 
     composable(
         route = "audiobooks?tab={tab}",

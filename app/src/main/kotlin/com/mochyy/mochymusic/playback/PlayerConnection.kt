@@ -648,6 +648,12 @@ class PlayerConnection(
         service.playRadioQueue(station, queue)
     }
 
+    internal suspend fun playPodcast(id: String, speed: Float? = null): Boolean {
+        val selected = com.mochyy.mochymusic.podcast.PodcastPlayback.selection(context, id, speed) ?: return false
+        service.playPodcast(selected)
+        return true
+    }
+
     fun startRadioSeamlessly() {
         steering()?.let { it.startRadio(); return }
         if (!playerReadinessFlow.value) {
