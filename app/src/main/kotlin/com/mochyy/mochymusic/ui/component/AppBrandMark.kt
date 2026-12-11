@@ -17,9 +17,10 @@ import com.mochyy.mochymusic.utils.AppIcons
 import com.mochyy.mochymusic.utils.AppMarkKind
 
 @Composable
-fun rememberAppMarkPainter(): Painter {
+fun rememberAppMarkPainter(videoHeader: Boolean = false): Painter {
     val context = LocalContext.current
     val version by AppIcons.markChangeFlow(context).collectAsState(initial = 0L)
+    if (videoHeader) return painterResource(remember(version) { AppIcons.videoMarkRes(context) })
     val kind = remember(version) { AppIcons.activeMarkKind(context) }
     return when (kind) {
         AppMarkKind.CustomSvg -> {

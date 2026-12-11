@@ -65,6 +65,8 @@ data class FeedModule(
     /** the hub tile and the row inside it, as the feed read them from the manifest and the post's flairs */
     val category: String? = null,
     val subcategory: String? = null,
+    val fromCatalog: String? = null,
+    val available: Boolean = true,
 )
 
 /** how the store gets a module: its post's zip, a link added like a pasted one, a web page it opens, or a pack of several */
@@ -104,7 +106,7 @@ data class FeedPerson(val name: String, val avatar: String?, val member: Boolean
 sealed interface FeedResult {
     /** [chart] is best from community in order, [categories] the forum's tags the chips offer, [popular] the most added first, [collections] the mods' charts */
     data class Modules(
-        val person: FeedPerson,
+        val person: FeedPerson?,
         val modules: List<FeedModule>,
         val chart: List<FeedModule>,
         val categories: List<String>,
@@ -405,6 +407,9 @@ class ModuleFeed @Inject constructor(
     companion object {
         // the worker's address (overridable via MODULE_STORE_URL in local.properties); blank switches the store off
         val FeedUrl: String get() = com.mochyy.mochymusic.BuildConfig.MODULE_STORE_URL
+
+        /** the store screen reads GitHub catalogs now, so every build has it, with or without the server above */
+        val StoreShown: Boolean get() = true
         const val LoginUrl = "https://mochy-module-feed.mochyy.workers.dev"
         const val AssetsUrl = "https://cdn.mochy.fun"
 

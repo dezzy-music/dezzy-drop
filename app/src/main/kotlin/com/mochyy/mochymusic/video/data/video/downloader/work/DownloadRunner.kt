@@ -29,6 +29,7 @@ import com.mochyy.mochymusic.video.data.video.storage.DownloadCovers
 import com.mochyy.mochymusic.video.data.video.storage.DownloadFiles
 import com.mochyy.mochymusic.video.data.video.storage.DownloadPlacement
 import com.mochyy.mochymusic.video.data.video.storage.PlacedFile
+import com.mochyy.mochymusic.video.vault.VideoVault
 import com.mochyy.mochymusic.video.player.stream.ResolvedCaption
 import com.mochyy.mochymusic.video.utils.FlowCrashHandler
 import kotlinx.coroutines.CancellationException
@@ -336,6 +337,26 @@ class DownloadRunner
                 saveSponsorBlockSegments(request.videoId)
                 runCatching { subtitles.saveForVideo(request.videoId, captions) }.onFailure { Log.w(TAG, "captions not saved", it) }
                 runCatching { subtitleFile.writeBeside(request, placed, captions) }.onFailure { Log.w(TAG, "subtitle file not saved", it) }
+            }
+            if (request.kind != DownloadKind.MUSIC && !request.wantsAudioOnly && VideoVault.savesDownloads(context)) {
+                keepInVault(request, path, mimeType)
+            }
+        }
+
+        /** With "Guardar descargas directo en la bóveda" on: encrypt, check the copy, and only then drop the public file. */
+        private suspend fun keepInVault(
+            request: DownloadRequest,
+            path: String,
+            mimeType: String,
+        ) {
+            try {
+                val source = if (DownloadFiles.isDocument(path)) android.net.Uri.parse(path) else android.net.Uri.fromFile(java.io.File(path))
+                VideoVault.importVideo(context, source, request.tags.title, mimeType, request.durationSeconds * 1000L)
+                downloads.deleteDownload(request.videoId)
+            } catch (e: kotlinx.coroutines.CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                Log.w(TAG, "${request.videoId}: could not move to the vault, the download stays", e)
             }
         }
 

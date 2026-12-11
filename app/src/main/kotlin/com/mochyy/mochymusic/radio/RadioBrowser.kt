@@ -14,6 +14,8 @@ import kotlinx.serialization.json.Json
 import okhttp3.HttpUrl
 import okhttp3.HttpUrl.Companion.toHttpUrl
 import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
+import androidx.media3.common.util.UnstableApi
+import androidx.media3.datasource.okhttp.OkHttpDataSource
 import okhttp3.OkHttpClient
 import okhttp3.Request
 import java.io.IOException
@@ -93,6 +95,7 @@ internal object RadioBrowser {
             .filter { it.code.length == 2 }.sortedBy { it.name }
     }
 
+    @androidx.annotation.OptIn(UnstableApi::class)
     suspend fun stream(station: RadioStation): RadioStream {
         val clickUrl = fromMirror { host ->
             val url = endpoint(host, "json/url").newBuilder().addPathSegment(station.id).build()
@@ -100,19 +103,27 @@ internal object RadioBrowser {
             if (!result.ok || result.url.isBlank()) throw IOException("Station unavailable")
             result.url
         }
-        var url = sequenceOf(clickUrl, station.resolvedUrl)
-            .mapNotNull { it.toHttpUrlOrNull() }
-            .firstOrNull { it.isHttps } ?: throw IOException("Station has no HTTPS stream")
+        val candidates = sequenceOf(clickUrl, station.resolvedUrl).mapNotNull { it.toHttpUrlOrNull() }.toList()
+        var url = pickStream(candidates) ?: throw IOException("Station has no stream")
         repeat(4) {
             val extension = url.pathSegments.last().substringAfterLast('.', "").lowercase()
             if (extension != "m3u" && extension != "pls") {
                 return RadioStream(url.toString(), station.hls == 1 || extension == "m3u8")
             }
-            val request = Request.Builder().url(url).header("User-Agent", userAgent).build()
-            val (playlistUrl, list) = withContext(Dispatchers.IO) {
-                http.newCall(request).await().use { response ->
-                    if (!response.isSuccessful) throw IOException("HTTP ${response.code}")
-                    response.request.url to response.peekBody(64 * 1024L).string()
+            val (playlistUrl, list) = if (url.isHttps) {
+                val request = Request.Builder().url(url).header("User-Agent", userAgent).build()
+                withContext(Dispatchers.IO) {
+                    http.newCall(request).await().use { response ->
+                        if (!response.isSuccessful) throw IOException("HTTP ${response.code}")
+                        response.request.url to response.peekBody(64 * 1024L).string()
+                    }
+                }
+            } else {
+                // an http playlist is read through radio's own socket, the normal client is not allowed plain http
+                val current = url
+                withContext(Dispatchers.IO) {
+                    val source = RadioDataSource(OkHttpDataSource.Factory(http).setUserAgent(userAgent).createDataSource(), userAgent)
+                    readRadioPlaylist(source, current.toString()).let { (from, text) -> (from.toHttpUrlOrNull() ?: current) to text }
                 }
             }
             if (list.lineSequence().any { it.startsWith("#EXT-X-") }) {
@@ -126,9 +137,27 @@ internal object RadioBrowser {
                     } else line.takeUnless { it.isBlank() || it.startsWith('#') }
                 }
                 .mapNotNull(playlistUrl::resolve)
-                .firstOrNull { it.isHttps } ?: throw IOException("Empty station playlist")
+                .toList().let { pickStream(it) } ?: throw IOException("Empty station playlist")
         }
         throw IOException("Station playlist redirects too many times")
+    }
+
+    // https first; an http-only station is tried over https once, and if that does not answer it plays through radio's own plain-http path
+    private suspend fun pickStream(urls: List<HttpUrl>): HttpUrl? {
+        urls.firstOrNull { it.isHttps }?.let { return it }
+        val plain = urls.firstOrNull() ?: return null
+        val secure = radioHttpsCandidate(plain.toString())?.toHttpUrlOrNull() ?: return plain
+        val request = Request.Builder().url(secure).header("User-Agent", userAgent).build()
+        val works = try {
+            withContext(Dispatchers.IO) {
+                http.newBuilder().callTimeout(4, TimeUnit.SECONDS).build().newCall(request).await().use { it.code < 400 }
+            }
+        } catch (e: CancellationException) {
+            throw e
+        } catch (_: Exception) {
+            false
+        }
+        return if (works) secure else plain
     }
 
     private suspend fun <T> fromMirror(request: suspend (String) -> T): T {

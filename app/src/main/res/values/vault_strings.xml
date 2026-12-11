@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vault_title">Bóveda</string>
+    <string name="vault_back">Atrás</string>
+    <string name="vault_unlock_title">Desbloquear la bóveda</string>
+    <string name="vault_unlock_subtitle">Confirma que eres tú para ver tus videos privados.</string>
+    <string name="vault_unlock_button">Desbloquear</string>
+    <string name="vault_unlock_failed">No se pudo desbloquear la bóveda.</string>
+    <string name="vault_locked_hint">La bóveda está bloqueada. Solo Dezzy puede abrirla, después de que la desbloquees.</string>
+    <string name="vault_cancel">Cancelar</string>
+    <string name="vault_empty_title">Tu bóveda está vacía</string>
+    <string name="vault_empty_body">Aquí guardas videos que ningún gestor de archivos, galería ni otra app puede ver. Usa \"Mover a la bóveda\" en el menú de un video.</string>
+    <string name="vault_data_warning">Si borras los datos de Dezzy o desinstalas la app, los videos de la bóveda se pierden. No entran en las copias de seguridad.</string>
+    <string name="vault_pin_create_title">Crea un PIN para la bóveda</string>
+    <string name="vault_pin_create_body">Tu teléfono no tiene bloqueo de pantalla, así que la bóveda usará su propio PIN (mínimo 4 números).</string>
+    <string name="vault_pin_enter_title">PIN de la bóveda</string>
+    <string name="vault_pin_label">PIN</string>
+    <string name="vault_pin_confirm_label">Repite el PIN</string>
+    <string name="vault_pin_wrong">PIN incorrecto.</string>
+    <string name="vault_pin_mismatch">Los PIN no coinciden o son muy cortos.</string>
+    <string name="vault_ok">Aceptar</string>
+    <string name="vault_play">Reproducir</string>
+    <string name="vault_take_out">Sacar de la bóveda</string>
+    <string name="vault_delete">Borrar</string>
+    <string name="vault_delete_title">¿Borrar este video?</string>
+    <string name="vault_delete_body">Se borra para siempre de la bóveda. No se puede recuperar.</string>
+    <string name="vault_taken_out">Listo: el video está en Movies/Dezzy.</string>
+    <string name="vault_take_out_failed">No se pudo sacar el video. Sigue en la bóveda.</string>
+    <string name="vault_deleted">Video borrado de la bóveda.</string>
+    <string name="vault_play_failed">No se pudo reproducir este video.</string>
+    <string name="vault_move_to">Mover a la bóveda</string>
+    <string name="vault_move_supporting">Se cifra y se borra de la galería</string>
+    <string name="vault_moved">Video movido a la bóveda.</string>
+    <string name="vault_moved_original_kept">El video está en la bóveda, pero no se pudo borrar el original.</string>
+    <string name="vault_move_failed">No se pudo mover a la bóveda. El original se queda donde estaba.</string>
+    <string name="vault_moved_count">Videos movidos a la bóveda: %1$d.</string>
+    <string name="vault_save_downloads_title">Guardar descargas directo en la bóveda</string>
+    <string name="vault_save_downloads_body">Los videos descargados se cifran y no aparecen en la galería.</string>
+</resources>

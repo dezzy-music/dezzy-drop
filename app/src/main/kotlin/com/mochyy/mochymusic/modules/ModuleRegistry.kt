@@ -59,6 +59,7 @@ import com.mochyy.mochymusic.modules.skin.SkinParts
 import com.mochyy.mochymusic.modules.skin.SkinSource
 import com.mochyy.mochymusic.modules.web.FieldRange
 import com.mochyy.mochymusic.modules.web.FieldRanges
+import com.mochyy.mochymusic.modules.web.ModuleLinks
 import com.mochyy.mochymusic.modules.web.WebModule
 import com.mochyy.mochymusic.modules.web.WebModuleManifest
 import com.mochyy.mochymusic.utils.SecretVault
@@ -511,6 +512,10 @@ class ModuleRegistry @Inject constructor(
         data object Website : LinkCheck
         data object NotAZip : LinkCheck
         data object NeedsUrl : LinkCheck
+        /** a json file that's valid but doesn't say what it does */
+        data object NoPurpose : LinkCheck
+        /** a json list of links to modules, to be checked and added together */
+        data class LinkList(val links: List<String>) : LinkCheck
         /** its code isn't signed with this mochy's key, so it can't run here */
         data class NotSigned(val author: String? = null, val name: String? = null) : LinkCheck
         /** a github project with no published release */
@@ -521,7 +526,8 @@ class ModuleRegistry @Inject constructor(
 
     suspend fun check(link: String): LinkCheck = withContext(Dispatchers.IO) {
         GitHubReleases.parse(link)?.let { return@withContext checkGitHub(it) }
-        val base = WebModuleManifest.baseOf(link) ?: return@withContext LinkCheck.NotALink
+        val address = ModuleLinks.normalize(link)
+        val base = WebModuleManifest.baseOf(address) ?: return@withContext LinkCheck.NotALink
         // a link to this phone, the home network or tailscale was typed in by the person themselves, so it's read with that access and the module keeps it
         val phonePort = ModuleUrlGuard.thisPhonePortOf(base)
         val local = phonePort == null && ModuleUrlGuard.isLocalNetworkUrl(base)
@@ -533,11 +539,38 @@ class ModuleRegistry @Inject constructor(
             else -> ModuleUrlGuard.Reach.Public
         }
         if (!ModuleUrlGuard.isSafeRemoteUrl(base, reach = reach)) return@withContext LinkCheck.NotALink
+        // a link to a json file is read as that exact file first, whatever it's called; only if it isn't a module is the folder's manifest.json tried
+        var exactKind: ModuleLinks.Kind? = null
+        val exact = ModuleLinks.exactFile(address, base)?.takeIf { it != "$base/manifest.json" && ModuleUrlGuard.isSafeRemoteUrl(it, reach = reach) }
+        if (exact != null) {
+            val exactText = runCatching { ModuleUrlGuard.fetchCappedText(clientFor(reach), exact, MaxManifestBytes, reach) }.getOrNull()
+            if (exactText != null) {
+                when (val kind = ModuleLinks.classify(exactText)) {
+                    is ModuleLinks.Kind.Links -> return@withContext LinkCheck.LinkList(kind.links)
+                    is ModuleLinks.Kind.Module -> {
+                        // the module's own "url" is the service it plays from, otherwise the folder the file sits in
+                        val service = kind.manifest.url?.let { WebModuleManifest.baseOf(it) ?: return@withContext LinkCheck.NotALink } ?: base
+                        val sameHost = service == base
+                        if (!sameHost && !ModuleUrlGuard.isSafeRemoteUrl(service)) return@withContext LinkCheck.NotALink
+                        val found = WebModule(service, kind.manifest, context.resources)
+                        if (found.adds.isNotEmpty()) {
+                            return@withContext LinkCheck.Ready(
+                                service, exactText, found.info.name, found.adds, alreadyAdded = module(found.info.id) != null, from = service.substringAfter("://"),
+                                source = ModuleSource.Link(service, ModuleUpdates.fingerprint(exactText), file = exact),
+                                localNetwork = sameHost && local,
+                                phonePort = phonePort.takeIf { sameHost },
+                            )
+                        }
+                    }
+                    else -> exactKind = kind
+                }
+            }
+        }
         val text = runCatching {
             ModuleUrlGuard.fetchCappedText(clientFor(reach), "$base/manifest.json", MaxManifestBytes, reach) ?: throw IOException("blocked")
-        }.getOrElse { return@withContext LinkCheck.Unreachable }
+        }.getOrElse { return@withContext whyExactFailed(exactKind, LinkCheck.Unreachable) }
         if (WebModuleManifest.isWebsite(text)) return@withContext LinkCheck.Website
-        val manifest = WebModuleManifest.parse(text) ?: return@withContext LinkCheck.NotAModule
+        val manifest = WebModuleManifest.parse(text) ?: return@withContext whyExactFailed(exactKind, LinkCheck.NotAModule)
         val found = WebModule(base, manifest, context.resources)
         if (found.adds.isEmpty()) return@withContext LinkCheck.NotAModule
         LinkCheck.Ready(
@@ -546,6 +579,13 @@ class ModuleRegistry @Inject constructor(
             localNetwork = local,
             phonePort = phonePort,
         )
+    }
+
+    // when the folder's manifest.json doesn't help either, what the link's own json turned out to be says more than a bare "not a module"
+    private fun whyExactFailed(exactKind: ModuleLinks.Kind?, otherwise: LinkCheck): LinkCheck = when (exactKind) {
+        ModuleLinks.Kind.Unknown -> LinkCheck.NoPurpose
+        ModuleLinks.Kind.Website -> LinkCheck.Website
+        else -> otherwise
     }
 
     // the release's zip lands in the cache, then it's read exactly like a zip picked from the phone
@@ -575,20 +615,38 @@ class ModuleRegistry @Inject constructor(
                 is PackCheckOutcome.Invalid -> LinkCheck.InvalidPack(outcome.reason)
             }
         }
-        val (text, root) = runCatching { manifestInZip(uri) }.getOrNull() ?: return@withContext LinkCheck.NotAZip
+        val (text, root) = runCatching { manifestInZip(uri) }.getOrNull() ?: return@withContext checkJsonFile(uri) ?: LinkCheck.NotAZip
         val manifest = WebModuleManifest.parse(text) ?: return@withContext LinkCheck.NotAModule
         manifest.code?.let { return@withContext checkCode(uri, text, root, manifest, it) }
-        val service = manifest.url?.let { WebModuleManifest.baseOf(it) ?: return@withContext LinkCheck.NotALink }
+        readyFromManifest(text, manifest, uri, root)
+    }
+
+    // a manifest read from a zip, or from a picked .json file (then [uri] is null, there are no pictures or fonts to unpack)
+    private fun readyFromManifest(text: String, manifest: WebModuleManifest, zip: Uri?, root: String, fileName: String = ""): LinkCheck {
+        val service = manifest.url?.let { WebModuleManifest.baseOf(it) ?: return LinkCheck.NotALink }
         if (service != null) {
             val found = WebModule(service, manifest, context.resources)
-            if (found.adds.isEmpty()) return@withContext LinkCheck.NotAModule
-            return@withContext LinkCheck.Ready(service, text, found.info.name, found.adds, module(found.info.id) != null, service.substringAfter("://"), uri, root)
+            if (found.adds.isEmpty()) return LinkCheck.NotAModule
+            return LinkCheck.Ready(service, text, found.info.name, found.adds, module(found.info.id) != null, service.substringAfter("://"), zip, root)
         }
         // songs and lyrics have to come from somewhere, a file on its own can only hold a look
-        if (manifest.resourceNames.any { it in ServiceResources }) return@withContext LinkCheck.NeedsUrl
-        if (!manifest.changesLook && !manifest.bringsAudio) return@withContext LinkCheck.NotAModule
+        if (manifest.resourceNames.any { it in ServiceResources }) return LinkCheck.NeedsUrl
+        if (!manifest.changesLook && !manifest.bringsAudio) return LinkCheck.NotAModule
         val local = LocalModule(manifest, files = null)
-        LinkCheck.Ready(null, text, local.info.name, local.adds, module(local.info.id) != null, fileNameOf(uri), uri, root)
+        return LinkCheck.Ready(null, text, local.info.name, local.adds, module(local.info.id) != null, fileName.ifEmpty { zip?.let { fileNameOf(it) }.orEmpty() }, zip, root)
+    }
+
+    // a picked file that isn't a zip: a manifest on its own, or a list of links; null when it isn't json at all
+    private fun checkJsonFile(uri: Uri): LinkCheck? {
+        val bytes = readFile(uri, MaxManifestBytes)?.second?.takeIf { it.size <= MaxManifestBytes } ?: return null
+        val text = bytes.toString(Charsets.UTF_8)
+        return when (val kind = ModuleLinks.classify(text)) {
+            is ModuleLinks.Kind.Module -> kind.manifest.code?.let { LinkCheck.NotAZip } ?: readyFromManifest(text, kind.manifest, null, "", fileNameOf(uri))
+            is ModuleLinks.Kind.Links -> LinkCheck.LinkList(kind.links)
+            ModuleLinks.Kind.Website -> LinkCheck.Website
+            ModuleLinks.Kind.Unknown -> LinkCheck.NoPurpose
+            ModuleLinks.Kind.NotJson -> null
+        }
     }
 
     // a community provider can't share an id with a module from anywhere else, only with an older copy of its own pack

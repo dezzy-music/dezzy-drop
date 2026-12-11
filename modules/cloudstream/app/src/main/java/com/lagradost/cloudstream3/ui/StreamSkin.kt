@@ -4,10 +4,12 @@ import android.app.Activity
 import android.content.Context
 import android.content.res.Configuration
 import android.graphics.Color
+import android.graphics.drawable.Drawable
 import android.view.View
 import com.lagradost.cloudstream3.R
 import com.lagradost.cloudstream4.compose.AndroidStreamAppearance
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.Flow
 
 /** The host supplies its background View without making CloudStream depend on the host app. */
 object StreamSkin {
@@ -19,6 +21,7 @@ object StreamSkin {
         val glass: Int? = null,
         val pillBg: Int? = null,
         val pillText: Int? = null,
+        val mark: Flow<Drawable?>? = null,
     )
 
     var appearance: ((Context) -> Appearance)? = null

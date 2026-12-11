@@ -320,6 +320,9 @@ private class M3u8PreviewGenerator(override var params: ImageParams) : IPreviewG
         currentJob?.cancel()
         currentJob = ioSafe {
             withContext(Dispatchers.IO) {
+                // Dezzy: let the movie start first; the seekbar previews download whole
+                // segments and were fighting the player for bandwidth at startup.
+                kotlinx.coroutines.delay(10_000L)
                 Log.i(TAG, "Loading with url = $url headers = $headers")
                 //tmpFile =
                 //    File.createTempFile("video", ".ts", context.cacheDir).apply {
@@ -481,6 +484,8 @@ private class Mp4PreviewGenerator(override var params: ImageParams) : IPreviewGe
     fun load(url: String, headers: Map<String, String>) {
         currentJob?.cancel()
         currentJob = ioSafe {
+            // Dezzy: same as above, previews wait until the movie has started.
+            kotlinx.coroutines.delay(10_000L)
             Log.i(TAG, "Loading with url = $url headers = $headers")
             clear(true)
             retriever.setDataSource(url, headers)

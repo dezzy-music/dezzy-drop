@@ -212,6 +212,7 @@ fun LocalMediaScreen(
             }
         context.shareMediaFiles(items.map { Uri.parse(it.contentUri) }, mime)
     }
+    val moveToVault = com.mochyy.mochymusic.video.vault.rememberVaultMove { quickActions.announce(it) }
     val fileActions =
         LocalFileActions(
             onPlayNext = { if (it.isVideo) quickActions.playVideoNext(it.toVideo()) },
@@ -220,6 +221,9 @@ fun LocalMediaScreen(
             onHideFolder = { item ->
                 viewModel.hideFolder(item.folderId)
                 quickActions.announce(context.getString(R.string.vid_local_folder_hidden, item.folderName))
+            },
+            onMoveToVault = { item ->
+                moveToVault(Uri.parse(item.contentUri), item.title, item.mimeType.ifBlank { "video/mp4" }, item.durationMs)
             },
             onDelete = deleteFiles,
             deleteMovesToTrash = deleteMovesToTrash,

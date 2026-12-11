@@ -256,6 +256,14 @@ private fun FindModulesContent(
         when (result) {
             is LinkCheck.Ready -> ready = result
             is LinkCheck.ReadyPack -> readyPack = result.prepared
+            // a json list of links goes to the same list a pasted batch does
+            is LinkCheck.LinkList -> {
+                checking = true
+                scope.launch {
+                    batch = checkBatch(viewModel, result.links, emptyList())
+                    checking = false
+                }
+            }
             is LinkCheck.NotSigned -> {
                 step = AddStep.Blocked(
                     reason = context.getString(R.string.modules_blocked_not_signed_body),
@@ -769,6 +777,8 @@ internal fun linkProblem(context: android.content.Context, result: LinkCheck): S
     LinkCheck.Website -> context.getString(R.string.modules_link_website)
     LinkCheck.NotAZip -> context.getString(R.string.modules_file_not_a_zip)
     LinkCheck.NeedsUrl -> context.getString(R.string.modules_file_needs_url)
+    LinkCheck.NoPurpose -> context.getString(R.string.modules_link_json_no_purpose)
+    is LinkCheck.LinkList -> context.getString(R.string.modules_link_json_list)
     is LinkCheck.NotSigned -> context.getString(R.string.modules_file_not_signed)
     LinkCheck.NoRelease -> context.getString(R.string.modules_github_no_release)
     LinkCheck.NoModuleInRelease -> context.getString(R.string.modules_github_no_module)

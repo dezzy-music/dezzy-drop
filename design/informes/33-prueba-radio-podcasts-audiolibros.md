@@ -82,3 +82,14 @@ Propuesta para aprobación: conservar ecualizador general, volumen y balance. Ma
 - `ArchiveLiveMetadataTest` comprueba una versión de 64 kb/s por capítulo de Quijote incluso con archivos desordenados, la preferencia VBR de Dickinson y el respaldo OGG al retirar el MP3 del ejemplo en memoria.
 
 Los ejemplos en `app/src/test/resources` son extractos de datos públicos. Quité campos ajenos al lector, datos de reseñas y contenido de episodios que sobraba. Los tests de Kotlin se escribieron y se revisaron por código. El test de Archive usa el lector incorporado en el encargo 32, que debe estar presente cuando se ejecute la tanda conjunta.
+
+## Correcciones tras la prueba
+
+Con lo que se vio en la prueba, esto es lo que cambió en el código (no se ha compilado ni probado en el teléfono todavía):
+
+- **8D fuera de la voz:** mientras suena una radio, un podcast o un audiolibro, el 8D y su reverberación se apagan. Los ajustes guardados no se tocan, así que al volver a la música el 8D vuelve exactamente como estaba. Ecualizador, volumen y balance siguen funcionando. La afinación por canción y el crossfade ya estaban apagados para estos contenidos.
+- **Salto instantáneo de silencios:** el salto propio de Música ya no actúa en radio, podcasts ni audiolibros. Los podcasts siguen con su propio ajuste de saltar silencios y los audiolibros con el suyo apagado.
+- **Radio a 1×:** en directo la radio va siempre a velocidad y tono 1× y sin saltar silencios. Al volver a la música se restauran los ajustes de música, igual que ya se hacía con los podcasts.
+- **Cola de música:** al empezar una radio ahora se guarda antes la cola de música, como ya hacían Podcasts y Audiolibros.
+- **Radios solo con http://:** ya no se descartan. Primero se prueba la misma dirección con https://; si no responde, la radio se reproduce con una conexión propia solo para radio (archivo `radio/RadioPlainHttp.kt`). La regla de la app que bloquea http para todo lo demás sigue igual. También se aceptan listas .pls/.m3u con entradas http y las redirecciones (máximo 5). El usuario no ve ningún aviso nuevo.
+- **Pendiente de probar en el teléfono:** una radio solo-http real, una lista .pls con http, y el paso radio a música y de podcast a radio (velocidad y 8D al volver).

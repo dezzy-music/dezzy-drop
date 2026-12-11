@@ -1,0 +1,9 @@
+{
+  "sources": [
+    "https://raw.githubusercontent.com/u/r/main/letras.json",
+    { "name": "Lyrics", "url": "https://x.com/a/lrclib.json" },
+    { "repo": "someone/mochy-module", "modules": ["Thing"] },
+    { "repo": "bad repo name" },
+    "not a link"
+  ]
+}

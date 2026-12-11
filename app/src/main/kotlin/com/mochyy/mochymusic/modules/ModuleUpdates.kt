@@ -16,14 +16,14 @@ sealed interface ModuleSource {
     /** a github project's release zip, with the tag and file stamp it was added at */
     data class GitHub(val owner: String, val repo: String, val tag: String, val stamp: String) : ModuleSource
 
-    /** a service's manifest.json, with a fingerprint of the one that was added */
-    data class Link(val base: String, val fingerprint: String) : ModuleSource
+    /** a service's manifest.json, with a fingerprint of the one that was added; [file] is the exact json link when it wasn't called manifest.json */
+    data class Link(val base: String, val fingerprint: String, val file: String? = null) : ModuleSource
 
     /** what to check again to get the newer copy */
     val link: String
         get() = when (this) {
             is GitHub -> "https://github.com/$owner/$repo"
-            is Link -> base
+            is Link -> file ?: base
         }
 
     /** where it comes from, the way the module's page shows it */
@@ -48,7 +48,7 @@ internal class ModuleUpdates(
         val o = prefs.getString(SourceKey + id, null)?.let { runCatching { JSONObject(it) }.getOrNull() } ?: return null
         return when (o.optString("kind")) {
             "github" -> ModuleSource.GitHub(o.optString("owner"), o.optString("repo"), o.optString("tag"), o.optString("stamp"))
-            "link" -> ModuleSource.Link(o.optString("base"), o.optString("fingerprint"))
+            "link" -> ModuleSource.Link(o.optString("base"), o.optString("fingerprint"), o.optString("file").ifBlank { null })
             else -> null
         }
     }
@@ -106,7 +106,7 @@ internal class ModuleUpdates(
         // a module living on the home network, tailscale or this phone is checked through the client allowed to reach it
         val reach = ModuleNetworkAccess.reachOf(id)
         val through = clientFor(reach)
-        val text = runCatching { ModuleUrlGuard.fetchCappedText(through, "${source.base}/manifest.json", 256 * 1024, reach) }.getOrNull() ?: return null
+        val text = runCatching { ModuleUrlGuard.fetchCappedText(through, source.file ?: "${source.base}/manifest.json", 256 * 1024, reach) }.getOrNull() ?: return null
         if (fingerprint(text) == source.fingerprint) return Result.success(null)
         val manifest = WebModuleManifest.parse(text) ?: return null
         return Result.success(ModuleUpdate(manifest.version.takeIf { it.isNotBlank() && it != installedVersion }))
@@ -115,7 +115,7 @@ internal class ModuleUpdates(
     private fun toJson(source: ModuleSource): JSONObject = when (source) {
         is ModuleSource.GitHub -> JSONObject().put("kind", "github").put("owner", source.owner).put("repo", source.repo)
             .put("tag", source.tag).put("stamp", source.stamp)
-        is ModuleSource.Link -> JSONObject().put("kind", "link").put("base", source.base).put("fingerprint", source.fingerprint)
+        is ModuleSource.Link -> JSONObject().put("kind", "link").put("base", source.base).put("fingerprint", source.fingerprint).apply { source.file?.let { put("file", it) } }
     }
 
     companion object {

@@ -1,4 +1,4 @@
-// the module browser: mochy's bar's modules from the feed, the search and the kind picked, and fetching a module's zip to add
+// the module browser: the modules of the GitHub catalogs the person picked, the search and the kind picked, and fetching a module's zip to add
 
 package com.mochyy.mochymusic.viewmodels
 
@@ -12,7 +12,7 @@ import com.mochyy.mochymusic.modules.browser.FeedInstall
 import com.mochyy.mochymusic.modules.browser.FeedKind
 import com.mochyy.mochymusic.modules.browser.FeedModule
 import com.mochyy.mochymusic.modules.browser.FeedResult
-import com.mochyy.mochymusic.modules.browser.ModuleFeed
+import com.mochyy.mochymusic.modules.browser.CatalogFeed
 import com.mochyy.mochymusic.modules.browser.PackItem
 import com.mochyy.mochymusic.utils.dataStore
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -30,7 +30,7 @@ import javax.inject.Inject
 @HiltViewModel
 class ModuleBrowserViewModel @Inject constructor(
     @ApplicationContext private val context: Context,
-    private val feed: ModuleFeed,
+    private val catalog: CatalogFeed,
     private val registry: ModuleRegistry,
 ) : ViewModel() {
 
@@ -46,8 +46,8 @@ class ModuleBrowserViewModel @Inject constructor(
     private var loadJob: Job? = null
 
     init {
-        // signing in happens in the browser and lands here as a new session, which loads the list straight away
-        viewModelScope.launch { feed.session.collect { reload() } }
+        // loads at once, and again whenever the person turns a catalog on or off or adds or removes one
+        viewModelScope.launch { catalog.sources.collect { reload() } }
         // flipping the fork preview switch reloads at once so a previously loaded store never stays on screen
         viewModelScope.launch {
             context.dataStore.data
@@ -58,29 +58,34 @@ class ModuleBrowserViewModel @Inject constructor(
         }
     }
 
-    /** asks the feed again, or takes the list it gave a moment ago unless [fresh]; what's on screen stays while it does, so a refresh never blanks the list */
+    /** the catalogs the store reads, for the "catalog sources" sheet */
+    val sources = catalog.sources
+
+    fun setFactory(enabled: Boolean) = catalog.setFactory(enabled)
+
+    fun addSource(address: String): Boolean = catalog.add(address)
+
+    fun removeSource(address: String) = catalog.remove(address)
+
+    /** reads the catalogs again (a saved copy when there's no network); what's on screen stays while it does, so a refresh never blanks the list */
     fun reload(fresh: Boolean = false) {
         loadJob?.cancel()
-        loadJob = viewModelScope.launch { _page.value = feed.load(fresh) }
+        loadJob = viewModelScope.launch { _page.value = catalog.load() }
     }
 
-    /** counts a store module added by its link or opened as a web page, which the feed can't see on its own; a zip is counted when it comes down */
-    fun reportAdded(module: FeedModule) {
-        viewModelScope.launch { feed.reportAdded(module.id) }
-    }
+    /** the catalogs keep no count of who added what */
+    fun reportAdded(module: FeedModule) = Unit
 
-    fun signInUri(): Uri? = feed.signInUri()
+    /** the catalogs need no account */
+    fun signInUri(): Uri? = null
 
-    fun signOut() {
-        viewModelScope.launch { feed.signOut() }
-    }
+    fun signOut() = Unit
 
     /** the module checked for the add sheet before anything's added: its zip like one picked from the phone, or its link like a pasted one */
     suspend fun fetch(module: FeedModule): ModuleRegistry.LinkCheck {
         _fetching.value = module.id
         // a linked module is added from its link, so later updates come from there like any module added by link
-        val link = module.link.takeIf { module.install == FeedInstall.Link }
-        val result = if (link != null) registry.check(link) else checkZip(module.id)
+        val result = catalog.check(registry, module.link, manifest = module.install == FeedInstall.Link)
         _fetching.value = null
         return result
     }
@@ -88,15 +93,9 @@ class ModuleBrowserViewModel @Inject constructor(
     /** one of a pack's modules, checked the same way; its spinner goes by [packKey] */
     suspend fun fetchItem(module: FeedModule, item: PackItem): ModuleRegistry.LinkCheck {
         _fetching.value = packKey(module, item)
-        val link = item.link.takeIf { item.isLink }
-        val result = if (link != null) registry.check(link) else checkZip(module.id, item.id)
+        val result = catalog.check(registry, item.link, manifest = item.isLink)
         _fetching.value = null
         return result
-    }
-
-    private suspend fun checkZip(postId: String, item: String? = null): ModuleRegistry.LinkCheck {
-        val file = feed.download(postId, item) ?: return ModuleRegistry.LinkCheck.Unreachable
-        return registry.checkZip(Uri.fromFile(file))
     }
 }
 

@@ -1330,8 +1330,7 @@ class MusicService :
                 // a dragged slider sends dozens of steps a second; the player takes the latest one at most every SpeedApplyGapMs
                 .conflate()
                 .collect { params ->
-                    if (!player.currentMediaItem?.mediaId.isPodcastMediaId() &&
-                        !isAudiobookMediaId(player.currentMediaItem?.mediaId) &&
+                    if (!isSpokenItem() &&
                         player.playbackParameters != params
                     ) player.playbackParameters = params
                     delay(SpeedApplyGapMs)
@@ -1540,7 +1539,7 @@ class MusicService :
             .map { (it[SkipSilenceKey] ?: false) to (it[SkipSilenceInstantKey] ?: false) }
             .distinctUntilChanged()
             .collectLatest(scope) { (skipSilence, instantSkip) ->
-                if (!player.currentMediaItem?.mediaId.isPodcastMediaId() && !isAudiobookMediaId(player.currentMediaItem?.mediaId)) {
+                if (!isSpokenItem()) {
                     player.skipSilenceEnabled = skipSilence
                 }
                 secondaryPlayer?.skipSilenceEnabled = skipSilence
@@ -2578,11 +2577,27 @@ class MusicService :
             }
             return
         }
+        val currentId = player.currentMediaItem?.mediaId
+        if (!currentId.isRadioMediaId()) {
+            radioPreviousParameters = when {
+                currentId.isPodcastMediaId() -> podcastPreviousParameters
+                isAudiobookMediaId(currentId) -> audiobookPreviousParameters
+                else -> null
+            } ?: player.playbackParameters
+            if (!currentId.isPodcastMediaId() && !isAudiobookMediaId(currentId) &&
+                player.currentMediaItem?.metadata != null && dataStore.get(PersistentQueueKey, true)
+            ) {
+                saveQueueToDisk(onlyChanges = true)
+            }
+        }
         prepareExperiencePlayback(queue.title)
         if (sleepTimer.pauseWhenSongEnd) sleepTimer.clear()
         RadioStore.select(station)
         player.setMediaItems(queue.items)
         player.repeatMode = REPEAT_MODE_OFF
+        // a live stream plays at its own speed with no silence skipping; music's settings come back when it ends
+        player.playbackParameters = PlaybackParameters(1f, 1f)
+        player.skipSilenceEnabled = false
         player.prepare()
         player.play()
     }
@@ -2612,9 +2627,11 @@ class MusicService :
         }
         val current = player.currentMediaItem
         if (!isAudiobookMediaId(current?.mediaId)) {
-            audiobookPreviousParameters = if (current?.mediaId.isPodcastMediaId()) {
-                podcastPreviousParameters ?: player.playbackParameters
-            } else player.playbackParameters
+            audiobookPreviousParameters = when {
+                current?.mediaId.isPodcastMediaId() -> podcastPreviousParameters ?: player.playbackParameters
+                current?.mediaId.isRadioMediaId() -> radioPreviousParameters ?: player.playbackParameters
+                else -> player.playbackParameters
+            }
             audiobookPreviousShuffle = player.shuffleModeEnabled
             if (current?.metadata != null && dataStore.get(PersistentQueueKey, true)) saveQueueToDisk(onlyChanges = true)
         }
@@ -2638,6 +2655,12 @@ class MusicService :
             }
         }
     }
+
+    private var radioPreviousParameters: PlaybackParameters? = null
+
+    // radio, podcasts and audiobooks: no 8D, no per-song tuning, no instant silence skip
+    private fun isSpokenItem(id: String? = player.currentMediaItem?.mediaId): Boolean =
+        id.isRadioMediaId() || id.isPodcastMediaId() || isAudiobookMediaId(id)
 
     private var audiobookProgressJob: Job? = null
     private var audiobookPreviousParameters: PlaybackParameters? = null
@@ -2666,9 +2689,11 @@ class MusicService :
         }
         val currentId = player.currentMediaItem?.mediaId
         if (!currentId.isPodcastMediaId()) {
-            podcastPreviousParameters = if (isAudiobookMediaId(currentId)) {
-                audiobookPreviousParameters ?: player.playbackParameters
-            } else player.playbackParameters
+            podcastPreviousParameters = when {
+                isAudiobookMediaId(currentId) -> audiobookPreviousParameters ?: player.playbackParameters
+                currentId.isRadioMediaId() -> radioPreviousParameters ?: player.playbackParameters
+                else -> player.playbackParameters
+            }
         }
         if (currentId == selection.item.mediaId && player.playbackState != Player.STATE_ENDED && player.playerError == null) {
             player.setPlaybackSpeed(selection.speed.coerceIn(0.5f, 3f))
@@ -3701,7 +3726,7 @@ class MusicService :
     private fun updateEightDReverb(settings: com.mochyy.mochymusic.eq.EightDSettings) {
         val level = settings.reverbLevel.coerceIn(0f, 1f)
         val sessionId = player.audioSessionId
-        if (!settings.enabled || level <= 0f || player.playbackState == Player.STATE_IDLE ||
+        if (!settings.enabled || isSpokenItem() || level <= 0f || player.playbackState == Player.STATE_IDLE ||
             player.playbackState == Player.STATE_ENDED || sessionId <= 0 || sessionId == C.AUDIO_SESSION_ID_UNSET
         ) {
             releaseEightDReverb()
@@ -3793,6 +3818,8 @@ class MusicService :
         if (wasLiveRadio && !liveRadioItem) {
             RadioStore.clearSelection()
             player.repeatMode = dataStore.get(RepeatModeKey, REPEAT_MODE_OFF)
+            if (!podcastItem && !audiobookItem) restorePlaybackAfterSpeech(mediaItem, radioPreviousParameters)
+            radioPreviousParameters = null
         }
         if (wasPodcast && !podcastItem) {
             podcastProgressJob?.cancel()
@@ -3809,6 +3836,11 @@ class MusicService :
                 (currentQueue as? ListQueue)?.disableShuffle != true
             player.shuffleModeEnabled = keepShuffle && audiobookPreviousShuffle
         }
+        if (liveRadioItem) {
+            if (player.playbackParameters != PlaybackParameters(1f, 1f)) player.playbackParameters = PlaybackParameters(1f, 1f)
+            player.skipSilenceEnabled = false
+        }
+        audioLab.holdEightD(liveRadioItem || podcastItem || audiobookItem)
         if ((wasLiveRadio != liveRadioItem || wasPodcast != podcastItem || wasAudiobook != audiobookItem) &&
             ::mediaSession.isInitialized
         ) updateNotification()
@@ -4697,7 +4729,7 @@ class MusicService :
     private var isSilenceSkipping = false
 
     private fun handleLongSilenceDetected() {
-        if (!instantSilenceSkipEnabled.value) return
+        if (!instantSilenceSkipEnabled.value || isSpokenItem()) return
         if (silenceSkipJob?.isActive == true) return
 
         silenceSkipJob = scope.launch {
@@ -4715,7 +4747,7 @@ class MusicService :
         try {
             var hops = 0
             val silenceProcessor = playerSilenceProcessors[player] ?: return
-            while (coroutineContext.isActive && instantSilenceSkipEnabled.value && silenceProcessor.isCurrentlySilent()) {
+            while (coroutineContext.isActive && instantSilenceSkipEnabled.value && !isSpokenItem() && silenceProcessor.isCurrentlySilent()) {
                 val current = player.currentPosition
                 val target = (current + INSTANT_SILENCE_SKIP_STEP_MS).coerceAtMost(duration - 500)
 
@@ -5232,9 +5264,13 @@ class MusicService :
             createDataSourceFactory(),
             androidx.media3.extractor.DefaultExtractorsFactory(),
         )
+        // https goes the normal way; an http-only station goes through radio's own socket, so plain http stays blocked for everything else
         val radioFactory = DefaultMediaSourceFactory(
-            OkHttpDataSource.Factory(streamHttpClient.newBuilder().followSslRedirects(false).build())
-                .setUserAgent(RadioBrowser.userAgent),
+            com.mochyy.mochymusic.radio.RadioDataSource.Factory(
+                OkHttpDataSource.Factory(streamHttpClient.newBuilder().followSslRedirects(false).build())
+                    .setUserAgent(RadioBrowser.userAgent),
+                RadioBrowser.userAgent,
+            ),
         )
         val podcastFactory = DefaultMediaSourceFactory(
             DefaultDataSource.Factory(this, OkHttpDataSource.Factory(

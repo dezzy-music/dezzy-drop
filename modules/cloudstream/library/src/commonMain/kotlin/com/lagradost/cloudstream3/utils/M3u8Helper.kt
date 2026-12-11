@@ -140,7 +140,11 @@ object M3u8Helper2 {
         val parsed = HlsPlaylistParser.parse(m3u8.streamUrl, response)
 
         var anyFound = false
-        if (parsed != null) {
+        // Dezzy: when the audio lives in its own playlist (#EXT-X-MEDIA TYPE=AUDIO, e.g. Voe),
+        // splitting the master into video variants drops the audio and the movie plays silent.
+        // Keep the master whole so the player joins video and audio (quality becomes automatic).
+        val hasSeparateAudio = parsed?.audios?.any { it.url != null } == true
+        if (parsed != null && !hasSeparateAudio) {
             for (video in parsed.variants) {
                 // The m3u8 should not be split it that causes a loss of audio, however this can not be done reliably
                 // Therefore that should be figured out on the extension level, so only "trick play" is checked for

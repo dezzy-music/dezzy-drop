@@ -37,6 +37,10 @@ import com.mochyy.mochymusic.ui.theme.CustomBackgroundStore
 import com.mochyy.mochymusic.utils.dataStore
 import com.mochyy.mochymusic.utils.get
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.map
+import androidx.core.content.ContextCompat
+import com.mochyy.mochymusic.utils.AppIcons
 
 internal fun installStreamSkin() {
     StreamSkin.appearance = ::streamAppearance
@@ -76,6 +80,9 @@ private fun streamAppearance(context: Context): StreamSkin.Appearance {
         glass = p.chromeGlass.copy(alpha = 0.82f).toArgb(),
         pillBg = p.pillActiveBg.toArgb(),
         pillText = p.pillActiveText.toArgb(),
+        mark = AppIcons.markChangeFlow(context).map { AppIcons.videoMarkRes(context) }
+            .distinctUntilChanged()
+            .map { ContextCompat.getDrawable(context, it) },
     )
 }
 

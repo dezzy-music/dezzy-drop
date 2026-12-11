@@ -176,6 +176,12 @@ internal fun VideosDrawerContent(
                         onClick = { onNavigateRoute(DOWNLOADS_ROUTE) },
                     )
                     DrawerNavPill(
+                        iconRes = R.drawable.lock,
+                        label = stringResource(R.string.vault_title),
+                        selected = currentRoute == com.mochyy.mochymusic.video.vault.VideoVault.Route,
+                        onClick = { onNavigateRoute(com.mochyy.mochymusic.video.vault.VideoVault.Route) },
+                    )
+                    DrawerNavPill(
                         iconRes = R.drawable.edit,
                         label = stringResource(R.string.videos_drawer_notes),
                         selected = isNotes,
@@ -205,26 +211,11 @@ private fun DrawerBrandHeader() {
         horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         Icon(
-            painter = painterResource(R.drawable.nav_d_filled),
-            contentDescription = null,
+            painter = com.mochyy.mochymusic.ui.component.rememberAppMarkPainter(videoHeader = true),
+            contentDescription = "Dezzy",
             tint = palette.primary,
             modifier = Modifier.size(30.dp),
         )
-        Column {
-            Text(
-                text = stringResource(R.string.vid_app_name_uppercase),
-                color = palette.primary,
-                fontSize = 18.sp,
-                fontWeight = FontWeight.Bold,
-                letterSpacing = 0.8.sp,
-            )
-            Text(
-                text = stringResource(R.string.videos_drawer_subtitle),
-                color = palette.secondary,
-                fontSize = 12.sp,
-                fontWeight = FontWeight.Medium,
-            )
-        }
     }
 }
 

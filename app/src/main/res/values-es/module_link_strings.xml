@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="modules_link_json_no_purpose">Ese enlace es un archivo JSON, pero no dice qué hace. Un módulo necesita recursos (como letras, búsqueda o stream), un aspecto o efectos de audio.</string>
+    <string name="modules_link_json_list">Ese enlace es una lista de enlaces. Ábrelo por separado para añadirlos todos de una vez.</string>
+</resources>

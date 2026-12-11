@@ -485,6 +485,15 @@ class AudioLabStore @Inject constructor(
         pushDezzySound()
     }
 
+    // radio, podcasts and audiobooks play without 8D; the saved 8D settings are not touched, so music gets them back as they were
+    private var eightDHeld = false
+
+    fun holdEightD(hold: Boolean) {
+        if (eightDHeld == hold) return
+        eightDHeld = hold
+        pushFx()
+    }
+
     private fun pushFx() {
         pushDezzySound()
         audioFx.reverb = _reverb.value.toParams()
@@ -493,7 +502,7 @@ class AudioLabStore @Inject constructor(
         val stage = _stage.value
         audioFx.stage = stage.toParams(speaker = _stageOutput.value.isSpeaker(stage))
         if (stage.enabled) loadHrtf()
-        audioFx.eightD = _eightD.value.toParams()
+        audioFx.eightD = _eightD.value.toParams().let { if (eightDHeld) it.copy(enabled = false) else it }
         audioFx.replayGain = _normalize.value.toParams()
         val curve = _volume.value.toCurve()
         if (curve != audioFx.volumeCurve) audioFx.volumeCurve = curve

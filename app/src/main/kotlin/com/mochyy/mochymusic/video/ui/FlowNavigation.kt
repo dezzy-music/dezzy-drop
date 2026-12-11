@@ -459,6 +459,10 @@ fun NavGraphBuilder.flowAppGraph(
 
     downloadsRoutes(navController, mediaNavigator, playerViewModel, onMusicStarted)
 
+    page(com.mochyy.mochymusic.video.vault.VideoVault.Route) {
+        com.mochyy.mochymusic.video.vault.VaultScreen(onBack = { navController.popBackStack() })
+    }
+
     localMediaRoutes(navController, playerViewModel, onMusicStarted)
 
     postRoutes(navController, mediaNavigator)

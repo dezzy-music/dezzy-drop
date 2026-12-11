@@ -3,6 +3,12 @@
 Se actualiza al terminar cada función. Leer esto primero en vez de releer el código.
 K = `app/src/main/kotlin/com/mochyy/mochymusic`. Nada de esto está en git todavía (sin commit).
 
+## Estado 2026-12-11 (lo dijo el usuario; manda sobre lo de abajo)
+- YA HECHOS: tema claro (07), transición de portada (14), copia de seguridad (08/11). Encargos 26-28 hechos (Dezzy Stream con piel y torrents, novedades de Mochy 10.2.0 y Flow). Encargo 29 (bóveda, icono en Videos/Stream, catálogo de módulos en `catalog-repo/`) programado, compilando.
+- Pendientes reales: landing (16), audiolibros (17) y podcasts (`design/podcasts-encargo.md`); de OpenTune solo quedan a medias el audio y el DJ (todo lo demás de OpenTune ya está o ya no se quiere); APK + prueba en teléfono de todo; crear el repo `dezzy-music/mochy-module-catalog`.
+- Social en pausa: no tomar en cuenta llamadas de grupo, reacciones en grupos ni notas de voz.
+- Clips: idea de usarlos como fondo tipo Canvas; el usuario aún no decide.
+
 ## Hecho (compila y pasan las pruebas)
 | Función | Dónde | Bocetos / encargo | Notas |
 |---|---|---|---|
@@ -116,3 +122,9 @@ Todo lo de esta lista desde la última instalación (APK universal release, 2026
 - Encargos 22 y 22b HECHOS por Codex (2026-12-10): mapa sin trabajo pesado en el hilo principal, 76 países (Apple+kworb), Experiencias con datos reales, y las dos pantallas siguen tema claro/oscuro/fondo propio. Compila. Falta probar en teléfono.
 - Encargo 21 HECHO por Codex (Sonido Dezzy, compila, 4 pruebas). Encargo 23 empezado por Codex y terminado por el escritor (2026-12-10): compila; gallery-dl sin integrar (tableros de Pinterest no). Falta APK y prueba en teléfono de 22, 22b, 21, 23 y 24.
 - PENDIENTE (decidido 2026-12-10): integrar CloudStream (GPL-3) en Videos para películas, series y anime, con el sistema de extensiones de CloudStream y el diseño de Dezzy. Dezzy NO trae extensiones de fábrica; cada usuario agrega sus repositorios. Hacer encargo después del 25.
+
+### Apps de contenido (2026-12-11)
+- **Radio**: boceto APROBADO `design/radio-boceto.png` (`radio-hacer.py`). Contenido de RadioDroid / radio-browser.info, interfaz 100% Dezzy (negro, claro, estilo Dezzy, fondo con imagen). El vinilo (DiscCover) lleva el logo/carátula real de la estación y sus colores salen de la paleta de esa carátula. Encargo `design/encargos/30-radio.md`.
+- **Podcasts**: APROBADO `design/podcasts2-boceto.png` (`podcasts2-hacer.py`, 9 pantallas). Contenido de AntennaPod, interfaz Dezzy. Sin importar de Spotify (el usuario lo quitó). Reemplaza la idea de la radio de madera. Encargo `31-podcasts.md` (después del 30).
+- **Audiolibros**: Voice descartado (no trae catálogo). Solo audiolibros, solo Internet Archive (colección audio_bookspoetry, mediatype:audio, ~75 mil, incluye LibriVox). Boceto APROBADO `design/audiolibros2-boceto.png` (`audiolibros2-hacer.py`). Encargo `32-audiolibros.md` (después del 31), reemplaza al 17.
+- **Bug Dezzy Stream** (reportado 2026-12-11): algunas películas sin sonido y tardan en empezar. El APK del teléfono es viejo (sin torrents). Falta ver logcat.

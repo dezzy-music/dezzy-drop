@@ -315,7 +315,7 @@ internal fun SettingsGridContent(
                 artwork = { DeviceIntegrationCardArtwork() },
             )
 
-            if (ModuleFeed.FeedUrl.isNotBlank()) {
+            if (ModuleFeed.StoreShown) {
                 SettingsGridCard(
                     title = stringResource(R.string.settings_module_store),
                     iconRes = R.drawable.puzzle,

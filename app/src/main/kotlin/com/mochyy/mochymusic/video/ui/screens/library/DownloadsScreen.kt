@@ -21,6 +21,7 @@ import androidx.compose.material.icons.filled.Checklist
 import androidx.compose.material.icons.filled.SelectAll
 import androidx.compose.material.icons.outlined.Delete
 import androidx.compose.material.icons.outlined.FolderOpen
+import androidx.compose.material.icons.outlined.Lock
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -76,6 +77,7 @@ import com.mochyy.mochymusic.video.ui.components.shared.MediaKind
 import com.mochyy.mochymusic.video.ui.components.shared.dismissKeyboardOnPress
 import com.mochyy.mochymusic.video.ui.components.shared.flowGridColumns
 import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.launch
 
 @Composable
 fun DownloadsScreen(
@@ -141,6 +143,34 @@ fun DownloadsScreen(
         } else {
             viewModel.deleteDownloads(deletion.ids)
             exitSelection()
+        }
+    }
+    val vaultScope = androidx.compose.runtime.rememberCoroutineScope()
+    val moveToVault = { ids: Set<String> ->
+        val chosen = uiState.downloadedVideos.filter { it.video.id in ids }
+        exitSelection()
+        vaultScope.launch {
+            var moved = 0
+            for (item in chosen) {
+                val source =
+                    if (com.mochyy.mochymusic.video.data.video.storage.DownloadFiles.isDocument(item.filePath)) {
+                        item.filePath.toUri()
+                    } else {
+                        android.net.Uri.fromFile(java.io.File(item.filePath))
+                    }
+                val mime = if (item.filePath.endsWith(".webm", true)) "video/webm" else if (item.filePath.endsWith(".mkv", true)) "video/x-matroska" else "video/mp4"
+                // only after the encrypted copy was checked does the original go
+                val stored = runCatching {
+                    com.mochyy.mochymusic.video.vault.VideoVault.importVideo(context, source, item.video.title, mime, item.video.duration * 1000L)
+                }.isSuccess
+                if (stored) {
+                    viewModel.cancelDownloads(setOf(item.video.id))
+                    moved++
+                }
+            }
+            snackbarHostState.showSnackbar(
+                if (moved > 0) context.getString(R.string.vault_moved_count, moved) else context.getString(R.string.vault_move_failed),
+            )
         }
     }
     val swipeDelete = { id: String ->
@@ -300,6 +330,7 @@ fun DownloadsScreen(
                 summary = pluralStringResource(R.plurals.vid_selected_count_template, selectedIds.size, selectedIds.size),
                 actions =
                     listOf(
+                        FlowSelectionAction(Icons.Outlined.Lock, stringResource(R.string.vault_move_to)) { moveToVault(selectedIds) },
                         FlowSelectionAction(Icons.Outlined.Delete, stringResource(R.string.vid_action_delete)) {
                             delete(PendingDeletion(selectedIds, title = null))
                         },

@@ -232,7 +232,21 @@ class LinkDownloadWorker(context: Context, params: WorkerParameters) : Coroutine
             it.isFile && it.name.substringBeforeLast('.') == "media" &&
                 it.extension.lowercase() in (if (audio) AudioExtensions else VideoExtensions)
         } ?: error("Missing output")
-        if (!audio) return publishDownload(context, file, title, videoMime(file.extension)).toString()
+        if (!audio) {
+            val mime = videoMime(file.extension)
+            if (com.mochyy.mochymusic.video.vault.VideoVault.savesDownloads(context)) {
+                // straight into the vault: no public copy is ever made. If it fails, it is saved the normal way.
+                val stored = try {
+                    com.mochyy.mochymusic.video.vault.VideoVault.importVideo(context, Uri.fromFile(file), title, mime)
+                } catch (cancel: CancellationException) {
+                    throw cancel
+                } catch (_: Exception) {
+                    null
+                }
+                if (stored != null) return "vault:${stored.id}"
+            }
+            return publishDownload(context, file, title, mime).toString()
+        }
         return saveAudio(file)
     }
 

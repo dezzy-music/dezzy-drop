@@ -78,7 +78,7 @@ private val BannerCutBrush = Brush.verticalGradient(0f to Color.Transparent, 0.4
 internal fun moduleTransitionKey(postId: String) = "module-$postId"
 
 /** what a module's button says: it can be added, a newer one is out, it's already in, it's paid and not theirs yet, a web page to open, or a pack to look inside */
-enum class BrowserAction { Add, Update, Added, Locked, Open, View }
+enum class BrowserAction { Add, Update, Added, Locked, Open, View, Unavailable }
 
 /** the signed-in person's avatar, with a dot that's green while they're in mochy's bar */
 @Composable
@@ -190,6 +190,13 @@ private fun ModuleRow(module: FeedModule, action: BrowserAction, fetching: Boole
             if (line.isNotEmpty()) {
                 Text(line, color = BrowserSoft, fontFamily = InterFontFamily, fontWeight = FontWeight.Medium, fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
+            // a catalog module also says what it does and which catalog it came from
+            if (module.fromCatalog != null) {
+                if (module.blurb.isNotBlank()) {
+                    Text(module.blurb, color = BrowserSoft, fontFamily = InterFontFamily, fontSize = 12.sp, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                }
+                Text(stringResource(R.string.catalog_from, module.fromCatalog), color = BrowserSoft.copy(alpha = 0.7f), fontFamily = InterFontFamily, fontSize = 11.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            }
             // the list shows its flairs in the same colours as the hub; version and size wait on its page
             if (detail && module.tags.isNotEmpty()) {
                 FlairRow(remember(module.tags) { ModuleFlairs.ofTags(module.tags.take(2)) }, Modifier.padding(top = 4.dp), small = true)
@@ -210,11 +217,12 @@ private fun CardPill(action: BrowserAction, fetching: Boolean, getLabel: Boolean
         BrowserAction.Locked -> R.string.module_browser_locked
         BrowserAction.Open -> R.string.module_browser_open
         BrowserAction.View -> R.string.module_browser_view
+        BrowserAction.Unavailable -> R.string.catalog_unavailable_short
     }
     // an update stands out in white; added and locked step back
     val (fill, ink) = when (action) {
         BrowserAction.Update -> Color.White to Color.Black
-        BrowserAction.Added, BrowserAction.Locked -> BrowserPillQuiet to BrowserSoft
+        BrowserAction.Added, BrowserAction.Locked, BrowserAction.Unavailable -> BrowserPillQuiet to BrowserSoft
         else -> BrowserPill to Color.White.copy(alpha = 0.85f)
     }
     Box(
@@ -327,6 +335,7 @@ internal fun ActionPill(action: BrowserAction, fetching: Boolean, getLabel: Bool
         BrowserAction.Locked -> R.string.module_browser_locked
         BrowserAction.Open -> R.string.module_browser_open
         BrowserAction.View -> R.string.module_browser_view
+        BrowserAction.Unavailable -> R.string.catalog_unavailable_short
     }
     Box(
         modifier = Modifier

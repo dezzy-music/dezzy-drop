@@ -219,6 +219,14 @@ object AppIcons {
     }
 
     @DrawableRes
+    fun videoMarkRes(context: Context): Int = when (current(context).family) {
+        AppIconFamily.Star -> R.drawable.small_icon_star
+        AppIconFamily.DPlay -> R.drawable.small_icon_d
+        // Use the star until the Anime mark is approved for video headers.
+        AppIconFamily.Anime -> R.drawable.small_icon_star
+    }
+
+    @DrawableRes
     fun smallIconFor(icon: AppIcon): Int = when (icon.family) {
         AppIconFamily.DPlay -> R.drawable.small_icon_d
         AppIconFamily.Star -> R.drawable.small_icon_star

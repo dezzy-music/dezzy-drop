@@ -11,6 +11,7 @@ import androidx.compose.material.icons.automirrored.outlined.PlaylistPlay
 import androidx.compose.material.icons.outlined.Delete
 import androidx.compose.material.icons.outlined.FolderOff
 import androidx.compose.material.icons.outlined.Info
+import androidx.compose.material.icons.outlined.Lock
 import androidx.compose.material.icons.outlined.MusicNote
 import androidx.compose.material.icons.outlined.QueuePlayNext
 import androidx.compose.material.icons.outlined.Share
@@ -48,6 +49,7 @@ internal class LocalFileActions(
     val onAddToQueue: (LocalMediaItem) -> Unit,
     val onShare: (List<LocalMediaItem>) -> Unit,
     val onHideFolder: (LocalMediaItem) -> Unit,
+    val onMoveToVault: (LocalMediaItem) -> Unit,
     val onDelete: (List<LocalMediaItem>) -> Unit,
     val deleteMovesToTrash: Boolean,
 )
@@ -125,6 +127,11 @@ internal fun LocalFileMenu(
             rows =
                 listOfNotNull(
                     actionRow("details", Icons.Outlined.Info, stringResource(R.string.vid_details_metadata)) { page = LocalMenuPage.Details },
+                    if (item.isVideo) {
+                        actionRow("vault", Icons.Outlined.Lock, stringResource(R.string.vault_move_to), stringResource(R.string.vault_move_supporting)) {
+                            sheet.hideThen { actions.onMoveToVault(item) }
+                        }
+                    } else null,
                     item.folderName.takeIf { it.isNotBlank() }?.let { folder ->
                         actionRow("hide_folder", Icons.Outlined.FolderOff, stringResource(R.string.vid_local_menu_hide_folder), folder) {
                             sheet.hideThen { actions.onHideFolder(item) }

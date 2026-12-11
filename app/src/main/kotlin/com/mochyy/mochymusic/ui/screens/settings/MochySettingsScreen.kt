@@ -357,7 +357,7 @@ fun MochySettingsScreen(navController: NavController, pane: SettingsPane? = null
                                 RecommendedCard(recommendations = recommendations, open = open)
 
                                 // a build without the module feed (most forks) has no store to open
-                                if (ModuleFeed.FeedUrl.isNotBlank()) {
+                                if (ModuleFeed.StoreShown) {
                                     Spacer(modifier = Modifier.height(14.dp))
                                     ModuleStoreCard(
                                         onClick = { open(ModuleBrowserRoute) },

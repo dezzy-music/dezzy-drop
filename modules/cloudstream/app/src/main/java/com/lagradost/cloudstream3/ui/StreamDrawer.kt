@@ -20,6 +20,7 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.isVisible
 import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.lifecycleScope
 import androidx.navigation.NavController
 import androidx.navigation.ui.NavigationUI
 import com.lagradost.cloudstream3.APIHolder
@@ -29,6 +30,8 @@ import com.lagradost.cloudstream3.databinding.ActivityMainBinding
 import com.lagradost.cloudstream3.plugins.PluginManager
 import com.lagradost.cloudstream3.ui.home.HomeViewModel
 import kotlin.math.roundToInt
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.launch
 
 internal class StreamDrawer(
     private val activity: MainActivity,
@@ -113,7 +116,6 @@ internal class StreamDrawer(
         (header.getChildAt(0) as TextView).setTextColor(foregroundColor)
         val headerBrand = header.getChildAt(1) as LinearLayout
         (headerBrand.getChildAt(0) as ImageView).setColorFilter(foregroundColor)
-        (headerBrand.getChildAt(1) as TextView).setTextColor(foregroundColor)
         val radii = if (root.layoutDirection == View.LAYOUT_DIRECTION_RTL) {
             floatArrayOf(dp(30).toFloat(), dp(30).toFloat(), 0f, 0f, 0f, 0f, dp(30).toFloat(), dp(30).toFloat())
         } else {
@@ -203,16 +205,27 @@ internal class StreamDrawer(
     private fun brand() = LinearLayout(activity).apply {
         gravity = Gravity.CENTER_VERTICAL
         addView(ImageView(activity).apply {
+            contentDescription = label
             setImageResource(R.drawable.cloudstream_dezzy_mark)
             setColorFilter(foregroundColor)
+            var markJob: Job? = null
+            addOnAttachStateChangeListener(object : View.OnAttachStateChangeListener {
+                override fun onViewAttachedToWindow(view: View) {
+                    val marks = StreamSkin.appearance?.invoke(activity)?.mark ?: return
+                    markJob = activity.lifecycleScope.launch {
+                        marks.collect { icon ->
+                            if (icon == null) setImageResource(R.drawable.cloudstream_dezzy_mark)
+                            else setImageDrawable(icon)
+                        }
+                    }
+                }
+
+                override fun onViewDetachedFromWindow(view: View) {
+                    markJob?.cancel()
+                    markJob = null
+                }
+            })
         }, LinearLayout.LayoutParams(dp(30), dp(30)))
-        addView(TextView(activity).apply {
-            text = label
-            textSize = 20f
-            setTextColor(foregroundColor)
-            setTypeface(typeface, Typeface.BOLD)
-            setPadding(dp(7), 0, 0, 0)
-        })
     }
 
     private fun row(

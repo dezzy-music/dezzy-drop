@@ -201,7 +201,7 @@ fun ModuleStoreScreen(navController: NavController, post: String, viewModel: Mod
                     Modifier.fillMaxWidth().height(52.dp).clip(RoundedCornerShape(26.dp)).background(PageCard).clickable { context.openDevUrl(module.postUrl) },
                     contentAlignment = Alignment.Center,
                 ) {
-                    Text(stringResource(R.string.module_store_open_post), color = PageInk, fontFamily = InterFontFamily, fontWeight = FontWeight.SemiBold, fontSize = 16.sp)
+                    Text(stringResource(if (module.fromCatalog != null) R.string.catalog_open_repo else R.string.module_store_open_post), color = PageInk, fontFamily = InterFontFamily, fontWeight = FontWeight.SemiBold, fontSize = 16.sp)
                 }
             }
             Spacer(Modifier.height(bottom + 40.dp))
@@ -263,9 +263,17 @@ private fun StoreHeader(module: FeedModule, action: BrowserAction, fetching: Boo
                 module.name, color = Color.White, fontFamily = InterFontFamily, fontWeight = FontWeight.Bold,
                 fontSize = 26.sp, lineHeight = 30.sp, letterSpacing = (-0.8).sp, maxLines = 2, overflow = TextOverflow.Ellipsis,
             )
+            val context = LocalContext.current
             module.author?.let {
                 Spacer(Modifier.height(2.dp))
-                Text(stringResource(R.string.module_browser_by, it), color = PageSoft, fontFamily = InterFontFamily, fontWeight = FontWeight.Medium, fontSize = 15.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                // a catalog module's maker links to its repository
+                Text(
+                    stringResource(R.string.module_browser_by, it), color = PageSoft, fontFamily = InterFontFamily, fontWeight = FontWeight.Medium, fontSize = 15.sp, maxLines = 1, overflow = TextOverflow.Ellipsis,
+                    modifier = if (module.fromCatalog != null) Modifier.clickable { context.openDevUrl(module.postUrl) } else Modifier,
+                )
+            }
+            module.fromCatalog?.let {
+                Text(stringResource(R.string.catalog_from, it), color = PageSoft, fontFamily = InterFontFamily, fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
         }
         // a pack has no one thing to get, its modules each have their own button below
@@ -310,10 +318,11 @@ private fun GetButton(action: BrowserAction, fetching: Boolean, onClick: () -> U
         BrowserAction.Locked -> R.drawable.lock to R.string.module_browser_locked
         BrowserAction.Open -> R.drawable.language to R.string.module_browser_open
         BrowserAction.View -> R.drawable.download to R.string.module_browser_view
+        BrowserAction.Unavailable -> R.drawable.lock to R.string.catalog_unavailable_short
     }
     val (fill, ink) = when (action) {
         BrowserAction.Added -> RemoveFill to RemoveInk
-        BrowserAction.Locked -> PageCard to Color.White
+        BrowserAction.Locked, BrowserAction.Unavailable -> PageCard to Color.White
         else -> Color.White to Color.Black
     }
     Box(

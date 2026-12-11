@@ -179,15 +179,14 @@ fun HomeScreen(
             header = {
                 FlowTopBar(
                     title = {
-                        Text(
-                            stringResource(R.string.vid_app_name_uppercase),
-                            modifier = logoClicks,
-                            style =
-                                MaterialTheme.typography.titleLarge.copy(
-                                    fontWeight = FontWeight.ExtraBold,
-                                    letterSpacing = 1.sp,
-                                ),
-                        )
+                        if (showAppLogoIcon) {
+                            Icon(
+                                painter = com.mochyy.mochymusic.ui.component.rememberAppMarkPainter(videoHeader = true),
+                                contentDescription = "Dezzy",
+                                tint = com.mochyy.mochymusic.ui.theme.AppThemeState.palette.primary,
+                                modifier = Modifier.size(28.dp).then(logoClicks),
+                            )
+                        }
                     },
                     leading = {
                         Row(
@@ -199,14 +198,6 @@ fun HomeScreen(
                                     imageVector = Icons.Filled.Menu,
                                     contentDescription = stringResource(R.string.videos_drawer_menu),
                                     modifier = Modifier.size(24.dp),
-                                )
-                            }
-                            if (showAppLogoIcon) {
-                                Icon(
-                                    painter = painterResource(R.drawable.nav_d_filled),
-                                    contentDescription = null,
-                                    tint = MaterialTheme.colorScheme.onSurface,
-                                    modifier = Modifier.size(28.dp).then(logoClicks),
                                 )
                             }
                         }

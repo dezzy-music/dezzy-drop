@@ -220,6 +220,20 @@ fun ModuleBrowserScreen(
                         )
                     }
                 }
+                item(key = "catalog-sources", contentType = "footer") {
+                    Text(
+                        stringResource(R.string.catalog_sources_title),
+                        color = Color.White.copy(alpha = 0.6f),
+                        fontFamily = InterFontFamily,
+                        fontSize = 13.sp,
+                        textAlign = TextAlign.Center,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(top = 30.dp)
+                            .clickable { overlay.showCatalogSources(viewModel) }
+                            .padding(vertical = 10.dp),
+                    )
+                }
                 if (person != null) {
                     item(key = "sign-out", contentType = "footer") {
                         Text(
@@ -416,7 +430,9 @@ internal fun rememberStoreAdd(viewModel: ModuleBrowserViewModel, modules: Module
     val scope = rememberCoroutineScope()
     return remember(viewModel, modules, navController, overlay, context) {
         { module ->
-            if (module.locked) {
+            if (!module.available) {
+                Toast.makeText(context, context.getString(R.string.catalog_unavailable), Toast.LENGTH_SHORT).show()
+            } else if (module.locked) {
                 Toast.makeText(context, context.getString(R.string.module_browser_locked_note, module.name), Toast.LENGTH_LONG).show()
                 context.openDevUrl(module.postUrl)
             } else if (module.install == FeedInstall.Web) {
@@ -512,6 +528,7 @@ private fun linkKey(link: String): String {
 }
 
 internal fun actionFor(module: FeedModule, added: AddedModules): BrowserAction {
+    if (!module.available) return BrowserAction.Unavailable
     if (module.locked) return BrowserAction.Locked
     return when (module.install) {
         FeedInstall.Web -> BrowserAction.Open

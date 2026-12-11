@@ -135,7 +135,7 @@ internal fun RadioScreen(navController: NavController) {
                 Modifier.fillMaxWidth().height(56.dp).padding(horizontal = 8.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                RadioIconButton(R.drawable.arrow_back_ios, R.string.radio_back, ::goBack)
+                RadioIconButton(R.drawable.arrow_back_ios, R.string.radio_back) { goBack() }
                 Text(
                     stringResource(if (isSearch) R.string.radio_search else R.string.radio_title),
                     modifier = Modifier.weight(1f), fontWeight = FontWeight.ExtraBold, fontSize = 22.sp,

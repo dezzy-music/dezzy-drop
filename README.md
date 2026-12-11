@@ -203,6 +203,14 @@ Never commit your keys. Libre.fm works without any key.
 
 ---
 
+## Module authors: get listed in the free catalog
+
+The module store reads a public, free catalog kept in its own repo, [dezzy-music/mochy-module-catalog](https://github.com/dezzy-music/mochy-module-catalog). No account, no Discord, no payment.
+
+- Add the topic `mochy-module` to your GitHub repo and publish a release with your `.mochypck` (or a zip with a `manifest.json` in it). A daily robot finds it and opens a pull request to add it; it enters once the catalog owner approves.
+- Or open a pull request that adds your `owner/repo` to `sources.json` in that repo.
+- A module only gets the Install button if its latest release has a `.mochypck` or a zip with `manifest.json` (or a plain `manifest.json` in the repo with no `code` file next to it). Otherwise it shows "No disponible por ahora".
+
 ## Contributing
 
 Want to send a fix? Read [CONTRIBUTING](.github/CONTRIBUTING.md) first. The short version:
