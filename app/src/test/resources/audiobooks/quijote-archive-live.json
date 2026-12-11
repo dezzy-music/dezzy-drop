@@ -1,0 +1,66 @@
+{
+  "metadata": {
+    "identifier": "don_quijote_vol1_0706_librivox",
+    "title": "Don Quijote, Volume 1",
+    "mediatype": "audio",
+    "runtime": "21:10:20",
+    "collection": [
+      "librivoxaudio",
+      "audio_bookspoetry"
+    ],
+    "language": "spa"
+  },
+  "files": [
+    {
+      "name": "quijote_vol1_01_cervantes.mp3",
+      "format": "VBR MP3",
+      "length": "420.36"
+    },
+    {
+      "name": "quijote_vol1_01_cervantes.ogg",
+      "format": "Ogg Vorbis",
+      "original": "quijote_vol1_01_cervantes.mp3",
+      "length": "419.86"
+    },
+    {
+      "name": "quijote_vol1_01_cervantes_64kb.mp3",
+      "length": "07:00",
+      "format": "64Kbps MP3",
+      "original": "quijote_vol1_01_cervantes.mp3"
+    },
+    {
+      "name": "quijote_vol1_02_cervantes.mp3",
+      "format": "VBR MP3",
+      "length": "1670.78"
+    },
+    {
+      "name": "quijote_vol1_02_cervantes.ogg",
+      "format": "Ogg Vorbis",
+      "original": "quijote_vol1_02_cervantes.mp3",
+      "length": "1670.32"
+    },
+    {
+      "name": "quijote_vol1_02_cervantes_64kb.mp3",
+      "length": "27:50",
+      "format": "64Kbps MP3",
+      "original": "quijote_vol1_02_cervantes.mp3"
+    },
+    {
+      "name": "quijote_vol1_03_cervantes.mp3",
+      "format": "VBR MP3",
+      "length": "2621.2"
+    },
+    {
+      "name": "quijote_vol1_03_cervantes.ogg",
+      "format": "Ogg Vorbis",
+      "original": "quijote_vol1_03_cervantes.mp3",
+      "length": "2620.55"
+    },
+    {
+      "name": "quijote_vol1_03_cervantes_64kb.mp3",
+      "length": "43:41",
+      "format": "64Kbps MP3",
+      "original": "quijote_vol1_03_cervantes.mp3"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "chapters": [
+    {
+      "title": "Welcome to The Changelog",
+      "startTime": 0
+    },
+    {
+      "title": "Sponsor: ClickHouse Observability",
+      "startTime": 65
+    },
+    {
+      "title": "John is back!",
+      "startTime": 299
+    }
+  ]
+}
