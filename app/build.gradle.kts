@@ -469,6 +469,7 @@ dependencies {
 
     implementation(libs.appcompat)
     implementation(libs.biometric)
+    implementation(libs.maplibre)
     implementation(libs.androidx.adaptive)
     implementation(libs.androidx.adaptive.layout)
     implementation(libs.androidx.adaptive.navigation)

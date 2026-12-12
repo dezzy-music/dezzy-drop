@@ -6,6 +6,7 @@ import android.graphics.Color
 import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
 import android.graphics.drawable.RippleDrawable
+import android.net.Uri
 import android.content.res.ColorStateList
 import android.view.Gravity
 import android.view.View
@@ -20,7 +21,9 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.isVisible
 import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.NavController
 import androidx.navigation.ui.NavigationUI
 import com.lagradost.cloudstream3.APIHolder
@@ -29,6 +32,8 @@ import com.lagradost.cloudstream3.R
 import com.lagradost.cloudstream3.databinding.ActivityMainBinding
 import com.lagradost.cloudstream3.plugins.PluginManager
 import com.lagradost.cloudstream3.ui.home.HomeViewModel
+import com.lagradost.cloudstream3.ui.account.AccountHelper.showAccountSelectLinear
+import com.lagradost.cloudstream3.utils.ImageLoader.loadImage
 import kotlin.math.roundToInt
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
@@ -41,6 +46,8 @@ internal class StreamDrawer(
     private val root = binding.homeRoot
     private val contentPane = binding.navView.parent as View
     private val header = LinearLayout(activity)
+    private val search = ImageView(activity)
+    private val avatar = ImageView(activity)
     private val layer = FrameLayout(activity)
     private val scrim = View(activity)
     private val panel = FrameLayout(activity)
@@ -67,6 +74,36 @@ internal class StreamDrawer(
         }
         header.addView(menuButton, LinearLayout.LayoutParams(dp(52), dp(52)))
         header.addView(brand(), LinearLayout.LayoutParams(0, dp(52), 1f))
+        search.apply {
+            setImageResource(R.drawable.search_icon)
+            contentDescription = activity.getString(R.string.search_hint)
+            scaleType = ImageView.ScaleType.CENTER
+            background = ripple()
+            setOnClickListener {
+                if (nav.currentDestination?.id != R.id.navigation_search) {
+                    binding.navView.menu.findItem(R.id.navigation_search)?.let { item ->
+                        NavigationUI.onNavDestinationSelected(item, nav)
+                    }
+                }
+            }
+        }
+        header.addView(search, LinearLayout.LayoutParams(dp(48), dp(52)))
+        val profileButton = FrameLayout(activity).apply {
+            contentDescription = activity.getString(R.string.account)
+            background = ripple()
+            setOnClickListener { activity.showAccountSelectLinear() }
+            avatar.scaleType = ImageView.ScaleType.CENTER_CROP
+            avatar.background = GradientDrawable().apply { shape = GradientDrawable.OVAL }
+            avatar.clipToOutline = true
+            addView(avatar, FrameLayout.LayoutParams(dp(30), dp(30), Gravity.CENTER))
+        }
+        header.addView(profileButton, LinearLayout.LayoutParams(dp(48), dp(52)))
+        activity.lifecycleScope.launch {
+            activity.repeatOnLifecycle(Lifecycle.State.STARTED) {
+                showProfile(StreamSkin.profile?.invoke(activity))
+                StreamSkin.profileUpdates?.invoke(activity)?.collect(::showProfile)
+            }
+        }
         root.addView(header, FrameLayout.LayoutParams(-1, dp(52), Gravity.TOP))
 
         scrim.setBackgroundColor(0x52000000)
@@ -114,6 +151,7 @@ internal class StreamDrawer(
 
     fun refreshColors() {
         (header.getChildAt(0) as TextView).setTextColor(foregroundColor)
+        search.setColorFilter(foregroundColor)
         val headerBrand = header.getChildAt(1) as LinearLayout
         (headerBrand.getChildAt(0) as ImageView).setColorFilter(foregroundColor)
         val radii = if (root.layoutDirection == View.LAYOUT_DIRECTION_RTL) {
@@ -127,6 +165,12 @@ internal class StreamDrawer(
         }
         tint.setBackgroundColor(StreamSkin.glass(activity))
         if (layer.isVisible) populate()
+    }
+
+    private fun showProfile(profile: StreamSkin.Profile?) {
+        val uri = profile?.image?.takeIf(String::isNotBlank)?.let(Uri::parse)
+        if (uri == null) avatar.loadImage(R.drawable.cloudstream_dezzy_mark)
+        else avatar.loadImage(uri)
     }
 
     private fun open() {

@@ -80,7 +80,6 @@ import com.lagradost.cloudstream3.CloudStreamApp.Companion.getKey
 import com.lagradost.cloudstream3.CloudStreamApp.Companion.setKey
 import com.lagradost.cloudstream3.CommonActivity.activity
 import com.lagradost.cloudstream3.ErrorLoadingException
-import com.lagradost.cloudstream3.MainActivity.Companion.deleteFileOnExit
 import com.lagradost.cloudstream3.R
 import com.lagradost.cloudstream3.TvType
 import com.lagradost.cloudstream3.USER_AGENT
@@ -393,33 +392,23 @@ class CS3IPlayer : IPlayer {
     override fun setPreferredAudioTrack(trackLanguage: String?, id: String?, formatIndex: Int?) {
         preferredAudioTrackLanguage = trackLanguage
         id?.let { trackId ->
-            val trackFormatIndex = formatIndex ?: 0
-            exoPlayer?.currentTracks?.groups
-                ?.filter { it.type == TRACK_TYPE_AUDIO }
-                ?.find { group ->
-                    group.getFormats().any { (format, _) ->
-                        format.id == trackId
-                    }
-                }
-                ?.let { group ->
-                    exoPlayer?.trackSelectionParameters
-                        ?.buildUpon()
-                        ?.setOverrideForType(
-                            TrackSelectionOverride(
-                                group.mediaTrackGroup,
-                                trackFormatIndex
-                            )
-                        )
-                        ?.build()
-                }
-                ?.let { newParams ->
-                    exoPlayer?.trackSelectionParameters = newParams
-                    return
-                }
+            val player = exoPlayer ?: return
+            for (group in player.currentTracks.groups.filter { it.type == TRACK_TYPE_AUDIO }) {
+                val formats = group.getFormats().filter { (format, _) -> format.id == trackId }
+                val index = formats.firstOrNull { (_, index) -> index == formatIndex }?.second
+                    ?: formats.firstOrNull()?.second ?: continue
+                player.trackSelectionParameters = player.trackSelectionParameters.buildUpon()
+                    .setTrackTypeDisabled(TRACK_TYPE_AUDIO, false)
+                    .setOverrideForType(TrackSelectionOverride(group.mediaTrackGroup, index))
+                    .build()
+                return
+            }
         }
         // Fallback to language-based selection
         exoPlayer?.trackSelectionParameters = exoPlayer?.trackSelectionParameters
             ?.buildUpon()
+            ?.clearOverridesOfType(TRACK_TYPE_AUDIO)
+            ?.setTrackTypeDisabled(TRACK_TYPE_AUDIO, false)
             ?.setPreferredAudioLanguage(trackLanguage)
             ?.build() ?: return
     }
@@ -435,7 +424,7 @@ class CS3IPlayer : IPlayer {
 
     private fun Tracks.Group.getFormats(): List<Pair<Format, Int>> {
         return (0 until this.mediaTrackGroup.length).mapNotNull { i ->
-            if (this.isSupported)
+            if (this.isTrackSupported(i))
                 this.mediaTrackGroup.getFormat(i) to i
             else null
         }
@@ -674,6 +663,7 @@ class CS3IPlayer : IPlayer {
 
     companion object {
         private const val CRONET_TIMEOUT_MS = 15_000
+        private const val STREAM_START_BUFFER_MS = 1_500
         private const val SKIP_CHAPTER_END_MARGIN_MS = 500L
 
         /**
@@ -815,7 +805,10 @@ class CS3IPlayer : IPlayer {
             val source = if (interceptor == null) {
                 if (engine == null) {
                     Log.d(TAG, "Using DefaultHttpDataSource for $link")
-                    OkHttpDataSource.Factory(app.baseClient).setUserAgent(userAgent)
+                    OkHttpDataSource.Factory(app.baseClient.newBuilder()
+                        .connectTimeout(CRONET_TIMEOUT_MS.toLong(), java.util.concurrent.TimeUnit.MILLISECONDS)
+                        .readTimeout(CRONET_TIMEOUT_MS.toLong(), java.util.concurrent.TimeUnit.MILLISECONDS)
+                        .build()).setUserAgent(userAgent)
                 } else {
                     Log.d(TAG, "Using CronetDataSource for $link")
                     CronetDataSource.Factory(engine, Executors.newSingleThreadExecutor())
@@ -828,6 +821,8 @@ class CS3IPlayer : IPlayer {
             } else {
                 Log.d(TAG, "Using OkHttpDataSource for $link")
                 val client = app.baseClient.newBuilder()
+                    .connectTimeout(CRONET_TIMEOUT_MS.toLong(), java.util.concurrent.TimeUnit.MILLISECONDS)
+                    .readTimeout(CRONET_TIMEOUT_MS.toLong(), java.util.concurrent.TimeUnit.MILLISECONDS)
                     .addInterceptor(interceptor)
                     .build()
                 OkHttpDataSource.Factory(client).setUserAgent(userAgent)
@@ -859,8 +854,8 @@ class CS3IPlayer : IPlayer {
                 val databaseProvider = StandaloneDatabaseProvider(context)
                 SimpleCache(
                     File(
-                        context.cacheDir, "exoplayer"
-                    ).also { deleteFileOnExit(it) }, // Ensures always fresh file
+                        context.cacheDir, "exoplayer_stream"
+                    ),
                     LeastRecentlyUsedCacheEvictor(cacheSize),
                     databaseProvider
                 )
@@ -1302,7 +1297,7 @@ class CS3IPlayer : IPlayer {
                             } else {
                                 videoBufferMs.toInt()
                             },
-                            DefaultLoadControl.DEFAULT_BUFFER_FOR_PLAYBACK_MS,
+                            if (onlineSource != null) STREAM_START_BUFFER_MS else DefaultLoadControl.DEFAULT_BUFFER_FOR_PLAYBACK_MS,
                             DefaultLoadControl.DEFAULT_BUFFER_FOR_PLAYBACK_AFTER_REBUFFER_MS
                         ).build()
                 )
@@ -1513,8 +1508,46 @@ class CS3IPlayer : IPlayer {
             LiveHelper.registerPlayer(exoPlayer)
 
             exoPlayer?.addListener(object : Player.Listener {
+                private val attemptedAudio = mutableSetOf<Pair<androidx.media3.common.TrackGroup, Int>>()
+                private var reportedUnsupportedAudio = false
+                private var retriedNetwork = false
+
+                private fun nextAudio(tracks: Tracks, failedAudio: Boolean): Boolean {
+                    val player = exoPlayer ?: return false
+                    val audio = tracks.groups.filter { it.type == TRACK_TYPE_AUDIO }
+                    if (audio.isEmpty()) return false
+                    if (failedAudio) audio.forEach { group ->
+                        for (i in 0 until group.length) {
+                            if (group.isTrackSelected(i)) attemptedAudio += group.mediaTrackGroup to i
+                        }
+                    }
+                    val supported = audio.flatMap { group ->
+                        group.getFormats().map { (format, i) -> Triple(group.mediaTrackGroup, i, format.language) }
+                    }.filter { (group, i, _) -> (group to i) !in attemptedAudio }
+                    val next = supported.firstOrNull { it.third == preferredAudioTrackLanguage } ?: supported.firstOrNull()
+                    if (next == null) return false
+                    if (!attemptedAudio.add(next.first to next.second)) return false
+                    player.trackSelectionParameters = player.trackSelectionParameters.buildUpon()
+                        .setTrackTypeDisabled(TRACK_TYPE_AUDIO, false)
+                        .setOverrideForType(TrackSelectionOverride(next.first, next.second))
+                        .build()
+                    return true
+                }
+
                 override fun onTracksChanged(tracks: Tracks) {
                     safe {
+                        val audio = tracks.groups.filter { it.type == TRACK_TYPE_AUDIO }
+                        if (audio.isNotEmpty() && audio.none { group ->
+                                (0 until group.length).any { group.isTrackSelected(it) && group.isTrackSupported(it) }
+                            } && !nextAudio(tracks, failedAudio = false) &&
+                            audio.all { it.getFormats().isEmpty() } && !reportedUnsupportedAudio
+                        ) {
+                            reportedUnsupportedAudio = true
+                            exoPlayer?.pause()
+                            event(ErrorEvent(PlaybackException("No compatible audio track", null,
+                                PlaybackException.ERROR_CODE_DECODING_FORMAT_UNSUPPORTED)))
+                            return@safe
+                        }
                         val textTracks = tracks.groups.filter { it.type == TRACK_TYPE_TEXT }
 
                         playerSelectedSubtitleTracks =
@@ -1609,8 +1642,17 @@ class CS3IPlayer : IPlayer {
                     // This is to switch mirrors automatically if the stream has not been fetched, but
                     // allow playing the buffer without internet as then the duration is fetched.
                     when {
+                        error is androidx.media3.exoplayer.ExoPlaybackException &&
+                            MimeTypes.isAudio(error.rendererFormat?.sampleMimeType) &&
+                            (error.errorCode == PlaybackException.ERROR_CODE_DECODER_INIT_FAILED ||
+                                error.errorCode == PlaybackException.ERROR_CODE_DECODING_FAILED) &&
+                            exoPlayer?.currentTracks?.let { nextAudio(it, failedAudio = true) } == true -> {
+                            exoPlayer?.prepare()
+                        }
+
                         error.errorCode == PlaybackException.ERROR_CODE_IO_NETWORK_CONNECTION_FAILED
-                                && exoPlayer?.duration != TIME_UNSET -> {
+                                && !retriedNetwork && (exoPlayer?.duration ?: TIME_UNSET) != TIME_UNSET -> {
+                            retriedNetwork = true
                             exoPlayer?.prepare()
                         }
 

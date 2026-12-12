@@ -19,7 +19,9 @@ internal val LocalExperienceWallpaper = staticCompositionLocalOf<GlassState?> { 
 
 @Composable
 internal fun experiencePageColor(): Color =
-    if (LocalExperienceWallpaper.current == null) LocalAppPalette.current.page else Color.Transparent
+    if (LocalExperienceWallpaper.current == null)
+        com.mochyy.mochymusic.ui.theme.LookTheme.background ?: LocalAppPalette.current.page
+    else Color.Transparent
 
 @Composable
 internal fun ExperienceSurface(

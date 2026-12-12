@@ -115,6 +115,7 @@
     <string name="title_settings">Ajustes</string>
     <string name="search_hint">Buscar…</string>
     <string name="search_hint_site" formatted="true">Buscar en %s…</string>
+    <string name="search_no_results">Sin resultados</string>
     <string name="no_data">Sin datos</string>
     <string name="result_tags">Géneros</string>
     <string name="result_share">Compartir</string>

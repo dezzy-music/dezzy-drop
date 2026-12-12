@@ -1,5 +1,9 @@
 package com.mochyy.mochymusic.ui.screens.audiobook
 
+import com.mochyy.mochymusic.modules.graph.Slot
+import com.mochyy.mochymusic.modules.web.SectionSourcesButton
+import com.mochyy.mochymusic.modules.web.rememberSectionSources
+
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -64,6 +68,7 @@ internal fun AudiobooksHubScreen(navController: NavController) {
         val colors = LocalRadioColors.current
         Column(Modifier.fillMaxSize().statusBarsPadding()) {
             BookHeader(stringResource(R.string.ab_tab_audiobooks), navController) {
+                SectionSourcesButton(Slot.Audiobooks)
                 RadioIconButton(R.drawable.search_outline, R.string.book_search) { navController.searchBooks(language, genre) }
             }
             LazyColumn(Modifier.fillMaxSize(),
@@ -172,22 +177,23 @@ private fun rememberArchiveCatalog(
     duration: ArchiveDuration = ArchiveDuration.Any, alphabetical: Boolean = false,
 ): BookCatalogState {
     val context = LocalContext.current
-    var books by remember(query, language, genre, duration, alphabetical) { mutableStateOf<List<Audiobook>>(emptyList()) }
-    var page by remember(query, language, genre, duration, alphabetical) { mutableIntStateOf(1) }
+    val sources = rememberSectionSources(Slot.Audiobooks)
+    var books by remember(query, language, genre, duration, alphabetical, sources) { mutableStateOf<List<Audiobook>>(emptyList()) }
+    var page by remember(query, language, genre, duration, alphabetical, sources) { mutableIntStateOf(1) }
     var requested by remember(query, language, genre, duration, alphabetical) { mutableIntStateOf(0) }
     var count by remember(query, language, genre, duration, alphabetical) { mutableStateOf<Int?>(null) }
     var loading by remember(query, language, genre, duration, alphabetical) { mutableStateOf(true) }
     var error by remember(query, language, genre, duration, alphabetical) { mutableIntStateOf(0) }
     var hasMore by remember(query, language, genre, duration, alphabetical) { mutableStateOf(false) }
 
-    LaunchedEffect(repository, query, language, genre, duration, alphabetical, requested) {
+    LaunchedEffect(repository, query, language, genre, duration, alphabetical, sources, requested) {
         loading = true
         error = 0
         if (query.isNotBlank() && page == 1) delay(300L)
         // Runtime is optional in the search index. Look ahead a little so a filter can find matches on the next page.
         val scans = if (duration == ArchiveDuration.Any) 1 else 3
         for (attempt in 0 until scans) {
-            val reply = PodcastDirectory.available { repository.search(query, language, genre, alphabetical, page) }
+            val reply = PodcastDirectory.available { repository.search(query, language, genre, alphabetical, page, sources) }
             val result = reply.getOrNull()
             if (result == null) {
                 error = if (radioOffline(context)) R.string.book_offline else R.string.book_archive_error
@@ -224,6 +230,7 @@ internal fun AudiobookSearchScreen(navController: NavController, initialLanguage
         val colors = LocalRadioColors.current
         Column(Modifier.fillMaxSize().statusBarsPadding()) {
             BookHeader(stringResource(R.string.book_search), navController) {
+                SectionSourcesButton(Slot.Audiobooks)
                 RadioIconButton(R.drawable.library_add_check, R.string.book_library) { navController.navigate("audiobooks/library") }
             }
             LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 16.dp, bottom = bottom + 16.dp)) {

@@ -295,7 +295,17 @@ private fun FindModulesContent(
         problem = null
         scope.launch {
             if (links.size + files.size == 1) {
-                show(links.firstOrNull()?.let { viewModel.check(it) } ?: viewModel.checkZip(files.first()), origin)
+                val link = links.firstOrNull()
+                val isMovieLink = link?.startsWith("cloudstreamrepo://", ignoreCase = true) == true
+                val movie = link?.let { com.mochyy.mochymusic.movies.readMovieRepository(it) }
+                if (movie != null) {
+                    com.mochyy.mochymusic.movies.installMovieRepository(movie)
+                    android.widget.Toast.makeText(context, R.string.module_movie_repo_added, android.widget.Toast.LENGTH_SHORT).show()
+                } else if (isMovieLink) {
+                    problem = context.getString(R.string.module_movie_repo_error)
+                } else {
+                    show(link?.let { viewModel.check(it) } ?: viewModel.checkZip(files.first()), origin)
+                }
             } else {
                 batch = checkBatch(viewModel, links, files.map { it to fileLabel(context, it) })
             }

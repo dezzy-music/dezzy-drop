@@ -83,7 +83,6 @@ import com.lagradost.cloudstream3.utils.SubtitleHelper.getFlagFromIso
 import com.lagradost.cloudstream3.utils.TvChannelUtils
 import com.lagradost.cloudstream3.utils.UIHelper.dismissSafe
 import com.lagradost.cloudstream3.utils.ImageLoader.loadImage
-import com.lagradost.cloudstream3.utils.UIHelper.fixPaddingStatusbarMargin
 import com.lagradost.cloudstream3.utils.UIHelper.fixSystemBarsPadding
 import com.lagradost.cloudstream3.utils.UIHelper.getSpanCount
 import com.lagradost.cloudstream3.utils.UIHelper.navigate
@@ -694,27 +693,6 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(
                 activity?.showAccountSelectLinear()
             }
 
-            // Dezzy: search and profile stay pinned on top while the home scrolls (phone only)
-            if (isLayout(PHONE)) {
-                homePinnedBar.isVisible = true
-                fixPaddingStatusbarMargin(homePinnedRow)
-                homePinnedSearch.setOnQueryTextListener(object : androidx.appcompat.widget.SearchView.OnQueryTextListener {
-                    override fun onQueryTextSubmit(query: String): Boolean {
-                        homeViewModel.queryTextSubmit(query)
-                        return true
-                    }
-
-                    override fun onQueryTextChange(newText: String): Boolean {
-                        homeViewModel.queryTextChange(newText)
-                        return true
-                    }
-                })
-                homePinnedProfile.setOnClickListener { activity?.showAccountSelectLinear() }
-                homePinnedProfilePic.observe(homeViewModel.currentAccount) { account ->
-                    homePinnedProfilePic.loadImage(account?.image)
-                }
-            }
-
             val homeMasterAdapter = HomeParentItemAdapterPreview(
                 homeViewModel, accountViewModel
             )
@@ -849,7 +827,7 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(
                 homeApiFab.text = displayApiName
                 homeChangeApi.text = displayApiName
                 homePreviewReloadProvider.isGone = (apiName == noneApi.name)
-                homePreviewSearchButton.isGone = (apiName == noneApi.name)
+                homePreviewSearchButton.isGone = isLayout(PHONE) || apiName == noneApi.name
             }
         }
 

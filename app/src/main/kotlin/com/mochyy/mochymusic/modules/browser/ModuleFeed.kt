@@ -67,6 +67,7 @@ data class FeedModule(
     val subcategory: String? = null,
     val fromCatalog: String? = null,
     val available: Boolean = true,
+    val movieRepository: String? = null,
 )
 
 /** how the store gets a module: its post's zip, a link added like a pasted one, a web page it opens, or a pack of several */

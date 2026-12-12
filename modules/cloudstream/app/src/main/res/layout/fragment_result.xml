@@ -6,7 +6,6 @@
     style="@style/DarkFragment"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="?attr/dezzyStreamGlassColor"
     android:clickable="true"
     android:focusable="true">
 
@@ -136,7 +135,6 @@
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:background="?attr/primaryBlackBackground"
                 android:orientation="vertical">
 
                 <!--
@@ -287,17 +285,11 @@
                         android:layout_width="match_parent"
                         android:layout_height="match_parent">
 
-                        <ImageView
+                        <com.lagradost.cloudstream3.ui.SoftHeroImageView
                             android:id="@+id/result_poster_background"
                             android:layout_width="match_parent"
                             android:layout_height="match_parent"
                             android:scaleType="centerCrop" />
-
-                        <View
-                            android:layout_width="match_parent"
-                            android:layout_height="160dp"
-                            android:layout_gravity="bottom"
-                            android:background="@drawable/hero_fade_bottom" />
 
                         <ImageView
                             android:id="@+id/background_poster_watermark_badge"

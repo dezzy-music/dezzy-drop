@@ -160,6 +160,17 @@
         tools:listitem="@layout/search_history_item" />
     </LinearLayout>
 
+    <TextView
+        android:id="@+id/search_no_results"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal|top"
+        android:layout_marginTop="160dp"
+        android:text="@string/search_no_results"
+        android:textColor="?attr/textColor"
+        android:textSize="16sp"
+        android:visibility="gone" />
+
     <!-- Suggestions overlay - appears on top of content -->
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/search_suggestions_recycler"

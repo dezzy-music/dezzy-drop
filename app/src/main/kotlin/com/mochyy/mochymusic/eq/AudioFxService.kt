@@ -21,6 +21,9 @@ class AudioFxService @Inject constructor() {
     var reverb: ReverbParams = ReverbParams()
 
     @Volatile
+    var atmosphere: AtmosphereSettings? = null
+
+    @Volatile
     var loudness: LoudnessParams = LoudnessParams()
 
     @Volatile

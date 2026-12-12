@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Rebote · boceto interactivo 2</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{--night:#0a0f1f;--lav:#b9a8ff;--txt:#eef0ff;--dim:#9aa0c0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#12131a;color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex;gap:40px;justify-content:center;align-items:flex-start;padding:28px;min-height:100vh;flex-wrap:wrap}
+.phone{width:390px;height:844px;border-radius:52px;background:var(--night);position:relative;overflow:hidden;box-shadow:0 0 0 10px #22232c,0 0 0 11px #3a3b48,0 30px 80px #000a;user-select:none}
+canvas{position:absolute;inset:0;width:100%;height:100%;cursor:pointer}
+.status{position:absolute;top:14px;left:34px;right:30px;display:flex;justify-content:space-between;font-size:14px;font-weight:600;z-index:3;pointer-events:none}
+.top{position:absolute;top:54px;left:16px;right:16px;display:flex;align-items:center;gap:8px;z-index:3}
+.glass{background:rgba(20,24,48,.55);border:1px solid rgba(185,168,255,.22);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.iconbtn{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;cursor:pointer;flex:none}
+.iconbtn svg{width:22px;height:22px}
+.chips{display:flex;gap:4px;border-radius:22px;padding:4px;margin:0 auto}
+.chip{height:36px;padding:0 13px;border-radius:18px;display:grid;place-items:center;font-size:13px;font-weight:700;color:var(--dim);cursor:pointer;font-variant-numeric:tabular-nums}
+.chip.on{background:var(--lav);color:#16123a}
+.center{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;z-index:2;pointer-events:none}
+.n{font-size:56px;font-weight:800;letter-spacing:-1.5px;font-variant-numeric:tabular-nums;line-height:1}
+.streak{font-size:14px;font-weight:800;letter-spacing:1.5px;color:var(--lav);margin-top:8px;height:18px;transition:transform .12s}
+.esc{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:18px;z-index:4;pointer-events:none}
+.esc h2{font-size:46px;font-weight:900;letter-spacing:2px;background:linear-gradient(90deg,#7ad7ff,#b9a8ff,#ff7ad1,#ffb36b,#7dffa8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.esc .again{pointer-events:auto;display:flex;align-items:center;gap:9px;height:50px;padding:0 22px;border-radius:25px;background:var(--lav);color:#16123a;font-weight:800;font-size:15px;cursor:pointer}
+.esc .again svg{width:20px;height:20px}
+.pause{position:absolute;bottom:46px;left:50%;transform:translateX(-50%);z-index:3;display:none;align-items:center;gap:8px;border-radius:20px;padding:9px 16px;font-size:13px;font-weight:700;pointer-events:none}
+.hint{position:absolute;bottom:46px;left:0;right:0;text-align:center;font-size:12px;color:var(--dim);z-index:3;pointer-events:none}
+.side{width:420px;max-width:100%;display:flex;flex-direction:column;gap:16px;padding-top:10px}
+.side h1{font-size:26px}.side p{color:var(--dim);font-size:14px;line-height:1.5}
+.card{background:#1b1c26;border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.card label{font-size:13px;color:var(--dim)}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row button{height:38px;padding:0 14px;border-radius:12px;border:0;background:#262838;color:var(--txt);font-weight:700;cursor:pointer}
+.row button.on{background:var(--lav);color:#16123a}
+.menu{display:flex;align-items:center;gap:14px;background:#13141c;border-radius:14px;padding:12px 14px}
+.menu svg{width:26px;height:26px;flex:none}.menu b{display:block;font-size:15px}.menu span{font-size:12px;color:var(--dim)}
+</style></head><body>
+
+<div class="phone">
+  <canvas id="c"></canvas>
+  <div class="status"><span>9:41</span><span>●●● ▮</span></div>
+  <div class="top">
+    <div class="iconbtn glass" title="Salir"><svg viewBox="0 0 24 24" fill="none" stroke="#eef0ff" stroke-width="2" stroke-linecap="round"><path d="M14.5 6l-6 6 6 6"/></svg></div>
+    <div class="chips glass" id="chips"><div class="chip" data-n="500">500</div><div class="chip" data-n="1000">1,000</div><div class="chip on" data-n="3000">3,000</div></div>
+    <div class="iconbtn glass" id="restart" title="Reiniciar"><svg viewBox="0 0 24 24" fill="none" stroke="#eef0ff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="2.2" fill="#eef0ff" stroke="none"/><path d="M19 12a7 7 0 1 1-2.05-4.95"/><path d="M17.5 3.5v4h-4"/></svg></div>
+  </div>
+  <div class="center"><div class="n" id="n">3,000</div><div class="streak" id="streak"></div></div>
+  <div class="esc" id="esc"><h2>ESCAPED!</h2><div class="again" id="again"><svg viewBox="0 0 24 24" fill="none" stroke="#16123a" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="2.2" fill="#16123a" stroke="none"/><path d="M19 12a7 7 0 1 1-2.05-4.95"/><path d="M17.5 3.5v4h-4"/></svg>Otra vez</div></div>
+  <div class="pause glass" id="pause"><svg width="14" height="14" viewBox="0 0 14 14"><rect x="2" y="1" width="3.5" height="12" rx="1" fill="#eef0ff"/><rect x="8.5" y="1" width="3.5" height="12" rx="1" fill="#eef0ff"/></svg>En pausa · toca para seguir</div>
+  <div class="hint" id="hint">Toca la pantalla para pausar</div>
+</div>
+
+<div class="side">
+  <h1>Rebote</h1>
+  <p>La bolita rebota con gravedad suave dentro del anillo intacto más interno. Cada anillo tiene una abertura que gira. Contra la pared la bolita solo rebota; cuando sale por la abertura, ese anillo se rompe con chispas, el contador baja y el hoyo se agranda. Los anillos van en bloques de 40: cada bloque gira junto, en sentido contrario al de al lado. Las aberturas se cierran y giran más rápido conforme avanzas. Si rompe varios seguidos aparece <b>STREAK xN</b>. Los colores recorren el arcoíris conforme quedan menos anillos. En 0 la bolita escapa: confeti y <b>ESCAPED!</b></p>
+  <div class="card">
+    <label>Velocidad del boceto (solo para ver el final rápido; la app va a velocidad normal)</label>
+    <div class="row" id="spd"><button class="on" data-s="1">x1</button><button data-s="4">x4</button><button data-s="16">x16</button></div>
+  </div>
+  <div class="card">
+    <label>Cómo se abre</label>
+    <div class="menu"><svg viewBox="0 0 26 26" fill="none" stroke="#b9a8ff" stroke-width="1.6"><circle cx="13" cy="13" r="11" opacity=".3"/><circle cx="13" cy="13" r="8" opacity=".55"/><circle cx="13" cy="13" r="5" opacity=".8"/><circle cx="15.5" cy="10.5" r="2" fill="#eef0ff" stroke="none"/></svg><div><b>Rebote</b><span>En Ajustes, o mantén presionado el logo de Dezzy</span></div></div>
+  </div>
+</div>
+
+<script>
+const cv=document.getElementById('c'),ctx=cv.getContext('2d'),DPR=Math.min(2,devicePixelRatio||1);
+const W=390,H=844;cv.width=W*DPR;cv.height=H*DPR;ctx.scale(DPR,DPR);
+const CX=W/2,CY=H/2,RMIN=78,RMAX=H/2-34,BR=6;let G=300;
+let N=3000,broken,ball,vel,trail,parts,flashes,streak,lastHit,paused=false,escaped=false,speed=1,escT=0;
+// spectrum: blue → cyan → purple → magenta → pink → red → orange → green
+const STOPS=[220,185,275,310,335,360,390,480];
+function hue(p){p=Math.min(.9999,Math.max(0,p))*(STOPS.length-1);const i=Math.floor(p);return (STOPS[i]+(STOPS[i+1]-STOPS[i])*(p-i))%360}
+// fixed spacing: each ring is its own thin line; 'off' follows 'broken' so the hole opens, then the rings slide in
+const SP=4.2,BS=40,RVIS=Math.hypot(W/2,H/2)+6;let off=0;
+const ringR=i=>RMIN+(i-off)*SP;
+function reset(){broken=0;off=0;rotB=new Float64Array(Math.ceil(N/BS));for(let b=0;b<rotB.length;b++)rotB[b]=hsh(b*7+3)*6.2832;clock=0;ball={x:CX+20,y:CY-10};const a=Math.random()*6.28;vel={x:Math.cos(a)*V0,y:Math.sin(a)*V0};trail=[];parts=[];flashes=[];streak=0;lastHit=-9;escaped=false;escT=0;
+  document.getElementById('esc').style.display='none';document.querySelector('.center').style.display='block';document.getElementById('streak').textContent='';setN()}
+function setN(){document.getElementById('n').textContent=(N-broken).toLocaleString('en-US')}
+let clock=0;
+// ---- ring openings, by blocks: exact and deterministic ----
+// rings come in blocks of BS=40. Block b turns as one piece: rotB[b] += omega_b * dt,
+//   omega_b = OM * (1 + 0.9 p) * (b even ? +1 : -1) * (0.75 + 0.5 hsh(b))      p = escaped / N
+// ring i (block b) has its opening centred at  theta_i = rotB[b] + jit(i)
+//   jit(i) = 0.22 sin(0.16 i + b) + 0.09 (2 hsh(i) - 1)      (the ragged, curved edge of the wedge)
+// and width  w_i = 2.1 - 0.6 p + 0.14 (2 hsh(i+9999) - 1)
+const hsh=n=>{const x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(x)};
+let W0=2.1,W1=1.5,OM=0.9,V0=760,rotB=new Float64Array(75);
+const omegaB=b=>OM*(1+0.9*(broken/N))*(b%2?-1:1)*(0.75+0.5*hsh(b));
+const jit=i=>0.22*Math.sin(0.16*i+Math.floor(i/BS))+0.09*(2*hsh(i)-1);
+const gapWi=i=>W0-(W0-W1)*(broken/N)+0.14*(2*hsh(i+9999)-1);
+const gapAt=(i,t)=>{const b=Math.floor(i/BS);return rotB[b]+omegaB(b)*(t-clock)+jit(i)};
+const wrap=a=>{a=(a+Math.PI)%(2*Math.PI);if(a<0)a+=2*Math.PI;return a-Math.PI};
+function exitRing(qx,qy,nx,ny){
+  const h=hue(broken/N);broken++;setN();
+  streak=(clock-lastHit<.45)?streak+1:1;lastHit=clock;
+  const st=document.getElementById('streak');st.textContent=streak>=3?`STREAK x${streak}`:'';st.style.color=`hsl(${hue(broken/N)} 90% 75%)`;
+  if(parts.length<520){flashes.push({x:qx,y:qy,t:0});
+    for(let k=0;k<8;k++){const a=Math.atan2(ny,nx)+(Math.random()-.5)*2.2,v=70+Math.random()*240;parts.push({x:qx,y:qy,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,c:`hsl(${h} 95% 65%)`,s:1.4+Math.random()*1.6})}}
+  if(broken>=N)escape();
+}
+function step(dt){
+  if(escaped){clock+=dt;escT+=dt;return}
+  {const Rc=ringR(broken)-BR,ox=ball.x-CX,oy=ball.y-CY,d=Math.hypot(ox,oy);
+   if(d>Rc){const ux=ox/d,uy=oy/d,R=Rc+BR;
+     if(Math.abs(wrap(Math.atan2(uy,ux)-gapAt(broken,clock)))<=gapWi(broken)/2-Math.asin(Math.min(1,BR/R)))exitRing(CX+ux*R,CY+uy*R,ux,uy); // the wall slid onto the ball right at the opening: it gets out
+     else{ball.x=CX+ux*Rc;ball.y=CY+uy*Rc;const v=vel.x*ux+vel.y*uy;if(v>0){vel.x-=2*v*ux;vel.y-=2*v*uy}}}}
+  vel.y+=G*dt;
+  let rem=1,guard=0;
+  while(rem>1e-9&&guard++<600&&!escaped){
+    const dx=vel.x*dt*rem,dy=vel.y*dt*rem,Rc=ringR(broken)-BR;
+    const ox=ball.x-CX,oy=ball.y-CY,A=dx*dx+dy*dy,B=2*(ox*dx+oy*dy),C=ox*ox+oy*oy-Rc*Rc;
+    const disc=B*B-4*A*C, sHit=A>0&&disc>=0?(-B+Math.sqrt(disc))/(2*A):2;
+    if(sHit>1){ball.x+=dx;ball.y+=dy;break}
+    const s=Math.max(0,sHit);ball.x+=dx*s;ball.y+=dy*s;rem*=(1-s);
+    const R=Rc+BR,ux=(ball.x-CX)/Rc,uy=(ball.y-CY)/Rc,ang=Math.atan2(uy,ux),tHit=clock+dt*(1-rem);
+    const fits=gapWi(broken)/2-Math.asin(Math.min(1,BR/R));
+    if(Math.abs(wrap(ang-gapAt(broken,tHit)))<=fits){exitRing(CX+ux*R,CY+uy*R,ux,uy)} // through the opening: the hole grows
+    else{const d=vel.x*ux+vel.y*uy;if(d>0){vel.x-=2*d*ux;vel.y-=2*d*uy}ball.x-=ux*1e-6;ball.y-=uy*1e-6} // solid wall: elastic bounce, no particles
+  }
+  for(let b=0;b<rotB.length;b++)rotB[b]+=omegaB(b)*dt;
+  off+=(broken-off)*(1-Math.exp(-2.5*dt));clock+=dt;
+  trail.push(ball.x,ball.y);if(trail.length>28)trail.splice(0,2);
+}
+function escape(){escaped=true;document.querySelector('.center').style.display='none';document.getElementById('streak').textContent='';
+  for(let i=0;i<260;i++){const a=Math.random()*6.283,v=150+Math.random()*650;parts.push({x:ball.x,y:ball.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-200,l:1.6,c:`hsl(${Math.random()*360} 95% 62%)`,s:3+Math.random()*3,conf:1,r:Math.random()*6})}
+  setTimeout(()=>{document.getElementById('esc').style.display='flex'},450)}
+function draw(){
+  ctx.fillStyle='#0a0f1f';ctx.fillRect(0,0,W,H);
+  // rings still standing: only the visible ones, one path per block, glow pass + thin core line
+  const first=broken,last=Math.min(N,Math.ceil(off+(RVIS-RMIN)/SP));
+  for(let pass=0;pass<2;pass++){
+    ctx.lineWidth=pass?1.35:4;ctx.globalAlpha=pass?.95:.16;
+    for(let b0=first;b0<last;){
+      const b=Math.floor(b0/BS),b1=Math.min(last,(b+1)*BS),h=hue(b*BS/N)+(b%2?14:-10);
+      ctx.strokeStyle=`hsl(${h} 85% ${b%2?52:62}%)`;ctx.beginPath();
+      for(let i=b0;i<b1;i++){const r=ringR(i);if(r<RMIN-1)continue;const g=gapAt(i,clock),hw=gapWi(i)/2;
+        ctx.moveTo(CX+Math.cos(g+hw)*r,CY+Math.sin(g+hw)*r);ctx.arc(CX,CY,r,g+hw,g-hw+6.283185307)}
+      ctx.stroke();b0=b1;
+    }
+  }
+  ctx.globalAlpha=1;
+  // the ring the ball is inside glows a little more
+  if(!escaped){const g=gapAt(broken,clock),hw=gapWi(broken)/2;ctx.strokeStyle=`hsl(${hue(broken/N)} 100% 82%)`;ctx.lineWidth=1.8;ctx.shadowColor=ctx.strokeStyle;ctx.shadowBlur=8;ctx.beginPath();ctx.arc(CX,CY,ringR(broken),g+hw,g-hw+6.283185307);ctx.stroke();ctx.shadowBlur=0}
+  // black heart with the counter
+  if(!escaped){ctx.fillStyle='#000';ctx.beginPath();ctx.arc(CX,CY,62,0,6.2832);ctx.fill()}
+  // impact flashes
+  flashes.forEach(f=>{const a=1-f.t/.25;if(a<=0)return;const g=ctx.createRadialGradient(f.x,f.y,0,f.x,f.y,26);g.addColorStop(0,`rgba(255,255,255,${a})`);g.addColorStop(1,'rgba(255,255,255,0)');ctx.fillStyle=g;ctx.fillRect(f.x-26,f.y-26,52,52)});
+  // trail + ball
+  if(!escaped||escT<.2){for(let i=0;i<trail.length;i+=2){const k=i/trail.length;ctx.globalAlpha=k*.45;ctx.fillStyle='#d9ceff';ctx.beginPath();ctx.arc(trail[i],trail[i+1],BR*k,0,6.2832);ctx.fill()}
+    ctx.globalAlpha=1;ctx.shadowColor='#fff';ctx.shadowBlur=16;ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(ball.x,ball.y,BR,0,6.2832);ctx.fill();ctx.shadowBlur=0}
+  // particles and confetti
+  parts.forEach(p=>{ctx.globalAlpha=Math.min(1,p.l);ctx.fillStyle=p.c;if(p.conf){ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.r);ctx.fillRect(-p.s,-p.s*.45,p.s*2,p.s*.9);ctx.restore()}else{ctx.beginPath();ctx.arc(p.x,p.y,p.s,0,6.2832);ctx.fill()}});ctx.globalAlpha=1;
+}
+function physics(dt){
+  flashes.forEach(f=>f.t+=dt);flashes=flashes.filter(f=>f.t<.25);
+  parts.forEach(p=>{p.x+=p.vx*dt;p.y+=p.vy*dt;p.vx*=.97;p.vy=p.vy*.97+(p.conf?260:60)*dt;p.l-=dt*(p.conf?.45:1.6);if(p.conf)p.r+=dt*6});parts=parts.filter(p=>p.l>0);
+}
+let last=performance.now();
+function loop(now){const dt=Math.min(.033,(now-last)/1000);last=now;
+  if(!paused){const sub=speed*4;for(let i=0;i<sub;i++)step(dt/4);physics(dt)}
+  draw();requestAnimationFrame(loop)}
+function setPaused(p){if(escaped)return;paused=p;document.getElementById('pause').style.display=p?'flex':'none';document.getElementById('hint').style.display=p?'none':'block'}
+cv.onclick=()=>setPaused(!paused);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)setPaused(true)});
+document.getElementById('restart').onclick=()=>{reset();setPaused(false)};
+document.getElementById('again').onclick=()=>{reset();setPaused(false)};
+document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{document.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));c.classList.add('on');N=+c.dataset.n;reset();setPaused(false)});
+document.querySelectorAll('#spd button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#spd button').forEach(x=>x.classList.remove('on'));b.classList.add('on');speed=+b.dataset.s});
+reset();requestAnimationFrame(loop);
+</script>
+</body></html>

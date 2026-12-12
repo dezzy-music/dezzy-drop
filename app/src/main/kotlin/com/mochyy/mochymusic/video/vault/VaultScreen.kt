@@ -34,6 +34,7 @@ import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Checkbox
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
@@ -68,6 +69,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.fragment.app.FragmentActivity
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.media3.common.AudioAttributes
 import androidx.media3.common.C
@@ -85,8 +88,10 @@ import com.mochyy.mochymusic.video.ui.components.layout.LocalFlowSnackbarHostSta
 import com.mochyy.mochymusic.video.ui.components.layout.flowBottomContentPadding
 import com.mochyy.mochymusic.video.utils.formatDurationMillis
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
-private enum class PinMode { Create, Enter }
+private enum class PinMode { Create, Enter, Change }
 
 private tailrec fun Context.findFragmentActivity(): FragmentActivity? =
     when (this) {
@@ -102,6 +107,7 @@ internal fun VaultScreen(onBack: () -> Unit) {
     val activity = remember(context) { context.findFragmentActivity() }
     val palette = LocalAppPalette.current
     val scope = rememberCoroutineScope()
+    val lifecycle = LocalLifecycleOwner.current.lifecycle
     val snackbar = LocalFlowSnackbarHostState.current
     val unlocked by VaultSession.unlocked.collectAsStateWithLifecycle()
     var failed by remember { mutableStateOf(false) }
@@ -109,6 +115,11 @@ internal fun VaultScreen(onBack: () -> Unit) {
     var playing by remember { mutableStateOf<VaultVideo?>(null) }
     var deleting by remember { mutableStateOf<VaultVideo?>(null) }
     var busy by remember { mutableStateOf(false) }
+    var configured by remember { mutableStateOf(VaultPin.exists(context)) }
+    var biometric by remember { mutableStateOf(VaultPin.biometricsEnabled(context)) }
+    var prompt by remember { mutableStateOf<androidx.biometric.BiometricPrompt?>(null) }
+    var active by remember { mutableStateOf(true) }
+    var confirmErase by remember { mutableStateOf(false) }
 
     // No screenshots and a blank card in recents while the vault is on screen; locked again on the way out.
     DisposableEffect(Unit) {
@@ -117,6 +128,8 @@ internal fun VaultScreen(onBack: () -> Unit) {
         if (!already) window?.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
         VaultSession.watchApp()
         onDispose {
+            active = false
+            prompt?.cancelAuthentication()
             if (!already) window?.clearFlags(WindowManager.LayoutParams.FLAG_SECURE)
             VaultSession.lock()
         }
@@ -129,25 +142,16 @@ internal fun VaultScreen(onBack: () -> Unit) {
 
     val startUnlock: () -> Unit = {
         failed = false
-        val method = VaultAuth.authenticators(context)
-        when {
-            method != null && activity != null -> try {
-                VaultAuth.prompt(
-                    activity, method,
-                    context.getString(R.string.vault_unlock_title),
-                    context.getString(R.string.vault_unlock_subtitle),
-                    context.getString(R.string.vault_cancel),
-                ) { ok -> if (ok) VaultSession.unlock() else failed = true }
-            } catch (_: IllegalStateException) {
-                failed = true
-            }
-            method == null -> pinMode = if (VaultPin.exists(context)) PinMode.Enter else PinMode.Create
-            else -> failed = true
+        pinMode = if (configured) PinMode.Enter else PinMode.Create
+    }
+    LaunchedEffect(Unit) { if (!configured) startUnlock() }
+    // Locking (leaving the app) closes whatever was playing.
+    LaunchedEffect(unlocked) {
+        if (!unlocked) {
+            playing = null
+            if (pinMode == PinMode.Change) pinMode = null
         }
     }
-    LaunchedEffect(Unit) { if (!VaultSession.isUnlocked()) startUnlock() }
-    // Locking (leaving the app) closes whatever was playing.
-    LaunchedEffect(unlocked) { if (!unlocked) playing = null }
 
     BackHandler(onBack = onBack)
     Box(Modifier.fillMaxSize()) {
@@ -166,10 +170,37 @@ internal fun VaultScreen(onBack: () -> Unit) {
                     fontWeight = FontWeight.Bold,
                     modifier = Modifier.weight(1f),
                 )
+                if (unlocked) {
+                    TextButton(onClick = { pinMode = PinMode.Change }) {
+                        Text(stringResource(R.string.vault_password_change))
+                    }
+                }
             }
             if (busy) LinearProgressIndicator(Modifier.fillMaxWidth(), color = palette.accent, trackColor = palette.tile)
             if (!unlocked) {
-                LockedPane(failed = failed, onUnlock = startUnlock)
+                LockedPane(
+                    failed = failed,
+                    onUnlock = startUnlock,
+                    onErase = if (configured) ({ confirmErase = true }) else null,
+                    onBiometric = if (biometric && activity != null && VaultAuth.available(context)) ({
+                        if (prompt == null) {
+                            failed = false
+                            prompt = runCatching {
+                                VaultAuth.prompt(
+                                    activity,
+                                    context.getString(R.string.vault_unlock_title),
+                                    context.getString(R.string.vault_biometric),
+                                    context.getString(R.string.vault_cancel),
+                                ) { ok ->
+                                    prompt = null
+                                    if (active && lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)) {
+                                        if (ok) VaultSession.unlock() else failed = true
+                                    }
+                                }
+                            }.onFailure { failed = true }.getOrNull()
+                        }
+                    }) else null,
+                )
             } else {
                 val changes by VideoVault.changes.collectAsStateWithLifecycle()
                 val videos by produceState<List<VaultVideo>?>(null, changes) {
@@ -235,24 +266,61 @@ internal fun VaultScreen(onBack: () -> Unit) {
         )
     }
 
+    if (confirmErase) {
+        AlertDialog(
+            onDismissRequest = { if (!busy) confirmErase = false },
+            title = { Text(stringResource(R.string.vault_reset_title)) },
+            text = { Text(stringResource(R.string.vault_reset_body)) },
+            confirmButton = {
+                TextButton(enabled = !busy, onClick = {
+                    busy = true
+                    scope.launch {
+                        val erased = runCatching { VideoVault.erase(context) }.getOrDefault(false)
+                        busy = false
+                        if (erased) {
+                            VaultSession.lock()
+                            configured = false
+                            biometric = false
+                            confirmErase = false
+                            pinMode = PinMode.Create
+                        } else announce(context.getString(R.string.vault_password_save_error))
+                    }
+                }) { Text(stringResource(R.string.vault_reset_title)) }
+            },
+            dismissButton = {
+                TextButton(enabled = !busy, onClick = { confirmErase = false }) {
+                    Text(stringResource(R.string.vault_cancel))
+                }
+            },
+        )
+    }
+
     pinMode?.let { mode ->
         PinDialog(
             mode = mode,
+            initialBiometric = biometric,
             onDismiss = {
                 pinMode = null
                 failed = true
             },
-            onDone = { pin ->
-                if (mode == PinMode.Create) VaultPin.set(context, pin)
+            onDone = { useBiometric ->
+                configured = true
+                biometric = useBiometric
                 pinMode = null
-                VaultSession.unlock()
+                failed = false
+                if (active && lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)) VaultSession.unlock()
             },
         )
     }
 }
 
 @Composable
-private fun LockedPane(failed: Boolean, onUnlock: () -> Unit) {
+private fun LockedPane(
+    failed: Boolean,
+    onUnlock: () -> Unit,
+    onErase: (() -> Unit)?,
+    onBiometric: (() -> Unit)?,
+) {
     val palette = LocalAppPalette.current
     Column(
         Modifier.fillMaxSize().padding(32.dp),
@@ -262,12 +330,18 @@ private fun LockedPane(failed: Boolean, onUnlock: () -> Unit) {
         Icon(Icons.Filled.Lock, null, tint = palette.faint, modifier = Modifier.size(48.dp))
         Spacer(Modifier.height(16.dp))
         Text(
-            stringResource(if (failed) R.string.vault_unlock_failed else R.string.vault_locked_hint),
+            stringResource(if (failed) R.string.vault_unlock_failed else R.string.vault_password_locked),
             color = palette.secondary,
             textAlign = TextAlign.Center,
         )
         Spacer(Modifier.height(16.dp))
-        TextButton(onClick = onUnlock) { Text(stringResource(R.string.vault_unlock_button), color = palette.accent) }
+        TextButton(onClick = onUnlock) { Text(stringResource(R.string.vault_password_button), color = palette.accent) }
+        if (onBiometric != null) {
+            TextButton(onClick = onBiometric) { Text(stringResource(R.string.vault_biometric), color = palette.accent) }
+        }
+        if (onErase != null) {
+            TextButton(onClick = onErase) { Text(stringResource(R.string.vault_password_forgot), color = palette.accent) }
+        }
     }
 }
 
@@ -389,44 +463,85 @@ private fun VaultPlayer(video: VaultVideo, onClose: () -> Unit, onError: () -> U
 }
 
 @Composable
-private fun PinDialog(mode: PinMode, onDismiss: () -> Unit, onDone: (String) -> Unit) {
+private fun PinDialog(mode: PinMode, initialBiometric: Boolean, onDismiss: () -> Unit, onDone: (Boolean) -> Unit) {
     val context = LocalContext.current
-    var pin by remember { mutableStateOf("") }
-    var again by remember { mutableStateOf("") }
-    var error by remember { mutableStateOf<Int?>(null) }
-    val keyboard = KeyboardOptions(keyboardType = KeyboardType.NumberPassword)
+    val scope = rememberCoroutineScope()
+    var password by remember(mode) { mutableStateOf("") }
+    var current by remember(mode) { mutableStateOf("") }
+    var again by remember(mode) { mutableStateOf("") }
+    var biometric by remember(mode) { mutableStateOf(initialBiometric) }
+    var working by remember(mode) { mutableStateOf(false) }
+    var error by remember(mode) { mutableStateOf<Int?>(null) }
+    val changesPassword = mode != PinMode.Enter
+
     AlertDialog(
-        onDismissRequest = onDismiss,
+        onDismissRequest = { if (!working) onDismiss() },
         title = {
-            Text(stringResource(if (mode == PinMode.Create) R.string.vault_pin_create_title else R.string.vault_pin_enter_title))
+            Text(stringResource(when (mode) {
+                PinMode.Create -> R.string.vault_password_create
+                PinMode.Enter -> R.string.vault_password_button
+                PinMode.Change -> R.string.vault_password_change
+            }))
         },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                if (mode == PinMode.Create) Text(stringResource(R.string.vault_pin_create_body))
-                OutlinedTextField(
-                    value = pin, onValueChange = { pin = it.filter(Char::isDigit).take(12) }, singleLine = true,
-                    label = { Text(stringResource(R.string.vault_pin_label)) },
-                    visualTransformation = PasswordVisualTransformation(), keyboardOptions = keyboard,
-                )
-                if (mode == PinMode.Create) {
-                    OutlinedTextField(
-                        value = again, onValueChange = { again = it.filter(Char::isDigit).take(12) }, singleLine = true,
-                        label = { Text(stringResource(R.string.vault_pin_confirm_label)) },
-                        visualTransformation = PasswordVisualTransformation(), keyboardOptions = keyboard,
-                    )
+                if (mode == PinMode.Create) Text(stringResource(R.string.vault_password_help))
+                if (mode == PinMode.Change) {
+                    VaultPasswordField(current, { current = it }, R.string.vault_password_current)
+                }
+                VaultPasswordField(password, { password = it }, R.string.vault_password_label)
+                if (changesPassword) {
+                    VaultPasswordField(again, { again = it }, R.string.vault_password_repeat)
+                    if (VaultAuth.available(context)) {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Checkbox(checked = biometric, onCheckedChange = { biometric = it })
+                            Text(stringResource(R.string.vault_biometric_enable))
+                        }
+                    }
                 }
                 error?.let { Text(stringResource(it), color = androidx.compose.material3.MaterialTheme.colorScheme.error) }
             }
         },
         confirmButton = {
-            TextButton(onClick = {
-                if (mode == PinMode.Create) {
-                    if (VaultPin.isValid(pin) && pin == again) onDone(pin) else error = R.string.vault_pin_mismatch
-                } else {
-                    if (VaultPin.check(context, pin)) onDone(pin) else error = R.string.vault_pin_wrong
+            TextButton(enabled = !working && password.isNotEmpty(), onClick = {
+                if (changesPassword && (!VaultPin.isValid(password) || again != password)) {
+                    error = R.string.vault_password_invalid
+                    return@TextButton
+                }
+                val submitted = password
+                val old = current
+                val useBiometric = biometric
+                working = true
+                scope.launch {
+                    error = withContext(Dispatchers.IO) {
+                        runCatching {
+                            when {
+                                mode == PinMode.Enter && !VaultPin.check(context, submitted) -> R.string.vault_password_wrong
+                                mode == PinMode.Change && !VaultPin.check(context, old) -> R.string.vault_password_wrong
+                                changesPassword && !VaultPin.set(context, submitted, useBiometric) -> R.string.vault_password_save_error
+                                else -> null
+                            }
+                        }.getOrElse { R.string.vault_password_save_error }
+                    }
+                    working = false
+                    if (error == null) onDone(VaultPin.biometricsEnabled(context))
                 }
             }) { Text(stringResource(R.string.vault_ok)) }
         },
-        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.vault_cancel)) } },
+        dismissButton = {
+            TextButton(enabled = !working, onClick = onDismiss) { Text(stringResource(R.string.vault_cancel)) }
+        },
+    )
+}
+
+@Composable
+private fun VaultPasswordField(value: String, onChange: (String) -> Unit, label: Int) {
+    OutlinedTextField(
+        value = value,
+        onValueChange = { onChange(it.take(128)) },
+        singleLine = true,
+        label = { Text(stringResource(label)) },
+        visualTransformation = PasswordVisualTransformation(),
+        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
     )
 }

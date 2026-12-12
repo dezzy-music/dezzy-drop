@@ -435,6 +435,16 @@ internal fun rememberStoreAdd(viewModel: ModuleBrowserViewModel, modules: Module
             } else if (module.locked) {
                 Toast.makeText(context, context.getString(R.string.module_browser_locked_note, module.name), Toast.LENGTH_LONG).show()
                 context.openDevUrl(module.postUrl)
+            } else if (module.movieRepository != null) {
+                scope.launch {
+                    val repository = com.mochyy.mochymusic.movies.readMovieRepository(module.movieRepository)
+                    if (repository == null) {
+                        Toast.makeText(context, R.string.module_movie_repo_error, Toast.LENGTH_LONG).show()
+                    } else {
+                        com.mochyy.mochymusic.movies.installMovieRepository(repository)
+                        Toast.makeText(context, R.string.module_movie_repo_added, Toast.LENGTH_SHORT).show()
+                    }
+                }
             } else if (module.install == FeedInstall.Web) {
                 context.openDevUrl(module.link ?: module.postUrl)
                 viewModel.reportAdded(module)

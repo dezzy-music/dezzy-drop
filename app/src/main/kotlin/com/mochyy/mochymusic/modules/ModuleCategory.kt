@@ -19,6 +19,10 @@ enum class ModuleCategory(val wire: String) {
     Lyrics("lyrics"),
     Info("info"),
     Tools("tools"),
+    Radio("radio"),
+    Podcasts("podcasts"),
+    Audiobooks("audiobooks"),
+    Movies("movies"),
     ;
 
     /** which tile on the module manager hub this category lives under */
@@ -39,6 +43,10 @@ enum class ModuleCategory(val wire: String) {
             "lyrics" to Lyrics, "lyric" to Lyrics,
             "info" to Info, "metadata" to Info, "covers" to Info, "canvas" to Info,
             "tool" to Tools, "tools" to Tools, "other" to Tools,
+            "radio" to Radio, "stations" to Radio,
+            "podcast" to Podcasts, "podcasts" to Podcasts,
+            "audiobook" to Audiobooks, "audiobooks" to Audiobooks, "books" to Audiobooks,
+            "movies" to Movies, "cloudstream" to Movies, "stream_repo" to Movies,
         )
 
         fun parse(raw: String?): ModuleCategory? {
@@ -100,6 +108,9 @@ object ModuleCategories {
         ModuleCategory.parse((module as? ModuleIdentity)?.category)?.let { return it }
         val adds = module.adds
         return when {
+            ModuleFeature.Radio in adds -> ModuleCategory.Radio
+            ModuleFeature.Podcasts in adds -> ModuleCategory.Podcasts
+            ModuleFeature.Audiobooks in adds -> ModuleCategory.Audiobooks
             isIntegration(module) -> ModuleCategory.Integrations
             hasSurface(module) -> ModuleCategory.Minigames
             ModuleFeature.AudioSource in adds || ModuleFeature.Catalog in adds -> ModuleCategory.Sources

@@ -59,6 +59,10 @@ class SearchViewModel : ViewModel() {
 
     var lastQuery: String? = null
 
+    /** Providers the user selected: their results are shown first, the others go below them. */
+    var primaryProviders: Set<String> = emptySet()
+        private set
+
     /** Save which providers can searched again and which search result page they are on.
      * Maps provider name to search list.
      * @see [HomeViewModel.expandable] */
@@ -76,10 +80,11 @@ class SearchViewModel : ViewModel() {
         providersActive: Set<String> = setOf(),
         ignoreSettings: Boolean = false,
         isQuickSearch: Boolean = false,
+        otherProviders: Set<String> = setOf(),
     ) {
         currentSearchIndex++
         onGoingSearch?.cancel()
-        onGoingSearch = search(query, providersActive, ignoreSettings, isQuickSearch)
+        onGoingSearch = search(query, providersActive, ignoreSettings, isQuickSearch, otherProviders)
     }
 
     fun updateHistory() = ioSafe {
@@ -175,8 +180,10 @@ class SearchViewModel : ViewModel() {
         }
 
         val list = ArrayList<SearchResponse>()
+        // Selected providers first, then the rest ("in other catalogs")
         val nestedList =
-            lists.map { it.value.list }
+            lists.entries.sortedBy { if (primaryProviders.contains(it.key)) 0 else 1 }
+                .map { it.value.list }
 
         // I do it this way to move the relevant search results to the top
         var index = 0
@@ -200,6 +207,7 @@ class SearchViewModel : ViewModel() {
         providersActive: Set<String>,
         ignoreSettings: Boolean = false,
         isQuickSearch: Boolean = false,
+        otherProviders: Set<String> = setOf(),
     ) =
         viewModelScope.launchSafe {
             val currentIndex = currentSearchIndex
@@ -227,10 +235,11 @@ class SearchViewModel : ViewModel() {
             expandableSearches.clear()
 
             lastQuery = query
+            primaryProviders = providersActive
 
             withContext(Dispatchers.IO) { // This interrupts UI otherwise
                 repos.filter { a ->
-                    (ignoreSettings || (providersActive.isEmpty() || providersActive.contains(a.name))) && (!isQuickSearch || a.hasQuickSearch)
+                    (ignoreSettings || (providersActive.isEmpty() || providersActive.contains(a.name) || otherProviders.contains(a.name))) && (!isQuickSearch || a.hasQuickSearch)
                 }.amap { a -> // Parallel
                     val search = if (isQuickSearch) a.quickSearch(query) else a.search(query, 1)
                     if (currentSearchIndex != currentIndex) return@amap

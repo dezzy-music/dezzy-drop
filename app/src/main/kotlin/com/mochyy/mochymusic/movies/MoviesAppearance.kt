@@ -3,6 +3,7 @@ package com.mochyy.mochymusic.movies
 import android.content.Context
 import android.content.res.Configuration
 import android.os.Build
+import android.net.Uri
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -41,12 +42,13 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import androidx.core.content.ContextCompat
 import com.mochyy.mochymusic.utils.AppIcons
+import java.io.File
 
 // same stored name as ProfileStore's local cover (the banner is only ever changed in Music)
 private val StreamCoverKey = androidx.datastore.preferences.core.stringPreferencesKey("profileCoverImage")
 
 private fun asImageUri(value: String?): String? = value?.takeIf { it.isNotBlank() }?.let {
-    if (it.contains("://")) it else "file://$it"
+    if (it.contains("://")) it else Uri.fromFile(File(it)).toString()
 }
 
 internal fun installStreamSkin() {
@@ -56,6 +58,15 @@ internal fun installStreamSkin() {
             image = asImageUri(context.dataStore[com.mochyy.mochymusic.constants.ProfilePicUriKey]),
             banner = asImageUri(context.dataStore[StreamCoverKey]),
         )
+    }
+    StreamSkin.profileUpdates = { context ->
+        context.applicationContext.dataStore.data.map { prefs ->
+            StreamSkin.Profile(
+                name = prefs[com.mochyy.mochymusic.constants.UsernameKey],
+                image = asImageUri(prefs[com.mochyy.mochymusic.constants.ProfilePicUriKey]),
+                banner = asImageUri(prefs[StreamCoverKey]),
+            )
+        }.distinctUntilChanged()
     }
     StreamSkin.appearance = ::streamAppearance
     StreamSkin.background = { activity, cover ->

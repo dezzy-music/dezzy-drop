@@ -5,7 +5,6 @@ import androidx.compose.animation.AnimatedContentScope
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
@@ -14,6 +13,7 @@ import androidx.navigation.NavBackStackEntry
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.compose.composable
 import com.mochyy.mochymusic.video.ui.components.shared.LocalPageAnimationScope
+import com.mochyy.mochymusic.video.ui.theme.flowPageBackground
 
 /**
  * A screen of the app graph. It paints the theme background behind its content, so while two
@@ -27,7 +27,7 @@ internal fun NavGraphBuilder.page(
 ) {
     composable(route = route, arguments = arguments) { entry ->
         val scope = this
-        Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
+        Box(Modifier.fillMaxSize().background(flowPageBackground())) {
             CompositionLocalProvider(LocalPageAnimationScope provides scope) { scope.content(entry) }
         }
     }

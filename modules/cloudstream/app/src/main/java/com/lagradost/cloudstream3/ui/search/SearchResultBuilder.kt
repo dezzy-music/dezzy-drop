@@ -33,6 +33,10 @@ import com.lagradost.cloudstream3.utils.getImageFromDrawable
 object SearchResultBuilder {
     private val showCache: MutableMap<String, Boolean> = mutableMapOf()
 
+    /** Set by the search screen: shows which provider each card comes from. */
+    @Volatile
+    var showProviderBadge = false
+
     fun updateCache(context: Context?) {
         if (context == null) return
         val settingsManager = PreferenceManager.getDefaultSharedPreferences(context)
@@ -247,6 +251,8 @@ object SearchResultBuilder {
                     textFlag?.apply {
                         isVisible = true
                         text = flagEmoji
+                        setTextSize(20f)
+                        setBackgroundResource(R.color.transparent)
                     }
                 }
             }
@@ -300,6 +306,17 @@ object SearchResultBuilder {
                         subText
                     }
                 }
+            }
+        }
+
+        // Search only: small badge with the provider name (reuses the flag box)
+        if (showProviderBadge && textFlag != null && card.apiName.isNotBlank()) {
+            textFlag.apply {
+                isVisible = true
+                text = card.apiName
+                maxLines = 1
+                setTextSize(10f)
+                setBackgroundResource(R.drawable.bg_color_both)
             }
         }
 

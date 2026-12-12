@@ -1,0 +1,17 @@
+<resources>
+    <string name="rebound_title">Bounce</string>
+    <string name="rebound_analyzing">Listening to the song…</string>
+    <string name="rebound_unknown_duration">The song duration is unavailable.</string>
+    <string name="rebound_back">Back</string>
+    <string name="rebound_restart">Restart</string>
+    <string name="rebound_streak">STREAK x%d</string>
+    <string name="rebound_escaped">ESCAPED!</string>
+    <string name="rebound_again">Again</string>
+    <string name="atmosphere_title">Atmosphere</string>
+    <string name="atmosphere_original">Original</string>
+    <string name="atmosphere_underwater">Underwater</string>
+    <string name="atmosphere_next_room">Next room</string>
+    <string name="atmosphere_ethereal">Ethereal drop</string>
+    <string name="atmosphere_cathedral">Cathedral</string>
+    <string name="atmosphere_muffled">Muffled</string>
+</resources>

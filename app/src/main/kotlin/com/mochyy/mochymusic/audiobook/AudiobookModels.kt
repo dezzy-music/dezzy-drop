@@ -19,7 +19,7 @@ fun parseAudiobookChapterIndex(mediaId: String?): Int? =
 fun isAudiobookMediaId(mediaId: String?): Boolean = mediaId?.startsWith(AudiobookMediaIdPrefix) == true
 
 @Serializable
-enum class AudiobookSource { INTERNET_ARCHIVE, LIBRIVOX, LOCAL_EPUB, LOCAL_AUDIO }
+enum class AudiobookSource { INTERNET_ARCHIVE, LIBRIVOX, LOCAL_EPUB, LOCAL_AUDIO, MODULE }
 
 @Serializable
 data class AudiobookChapter(
@@ -50,7 +50,7 @@ data class Audiobook(
 ) {
     val archiveIdentifier: String?
         get() {
-            if (source == AudiobookSource.LOCAL_AUDIO || source == AudiobookSource.LOCAL_EPUB) return null
+            if (source == AudiobookSource.LOCAL_AUDIO || source == AudiobookSource.LOCAL_EPUB || source == AudiobookSource.MODULE) return null
             archiveId?.takeIf(::validArchiveId)?.let { return it }
             // Older remote entries store their Archive edition in the cover and audio URLs.
             for (raw in listOfNotNull(coverUrl, chapters.firstOrNull()?.audioUrl)) {

@@ -97,6 +97,7 @@ fun AudioFxScreen(
         com.mochyy.mochymusic.ui.screens.audiolab.mixer.MixerCard(onOpen = { navController.navigate("audio_mixer") })
         Spacer(Modifier.height(14.dp))
         ReverbCard(viewModel)
+        AtmosphereCard(viewModel)
         Spacer(Modifier.height(14.dp))
         EightDAudioCard(viewModel)
         Spacer(Modifier.height(14.dp))

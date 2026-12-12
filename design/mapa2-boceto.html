@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Mapa nuevo (MapLibre + OpenFreeMap) · bocetos</title>
+<link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet">
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#141414;color:#fff;font-family:Inter,system-ui,sans-serif;padding:40px 50px}
+.row{display:flex;gap:30px}
+.col{width:390px}
+h2{font-size:17px;font-weight:700;margin-bottom:6px}
+.desc{font-size:12.5px;color:#bbb;line-height:1.45;height:58px}
+.phone{width:390px;height:810px;border-radius:44px;overflow:hidden;position:relative;background:#000}
+.map{position:absolute;inset:0}
+.status{position:absolute;top:0;left:0;right:0;height:44px;display:flex;justify-content:space-between;padding:16px 28px 0;font-size:14px;font-weight:600;z-index:5}
+.top{position:absolute;top:52px;left:16px;right:16px;display:flex;justify-content:space-between;align-items:center;z-index:5}
+.circ{width:48px;height:48px;border-radius:50%;background:rgba(30,30,30,.72);backdrop-filter:blur(14px);display:flex;align-items:center;justify-content:center}
+.pill{height:48px;border-radius:24px;padding:0 18px;background:rgba(30,30,30,.72);backdrop-filter:blur(14px);display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600}
+.light .circ,.light .pill{background:rgba(255,255,255,.8);color:#111}
+.light .status{color:#111}
+.sheet{position:absolute;left:0;right:0;bottom:0;border-radius:28px 28px 0 0;background:rgba(18,18,18,.88);backdrop-filter:blur(20px);padding:12px 16px 26px;z-index:5}
+.light .sheet{background:rgba(248,247,244,.92);color:#111}
+.grab{width:40px;height:4px;border-radius:2px;background:#555;margin:0 auto 12px}
+.sheet h3{font-size:20px;font-weight:800;margin-bottom:10px}
+.rk{display:flex;align-items:center;gap:12px;margin:8px 0}
+.rk b{width:18px;font-size:18px}
+.cv{width:46px;height:46px;border-radius:8px;flex:none}
+.rk .t{font-size:15px;font-weight:600}.rk .s{font-size:12.5px;color:#aaa}
+.light .rk .s{color:#666}
+.attr{position:absolute;right:10px;font-size:10px;color:#bbb;z-index:6;background:rgba(0,0,0,.45);padding:2px 6px;border-radius:6px}
+.light .attr{color:#333;background:rgba(255,255,255,.7)}
+.bub{width:54px;height:54px;border-radius:50%;border:3px solid #fff;box-shadow:0 4px 18px rgba(0,0,0,.5);position:relative}
+.bub i{position:absolute;right:-6px;bottom:-4px;width:22px;height:22px;border-radius:50%;font-style:normal;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;border:2px solid #fff}
+.me{width:62px;height:62px;border-radius:50%;border:3px solid #FFB38A;background:radial-gradient(circle at 40% 35%,#d9a37a,#6b3b2a 70%);box-shadow:0 0 0 8px rgba(255,179,138,.25)}
+.note{margin-top:14px;background:#1d1d1d;border-radius:14px;padding:12px 14px;font-size:12px;color:#ccc;line-height:1.45}
+.note span{background:#2e7d32;color:#fff;border-radius:5px;padding:1px 6px;font-weight:700;margin-right:6px}
+.g1{background:radial-gradient(circle at 50% 30%,#d9dde3 4%,#28465c 12%,#0c1a26 60%)}
+.g2{background:linear-gradient(180deg,#b98a9a,#6c5a7a 55%,#2a2638)}
+.g3{background:radial-gradient(circle at 60% 40%,#ffcc66 10%,#e8572a 30%,#2a1410 75%)}
+.g4{background:radial-gradient(circle at 30% 60%,#3c8a4a,#123a1e 70%)}
+.chips{position:absolute;top:110px;left:16px;right:0;display:flex;gap:8px;z-index:5}
+.chip{height:36px;border-radius:18px;padding:0 14px;background:rgba(30,30,30,.72);backdrop-filter:blur(14px);display:flex;align-items:center;font-size:13.5px;font-weight:600;white-space:nowrap}
+.chip.on{background:#fff;color:#111}
+</style></head><body>
+<div class="row">
+
+<div class="col"><h2>1. Mapa de tu ciudad (oscuro)</h2>
+<p class="desc">El mismo "Mapa" de Social, ahora con calles reales de OpenStreetMap (estilo oscuro de OpenFreeMap). Las zonas de ~1 km se tiñen según cuánto suena; nunca un punto exacto.</p>
+<div class="phone"><div id="m1" class="map"></div>
+<div class="status"><span>9:41</span><span>▮▮ ▭</span></div>
+<div class="top"><div class="circ">←</div><div class="pill">📍 Tu ciudad</div><div class="circ">◈</div></div>
+<div class="attr" style="bottom:252px">© OpenStreetMap · OpenFreeMap</div>
+<div class="sheet"><div class="grab"></div><h3>Lo que más suena aquí</h3>
+<div class="rk"><b>1</b><div class="cv g1"></div><div><div class="t">Luz de neón</div><div class="s">Valeria Sol, 38 personas</div></div></div>
+<div class="rk"><b>2</b><div class="cv g2"></div><div><div class="t">Marea alta</div><div class="s">Los Faros, 21 personas</div></div></div>
+<div class="rk"><b>3</b><div class="cv g3"></div><div><div class="t">Nocturna</div><div class="s">Luna Negra, 12 personas</div></div></div>
+</div></div>
+<div class="note"><span>Idea</span>Se mueve y se pellizca como cualquier mapa. Tocar una portada la reproduce. Tu zona lleva el borde durazno, como hoy.</div></div>
+
+<div class="col"><h2>2. El mismo mapa en tema claro</h2>
+<p class="desc">Con el tema claro de Dezzy, el mapa usa el estilo claro de OpenFreeMap. Los botones y la hoja son de vidrio claro, igual que el resto de la app.</p>
+<div class="phone light"><div id="m2" class="map"></div>
+<div class="status"><span>9:41</span><span>▮▮ ▭</span></div>
+<div class="top"><div class="circ">←</div><div class="pill">📍 Tu ciudad</div><div class="circ">◈</div></div>
+<div class="attr" style="bottom:252px">© OpenStreetMap · OpenFreeMap</div>
+<div class="sheet"><div class="grab"></div><h3>Lo que más suena aquí</h3>
+<div class="rk"><b>1</b><div class="cv g1"></div><div><div class="t">Luz de neón</div><div class="s">Valeria Sol, 38 personas</div></div></div>
+<div class="rk"><b>2</b><div class="cv g2"></div><div><div class="t">Marea alta</div><div class="s">Los Faros, 21 personas</div></div></div>
+<div class="rk"><b>3</b><div class="cv g3"></div><div><div class="t">Nocturna</div><div class="s">Luna Negra, 12 personas</div></div></div>
+</div></div>
+<div class="note"><span>Idea</span>Sin internet se ve el último mapa guardado o un aviso; la pantalla nunca se rompe.</div></div>
+
+<div class="col"><h2>3. Mapa musical (Experiencias)</h2>
+<p class="desc">El "Mapa musical" del mundo pasa al mismo mapa, alejado. Cada país muestra la portada de su n.º 1; tocarlo abre su top.</p>
+<div class="phone"><div id="m3" class="map"></div>
+<div class="status"><span>9:41</span><span>▮▮ ▭</span></div>
+<div class="top"><div class="circ">←</div><div class="pill" style="margin-right:auto;margin-left:10px;background:none;backdrop-filter:none;font-size:22px;font-weight:800">Mapa musical</div><div class="circ">⌕</div></div>
+<div class="chips"><div class="chip on">🌐 Mundo</div><div class="chip">📍 Cerca de ti</div><div class="chip">Pop</div><div class="chip">Reggaetón</div></div>
+<div class="attr" style="bottom:300px">© OpenStreetMap · OpenFreeMap</div>
+<div class="sheet"><div class="grab"></div><div style="font-size:12px;color:#7CDB6A;font-weight:700">MX · Hoy</div><h3 style="font-size:24px">México</h3>
+<div class="rk"><b>1</b><div class="cv g2"></div><div><div class="t">Amanecer</div><div class="s">Río Claro</div></div></div>
+<div class="rk"><b>2</b><div class="cv g1"></div><div><div class="t">Raíz</div><div class="s">Ana Tijoux</div></div></div>
+<div class="rk"><b>3</b><div class="cv g4"></div><div><div class="t">Verano azul</div><div class="s">Los Faros</div></div></div>
+</div></div>
+<div class="note"><span>Idea</span>Reemplaza el mapa de puntos. Pesa poco: MapLibre descarga solo las piezas que ves.</div></div>
+
+</div>
+<script>
+function bub(cls,badge,bc){const d=document.createElement('div');d.className='bub '+cls;if(badge){const i=document.createElement('i');i.textContent=badge;i.style.background=bc;d.appendChild(i)}return d}
+function me(){const d=document.createElement('div');d.className='me';return d}
+function zones(map,c,dark){
+ const s=0.009,cells=[];const heat=[[.15,.5,.1],[.35,1,.6],[.05,.25,.2]];
+ for(let r=0;r<3;r++)for(let k=0;k<3;k++){const x=c[0]+(k-1)*s*1.15,y=c[1]-(r-1)*s;
+  cells.push({type:'Feature',properties:{h:heat[r][k]},geometry:{type:'Polygon',coordinates:[[[x-s*.57,y-s*.5],[x+s*.57,y-s*.5],[x+s*.57,y+s*.5],[x-s*.57,y+s*.5],[x-s*.57,y-s*.5]]]}})}
+ map.addSource('z',{type:'geojson',data:{type:'FeatureCollection',features:cells}});
+ map.addLayer({id:'zf',type:'fill',source:'z',paint:{'fill-color':'#FFB38A','fill-opacity':['*',['get','h'],dark?.32:.38]}});
+ map.addLayer({id:'zl',type:'line',source:'z',paint:{'line-color':'#FFB38A','line-opacity':.35,'line-width':1}});
+}
+const city=[-99.1600,19.4250];
+function cityMap(id,style,dark){
+ const m=new maplibregl.Map({container:id,style:'https://tiles.openfreemap.org/styles/'+style,center:[city[0],city[1]-0.009],zoom:12.75,attributionControl:false,interactive:false});
+ m.on('load',()=>{zones(m,city,dark);
+  new maplibregl.Marker({element:me()}).setLngLat(city).addTo(m);
+  new maplibregl.Marker({element:bub('g1','M','#b04a6a')}).setLngLat([city[0]+0.0105,city[1]+0.009]).addTo(m);
+  new maplibregl.Marker({element:bub('g2','L','#c07a2a')}).setLngLat([city[0]-0.0105,city[1]]).addTo(m);
+  new maplibregl.Marker({element:bub('g3','A','#3a6ac0')}).setLngLat([city[0]+0.0105,city[1]-0.009]).addTo(m);
+ });}
+cityMap('m1','dark',true);cityMap('m2','positron',false);
+const w=new maplibregl.Map({container:'m3',style:'https://tiles.openfreemap.org/styles/dark',center:[-55,10],zoom:0.95,attributionControl:false,interactive:false});
+w.on('load',()=>{[['g2',[-102,23]],['g1',[-3.7,40]],['g4',[-51,-12]],['g3',[-64,-35]],['g1',[-98,40]],['g3',[2,47]]].forEach(([g,p])=>new maplibregl.Marker({element:bub(g)}).setLngLat(p).addTo(w));
+ const d=document.createElement('div');d.className='me';d.style.width='20px';d.style.height='20px';new maplibregl.Marker({element:d}).setLngLat([-99.2,19.3]).addTo(w);});
+</script></body></html>

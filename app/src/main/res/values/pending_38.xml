@@ -1,0 +1,19 @@
+<resources>
+    <string name="vault_password_button">Unlock with vault password</string>
+    <string name="vault_password_locked">The vault is locked. Use its password or enrolled biometrics if you enabled them.</string>
+    <string name="vault_password_create">Create a vault password</string>
+    <string name="vault_password_change">Change password</string>
+    <string name="vault_password_help">Choose a PIN or password just for your vault. Use at least 4 characters.</string>
+    <string name="vault_password_current">Current password</string>
+    <string name="vault_password_label">Vault PIN or password</string>
+    <string name="vault_password_repeat">Repeat password</string>
+    <string name="vault_password_invalid">Use at least 4 characters and enter the same password twice.</string>
+    <string name="vault_password_wrong">The vault password is incorrect.</string>
+    <string name="vault_password_save_error">The vault change could not be saved. Try again.</string>
+    <string name="vault_password_forgot">Forgot your password?</string>
+    <string name="vault_reset_title">Erase vault</string>
+    <string name="vault_reset_body">Your password cannot be recovered. Erasing the vault permanently deletes every video inside it. You can then set a new password.</string>
+    <string name="vault_biometric">Unlock with biometrics</string>
+    <string name="vault_biometric_enable">Allow strong biometrics</string>
+    <string name="open_map_unavailable">Map unavailable</string>
+</resources>

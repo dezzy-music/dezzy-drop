@@ -3,6 +3,14 @@ package com.mochyy.mochymusic.audiobook
 import android.content.Context
 import android.util.AtomicFile
 import com.mochyy.mochymusic.podcast.podcastId
+import com.mochyy.mochymusic.modules.graph.Slot
+import com.mochyy.mochymusic.modules.web.SectionBook
+import com.mochyy.mochymusic.modules.web.SectionSource
+import com.mochyy.mochymusic.modules.web.configuredSectionSources
+import com.mochyy.mochymusic.modules.web.readSectionBook
+import com.mochyy.mochymusic.modules.web.readSectionBooks
+import com.mochyy.mochymusic.modules.web.sectionRegistry
+import com.mochyy.mochymusic.modules.web.sectionResults
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
@@ -75,11 +83,24 @@ class AudiobookRepository @Inject constructor(
 
     internal suspend fun search(
         text: String, language: ArchiveLanguage, genre: ArchiveGenre?, alphabetical: Boolean, page: Int,
-    ): ArchivePage = archive.search(text, language, genre, alphabetical, page)
+        sources: List<SectionSource>,
+    ): ArchivePage {
+        val eligible = sources.filter { page == 1 || it.module == null }
+        val results = sectionResults(eligible, { listOf(archive.search(text, language, genre, alphabetical, page)) }) { module ->
+            val params = mapOf("q" to text, "language" to language.name.lowercase(), "genre" to genre?.name.orEmpty(),
+                "sort" to if (alphabetical) "title" else "popular")
+            val rows = readSectionBooks(module.section("audiobooks", "search", params) ?: return@sectionResults emptyList())
+                .map { it.asBook(module.info.id) }
+            details.update { old -> (old + rows.associateBy { it.id }).entries.takeLastEntries(160) }
+            listOf(ArchivePage(rows, rows.size))
+        }
+        return ArchivePage(results.flatMap { it.books }.distinctBy { it.id }, results.sumOf { it.count })
+    }
 
     internal suspend fun openBook(id: String): Audiobook {
         load()
         val old = knownBook(id)
+        if (id.startsWith("module_")) return openModuleBook(id, old)
         val identifier = old?.archiveIdentifier ?: id.removePrefix("ia_")
             .takeIf { old == null && id.startsWith("ia_") && validArchiveId(it) }
         if (identifier == null) return old ?: error("Unknown audiobook")
@@ -96,6 +117,47 @@ class AudiobookRepository @Inject constructor(
         } catch (e: Exception) {
             if (old?.chapters?.isNotEmpty() == true) old else throw e
         }
+    }
+
+    private suspend fun openModuleBook(id: String, saved: Audiobook?): Audiobook {
+        if (com.mochyy.mochymusic.utils.OfflineMode.isOn && saved?.chapters?.isNotEmpty() == true) return saved
+        val key = id.removePrefix("module_")
+        val moduleId = key.substringBefore('~')
+        val bookId = key.substringAfter('~', "")
+        val registry = sectionRegistry(context)
+        val module = configuredSectionSources(registry, Slot.Audiobooks).firstOrNull {
+            it.id == moduleId && it.id !in registry.sectionGraph.value?.paused(Slot.Audiobooks).orEmpty()
+        }?.module
+        val downloaded = try {
+            if (com.mochyy.mochymusic.utils.OfflineMode.isOn) null
+            else module?.section("audiobooks", bookId, emptyMap())?.let { readSectionBook(it, bookId) }
+                ?.asBook(moduleId)?.takeIf { it.chapters.isNotEmpty() }
+        } catch (e: CancellationException) {
+            throw e
+        } catch (_: Exception) {
+            null
+        }
+        val book = downloaded ?: saved?.takeIf { it.chapters.isNotEmpty() } ?: error("Audiobook source unavailable")
+        if (shelfState.value.any { it.id == id }) keepBook(book)
+        details.update { old -> (old + (id to book)).entries.takeLastEntries(160) }
+        return book
+    }
+
+    private fun SectionBook.asBook(moduleId: String): Audiobook {
+        val parts = chapters.mapIndexed { index, it ->
+            AudiobookChapter(podcastId(it.url), index, it.title.ifBlank { (index + 1).toString() }, it.url, it.durationMs)
+        }
+        return Audiobook(
+            id = "module_${moduleId}~${id}",
+            title = title,
+            author = author,
+            coverUrl = com.mochyy.mochymusic.modules.web.sectionArtwork(cover),
+            description = description,
+            language = language,
+            chapters = parts,
+            totalDurationMs = if (durationMs > 0) durationMs else parts.sumOf { it.durationMs },
+            source = AudiobookSource.MODULE,
+        )
     }
 
     internal suspend fun keepBook(book: Audiobook) {

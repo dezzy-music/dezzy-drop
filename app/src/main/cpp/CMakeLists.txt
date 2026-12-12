@@ -41,7 +41,7 @@ target_compile_options(mochyflac PRIVATE -O2 -Wall -fvisibility=hidden)
 target_link_libraries(mochyflac flac_decoder)
 target_link_options(mochyflac PRIVATE "-Wl,-z,max-page-size=16384")
 
-add_library(mochystage SHARED stage/splitter.cpp stage/hrtf.cpp stage/tail.cpp stage/engine.cpp stage/stage_jni.cpp)
+add_library(mochystage SHARED stage/splitter.cpp stage/hrtf.cpp stage/tail.cpp stage/engine.cpp stage/stage_jni.cpp atmosphere.cpp)
 # o3 lets the compiler vectorise the ear filters, the biggest cost of the room
 target_compile_options(mochystage PRIVATE -O3 -ffp-contract=fast -Wall -fvisibility=hidden)
 target_link_options(mochystage PRIVATE "-Wl,-z,max-page-size=16384")

@@ -42,6 +42,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.ripple
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -757,7 +758,15 @@ object AccountScreen {
         onClick: () -> Unit,
         onLongClick: () -> Unit
     ) {
-        val image = account.customImage
+        val context = androidx.compose.ui.platform.LocalContext.current
+        val streamProfile = remember(context, account.keyIndex) {
+            val skin = com.lagradost.cloudstream3.ui.StreamSkin
+            if (account.keyIndex == 0) skin.profileUpdates?.invoke(context)
+                ?: kotlinx.coroutines.flow.flowOf(skin.profile?.invoke(context))
+            else kotlinx.coroutines.flow.flowOf(null)
+        }
+        val profile by streamProfile.collectAsState(initial = null)
+        val image = profile?.image ?: account.customImage
             ?: DataStoreHelper.profileImages[account.defaultImageIndex % DataStoreHelper.profileImages.size]
 
         val interactionSource = remember { MutableInteractionSource() }

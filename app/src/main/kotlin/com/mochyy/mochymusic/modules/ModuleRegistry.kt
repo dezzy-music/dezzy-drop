@@ -240,6 +240,11 @@ class ModuleRegistry @Inject constructor(
 
     /** filled by [refresh]; the settings call it when they open */
     val entries: StateFlow<List<ModuleEntry>> = _entries.asStateFlow()
+    internal val sectionGraph get() = graphStore.graph
+
+    internal fun orderSection(slot: Slot, ids: List<String>, paused: Set<String>) {
+        graphStore.edit { it.withStack(slot, ids).withPaused(slot, paused) }
+    }
 
     private val _installedPacks = MutableStateFlow<List<InstalledPackInfo>>(emptyList())
 
@@ -1112,7 +1117,7 @@ class ModuleRegistry @Inject constructor(
         // a zip is only searched this far for its manifest, and a manifest bigger than this isn't one
         private const val MaxZipEntries = 200
         private const val MaxManifestBytes = 256 * 1024
-        private val ServiceResources = setOf("search", "stream", "lyrics", "metadata")
+        private val ServiceResources = setOf("search", "stream", "lyrics", "metadata", "radio", "podcasts", "audiobooks")
         // a release with a debug and a release zip: debug, fast and profileable builds are signed with the debug key
         private val PreferDebugZips = com.mochyy.mochymusic.BuildConfig.BUILD_TYPE != "release"
         const val ModuleAction = "com.mochyy.mochymusic.SOURCE_MODULE"

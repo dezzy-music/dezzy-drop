@@ -146,6 +146,7 @@ internal fun featureIcon(feature: ModuleFeature): Int = when (feature) {
     ModuleFeature.Look -> R.drawable.palette
     ModuleFeature.Metadata -> R.drawable.info
     ModuleFeature.AudioProcessor -> R.drawable.graphic_eq
+    ModuleFeature.Radio, ModuleFeature.Podcasts, ModuleFeature.Audiobooks -> R.drawable.star
     ModuleFeature.Catalog -> R.drawable.search_outline
     ModuleFeature.Cover -> R.drawable.image
     ModuleFeature.Canvas -> R.drawable.slow_motion_video
@@ -158,6 +159,9 @@ internal fun featureLabel(feature: ModuleFeature): Int = when (feature) {
     ModuleFeature.Look -> R.string.module_adds_look
     ModuleFeature.Metadata -> R.string.module_adds_metadata
     ModuleFeature.AudioProcessor -> R.string.module_adds_audio
+    ModuleFeature.Radio -> R.string.module_section_radio
+    ModuleFeature.Podcasts -> R.string.module_section_podcasts
+    ModuleFeature.Audiobooks -> R.string.module_section_books
     ModuleFeature.Catalog -> R.string.module_adds_catalog
     ModuleFeature.Cover -> R.string.module_adds_cover
     ModuleFeature.Canvas -> R.string.module_adds_canvas

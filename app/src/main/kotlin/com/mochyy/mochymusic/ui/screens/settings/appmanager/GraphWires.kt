@@ -51,6 +51,7 @@ internal object GraphColors {
         Slot.Share -> Color(0xFF8FA0B5)
         Slot.Looks -> Color(0xFFE7C35A)
         Slot.Fx -> Color(0xFF5FC1E0)
+        Slot.Radio, Slot.Podcasts, Slot.Audiobooks -> Color(0xFF55AC92)
         Slot.Picks -> Color(0xFF93D196)
         Slot.Artist -> Color(0xFFD98BC4)
         Slot.ArtistPhoto -> Color(0xFFE3A6D2)

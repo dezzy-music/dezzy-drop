@@ -75,11 +75,12 @@ internal fun RadioBackdrop(
 ) {
     val palette = LocalAppPalette.current
     val wallpaper by CustomBackgroundStore.config.collectAsState()
-    val imageStyle = wallpaper.enabled && !wallpaper.localFilePath.isNullOrBlank()
+    val userImage = wallpaper.enabled && !wallpaper.localFilePath.isNullOrBlank()
+    val imageStyle = userImage || LocalExperienceWallpaper.current != null
     val light = !imageStyle && MaterialTheme.colorScheme.background.luminance() > 0.5f
-    val coverStyle = !imageStyle && !light && !palette.pureBlack && !LookTheme.noCoverTint
-    val page = if (light) Color(0xFFF4F2F3) else Color.Black
-    val foreground = if (light) Color(0xFF111111) else Color.White
+    val coverStyle = !imageStyle && !light && !palette.pureBlack && !LookTheme.noCoverTint && LookTheme.background == null
+    val page = LookTheme.background ?: if (light) Color(0xFFF4F2F3) else Color.Black
+    val foreground = LookTheme.ink ?: if (light) Color(0xFF111111) else Color.White
     val logo = artwork
     val fallback = title?.let(::radioHue) ?: 340f
     val localGlass = remember { GlassState() }
@@ -87,7 +88,7 @@ internal fun RadioBackdrop(
         if (expanded) localGlass else LocalExperienceWallpaper.current
     } else null
     var extracted by remember(logo) { mutableStateOf<Color?>(null) }
-    val accent = extracted?.takeUnless { light && it.luminance() > 0.42f }
+    val accent = LookTheme.accent ?: extracted?.takeUnless { light && it.luminance() > 0.42f }
         ?: Color.hsl(fallback, 0.78f, if (light) 0.41f else 0.65f)
     val colors = RadioColors(
         text = foreground,
@@ -104,7 +105,7 @@ internal fun RadioBackdrop(
     )
 
     Box(modifier.then(if (!imageStyle || expanded) Modifier.background(page) else Modifier)) {
-        if (imageStyle && expanded) {
+        if (userImage && expanded) {
             CustomBackgroundOverlay(playing, { 0f }, Modifier.matchParentSize().glassRoot(localGlass))
         }
         if (imageStyle) {

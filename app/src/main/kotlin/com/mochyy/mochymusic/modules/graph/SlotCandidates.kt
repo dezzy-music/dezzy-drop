@@ -77,6 +77,9 @@ object SlotCandidates {
             Slot.Import to withCatalog(ids { IntegrationCapability.Playlists in caps(it) }),
             Slot.Share to withCatalog(ids { IntegrationCapability.LinkCopy in caps(it) }),
             Slot.Fx to ids(::isFx),
+            Slot.Radio to (listOf(SlotItems.Local) + ids { com.mochyy.mochymusic.module.ModuleFeature.Radio in it.adds }),
+            Slot.Podcasts to (listOf(SlotItems.Local) + ids { com.mochyy.mochymusic.module.ModuleFeature.Podcasts in it.adds }),
+            Slot.Audiobooks to (listOf(SlotItems.Local) + ids { com.mochyy.mochymusic.module.ModuleFeature.Audiobooks in it.adds }),
         ).mapValues { (_, list) -> list.toSet() }
     }
 }

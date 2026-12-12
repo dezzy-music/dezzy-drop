@@ -777,12 +777,12 @@ private fun DjStillFace(modifier: Modifier = Modifier) {
     }
     Spacer(
         modifier.drawBehind {
-            // her face inside dj_talk_base is (300, 60) to (600, 360); the half-size copy has it at (150, 30), 150 wide
+            // her face inside dj_talk_base is (193, 57) to (608, 472); the half-size copy has it at (96, 28), 207 wide
             image?.let {
                 drawImage(
                     it,
-                    srcOffset = IntOffset(150, 30),
-                    srcSize = IntSize(150, 150),
+                    srcOffset = IntOffset(96, 28),
+                    srcSize = IntSize(207, 207),
                     dstSize = IntSize(size.width.toInt(), size.height.toInt()),
                 )
             }

@@ -11,11 +11,11 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
-import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -30,6 +30,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -58,7 +59,6 @@ import com.mochyy.mochymusic.ui.screens.audiobook.BookCover
 import com.mochyy.mochymusic.ui.screens.musicmap.GlobeChart
 import com.mochyy.mochymusic.ui.screens.musicmap.MapGlassButton
 import com.mochyy.mochymusic.ui.screens.musicmap.MapGreen
-import com.mochyy.mochymusic.ui.screens.musicmap.WorldGlobe
 import com.mochyy.mochymusic.ui.screens.recap.toStoredMillis
 import com.mochyy.mochymusic.ui.theme.InterFontFamily
 import com.mochyy.mochymusic.ui.theme.LocalAppPalette
@@ -208,8 +208,8 @@ fun ExperiencesScreen(navController: NavController, viewModel: ExperiencesViewMo
     }
 
     @Composable
-    fun Art(item: Experience, hero: Boolean, pressed: Boolean = false) {
-        ExperienceArt(item, hero, pins, past, week, book, dnaCover, pressed, reduceMotion)
+    fun Art(item: Experience, hero: Boolean) {
+        ExperienceArt(item, hero, past, week, book, dnaCover)
     }
 
     Box(Modifier.fillMaxSize().background(experiencePageColor())) {
@@ -220,7 +220,6 @@ fun ExperiencesScreen(navController: NavController, viewModel: ExperiencesViewMo
         ) {
             item(key = "featured") {
                 val interaction = remember { MutableInteractionSource() }
-                val pressed by interaction.collectIsPressedAsState()
                 val route = daily.route
                 Box(
                     Modifier.fillMaxWidth().height(500.dp).clipToBounds()
@@ -236,7 +235,7 @@ fun ExperiencesScreen(navController: NavController, viewModel: ExperiencesViewMo
                             alpha = (1f - shift / size.height.coerceAtLeast(1f)).coerceIn(0f, 1f)
                         },
                         contentAlignment = Alignment.Center,
-                    ) { Art(daily, hero = true, pressed = pressed || collapsed) }
+                    ) { Art(daily, hero = true) }
                     Box(Modifier.matchParentSize().background(Brush.verticalGradient(
                         0f to palette.page.copy(alpha = 0.96f), 0.20f to palette.page.copy(alpha = 0.94f),
                         0.39f to Color.Transparent, 0.57f to Color.Transparent,
@@ -349,20 +348,18 @@ private fun ExperienceTile(
 private fun ExperienceArt(
     item: Experience,
     hero: Boolean,
-    pins: List<GlobeChart>,
     past: PastListening,
     week: List<Long>,
     book: Audiobook?,
     songCover: String?,
-    pressed: Boolean,
-    reduceMotion: Boolean,
 ) {
     val palette = LocalAppPalette.current
     val artSize = if (hero) 236.dp else 76.dp
-    val large = if (hero) Modifier.fillMaxWidth().height(440.dp) else Modifier.size(110.dp)
     when (item.id) {
-        ExperienceId.MAP -> WorldGlobe(pins, large, rotate = hero && !pressed && !reduceMotion, interactive = false,
-            diameterScale = if (hero) 1.12f else 0.93f)
+        ExperienceId.MAP -> Icon(
+            painterResource(R.drawable.location_on), contentDescription = null,
+            tint = item.accent, modifier = Modifier.size(artSize),
+        )
         ExperienceId.TIME_MACHINE -> if (past.covers.isEmpty()) {
             Box(Modifier.size(artSize)) {
                 DiscCover(PlayerCoverStyle.TURNTABLE, songCover, item.title, realistic = true, editMode = false,

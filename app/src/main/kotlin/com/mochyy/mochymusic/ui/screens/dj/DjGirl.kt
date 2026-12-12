@@ -59,8 +59,8 @@ private const val BlinkEvery = 3.1f
 private const val BlinkFor = 0.13f
 private const val RadToDeg = (180.0 / PI).toFloat()
 
-/** her face inside dj_talk_base and dj_search_base */
-private val FaceSource = Rect(300, 60, 600, 360)
+/** her face inside dj_talk_base and dj_search_base (Dezzy girl) */
+private val FaceSource = Rect(193, 57, 608, 472)
 private val FacePaint = Paint(Paint.FILTER_BITMAP_FLAG)
 
 internal class DjGirlBits(
@@ -283,7 +283,7 @@ internal class GirlPainter {
     private fun drawPose(canvas: Canvas, pose: DjPose, t: Float, bits: DjGirlBits) {
         if (pose == DjPose.SEARCH) {
             canvas.drawBitmap(bits.search, 0f, 0f, paint)
-            if (t % 1.3f > 0.75f) drawPatch(canvas, bits.searchEyes, 358f, 196f, 1f)
+            if (t % 1.3f > 0.75f) drawPatch(canvas, bits.searchEyes, 274f, 240f, 1f)
             if (t % 0.65f > 0.4f) drawPatch(canvas, bits.searchHand, 376f, 470f, 1f)
             return
         }
@@ -295,10 +295,10 @@ internal class GirlPainter {
             Mouth.O -> bits.mouthO
             Mouth.SMILE -> bits.mouthSmile
         }
-        if (mouthPatch != null) drawPatch(canvas, mouthPatch, 352f, 264f, 1f)
+        if (mouthPatch != null) drawPatch(canvas, mouthPatch, 334f, 338f, 1f)
         val into = t % BlinkEvery
         if (into < BlinkFor) {
-            drawPatch(canvas, bits.eyesClosed, 358f, 196f, min(1f, 2.2f * sin(PI.toFloat() * into / BlinkFor)))
+            drawPatch(canvas, bits.eyesClosed, 274f, 258f, min(1f, 2.2f * sin(PI.toFloat() * into / BlinkFor)))
         }
     }
 

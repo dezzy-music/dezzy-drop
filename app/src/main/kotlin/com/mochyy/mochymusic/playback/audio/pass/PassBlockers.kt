@@ -14,6 +14,7 @@ import com.mochyy.mochymusic.constants.TransportEffect
 import com.mochyy.mochymusic.constants.TransportEffectKey
 import com.mochyy.mochymusic.constants.transitionModeOf
 import com.mochyy.mochymusic.eq.AudioLabStore
+import com.mochyy.mochymusic.eq.AtmosphereSettings
 import com.mochyy.mochymusic.eq.EqSettings
 import com.mochyy.mochymusic.eq.LoudnessSettings
 import com.mochyy.mochymusic.eq.PlaybackSettings
@@ -36,11 +37,12 @@ data class LabSound(
     val volume: VolumeSettings,
     val stage: Boolean = false,
     val mixer: Boolean = false,
+    val atmosphere: Boolean = false,
 )
 
 fun passBlockersOf(prefs: Preferences, lab: LabSound, playerVolume: Float): Set<PassBlocker> = buildSet {
     if (lab.eq.enabled) add(PassBlocker.EQUALIZER)
-    if (lab.reverb.enabled || lab.loudness.enabled || lab.spatial.enabled || lab.spatial.mono || lab.stage || lab.mixer) add(PassBlocker.AUDIO_FX)
+    if (lab.reverb.enabled || lab.loudness.enabled || lab.spatial.enabled || lab.spatial.mono || lab.stage || lab.mixer || lab.atmosphere) add(PassBlocker.AUDIO_FX)
     if (playerVolume < 0.999f || (lab.volume.enabled && lab.volume.limit < 0.999f)) add(PassBlocker.VOLUME)
     if (prefs[AudioNormalizationKey] ?: true) add(PassBlocker.NORMALIZATION)
     if (!lab.playback.isNormal) add(PassBlocker.SPEED)
@@ -69,6 +71,7 @@ data class PassBlockersBefore(
     val playerVolume: Float,
     val stage: Boolean = false,
     val mixer: Boolean = false,
+    val atmosphere: AtmosphereSettings? = null,
 ) {
     companion object {
         /** null keys stay null, so a setting that was never touched goes back to its default rather than to a guess */
@@ -89,6 +92,7 @@ data class PassBlockersBefore(
             playerVolume = playerVolume,
             stage = store.stage.value.enabled,
             mixer = store.mixer.state.value.enabled,
+            atmosphere = store.atmosphere.value,
         )
     }
 }
@@ -110,6 +114,7 @@ fun MutablePreferences.restorePassBlockers(before: PassBlockersBefore) {
 fun AudioLabStore.restorePassBlockers(before: PassBlockersBefore) {
     updateEq { it.copy(enabled = before.eq) }
     updateReverb { it.copy(enabled = before.reverb) }
+    before.atmosphere?.let { saved -> updateAtmosphere { saved } }
     updateLoudness { it.copy(enabled = before.loudness) }
     updateSpatial { it.copy(enabled = before.spatial, mono = before.mono) }
     updateStage { it.copy(enabled = before.stage) }
@@ -132,6 +137,7 @@ fun MutablePreferences.clearPassBlockers() {
 fun AudioLabStore.clearPassBlockers() {
     updateEq { it.copy(enabled = false) }
     updateReverb { it.copy(enabled = false) }
+    updateAtmosphere { AtmosphereSettings.Original }
     updateLoudness { it.copy(enabled = false) }
     updateSpatial { it.copy(enabled = false, mono = false) }
     updateStage { it.copy(enabled = false) }

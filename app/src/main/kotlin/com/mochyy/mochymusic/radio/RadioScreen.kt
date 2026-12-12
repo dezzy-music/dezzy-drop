@@ -1,5 +1,11 @@
 package com.mochyy.mochymusic.radio
 
+import com.mochyy.mochymusic.modules.graph.Slot
+import com.mochyy.mochymusic.modules.web.SectionSourcesButton
+import com.mochyy.mochymusic.modules.web.readSectionRadio
+import com.mochyy.mochymusic.modules.web.rememberSectionSources
+import com.mochyy.mochymusic.modules.web.sectionResults
+
 import android.content.Context
 import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
@@ -76,14 +82,23 @@ internal fun RadioScreen(navController: NavController) {
     val queueError = player?.error?.collectAsState()?.value
     val hasEnded = player?.playbackState?.collectAsState()?.value == androidx.media3.common.Player.STATE_ENDED
 
+    val sources = rememberSectionSources(Slot.Radio)
     LaunchedEffect(context) { RadioStore.load(context) }
-    LaunchedEffect(country, query, isSearch, selectedTag, retry) {
+    LaunchedEffect(country, query, isSearch, selectedTag, retry, sources) {
         loading = true
         catalogError = 0
         if (isSearch && query.isNotBlank()) delay(320)
         try {
             val tag = selectedTag.takeUnless { isSearch && query.isNotBlank() }
-            results = RadioBrowser.stations(country, query.trim(), tag)
+            results = sectionResults(sources, { RadioBrowser.stations(country, query.trim(), tag) }) { provider ->
+                val args = mapOf("q" to query.trim(), "country" to country, "genre" to tag.orEmpty())
+                readSectionRadio(provider.section("radio", "search", args) ?: return@sectionResults emptyList())
+                    .map { row ->
+                        RadioStation("module:${provider.info.id}:${row.id}", row.name, row.logo.orEmpty(),
+                            row.genre, row.city, row.country, country, 1, row.url, if (row.hls) 1 else 0,
+                            sourceName = provider.info.name)
+                    }
+            }.distinctBy { it.id }
             if (!isSearch && tag == null) homeGenres = stationGenres(results)
         } catch (e: CancellationException) {
             throw e
@@ -142,6 +157,7 @@ internal fun RadioScreen(navController: NavController) {
                     maxLines = 1, overflow = TextOverflow.Ellipsis,
                 )
                 RadioPill(stringResource(R.string.radio_country_label, country, "$countryName ▾"), onClick = { pickingCountry = true })
+                SectionSourcesButton(Slot.Radio)
                 RadioIconButton(R.drawable.search_outline, R.string.radio_search) {
                     if (isSearch) goBack() else {
                         selectedTag = null
@@ -375,6 +391,10 @@ private fun NowPlayingCard(
                 RadioLiveLabel()
                 Spacer(Modifier.height(6.dp))
                 Text(station.name, fontSize = 19.sp, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                if (station.sourceName.isNotBlank()) {
+                    Text(station.sourceName, fontSize = 12.sp, color = colors.secondary,
+                        maxLines = 1, overflow = TextOverflow.Ellipsis)
+                }
                 Text(track?.let { listOf(it.title, it.artist).filter(String::isNotBlank).joinToString(" · ") }
                     ?: stringResource(R.string.radio_now), fontSize = 13.sp, color = colors.secondary,
                     maxLines = 1, overflow = TextOverflow.Ellipsis)
@@ -401,7 +421,7 @@ private fun RadioStationRow(
         Column(Modifier.weight(1f).padding(start = 12.dp)) {
             Text(station.name, fontSize = 15.sp, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
             val bitrate = if (station.bitrate > 0) stringResource(R.string.radio_bitrate, station.bitrate) else ""
-            val summary = listOf(station.genres.firstOrNull().orEmpty(), station.location, bitrate)
+            val summary = listOf(station.sourceName, station.genres.firstOrNull().orEmpty(), station.location, bitrate)
                 .filter(String::isNotBlank).joinToString(" · ")
             if (summary.isNotBlank()) Text(summary, color = colors.secondary, fontSize = 12.sp, maxLines = 1,
                 overflow = TextOverflow.Ellipsis)
@@ -424,7 +444,7 @@ private fun RadioResultTile(station: RadioStation, modifier: Modifier, connectin
             Spacer(Modifier.height(10.dp))
             Text(station.name, fontSize = 15.sp, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
             val counts = stringResource(R.string.radio_vote_counts, numbers.format(station.votes), numbers.format(station.clicks))
-            val place = station.location.ifBlank { stringResource(R.string.radio_online) }
+            val place = station.sourceName.ifBlank { station.location.ifBlank { stringResource(R.string.radio_online) } }
             Text(if (connecting) stringResource(R.string.radio_connecting) else "$place · $counts",
                 fontSize = 12.sp, color = colors.secondary, maxLines = 2, overflow = TextOverflow.Ellipsis)
         }

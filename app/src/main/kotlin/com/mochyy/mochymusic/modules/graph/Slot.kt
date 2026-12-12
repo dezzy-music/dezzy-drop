@@ -36,6 +36,9 @@ enum class Slot(
     Share("share", ownedByGraph = true),
     Looks("looks", ownedByGraph = false),
     Fx("fx", ownedByGraph = true, ordered = false),
+    Radio("radio", ownedByGraph = true),
+    Podcasts("podcasts", ownedByGraph = true),
+    Audiobooks("audiobooks", ownedByGraph = true),
     ;
 
     val nodeId: String get() = "slot:$wire"

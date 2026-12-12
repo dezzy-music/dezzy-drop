@@ -142,6 +142,7 @@ fun PlayerActionMenu(
 
     var showChoosePlaylistDialog by remember { mutableStateOf(false) }
     var showSleepTimer by remember { mutableStateOf(false) }
+    var reboundSong by remember { mutableStateOf<com.mochyy.mochymusic.models.MediaMetadata?>(null) }
     var showAudioDevices by remember { mutableStateOf(false) }
     var showPlaybackSpeed by remember { mutableStateOf(false) }
     var showLyricsEditor by remember { mutableStateOf(false) }
@@ -625,6 +626,14 @@ fun PlayerActionMenu(
                 Spacer(modifier = Modifier.height(8.dp))
                 SleepTimerRow(onClick = { showSleepTimer = true })
                 Spacer(modifier = Modifier.height(8.dp))
+                if (currentMetadata != null && steered == null) {
+                    MenuRow(
+                        icon = R.drawable.star,
+                        title = stringResource(R.string.rebound_title),
+                        onClick = { reboundSong = currentMetadata },
+                    )
+                    Spacer(modifier = Modifier.height(8.dp))
+                }
                 KeepScreenOnRow()
                 Spacer(modifier = Modifier.height(8.dp))
                 FloatingLyricsRow()
@@ -723,6 +732,7 @@ fun PlayerActionMenu(
             topSongArtworkUrl = metadata.thumbnailUrl,
         )
     }
+    reboundSong?.let { ReboundDialog(playerConnection, it) { reboundSong = null } }
     if (showSleepTimer) {
         SleepTimerSheet(onDismiss = { showSleepTimer = false })
     }

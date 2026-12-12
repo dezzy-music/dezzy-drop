@@ -151,10 +151,12 @@ class SearchFragment : BaseFragment<FragmentSearchBinding>(
         super.onResume()
         searchViewModel.clearSuggestions()
         afterPluginsLoadedEvent += ::reloadRepos
+        SearchResultBuilder.showProviderBadge = true
     }
 
     override fun onStop() {
         super.onStop()
+        SearchResultBuilder.showProviderBadge = false
         afterPluginsLoadedEvent -= ::reloadRepos
     }
 
@@ -189,11 +191,18 @@ class SearchFragment : BaseFragment<FragmentSearchBinding>(
                 types?.any { preferredTypes.contains(it.ordinal) } == true
             }
 
+            val primary = notFilteredBySelectedTypes.filter { (_, types) ->
+                types?.any { selectedSearchTypes.contains(it) } == true
+            }.ifEmpty { notFilteredBySelectedTypes }.map { it.first }.toSet()
+
+            // Also search every other enabled provider, shown below the selected ones
+            val others = ctx.filterProviderByPreferredMedia(hasHomePageIsRequired = false)
+                .map { it.name }.filter { !primary.contains(it) }.toSet()
+
             searchViewModel.searchAndCancel(
                 query = query,
-                providersActive = notFilteredBySelectedTypes.filter { (_, types) ->
-                    types?.any { selectedSearchTypes.contains(it) } == true
-                }.ifEmpty { notFilteredBySelectedTypes }.map { it.first }.toSet()
+                providersActive = primary,
+                otherProviders = others
             )
         }
     }
@@ -454,6 +463,7 @@ class SearchFragment : BaseFragment<FragmentSearchBinding>(
                     }
                 }
                 binding.apply {
+                    searchNoResults.isVisible = false
                     searchHistoryRecycler.isVisible = showHistory
                     searchMasterRecycler.isVisible = !showHistory && isAdvancedSearch
                     searchAutofitResults.isVisible = !showHistory && !isAdvancedSearch
@@ -475,6 +485,9 @@ class SearchFragment : BaseFragment<FragmentSearchBinding>(
                                 list
                             )
                         }
+                        // Every provider failed or found nothing: say so instead of a blank screen
+                        binding.searchNoResults.isVisible =
+                            list.isEmpty() && binding.mainSearch.query.length > 1
                     }
                     searchExitIcon?.alpha = 1f
                     binding.searchLoadingBar.alpha = 0f
@@ -487,6 +500,7 @@ class SearchFragment : BaseFragment<FragmentSearchBinding>(
                 }
 
                 is Resource.Loading -> {
+                    binding.searchNoResults.isVisible = false
                     searchExitIcon?.alpha = 0f
                     binding.searchLoadingBar.alpha = 1f
                 }
@@ -501,10 +515,15 @@ class SearchFragment : BaseFragment<FragmentSearchBinding>(
 
                 val pinnedOrder = DataStoreHelper.pinnedProviders.reversedArray()
 
-                val sortedList = list.toList().sortedWith(compareBy { (providerName, _) ->
-                    val index = pinnedOrder.indexOf(providerName)
-                    if (index == -1) Int.MAX_VALUE else index
-                })
+                val primaryNames = searchViewModel.primaryProviders
+                val sortedList = list.toList().sortedWith(
+                    compareBy<Pair<String, ExpandableSearchList>> { (providerName, _) ->
+                        // Selected providers first, then "other catalogs"
+                        if (primaryNames.isEmpty() || primaryNames.contains(providerName)) 0 else 1
+                    }.thenBy { (providerName, _) ->
+                        val index = pinnedOrder.indexOf(providerName)
+                        if (index == -1) Int.MAX_VALUE else index
+                    })
 
                 (binding.searchMasterRecycler.adapter as? ParentItemAdapter)?.apply {
                     val newItems = sortedList.map { (providerName, providerData) ->

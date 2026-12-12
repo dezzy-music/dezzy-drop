@@ -1,0 +1,19 @@
+<resources>
+    <string name="vault_password_button">Abrir con la contraseña de la Bóveda</string>
+    <string name="vault_password_locked">La Bóveda está cerrada. Usa su contraseña o la huella o el rostro si los activaste.</string>
+    <string name="vault_password_create">Crea una contraseña para la Bóveda</string>
+    <string name="vault_password_change">Cambiar contraseña</string>
+    <string name="vault_password_help">Elige un PIN o una contraseña solo para tu Bóveda. Usa al menos 4 caracteres.</string>
+    <string name="vault_password_current">Contraseña actual</string>
+    <string name="vault_password_label">PIN o contraseña de la Bóveda</string>
+    <string name="vault_password_repeat">Repite la contraseña</string>
+    <string name="vault_password_invalid">Usa al menos 4 caracteres y escribe la misma contraseña dos veces.</string>
+    <string name="vault_password_wrong">La contraseña de la Bóveda es incorrecta.</string>
+    <string name="vault_password_save_error">No se pudo guardar el cambio de la Bóveda. Inténtalo de nuevo.</string>
+    <string name="vault_password_forgot">¿Olvidaste la contraseña?</string>
+    <string name="vault_reset_title">Borrar la Bóveda</string>
+    <string name="vault_reset_body">La contraseña no se puede recuperar. Si borras la Bóveda, perderás para siempre todos los videos que contiene. Después podrás crear otra contraseña.</string>
+    <string name="vault_biometric">Abrir con huella o rostro</string>
+    <string name="vault_biometric_enable">Permitir huella o rostro si el teléfono los admite</string>
+    <string name="open_map_unavailable">Mapa no disponible</string>
+</resources>

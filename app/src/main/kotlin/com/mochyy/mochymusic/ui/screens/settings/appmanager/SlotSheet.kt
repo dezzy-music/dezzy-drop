@@ -144,6 +144,9 @@ val Slot.title: Int
         Slot.Share -> R.string.slot_share
         Slot.Looks -> R.string.slot_looks
         Slot.Fx -> R.string.slot_fx
+        Slot.Radio -> R.string.module_section_radio
+        Slot.Podcasts -> R.string.module_section_podcasts
+        Slot.Audiobooks -> R.string.module_section_books
         Slot.Picks -> R.string.slot_picks
         Slot.Artist -> R.string.slot_artist
         Slot.ArtistPhoto -> R.string.slot_artist_photo
@@ -172,6 +175,7 @@ val Slot.hint: Int
         Slot.Share -> R.string.slot_share_hint
         Slot.Looks -> R.string.slot_looks_hint
         Slot.Fx -> R.string.slot_fx_hint
+        Slot.Radio, Slot.Podcasts, Slot.Audiobooks -> R.string.module_section_sources
         Slot.Picks -> R.string.slot_picks_hint
         Slot.Artist -> R.string.slot_artist_hint
         Slot.ArtistPhoto -> R.string.slot_artist_photo_hint

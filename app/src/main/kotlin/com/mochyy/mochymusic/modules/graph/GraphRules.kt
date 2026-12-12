@@ -11,7 +11,7 @@ object GraphRules {
     const val Out = "out"
 
     /** what saved graphs are written as; older ones get the slots added since, once */
-    const val Version = 2
+    const val Version = 3
 
     val FixedNodes = listOf(UserId, ModeId, PacksId)
 
@@ -82,6 +82,7 @@ object GraphRules {
     // slots that came with a version, placed and plugged in once so an update never quietly switches something off
     private val AddedIn = mapOf(
         2 to listOf(Slot.Picks, Slot.Artist, Slot.ArtistPhoto, Slot.ArtistBanner, Slot.ArtistMotion, Slot.ArtistBadge, Slot.ArtistBio, Slot.AlbumInfo),
+        3 to listOf(Slot.Radio, Slot.Podcasts, Slot.Audiobooks),
     )
 
     /** a graph saved by an older mochy, with the slots added since put in place; a child only joins a parent that's still there */

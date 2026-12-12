@@ -36,8 +36,10 @@ internal data class RadioStation(
     val bitrate: Int = 0,
     val votes: Int = 0,
     @SerialName("clickcount") val clicks: Int = 0,
+    val sourceName: String = "",
 ) {
-    val logo: String? get() = favicon.toHttpUrlOrNull()?.takeIf { it.isHttps }?.toString()
+    val logo: String? get() = if (id.startsWith("module:")) com.mochyy.mochymusic.modules.web.sectionArtwork(favicon)
+        else favicon.toHttpUrlOrNull()?.takeIf { it.isHttps }?.toString()
     val genres: List<String> get() = tags.split(',').map(String::trim).filter(String::isNotEmpty)
     val location: String get() = state.ifBlank { country }
 }
@@ -97,6 +99,11 @@ internal object RadioBrowser {
 
     @androidx.annotation.OptIn(UnstableApi::class)
     suspend fun stream(station: RadioStation): RadioStream {
+        if (station.id.startsWith("module:")) {
+            val media = com.mochyy.mochymusic.modules.web.sectionMedia(station.resolvedUrl)
+                ?: throw IOException("Unsafe radio URL")
+            return RadioStream(media, station.hls == 1 || media.substringBefore('?').endsWith(".m3u8", true))
+        }
         val clickUrl = fromMirror { host ->
             val url = endpoint(host, "json/url").newBuilder().addPathSegment(station.id).build()
             val result = json.decodeFromString<Click>(body(url))

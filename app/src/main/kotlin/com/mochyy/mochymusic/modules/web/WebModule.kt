@@ -89,6 +89,9 @@ internal class WebModule(
         if (manifest.playsSongs) add(ModuleFeature.AudioSource)
         if (manifest.hasLyrics) add(ModuleFeature.Lyrics)
         if (manifest.hasMetadata) add(ModuleFeature.Metadata)
+        if ("radio" in manifest.resourceNames) add(ModuleFeature.Radio)
+        if ("podcasts" in manifest.resourceNames) add(ModuleFeature.Podcasts)
+        if ("audiobooks" in manifest.resourceNames) add(ModuleFeature.Audiobooks)
         if (manifest.look.isNotEmpty() || skin != null || manifest.settings.any { it.changesLook }) add(ModuleFeature.Look)
     }
 
@@ -132,6 +135,13 @@ internal class WebModule(
     private fun option(id: String, label: Int, detail: Int) = StreamOption(id, resources.getString(label), resources.getString(detail))
 
     private lateinit var host: ModuleHost
+
+    internal suspend fun section(resource: String, route: String, query: Map<String, String>): ByteArray? {
+        if (!::host.isInitialized || httpOff || resource !in manifest.resourceNames) return null
+        val url = sectionEndpoint(base, resource, route, settings.current() + query) ?: return null
+        return host.http(HttpRequest(url, headers = headers)).takeIf { it.ok }
+            ?.body?.takeIf { it.size <= SectionResponseLimit }
+    }
     private val json = Json { ignoreUnknownKeys = true; isLenient = true }
     private val matches = ConcurrentHashMap<String, CatalogTrack>()
     private val misses = ConcurrentHashMap<String, Long>()

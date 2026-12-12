@@ -94,6 +94,10 @@ val ModuleCategory.label: Int
         ModuleCategory.Lyrics -> R.string.module_category_lyrics
         ModuleCategory.Info -> R.string.module_category_info
         ModuleCategory.Tools -> R.string.module_category_tools
+        ModuleCategory.Radio -> R.string.module_section_radio
+        ModuleCategory.Podcasts -> R.string.module_section_podcasts
+        ModuleCategory.Audiobooks -> R.string.module_section_books
+        ModuleCategory.Movies -> R.string.module_section_movies
     }
 
 @get:StringRes

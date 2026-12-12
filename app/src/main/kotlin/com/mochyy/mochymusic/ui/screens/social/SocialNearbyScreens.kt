@@ -49,8 +49,6 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.Path
-import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
@@ -84,6 +82,9 @@ import com.mochyy.mochymusic.social.ChatSong
 import com.mochyy.mochymusic.social.FollowState
 import com.mochyy.mochymusic.social.Geohash
 import com.mochyy.mochymusic.social.MapZone
+import com.mochyy.mochymusic.ui.component.OpenVectorMap
+import com.mochyy.mochymusic.ui.component.VectorMapFocus
+import com.mochyy.mochymusic.ui.component.VectorMapPin
 import com.mochyy.mochymusic.social.NearbyManager
 import com.mochyy.mochymusic.social.NearbyPerson
 import com.mochyy.mochymusic.social.NearbyRules
@@ -103,7 +104,6 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import java.time.Instant
 import javax.inject.Inject
-import kotlin.math.min
 
 @HiltViewModel
 class SocialNearbyViewModel @Inject constructor(
@@ -454,7 +454,6 @@ fun SocialMapScreen(navController: NavController, viewModel: SocialNearbyViewMod
     LaunchedEffect(Unit) { viewModel.refresh() }
 
     Box(Modifier.fillMaxSize().background(Color(0xFF0F1117))) {
-        MapBackdrop(Modifier.fillMaxSize())
         Column(Modifier.fillMaxSize()) {
             Row(
                 verticalAlignment = Alignment.CenterVertically,
@@ -501,7 +500,28 @@ fun SocialMapScreen(navController: NavController, viewModel: SocialNearbyViewMod
                         textAlign = TextAlign.Center,
                         modifier = Modifier.padding(24.dp).semantics { liveRegion = LiveRegionMode.Polite },
                     )
-                    else -> ZoneGrid(myZone, zones) { song -> scope.playSong(song, player) }
+                    else -> {
+                        // Only the existing five-character area cells are sent to the map renderer.
+                        val center = remember(myZone) { Geohash.center(myZone.take(5)) }
+                        val pins = remember(zones) {
+                            zones.mapNotNull { zone ->
+                                if (!zone.mine && zone.people == 0) return@mapNotNull null
+                                val cell = zone.cell.take(5)
+                                Geohash.center(cell)?.let { VectorMapPin(cell, it.lat, it.lon, zone.people.toString()) }
+                            }
+                        }
+                        if (center != null) {
+                            OpenVectorMap(
+                                pins = pins,
+                                focus = VectorMapFocus(center.lat, center.lon, 11.0),
+                                maximumZoom = 13.0,
+                                modifier = Modifier.fillMaxSize(),
+                                onPin = { id ->
+                                    zones.firstOrNull { it.cell == id }?.top?.let { scope.playSong(it, player) }
+                                },
+                            )
+                        }
+                    }
                 }
             }
             Column(
@@ -560,107 +580,5 @@ private fun Cover(song: ChatSong, size: Dp, shape: androidx.compose.ui.graphics.
         if (song.thumbnail != null) {
             AsyncImage(model = song.thumbnail, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
         }
-    }
-}
-
-/** The nine zones around mine (5 characters each), north on top. Where music plays, the cover of the most played song floats on it. */
-@Composable
-private fun ZoneGrid(myZone: String, zones: List<MapZone>, onPlay: (ChatSong) -> Unit) {
-    val byCell = remember(zones) { zones.associateBy { it.cell } }
-    val grid = remember(myZone) { NearbyRules.grid(myZone) }
-    val mapCd = stringResource(R.string.social_map_cd)
-    BoxWithConstraints(Modifier.fillMaxSize().padding(16.dp), contentAlignment = Alignment.Center) {
-        val side = min(maxWidth.value, maxHeight.value).dp
-        val cell = side / 3
-        Column(Modifier.size(side).semantics { contentDescription = mapCd }) {
-            grid.forEach { row ->
-                Row {
-                    row.forEach { code ->
-                        ZoneCell(code?.let { byCell[it] }, cell, onPlay)
-                    }
-                }
-            }
-        }
-    }
-}
-
-@Composable
-private fun ZoneCell(zone: MapZone?, size: Dp, onPlay: (ChatSong) -> Unit) {
-    val people = zone?.people ?: 0
-    val peopleText = pluralStringResource(R.plurals.social_map_people, people, people)
-    val spoken = when {
-        zone == null -> null
-        zone.top != null -> stringResource(R.string.social_map_bubble_cd, zone.top.title, peopleText)
-        people > 0 -> stringResource(R.string.social_map_zone_cd, peopleText)
-        zone.mine -> stringResource(R.string.social_map_you)
-        else -> null
-    }
-    Box(Modifier.size(size).padding(3.dp)) {
-        Box(
-            Modifier
-                .fillMaxSize()
-                .clip(RoundedCornerShape(18.dp))
-                .background(Color.White.copy(alpha = if (people > 0) 0.10f else 0.04f))
-                .then(if (zone?.mine == true) Modifier.border(2.dp, SocialColors.Peach, RoundedCornerShape(18.dp)) else Modifier)
-                .semantics { if (spoken != null && zone?.top == null) contentDescription = spoken },
-            contentAlignment = Alignment.Center,
-        ) {
-            val top = zone?.top
-            if (top != null) {
-                val bubble = min(size.value - 20f, 64f).dp
-                Box(
-                    Modifier
-                        .size(bubble)
-                        .clip(CircleShape)
-                        .border(2.dp, Color.White, CircleShape)
-                        .clickable(role = Role.Button) { onPlay(top) }
-                        .semantics { contentDescription = spoken.orEmpty() },
-                ) {
-                    Cover(top, bubble, CircleShape)
-                }
-            } else if (people > 0) {
-                Text(people.toString(), style = socialTextStyle(16, FontWeight.Bold))
-            } else if (zone?.mine == true) {
-                Icon(painterResource(R.drawable.location_on), contentDescription = null, tint = SocialColors.Peach, modifier = Modifier.size(24.dp))
-            }
-            if (top != null && people > 0) {
-                Text(
-                    people.toString(),
-                    style = socialTextStyle(12, FontWeight.Bold, Color.Black),
-                    modifier = Modifier
-                        .align(Alignment.BottomEnd)
-                        .padding(6.dp)
-                        .clip(CircleShape)
-                        .background(Color.White)
-                        .padding(horizontal = 6.dp, vertical = 1.dp),
-                )
-            }
-        }
-    }
-}
-
-/** Not a real map: soft streets and a bit of water, only to give the zones a place to sit. */
-@Composable
-private fun MapBackdrop(modifier: Modifier) {
-    Canvas(modifier.clearAndSetSemantics { }) {
-        val street = Color(0xFF1B2030)
-        val w = size.width
-        val h = size.height
-        fun road(x1: Float, y1: Float, x2: Float, y2: Float, width: Float) =
-            drawLine(street, Offset(w * x1, h * y1), Offset(w * x2, h * y2), strokeWidth = width.dp.toPx(), cap = StrokeCap.Round)
-        road(0.18f, -0.02f, 0.30f, 1.02f, 14f)
-        road(0.72f, -0.02f, 0.62f, 1.02f, 10f)
-        road(-0.02f, 0.30f, 1.02f, 0.36f, 16f)
-        road(-0.02f, 0.62f, 1.02f, 0.52f, 10f)
-        road(0.05f, 0.05f, 0.95f, 0.85f, 7f)
-        road(0.95f, 0.08f, 0.35f, 0.95f, 6f)
-        val water = Path().apply {
-            moveTo(0f, h * 0.70f)
-            cubicTo(w * 0.30f, h * 0.62f, w * 0.60f, h * 0.80f, w, h * 0.68f)
-            lineTo(w, h)
-            lineTo(0f, h)
-            close()
-        }
-        drawPath(water, Color(0xFF0E2433))
     }
 }

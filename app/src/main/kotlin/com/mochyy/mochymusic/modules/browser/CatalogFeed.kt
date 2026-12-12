@@ -5,6 +5,7 @@ import android.net.Uri
 import android.util.AtomicFile
 import com.mochyy.mochymusic.R
 import com.mochyy.mochymusic.modules.ModuleRegistry
+import com.mochyy.mochymusic.movies.movieRepositoryAddress
 import com.mochyy.mochymusic.modules.security.ModuleUrlGuard
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.Dispatchers
@@ -123,13 +124,20 @@ class CatalogFeed @Inject constructor(
                 if (format !in setOf("manifest", "pack", "zip")) return@mapNotNull null
                 PackItem(url, format == "manifest", item?.optString("name")?.take(100) ?: repo, null, null, null, null, url)
             }
-            val available = row.optBoolean("available") && items.isNotEmpty()
+            val kind = row.optString("kind")
+            val isMovieRepo = kind == "cloudstream" || kind == "stream_repo"
+            val movieRepository = if (isMovieRepo) {
+                sequenceOf(row.optString("url"), row.optString("repository"), row.optString("repositoryUrl"),
+                    row.optString("link"), row.optString("manifest"))
+                    .plus((0 until minOf(assets.length(), 24)).asSequence().map { assets.optJSONObject(it)?.optString("url").orEmpty() })
+                    .mapNotNull(::movieRepositoryAddress).firstOrNull()
+            } else null
+            val available = if (isMovieRepo) movieRepository != null else row.optBoolean("available") && items.isNotEmpty()
             val asset = items.singleOrNull()
             val labels = row.optJSONArray("modules") ?: JSONArray()
             val modules = List(minOf(labels.length(), 24)) { labels.optString(it).take(80) }.filter(String::isNotBlank)
             val summary = row.optString("description").take(450)
             val details = listOf(summary, row.optString("readme").take(600), modules.joinToString(", ")).filter(String::isNotBlank)
-            val kind = row.optString("kind")
             FeedModule(
                 id = (repo + path.takeIf(String::isNotEmpty)?.let { "/$it" }.orEmpty()).lowercase().replace(Regex("[^a-z0-9._-]"), "~"),
                 name = modules.singleOrNull() ?: row.optString("name", repo).take(100),
@@ -140,21 +148,27 @@ class CatalogFeed @Inject constructor(
                     "source" -> R.string.catalog_kind_source
                     "lyrics" -> R.string.catalog_kind_lyrics
                     "theme" -> R.string.catalog_kind_theme
+                    "radio" -> R.string.module_section_radio
+                    "podcast", "podcasts" -> R.string.module_section_podcasts
+                    "audiobook", "audiobooks" -> R.string.module_section_books
+                    "cloudstream", "stream_repo" -> R.string.module_section_movies
                     else -> R.string.catalog_kind_other
                 })),
                 paid = false, locked = false,
                 icon = safeUrl(row.optString("image"))?.toString(), banner = null, previews = emptyList(),
                 install = when {
+                    isMovieRepo -> FeedInstall.Link
                     items.size > 1 -> FeedInstall.Pack
                     asset?.isLink == true -> FeedInstall.Link
                     else -> FeedInstall.Zip
                 },
                 pack = if (items.size > 1) items else emptyList(), size = null,
                 updated = runCatching { java.time.Instant.parse(row.getString("updatedAt")).toEpochMilli() }.getOrNull(),
-                link = asset?.link,
+                link = movieRepository ?: asset?.link,
                 postUrl = if (path.isEmpty()) "https://github.com/$repo" else "https://github.com/$repo/tree/HEAD/$path",
                 downloads = row.optLong("downloads").coerceIn(0L, Int.MAX_VALUE.toLong()).toInt(),
-                fromCatalog = catalog, available = available,
+                category = if (isMovieRepo) "movies" else null,
+                fromCatalog = catalog, available = available, movieRepository = movieRepository,
             )
         }
     }.getOrNull()

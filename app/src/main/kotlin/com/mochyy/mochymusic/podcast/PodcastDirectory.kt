@@ -14,7 +14,6 @@ import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.withContext
 import okhttp3.HttpUrl.Companion.toHttpUrl
-import okhttp3.OkHttpClient
 import okhttp3.Request
 import okhttp3.Response
 import org.json.JSONArray
@@ -32,8 +31,7 @@ internal data class PodcastResult(
 
 internal object PodcastNetwork {
     val userAgent = "Dezzy/${BuildConfig.VERSION_NAME}"
-    private val http = OkHttpClient.Builder()
-        .followSslRedirects(false)
+    private val http = com.mochyy.mochymusic.modules.web.sectionMediaHttp.newBuilder()
         .connectTimeout(15, TimeUnit.SECONDS)
         .readTimeout(25, TimeUnit.SECONDS)
         .build()

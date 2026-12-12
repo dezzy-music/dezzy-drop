@@ -59,6 +59,17 @@ internal object VideoVault {
         prefs(context).edit().putBoolean("save_downloads", enabled).apply()
     }
 
+    suspend fun erase(context: Context): Boolean = withContext(Dispatchers.IO) {
+        lock.withLock {
+            val folder = directory(context)
+            if (folder.exists() && !folder.deleteRecursively()) return@withLock false
+            val store = KeyStore.getInstance("AndroidKeyStore").apply { load(null) }
+            store.deleteEntry(KeyAlias)
+            _changes.value++
+            prefs(context).edit().clear().commit()
+        }
+    }
+
     private fun directory(context: Context) = File(context.filesDir, "vault")
     private fun index(context: Context) = AtomicFile(File(directory(context), "index"))
     private fun payload(context: Context, video: VaultVideo) = File(directory(context), video.id)

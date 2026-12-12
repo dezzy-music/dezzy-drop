@@ -1360,10 +1360,16 @@ class MainActivity : FragmentActivity() {
                                     }
                                     val wallpaperConfig by com.mochyy.mochymusic.ui.theme.CustomBackgroundStore.config.collectAsState()
                                     val wallpaperGlass = remember { GlassState() }
-                                    val experienceWallpaper = wallpaperConfig.enabled && !wallpaperConfig.localFilePath.isNullOrBlank() &&
-                                        currentRoute?.substringBefore('?')?.substringBefore('/') in setOf(
+                                    val routeFamily = currentRoute?.substringBefore('?')?.substringBefore('/')
+                                    val moduleBackground = com.mochyy.mochymusic.modules.skin.ActiveSkin.appBackground?.background
+                                    val hasModuleWallpaper = moduleBackground != null &&
+                                        (moduleBackground.screens.isEmpty() || currentRoute in moduleBackground.screens ||
+                                            routeFamily in moduleBackground.screens)
+                                    val experienceWallpaper = (hasModuleWallpaper ||
+                                        wallpaperConfig.enabled && !wallpaperConfig.localFilePath.isNullOrBlank()) &&
+                                        routeFamily in setOf(
                                             Screens.Experiences.route, "music_map", "where_plays", "radio", "podcasts",
-                                            "audiobooks", "audiobook",
+                                            "podcast", "audiobooks", "audiobook",
                                         )
                                     SharedTransitionLayout {
                                     CompositionLocalProvider(

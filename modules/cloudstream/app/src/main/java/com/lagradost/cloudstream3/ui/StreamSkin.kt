@@ -28,6 +28,7 @@ object StreamSkin {
     data class Profile(val name: String?, val image: String?, val banner: String?)
 
     var profile: ((Context) -> Profile?)? = null
+    var profileUpdates: ((Context) -> Flow<Profile>)? = null
 
     var appearance: ((Context) -> Appearance)? = null
     var background: ((Activity, StateFlow<String?>) -> View)? = null

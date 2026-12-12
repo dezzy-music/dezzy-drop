@@ -78,6 +78,9 @@ import com.mochyy.mochymusic.musicmap.MusicMapAnalytics
 import com.mochyy.mochymusic.musicmap.UnifiedChartMatch
 import com.mochyy.mochymusic.musicmap.MusicMapCountries
 import com.mochyy.mochymusic.musicmap.MusicMapRepository
+import com.mochyy.mochymusic.ui.component.OpenVectorMap
+import com.mochyy.mochymusic.ui.component.VectorMapFocus
+import com.mochyy.mochymusic.ui.component.VectorMapPin
 import com.mochyy.mochymusic.ui.screens.experiences.ExperienceSurface
 import com.mochyy.mochymusic.ui.screens.experiences.experiencePageColor
 import com.mochyy.mochymusic.ui.screens.experiences.LocalExperienceWallpaper
@@ -154,16 +157,15 @@ fun MusicMapScreen(navController: NavController, startSearch: Boolean = false) {
     BackHandler(searchOpen) { searchOpen = false }
 
     Box(Modifier.fillMaxSize().background(experiencePageColor())) {
-        WorldGlobe(
-            charts = pins,
-            focus = selectedCountry ?: carouselFocus,
-            user = MusicMapCountries.find(countryCode),
-            rotate = !searchOpen,
-            interactive = !compact,
-            diameterScale = if (compact) 0.97f else 1.10f,
+        val focus = selectedCountry ?: carouselFocus
+        OpenVectorMap(
+            pins = pins.map { VectorMapPin(it.country.code, it.country.latitude, it.country.longitude, it.country.code) },
+            focus = focus?.let { VectorMapFocus(it.latitude, it.longitude, 3.7) }
+                ?: VectorMapFocus(15.0, 0.0, 1.1),
+            interactive = !compact && !searchOpen,
             modifier = Modifier.align(Alignment.TopCenter).fillMaxWidth().fillMaxHeight(globeHeight)
-                .statusBarsPadding().padding(top = if (compact) 56.dp else 96.dp),
-            onCountry = { selectedCountry = it },
+                .statusBarsPadding().padding(top = if (compact) 56.dp else 96.dp, bottom = 56.dp),
+            onPin = { code -> selectedCountry = MusicMapCountries.find(code) },
         )
 
         Column(Modifier.statusBarsPadding().padding(horizontal = 20.dp, vertical = 8.dp)) {

@@ -198,6 +198,14 @@ class AudioLabStore @Inject constructor(
     private val _reverb = MutableStateFlow(load("reverb") ?: ReverbSettings())
     val reverb: StateFlow<ReverbSettings> = _reverb.asStateFlow()
 
+    private val _atmosphere = MutableStateFlow(load("atmosphere") ?: AtmosphereSettings.Original)
+    val atmosphere: StateFlow<AtmosphereSettings> = _atmosphere.asStateFlow()
+    private val _effectiveAtmosphere = MutableStateFlow<AtmosphereSettings?>(null)
+    val effectiveAtmosphere = _effectiveAtmosphere.asStateFlow()
+    private var reboundAtmosphere: AtmosphereSettings? = null
+    private var speechAtmosphereAllowed = false
+    private var speechAtmosphereHeld = false
+
     private val _presets = MutableStateFlow(load<List<EqPreset>>("presets") ?: emptyList())
     val presets: StateFlow<List<EqPreset>> = _presets.asStateFlow()
 
@@ -247,6 +255,7 @@ class AudioLabStore @Inject constructor(
         mixer.state.map { it.enabled },
     ) { others, stage, eightD, mixerOn -> others || stage.enabled || eightD.enabled || mixerOn }
         .combine(dezzySound) { others, dezzy -> others || dezzy }
+        .combine(effectiveAtmosphere) { others, atmosphere -> others || atmosphere?.enabled == true }
         .distinctUntilChanged()
 
     init {
@@ -276,6 +285,33 @@ class AudioLabStore @Inject constructor(
         pushFx()
         saveIntoFxPreset()
         scheduleSave()
+    }
+
+    fun updateAtmosphere(transform: (AtmosphereSettings) -> AtmosphereSettings) {
+        _atmosphere.update(transform)
+        speechAtmosphereAllowed = true
+        pushAtmosphere()
+        scheduleSave()
+    }
+
+    internal fun holdAtmosphereForSpeech(hold: Boolean) {
+        speechAtmosphereHeld = hold
+        speechAtmosphereAllowed = false
+        if (hold) reboundAtmosphere = null
+        pushAtmosphere()
+    }
+
+    internal fun setReboundAtmosphere(settings: AtmosphereSettings?) {
+        if (reboundAtmosphere == settings) return
+        reboundAtmosphere = settings
+        pushAtmosphere()
+    }
+
+    private fun pushAtmosphere() {
+        val effective = reboundAtmosphere
+            ?: _atmosphere.value.takeIf { it.enabled && (!speechAtmosphereHeld || speechAtmosphereAllowed) }
+        audioFx.atmosphere = effective
+        _effectiveAtmosphere.value = effective
     }
 
     fun updateLoudness(transform: (LoudnessSettings) -> LoudnessSettings) {
@@ -497,6 +533,7 @@ class AudioLabStore @Inject constructor(
     private fun pushFx() {
         pushDezzySound()
         audioFx.reverb = _reverb.value.toParams()
+        pushAtmosphere()
         audioFx.loudness = _loudness.value.toParams()
         audioFx.spatial = _spatial.value.toParams()
         val stage = _stage.value
@@ -515,6 +552,7 @@ class AudioLabStore @Inject constructor(
             prefs.edit {
                 putString("eq", json.encodeToString(EqSettings.serializer(), _eq.value))
                 putString("reverb", json.encodeToString(ReverbSettings.serializer(), _reverb.value))
+                putString("atmosphere", json.encodeToString(AtmosphereSettings.serializer(), _atmosphere.value))
                 putString("loudness", json.encodeToString(LoudnessSettings.serializer(), _loudness.value))
                 putString("spatial", json.encodeToString(SpatialSettings.serializer(), _spatial.value))
                 putString("eight_d", json.encodeToString(EightDSettings.serializer(), _eightD.value))

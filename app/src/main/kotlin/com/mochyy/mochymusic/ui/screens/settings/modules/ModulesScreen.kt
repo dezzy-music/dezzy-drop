@@ -81,6 +81,7 @@ private val HubTileColor = Color(0xFF1A1A1D)
 private val HubShelves = listOf(
     ModuleCategory.Looks, ModuleCategory.Sources, ModuleCategory.Packs,
     ModuleCategory.Integrations, ModuleCategory.AudioFx, ModuleCategory.Minigames,
+    ModuleCategory.Radio, ModuleCategory.Podcasts, ModuleCategory.Audiobooks,
 )
 
 @Composable

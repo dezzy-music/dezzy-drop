@@ -1475,6 +1475,7 @@ class MusicService :
         ) { (eq, reverb, loudness), spatial, playback, volume, stage ->
             LabSound(eq, reverb, loudness, spatial, playback, volume, stage.enabled)
         }.combine(audioLab.mixer.state) { lab, mixer -> lab.copy(mixer = mixer.enabled) }
+            .combine(audioLab.effectiveAtmosphere) { lab, atmosphere -> lab.copy(atmosphere = atmosphere?.enabled == true) }
         combine(dataStore.data, labSound, playerVolume, activePlaylistMixItEnabledFlow) { prefs, lab, volume, mixIt ->
             val blockers = passBlockersOf(prefs, lab, volume)
             // its own reason: the crossfade switch can't turn a playlist's mix it off, so naming it crossfade left people stuck
@@ -3841,6 +3842,7 @@ class MusicService :
             player.skipSilenceEnabled = false
         }
         audioLab.holdEightD(liveRadioItem || podcastItem || audiobookItem)
+        audioLab.holdAtmosphereForSpeech(liveRadioItem || podcastItem || audiobookItem)
         if ((wasLiveRadio != liveRadioItem || wasPodcast != podcastItem || wasAudiobook != audiobookItem) &&
             ::mediaSession.isInitialized
         ) updateNotification()
@@ -5274,7 +5276,7 @@ class MusicService :
         )
         val podcastFactory = DefaultMediaSourceFactory(
             DefaultDataSource.Factory(this, OkHttpDataSource.Factory(
-                streamHttpClient.newBuilder().followSslRedirects(false).build(),
+                com.mochyy.mochymusic.modules.web.sectionMediaHttp,
             ).setUserAgent(PodcastNetwork.userAgent)),
         )
         val legacyBookFactory = DefaultMediaSourceFactory(
@@ -5283,6 +5285,7 @@ class MusicService :
 
         return object : androidx.media3.exoplayer.source.MediaSource.Factory by defaultFactory {
             override fun createMediaSource(mediaItem: androidx.media3.common.MediaItem): androidx.media3.exoplayer.source.MediaSource {
+                if (mediaItem.mediaId.startsWith("radio:module:")) return podcastFactory.createMediaSource(mediaItem)
                 if (mediaItem.mediaId.isRadioMediaId()) return radioFactory.createMediaSource(mediaItem)
                 if (mediaItem.mediaId.isPodcastMediaId()) return podcastFactory.createMediaSource(mediaItem)
                 if (isAudiobookMediaId(mediaItem.mediaId)) {

@@ -1,0 +1,9 @@
+<resources>
+    <string name="module_section_radio">Radio</string>
+    <string name="module_section_podcasts">Podcasts</string>
+    <string name="module_section_books">Audiolibros</string>
+    <string name="module_section_movies">Películas y series</string>
+    <string name="module_section_sources">Fuentes</string>
+    <string name="module_movie_repo_error">No se pudo abrir el repositorio de películas.</string>
+    <string name="module_movie_repo_added">Repositorio añadido a Películas y series.</string>
+</resources>

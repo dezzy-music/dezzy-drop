@@ -1,5 +1,11 @@
 package com.mochyy.mochymusic.podcast
 
+import com.mochyy.mochymusic.modules.graph.Slot
+import com.mochyy.mochymusic.modules.web.SectionSourcesButton
+import com.mochyy.mochymusic.modules.web.readSectionPodcasts
+import com.mochyy.mochymusic.modules.web.rememberSectionSources
+import com.mochyy.mochymusic.modules.web.sectionResults
+
 import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -79,8 +85,9 @@ internal fun PodcastDiscoverScreen(navController: NavController) {
     val genreLabel = genre.label?.let { stringResource(it) }.orEmpty()
     val hasQuery = query.isNotBlank()
 
+    val sources = rememberSectionSources(Slot.Podcasts)
     LaunchedEffect(context) { PodcastLibrary.load(context) }
-    LaunchedEffect(country, query, genre, retry) {
+    LaunchedEffect(country, query, genre, retry, sources) {
         error = 0
         ranked = false
         results = emptyList()
@@ -88,14 +95,21 @@ internal fun PodcastDiscoverScreen(navController: NavController) {
         if (rss != null) return@LaunchedEffect
         if (hasQuery) delay(320)
         val found = PodcastDirectory.available {
-            when {
-                hasQuery -> PodcastDirectory.search(query.trim(), country)
-                genre.genre == null -> PodcastDirectory.top(country).also { ranked = true }
-                else -> {
-                    val chart = PodcastDirectory.available { PodcastDirectory.top(country, genre.genre) }.getOrNull().orEmpty()
-                    if (chart.isNotEmpty()) chart.also { ranked = true } else PodcastDirectory.search(genreLabel, country)
+            sectionResults(sources, {
+                when {
+                    hasQuery -> PodcastDirectory.search(query.trim(), country)
+                    genre.genre == null -> PodcastDirectory.top(country).also { ranked = sources.size == 1 }
+                    else -> {
+                        val chart = PodcastDirectory.available { PodcastDirectory.top(country, genre.genre) }.getOrNull().orEmpty()
+                        if (chart.isNotEmpty()) chart.also { ranked = sources.size == 1 } else PodcastDirectory.search(genreLabel, country)
+                    }
                 }
-            }
+            }) { provider ->
+                val args = mapOf("q" to query.trim().ifBlank { genreLabel }, "country" to country)
+                readSectionPodcasts(provider.section("podcasts", "search", args) ?: return@sectionResults emptyList())
+                    .map { PodcastResult(it.title, it.author.ifBlank { provider.info.name },
+                        com.mochyy.mochymusic.modules.web.sectionArtwork(it.image), it.feed) }
+            }.distinctBy { it.feed }
         }
         results = found.getOrElse {
             error = if (radioOffline(context)) R.string.podcast_offline else R.string.podcast_directory_error
@@ -166,6 +180,7 @@ internal fun PodcastDiscoverScreen(navController: NavController) {
         val colors = LocalRadioColors.current
         Column(Modifier.fillMaxSize().statusBarsPadding()) {
             PodcastHeader(stringResource(R.string.podcast_discover), { navController.popBackStack() }) {
+                SectionSourcesButton(Slot.Podcasts)
                 Box {
                     RadioIconButton(R.drawable.more_vert, R.string.podcast_more) { menu = true }
                     DropdownMenu(menu, onDismissRequest = { menu = false }) {

@@ -386,6 +386,7 @@ class App : Application(), SingletonImageLoader.Factory {
         return ImageLoader.Builder(this).apply {
             components {
                 add(coil3.network.okhttp.OkHttpNetworkFetcherFactory(callFactory = { AppProxy.sharedClient }))
+                add(com.mochyy.mochymusic.modules.web.SectionArtworkFetcher.Factory())
                 add(SvgDecoder.Factory())
                 add(com.mochyy.mochymusic.utils.ImageRetry)
                 // Videos (Flow): its YouTube thumbnails pick their size here, and local video files get a frame as cover
