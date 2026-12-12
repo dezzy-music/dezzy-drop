@@ -126,7 +126,7 @@
     <string name="connect_card_computer">Computadora</string>
     <string name="connect_card_computer_sub">PC de escritorio o laptop</string>
     <string name="connect_card_phone">Teléfono</string>
-    <string name="connect_card_phone_sub">Otro Android con Mochy</string>
+    <string name="connect_card_phone_sub">Otro Android con Dezzy</string>
     <string name="connect_scan_computer">Computadora</string>
     <string name="connect_scan_title">Apunta al QR</string>
     <string name="connect_scan_body">En tu computadora abre Dezzy, Ajustes, Móvil vinculado.</string>
@@ -135,7 +135,7 @@
     <string name="connect_write_code_short">Escribir código</string>
     <string name="connect_open_app_settings">Abrir Ajustes</string>
     <string name="connect_nocam_title">No puedo ver el QR</string>
-    <string name="connect_nocam_body">Activa la cámara para Mochy, o escribe el código.</string>
+    <string name="connect_nocam_body">Activa la cámara para Dezzy, o escribe el código.</string>
     <string name="connect_confirm_title">¿Es tu computadora?</string>
     <string name="connect_confirm_body">Revisa que el código sea el mismo que ves en su pantalla.</string>
     <string name="connect_key_note">Comparte solo la llave de Connect. Tus cuentas no salen de este teléfono.</string>
@@ -149,7 +149,7 @@
     <string name="connect_code_field">Código de vinculación</string>
     <string name="connect_paste">Pegar</string>
     <string name="connect_mine_title">Escríbelo en el otro</string>
-    <string name="connect_mine_body">Mochy, radar, +, Teléfono.</string>
+    <string name="connect_mine_body">Dezzy, radar, +, Teléfono.</string>
     <string name="connect_write_theirs">Escribir el suyo</string>
     <string name="connect_new_code">Código nuevo</string>
     <plurals name="connect_lose_title">

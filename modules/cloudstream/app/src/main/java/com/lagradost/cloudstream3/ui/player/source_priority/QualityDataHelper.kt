@@ -32,9 +32,11 @@ object QualityDataHelper {
     private const val DEFAULT_SOURCE_PRIORITY = 1
 
     /**
-     * Automatically skip loading links once this priority is reached
+     * Automatically skip loading links once this priority is reached.
+     * Dezzy: was 10, which no link can reach with the default priorities (best is 9), so playback
+     * always waited for every source. 6 = a 720p link from a normal source starts right away.
      **/
-    const val AUTO_SKIP_PRIORITY = 10
+    const val AUTO_SKIP_PRIORITY = 6
 
     /**
      * Must be higher than amount of QualityProfileTypes
@@ -251,7 +253,7 @@ object QualityDataHelper {
         )
         val sourcePriority = getSourcePriority(qualityProfile, linkData?.source)
 
-        return qualityPriority + sourcePriority
+        return qualityPriority + sourcePriority + SourceSpeedStats.bonus(linkData?.source)
     }
 
     private fun closestQuality(target: Int?): Qualities {

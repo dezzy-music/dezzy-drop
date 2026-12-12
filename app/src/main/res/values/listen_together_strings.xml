@@ -34,7 +34,7 @@
 
     <!-- room -->
     <string name="lt_share_code">Share the room code</string>
-    <string name="lt_share_text">Come listen with me on Mochy. Room code: %s</string>
+    <string name="lt_share_text">Come listen with me on Dezzy. Room code: %s</string>
     <string name="lt_proposals">Suggestions</string>
     <string name="lt_write_to_room">Write to the room</string>
     <string name="lt_open_chat">Open chat</string>
@@ -54,7 +54,7 @@
     <string name="lt_voice_recording">Recording… release to send</string>
     <string name="lt_voice_hint">Hold the microphone to record</string>
     <string name="lt_voice_msg_cd">Voice note, %s</string>
-    <string name="lt_voice_denied">Mochy needs the microphone to record a voice note</string>
+    <string name="lt_voice_denied">Dezzy needs the microphone to record a voice note</string>
     <string name="lt_share_song">Share the song that is playing</string>
     <string name="lt_emoji">Emoji</string>
     <string name="lt_reply_to">Replying to %s</string>

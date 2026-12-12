@@ -195,7 +195,7 @@ fun SubscriptionsScreen(
         snackbarHost = {
             SnackbarHost(snackbarHostState, Modifier.floatAboveBottomChrome(LocalFlowBottomInsets.current))
         },
-        containerColor = flowPageBackground(),
+        containerColor = androidx.compose.ui.graphics.Color.Transparent,
         contentWindowInsets = WindowInsets(0.dp),
     ) { padding ->
         Column(

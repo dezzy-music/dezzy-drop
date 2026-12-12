@@ -49,6 +49,7 @@ import com.lagradost.cloudstream3.ui.search.SEARCH_ACTION_SHOW_METADATA
 import com.lagradost.cloudstream3.ui.search.SearchClickCallback
 import com.lagradost.cloudstream3.ui.settings.Globals.EMULATOR
 import com.lagradost.cloudstream3.ui.settings.Globals.TV
+import com.lagradost.cloudstream3.ui.settings.Globals.PHONE
 import com.lagradost.cloudstream3.ui.settings.Globals.isLayout
 import com.lagradost.cloudstream3.utils.AppContextUtils.html
 import com.lagradost.cloudstream3.utils.AppContextUtils.setDefaultFocus
@@ -542,8 +543,11 @@ class HomeParentItemAdapterPreview(
                 }
             }
 
+            // Dezzy: on phones search and profile are pinned by HomeFragment, so the copies that
+            // scroll with this header are hidden (the space is kept so nothing slides under the bar)
+            topPadding?.visibility = if (isLayout(PHONE)) View.INVISIBLE else View.VISIBLE
             headProfilePicCard?.isGone = isLayout(TV or EMULATOR)
-            alternateHeadProfilePicCard?.isGone = isLayout(TV or EMULATOR)
+            alternateHeadProfilePicCard?.isGone = isLayout(TV or EMULATOR or PHONE)
 
             (headProfilePic ?: alternateHeadProfilePic)?.observe(viewModel.currentAccount) { currentAccount ->
                 headProfilePic?.loadImage(currentAccount?.image)

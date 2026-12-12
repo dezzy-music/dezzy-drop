@@ -42,7 +42,21 @@ import kotlinx.coroutines.flow.map
 import androidx.core.content.ContextCompat
 import com.mochyy.mochymusic.utils.AppIcons
 
+// same stored name as ProfileStore's local cover (the banner is only ever changed in Music)
+private val StreamCoverKey = androidx.datastore.preferences.core.stringPreferencesKey("profileCoverImage")
+
+private fun asImageUri(value: String?): String? = value?.takeIf { it.isNotBlank() }?.let {
+    if (it.contains("://")) it else "file://$it"
+}
+
 internal fun installStreamSkin() {
+    StreamSkin.profile = { context ->
+        StreamSkin.Profile(
+            name = context.dataStore[com.mochyy.mochymusic.constants.UsernameKey],
+            image = asImageUri(context.dataStore[com.mochyy.mochymusic.constants.ProfilePicUriKey]),
+            banner = asImageUri(context.dataStore[StreamCoverKey]),
+        )
+    }
     StreamSkin.appearance = ::streamAppearance
     StreamSkin.background = { activity, cover ->
         CustomBackgroundStore.init(activity.applicationContext)

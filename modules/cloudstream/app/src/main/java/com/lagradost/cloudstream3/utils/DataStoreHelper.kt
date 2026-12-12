@@ -221,19 +221,25 @@ object DataStoreHelper {
     }
 
     fun getDefaultAccount(context: Context): Account {
-        return accounts.let { currentAccounts ->
+        val base = accounts.let { currentAccounts ->
             currentAccounts.getOrNull(currentAccounts.indexOfFirst { it.keyIndex == 0 }) ?: Account(
                 keyIndex = 0,
                 name = context.getString(R.string.default_account),
                 defaultImageIndex = 0,
             )
         }
+        // Dezzy: the first profile always takes the name and photo of the app's own profile
+        val app = com.lagradost.cloudstream3.ui.StreamSkin.profile?.invoke(context) ?: return base
+        return base.copy(
+            name = app.name?.takeIf { it.isNotBlank() } ?: base.name,
+            customImage = app.image?.takeIf { it.isNotBlank() } ?: base.customImage,
+        )
     }
 
     fun getAccounts(context: Context): List<Account> {
         return accounts.toMutableList().apply {
             val item = getDefaultAccount(context)
-            remove(item)
+            removeAll { it.keyIndex == item.keyIndex }
             add(0, item)
         }
     }

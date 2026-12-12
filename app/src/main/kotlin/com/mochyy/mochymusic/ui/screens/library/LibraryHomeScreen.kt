@@ -427,6 +427,8 @@ private fun LazyListScope.libraryAllTab(
         }
     }
 
+    item(key = "stream_cards") { LibraryStreamCards(navController) }
+
     item(key = "link_downloads") {
         androidx.compose.material3.TextButton(onClick = { navController.navigate(com.mochyy.mochymusic.downloader.LinkDownloadsRoute) }) {
             androidx.compose.material3.Text(stringResource(R.string.link_downloads))

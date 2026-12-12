@@ -89,7 +89,7 @@
     <string name="module_look_raise">Put this look on top</string>
     <string name="module_data_saver_on">Data saver is on</string>
     <string name="module_local_network">Local network &amp; Tailscale</string>
-    <string name="module_local_network_desc">Lets this module reach servers on your home network or Tailscale, like a server you host yourself. It still can\'t reach this phone or Mochy itself. Only turn this on for modules you trust.</string>
+    <string name="module_local_network_desc">Lets this module reach servers on your home network or Tailscale, like a server you host yourself. It still can\'t reach this phone or Dezzy itself. Only turn this on for modules you trust.</string>
     <string name="module_local_network_added">This module lives on your local network or Tailscale, so it\'s allowed to reach local servers. It still can\'t reach this phone, and you can turn this off on its page.</string>
     <string name="module_this_phone_added">This module lives on a server on this phone, like one running in Termux. It can reach that one port and nothing else on the phone.</string>
     <string name="modules_link_needs_http">That server is on this phone or uses plain http on your network. Turn on Allow HTTP in Settings → Security &amp; privacy, then try again.</string>
@@ -263,7 +263,7 @@
     <!-- buttons and notes on a module's own pages, and on pages a module shows in place of Mochy's -->
     <string name="module_page_play">Play</string>
     <string name="module_page_shuffle">Shuffle</string>
-    <string name="module_page_original">Open Mochy\'s page</string>
+    <string name="module_page_original">Open Dezzy\'s page</string>
     <string name="module_page_use_player">Use this player</string>
     <string name="module_page_more_songs">Show more</string>
     <string name="module_page_no_player">Turn this module on to see its player here.</string>
@@ -445,7 +445,7 @@
     <string name="graph_mode_offline">Offline</string>
     <string name="graph_mode_online">Online</string>
     <string name="graph_packs">Modulepack</string>
-    <string name="graph_mochy">Mochy</string>
+    <string name="graph_mochy">Dezzy</string>
     <string name="graph_mochy_offline_caption">Offline</string>
     <string name="graph_mochy_local_row">Local &amp; downloads</string>
     <string name="graph_mochy_local_desc">Plays songs saved on this device</string>
@@ -510,7 +510,7 @@
     <string name="graph_add_can_fill">%1$s can fill this</string>
     <string name="graph_add_nothing_yet">Nothing installed can fill this yet</string>
     <string name="graph_templates">Templates</string>
-    <string name="template_default">Mochy default</string>
+    <string name="template_default">Dezzy default</string>
     <string name="template_local_only">Local only</string>
     <string name="template_lossless">Lossless first</string>
     <string name="template_light">Lightweight</string>
@@ -548,18 +548,18 @@
     <string name="modules_batch_update">You have this one already, adding it updates it</string>
     <string name="modules_batch_pack_verified">Official pack · %1$d inside</string>
     <string name="modules_batch_pack_community">Community pack · %1$d inside</string>
-    <string name="modules_pack_unreadable">Mochy couldn\'t open that file. Try picking it again.</string>
-    <string name="modules_pack_too_big">That pack is too big for Mochy to take.</string>
-    <string name="modules_pack_too_new">That pack was made for a newer Mochy. Update Mochy, then try again.</string>
-    <string name="modules_pack_too_old">That pack was made for an older Mochy. Ask whoever made it for an updated copy.</string>
+    <string name="modules_pack_unreadable">Dezzy couldn\'t open that file. Try picking it again.</string>
+    <string name="modules_pack_too_big">That pack is too big for Dezzy to take.</string>
+    <string name="modules_pack_too_new">That pack was made for a newer Dezzy. Update Dezzy, then try again.</string>
+    <string name="modules_pack_too_old">That pack was made for an older Dezzy. Ask whoever made it for an updated copy.</string>
     <string name="modules_pack_damaged">That pack is damaged or didn\'t finish downloading. Download it again and try once more.</string>
-    <string name="modules_pack_unsafe">That pack has files in it Mochy won\'t open, so it wasn\'t added.</string>
-    <string name="modules_pack_empty">That pack has nothing in it Mochy can run.</string>
-    <string name="modules_pack_native">This pack brings its own native code, and only packs signed by Mochy can do that.</string>
+    <string name="modules_pack_unsafe">That pack has files in it Dezzy won\'t open, so it wasn\'t added.</string>
+    <string name="modules_pack_empty">That pack has nothing in it Dezzy can run.</string>
+    <string name="modules_pack_native">This pack brings its own native code, and only packs signed by Dezzy can do that.</string>
     <string name="modules_pack_needs_81">This pack needs Android 8.1 or newer.</string>
     <string name="modules_pack_needs_8">Community packs need Android 8 or newer.</string>
     <string name="modules_pack_id_taken">It goes by the same inside name as a module you already have (%1$s). Remove that one first, or ask its maker to rename theirs.</string>
-    <string name="modules_pack_unknown_problem">Mochy couldn\'t check that pack, so it wasn\'t added. Try downloading it again.</string>
+    <string name="modules_pack_unknown_problem">Dezzy couldn\'t check that pack, so it wasn\'t added. Try downloading it again.</string>
 
     <!-- the store's chart pages -->
     <plurals name="module_browser_downloads">
@@ -571,7 +571,7 @@
     <string name="module_chart_popular_blurb">What people add the most. Each person counts once.</string>
     <string name="module_chart_must_have_blurb">The ones the mods think everyone should try.</string>
     <string name="module_chart_hi_res_blurb">Sources that play lossless and hi-res sound.</string>
-    <string name="module_chart_minigames_blurb">Little games that run right inside Mochy.</string>
+    <string name="module_chart_minigames_blurb">Little games that run right inside Dezzy.</string>
 
     <string name="modules_add_new_title">Add new module</string>
     <string name="modules_add_zip_tile">Add zip\nmodule</string>

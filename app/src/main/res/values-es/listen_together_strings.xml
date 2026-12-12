@@ -31,7 +31,7 @@
     <string name="lt_default_name">Yo</string>
 
     <string name="lt_share_code">Compartir el código de la sala</string>
-    <string name="lt_share_text">Ven a escuchar conmigo en Mochy. Código de la sala: %s</string>
+    <string name="lt_share_text">Ven a escuchar conmigo en Dezzy. Código de la sala: %s</string>
     <string name="lt_proposals">Propuestas</string>
     <string name="lt_write_to_room">Escribe a la sala</string>
     <string name="lt_open_chat">Abrir el chat</string>
@@ -50,7 +50,7 @@
     <string name="lt_voice_recording">Grabando… suelta para enviar</string>
     <string name="lt_voice_hint">Mantén el micrófono para grabar</string>
     <string name="lt_voice_msg_cd">Nota de voz, %s</string>
-    <string name="lt_voice_denied">Mochy necesita el micrófono para grabar una nota de voz</string>
+    <string name="lt_voice_denied">Dezzy necesita el micrófono para grabar una nota de voz</string>
     <string name="lt_share_song">Compartir la canción que suena</string>
     <string name="lt_emoji">Emoji</string>
     <string name="lt_reply_to">Respondiendo a %s</string>

@@ -24,6 +24,11 @@ object StreamSkin {
         val mark: Flow<Drawable?>? = null,
     )
 
+    /** Dezzy's own profile: CloudStream's first profile shows it, and the banner is only displayed here. */
+    data class Profile(val name: String?, val image: String?, val banner: String?)
+
+    var profile: ((Context) -> Profile?)? = null
+
     var appearance: ((Context) -> Appearance)? = null
     var background: ((Activity, StateFlow<String?>) -> View)? = null
 

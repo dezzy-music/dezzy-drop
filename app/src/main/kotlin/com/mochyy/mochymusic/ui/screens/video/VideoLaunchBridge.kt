@@ -41,6 +41,11 @@ object VideoLaunchBridge {
     fun requestLocalLibrary() { _pendingLocalLibrary.value = true }
     fun consumeLocalLibrary() { _pendingLocalLibrary.value = false }
 
+    private val _pendingRoute = MutableStateFlow<String?>(null)
+    val pendingRoute = _pendingRoute.asStateFlow()
+    fun requestRoute(route: String) { _pendingRoute.value = route }
+    fun consumeRoute() { _pendingRoute.value = null }
+
     fun consume() {
         _pending.value = null
     }

@@ -42,11 +42,11 @@
         {
           "name": "cloudstream3-app-4.9.1-4e4ab08.aar",
           "url": "cloudstream3-app-4.9.1-4e4ab08.aar",
-          "size": 13829229,
-          "sha512": "55491e322e4c8cf5edd504e8ea989d38500c3d2ae3ecb89627f2a293434de7d74df9f0ba9b69db7342e2216964dbced7588b74ee1816de5ca896e6b1271664c5",
-          "sha256": "21694f6cf50b7ea39caa0111efa5e8781414e1e36ae7b96bfbba0ee99859c1ff",
-          "sha1": "36894fb7e95f9a684015d1af9ba9e9f70f54d6c8",
-          "md5": "91ee6f237a997d64ce329fe9ab05a7c0"
+          "size": 13842371,
+          "sha512": "206ea0be7634c066d6247fb00036464e544aec0ca301195dfd956482f6cb0e1669f9dea606cef4946b2cecad7d272ae4e6167633b3b1c3aebb18e56016fb1268",
+          "sha256": "80b5c5cb7bdfee8c22d78e1282007e43f5b7d3788c99b0451478a2c99fce84b4",
+          "sha1": "14b1ca00b17c3f663d12fb06ebbc67a82122924b",
+          "md5": "c9b91d2bfe547a37652ea8cc6b7267de"
         }
       ]
     },
@@ -532,11 +532,11 @@
         {
           "name": "cloudstream3-app-4.9.1-4e4ab08.aar",
           "url": "cloudstream3-app-4.9.1-4e4ab08.aar",
-          "size": 13829229,
-          "sha512": "55491e322e4c8cf5edd504e8ea989d38500c3d2ae3ecb89627f2a293434de7d74df9f0ba9b69db7342e2216964dbced7588b74ee1816de5ca896e6b1271664c5",
-          "sha256": "21694f6cf50b7ea39caa0111efa5e8781414e1e36ae7b96bfbba0ee99859c1ff",
-          "sha1": "36894fb7e95f9a684015d1af9ba9e9f70f54d6c8",
-          "md5": "91ee6f237a997d64ce329fe9ab05a7c0"
+          "size": 13842371,
+          "sha512": "206ea0be7634c066d6247fb00036464e544aec0ca301195dfd956482f6cb0e1669f9dea606cef4946b2cecad7d272ae4e6167633b3b1c3aebb18e56016fb1268",
+          "sha256": "80b5c5cb7bdfee8c22d78e1282007e43f5b7d3788c99b0451478a2c99fce84b4",
+          "sha1": "14b1ca00b17c3f663d12fb06ebbc67a82122924b",
+          "md5": "c9b91d2bfe547a37652ea8cc6b7267de"
         }
       ]
     },
@@ -552,11 +552,11 @@
         {
           "name": "cloudstream3-app-4.9.1-4e4ab08-sources.jar",
           "url": "cloudstream3-app-4.9.1-4e4ab08-sources.jar",
-          "size": 948702,
-          "sha512": "214c291e3dafe0730db109d46cec63f0266113eaafb571640495eef124e3746139e5ab8f8671810114b25625655e83280b0e3db58207631dfea151a04806d6e2",
-          "sha256": "d2853b6ec499f5d29680f8f5252d56e93322e7fcf79237e755f80e77259637ae",
-          "sha1": "6df3331c790802741e19c38b58853680ea4322eb",
-          "md5": "d7f1e5e161b96c7d83ad86e533413008"
+          "size": 951718,
+          "sha512": "796449cd59e626cbfbe6d369ec3a165c545886175867722a04dab381ed8c56ce100ff2f914ca6d2ae26e26547f7869d4518c8a925afad12a7e067b8e9f53caed",
+          "sha256": "84d9c1a8b9f86782f735758eacfcdaedb53795ad5d75f1dcee6876b114322336",
+          "sha1": "80ed9389de2452250d2bb6cfd79d592185e70601",
+          "md5": "655a03617440743db8ad8588c8aa75a6"
         }
       ]
     }

@@ -68,7 +68,7 @@
     <string name="audiopass_passthrough">Bit-perfect passthrough</string>
     <string name="audiopass_modes">Modes</string>
     <string name="audiopass_mode_native">Native</string>
-    <string name="audiopass_mode_native_desc">Mochy decodes FLAC itself with libFLAC and sends every song to the DAC at its own rate, the best way your phone has. Only when the DAC can\'t take a rate does Mochy\'s own filter convert it.</string>
+    <string name="audiopass_mode_native_desc">Dezzy decodes FLAC itself with libFLAC and sends every song to the DAC at its own rate, the best way your phone has. Only when the DAC can\'t take a rate does Dezzy\'s own filter convert it.</string>
     <string name="audiopass_mode_song_rate">Song\'s rate</string>
     <string name="audiopass_mode_song_rate_desc">Android runs the DAC at each song\'s own rate. Effects keep working.</string>
     <string name="audiopass_mode_bit_perfect">Bit-perfect</string>
@@ -135,7 +135,7 @@
     <string name="audiopass_offer_body">Passthrough only takes songs while nothing changes the sound. These are on right now:</string>
     <string name="audiopass_offer_keep">Keep them on</string>
 
-    <string name="audiopass_now_converted">Exclusive to %1$s · %2$s → %3$s kHz · %4$s-bit. The DAC can\'t take the song\'s own rate, so Mochy\'s own filter converts it.</string>
+    <string name="audiopass_now_converted">Exclusive to %1$s · %2$s → %3$s kHz · %4$s-bit. The DAC can\'t take the song\'s own rate, so Dezzy\'s own filter converts it.</string>
     <string name="audiopass_now_scaled">Exclusive to %1$s · %2$s kHz · %3$s-bit, but with the phone\'s volume below full, Android may scale the samples. For bit-perfect, turn your amp down, then the phone all the way up.</string>
     <string name="audiopass_every_rate">Every rate, even ones the DAC doesn\'t list</string>
     <string name="audiopass_every_rate_desc">Sends a song at its own rate even when the DAC says it can\'t play it. Some DACs play it perfectly; others crackle. Try it, and turn it back off if a rate sounds worse.</string>

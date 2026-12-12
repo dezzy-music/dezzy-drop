@@ -184,6 +184,13 @@ fun VideosScreen(
             }
         }
     }
+    val pendingRoute by VideoLaunchBridge.pendingRoute.collectAsStateWithLifecycle()
+    LaunchedEffect(pendingRoute, backStackEntry) {
+        val route = pendingRoute ?: return@LaunchedEffect
+        if (backStackEntry == null) return@LaunchedEffect
+        VideoLaunchBridge.consumeRoute()
+        navController.navigate(route) { launchSingleTop = true }
+    }
     val pendingLocalVideo by VideoLaunchBridge.pendingLocalVideo.collectAsStateWithLifecycle()
     LaunchedEffect(pendingLocalVideo) {
         val video = pendingLocalVideo ?: return@LaunchedEffect

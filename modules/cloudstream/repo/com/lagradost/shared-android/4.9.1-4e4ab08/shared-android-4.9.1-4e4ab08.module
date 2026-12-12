@@ -37,11 +37,11 @@
         {
           "name": "shared.aar",
           "url": "shared-android-4.9.1-4e4ab08.aar",
-          "size": 1492808,
-          "sha512": "f78447d3713c8c34fa81fc94b497214912420c0a4e32c735767400caa1647c37dc633abf1685f826a2102f1a5dab6471174ebbdd2c579eb9f0df182ab7dca614",
-          "sha256": "de303619336da333bd5a4a6ec464e602786140de60969910dc59ed32432185d1",
-          "sha1": "994efadcc3505840645e362254f9e4de3dbc3cd5",
-          "md5": "c78d79acd5893c6cc26542b8d78eeff7"
+          "size": 1493370,
+          "sha512": "6fd2321622538712d62efa98e163d02c87cfb9bea062c3375ac9b280c9a41bb9c9ec1e226c4aef768a0b9e1fe926ecfd0c754a275afdb3ddebe457679daa54ab",
+          "sha256": "c356659938452a816acbf914e8d02bf608a40b3e02023bd9c7ccf45e82233048",
+          "sha1": "b215e98c6cebb81c19ce92db13e2d48a6f82c302",
+          "md5": "b15a07e1074b9d6484de3f79d1d2e77d"
         }
       ]
     },
@@ -174,11 +174,11 @@
         {
           "name": "shared.aar",
           "url": "shared-android-4.9.1-4e4ab08.aar",
-          "size": 1492808,
-          "sha512": "f78447d3713c8c34fa81fc94b497214912420c0a4e32c735767400caa1647c37dc633abf1685f826a2102f1a5dab6471174ebbdd2c579eb9f0df182ab7dca614",
-          "sha256": "de303619336da333bd5a4a6ec464e602786140de60969910dc59ed32432185d1",
-          "sha1": "994efadcc3505840645e362254f9e4de3dbc3cd5",
-          "md5": "c78d79acd5893c6cc26542b8d78eeff7"
+          "size": 1493370,
+          "sha512": "6fd2321622538712d62efa98e163d02c87cfb9bea062c3375ac9b280c9a41bb9c9ec1e226c4aef768a0b9e1fe926ecfd0c754a275afdb3ddebe457679daa54ab",
+          "sha256": "c356659938452a816acbf914e8d02bf608a40b3e02023bd9c7ccf45e82233048",
+          "sha1": "b215e98c6cebb81c19ce92db13e2d48a6f82c302",
+          "md5": "b15a07e1074b9d6484de3f79d1d2e77d"
         }
       ]
     },
@@ -197,11 +197,11 @@
         {
           "name": "shared-android-4.9.1-4e4ab08-sources.jar",
           "url": "shared-android-4.9.1-4e4ab08-sources.jar",
-          "size": 106741,
-          "sha512": "c793c0e2971240170a2372a9fe73945128fb9deba057051c558adedc63d85a386074e1d77da623619a154bf9c76e49cba8b836ae21c9df0b92c147df43c98ded",
-          "sha256": "7480e70b02c812569f0adb0bc3cff5bd9d9dab2465d7c371e5a142f4d014cbb9",
-          "sha1": "d931abfe2e164f8c79bd9c9b5bfc60019c98051d",
-          "md5": "f430df5400ee526c787a34fc3b6e6405"
+          "size": 107090,
+          "sha512": "960cfb215e7e727a003cd68372b8f527983fb167450e8d18f5ec03841ee09d3f24ede9091df983b40b7ea894f3bf88a92d85d695eadb0368ab408c60b0237d9d",
+          "sha256": "c834b78c4b6f8f5b5b3822fd3582fc55813ef38edb9f477fabd442ee399bfab9",
+          "sha1": "d995e2c582f737ea693d8b04420049741403ac63",
+          "md5": "25ecf3936ee603fde0482d85bedc80c5"
         }
       ]
     }

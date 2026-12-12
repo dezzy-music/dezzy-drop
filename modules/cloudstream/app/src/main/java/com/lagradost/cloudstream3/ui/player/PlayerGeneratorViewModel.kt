@@ -406,6 +406,7 @@ class PlayerGeneratorViewModel : ViewModel() {
             )
         }
 
+        val loadStartedAt = System.currentTimeMillis()
         currentJob = viewModelScope.launchSafe {
             // Load more data
             val loadingState = safeApiCall {
@@ -413,10 +414,13 @@ class PlayerGeneratorViewModel : ViewModel() {
                     sourceTypes = sourceTypes,
                     clearCache = forceClearCache,
                     callback = { link ->
-                        if (isActive)
+                        if (isActive) {
+                            com.lagradost.cloudstream3.ui.player.source_priority.SourceSpeedStats
+                                .recordArrival(link.first?.source, System.currentTimeMillis() - loadStartedAt)
                             modifyState {
                                 add(link)
                             }
+                        }
                     },
                     isCasting = false,
                     offset = index,

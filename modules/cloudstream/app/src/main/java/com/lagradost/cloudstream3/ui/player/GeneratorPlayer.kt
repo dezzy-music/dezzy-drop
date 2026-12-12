@@ -85,6 +85,7 @@ import com.lagradost.cloudstream3.ui.player.source_priority.ProfileSettings
 import com.lagradost.cloudstream3.ui.player.source_priority.QualityDataHelper
 import com.lagradost.cloudstream3.ui.player.source_priority.QualityDataHelper.getLinkPriority
 import com.lagradost.cloudstream3.ui.player.source_priority.QualityProfileDialog
+import com.lagradost.cloudstream3.ui.player.source_priority.SourceSpeedStats
 import com.lagradost.cloudstream3.ui.result.ACTION_CLICK_DEFAULT
 import com.lagradost.cloudstream3.ui.result.EpisodeAdapter
 import com.lagradost.cloudstream3.ui.result.FOCUS_SELF
@@ -185,6 +186,10 @@ class GeneratorPlayer : FullScreenPlayer() {
     private lateinit var sync: SyncViewModel
 
     private var currentSelectedLink: Pair<ExtractorLink?, ExtractorUri?>? = null
+
+    // Dezzy: used to measure how long the chosen source takes to start playing
+    private var linkSelectedAt = 0L
+    private var linkStartRecorded = true
     private var currentSelectedSubtitles: SubtitleData? = null
     private val currentMeta: Any? get() = viewModel.state.generatorState?.meta
     private val nextMeta: Any? get() = viewModel.state.generatorState?.nextMeta
@@ -243,6 +248,10 @@ class GeneratorPlayer : FullScreenPlayer() {
         super.playerStatusChanged()
         if (player.getIsPlaying()) {
             viewModel.forceClearCache = false
+            if (!linkStartRecorded) {
+                linkStartRecorded = true
+                SourceSpeedStats.recordStart(currentSelectedLink?.first?.source, android.os.SystemClock.elapsedRealtime() - linkSelectedAt)
+            }
         } else if (currentPlayerStatus == CSPlayerLoading.IsPaused) {
             if (autoSkipJob?.isActive == true) {
                 declinedTimestamp = shownTimestamp
@@ -528,6 +537,8 @@ class GeneratorPlayer : FullScreenPlayer() {
         // uiReset() // Removed due to UX
 
         currentSelectedLink = link
+        linkSelectedAt = android.os.SystemClock.elapsedRealtime()
+        linkStartRecorded = false
         //  setEpisodes(viewModel.getAllMeta() ?: emptyList())
         setPlayerDimen(null)
         setTitle()
@@ -1576,6 +1587,10 @@ class GeneratorPlayer : FullScreenPlayer() {
     }
 
     override fun playerError(exception: Throwable) {
+        if (!linkStartRecorded) {
+            linkStartRecorded = true
+            SourceSpeedStats.recordFail(currentSelectedLink?.first?.source)
+        }
         currentSelectedLink?.let { link ->
             viewModel.modifyState { this.addError(link) }
         }

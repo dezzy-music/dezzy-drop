@@ -139,6 +139,7 @@ fun PlaylistsScreen(
     BackHandler(enabled = isReordering) { reordering = false }
 
     Scaffold(
+        containerColor = androidx.compose.ui.graphics.Color.Transparent,
         contentWindowInsets = WindowInsets(0.dp),
         topBar = {
             FlowTopBar(

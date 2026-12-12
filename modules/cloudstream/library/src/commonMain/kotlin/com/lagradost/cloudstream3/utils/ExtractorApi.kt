@@ -338,6 +338,7 @@ import io.ktor.http.decodeURLPart
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.Transient
@@ -909,6 +910,8 @@ suspend fun unshortenLinkSafe(url: String): String {
     }
 }
 
+private const val EXTRACTOR_TIMEOUT_MS = 8_000L
+
 suspend fun loadExtractor(
     url: String,
     subtitleCallback: (SubtitleFile) -> Unit,
@@ -944,7 +947,10 @@ suspend fun loadExtractor(
         val extractor = extractorApis[index]
         if (compareUrl.startsWith(extractor.mainUrl.replace(schemaStripRegex, ""))) {
             try {
-                extractor.getUrl(currentUrl, referer, subtitleCallback, callback)
+                // Dezzy: a slow extractor gives up after 8 s so it cannot hold back the others
+                withTimeoutOrNull(EXTRACTOR_TIMEOUT_MS) {
+                    extractor.getUrl(currentUrl, referer, subtitleCallback, callback)
+                }
             } catch (e: Exception) {
                 logError(e)
                 // Rethrow if we have timed out
@@ -965,7 +971,10 @@ suspend fun loadExtractor(
             ) > 80
         ) {
             try {
-                extractor.getUrl(currentUrl, referer, subtitleCallback, callback)
+                // Dezzy: a slow extractor gives up after 8 s so it cannot hold back the others
+                withTimeoutOrNull(EXTRACTOR_TIMEOUT_MS) {
+                    extractor.getUrl(currentUrl, referer, subtitleCallback, callback)
+                }
             } catch (e: Exception) {
                 logError(e)
                 // Rethrow if we have timed out

@@ -6,4 +6,10 @@
     <string name="dezzy_support_paypal">Support us with PayPal</string>
     <string name="dezzy_support_creators">Support the creators of Mochy Music</string>
     <string name="dezzy_welcome">Welcome</string>
+    <string name="library_card_saved_videos">Saved videos</string>
+    <string name="library_card_liked_videos">Liked videos</string>
+    <string name="library_card_video_playlists">Video playlists</string>
+    <string name="library_card_audiobooks">Audiobooks</string>
+    <string name="library_card_podcasts">Podcasts</string>
+    <string name="library_card_radios">Favorite radios</string>
 </resources>

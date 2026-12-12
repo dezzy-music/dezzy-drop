@@ -130,7 +130,7 @@
     <string name="connect_card_computer">Computer</string>
     <string name="connect_card_computer_sub">Desktop PC or laptop</string>
     <string name="connect_card_phone">Phone</string>
-    <string name="connect_card_phone_sub">Another Android with Mochy</string>
+    <string name="connect_card_phone_sub">Another Android with Dezzy</string>
     <string name="connect_scan_computer">Computer</string>
     <string name="connect_scan_title">Point at the QR</string>
     <string name="connect_scan_body">On your computer, open Dezzy, Settings, then \"Móvil vinculado\".</string>
@@ -139,7 +139,7 @@
     <string name="connect_write_code_short">Type code</string>
     <string name="connect_open_app_settings">Open settings</string>
     <string name="connect_nocam_title">I can\'t see the QR</string>
-    <string name="connect_nocam_body">Allow the camera for Mochy, or type the code.</string>
+    <string name="connect_nocam_body">Allow the camera for Dezzy, or type the code.</string>
     <string name="connect_confirm_title">Is this your computer?</string>
     <string name="connect_confirm_body">Check that the code is the same one you see on its screen.</string>
     <string name="connect_key_note">Only Connect\'s key is shared. Your accounts never leave this phone.</string>
@@ -153,7 +153,7 @@
     <string name="connect_code_field">Link code</string>
     <string name="connect_paste">Paste</string>
     <string name="connect_mine_title">Type it on the other one</string>
-    <string name="connect_mine_body">Mochy, radar, +, Phone.</string>
+    <string name="connect_mine_body">Dezzy, radar, +, Phone.</string>
     <string name="connect_write_theirs">Type theirs</string>
     <string name="connect_new_code">New code</string>
     <plurals name="connect_lose_title">

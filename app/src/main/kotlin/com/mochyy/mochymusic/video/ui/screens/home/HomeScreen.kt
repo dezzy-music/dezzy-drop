@@ -166,6 +166,7 @@ fun HomeScreen(
     OnTabReselected(FlowTab.Home.route) { headerState.show(headerSpec) }
 
     Scaffold(
+        containerColor = androidx.compose.ui.graphics.Color.Transparent,
         modifier = modifier.fillMaxSize().reachUnderStatusBar(),
         contentWindowInsets = WindowInsets(0.dp),
         snackbarHost = {

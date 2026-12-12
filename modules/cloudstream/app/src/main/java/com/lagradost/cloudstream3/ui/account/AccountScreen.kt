@@ -27,6 +27,8 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.draw.clip
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
@@ -172,6 +174,23 @@ object AccountScreen {
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.Center
                 ) {
+                    // Dezzy: the same banner as the Music profile, shown only (it is changed in Music)
+                    val bannerContext = androidx.compose.ui.platform.LocalContext.current
+                    val banner = remember {
+                        com.lagradost.cloudstream3.ui.StreamSkin.profile?.invoke(bannerContext)?.banner
+                    }
+                    if (banner != null) {
+                        AsyncImage(
+                            model = banner,
+                            contentDescription = null,
+                            contentScale = ContentScale.Crop,
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(horizontal = 16.dp)
+                                .height(140.dp)
+                                .clip(RoundedCornerShape(16.dp))
+                        )
+                    }
                     Text(
                         text = if (state.canEditAccount) stringResource(R.string.manage_accounts) else stringResource(
                             R.string.select_an_account

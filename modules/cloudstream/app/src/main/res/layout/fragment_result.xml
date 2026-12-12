@@ -6,7 +6,7 @@
     style="@style/DarkFragment"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="?attr/primaryBlackBackground"
+    android:background="?attr/dezzyStreamGlassColor"
     android:clickable="true"
     android:focusable="true">
 
@@ -295,9 +295,9 @@
 
                         <View
                             android:layout_width="match_parent"
-                            android:layout_height="60dp"
+                            android:layout_height="160dp"
                             android:layout_gravity="bottom"
-                            android:background="@drawable/background_shadow" />
+                            android:background="@drawable/hero_fade_bottom" />
 
                         <ImageView
                             android:id="@+id/background_poster_watermark_badge"

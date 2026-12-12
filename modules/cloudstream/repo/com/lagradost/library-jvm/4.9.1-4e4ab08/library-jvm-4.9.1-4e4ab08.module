@@ -37,11 +37,11 @@
         {
           "name": "library-jvm-4.9.1-4e4ab08.jar",
           "url": "library-jvm-4.9.1-4e4ab08.jar",
-          "size": 2905378,
-          "sha512": "73e0535009dbcf7b1d46f6a30a1a4fecbc8432fe22e86b338f913b926e133186fa64d2a9955fc553dcb36882f09f04ee0b647ee67bb3d35b3b93325e4b534486",
-          "sha256": "6a52bff1271a5a0a916bad9dc04491cb22c639d5466f6fe4a2a530b3eb321159",
-          "sha1": "7ca55de5679168a7e30457ea8c6347626ed3e996",
-          "md5": "ff8e65eb5b7c8baccf66203d690306d9"
+          "size": 2909108,
+          "sha512": "86c301523325d060b6d193128d4122b04f5b5343a7dd338a01d57dd2ac35e61d3a5fde946250966c1b6f181cff97346556230a2815e325e01d620dfb817e6411",
+          "sha256": "e3f89aaa43d757073469db2631b5d83bcfc6ef7172ba766b1fb41253a2da1f6c",
+          "sha1": "15b93070e89080342cad735a7b59fe4e63b28652",
+          "md5": "51d156b48c811b5d66fe7aa01d8bd4e1"
         }
       ]
     },
@@ -181,11 +181,11 @@
         {
           "name": "library-jvm-4.9.1-4e4ab08.jar",
           "url": "library-jvm-4.9.1-4e4ab08.jar",
-          "size": 2905378,
-          "sha512": "73e0535009dbcf7b1d46f6a30a1a4fecbc8432fe22e86b338f913b926e133186fa64d2a9955fc553dcb36882f09f04ee0b647ee67bb3d35b3b93325e4b534486",
-          "sha256": "6a52bff1271a5a0a916bad9dc04491cb22c639d5466f6fe4a2a530b3eb321159",
-          "sha1": "7ca55de5679168a7e30457ea8c6347626ed3e996",
-          "md5": "ff8e65eb5b7c8baccf66203d690306d9"
+          "size": 2909108,
+          "sha512": "86c301523325d060b6d193128d4122b04f5b5343a7dd338a01d57dd2ac35e61d3a5fde946250966c1b6f181cff97346556230a2815e325e01d620dfb817e6411",
+          "sha256": "e3f89aaa43d757073469db2631b5d83bcfc6ef7172ba766b1fb41253a2da1f6c",
+          "sha1": "15b93070e89080342cad735a7b59fe4e63b28652",
+          "md5": "51d156b48c811b5d66fe7aa01d8bd4e1"
         }
       ]
     },
@@ -204,11 +204,11 @@
         {
           "name": "library-jvm-4.9.1-4e4ab08-sources.jar",
           "url": "library-jvm-4.9.1-4e4ab08-sources.jar",
-          "size": 254039,
-          "sha512": "b97ac383a461cbea3b8d09371ebb73f7ef5cd945ab6d370f31783d752f56c45e81e3e474a95ed0ea2aac904dc1533c450d8802872bfb2c4a1026ec5ed07874b2",
-          "sha256": "d40076ec1240ce4dd832ef542a7d998c8e1326a11c3ff2de163b5f558f3ae16d",
-          "sha1": "c1fa05e17a8e19b6deeeb35e90621f80046b39ab",
-          "md5": "cabd8124a3c6b64a6072124eaee563c9"
+          "size": 254167,
+          "sha512": "b1170b9736ab9e2d5a5c8c26f60957c89e9028742f50ecc4decc0cc99570d85c87f24491118fea9ead9085a1a4a8a0bad943e76cdd7e8556f47788f51131ef19",
+          "sha256": "489c332bd88a4cbd806ba92163085c7688deb6fe26ebc733f1ef52d02cb2d7fe",
+          "sha1": "25afe3fecd5c6444ccd8bdd678592c27457f42cd",
+          "md5": "a0e45f455312ce8b8476cf5cf11e356a"
         }
       ]
     }

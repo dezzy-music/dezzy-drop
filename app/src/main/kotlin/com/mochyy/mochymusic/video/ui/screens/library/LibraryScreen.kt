@@ -97,6 +97,7 @@ fun LibraryScreen(
     }
 
     Scaffold(
+        containerColor = androidx.compose.ui.graphics.Color.Transparent,
         contentWindowInsets = WindowInsets(0.dp),
         topBar = { FlowTopBar(title = stringResource(R.string.vid_library)) },
     ) { padding ->
