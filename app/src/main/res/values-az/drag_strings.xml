@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="drag_add_title">%1$s siyahısına əlavə et</string>
+    <string name="drag_add">Əlavə et</string>
+    <string name="drag_add_failed">Mahnıları əlavə etmək mümkün olmadı</string>
+</resources>

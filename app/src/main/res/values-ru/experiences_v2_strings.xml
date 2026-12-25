@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mapv2_today">СЕГОДНЯ В МИРЕ</string>
+    <string name="mapv2_number_ones">Лидеры чартов</string>
+    <string name="mapv2_your_music">Твоя музыка · %1$d</string>
+    <string name="mapv2_country_rank">%1$s · № %2$d</string>
+    <string name="mapv2_country_top">ТОП-%1$d · СЕГОДНЯ</string>
+    <string name="expv2_top_song">№ 1 в %1$s: %2$s</string>
+    <string name="expv2_one_year">Год назад</string>
+    <string name="expv2_no_past">Здесь появится то, что ты слушал год назад.</string>
+    <string name="expv2_no_week">Послушай немного музыки, чтобы увидеть свою неделю.</string>
+    <string name="expv2_no_book">Начни аудиокнигу и возвращайся сюда, чтобы продолжить.</string>
+    <string name="expv2_resume">ПРОДОЛЖИТЬ СЛУШАТЬ</string>
+    <string name="expv2_today_experience">СЕГОДНЯ · %1$s</string>
+    <string name="expv2_world_headline">Что слушают\nв %1$d странах</string>
+</resources>

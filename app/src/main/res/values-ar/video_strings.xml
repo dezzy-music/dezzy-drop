@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="videos_drawer_shorts">شورتز</string>
+    <string name="videos_drawer_subscriptions">الإشتراكات</string>
+    <string name="videos_drawer_downloads">التحميلات</string>
+    <string name="videos_drawer_notes">ملاحظات</string>
+    <string name="vid_import_youtube_account_subscriptions">الإشتراكات</string>
+    <string name="vid_import_youtube_account_playlists">قوائم تشغيل الفيديو</string>
+    <string name="videos_coming_soon">قريباً</string>
+    <string name="videos_drawer_menu">القائمة</string>
+    <string name="videos_credit_flow">فيديوهات مبنية على Flow من A-EDev</string>
+    <string name="videos_drawer_channels">قنواتك</string>
+    <string name="videos_drawer_settings">إعدادات الفيديو</string>
+    <string name="watch_in_videos">شاهد في الفيديوهات</string>
+    <string name="watch_in_videos_not_found">لم يُعثر على فيديو لهذه الأغنية</string>
+    <string name="artist_view_channel">عرض القناة</string>
+    <string name="channel_open_in_music">افتح في الموسيقى</string>
+    <string name="search_see_more_in_videos">اعرض المزيد في الفيديوهات</string>
+    <string name="library_downloaded_videos">الفيديوهات المنزّلة</string>
+    <string name="library_downloaded_videos_search">ابحث في الفيديوهات المنزّلة</string>
+    <string name="vid_import_youtube_account_header">حساب YouTube</string>
+    <string name="vid_import_youtube_account_title">إحضار من حساب YouTube الخاص بي</string>
+    <string name="vid_import_youtube_account_summary">انسخ الاشتراكات وقوائم التشغيل والإعجابات و“شاهد لاحقًا”، والسجل اختياريًا</string>
+    <string name="vid_import_youtube_account_not_signed_in">سجّل الدخول إلى حسابك في YouTube من الإعدادات ← الحساب أولًا.</string>
+    <string name="vid_import_youtube_account_history">سجل YouTube</string>
+    <string name="vid_import_youtube_account_importing">جارٍ الاستيراد من YouTube…</string>
+    <string name="vid_import_youtube_account_done">تم الاستيراد: %1$s</string>
+</resources>

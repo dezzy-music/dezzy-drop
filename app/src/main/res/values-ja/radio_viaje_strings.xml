@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="radio_viaje_enter">%1$s に入る</string>
+    <string name="radio_viaje_tap_country">地球を回して国をタップ</string>
+    <string name="radio_viaje_spin_hint">ドラッグして地球を回してください。指を離すと中央の国が選択されます。</string>
+    <string name="radio_viaje_antenna_hint">スワイプしてアンテナを切り替え、タップして聴く</string>
+    <string name="radio_viaje_all">全一覧</string>
+    <string name="radio_viaje_player">プレーヤーを開く</string>
+    <plurals name="radio_viaje_stations">
+        <item quantity="other">%1$s 局</item>
+    </plurals>
+</resources>

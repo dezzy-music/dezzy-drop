@@ -6,7 +6,6 @@ package com.mochyy.mochymusic.ui.screens.clips
 
 import android.content.Context
 import android.content.Intent
-import android.graphics.Color as AndroidColor
 import android.net.ConnectivityManager
 import android.widget.Toast
 import androidx.annotation.OptIn
@@ -46,7 +45,6 @@ import androidx.compose.material.icons.rounded.MoreVert
 import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.Share
 import androidx.compose.material.icons.rounded.Videocam
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -70,7 +68,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
-import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -91,6 +88,7 @@ import androidx.core.net.toUri
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.media3.common.AudioAttributes
 import androidx.media3.common.C
 import androidx.media3.common.MediaItem
@@ -107,8 +105,6 @@ import coil3.compose.AsyncImage
 import com.mochyy.mochymusic.LocalDatabase
 import com.mochyy.mochymusic.LocalPlayerAwareWindowInsets
 import com.mochyy.mochymusic.LocalPlayerConnection
-import com.mochyy.mochymusic.playback.PlayerConnection
-import com.mochyy.mochymusic.playback.queues.ListQueue
 import com.mochyy.mochymusic.R
 import com.mochyy.mochymusic.clips.ClipSong
 import com.mochyy.mochymusic.clips.ClipsCache
@@ -116,13 +112,17 @@ import com.mochyy.mochymusic.clips.loops.LoopsVideo
 import com.mochyy.mochymusic.constants.ClipsMusicOnlyKey
 import com.mochyy.mochymusic.constants.ClipsWifiOnlyKey
 import com.mochyy.mochymusic.db.entities.SongEntity
+import com.mochyy.mochymusic.module.catalog.WatchEndpoint
+import com.mochyy.mochymusic.playback.PlayerConnection
+import com.mochyy.mochymusic.playback.queues.ListQueue
 import com.mochyy.mochymusic.playback.queues.YouTubeQueue
+import com.mochyy.mochymusic.ui.component.SkeletonPage
 import com.mochyy.mochymusic.ui.menu.AddToPlaylistDialog
 import com.mochyy.mochymusic.ui.screens.recognize.PillButton
 import com.mochyy.mochymusic.ui.screens.search.searchRoute
 import com.mochyy.mochymusic.utils.rememberPreference
-import com.mochyy.mochymusic.module.catalog.WatchEndpoint
 import kotlinx.coroutines.delay
+import android.graphics.Color as AndroidColor
 
 private val Accent = Color(0xFFFFC2A3)
 private val Scrim = Color.Black.copy(alpha = 0.38f)
@@ -493,7 +493,7 @@ private fun StateMessage(ui: ClipsUi, musicOnly: Boolean, onRetry: () -> Unit, o
         verticalArrangement = Arrangement.Center,
     ) {
         if (ui.loading && ui.problem == null) {
-            CircularProgressIndicator(color = Accent)
+            SkeletonPage(color = Accent)
             Spacer(Modifier.height(16.dp))
             Text(stringResource(R.string.clips_loading), color = Color.White, fontSize = 16.sp)
             return@Column
@@ -623,13 +623,16 @@ private fun ClipPage(
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
             RailButton(Icons.Rounded.Add, Color.White, null, stringResource(R.string.clips_create_a11y), onCreate)
-            RailButton(
-                icon = if (clip.hasLiked) Icons.Rounded.Favorite else Icons.Rounded.FavoriteBorder,
-                tint = if (clip.hasLiked) Accent else Color.White,
-                label = compactCount(clip.likes),
-                description = stringResource(if (clip.hasLiked) R.string.clips_unlike else R.string.clips_like) + ", " + compactCount(clip.likes),
-                onClick = onLike,
-            )
+            val clipLikeTarget = com.mochyy.mochymusic.ui.player.rememberLikeTarget()
+            Box(modifier = clipLikeTarget.modifier) {
+                RailButton(
+                    icon = if (clip.hasLiked) Icons.Rounded.Favorite else Icons.Rounded.FavoriteBorder,
+                    tint = if (clip.hasLiked) Accent else Color.White,
+                    label = compactCount(clip.likes),
+                    description = stringResource(if (clip.hasLiked) R.string.clips_unlike else R.string.clips_like) + ", " + compactCount(clip.likes),
+                    onClick = { clipLikeTarget.like(clip.hasLiked, onLike) },
+                )
+            }
             RailButton(Icons.Rounded.ChatBubble, Color.White, compactCount(clip.comments), stringResource(R.string.clips_comments, compactCount(clip.comments)), onComments)
             RailButton(Icons.Rounded.Share, Color.White, null, stringResource(R.string.clips_share), onShare)
             RailButton(Icons.Rounded.MoreVert, Color.White, null, stringResource(R.string.clips_more), onMore)

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bedside_close">プレーヤーを閉じる</string>
+    <string name="bedside_unlock_to_close">ロックを解除して閉じる</string>
+    <string name="bedside_lock_ask_title">ロック画面に時計を表示しますか？</string>
+    <string name="bedside_lock_ask_body">許可するまで端末がロック画面上の表示を制限しています。次の画面で「ロック画面に表示」をオンにしてください。</string>
+    <string name="bedside_lock_ask_allow">許可する</string>
+    <string name="bedside_sheet_title">ベッドサイド</string>
+    <string name="bedside_rest_caption">操作しないとき</string>
+    <string name="bedside_tint_off">白のまま</string>
+    <string name="bedside_tint_off_caption">色を変更しません</string>
+    <string name="bedside_tint_orange">暖色オレンジ</string>
+    <string name="bedside_tint_orange_caption">眠い目にも優しい柔らかなオレンジになります</string>
+    <string name="bedside_tint_cover">カバーカラー</string>
+    <string name="bedside_tint_cover_caption">曲のカバー色になじみます</string>
+    <string name="bedside_saver">スクリーンセーバー</string>
+    <string name="bedside_saver_caption">焼き付き防止のため時々暗くして位置をわずかに動かします</string>
+    <string name="bedside_keep_awake">画面を常にオン</string>
+    <string name="bedside_keep_awake_caption">この画面を開いている間はスリープしません</string>
+    <string name="bedside_lock_screen">ロック画面に表示</string>
+    <string name="bedside_lock_screen_caption">開いたままロックしても点灯時にそのまま表示されます</string>
+    <string name="bedside_lock_blocked">端末がブロックしています</string>
+    <string name="bedside_lock_blocked_caption">タップしてDezzyの「ロック画面に表示」をオンにする</string>
+    <string name="bedside_lock_blocked_tag">修正</string>
+</resources>

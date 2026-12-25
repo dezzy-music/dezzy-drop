@@ -18,11 +18,14 @@ import android.os.Looper
 import android.text.format.DateUtils
 import android.util.AttributeSet
 import android.util.Log
+import android.view.Gravity
 import android.view.View
 import android.view.WindowManager
 import android.view.WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES
+import android.widget.Button
 import android.widget.FrameLayout
 import android.widget.ImageView
+import android.widget.LinearLayout
 import android.widget.ProgressBar
 import android.widget.RelativeLayout
 import android.widget.TextView
@@ -64,6 +67,7 @@ import com.lagradost.cloudstream3.ui.subtitles.SubtitlesFragment
 import com.lagradost.cloudstream3.utils.AppContextUtils
 import com.lagradost.cloudstream3.utils.AppContextUtils.requestLocalAudioFocus
 import com.lagradost.cloudstream3.utils.DataStoreHelper
+import com.lagradost.cloudstream3.utils.ImageLoader.loadImage
 import com.lagradost.cloudstream3.utils.UIHelper.hideKeyboard
 import com.lagradost.cloudstream3.utils.UIHelper.hideSystemUI
 import com.lagradost.cloudstream3.utils.UIHelper.popCurrentPage
@@ -351,6 +355,8 @@ class PlayerView @JvmOverloads constructor(
                     override fun onScrubMove(timeBar: TimeBar, position: Long) = Unit
                     override fun onScrubStop(timeBar: TimeBar, position: Long, canceled: Boolean) {
                         if (canceled) return
+                        // Dezzy: while casting there is no local player, the bar drives the TV
+                        if (CloudStreamPlayback.castActive) CloudStreamPlayback.castSeekTo(position)
                         val playerDuration = player.getDuration() ?: return
                         val playerPosition = player.getPosition() ?: return
                         mainCallback(
@@ -461,6 +467,99 @@ class PlayerView @JvmOverloads constructor(
         activity?.showSystemUI()
     }
 
+    /** Dezzy: poster over the (released) video while the film plays on the TV. */
+    private var castPoster: ImageView? = null
+    private var castStatusBox: LinearLayout? = null
+    private var castStatusLabel: TextView? = null
+    private var castCancelButton: Button? = null
+
+    fun setCastPoster(url: String?, show: Boolean) {
+        try {
+            if (!show) {
+                castPoster?.isVisible = false
+                castStatusBox?.isVisible = false
+                return
+            }
+            val frame = exoPlayerView?.overlayFrameLayout ?: return
+            val image = castPoster ?: ImageView(context).apply {
+                scaleType = ImageView.ScaleType.FIT_CENTER
+                setBackgroundColor(android.graphics.Color.BLACK)
+                layoutParams = FrameLayout.LayoutParams(
+                    FrameLayout.LayoutParams.MATCH_PARENT,
+                    FrameLayout.LayoutParams.MATCH_PARENT
+                )
+                frame.addView(this)
+                castPoster = this
+            }
+            image.isVisible = true
+            castStatusBox?.bringToFront()
+            if (!url.isNullOrBlank()) image.loadImage(url)
+        } catch (t: Throwable) {
+            logError(t)
+        }
+    }
+
+    /** Dezzy: progress banner over the cast poster (e.g. preparing torrent) with an optional cancel button. */
+    fun setCastStatus(text: String?, cancelLabel: String?, onCancel: (() -> Unit)?) {
+        try {
+            if (text.isNullOrBlank()) {
+                castStatusBox?.isVisible = false
+                castCancelButton?.setOnClickListener(null)
+                return
+            }
+            val frame = exoPlayerView?.overlayFrameLayout ?: return
+            val density = resources.displayMetrics.density
+            val box = castStatusBox ?: LinearLayout(context).apply {
+                orientation = LinearLayout.VERTICAL
+                gravity = Gravity.CENTER_HORIZONTAL
+                val padH = (20 * density).toInt()
+                val padV = (14 * density).toInt()
+                setPadding(padH, padV, padH, padV)
+                setBackgroundColor(0xCC121212.toInt())
+                layoutParams = FrameLayout.LayoutParams(
+                    FrameLayout.LayoutParams.WRAP_CONTENT,
+                    FrameLayout.LayoutParams.WRAP_CONTENT,
+                    Gravity.CENTER
+                )
+                val label = TextView(context).apply {
+                    setTextColor(android.graphics.Color.WHITE)
+                    textSize = 15f
+                    gravity = Gravity.CENTER
+                }
+                val btn = Button(context).apply {
+                    setTextColor(android.graphics.Color.WHITE)
+                    visibility = GONE
+                }
+                addView(label)
+                addView(btn)
+                frame.addView(this)
+                castStatusLabel = label
+                castCancelButton = btn
+                castStatusBox = this
+            }
+            castStatusLabel?.text = text
+            castCancelButton?.apply {
+                isVisible = onCancel != null && !cancelLabel.isNullOrBlank()
+                this.text = cancelLabel.orEmpty()
+                setOnClickListener(if (onCancel != null) OnClickListener { onCancel() } else null)
+            }
+            box.isVisible = true
+            box.bringToFront()
+        } catch (t: Throwable) {
+            logError(t)
+        }
+    }
+
+    /** Dezzy: draws the TV time on the seek bar and the time texts (there is no local player). */
+    fun showCastTime(positionMs: Long, durationMs: Long) {
+        val position = positionMs.coerceAtLeast(0L)
+        val duration = durationMs.coerceAtLeast(0L)
+        exoProgress?.setDuration(duration)
+        exoProgress?.setPosition(position)
+        exoPosition?.text = DateUtils.formatElapsedTime(position / 1000)
+        exoDuration?.text = DateUtils.formatElapsedTime(duration / 1000)
+    }
+
     fun onStop() {
         player.onStop()
     }
@@ -488,6 +587,7 @@ class PlayerView @JvmOverloads constructor(
         mMediaSession?.release()
         mMediaSession = null
         exoPlayerView?.player = null
+        castPoster = null
 
         SubtitlesFragment.applyStyleEvent -= subStyleListener
 

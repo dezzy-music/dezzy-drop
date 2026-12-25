@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="builtin_module_apple_description">Spielt dein Apple-Music-Abo in Dezzy in AAC 256 mit allen Audio-Lab-Effekten</string>
+    <string name="builtin_module_monochrome_description">Verlustfreies FLAC für jeden Song bei Monochrome, ohne Konto, mit allen Audio-Lab-Effekten</string>
+    <string name="builtin_module_jiosaavn_description">JioSaavns Katalog in AAC bis 320 kbps, ohne Konto. Besonders stark bei indischer Musik</string>
+    <string name="builtin_module_stream">Stream</string>
+    <string name="builtin_module_apple_aac_description">Der Standard-Stereostream von Apple Music</string>
+    <string name="builtin_module_apple_he_description">Ein Viertel der Datenmenge, für langsame oder getaktete Netze</string>
+    <string name="builtin_module_saavn_320_description">JioSaavns beste Qualität, 160 für Songs ohne 320</string>
+    <string name="builtin_module_saavn_160_description">Halbe Datenmenge, trotzdem klar</string>
+    <string name="builtin_module_saavn_96_description">Für langsame oder getaktete Netze</string>
+    <string name="builtin_module_region">Region</string>
+    <string name="builtin_module_account_region">Wie in deinem Konto</string>
+    <string name="builtin_module_account_region_description">Durchsucht den Katalog des Landes deines Apple-Kontos</string>
+    <string name="builtin_module_region_description">Durchsucht den Katalog für %1$s. Songs ohne Lizenz im Land deines Kontos können trotzdem abgelehnt werden</string>
+    <string name="builtin_module_spotify_description">Verbindet dein Spotify-Konto für Playlists, gespeicherte Alben, Hörverlauf, Link-Kopie und Canvas</string>
+</resources>

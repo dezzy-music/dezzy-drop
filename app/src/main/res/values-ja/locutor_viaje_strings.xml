@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="locutor_aire">%1$s オンエア中</string>
+    <string name="locutor_siguiente">次の曲</string>
+</resources>

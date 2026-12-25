@@ -412,7 +412,7 @@
     <string name="vid_play_mode_suggestion_body">This video is less than 2 minutes long. Would you like to switch to a specialized player?</string>
     <string name="vid_shorts_player">Shorts Player</string>
     <string name="vid_music_player">Music Player</string>
-    <string name="vid_music_service_disabled">Music can\'t play. Flow\'s music service is turned off on this device.</string>
+    <string name="vid_music_service_disabled">Music can\'t play. Dezzy\'s music service is turned off on this device.</string>
     <plurals name="vid_channels_count">
         <item quantity="one">%d channel</item>
         <item quantity="other">%d channels</item>
@@ -557,7 +557,7 @@
     <string name="vid_new_update_available">New Update Available</string>
     <string name="vid_update_available_template">%1$s is now available</string>
     <string name="vid_release_notes">RELEASE NOTES</string>
-    <string name="vid_update_flow">Update Flow</string>
+    <string name="vid_update_flow">Update Dezzy</string>
     <string name="vid_maybe_later">Maybe later</string>
     <!-- Navigation -->
     <string name="vid_nav_home">Home</string>
@@ -697,11 +697,11 @@
     <string name="vid_you">You</string>
     <string name="vid_empty_downloads">No downloads yet</string>
     <string name="vid_downloads_recover_title">Find downloads from an earlier install</string>
-    <string name="vid_downloads_recover_body">Flow saves downloads in Download/Flow and Music/Flow. To list the files an earlier install saved there, allow access to videos and audio.</string>
+    <string name="vid_downloads_recover_body">Dezzy saves downloads in Download/Flow and Music/Flow. To list the files an earlier install saved there, allow access to videos and audio.</string>
     <string name="vid_downloads_recover_allow">Allow access</string>
     <string name="vid_downloads_recover_dismiss">Not now</string>
     <string name="vid_downloads_folder_lost_title">Choose your download folder again</string>
-    <string name="vid_downloads_folder_lost_body">Flow lost access to the folder you picked for downloads, as happens after a reinstall. Choose it again to find your earlier downloads and keep saving there.</string>
+    <string name="vid_downloads_folder_lost_body">Dezzy lost access to the folder you picked for downloads, as happens after a reinstall. Choose it again to find your earlier downloads and keep saving there.</string>
     <string name="vid_downloads_folder_lost_choose">Choose folder</string>
     <plurals name="vid_downloads_recovered_count">
         <item quantity="one">Found %d download from an earlier install</item>
@@ -926,7 +926,7 @@
     <string name="vid_settings_title">Settings</string>
     <string name="vid_settings_flow_engine_header">Flow Engine</string>
     <string name="vid_settings_active_learning">ACTIVE LEARNING</string>
-    <string name="vid_settings_reset_brain_title">Reset Flow Personality?</string>
+    <string name="vid_settings_reset_brain_title">Reset Dezzy Personality?</string>
     <string name="vid_settings_reset_brain_body">This erases your Flow Brain profile.\n\n• Learned topics are forgotten.\n• Personality traits reset.\n• Recommendations go back to default.\n\nThis cannot be undone.</string>
     <string name="vid_settings_reset_everything">Reset Everything</string>
     <string name="vid_settings_analyzing_interactions">Analyzing your interactions...</string>
@@ -945,7 +945,7 @@
     <string name="vid_deep_flow_scrobble_subtitle">Keep sending listens to Last.fm, Libre.fm and ListenBrainz</string>
     <string name="vid_deep_flow_on_search_title">Show on search</string>
     <string name="vid_deep_flow_on_search_subtitle">A Deep Flow switch above recent searches</string>
-    <string name="vid_deep_flow_long_press_hint">Long-press the Flow logo or name on Home to switch Deep Flow</string>
+    <string name="vid_deep_flow_long_press_hint">Long-press the Dezzy logo or name on Home to switch Deep Flow</string>
     <string name="vid_deep_flow_dialog_title">Pause Duration</string>
     <string name="vid_deep_flow_dialog_body">How long should learning stay paused?</string>
     <string name="vid_deep_flow_enabled_message">Deep Flow enabled</string>
@@ -985,7 +985,7 @@
     <string name="vid_notif_type_reminders">Screen Time Reminders</string>
     <string name="vid_notif_type_reminders_subtitle">Bedtime and break reminders from Time Management</string>
     <string name="vid_notif_type_updates">App Updates</string>
-    <string name="vid_notif_type_updates_subtitle">Get notified when a new version of Flow is available</string>
+    <string name="vid_notif_type_updates_subtitle">Get notified when a new version of Dezzy is available</string>
     <string name="vid_notif_type_general">General Notifications</string>
     <string name="vid_notif_type_general_subtitle">Miscellaneous app alerts and announcements</string>
     <string name="vid_notif_system_settings">System Notification Settings</string>
@@ -1048,7 +1048,7 @@
     <string name="vid_settings_export_failed">Export failed: %1$s</string>
     <!-- Appearance Screen -->
     <string name="vid_appearance_title">Appearance</string>
-    <string name="vid_appearance_subtitle">Personalize your Flow experience</string>
+    <string name="vid_appearance_subtitle">Personalize your Dezzy experience</string>
     <string name="vid_appearance_current_theme">CURRENT THEME</string>
     <string name="vid_appearance_category_all">All</string>
     <string name="vid_appearance_category_light">Light</string>
@@ -1120,7 +1120,7 @@
     <string name="vid_appearance_system_dark_theme">Dark mode theme</string>
     <!-- App Icon Picker -->
     <string name="vid_app_icon_picker_subtitle">Choose a launcher icon style. The change takes effect immediately and the launcher will briefly refresh.</string>
-    <string name="vid_app_icon_picker_warning">Changing the icon may remove Flow from your home screen for a moment. Add it back from the app drawer if needed.</string>
+    <string name="vid_app_icon_picker_warning">Changing the icon may remove Dezzy from your home screen for a moment. Add it back from the app drawer if needed.</string>
     <string name="vid_app_icon_apply_toast">Icon updated - your launcher will refresh</string>
     <string name="vid_icon_name_flow_red">Flow Red</string>
     <string name="vid_icon_name_flow_light">Flow Light</string>
@@ -1493,7 +1493,7 @@
     <string name="vid_pause_watch_history_title">Pause watch history</string>
     <string name="vid_pause_watch_history_subtitle">Stop saving what you watch. Deep Flow also pauses learning</string>
     <string name="vid_content_settings_show_app_logo_title">Show app logo icon</string>
-    <string name="vid_content_settings_show_app_logo_subtitle">Show the Flow logo in the Home top bar</string>
+    <string name="vid_content_settings_show_app_logo_subtitle">Show the Dezzy logo in the Home top bar</string>
     <string name="vid_settings_top_bar_profile_title">Profile in the top bar</string>
     <string name="vid_settings_top_bar_profile_summary">Switch profiles from every main tab</string>
     <string name="vid_settings_profile_menu_settings_title">Settings in the profile menu</string>
@@ -1591,7 +1591,7 @@
     <string name="vid_content_settings_subs_ungrouped_title">Ungrouped group</string>
     <string name="vid_content_settings_subs_ungrouped_subtitle">A chip for channels in no group</string>
     <string name="vid_content_settings_nav_order_title">Tab order and default</string>
-    <string name="vid_content_settings_nav_order_subtitle">Drag to reorder. Choose the tab Flow opens on.</string>
+    <string name="vid_content_settings_nav_order_subtitle">Drag to reorder. Choose the tab Dezzy opens on.</string>
     <string name="vid_settings_subs_shorts_shelf_title">Subscriptions shorts shelf</string>
     <string name="vid_settings_subs_shorts_shelf_subtitle">Show a Shorts shelf in the subscription feed</string>
     <string name="vid_settings_home_shorts_shelf_title">Home screen shorts shelf</string>
@@ -1662,8 +1662,8 @@
     <string name="vid_player_settings_background_play">Background Play</string>
     <string name="vid_pip_listen_in_background">Listen in background</string>
     <string name="vid_player_settings_background_play_subtitle">Continue playing when app is in background</string>
-    <string name="vid_player_settings_keep_playing_after_swipe">Keep playing after closing Flow</string>
-    <string name="vid_player_settings_keep_playing_after_swipe_subtitle">Playback continues when you swipe Flow away from recent apps</string>
+    <string name="vid_player_settings_keep_playing_after_swipe">Keep playing after closing Dezzy</string>
+    <string name="vid_player_settings_keep_playing_after_swipe_subtitle">Playback continues when you swipe Dezzy away from recent apps</string>
     <string name="vid_player_settings_shorts_background_play">Shorts Background Play</string>
     <string name="vid_player_settings_shorts_background_play_subtitle">Continue playing Shorts when app is in background</string>
     <string name="vid_player_settings_shorts_pip">Shorts Picture-in-Picture</string>
@@ -1853,14 +1853,14 @@
     <string name="vid_player_settings_audio_original_desc">Uses the video\'s native audio track</string>
     <string name="vid_player_settings_subtitle_language">Preferred Subtitle Language</string>
     <string name="vid_player_settings_subtitle_language_dialog_title">Subtitle Language</string>
-    <string name="vid_player_settings_subtitle_language_dialog_body">Captions open in this language when available. Otherwise Flow translates an existing track.</string>
+    <string name="vid_player_settings_subtitle_language_dialog_body">Captions open in this language when available. Otherwise Dezzy translates an existing track.</string>
     <string name="vid_player_settings_subtitle_language_none">No preference</string>
     <string name="vid_player_settings_subtitle_language_none_desc">Use the first caption track the video offers</string>
     <string name="vid_player_settings_auto_enable_subtitles">Turn Captions On Automatically</string>
     <string name="vid_player_settings_auto_enable_subtitles_subtitle">Turn on captions in your preferred language</string>
     <string name="vid_player_settings_video_codec">Default Video Codec</string>
     <string name="vid_player_settings_video_codec_dialog_title">Default Video Codec</string>
-    <string name="vid_player_settings_video_codec_dialog_body">The codec Flow picks first. You can still choose any codec from the quality menu. H.264 plays smoothest on most devices. AV1 and VP9 use less data but need more power.</string>
+    <string name="vid_player_settings_video_codec_dialog_body">The codec Dezzy picks first. You can still choose any codec from the quality menu. H.264 plays smoothest on most devices. AV1 and VP9 use less data but need more power.</string>
     <string name="vid_player_settings_video_codec_auto_desc">Let the app choose (prefers H.264)</string>
     <string name="vid_player_settings_video_codec_fallback">Fallback Codec</string>
     <string name="vid_player_settings_video_codec_fallback_auto">Automatic</string>
@@ -1977,7 +1977,7 @@
     <string name="vid_cache_videos_size_title">Video cache size</string>
     <string name="vid_cache_songs_size_title">Song cache size</string>
     <string name="vid_cache_artwork_size_title">Artwork cache size</string>
-    <string name="vid_cache_size_applies_on_restart">Applies the next time Flow starts.</string>
+    <string name="vid_cache_size_applies_on_restart">Applies the next time Dezzy starts.</string>
     <string name="vid_cache_size_custom">Custom…</string>
     <string name="vid_cache_size_custom_field">Size</string>
     <string name="vid_cache_size_custom_range">From 50 MB to 50 GB</string>
@@ -1986,7 +1986,7 @@
     <string name="vid_cache_size_mb_value">%1$s MB</string>
     <string name="vid_cache_size_gb_value">%1$s GB</string>
     <string name="vid_buffer_cache_size_link">Cache size</string>
-    <string name="vid_buffer_cache_size_link_summary">How much video and music Flow keeps on disk</string>
+    <string name="vid_buffer_cache_size_link_summary">How much video and music Dezzy keeps on disk</string>
     <string name="vid_btn_back">Back</string>
     <string name="vid_back">Back</string>
     <string name="vid_btn_close">Close</string>
@@ -2054,7 +2054,7 @@
     <!-- Time Management Screen -->
     <string name="vid_time_management_title">Time management</string>
     <string name="vid_time_management_subtitle">Track and control your screen time</string>
-    <string name="vid_stats_disclaimer">Based on your watch history in Flow. Actual use may differ.</string>
+    <string name="vid_stats_disclaimer">Based on your watch history in Dezzy. Actual use may differ.</string>
     <string name="vid_tools_to_manage_time">Tools to manage your time</string>
     <string name="vid_remind_bedtime">Remind me when it\'s bedtime</string>
     <string name="vid_start_time">Start time</string>
@@ -2309,7 +2309,7 @@
     <string name="vid_location_downloads_label">Downloads / Flow</string>
     <string name="vid_location_movies_label">Movies / Flow</string>
     <string name="vid_location_internal_app_label">Internal App Storage</string>
-    <string name="vid_location_internal_app_desc">Private to Flow. Removed if you uninstall.</string>
+    <string name="vid_location_internal_app_desc">Private to Dezzy. Removed if you uninstall.</string>
     <string name="vid_location_custom_saf_label">Browse…</string>
     <string name="vid_backup_no_file_picker">This TV has no file picker, so backups can\'t be saved or restored here.</string>
     <string name="vid_location_custom_saf_desc">Pick any folder using the system file picker</string>
@@ -2350,7 +2350,7 @@
     <string name="vid_about_website">Website</string>
     <string name="vid_about_website_address">flow-tube.org</string>
     <string name="vid_about_reddit">Reddit</string>
-    <string name="vid_about_reddit_subtitle">r/Flow_Official</string>
+    <string name="vid_about_reddit_subtitle">r/Dezzy_Official</string>
     <string name="vid_github_subtitle">Source code &amp; Issues</string>
     <string name="vid_newpipe_extractor_title">NewPipe Extractor</string>
     <string name="vid_newpipe_extractor_credit">Where Flow\'s YouTube extraction began</string>
@@ -2416,7 +2416,7 @@
     <string name="vid_remove_selected_playlist_text">They will be removed from this playlist.</string>
     <string name="vid_remove_selected_watch_later_text">They will be removed from Watch later.</string>
     <!-- Onboarding -->
-    <string name="vid_welcome_to_flow">Welcome to Flow</string>
+    <string name="vid_welcome_to_flow">Welcome to Dezzy</string>
     <string name="vid_onboarding_subtitle">Tell us what you\'re interested in</string>
     <string name="vid_onboarding_instructions">Select at least 3 topics to personalize your experience</string>
     <string name="vid_onboarding_interests_title">What do you enjoy?</string>
@@ -2479,7 +2479,7 @@
         <item quantity="one">Pick %d more</item>
         <item quantity="other">Pick %d more</item>
     </plurals>
-    <string name="vid_onboarding_welcome_title">Make Flow yours</string>
+    <string name="vid_onboarding_welcome_title">Make Dezzy yours</string>
     <string name="vid_onboarding_welcome_subtitle">Videos and music around what you love. Setup takes a minute.</string>
     <string name="vid_onboarding_alerts_title">Never miss an upload</string>
     <string name="vid_onboarding_alerts_subtitle">Get a heads up when your channels post.</string>
@@ -2519,7 +2519,7 @@
     <string name="vid_category_science_nature">Science &amp; Nature</string>
     <string name="vid_category_news_current_events">News &amp; Current Events</string>
     <!-- Flow Personality Screen -->
-    <string name="vid_flow_control_center">Flow Control Center</string>
+    <string name="vid_flow_control_center">Dezzy Control Center</string>
     <string name="vid_action_refresh">Refresh</string>
     <string name="vid_loading_neural_matrix">Loading Neural Matrix...</string>
     <string name="vid_neural_interest_map_subtitle">Your neural interest map</string>
@@ -2534,7 +2534,7 @@
     <string name="vid_persona_initiate_title">The Initiate</string>
     <string name="vid_persona_initiate_description">Just getting started. Your profile is still forming.</string>
     <string name="vid_persona_audiophile_title">The Audiophile</string>
-    <string name="vid_persona_audiophile_description">You use Flow mostly for Music. The vibe is everything.</string>
+    <string name="vid_persona_audiophile_description">You use Dezzy mostly for Music. The vibe is everything.</string>
     <string name="vid_persona_livewire_title">The Livewire</string>
     <string name="vid_persona_livewire_description">You love the raw energy of Livestreams and premieres.</string>
     <string name="vid_persona_night_owl_title">The Night Owl</string>
@@ -2666,7 +2666,7 @@
     <string name="vid_settings_resume_from_headphones_title">Resume from headphones</string>
     <string name="vid_settings_resume_from_headphones_summary">A Play button on headphones restarts your last songs</string>
     <string name="vid_playback_background_restricted_title">Background activity is restricted</string>
-    <string name="vid_playback_background_restricted_subtitle">Your phone may stop Flow when you swipe it away. Tap to allow it.</string>
+    <string name="vid_playback_background_restricted_subtitle">Your phone may stop Dezzy when you swipe it away. Tap to allow it.</string>
     <string name="vid_settings_music_side_swipes_title">Speed and volume swipes</string>
     <string name="vid_settings_music_side_swipes_summary">Swipe the left side for speed, the right for volume</string>
     <string name="vid_settings_music_speed_swipe_title">Speed swipe</string>
@@ -2863,7 +2863,7 @@
     <string name="vid_eq_spatial_high">High</string>
     <string name="vid_eq_edit">Edit equalizer</string>
     <string name="vid_eq_system">System equalizer</string>
-    <string name="vid_eq_system_desc">Adds to Flow\'s own equalizer</string>
+    <string name="vid_eq_system_desc">Adds to Dezzy\'s own equalizer</string>
     <string name="vid_eq_graph_description">Response curve, %1$d bands. Drag a point to change it.</string>
     <string name="vid_eq_graph_hint">Tap the curve to add a band</string>
     <string name="vid_eq_name">Name</string>
@@ -3006,7 +3006,7 @@
     <string name="vid_download_menu_style_compact_desc">Editable title, dropdowns and thread count</string>
     <string name="vid_download_ask_every_time_title">Ask every time</string>
     <string name="vid_download_ask_every_time_summary">When off, Download uses your download quality</string>
-    <string name="vid_share_download_with_flow">Download with Flow</string>
+    <string name="vid_share_download_with_flow">Download with Dezzy</string>
     <string name="vid_share_download_not_a_video">Only videos can be downloaded from a shared link</string>
     <string name="vid_downloads_storage_card_title">Storage summary</string>
     <string name="vid_downloads_storage_card_summary">Show the space used and free at the top of Downloads</string>
@@ -3073,7 +3073,7 @@
     <string name="vid_subtitle_timing_step_template">%1$s s</string>
     <string name="vid_download_subtitle_file">Subtitle file</string>
     <string name="vid_download_subtitle_file_subtitle">Save captions in your subtitle language beside videos downloaded without the menu</string>
-    <string name="vid_subtitle_add_file_failed">Flow can’t read that file as subtitles</string>
+    <string name="vid_subtitle_add_file_failed">Dezzy can’t read that file as subtitles</string>
     <string name="vid_off">Off</string>
     <string name="vid_on">On</string>
     <string name="vid_player_settings">Player Settings</string>
@@ -3127,7 +3127,7 @@
     <string name="vid_check_for_updates">Check for Updates</string>
     <string name="vid_check_for_updates_subtitle">Tap to check for the latest version</string>
     <string name="vid_checking_for_updates">Checking for updates…</string>
-    <string name="vid_flow_is_up_to_date">Flow is up to date!</string>
+    <string name="vid_flow_is_up_to_date">Dezzy is up to date!</string>
     <string name="vid_update_check_failed">Couldn\'t check for updates. Check your connection.</string>
     <!-- Export / Import Flow Engine data (Settings + ImportDataScreen) -->
     <string name="vid_export_engine_data">Export Engine Profile</string>
@@ -3193,7 +3193,7 @@
     <string name="vid_linked_where_server_body">Your own server: live updates and the fastest sync. Needs its address and admin token</string>
     <string name="vid_linked_where_webdav">A WebDAV folder</string>
     <string name="vid_linked_where_webdav_body">Nextcloud or another WebDAV server. Needs the folder\'s address, user name and password</string>
-    <string name="vid_linked_webdav_body">Use an empty folder just for Flow. The login is kept only in this device\'s secure storage, and is handed to devices you link.</string>
+    <string name="vid_linked_webdav_body">Use an empty folder just for Dezzy. The login is kept only in this device\'s secure storage, and is handed to devices you link.</string>
     <string name="vid_linked_webdav_url">Folder address</string>
     <string name="vid_linked_webdav_url_hint">https://cloud.example.org/remote.php/dav/files/you/flow-sync/</string>
     <string name="vid_linked_webdav_user">User name</string>
@@ -3266,7 +3266,7 @@
     <string name="vid_linked_recovery_notice_not_mine">It wasn\'t me</string>
     <string name="vid_linked_recovery_due_title">Make new recovery words</string>
     <string name="vid_linked_recovery_due_body">The device that set your recovery key has left the group. Until you make new words on one of your devices, this one receives changes but doesn\'t send any.</string>
-    <string name="vid_linked_error_restore_unfinished">The restore isn\'t finished yet. Flow will finish it on the next sync.</string>
+    <string name="vid_linked_error_restore_unfinished">The restore isn\'t finished yet. Dezzy will finish it on the next sync.</string>
     <string name="vid_linked_error_recovery_due">Make new recovery words first. The device that set them has left the group.</string>
     <string name="vid_linked_leave_stops_others">This device set your current recovery words, so your other devices will stop sending changes until you make new words on one of them.</string>
     <string name="vid_linked_remove_also">%1$s added these devices. Tick any you don\'t recognise to remove them too.</string>
@@ -3324,7 +3324,7 @@
     <string name="vid_linked_replace_words">Replace recovery words</string>
     <string name="vid_linked_replace_words_hint">Get new words if the old ones were lost or someone else saw them</string>
     <string name="vid_linked_replace_words_title">Replace your recovery words?</string>
-    <string name="vid_linked_replace_words_body">Flow makes new recovery words and new encryption keys for your devices. The old words stop working: they can\'t restore this group or read anything synced from now on. Write the new words down when they appear.</string>
+    <string name="vid_linked_replace_words_body">Dezzy makes new recovery words and new encryption keys for your devices. The old words stop working: they can\'t restore this group or read anything synced from now on. Write the new words down when they appear.</string>
     <string name="vid_linked_replace">Replace</string>
     <string name="vid_linked_words_title">Write down your recovery words</string>
     <string name="vid_linked_words_body">They are the only way back in if you lose every device. They are shown once; keep them somewhere safe and offline.</string>
@@ -3401,7 +3401,7 @@
     <string name="vid_linked_profile_add_body">A new profile on this device syncs with it.</string>
     <string name="vid_linked_profile_add">Add</string>
     <string name="vid_linked_profile_limit">This device already has %1$d profiles.</string>
-    <string name="vid_linked_profile_switch_body">Only the profile in use can start syncing, so Flow restarts in it first. Then turn on syncing there.</string>
+    <string name="vid_linked_profile_switch_body">Only the profile in use can start syncing, so Dezzy restarts in it first. Then turn on syncing there.</string>
     <string name="vid_linked_profile_switch">Switch to sync</string>
     <string name="vid_sync_default_only_title">Switch to %1$s to sync</string>
     <string name="vid_sync_devices_summary">Keep library, history &amp; profile in sync across your devices, end-to-end encrypted</string>
@@ -3472,12 +3472,12 @@
     <string name="vid_sync_error_peer_also_receive">The other device is also set to Receive. Set it to Send, then try again.</string>
     <string name="vid_sync_error_qr_expired">This code has expired. Ask the other device to create a fresh one. If codes keep expiring right away, check that the date and time are correct on both devices.</string>
     <string name="vid_sync_error_qr_wrong_version">Incompatible app version on the other device.</string>
-    <string name="vid_sync_error_qr_not_flow">That doesn\'t look like valid Flow connection data.</string>
+    <string name="vid_sync_error_qr_not_flow">That doesn\'t look like valid Dezzy connection data.</string>
     <string name="vid_sync_error_qr_bad_address">The connection data is missing a valid network address.</string>
-    <string name="vid_sync_error_qr_not_local">This code points outside your local network, so Flow won\'t connect to it. Only use codes shown by your own devices.</string>
+    <string name="vid_sync_error_qr_not_local">This code points outside your local network, so Dezzy won\'t connect to it. Only use codes shown by your own devices.</string>
     <string name="vid_sync_error_no_peer">No device connected before the code expired. Check that both devices are on the same Wi-Fi, then try again.</string>
     <string name="vid_sync_error_unreachable">Couldn\'t reach the other device. Check that both devices are on the same Wi-Fi and that a VPN or firewall isn\'t blocking the connection.</string>
-    <string name="vid_sync_error_timeout">The other device stopped responding. Keep Flow open on both devices and try again.</string>
+    <string name="vid_sync_error_timeout">The other device stopped responding. Keep Dezzy open on both devices and try again.</string>
     <string name="vid_sync_error_peer_closed">The other device closed the connection. Check it for a message, then try again.</string>
     <string name="vid_sync_error_corrupted">The data was damaged on the way. Try again.</string>
     <string name="vid_sync_error_apply_failed">The data arrived but couldn\'t be saved. Nothing on this device was changed.</string>
@@ -3485,7 +3485,7 @@
     <string name="vid_sync_error_code_not_confirmed">The verification codes weren\'t confirmed, so nothing was transferred.</string>
     <string name="vid_sync_error_code_rejected">The other device didn\'t confirm the verification code, so nothing was transferred.</string>
     <string name="vid_sync_error_declined">The merge was declined. Nothing was transferred.</string>
-    <string name="vid_sync_error_protocol">The two devices couldn\'t agree on the sync steps. Update Flow on both devices and try again.</string>
+    <string name="vid_sync_error_protocol">The two devices couldn\'t agree on the sync steps. Update Dezzy on both devices and try again.</string>
     <string name="vid_sync_error_peer">The other device reported a problem: %1$s</string>
     <string name="vid_sync_step_title_send">Send</string>
     <string name="vid_sync_step_title_receive">Receive</string>
@@ -3509,8 +3509,8 @@
     <string name="vid_sync_collection_likes_body">Liked and disliked videos and music.</string>
     <string name="vid_sync_collection_subscriptions_body">The channels you follow.</string>
     <string name="vid_sync_collection_settings_body">Playback, appearance and download preferences.</string>
-    <string name="vid_sync_collection_recommendation_profile_body">What Flow has learned about what you watch.</string>
-    <string name="vid_sync_collection_music_profile_body">What Flow has learned about what you listen to.</string>
+    <string name="vid_sync_collection_recommendation_profile_body">What Dezzy has learned about what you watch.</string>
+    <string name="vid_sync_collection_music_profile_body">What Dezzy has learned about what you listen to.</string>
     <string name="vid_sync_waiting_for_peer">Waiting for the other device to connect…</string>
     <string name="vid_sync_cancel_session">Cancel sync</string>
     <string name="vid_sync_expires_label">QR code expires</string>
@@ -3598,7 +3598,7 @@
     <string name="vid_error_not_available">Video not available</string>
     <string name="vid_error_not_available_hint">This video may have been deleted, made private, or removed by YouTube.</string>
     <string name="vid_error_not_supported">Content type not supported</string>
-    <string name="vid_error_not_supported_hint">This format or content type cannot be played in Flow.</string>
+    <string name="vid_error_not_supported_hint">This format or content type cannot be played in Dezzy.</string>
     <string name="vid_error_no_internet">No internet connection</string>
     <string name="vid_error_no_internet_hint">Check your Wi-Fi or mobile data and try again.</string>
     <string name="vid_error_timeout">Connection timed out</string>
@@ -3616,7 +3616,7 @@
     <string name="vid_error_playback_failed">Playback failed</string>
     <string name="vid_error_playback_failed_hint">An unexpected player error occurred. Please try again.</string>
     <string name="vid_error_extraction_failed">Failed to parse video data</string>
-    <string name="vid_error_extraction_failed_hint">YouTube may have updated its format. Flow will be updated soon — please try again later.</string>
+    <string name="vid_error_extraction_failed_hint">YouTube may have updated its format. Dezzy will be updated soon — please try again later.</string>
     <string name="vid_error_generic">Failed to load video</string>
     <string name="vid_error_generic_hint">An unknown error occurred. Please try again.</string>
     <string name="vid_music_playback_warning_forbidden">Music stream access was denied. YouTube may be limiting this IP; try reloading or switching network/VPN.</string>
@@ -3680,7 +3680,7 @@
     <string name="vid_settings_item_diagnostics">Diagnostics</string>
     <string name="vid_settings_item_diagnostics_subtitle">View error logs and crash reports</string>
     <string name="vid_diagnostics_title">Diagnostics</string>
-    <string name="vid_diagnostics_report_subject">Flow Diagnostics Report</string>
+    <string name="vid_diagnostics_report_subject">Dezzy Diagnostics Report</string>
     <string name="vid_diagnostics_tab_session">Session Logs</string>
     <string name="vid_diagnostics_tab_crashes">Crash Reports</string>
     <string name="vid_diagnostics_copy">Copy report</string>
@@ -3690,7 +3690,7 @@
     <string name="vid_diagnostics_clear_confirm_body">All saved crash reports will be deleted. This cannot be undone.</string>
     <string name="vid_diagnostics_reset_session">Reset YouTube session</string>
     <string name="vid_diagnostics_reset_session_confirm_title">Reset YouTube session?</string>
-    <string name="vid_diagnostics_reset_session_confirm_body">Flow will build a new playback identity. Try this if videos stop after a minute or won\'t play.\n\nPlayback may be rough for a minute or two. Your saved data is not affected.</string>
+    <string name="vid_diagnostics_reset_session_confirm_body">Dezzy will build a new playback identity. Try this if videos stop after a minute or won\'t play.\n\nPlayback may be rough for a minute or two. Your saved data is not affected.</string>
     <string name="vid_diagnostics_reset_session_done">YouTube session reset. Reopen the video to try again.</string>
     <string name="vid_diagnostics_profiles_section">Profiles (debug)</string>
     <string name="vid_diagnostics_profiles_footer">Debug builds only. Switching restarts the app.</string>
@@ -3759,7 +3759,7 @@
     <string name="vid_profiles_copy_subscriptions">Subscriptions</string>
     <string name="vid_profiles_copy_subscriptions_summary">Channels and channel groups</string>
     <string name="vid_profiles_copy_recommendations">Recommendations</string>
-    <string name="vid_profiles_copy_recommendations_summary">What Flow has learned about your taste</string>
+    <string name="vid_profiles_copy_recommendations_summary">What Dezzy has learned about your taste</string>
     <string name="vid_profiles_create_and_switch">Create and switch</string>
     <string name="vid_profiles_create">Create profile</string>
     <string name="vid_profiles_save">Save</string>
@@ -3943,7 +3943,7 @@
     <string name="vid_export_watch_history_title">Watch history</string>
     <string name="vid_export_watch_history_desc">Export as YouTube-history JSON (imports into LibreTube and Flow)</string>
     <string name="vid_export_playlists_title">Playlists</string>
-    <string name="vid_export_playlists_desc">Your playlists, Watch later, likes and Saved Shorts in one file Flow can import</string>
+    <string name="vid_export_playlists_desc">Your playlists, Watch later, likes and Saved Shorts in one file Dezzy can import</string>
     <string name="vid_history_export_failed">Failed to export watch history</string>
     <string name="vid_history_delete_shorts">Delete Shorts from history</string>
     <string name="vid_history_delete_shorts_title">Delete Shorts?</string>
@@ -3957,7 +3957,7 @@
     <string name="vid_no_match_found">No match found</string>
     <string name="vid_recognition_error">Recognition failed</string>
     <string name="vid_try_again">Try again</string>
-    <string name="vid_search_in_flow">Search in Flow</string>
+    <string name="vid_search_in_flow">Search in Dezzy</string>
     <string name="vid_recognition_search_history">Search recognized songs</string>
     <string name="vid_recognition_history_empty">Recognized songs will appear here</string>
     <string name="vid_recognition_clear_history">Clear history?</string>
@@ -3990,15 +3990,15 @@
     <string name="vid_discord_presence_account">Discord account</string>
     <string name="vid_discord_presence_privacy_section">Privacy and account risk</string>
     <string name="vid_discord_presence_privacy_title">Privacy</string>
-    <string name="vid_discord_presence_privacy_body">Flow shares the title, creator, artwork and progress of what you play. Off by default. Your Discord token is encrypted and never logged.</string>
+    <string name="vid_discord_presence_privacy_body">Dezzy shares the title, creator, artwork and progress of what you play. Off by default. Your Discord token is encrypted and never logged.</string>
     <string name="vid_discord_presence_gateway_warning">This signs in with your Discord token instead of an official login. It breaks Discord\'s Terms of Service and can get your account limited or banned.</string>
     <string name="vid_discord_presence_risk_dialog_title">Accept Discord account risk?</string>
-    <string name="vid_discord_presence_risk_dialog_body">Connecting gives Flow your Discord token. It stays encrypted on this device and is only sent to Discord. This method breaks Discord\'s Terms of Service, so your account could be limited or banned.</string>
+    <string name="vid_discord_presence_risk_dialog_body">Connecting gives Dezzy your Discord token. It stays encrypted on this device and is only sent to Discord. This method breaks Discord\'s Terms of Service, so your account could be limited or banned.</string>
     <string name="vid_discord_presence_risk_accept">I understand, connect</string>
     <string name="vid_discord_error_not_initialized">Discord Rich Presence has not initialized.</string>
     <string name="vid_discord_error_enable_before_connect">Enable Discord Rich Presence before connecting an account.</string>
     <string name="vid_discord_error_unavailable">Discord Rich Presence is unavailable in this build.</string>
-    <string name="vid_discord_error_open_flow">Open Flow before connecting Discord.</string>
+    <string name="vid_discord_error_open_flow">Open Dezzy before connecting Discord.</string>
     <string name="vid_discord_error_connection_in_progress">A Discord connection is already in progress.</string>
     <string name="vid_discord_error_login_timeout">Discord sign-in timed out.</string>
     <string name="vid_discord_error_login_cancelled">Discord connection was cancelled.</string>
@@ -4012,7 +4012,7 @@
     <string name="vid_discord_error_heartbeat_unacknowledged">Discord Gateway heartbeat was not acknowledged.</string>
     <string name="vid_discord_error_heartbeat_failed">Discord Gateway heartbeat failed.</string>
     <string name="vid_discord_account_fallback">Discord user</string>
-    <string name="vid_discord_presence_playing_fallback">Playing in Flow</string>
+    <string name="vid_discord_presence_playing_fallback">Playing in Dezzy</string>
     <string name="vid_discord_presence_by_creator">by %1$s</string>
     <!-- Android TV -->
     <string name="vid_settings_item_interface_mode">Interface mode</string>
@@ -4026,7 +4026,7 @@
     <string name="vid_interface_mode_tv_summary">Always use the remote-friendly television interface</string>
     <string name="vid_tv_player_queue">Queue</string>
     <string name="vid_tv_remote_guide_title">Remote &amp; keypad guide</string>
-    <string name="vid_tv_remote_guide_subtitle">A quick reference for navigating Flow from the couch</string>
+    <string name="vid_tv_remote_guide_subtitle">A quick reference for navigating Dezzy from the couch</string>
     <string name="vid_tv_guide_navigation_title">Navigation</string>
     <string name="vid_tv_guide_search_title">Search &amp; browse</string>
     <string name="vid_tv_guide_playback_title">Playback</string>
@@ -4062,9 +4062,9 @@
     <string name="vid_tv_rail_playing_on_description">Playing on %1$s: %2$s</string>
     <!-- Home-screen widgets -->
     <string name="vid_widget_now_playing_label">Now Playing</string>
-    <string name="vid_widget_now_playing_description">Control the music that\'s playing in Flow</string>
+    <string name="vid_widget_now_playing_description">Control the music that\'s playing in Dezzy</string>
     <string name="vid_widget_quick_actions_label">Quick actions</string>
-    <string name="vid_widget_quick_actions_description">Search Flow and jump to downloads, history, or recognition</string>
+    <string name="vid_widget_quick_actions_description">Search Dezzy and jump to downloads, history, or recognition</string>
     <string name="vid_widget_recognize_label">Recognize music</string>
     <string name="vid_widget_recognize_description">Identify the song playing around you with one tap</string>
     <string name="vid_widget_turntable_label">Turntable</string>
@@ -4126,7 +4126,7 @@
     <string name="vid_widget_week_title">Last 7 days</string>
     <string name="vid_widget_week_top_artist">Top artist this month</string>
     <string name="vid_settings_widgets_title">Widgets</string>
-    <string name="vid_settings_widgets_summary">Put Flow on your home screen</string>
+    <string name="vid_settings_widgets_summary">Put Dezzy on your home screen</string>
     <string name="vid_settings_widgets_add_header">Add to home screen</string>
     <string name="vid_settings_widgets_footer">Tap one to place it, or long-press your home screen.</string>
     <string name="vid_settings_widgets_unsupported">Your launcher can\'t add widgets for apps. Long-press your home screen to add one.</string>
@@ -4143,7 +4143,7 @@
     <string name="vid_ui_navigate">Navigate</string>
     <string name="vid_ui_options">Options</string>
     <string name="vid_ui_selected">Selected</string>
-    <string name="vid_ui_flow_logo">Flow logo</string>
+    <string name="vid_ui_flow_logo">Dezzy logo</string>
     <string name="vid_ui_list_view">List view</string>
     <string name="vid_ui_grid_view">Grid view</string>
     <string name="vid_ui_back">Back</string>
@@ -4166,7 +4166,7 @@
     <string name="vid_ui_no_crash_logs">No crash logs</string>
     <string name="vid_ui_copy_log">Copy Log</string>
     <string name="vid_ui_clear_and_continue">Clear &amp; Continue</string>
-    <string name="vid_crash_title">Flow closed unexpectedly</string>
+    <string name="vid_crash_title">Dezzy closed unexpectedly</string>
     <string name="vid_crash_subtitle">This report stays on your device until you share it.</string>
     <string name="vid_crash_summary_error">Error</string>
     <string name="vid_crash_summary_message">Message</string>
@@ -4179,7 +4179,7 @@
     <string name="vid_crash_report">Report</string>
     <string name="vid_crash_continue">Continue</string>
     <string name="vid_crash_report_copied">Full report copied. Paste it into the Logs field.</string>
-    <string name="vid_ui_crashed_last_session">Flow crashed last session</string>
+    <string name="vid_ui_crashed_last_session">Dezzy crashed last session</string>
     <string name="vid_ui_copy_log_description">Copy the log below and paste it into a GitHub issue so it can be fixed.</string>
     <string name="vid_ui_search_settings">Search settings…</string>
     <string name="vid_ui_custom_interest_title">Add Custom Interest</string>
@@ -4187,7 +4187,7 @@
     <string name="vid_ui_custom_interest_hint">Custom interest (e.g. Jazz, Astrophysics)</string>
     <string name="vid_ui_add_interest">Add interest</string>
     <string name="vid_ui_version">Version %1$s</string>
-    <string name="vid_update_download_prompt">A new version of Flow is available (%1$s). Download the latest APK?</string>
+    <string name="vid_update_download_prompt">A new version of Dezzy is available (%1$s). Download the latest APK?</string>
     <string name="vid_ui_instrumental">I N S T R U M E N T A L</string>
     <string name="vid_ui_playlist_empty">Playlist is empty</string>
     <plurals name="vid_ui_downloading_videos">
@@ -4257,7 +4257,7 @@
     <string name="vid_notification_downloading">Downloading: %1$s</string>
     <string name="vid_notification_download_complete">Download complete</string>
     <string name="vid_notification_download_failed">Download failed</string>
-    <string name="vid_notification_channel_downloads_name">Flow Downloads</string>
+    <string name="vid_notification_channel_downloads_name">Dezzy Downloads</string>
     <!-- Download notification subtitle while paused; %1$s is the reason or a hint -->
     <string name="vid_notification_download_paused">Paused — %1$s</string>
     <string name="vid_notification_download_paused_hint">tap to resume</string>
@@ -4283,10 +4283,10 @@
     </plurals>
     <string name="vid_notification_update_available">Update Available: %1$s</string>
     <string name="vid_notification_tap_to_update">Tap to update to the latest version.</string>
-    <string name="vid_update_downloading_notification">Downloading Flow %1$s</string>
-    <string name="vid_update_ready_notification">Flow %1$s is ready</string>
+    <string name="vid_update_downloading_notification">Downloading Dezzy %1$s</string>
+    <string name="vid_update_ready_notification">Dezzy %1$s is ready</string>
     <string name="vid_update_ready_notification_text">Verified. Tap to install.</string>
-    <string name="vid_update_title">Flow %1$s is here</string>
+    <string name="vid_update_title">Dezzy %1$s is here</string>
     <string name="vid_update_version_change">%1$s → %2$s</string>
     <string name="vid_update_not_now">Not now</string>
     <string name="vid_update_skip_version">Skip this version</string>
@@ -4302,11 +4302,11 @@
     <string name="vid_update_action_allow">Allow installs</string>
     <string name="vid_update_action_install">Install update</string>
     <string name="vid_update_action_installing">Installing</string>
-    <string name="vid_update_permission_notice">Allow Flow to install updates. Android asks for this once.</string>
+    <string name="vid_update_permission_notice">Allow Dezzy to install updates. Android asks for this once.</string>
     <string name="vid_update_failed_network">The download stopped. Check your connection and try again.</string>
     <string name="vid_update_failed_storage">There is not enough space for the update.</string>
     <string name="vid_update_failed_checksum">The file did not match the release, so it was deleted. Try again.</string>
-    <string name="vid_update_failed_package">The file was not a Flow update, so it was deleted.</string>
+    <string name="vid_update_failed_package">The file was not a Dezzy update, so it was deleted.</string>
     <string name="vid_update_failed_install">Android could not install the update. Try again.</string>
     <string name="vid_notification_watch_later_reminder">Watch Later Reminder</string>
     <string name="vid_notification_video_live">Video is live</string>
@@ -4328,7 +4328,7 @@
     <string name="vid_notification_channel_reminders">Reminders</string>
     <string name="vid_notification_channel_updates">App Updates</string>
     <string name="vid_notification_channel_new_version">New versions</string>
-    <string name="vid_notification_channel_new_version_description">Tells you when a new version of Flow is out</string>
+    <string name="vid_notification_channel_new_version_description">Tells you when a new version of Dezzy is out</string>
     <string name="vid_notification_channel_imports">Data Import</string>
     <!-- Localization follow-up: errors and import screens (#738) -->
     <string name="vid_error_no_internet_found">No internet connection found</string>
@@ -4384,7 +4384,7 @@
         <item quantity="other">%1$d files hidden</item>
     </plurals>
     <string name="vid_local_manage">Manage</string>
-    <string name="vid_local_partial_access_title">Flow can see only the videos you picked</string>
+    <string name="vid_local_partial_access_title">Dezzy can see only the videos you picked</string>
     <string name="vid_local_partial_access_body">Allow access to all videos to see the rest.</string>
     <string name="vid_local_open_settings">Open settings</string>
     <string name="vid_local_permission_denied_body">Allow access to videos and music in the app settings to see them here.</string>
@@ -4445,7 +4445,7 @@
     <string name="vid_downloads_sort_largest">Largest</string>
     <string name="vid_downloads_sort_title">Title</string>
     <string name="vid_downloads_sort_channel">Channel</string>
-    <string name="vid_downloads_storage_used">%1$s in Flow</string>
+    <string name="vid_downloads_storage_used">%1$s in Dezzy</string>
     <string name="vid_downloads_storage_free">%1$s free</string>
     <string name="vid_downloads_storage_videos">Videos %1$s</string>
     <string name="vid_downloads_storage_music">Music %1$s</string>
@@ -4504,9 +4504,9 @@
     <string name="vid_download_failed_audio_length">Failed to get audio content length</string>
     <string name="vid_download_workers_failed">One or more workers failed</string>
     <string name="vid_download_block_failed">Block %1$s failed: %2$s</string>
-    <string name="vid_import_migrate_description">Migrate your subscriptions and history from other platforms to Flow seamlessly.</string>
+    <string name="vid_import_migrate_description">Migrate your subscriptions and history from other platforms to Dezzy seamlessly.</string>
     <string name="vid_import_backup_restore">Backup &amp; Restore</string>
-    <string name="vid_import_manage_backups">Manage your Flow backups</string>
+    <string name="vid_import_manage_backups">Manage your Dezzy backups</string>
     <string name="vid_import_external_services">External Services</string>
     <string name="vid_import_other_youtube_clients">Import from other YouTube clients</string>
     <string name="vid_imported_successfully">%1$s imported successfully</string>
@@ -4599,7 +4599,7 @@
     <string name="vid_settings_about_summary">Version, licence and links</string>
     <string name="vid_settings_theme_summary">Palette and light or dark style</string>
     <string name="vid_settings_font_title">Font</string>
-    <string name="vid_settings_font_summary">The typeface used across Flow</string>
+    <string name="vid_settings_font_summary">The typeface used across Dezzy</string>
     <string name="vid_settings_keywords_font">typeface, text, letters, ttf, otf</string>
     <string name="vid_font_system_default">System default</string>
     <string name="vid_font_condensed">Condensed</string>
@@ -4709,7 +4709,7 @@
     <string name="vid_translation_server_title">Translation server</string>
     <string name="vid_settings_translation_server_summary">Not set</string>
     <string name="vid_translation_server_value">%1$s · %2$s</string>
-    <string name="vid_translation_server_dialog_body">Flow sends the text you translate to this server. Flow has no server of its own.</string>
+    <string name="vid_translation_server_dialog_body">Dezzy sends the text you translate to this server. Dezzy has no server of its own.</string>
     <string name="vid_translation_server_libretranslate">LibreTranslate</string>
     <string name="vid_translation_server_lingva">Lingva</string>
     <string name="vid_translation_server_url_hint">Server address</string>
@@ -4777,7 +4777,7 @@
     <string name="vid_crossfade_chart_outgoing">Current song</string>
     <string name="vid_crossfade_chart_incoming">Next song</string>
     <string name="vid_crossfade_pause">Pause crossfade</string>
-    <string name="vid_crossfade_pause_desc">Until Flow restarts</string>
+    <string name="vid_crossfade_pause_desc">Until Dezzy restarts</string>
     <string name="vid_crossfade_resume">Resume crossfade</string>
     <string name="vid_settings_quality_tab_video">Video</string>
     <string name="vid_settings_quality_tab_shorts">Shorts</string>
@@ -4900,12 +4900,12 @@
     <string name="vid_settings_keywords_stream_client">stream client, player client, visionos, web, tv, android vr, buffering, playback</string>
     <string name="vid_settings_section_stream_client">Video streams</string>
     <string name="vid_settings_stream_client">Stream client</string>
-    <string name="vid_settings_stream_client_footer">If this client fails, Flow tries the others in its usual order</string>
-    <string name="vid_settings_stream_client_dialog_body">Flow asks this client for videos first. Shorts, music and downloads skip the web clients, which they cannot play.</string>
+    <string name="vid_settings_stream_client_footer">If this client fails, Dezzy tries the others in its usual order</string>
+    <string name="vid_settings_stream_client_dialog_body">Dezzy asks this client for videos first. Shorts, music and downloads skip the web clients, which they cannot play.</string>
     <string name="vid_stream_client_automatic">Automatic</string>
-    <string name="vid_stream_client_automatic_desc">Flow\'s own order, best for most people</string>
+    <string name="vid_stream_client_automatic_desc">Dezzy\'s own order, best for most people</string>
     <string name="vid_stream_client_visionos">visionOS</string>
-    <string name="vid_stream_client_visionos_desc">The client Flow already asks first</string>
+    <string name="vid_stream_client_visionos_desc">The client Dezzy already asks first</string>
     <string name="vid_stream_client_visionos_experimental">visionOS Experimental</string>
     <string name="vid_stream_client_visionos_experimental_desc">A newer visionOS build</string>
     <string name="vid_stream_client_mobile_web">Mobile web</string>
@@ -4917,7 +4917,7 @@
     <string name="vid_stream_client_tv_simply">TV Simply</string>
     <string name="vid_stream_client_tv_simply_desc">A games console TV client</string>
     <string name="vid_stream_client_android_vr">Android VR</string>
-    <string name="vid_stream_client_android_vr_desc">Often stops a minute in, then Flow switches client</string>
+    <string name="vid_stream_client_android_vr_desc">Often stops a minute in, then Dezzy switches client</string>
     <string name="vid_settings_show_password">Show password</string>
     <string name="vid_settings_hide_password">Hide password</string>
     <string name="vid_settings_proxy_unsaved">You have unsaved changes</string>
@@ -5087,17 +5087,17 @@
     <string name="vid_taste_export_music">Export music profile</string>
     <string name="vid_taste_import_music">Import music profile</string>
     <string name="vid_taste_reset_music">Reset music profile</string>
-    <string name="vid_taste_reset_video_body">Flow forgets what it learned from your videos and searches. History, likes, playlists and hidden items stay, and Home still uses them.</string>
+    <string name="vid_taste_reset_video_body">Dezzy forgets what it learned from your videos and searches. History, likes, playlists and hidden items stay, and Home still uses them.</string>
     <string name="vid_taste_reset_music_title">Reset music profile?</string>
-    <string name="vid_taste_reset_music_body">This clears what Flow learned from your music and starts again from zero. Your recap stays.</string>
+    <string name="vid_taste_reset_music_body">This clears what Dezzy learned from your music and starts again from zero. Your recap stays.</string>
     <string name="vid_taste_trait_now">Now %1$s</string>
     <string name="vid_taste_reset_done">Profile reset</string>
     <string name="vid_diagnostics_engine_header">Engine details</string>
     <string name="vid_diagnostics_engine_queries_none">None yet</string>
     <string name="vid_taste_starter_searches">Starter searches</string>
-    <string name="vid_taste_starter_searches_detail">%1$s. Used until Flow learns what you watch.</string>
+    <string name="vid_taste_starter_searches_detail">%1$s. Used until Dezzy learns what you watch.</string>
     <!-- Flow Recap -->
-    <string name="vid_recap_title">Flow Recap</string>
+    <string name="vid_recap_title">Dezzy Recap</string>
     <string name="vid_recap_summary">What you watched and listened to, month by month</string>
     <string name="vid_recap_keywords">wrapped, stats, statistics, recap, year in review, watch time, listening time, most watched, top artists</string>
     <string name="vid_recap_period_month">Month</string>
@@ -5106,7 +5106,7 @@
     <string name="vid_recap_source_all">Everything</string>
     <string name="vid_recap_source_video">Videos</string>
     <string name="vid_recap_source_music">Music</string>
-    <string name="vid_recap_total_time">Time in Flow</string>
+    <string name="vid_recap_total_time">Time in Dezzy</string>
     <string name="vid_recap_delta_up">%1$s more than the time before</string>
     <string name="vid_recap_delta_down">%1$s less than the time before</string>
     <string name="vid_recap_delta_same">About the same as the time before</string>
@@ -5184,7 +5184,7 @@
         <item quantity="other">%d videos</item>
     </plurals>
     <string name="vid_recap_empty_title">Your recap starts now</string>
-    <string name="vid_recap_empty_body">Flow keeps these stats on this device only. Watch and listen for a while and they fill in.</string>
+    <string name="vid_recap_empty_body">Dezzy keeps these stats on this device only. Watch and listen for a while and they fill in.</string>
     <string name="vid_recap_period_empty">Nothing recorded for this period</string>
     <string name="vid_recap_insights_title">What stood out</string>
     <string name="vid_recap_insight_night_owl">Night owl</string>
@@ -5206,7 +5206,7 @@
     <string name="vid_recap_ready_body">See what you watched and listened to, and share it if you like</string>
     <string name="vid_recap_ready_open">Open</string>
     <string name="vid_recap_ready_dismiss">Not now</string>
-    <string name="vid_recap_story_intro">Your %1$s in Flow</string>
+    <string name="vid_recap_story_intro">Your %1$s in Dezzy</string>
     <plurals name="vid_recap_story_intro_body">
         <item quantity="one">Spread over %d day</item>
         <item quantity="other">Spread over %d days</item>
@@ -5229,12 +5229,12 @@
     <string name="vid_recap_story_summary">Your %1$s, in one card</string>
     <string name="vid_recap_story_share">Share</string>
     <string name="vid_recap_story_share_title">Share your recap</string>
-    <string name="vid_recap_story_share_text">My %1$s in Flow: %2$s</string>
+    <string name="vid_recap_story_share_text">My %1$s in Dezzy: %2$s</string>
     <string name="vid_recap_story_close">Close</string>
     <string name="vid_recap_story_next">Next</string>
     <string name="vid_recap_story_previous">Previous</string>
     <string name="vid_recap_story_page">Page %1$d of %2$d</string>
-    <string name="vid_recap_story_made_with">Made with Flow</string>
+    <string name="vid_recap_story_made_with">Made with Dezzy</string>
     <string name="vid_recap_story_pause">Pause</string>
     <string name="vid_recap_story_play">Play</string>
     <string name="vid_recap_summary_top_channel">Top channel</string>
@@ -5259,8 +5259,8 @@
         <item quantity="other">Imported %d playlists</item>
     </plurals>
     <string name="vid_playlist_share_failed">Couldn\'t share the playlist</string>
-    <string name="vid_playlist_import_not_a_playlist">This file isn\'t a Flow playlist</string>
-    <string name="vid_playlist_import_too_new">This playlist needs a newer version of Flow</string>
+    <string name="vid_playlist_import_not_a_playlist">This file isn\'t a Dezzy playlist</string>
+    <string name="vid_playlist_import_too_new">This playlist needs a newer version of Dezzy</string>
     <string name="vid_playlist_import_empty">This playlist has no videos to import</string>
     <string name="vid_playlist_import_unreadable">Couldn\'t read this file</string>
     <plurals name="vid_playlist_imported">
@@ -5490,7 +5490,7 @@
     <string name="vid_scrobbling_import">Import your top artists</string>
     <string name="vid_scrobbling_import_summary">Adds your most played artists to your favourites</string>
     <string name="vid_scrobbling_import_offer_title">Shape your music with %1$s?</string>
-    <string name="vid_scrobbling_import_offer_body">Flow adds your 20 most played artists of the past year to your favourite artists. You can remove any of them later.</string>
+    <string name="vid_scrobbling_import_offer_body">Dezzy adds your 20 most played artists of the past year to your favourite artists. You can remove any of them later.</string>
     <string name="vid_scrobbling_import_action">Import</string>
     <string name="vid_scrobbling_import_later">Not now</string>
     <plurals name="vid_scrobbling_import_done">
@@ -5525,11 +5525,11 @@
     <string name="vid_settings_security_summary">App lock</string>
     <string name="vid_settings_keywords_security">app lock, privacy, password, PIN, pattern, fingerprint, face, biometric, recent apps</string>
     <string name="vid_app_lock_title">App lock</string>
-    <string name="vid_app_lock_summary">Ask for your phone\'s unlock to open Flow</string>
+    <string name="vid_app_lock_summary">Ask for your phone\'s unlock to open Dezzy</string>
     <string name="vid_app_lock_needs_screen_lock">Set a screen lock on your phone first</string>
-    <string name="vid_app_lock_footer">Music, the media controls and picture-in-picture keep working while Flow is locked.</string>
+    <string name="vid_app_lock_footer">Music, the media controls and picture-in-picture keep working while Dezzy is locked.</string>
     <string name="vid_app_lock_after_title">Lock after</string>
-    <string name="vid_app_lock_after_description">How long Flow can be off the screen before it asks again</string>
+    <string name="vid_app_lock_after_description">How long Dezzy can be off the screen before it asks again</string>
     <string name="vid_app_lock_after_immediately">Immediately</string>
     <plurals name="vid_app_lock_after_minutes">
         <item quantity="one">After %1$d minute</item>
@@ -5538,8 +5538,8 @@
     <string name="vid_app_lock_hide_in_recents_title">Hide in recent apps</string>
     <string name="vid_app_lock_hide_in_recents_summary">Shows a blank preview in recent apps</string>
     <string name="vid_app_lock_hide_in_recents_summary_secure">Shows a blank preview in recent apps and blocks screenshots</string>
-    <string name="vid_app_lock_prompt_title">Unlock Flow</string>
-    <string name="vid_app_lock_screen_title">Flow is locked</string>
+    <string name="vid_app_lock_prompt_title">Unlock Dezzy</string>
+    <string name="vid_app_lock_screen_title">Dezzy is locked</string>
     <string name="vid_app_lock_screen_body">Use your fingerprint, face or screen lock to open it</string>
     <string name="vid_app_lock_unlock">Unlock</string>
     <string name="vid_ai_list_title">AI content</string>
@@ -5661,4 +5661,12 @@
         <item quantity="one">%1$d already downloaded, skipped</item>
         <item quantity="other">%1$d already downloaded, skipped</item>
     </plurals>
+    <string name="vid_error_sign_in_required_video">YouTube requires sign-in for this video</string>
+    <string name="vid_error_sign_in_required_video_hint">Sign in with your YouTube account to verify age, channel membership, or access.</string>
+    <string name="vid_error_session_expired">Your YouTube session expired</string>
+    <string name="vid_error_session_expired_hint">Sign in again to keep playing videos that require your account.</string>
+    <string name="vid_error_account_rejected_note">Tried with your signed-in YouTube account and YouTube still refused it. You can open it directly in YouTube.</string>
+    <string name="vid_error_sign_in_button">Sign in to YouTube</string>
+    <string name="vid_settings_use_youtube_account_title">Use my YouTube account</string>
+    <string name="vid_settings_use_youtube_account_summary">Only when a video asks for sign-in, age verification, members, or private access. Doesn\'t change Watch History or fix every paid or restricted video.</string>
 </resources>

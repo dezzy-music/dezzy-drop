@@ -322,7 +322,7 @@
     <string name="scrobble_page_subtitle">스크로블링</string>
     <string name="scrobble_account">계정</string>
     <string name="scrobble_sign_in_title">%1$s에 로그인</string>
-    <string name="scrobble_not_set_up">이 Mochy 빌드에 설정되어 있지 않음</string>
+    <string name="scrobble_not_set_up">이 Dezzy 빌드에 설정되어 있지 않음</string>
     <string name="scrobble_to">%1$s에 스크로블 전송</string>
     <string name="scrobble_signed_in_as">%1$s 계정으로 로그인됨</string>
     <string name="scrobble_paused_signed_in_as">일시중지됨 · %1$s 계정으로 로그인됨</string>
@@ -1084,7 +1084,7 @@
     <string name="recent_search_playlist">재생목록 · %1$s</string>
     <string name="recent_search_artist">아티스트</string>
     <string name="recent_search_remove">최근 검색에서 삭제</string>
-    <string name="floating_lyrics_open">Mochy 열기</string>
+    <string name="floating_lyrics_open">Dezzy 열기</string>
     <string name="floating_lyrics_close">닫기</string>
     <string name="floating_lyrics_never">다시 표시하지 않기</string>
     <string name="floating_lyrics_turned_off">플로팅 가사를 껐습니다. 설정에서 다시 켤 수 있습니다.</string>

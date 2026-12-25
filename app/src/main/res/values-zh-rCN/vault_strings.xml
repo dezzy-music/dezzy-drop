@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vault_title">保险箱</string>
+    <string name="vault_unlock_title">解锁保险箱</string>
+    <string name="vault_unlock_subtitle">验证身份以查看私密视频。</string>
+    <string name="vault_unlock_failed">无法解锁保险箱。</string>
+    <string name="vault_locked_hint">保险箱已锁定，解锁后仅 Dezzy 可以打开。</string>
+    <string name="vault_empty_title">保险箱是空的</string>
+    <string name="vault_empty_body">将不想被文件管理器、相册或其他应用看到的视频存放在这里。在视频菜单中选择“移至保险箱”。</string>
+    <string name="vault_data_warning">如果清除 Dezzy 数据或卸载应用，保险箱中的视频将永久丢失，且不包含在备份中。</string>
+    <string name="vault_pin_create_title">为保险箱创建 PIN</string>
+    <string name="vault_pin_create_body">你的手机未设置锁屏，因此保险箱将使用专属 PIN（至少 4 位数字）。</string>
+    <string name="vault_pin_enter_title">保险箱 PIN</string>
+    <string name="vault_pin_label">PIN</string>
+    <string name="vault_pin_confirm_label">再次输入 PIN</string>
+    <string name="vault_pin_wrong">PIN 不正确。</string>
+    <string name="vault_pin_mismatch">两次输入的 PIN 不一致或过短。</string>
+    <string name="vault_ok">确定</string>
+    <string name="vault_take_out">移出保险箱</string>
+    <string name="vault_delete_title">删除此视频？</string>
+    <string name="vault_delete_body">将从保险箱中永久删除，无法恢复。</string>
+    <string name="vault_taken_out">完成：视频已保存到 Movies/Dezzy。</string>
+    <string name="vault_take_out_failed">无法移出视频，仍在保险箱中。</string>
+    <string name="vault_deleted">已从保险箱中删除视频。</string>
+    <string name="vault_play_failed">无法播放此视频。</string>
+    <string name="vault_move_to">移至保险箱</string>
+    <string name="vault_move_supporting">将加密并从相册中移除</string>
+    <string name="vault_moved">视频已移至保险箱。</string>
+    <string name="vault_moved_original_kept">视频已存入保险箱，但无法删除原文件。</string>
+    <string name="vault_move_failed">无法移至保险箱，原文件保持不变。</string>
+    <string name="vault_moved_count">已移至保险箱的视频数：%1$d。</string>
+    <string name="vault_save_downloads_title">将下载直接保存到保险箱</string>
+    <string name="vault_save_downloads_body">下载的视频将被加密，不会出现在相册中。</string>
+</resources>

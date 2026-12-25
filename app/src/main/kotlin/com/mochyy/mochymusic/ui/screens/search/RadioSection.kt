@@ -44,6 +44,8 @@ import com.mochyy.mochymusic.db.entities.Artist
 import com.mochyy.mochymusic.db.entities.Song
 import com.mochyy.mochymusic.module.catalog.PlaylistItem
 import com.mochyy.mochymusic.module.catalog.BrowseResult
+import com.mochyy.mochymusic.radio.RadioStation
+import com.mochyy.mochymusic.radio.StationTile
 
 // the radio squares' colours, from the approved mockup
 private val RadioColors = listOf(
@@ -76,12 +78,23 @@ internal fun LazyListScope.radioItems(
                 modifier = Modifier.fillMaxWidth().padding(horizontal = SearchHorizontalPadding),
                 verticalArrangement = Arrangement.spacedBy(10.dp),
             ) {
-                radio.chunked(3).forEachIndexed { rowIndex, row ->
+                // the same card as the radio stations, the mix's cover in the middle of the disc
+                radio.chunked(2).forEach { row ->
                     Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                        row.forEachIndexed { i, mix ->
-                            RadioSquare(mix, RadioColors[(rowIndex * 3 + i) % RadioColors.size], { onPlay(mix) }, Modifier.weight(1f))
+                        row.forEach { mix ->
+                            Box(Modifier.weight(1f)) {
+                                StationTile(
+                                    station = RadioStation(id = "mix:${mix.id}", name = mix.title, favicon = mix.thumbnail.orEmpty()),
+                                    favorite = false,
+                                    playing = false,
+                                    connecting = false,
+                                    summary = mix.author?.name ?: mix.songCountText.orEmpty(),
+                                    onFavorite = null,
+                                    onClick = { onPlay(mix) },
+                                )
+                            }
                         }
-                        repeat(3 - row.size) { Box(Modifier.weight(1f)) }
+                        repeat(2 - row.size) { Box(Modifier.weight(1f)) }
                     }
                 }
             }
@@ -121,39 +134,6 @@ internal fun LazyListScope.radioItems(
         }
     }
     item(key = "radio_gap") { androidx.compose.foundation.layout.Spacer(Modifier.height(22.dp)) }
-}
-
-@Composable
-private fun RadioSquare(mix: PlaylistItem, colors: Pair<Color, Color>, onClick: () -> Unit, modifier: Modifier) {
-    Box(
-        modifier = modifier
-            .aspectRatio(1f)
-            .clip(RoundedCornerShape(18.dp))
-            .background(
-                Brush.radialGradient(
-                    listOf(colors.first, colors.second),
-                    center = Offset(110f, 60f),
-                    radius = 420f,
-                ),
-            )
-            .clickable(onClick = onClick),
-    ) {
-        Canvas(Modifier.align(Alignment.Center).size(width = 40.dp, height = 40.dp)) {
-            val m = Matrix()
-            m.scale(size.width / 800f, size.height / 760f)
-            m.translate(-80f, -80f)
-            drawPath(Path().apply { addPath(MidnightStar); transform(m) }, Color.White)
-        }
-        Text(
-            text = mix.title,
-            color = Color.White,
-            fontSize = 12.5.sp,
-            fontWeight = FontWeight.SemiBold,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.align(Alignment.BottomStart).padding(10.dp),
-        )
-    }
 }
 
 @Composable

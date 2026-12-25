@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="module_adds_catalog">Catálogo y búsqueda</string>
+    <string name="module_adds_cover">Carátulas</string>
+    <string name="module_adds_canvas">Canvas</string>
+    <string name="byos_offline_badge">Modo local sin conexión</string>
+    <string name="byos_no_pack_title">Sin paquete de fuentes instalado</string>
+    <string name="byos_no_pack_body">Dezzy funciona localmente sin conexión hasta que agregues un paquete de fuentes .mochypck para transmisión, búsqueda, carátulas o letras.</string>
+    <string name="byos_import_pack">Importar .mochypck</string>
+    <string name="byos_open_modules">Administrar módulos y paquetes</string>
+    <string name="modules_pack_verified">Paquete oficial verificado</string>
+    <string name="modules_pack_community">Paquete de la comunidad</string>
+    <string name="modules_pack_preinstalled">Preinstalado</string>
+    <string name="modules_pack_trust_body">Este .mochypck no está firmado con la clave de Dezzy. Su código se ejecuta en un entorno aislado, lejos de tus archivos, sesiones y claves, pero aun así ve lo que Dezzy le pide, como las canciones que buscas. Agrega solo paquetes de personas en las que confíes.</string>
+    <string name="modules_pack_fingerprint">SHA-256: %1$s</string>
+    <string name="modules_pack_providers_count">%1$d proveedores incluidos</string>
+    <plurals name="modules_pack_brings">
+        <item quantity="one">También agrega %d módulo</item>
+        <item quantity="many">También agrega %d módulos</item>
+        <item quantity="other">También agrega %d módulos</item>
+    </plurals>
+    <string name="modules_pack_module_in_pack">Viene en el paquete</string>
+    <string name="modules_pack_module_from_store">De la tienda de módulos</string>
+    <plurals name="modules_pack_remove_modules">
+        <item quantity="one">Quitar también el módulo que agregó</item>
+        <item quantity="many">Quitar también los %d módulos que agregó</item>
+        <item quantity="other">Quitar también los %d módulos que agregó</item>
+    </plurals>
+    <string name="modules_pack_skipped">No se agregó %1$s: %2$s</string>
+    <string name="pack_module_broken">Algo salió mal al agregarlo</string>
+    <string name="pack_module_store_failed">No se pudo obtener de la tienda de módulos</string>
+    <string name="pack_module_store_signed_out">Inicia sesión en la tienda de módulos para agregarlo</string>
+    <string name="pack_module_not_a_module">No es algo que un paquete pueda agregar</string>
+    <string name="pack_module_have_it">Ya lo tienes</string>
+    <string name="cipher_byos_status_pack">Administrado por el paquete de fuentes</string>
+    <string name="cipher_byos_status_none">Sin paquete de transmisión instalado</string>
+    <string name="cipher_byos_desc">El descifrado de transmisiones y los scripts del reproductor viven dentro de tu paquete .mochypck instalado, no en el núcleo de Dezzy.</string>
+    <string name="cipher_byos_refresh_done">Se pidió recalentar el motor de transmisión en el paquete activo.</string>
+    <string name="cipher_byos_cleared">Se borró la caché del motor de transmisión en el paquete activo.</string>
+    <string name="modules_pack_trust_title">¿Instalar el paquete de la comunidad?</string>
+    <string name="modules_pack_invalid">No se pudo verificar ese archivo .mochypck: %1$s</string>
+    <string name="modules_choose_pack_or_zip">Elegir archivos .mochypck o .zip</string>
+</resources>

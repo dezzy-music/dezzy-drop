@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ps_device_usb_audio">USB ऑडियो</string>
+    <string name="ps_device_usb_dac">USB DAC</string>
+    <string name="playback_logs_clip_label">प्लेबैक लॉग</string>
+    <string name="storage_manage_song_single">गाना</string>
+    <string name="storage_manage_sort_by">इसके अनुसार क्रमबद्ध करें -</string>
+    <string name="storage_manage_sort_size">आकार</string>
+    <string name="storage_manage_sort_name">नाम</string>
+    <string name="storage_manage_sort_recent">हाल में डाउनलोड किए गए</string>
+    <string name="storage_manage_sort_most_played">सबसे ज़्यादा चलाए गए</string>
+    <string name="storage_manage_sort_least_played">सबसे कम चलाए गए</string>
+    <string name="storage_manage_remove_one">1 गाना हटाएँ · %1$s</string>
+    <string name="storage_manage_remove_many">%1$d गाने हटाएँ · %2$s</string>
+    <string name="storage_manage_confirm_remove_one">यह डाउनलोड हटाएँ?</string>
+    <string name="storage_manage_confirm_remove_many">%1$d डाउनलोड हटाएँ?</string>
+    <string name="storage_manage_confirm_message">ये इस फ़ोन से मिट जाते हैं, पर आपकी लाइब्रेरी में रहते हैं, और चलाने पर फिर से स्ट्रीम होते हैं।</string>
+    <string name="storage_manage_search_placeholder">अपने डाउनलोड खोजें</string>
+    <string name="storage_manage_song_plural">गाने</string>
+    <string name="storage_manage_empty_note">अभी कुछ डाउनलोड नहीं हुआ। आपके डाउनलोड किए गाने यहाँ दिखेंगे।</string>
+    <string name="storage_manage_no_match">\"%1$s\" से कोई डाउनलोड मेल नहीं खाता।</string>
+    <string name="storage_manage_shelf_biggest">सबसे बड़े</string>
+    <string name="storage_manage_shelf_less_listened">कम सुने गए</string>
+    <string name="storage_manage_shelf_less_listened_sub">कुछ समय पहले डाउनलोड किए और लगभग नहीं चलाए गए</string>
+    <string name="storage_manage_unpick">चयन हटाएँ</string>
+    <string name="storage_manage_pick_all">सभी चुनें</string>
+    <string name="sheet_label_recents">हाल के</string>
+    <string name="sheet_label_results">परिणाम</string>
+    <string name="sheet_label_all">सभी</string>
+</resources>

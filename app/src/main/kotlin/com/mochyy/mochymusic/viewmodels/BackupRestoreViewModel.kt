@@ -30,6 +30,7 @@ import java.io.FileOutputStream
 import java.util.zip.ZipEntry
 import javax.inject.Inject
 import kotlin.system.exitProcess
+import com.mochyy.mochymusic.i18n.appText
 
 data class CsvImportState(
     val previewRows: List<List<String>> = emptyList(),
@@ -88,6 +89,10 @@ class BackupRestoreViewModel @Inject constructor(
                             }
                         }
                     }
+                    com.mochyy.mochymusic.movies.MoviesPlayback.exportMoviesBackupJson(context)?.let { moviesJson ->
+                        outputStream.putNextEntry(ZipEntry(MOVIES_BACKUP_ENTRY))
+                        outputStream.write(moviesJson.toByteArray(Charsets.UTF_8))
+                    }
                 }
             }
         }.onSuccess {
@@ -145,6 +150,12 @@ class BackupRestoreViewModel @Inject constructor(
                                 java.io.File(videoDbPath).parentFile?.mkdirs()
                                 FileOutputStream(videoDbPath).use { outputStream ->
                                     inputStream.copyTo(outputStream)
+                                }
+                            }
+                            MOVIES_BACKUP_ENTRY -> {
+                                val json = inputStream.bufferedReader().readText()
+                                if (com.mochyy.mochymusic.movies.MoviesPlayback.importMoviesBackupJson(context, json)) {
+                                    foundAny = true
                                 }
                             }
                             else -> {
@@ -273,7 +284,7 @@ class BackupRestoreViewModel @Inject constructor(
             Timber.tag("CSV_IMPORT").e(it, "CSV import failed")
             Toast.makeText(
                 context,
-                "Failed to import CSV file",
+                appText(R.string.csv_import_failed),
                 Toast.LENGTH_SHORT
             ).show()
         }
@@ -281,7 +292,7 @@ class BackupRestoreViewModel @Inject constructor(
         if (songs.isEmpty()) {
             Toast.makeText(
                 context,
-                "No songs found. Invalid file, or perhaps no song matches were found.",
+                appText(R.string.txt_no_songs_found_invalid_file),
                 Toast.LENGTH_SHORT
             ).show()
         }
@@ -347,7 +358,7 @@ class BackupRestoreViewModel @Inject constructor(
         if (songs.isEmpty()) {
             Toast.makeText(
                 context,
-                "No songs found. Invalid file, or perhaps no song matches were found.",
+                appText(R.string.txt_no_songs_found_invalid_file),
                 Toast.LENGTH_SHORT
             ).show()
         }
@@ -356,5 +367,6 @@ class BackupRestoreViewModel @Inject constructor(
 
     companion object {
         const val SETTINGS_FILENAME = "settings.preferences_pb"
+        const val MOVIES_BACKUP_ENTRY = "movies/cloudstream_backup.json"
     }
 }

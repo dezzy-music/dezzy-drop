@@ -6,9 +6,9 @@ import com.lagradost.cloudstream3.app
 import dev.whyoleg.cryptography.CryptographyProvider
 import dev.whyoleg.cryptography.DelicateCryptographyApi
 import dev.whyoleg.cryptography.algorithms.AES
+import dev.whyoleg.cryptography.algorithms.SHA256
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.delay
-import kotlin.math.pow
 
 /** backwards api surface */
 class M3u8Helper {
@@ -38,10 +38,103 @@ class M3u8Helper {
 }
 
 
+class UnsupportedHlsEncryptionException(message: String) : Exception(message)
+
 object M3u8Helper2 {
     private val TAG = "M3u8Helper"
 
     private val aesCbc = CryptographyProvider.Default.get(AES.CBC)
+    private val sha256 = CryptographyProvider.Default.get(SHA256)
+
+    data class SegmentKey(
+        val keyBytes: ByteArray,
+        val iv: ByteArray? = null,
+    ) {
+        override fun toString(): String = "SegmentKey(hasIv=${iv != null})"
+        override fun equals(other: Any?): Boolean =
+            this === other || (other is SegmentKey && keyBytes.contentEquals(other.keyBytes) &&
+                ((iv == null && other.iv == null) || (iv != null && other.iv != null && iv.contentEquals(other.iv))))
+        override fun hashCode(): Int = 31 * keyBytes.contentHashCode() + (iv?.contentHashCode() ?: 0)
+    }
+
+    data class HlsResumeInfo(val writtenSegments: Int, val fingerprint: String?)
+
+    fun encodeResumeExtra(writtenSegments: Int, fingerprint: String?): String =
+        if (fingerprint.isNullOrBlank()) writtenSegments.toString() else "$writtenSegments|$fingerprint"
+
+    fun parseResumeExtra(extraInfo: String?): HlsResumeInfo? {
+        val raw = extraInfo?.trim()?.takeIf { it.isNotEmpty() } ?: return null
+        val pipe = raw.indexOf('|')
+        if (pipe < 0) {
+            val idx = raw.toIntOrNull() ?: return null
+            return HlsResumeInfo(idx, null)
+        }
+        val idx = raw.substring(0, pipe).toIntOrNull() ?: return null
+        val fp = raw.substring(pipe + 1).takeIf { it.isNotBlank() }
+        return HlsResumeInfo(idx, fp)
+    }
+
+    private fun bytesToHex(bytes: ByteArray): String = buildString(bytes.size * 2) {
+        for (b in bytes) {
+            val v = b.toInt() and 0xFF
+            append("0123456789abcdef"[v ushr 4])
+            append("0123456789abcdef"[v and 0x0F])
+        }
+    }
+
+    internal fun parseHexIv(raw: String): ByteArray {
+        val cleaned = raw.trim().let {
+            when {
+                it.startsWith("0x", ignoreCase = true) -> it.substring(2)
+                else -> it
+            }
+        }
+        if (cleaned.isEmpty() || cleaned.length > 32 || !cleaned.all { it in '0'..'9' || it in 'a'..'f' || it in 'A'..'F' }) {
+            throw ErrorLoadingException("Invalid HLS encryption IV")
+        }
+        val padded = cleaned.padStart(32, '0')
+        return ByteArray(16) { i ->
+            padded.substring(i * 2, i * 2 + 2).toInt(16).toByte()
+        }
+    }
+
+    internal fun parseHlsAttributes(attrText: String): Map<String, String> {
+        val out = LinkedHashMap<String, String>()
+        var i = 0
+        val n = attrText.length
+        while (i < n) {
+            while (i < n && (attrText[i] == ',' || attrText[i].isWhitespace())) i++
+            if (i >= n) break
+            val eq = attrText.indexOf('=', i)
+            if (eq < 0) break
+            val key = attrText.substring(i, eq).trim().uppercase()
+            var j = eq + 1
+            val value: String
+            if (j < n && attrText[j] == '"') {
+                j++
+                val close = attrText.indexOf('"', j)
+                if (close < 0) {
+                    value = attrText.substring(j)
+                    j = n
+                } else {
+                    value = attrText.substring(j, close)
+                    j = close + 1
+                }
+            } else {
+                val comma = attrText.indexOf(',', j)
+                if (comma < 0) {
+                    value = attrText.substring(j).trim()
+                    j = n
+                } else {
+                    value = attrText.substring(j, comma).trim()
+                    j = comma + 1
+                }
+            }
+            if (key.isNotEmpty()) out[key] = value
+            i = j
+        }
+        return out
+    }
 
     suspend fun generateM3u8(
         source: String,
@@ -88,15 +181,18 @@ object M3u8Helper2 {
         } else null
     }
 
-    private fun toBytes16Big(n: Int): ByteArray {
-        return ByteArray(16) {
-            val fixed = n / 256.0.pow((15 - it))
-            (maxOf(0, fixed.toInt()) % 256).toByte()
+    private fun toBytes16Big(n: Long): ByteArray {
+        val out = ByteArray(16)
+        var v = n
+        for (i in 15 downTo 8) {
+            out[i] = (v and 0xFFL).toByte()
+            v = v ushr 8
         }
+        return out
     }
 
-    private fun defaultIv(index: Int): ByteArray {
-        return toBytes16Big(index + 1)
+    private fun defaultIv(sequenceNumber: Long): ByteArray {
+        return toBytes16Big(sequenceNumber)
     }
 
     @OptIn(DelicateCryptographyApi::class)
@@ -105,8 +201,16 @@ object M3u8Helper2 {
         data: ByteArray,
         iv: ByteArray = byteArrayOf(),
         index: Int,
+    ): ByteArray = getDecrypted(secretKey, data, iv, index.toLong())
+
+    @OptIn(DelicateCryptographyApi::class)
+    fun getDecrypted(
+        secretKey: ByteArray,
+        data: ByteArray,
+        iv: ByteArray = byteArrayOf(),
+        sequenceNumber: Long,
     ): ByteArray {
-        val ivKey = if (iv.isEmpty()) defaultIv(index) else iv
+        val ivKey = if (iv.isEmpty()) defaultIv(sequenceNumber) else iv
         val aesKey = aesCbc.keyDecoder().decodeFromByteArrayBlocking(AES.Key.Format.RAW, secretKey)
         return aesKey.cipher(padding = true).decryptWithIvBlocking(ivKey, data)
     }
@@ -181,7 +285,30 @@ object M3u8Helper2 {
     data class TsLink(
         val url: String,
         val time: Double?,
+        val range: LongRange? = null,
+        val sequenceNumber: Long = 0L,
+        val key: SegmentKey? = null,
     )
+
+    internal fun computePlaylistFingerprint(
+        mediaSequence: Long,
+        initialization: TsLink?,
+        parts: List<TsLink>,
+    ): String {
+        val canonical = buildString {
+            append("v1|seq=").append(mediaSequence)
+            append("|n=").append(parts.size)
+            append("|init=").append(initialization != null)
+            initialization?.range?.let { append(':').append(it.first).append('-').append(it.last) }
+            append("|d=")
+            for (part in parts) {
+                val ms = part.time?.let { (it * 1000.0).toLong() } ?: -1L
+                append(ms).append(',')
+            }
+        }
+        val digest = sha256.hasher().hashBlocking(canonical.encodeToByteArray())
+        return bytesToHex(digest).take(24)
+    }
 
     data class LazyHlsDownloadData(
         private val encryptionData: ByteArray,
@@ -190,9 +317,65 @@ object M3u8Helper2 {
         val allTsLinks: List<TsLink>,
         val relativeUrl: String,
         val headers: Map<String, String>,
+        val initialization: TsLink? = null,
+        val initKey: SegmentKey? = null,
+        val mediaSequence: Long = 0L,
+        val fingerprint: String = computePlaylistFingerprint(mediaSequence, initialization, allTsLinks),
     ) {
 
         val size get() = allTsLinks.size
+
+        suspend fun resolveInitialization(): ByteArray? = initialization?.let {
+            val raw = readPart(it)
+            val decrypted = if (initKey != null) {
+                val explicitIv = initKey.iv
+                    ?: throw ErrorLoadingException("Encrypted HLS initialization segment requires explicit IV")
+                getDecrypted(initKey.keyBytes, raw, explicitIv, 0L)
+            } else {
+                raw
+            }
+            decrypted.also { bytes ->
+                require(bytes.size in 8..(4 * 1024 * 1024)) { "Invalid HLS initialization segment" }
+            }
+        }
+
+        private suspend fun readPart(part: TsLink): ByteArray {
+            val range = part.range
+            val baseHeaders = if (headers.keys.any { it.equals("Accept-Encoding", ignoreCase = true) }) {
+                headers
+            } else {
+                headers + ("Accept-Encoding" to "identity")
+            }
+            val partHeaders = if (range == null) baseHeaders else baseHeaders + ("Range" to "bytes=${range.first}-${range.last}")
+            val response = app.get(part.url, headers = partHeaders, verify = false)
+            val body = response.body
+            return try {
+                if (response.code !in 200..299 || (range != null && response.code != 206)) {
+                    throw ErrorLoadingException("HLS part unavailable")
+                }
+                val encoding = response.headers["Content-Encoding"]?.trim()
+                val uncompressed = encoding.isNullOrEmpty() || encoding.equals("identity", ignoreCase = true)
+                val expectedLength = if (range != null) {
+                    range.last - range.first + 1L
+                } else if (uncompressed) {
+                    body.contentLength().takeIf { it > 0L }
+                        ?: response.headers["Content-Length"]?.trim()?.toLongOrNull()?.takeIf { it > 0L }
+                        ?: -1L
+                } else {
+                    -1L
+                }
+                body.bytes().also { bytes ->
+                    if (range != null && bytes.size.toLong() != range.last - range.first + 1L) {
+                        throw ErrorLoadingException("Incomplete HLS byte range")
+                    }
+                    if (expectedLength > 0L && bytes.size.toLong() != expectedLength) {
+                        throw ErrorLoadingException("Truncated HLS segment (${bytes.size}/$expectedLength)")
+                    }
+                }
+            } finally {
+                body.close()
+            }
+        }
 
         suspend fun resolveLinkWhileSafe(
             index: Int,
@@ -206,6 +389,8 @@ object M3u8Helper2 {
                 try {
                     val out = resolveLink(index)
                     return if (condition()) out else null
+                } catch (e: UnsupportedHlsEncryptionException) {
+                    throw e
                 } catch (e: IllegalArgumentException) {
                     return null
                 } catch (e: CancellationException) {
@@ -225,6 +410,8 @@ object M3u8Helper2 {
             for (i in 0 until tries) {
                 try {
                     return resolveLink(index)
+                } catch (e: UnsupportedHlsEncryptionException) {
+                    throw e
                 } catch (e: IllegalArgumentException) {
                     return null
                 } catch (e: CancellationException) {
@@ -241,21 +428,22 @@ object M3u8Helper2 {
             if (index < 0 || index >= size) throw IllegalArgumentException("index must be in the bounds of the ts")
             val ts = allTsLinks[index]
 
-            val tsResponse = app.get(ts.url, headers = headers, verify = false)
-            val body = tsResponse.body
-            val tsData = body.bytes()
-            body.close()
+            val tsData = readPart(ts)
             if (tsData.isEmpty()) throw ErrorLoadingException("no data")
 
-            // Some sources respond with "error 404" or similar, this checks for small responses that
-            // looks like ASCII
-            if (tsData.size < 128 && tsData.all { it >= 0 }) throw ErrorLoadingException("ASCII found instead of data")
-
-            return if (isEncrypted) {
-                getDecrypted(encryptionData, tsData, encryptionIv, index)
-            } else {
-                tsData
+            // Some servers return a short text error with HTTP 200.
+            if (tsData.size < 128 && tsData.all { it >= 0 }) {
+                throw ErrorLoadingException("ASCII found instead of data")
             }
+
+            // A few sources prepend an image to hide TS media. Strip only a verified TS prefix,
+            // after decrypting, and leave fMP4 and already aligned TS byte for byte unchanged.
+            val data = when {
+                ts.key != null -> getDecrypted(ts.key.keyBytes, tsData, ts.key.iv ?: byteArrayOf(), ts.sequenceNumber)
+                isEncrypted && allTsLinks.all { it.key == null } -> getDecrypted(encryptionData, tsData, encryptionIv, index.toLong())
+                else -> tsData
+            }
+            return if (initialization == null) stripTsPrefix(data) else data
         }
     }
 
@@ -323,44 +511,191 @@ object M3u8Helper2 {
         }
 
         // This is already a "Media Segments" file
-
-        // Encryption, this is because crunchy uses it
-        var encryptionIv = byteArrayOf()
-        var encryptionData = byteArrayOf()
-
-        val match = ENCRYPTION_URL_IV_REGEX.find(playlistResponse)?.groupValues
-        val encryptionState: Boolean
-
-        if (!match.isNullOrEmpty()) {
-            encryptionState = true
-            val encryptionUrl = resolveUrl(playlistStream.streamUrl, match[2])
-
-            encryptionIv = match[3].encodeToByteArray()
-            val encryptionKeyResponse =
-                app.get(encryptionUrl, headers = playlistStream.headers, verify = false)
-            val body = encryptionKeyResponse.body
-            encryptionData = body.bytes()
-            body.close()
-        } else {
-            encryptionState = false
+        val keyCache = HashMap<String, ByteArray>()
+        suspend fun loadKey(rawKeyUri: String, ivRaw: String?): SegmentKey {
+            val resolved = resolveUrl(playlistStream.streamUrl, rawKeyUri)
+            val keyBytes = keyCache[resolved] ?: run {
+                val resp = app.get(resolved, headers = playlistStream.headers, verify = false)
+                val body = resp.body
+                val bytes = try {
+                    if (resp.code !in 200..299) {
+                        throw ErrorLoadingException("Failed to fetch HLS decryption key")
+                    }
+                    body.bytes()
+                } finally {
+                    body.close()
+                }
+                if (bytes.size != 16) {
+                    throw ErrorLoadingException("Invalid HLS AES-128 key length (${bytes.size})")
+                }
+                keyCache[resolved] = bytes
+                bytes
+            }
+            val iv = ivRaw?.takeIf { it.isNotBlank() }?.let(::parseHexIv)
+            return SegmentKey(keyBytes, iv)
         }
 
-        val relativeUrl = getParentLink(playlistStream.streamUrl)
-        val allTsList = TS_EXTENSION_REGEX.findAll(playlistResponse + "\n").map { ts ->
-            val time = ts.groupValues[1]
-            val url = resolveUrl(playlistStream.streamUrl, ts.groupValues[3].trim())
-            TsLink(url = url, time = time.toDoubleOrNull())
-        }.toList()
+        val parsedParts = parseMediaPlaylist(playlistStream.streamUrl, playlistResponse) { attrs ->
+            val method = attrs["METHOD"]?.uppercase() ?: throw UnsupportedHlsEncryptionException("Missing HLS key METHOD")
+            when (method) {
+                "NONE" -> null
+                "AES-128" -> {
+                    val uri = attrs["URI"]?.takeIf { it.isNotBlank() }
+                        ?: throw ErrorLoadingException("Missing HLS key URI")
+                    loadKey(uri, attrs["IV"])
+                }
+                else -> throw UnsupportedHlsEncryptionException("Unsupported HLS encryption method: $method")
+            }
+        }
 
-        if (allTsList.isEmpty()) throw IllegalStateException("M3u8 must contains TS files")
+        if (parsedParts.segments.isEmpty()) throw IllegalStateException("M3u8 must contain media pieces")
+
+        val firstKey = parsedParts.segments.firstOrNull { it.key != null }?.key ?: parsedParts.initKey
+        val anyEncrypted = parsedParts.initKey != null || parsedParts.segments.any { it.key != null }
+        val relativeUrl = getParentLink(playlistStream.streamUrl)
 
         return LazyHlsDownloadData(
-            encryptionData = encryptionData,
-            encryptionIv = encryptionIv,
-            isEncrypted = encryptionState,
-            allTsLinks = allTsList,
+            encryptionData = firstKey?.keyBytes ?: byteArrayOf(),
+            encryptionIv = firstKey?.iv ?: byteArrayOf(),
+            isEncrypted = anyEncrypted,
+            allTsLinks = parsedParts.segments,
             relativeUrl = relativeUrl,
-            headers = playlistStream.headers
+            headers = playlistStream.headers,
+            initialization = parsedParts.initialization,
+            initKey = parsedParts.initKey,
+            mediaSequence = parsedParts.mediaSequence,
+            fingerprint = computePlaylistFingerprint(parsedParts.mediaSequence, parsedParts.initialization, parsedParts.segments),
         )
+    }
+
+    internal data class ParsedMediaPlaylist(
+        val mediaSequence: Long,
+        val initialization: TsLink?,
+        val initKey: SegmentKey?,
+        val segments: List<TsLink>,
+    )
+
+    internal suspend fun parseMediaPlaylist(
+        base: String,
+        text: String,
+        resolveKey: suspend (Map<String, String>) -> SegmentKey?,
+    ): ParsedMediaPlaylist {
+        val parts = mutableListOf<TsLink>()
+        var mediaSequence = 0L
+        var initialization: TsLink? = null
+        var initKey: SegmentKey? = null
+        var currentKey: SegmentKey? = null
+        var duration: Double? = null
+        var mediaPending = false
+        var nextRange: String? = null
+        fun rangeOf(value: String, previous: LongRange?): LongRange {
+            val length = value.substringBefore('@').toLong()
+            val offset = value.substringAfter('@', "").toLongOrNull() ?: previous?.let { it.last + 1 } ?: 0L
+            require(length > 0 && offset >= 0 && length <= Long.MAX_VALUE - offset)
+            return offset until offset + length
+        }
+        for (rawLine in text.lineSequence()) {
+            val line = rawLine.trim()
+            when {
+                line.startsWith("#EXT-X-MEDIA-SEQUENCE:") -> {
+                    mediaSequence = line.substringAfter(':').trim().toLongOrNull() ?: 0L
+                }
+                line.startsWith("#EXT-X-KEY:") -> {
+                    val attrs = parseHlsAttributes(line.substringAfter(':'))
+                    currentKey = resolveKey(attrs)
+                }
+                line.startsWith("#EXT-X-SESSION-KEY:") -> {
+                    val attrs = parseHlsAttributes(line.substringAfter(':'))
+                    val method = attrs["METHOD"]?.uppercase()
+                    if (method != null && method != "NONE" && method != "AES-128") {
+                        throw UnsupportedHlsEncryptionException("Unsupported HLS encryption method: $method")
+                    }
+                }
+                line.startsWith("#EXT-X-MAP:") -> {
+                    val uri = mapUri.find(line)?.groupValues?.get(1) ?: error("Missing HLS init URI")
+                    val range = mapRange.find(line)?.groupValues?.get(1)?.let { rangeOf(it, null) }
+                    val fresh = TsLink(resolveUrl(base, uri), null, range)
+                    require(initialization == null || initialization == fresh) { "Changing HLS init segments cannot be joined" }
+                    initialization = fresh
+                    initKey = currentKey
+                }
+                line.startsWith("#EXTINF:") -> {
+                    duration = line.substringAfter(':').substringBefore(',').toDoubleOrNull()
+                    mediaPending = true
+                }
+                line.startsWith("#EXT-X-BYTERANGE:") -> nextRange = line.substringAfter(':')
+                line.isNotEmpty() && !line.startsWith('#') && mediaPending -> {
+                    val url = resolveUrl(base, line)
+                    val previous = parts.lastOrNull()?.takeIf { it.url == url }?.range
+                    val seq = mediaSequence + parts.size
+                    parts.add(TsLink(url, duration, nextRange?.let { rangeOf(it, previous) }, seq, currentKey))
+                    mediaPending = false
+                    nextRange = null
+                }
+            }
+        }
+        return ParsedMediaPlaylist(mediaSequence, initialization, initKey, parts)
+    }
+
+    private val mapUri = Regex("\\bURI=\"([^\"]+)\"")
+    private val mapRange = Regex("\\bBYTERANGE=\"([^\"]+)\"")
+
+    internal fun downloadParts(base: String, text: String): Pair<List<TsLink>, TsLink?> {
+        val parts = mutableListOf<TsLink>()
+        var initialization: TsLink? = null
+        var mediaSequence = 0L
+        var duration: Double? = null
+        var mediaPending = false
+        var nextRange: String? = null
+        fun rangeOf(value: String, previous: LongRange?): LongRange {
+            val length = value.substringBefore('@').toLong()
+            val offset = value.substringAfter('@', "").toLongOrNull() ?: previous?.let { it.last + 1 } ?: 0L
+            require(length > 0 && offset >= 0 && length <= Long.MAX_VALUE - offset)
+            return offset until offset + length
+        }
+        for (rawLine in text.lineSequence()) {
+            val line = rawLine.trim()
+            when {
+                line.startsWith("#EXT-X-MEDIA-SEQUENCE:") -> {
+                    mediaSequence = line.substringAfter(':').trim().toLongOrNull() ?: 0L
+                }
+                line.startsWith("#EXT-X-MAP:") -> {
+                    val uri = mapUri.find(line)?.groupValues?.get(1) ?: error("Missing HLS init URI")
+                    val range = mapRange.find(line)?.groupValues?.get(1)?.let { rangeOf(it, null) }
+                    val fresh = TsLink(resolveUrl(base, uri), null, range)
+                    require(initialization == null || initialization == fresh) { "Changing HLS init segments cannot be joined" }
+                    initialization = fresh
+                }
+                line.startsWith("#EXTINF:") -> {
+                    duration = line.substringAfter(':').substringBefore(',').toDoubleOrNull()
+                    mediaPending = true
+                }
+                line.startsWith("#EXT-X-BYTERANGE:") -> nextRange = line.substringAfter(':')
+                line.isNotEmpty() && !line.startsWith('#') && mediaPending -> {
+                    val url = resolveUrl(base, line)
+                    val previous = parts.lastOrNull()?.takeIf { it.url == url }?.range
+                    parts.add(TsLink(url, duration, nextRange?.let { rangeOf(it, previous) }, mediaSequence + parts.size))
+                    mediaPending = false
+                    nextRange = null
+                }
+            }
+        }
+        return parts to initialization
+    }
+
+    internal fun stripTsPrefix(bytes: ByteArray): ByteArray {
+        val packet = 188
+        val through = minOf(64 * 1024, bytes.size - 5 * packet)
+        for (start in 0..through) {
+            if (bytes[start].toInt() != 0x47) continue
+            val aligned = (0..4).all { index ->
+                val at = start + index * packet
+                val control = (bytes[at + 3].toInt() shr 4) and 3
+                bytes[at].toInt() == 0x47 && control != 0 &&
+                    (control == 1 || (bytes[at + 4].toInt() and 255) <= 183)
+            }
+            if (aligned) return if (start == 0) bytes else bytes.copyOfRange(start, bytes.size)
+        }
+        return bytes
     }
 }

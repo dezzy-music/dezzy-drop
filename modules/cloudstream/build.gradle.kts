@@ -15,7 +15,7 @@ plugins {
 
 allprojects {
     group = "com.lagradost"
-    version = "4.9.1-4e4ab08"
+    version = "4.9.1-e873fe0"
 
     plugins.withId("maven-publish") {
         extensions.configure<PublishingExtension> {

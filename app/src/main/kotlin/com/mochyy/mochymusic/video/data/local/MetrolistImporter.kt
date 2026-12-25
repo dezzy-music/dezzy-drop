@@ -12,6 +12,8 @@ import com.mochyy.mochymusic.video.data.local.entity.VideoEntity
 import com.mochyy.mochymusic.video.utils.ThumbnailUrlResolver
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import com.mochyy.mochymusic.R
+import com.mochyy.mochymusic.i18n.appText
 
 /**
  * Imports music playlists from a Metrolist backup file (ZIP containing "song.db").
@@ -125,7 +127,7 @@ internal class MetrolistImporter(
                                 PlaylistEntity(
                                     id = newPlId,
                                     name = plName,
-                                    description = "Imported from Metrolist",
+                                    description = appText(R.string.lib_imported_queue_title, "Metrolist"),
                                     thumbnailUrl = thumbUrl,
                                     isPrivate = false,
                                     createdAt = System.currentTimeMillis(),

@@ -37,6 +37,8 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import com.mochyy.mochymusic.ui.component.statusBarShade
+import com.mochyy.mochymusic.ui.utils.stableStatusBars
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -99,6 +101,7 @@ import com.mochyy.mochymusic.ui.theme.RoundedCornerShape
 import com.mochyy.mochymusic.ui.utils.stableSystemBars
 import com.mochyy.mochymusic.viewmodels.ListenTotal
 import com.mochyy.mochymusic.viewmodels.UserProfileViewModel
+import com.mochyy.mochymusic.i18n.appText
 
 internal val ProfilePhotoSize = 98.dp
 internal val ProfilePhotoGrey get() = ProfilePalette.let { if (it.isDark) Color(0xFF4F4F4F) else it.rowSelected }
@@ -119,7 +122,7 @@ internal val ProfileTagStyle get() = TextStyle(
     color = if (ProfilePalette.isDark) Color(0xFFB5B5B5) else ProfilePalette.secondary,
 )
 
-internal fun profileTag(cardNumber: String) = "PROFILE USR#$cardNumber"
+internal fun profileTag(cardNumber: String) = appText(R.string.txt_profile_usr_tag, cardNumber)
 
 private val NameTagGap = 10.dp
 private val PillGrey: Color get() = com.mochyy.mochymusic.ui.theme.AppThemeState.palette.chip
@@ -197,6 +200,7 @@ internal fun UserProfilePage(
         Column(
             modifier = Modifier
                 .fillMaxSize()
+                .statusBarShade(pageBg, WindowInsets.stableStatusBars.asPaddingValues().calculateTopPadding())
                 .verticalScroll(rememberScrollState()),
         ) {
             Box(

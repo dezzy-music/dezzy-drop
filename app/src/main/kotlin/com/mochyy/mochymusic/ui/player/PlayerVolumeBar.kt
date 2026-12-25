@@ -7,9 +7,12 @@ import android.content.IntentFilter
 import android.media.AudioManager
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsDraggedAsState
 import androidx.compose.foundation.interaction.collectIsPressedAsState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -28,6 +31,7 @@ import androidx.compose.material3.Slider
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.State
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
@@ -36,19 +40,30 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import com.mochyy.mochymusic.LocalPlayerConnection
 import com.mochyy.mochymusic.R
+import com.mochyy.mochymusic.playback.CastConnectionHandler
+import com.mochyy.mochymusic.ui.component.RemoteFocus
 import com.mochyy.mochymusic.ui.component.SeekBarStyle
 import com.mochyy.mochymusic.ui.component.SeekBarTrack
 import com.mochyy.mochymusic.ui.player.studio.PlayerMenuAction
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlin.math.roundToInt
 
 /** the bar's own height, from the volume line to the bottom of its buttons */
@@ -84,13 +99,23 @@ internal fun PlayerVolumeBar(
     if (LocalPlayerConnection.current == null) return
     val visible by remember { derivedStateOf { progressProvider() > 0.98f } }
     if (!visible) return
+    val cast = LocalPlayerConnection.current?.service?.castConnectionHandler
+    val isCasting by remember(cast) { cast?.isCasting ?: MutableStateFlow(false) }.collectAsState()
+    val isRelativeVolume by remember(cast) { cast?.isRelativeVolume ?: MutableStateFlow(false) }.collectAsState()
     Column(
         verticalArrangement = Arrangement.SpaceBetween,
         modifier = modifier
             .fillMaxWidth()
             .height(PlayerVolumeBarHeight),
     ) {
-        VolumeRow(listening = !preview)
+        if (!preview && isCasting && isRelativeVolume && cast != null) {
+            RelativeCastVolumeButtons(
+                cast = cast,
+                modifier = Modifier.padding(horizontal = VolumeRowInset),
+            )
+        } else {
+            VolumeRow(listening = !preview)
+        }
         Row(
             verticalAlignment = Alignment.CenterVertically,
             modifier = Modifier
@@ -108,6 +133,59 @@ internal fun PlayerVolumeBar(
                         hasShadow = false,
                     )
                 }
+            }
+        }
+    }
+}
+
+/**
+ * Relative volume buttons (− / mute / +) shown only while casting to a receiver
+ * that cannot report an absolute level (Roku ECP). Shares the handler's ~8 steps/sec cap.
+ */
+@Composable
+internal fun RelativeCastVolumeButtons(
+    cast: CastConnectionHandler,
+    modifier: Modifier = Modifier,
+    height: Dp = 28.dp,
+    tint: Color = Color.White,
+) {
+    val haptic = LocalHapticFeedback.current
+    Row(
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        modifier = modifier
+            .fillMaxWidth()
+            .height(height),
+    ) {
+        listOf(
+            Triple(R.drawable.volume_down, R.string.cast_volume_down) { cast.volumeStep(up = false) },
+            Triple(R.drawable.volume_mute, R.string.cast_mute) { cast.toggleMute() },
+            Triple(R.drawable.volume_up, R.string.cast_volume_up) { cast.volumeStep(up = true) },
+        ).forEach { (iconRes, labelRes, onTap) ->
+            val label = stringResource(labelRes)
+            val interaction = remember { MutableInteractionSource() }
+            Box(
+                contentAlignment = Alignment.Center,
+                modifier = Modifier
+                    .weight(1f)
+                    .height(height)
+                    .clip(RoundedCornerShape(50))
+                    .background(tint.copy(alpha = 0.14f))
+                    .clickable(interactionSource = interaction, indication = RemoteFocus) {
+                        haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                        onTap()
+                    }
+                    .semantics {
+                        contentDescription = label
+                        role = Role.Button
+                    },
+            ) {
+                Icon(
+                    painter = painterResource(iconRes),
+                    contentDescription = null,
+                    tint = tint,
+                    modifier = Modifier.size(18.dp),
+                )
             }
         }
     }

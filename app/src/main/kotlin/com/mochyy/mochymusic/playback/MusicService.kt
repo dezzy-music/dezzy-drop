@@ -4,6 +4,8 @@
 
 package com.mochyy.mochymusic.playback
 
+import com.mochyy.mochymusic.modules.moduleAccess
+
 import com.mochyy.mochymusic.social.SocialFeatures
 
 import android.app.Notification
@@ -203,6 +205,11 @@ import com.mochyy.mochymusic.extensions.currentMetadata
 import com.mochyy.mochymusic.extensions.findNextMediaItemById
 import com.mochyy.mochymusic.extensions.isAutoplay
 import com.mochyy.mochymusic.extensions.isManualQueued
+import com.mochyy.mochymusic.extensions.isSmart
+import com.mochyy.mochymusic.extensions.withSmart
+import com.mochyy.mochymusic.playback.smart.SmartPool
+import com.mochyy.mochymusic.playback.smart.SmartQueue
+import com.mochyy.mochymusic.playback.smart.SmartShuffleStore
 import com.mochyy.mochymusic.extensions.withAutoplay
 import com.mochyy.mochymusic.extensions.withManualQueued
 import com.mochyy.mochymusic.extensions.mediaItems
@@ -324,6 +331,7 @@ import java.time.LocalDateTime
 import javax.inject.Inject
 import kotlin.coroutines.coroutineContext
 import kotlin.time.Duration.Companion.seconds
+import com.mochyy.mochymusic.i18n.appText
 
 private const val INSTANT_SILENCE_SKIP_STEP_MS = 15_000L
 
@@ -383,7 +391,24 @@ class MusicService :
         if (!playerInitialized.value) return
         val item = player.currentMediaItem ?: return
         if (player.playbackState == Player.STATE_ENDED) return
-        saveAudiobookPosition(item.mediaId, player.currentPosition)
+        // while casting the phone's player sits paused at an old second: the tv's position is the real one
+        val cast = castConnectionHandler?.takeIf { it.isCasting.value }
+        saveAudiobookPosition(item.mediaId, cast?.currentPositionNow() ?: player.currentPosition)
+    }
+
+    /** a book's or episode's place as the tv reports it (the cast handler calls this every few seconds, on pause, on change and on leaving) */
+    internal fun saveSpokenProgressFromCast(mediaId: String, positionMs: Long, durationMs: Long, ended: Boolean = false) {
+        when {
+            isAudiobookMediaId(mediaId) -> saveAudiobookPosition(mediaId, positionMs, ended)
+            mediaId.isPodcastMediaId() && ended -> scope.launch {
+                runCatching { PodcastPlayback.finish(this@MusicService, mediaId, positionMs, durationMs) }
+                    .onFailure { timber.log.Timber.w(it, "Could not mark the episode as finished") }
+            }
+            mediaId.isPodcastMediaId() -> {
+                PodcastPlayback.position(mediaId, positionMs, durationMs)
+                PodcastPlayback.persist(this, mediaId, positionMs, durationMs)
+            }
+        }
     }
 
     private fun saveAudiobookPosition(id: String?, positionMs: Long, ended: Boolean = false) {
@@ -510,15 +535,70 @@ class MusicService :
     val streamFailure = MutableStateFlow<StreamFailure?>(null)
     private var failureJob: Job? = null
     private val isNetworkConnected = MutableStateFlow(false)
+    val online: kotlinx.coroutines.flow.StateFlow<Boolean> get() = isNetworkConnected
+
+    private val smartQueue by lazy {
+        SmartQueue(
+            scope = scope,
+            player = { player },
+            active = { SmartShuffleStore.on.value && player.shuffleModeEnabled && smartAvailable },
+            mixable = {
+                val id = player.currentMediaItem?.mediaId
+                !id.isRadioMediaId() && !id.isPodcastMediaId() && !isAudiobookMediaId(id) &&
+                    !currentQueue.isSongRadio && !currentQueue.continuesAsRadio
+            },
+            loading = { initialQueueLoading },
+            generation = { queueGeneration },
+            listId = ::smartListId,
+            find = { listId, list, want, skip -> findSmart(listId, list, want, skip) },
+            changed = {
+                scheduleCrossfade()
+                if (dataStore.get(PersistentQueueKey, true)) saveQueueToDisk()
+            },
+        )
+    }
+
+    /** smart shuffle's songs come from the internet, so without it there's only the normal one */
+    val smartAvailable: Boolean get() = isNetworkConnected.value && !com.mochyy.mochymusic.utils.OfflineMode.isOn
+
+    /** which list the queue's suggestions belong to: a playlist's id, or the queue's own name when it isn't one */
+    fun smartListId(): String = (currentQueue as? ListQueue)?.smartListId ?: activePlaylistId ?: "t:${queueTitle.orEmpty()}"
+
+    suspend fun findSmart(listId: String, list: List<MediaItem>, want: Int, skip: Set<String> = emptySet()): List<MediaItem> =
+        SmartPool.take(
+            this, database, listId, list, want, skip,
+            hideExplicit = dataStore.get(HideExplicitKey, false),
+            hideVideos = dataStore.get(HideVideoSongsKey, false),
+        )
+
+    /** what a tap on shuffle does everywhere: off, shuffle, smart, and off again */
+    fun cycleShuffle() {
+        when {
+            !player.shuffleModeEnabled -> setShuffle(on = true, smart = false)
+            !SmartShuffleStore.on.value && smartAvailable -> setShuffle(on = true, smart = true)
+            else -> setShuffle(on = false, smart = false)
+        }
+    }
+
+    fun setShuffle(on: Boolean, smart: Boolean) {
+        SmartShuffleStore.setOn(smart)
+        if (player.shuffleModeEnabled != on) player.shuffleModeEnabled = on
+        smartQueue.sync()
+    }
+
+    fun remixSmart() = smartQueue.remix()
     // tracks live playback so background timers rest completely while paused
     private val isPlayingFlow = MutableStateFlow(false)
 
     private lateinit var audioQuality: com.mochyy.mochymusic.constants.AudioQuality
 
-    // the catalog's quality node unplugged on a split stream: it streams at its own auto pick
+    // respects Data Saver first, then the app graph's quality node, falling back to AUTO if unplugged
     private val streamQuality: com.mochyy.mochymusic.constants.AudioQuality
-        get() = if (com.mochyy.mochymusic.modules.graph.AppRoutes.usesQuality(com.mochyy.mochymusic.modules.graph.Slot.Stream, com.mochyy.mochymusic.modules.SourceModules.YouTubeId)) audioQuality
-        else com.mochyy.mochymusic.constants.AudioQuality.AUTO
+        get() = when {
+            com.mochyy.mochymusic.utils.DataSaver.isActive(this) -> com.mochyy.mochymusic.constants.AudioQuality.LOW
+            com.mochyy.mochymusic.modules.graph.AppRoutes.usesQuality(com.mochyy.mochymusic.modules.graph.Slot.Stream, com.mochyy.mochymusic.modules.SourceModules.YouTubeId) -> audioQuality
+            else -> com.mochyy.mochymusic.constants.AudioQuality.AUTO
+        }
     private lateinit var ipVersion: IpVersion
 
     private var currentQueue: Queue = EmptyQueue
@@ -576,7 +656,40 @@ class MusicService :
 
     // muted by the user, or Dezzy Connect "only there": this phone follows the song without a sound. It sits on top of the
     // volume, crossfade and Crossmix levels the same way mute does, so none of them needs to know about it
-    private fun silenced(): Boolean = isMuted.value || com.mochyy.mochymusic.connect.DezzyConnectSession.silentHere.value
+    // with a tv connected the phone's own player never makes sound: even if it starts for an instant (the gap between one song and the next), it is at volume 0
+    private val tvHoldsSound = MutableStateFlow(false)
+
+    private fun silenced(): Boolean = isMuted.value || com.mochyy.mochymusic.connect.DezzyConnectSession.silentHere.value || tvHoldsSound.value
+
+    internal fun isNewCastActive(): Boolean =
+        castConnectionHandler?.let { it.newCastEngineEnabled && (it.isCasting.value || it.isReconnecting.value) } == true
+
+    private fun isLocalPlaybackBlockedByCast(): Boolean =
+        castConnectionHandler?.isCasting?.value == true || isNewCastActive()
+
+    private fun effectiveIsPlaying(): Boolean {
+        val cast = castConnectionHandler
+        return if (cast != null && cast.newCastEngineEnabled && cast.isCasting.value) {
+            cast.castIsPlaying.value && !cast.castIsBuffering.value
+        } else {
+            player.isPlaying
+        }
+    }
+
+    internal fun logIfPhoneAudibleWhileCasting(where: String) {
+        val handler = castConnectionHandler ?: return
+        if (!handler.isCasting.value && !handler.isReconnecting.value && !tvHoldsSound.value) return
+        if (!::player.isInitialized) return
+        val localAudible = player.volume > 0f || player.isPlaying || player.playWhenReady
+        val secAudible = secondaryPlayer?.let { it.volume > 0f || it.isPlaying || it.playWhenReady } == true
+        val fadeAudible = fadingPlayer?.let { it.volume > 0f || it.isPlaying || it.playWhenReady } == true
+        if (localAudible || secAudible || fadeAudible) {
+            timber.log.Timber.tag("DezzyCast").w(
+                "PHONE AUDIBLE WHILE CASTING (%s): vol=%.2f playing=%s pwr=%s sec=%s fade=%s",
+                where, player.volume, player.isPlaying, player.playWhenReady, secAudible, fadeAudible,
+            )
+        }
+    }
 
     /** audio pass's "turn these off": every setting that keeps songs off the exclusive output goes back to neutral, remembering how it was */
     fun clearPassBlockers() {
@@ -643,6 +756,8 @@ class MusicService :
     private val moduleStreamHeaders = java.util.concurrent.ConcurrentHashMap<String, Map<String, String>>()
     // which provider each song was last handed to (a module id, or "youtube")
     private val resolvedSourceIds = java.util.concurrent.ConcurrentHashMap<String, String>()
+    private val moduleStreamUrls = java.util.concurrent.ConcurrentHashMap<String, Pair<String, String>>()
+    private val refreshedModuleUrls = java.util.concurrent.ConcurrentHashMap<String, String>()
     // the providers picked by hand in stream info, by song; they win over the order until they stop having it
     private val forcedRoutes = java.util.concurrent.ConcurrentHashMap<String, ForcedRoute>()
     private val _playingFrom = MutableStateFlow<Map<String, PlayingFrom>>(emptyMap())
@@ -776,6 +891,13 @@ class MusicService :
     ): com.mochyy.mochymusic.crossmix.TrackAnalysis? =
         crossmixAnalysisRepository.analyze(item, wholeTrack = true, forEditor = true, onPartial = onPartial)
 
+    /** the whole song's beats, with [onHeard] getting the beats of what's been read so far every few seconds */
+    suspend fun analyzeBeats(
+        item: MediaItem,
+        onHeard: (com.mochyy.mochymusic.crossmix.TrackAnalysis) -> Unit,
+    ): com.mochyy.mochymusic.crossmix.TrackAnalysis? =
+        crossmixAnalysisRepository.analyze(item, wholeTrack = true, forEditor = true, onPartial = onHeard, beatsSoFar = true)
+
     fun cachedTrackAnalysis(mediaId: String): com.mochyy.mochymusic.crossmix.TrackAnalysis? =
         crossmixAnalysisRepository.cachedFromDisk(mediaId)
 
@@ -894,7 +1016,7 @@ class MusicService :
     /** A sync that finished with its sheet closed says how it went in the banner. */
     private fun announceLyricsSync(state: com.mochyy.mochymusic.lyrics.LyricsAutoSync.State) {
         val text = when (state) {
-            is com.mochyy.mochymusic.lyrics.LyricsAutoSync.State.Synced -> "Lyrics synced to the singing"
+            is com.mochyy.mochymusic.lyrics.LyricsAutoSync.State.Synced -> appText(R.string.txt_lyrics_synced_to_the_singing)
             is com.mochyy.mochymusic.lyrics.LyricsAutoSync.State.Failed -> state.message
             else -> return
         }
@@ -969,7 +1091,9 @@ class MusicService :
     private var retryCount = 0
     private var silenceSkipJob: Job? = null
 
-    private val songUrlCache = HashMap<String, Pair<String, Long>>()
+    private data class CachedSongUrl(val url: String, val expiresAtMs: Long, val tierKey: String)
+
+    private val songUrlCache = java.util.concurrent.ConcurrentHashMap<String, CachedSongUrl>()
 
     // headers each stream request needs, because googlevideo rejects a cached url sent withot them
     private val songStreamHeaders = java.util.concurrent.ConcurrentHashMap<String, Map<String, String>>()
@@ -986,6 +1110,10 @@ class MusicService :
     private var currentMediaIdRetryCount = mutableMapOf<String, Int>()
     private val MAX_RETRY_PER_SONG = 3
     private val RETRY_DELAY_MS = 1000L
+
+    // about six minutes of pauses for the song that's playing, under the ten the player allows a song to load
+    private val WALL_WAITS_CURRENT = 5
+    private val WALL_WAITS_NEXT = 12
     private val STREAM_RETRY_INTERVAL_MS = 5000L
 
     private val recentlyFailedSongs = mutableSetOf<String>()
@@ -1078,11 +1206,9 @@ class MusicService :
                 keepIds.add(player.getMediaItemAt(next).mediaId)
             }
         }
-        synchronized(songUrlCache) {
-            songUrlCache.entries.removeIf { (id, entry) -> id !in keepIds && entry.second <= now }
-            if (songUrlCache.size > 64) {
-                songUrlCache.keys.retainAll(keepIds)
-            }
+        songUrlCache.entries.removeIf { (id, entry) -> id !in keepIds && entry.expiresAtMs <= now }
+        if (songUrlCache.size > 64) {
+            songUrlCache.keys.retainAll(keepIds)
         }
         songStreamHeaders.keys.retainAll(keepIds)
         moduleStreamHeaders.keys.removeIf { key -> keepIds.none { key.endsWith("|$it") || key == it } }
@@ -1102,6 +1228,8 @@ class MusicService :
         if (failedInfiniteSeeds.size > 64) failedInfiniteSeeds.clear()
         streamFacts.update { all -> all.filterKeys { it in keepIds } }
         _playingFrom.update { all -> all.filterKeys { it in keepIds } }
+        moduleStreamUrls.keys.retainAll(keepIds)
+        refreshedModuleUrls.keys.retainAll(keepIds)
         playerCrossmixProcessors.values.forEach { it.releaseIdleBuffers() }
         if (crossmixAnalysisInit) crossmixAnalysisRepository.trimMemory()
         if (audioAnalysisInit) audioAnalysis.trimMemory()
@@ -1116,7 +1244,7 @@ class MusicService :
 
             if (hasBluetooth) {
                 if (dataStore.get(ResumeOnBluetoothConnectKey, false)) {
-                    if (player.playbackState == Player.STATE_READY && !player.isPlaying) {
+                    if (player.playbackState == Player.STATE_READY && !player.isPlaying && !isNewCastActive()) {
                         player.play()
                     }
                 }
@@ -1160,7 +1288,7 @@ class MusicService :
             CHANNEL_ID,
             R.string.music_player
         ).apply {
-            setSmallIcon(AppIcons.smallIconRes(this@MusicService))
+            setSmallIcon(AppIcons.brandMark(this@MusicService).resId)
         }
         setMediaNotificationProvider(DynamicSmallIconMediaNotificationProvider(this, notificationProvider))
         audioOutputs.onRouteChanged = ::applyOutputRoute
@@ -1168,6 +1296,7 @@ class MusicService :
         audioOutputs.passthrough = dataStore.get(UsbPassthroughKey, false)
         audioOutputs.resampler = dataStore.get(HiFiResamplerKey, false)
         audioOutputs.start()
+        sourceModules.audioOutput.bind(audioOutputs)
         audioPass.start()
         player = createExoPlayer()
         player.addListener(this@MusicService)
@@ -1178,6 +1307,7 @@ class MusicService :
         dropLocalSongCopies()
         serviceSyncEngine.syncConnectedInBackground()
         sleepTimer = SleepTimer(scope, player)
+        sleepTimer.onSleep = { castConnectionHandler?.takeIf { it.isCasting.value }?.pause() }
         player.addListener(sleepTimer)
 
         scope.launch {
@@ -1238,10 +1368,11 @@ class MusicService :
                 ).setBitmapLoader(CacheBitmapLoader(CoilBitmapLoader(this, scope)))
                 .build()
         scope.launch {
-            AppIcons.smallIconFlow(this@MusicService)
+            AppIcons.markChangeFlow(this@MusicService)
                 .drop(1)
-                .collect { (iconRes, _) ->
-                    notificationProvider.setSmallIcon(iconRes)
+                .collect {
+                    val mark = AppIcons.brandMark(this@MusicService)
+                    notificationProvider.setSmallIcon(mark.resId)
                     if (player.currentMediaItem == null) {
                         runCatching {
                             getSystemService(NotificationManager::class.java)
@@ -1362,6 +1493,15 @@ class MusicService :
         scope.launch {
             connectivityObserver.networkStatus.collect { isConnected ->
                 isNetworkConnected.value = isConnected
+                if (isConnected) {
+                    smartQueue.sync()
+                } else {
+                    // a short drop changes nothing; a real one leaves only your songs coming up
+                    launch {
+                        delay(SMART_OFFLINE_AFTER_MS)
+                        if (!isNetworkConnected.value) smartQueue.sync()
+                    }
+                }
                 if (isConnected && waitingForNetworkConnection.value) {
                     triggerRetry()
                 }
@@ -1390,6 +1530,10 @@ class MusicService :
 
                     Timber.tag("MusicService").i("QUALITY CHANGED: $oldQuality -> $newQuality")
 
+                    // drop every cached URL from the previous quality tier so queued tracks also fetch at the new tier
+                    songUrlCache.clear()
+                    songStreamHeaders.clear()
+
                     val mediaId = player.currentMediaItem?.mediaId ?: return@collect
                     // a downloaded song plays its own file, so the new quality only applies to what streams from now on
                     if (isFullyDownloaded(mediaId)) return@collect
@@ -1399,7 +1543,6 @@ class MusicService :
 
                     Timber.tag("MusicService").i("RELOADING STREAM: $mediaId at position ${currentPosition}ms")
 
-                    songUrlCache.remove(mediaId)
                     bypassCacheForQualityChange.add(mediaId)
 
                     // stop first, dropping the spans under a running loader blocked the main thread
@@ -1410,7 +1553,7 @@ class MusicService :
                     }
                     player.seekTo(currentIndex, currentPosition)
                     player.prepare()
-                    player.playWhenReady = wasPlaying
+                    player.playWhenReady = if (isNewCastActive()) false else wasPlaying
                 }
         }
 
@@ -1436,19 +1579,20 @@ class MusicService :
                     player.stop()
                     player.seekTo(currentIndex, currentPosition)
                     player.prepare()
-                    if (wasPlaying) {
+                    if (wasPlaying && !isNewCastActive()) {
                         player.play()
                     }
                 }
         }
 
-        combine(playerVolume, isMuted, com.mochyy.mochymusic.connect.DezzyConnectSession.silentHere) { volume, muted, silent ->
-            if (muted || silent) 0f else volume
+        combine(playerVolume, isMuted, com.mochyy.mochymusic.connect.DezzyConnectSession.silentHere, tvHoldsSound) { volume, muted, silent, tv ->
+            if (muted || silent || tv) 0f else volume
         }.collectLatest(scope) {
             // fades set the volume themselves each frame scaled by this, setting it mid-blend made the new song jump to full
             if (!transport.isFading && !isCrossfading) player.volume = it * djDuck
             // guard with crossmixDirectorInit so startup doesn't eagerly boot crossmix when unused
             if (crossmixDirectorInit && crossmixDirector.isTransitioning) fadingPlayer?.volume = it * djDuck
+            logIfPhoneAudibleWhileCasting("volumeCombine")
         }
 
         // block audio recording in security & privacy: app-wide for every player made from now on, and the playing one is moved over straight away
@@ -1497,7 +1641,7 @@ class MusicService :
 
         currentSong.debounce(1000).collect(scope) { song ->
             updateNotification()
-            updateWidgetUI(player.isPlaying)
+            updateWidgetUI(effectiveIsPlaying())
         }
 
         combine(
@@ -1792,12 +1936,12 @@ class MusicService :
         val mixerProcessor = com.mochyy.mochymusic.eq.mixer.MixerAudioProcessor(audioLab.mixer)
         val stageProcessor = com.mochyy.mochymusic.eq.audio.StageAudioProcessor(audioFx)
         val spatialProcessor = SpatialAudioProcessor(audioFx)
-        val reverbProcessor = ReverbAudioProcessor(audioFx)
+        val crossmixProcessor = CrossmixTransitionAudioProcessor()
+        val reverbProcessor = ReverbAudioProcessor(audioFx, crossmixProcessor::nextInputMs)
         val loudnessProcessor = LoudnessAudioProcessor(audioFx, trackLevel)
         val eightDProcessor = EightDAudioProcessor(audioFx)
 
         val silenceProcessor = SilenceDetectorAudioProcessor { handleLongSilenceDetected() }
-        val crossmixProcessor = CrossmixTransitionAudioProcessor()
         val spectrum = com.mochyy.mochymusic.playback.audio.AudioSpectrum()
         val inspector = StreamInspector()
 
@@ -2015,7 +2159,7 @@ class MusicService :
                         delay(300)
                         if (hasAudioFocus && wasPlayingBeforeAudioFocusLoss && !player.isPlaying) {
 
-                            if (castConnectionHandler?.isCasting?.value != true) {
+                            if (!isLocalPlaybackBlockedByCast()) {
                                 player.play()
                             }
                             wasPlayingBeforeAudioFocusLoss = false
@@ -2167,7 +2311,7 @@ class MusicService :
         }
         if (!wasPlayingBeforeCall) return
         wasPlayingBeforeCall = false
-        if (castConnectionHandler?.isCasting?.value != true) player.play()
+        if (!isLocalPlaybackBlockedByCast()) player.play()
     }
 
     /** Marks the songs the user had queued by hand when the queue was saved, and reattaches the playlist id for Mix It, so a restart doesn't lose either. */
@@ -2185,13 +2329,18 @@ class MusicService :
             if (!file.exists()) return@runCatching null
             file.readText().trim().ifBlank { null }
         }.getOrNull()
-        if (manual.isEmpty() && savedPlaylistId == playlistId) return this
+        // its first line is the list the new songs were for, its second the places they had
+        val smart = runCatching { filesDir.resolve(PERSISTENT_SMART_QUEUE_FILE).takeIf { it.exists() }?.readLines() }.getOrNull().orEmpty()
+        val smartList = smart.getOrNull(0)?.ifBlank { null }
+        val smartPlaces = smart.getOrNull(1).orEmpty().split(',').mapNotNullTo(HashSet()) { it.toIntOrNull() }
+        if (manual.isEmpty() && smartPlaces.isEmpty() && smartList == null && savedPlaylistId == playlistId) return this
         return ListQueue(
             title = title,
-            items = if (manual.isEmpty()) items else items.mapIndexed { i, item -> if (i in manual) item.withManualQueued(true) else item },
+            items = items.mapIndexed { i, item -> item.withManualQueued(i in manual || item.isManualQueued).withSmart(i in smartPlaces) },
             startIndex = startIndex,
             position = position,
             playlistId = savedPlaylistId,
+            smartListId = smartList ?: savedPlaylistId,
         )
     }
 
@@ -2199,6 +2348,7 @@ class MusicService :
         runCatching { filesDir.resolve(PERSISTENT_QUEUE_FILE).delete() }
         runCatching { filesDir.resolve(PERSISTENT_AUTOMIX_FILE).delete() }
         runCatching { filesDir.resolve(PERSISTENT_MANUAL_QUEUE_FILE).delete() }
+        runCatching { filesDir.resolve(PERSISTENT_SMART_QUEUE_FILE).delete() }
         runCatching { filesDir.resolve(PERSISTENT_PLAYLIST_ID_FILE).delete() }
         runCatching { filesDir.resolve(PERSISTENT_PLAYER_STATE_FILE).delete() }
     }
@@ -2218,7 +2368,7 @@ class MusicService :
         }
 
         waitingForNetworkConnection.value = true
-        com.mochyy.mochymusic.ui.component.TopToaster.error("Stream failed: no internet connection")
+        com.mochyy.mochymusic.ui.component.TopToaster.error(appText(R.string.txt_stream_failed, appText(R.string.txt_no_internet_connection)))
 
         retryJob?.cancel()
         retryJob = scope.launch {
@@ -2259,7 +2409,7 @@ class MusicService :
             player.seekTo(nextWindowIndex, C.TIME_UNSET)
             player.prepare()
 
-            if (castConnectionHandler?.isCasting?.value != true) {
+            if (!isLocalPlaybackBlockedByCast()) {
                 player.play()
             }
             return
@@ -2303,10 +2453,10 @@ class MusicService :
         codec ?: return
         val rate = sampleRate?.takeIf { it > 0 }
         val text = when {
-            !com.mochyy.mochymusic.modules.DeviceDecoders.canPlay(codec) -> "No $codec decoder available on this phone"
+            !com.mochyy.mochymusic.modules.DeviceDecoders.canPlay(codec) -> appText(R.string.txt_no_decoder_available_on_this, codec)
             rate != null && !com.mochyy.mochymusic.modules.DeviceDecoders.canPlay(codec, rate) ->
-                "No $codec decoder for ${if (rate % 1000 == 0) "${rate / 1000}" else "%.1f".format(rate / 1000f)} kHz on this phone"
-            else -> "This phone can't decode this $codec"
+                appText(R.string.txt_no_decoder_for_khz_on, codec, if (rate % 1000 == 0) "${rate / 1000}" else "%.1f".format(rate / 1000f))
+            else -> appText(R.string.txt_this_phone_can_t_decode, codec)
         }
         decoderNotices[mediaId] = DecoderNotice(text, from)
     }
@@ -2316,8 +2466,8 @@ class MusicService :
         val notice = decoderNotices.remove(mediaId) ?: return
         val source = resolvedSourceIds[mediaId] ?: return
         if (source == notice.from) return
-        val codec = streamFacts.value[mediaId]?.codec?.let { " in $it" }.orEmpty()
-        showBanner("${notice.text} · playing$codec on ${sourceModules.nameOf(source)}")
+        val codec = streamFacts.value[mediaId]?.codec?.let { appText(R.string.txt_in, it) }.orEmpty()
+        showBanner(appText(R.string.txt_playing_on, notice.text, codec, sourceModules.nameOf(source)))
     }
 
     /** A failed stream the player has given up on: says so, and skips after the timeout unless that's turned off. */
@@ -2331,7 +2481,7 @@ class MusicService :
                 delay(STREAM_RETRY_INTERVAL_MS)
                 Timber.tag(TAG).d("Retrying the failed stream")
                 player.prepare()
-                player.play()
+                if (!isNewCastActive()) player.play()
             }
             return
         }
@@ -2383,12 +2533,12 @@ class MusicService :
         val reason = when {
             // a file on the phone failing has nothing to do with the connection
             (!isNetworkConnected.value && player.currentMediaItem?.let(::playsOffline) != true) ||
-                (e != null && isNetworkRelatedError(e)) -> "no internet connection"
-            e != null && getHttpResponseCode(e) != null -> "server error ${getHttpResponseCode(e)}"
+                (e != null && isNetworkRelatedError(e)) -> appText(R.string.txt_no_internet_connection)
+            e != null && getHttpResponseCode(e) != null -> appText(R.string.txt_server_error, getHttpResponseCode(e))
             e != null -> plainReason(e)
-            else -> "unknown error"
+            else -> appText(R.string.txt_unknown_error)
         }
-        com.mochyy.mochymusic.ui.component.TopToaster.error("Stream failed: $reason")
+        com.mochyy.mochymusic.ui.component.TopToaster.error(appText(R.string.txt_stream_failed, reason))
     }
 
     // the module the failed song streamed from, when it refused it with its license or a 401/403, which a stale sign in does
@@ -2413,18 +2563,40 @@ class MusicService :
         return when {
             noProvider != null -> noProvider.message.orEmpty()
             lookupReason != null -> lookupReason
-            causes.any { it is java.net.SocketTimeoutException } -> "connection timed out"
-            causes.any { it is java.net.SocketException || it is java.io.EOFException } -> "connection interrupted"
-            causes.any { it is javax.net.ssl.SSLException } -> "secure connection failed"
-            causes.any { it is java.io.FileNotFoundException } -> "stream not found"
-            causes.any { it is androidx.media3.datasource.cache.Cache.CacheException } -> "cache error"
-            e.errorCode == PlaybackException.ERROR_CODE_IO_UNSPECIFIED -> "stream interrupted"
-            isContainerParseError(e) -> "the audio file came back broken"
+            causes.any { it is java.net.SocketTimeoutException } -> appText(R.string.txt_connection_timed_out)
+            causes.any { it is java.net.SocketException || it is java.io.EOFException } -> appText(R.string.txt_connection_interrupted)
+            causes.any { it is javax.net.ssl.SSLException } -> appText(R.string.txt_secure_connection_failed)
+            causes.any { it is java.io.FileNotFoundException } -> appText(R.string.txt_stream_not_found)
+            causes.any { it is androidx.media3.datasource.cache.Cache.CacheException } -> appText(R.string.txt_cache_error)
+            e.errorCode == PlaybackException.ERROR_CODE_IO_UNSPECIFIED -> appText(R.string.txt_stream_interrupted)
+            isContainerParseError(e) -> appText(R.string.txt_the_audio_file_came_back)
             else -> e.errorCodeName.removePrefix("ERROR_CODE_").lowercase().replace('_', ' ')
         }
     }
 
     private fun updateNotification() {
+        val rokuRelativeVolume = castConnectionHandler?.let { it.isCasting.value && it.isRelativeVolume.value } == true
+        if (rokuRelativeVolume) {
+            val rokuButtons = listOf(
+                CommandButton.Builder()
+                    .setDisplayName(getString(R.string.cast_volume_down))
+                    .setIconResId(R.drawable.volume_down)
+                    .setSessionCommand(com.mochyy.mochymusic.constants.MediaSessionConstants.CommandCastVolumeDown)
+                    .build(),
+                CommandButton.Builder()
+                    .setDisplayName(getString(R.string.cast_mute))
+                    .setIconResId(R.drawable.volume_mute)
+                    .setSessionCommand(com.mochyy.mochymusic.constants.MediaSessionConstants.CommandCastToggleMute)
+                    .build(),
+                CommandButton.Builder()
+                    .setDisplayName(getString(R.string.cast_volume_up))
+                    .setIconResId(R.drawable.volume_up)
+                    .setSessionCommand(com.mochyy.mochymusic.constants.MediaSessionConstants.CommandCastVolumeUp)
+                    .build(),
+            )
+            mediaSession.setCustomLayout(rokuButtons)
+            return
+        }
         if (player.currentMediaItem?.mediaId.isRadioMediaId() || player.currentMediaItem?.mediaId.isPodcastMediaId() ||
             isAudiobookMediaId(player.currentMediaItem?.mediaId)
         ) {
@@ -2600,7 +2772,7 @@ class MusicService :
         player.playbackParameters = PlaybackParameters(1f, 1f)
         player.skipSilenceEnabled = false
         player.prepare()
-        player.play()
+        if (!isNewCastActive()) player.play()
     }
 
     private fun prepareExperiencePlayback(title: String?) {
@@ -2647,7 +2819,7 @@ class MusicService :
         player.playbackParameters = PlaybackParameters(selection.speed.coerceIn(0.5f, 3f))
         player.skipSilenceEnabled = false
         player.prepare()
-        player.play()
+        if (!isNewCastActive()) player.play()
         audiobookProgressJob?.cancel()
         audiobookProgressJob = scope.launch {
             while (isAudiobookMediaId(player.currentMediaItem?.mediaId)) {
@@ -2698,7 +2870,7 @@ class MusicService :
         }
         if (currentId == selection.item.mediaId && player.playbackState != Player.STATE_ENDED && player.playerError == null) {
             player.setPlaybackSpeed(selection.speed.coerceIn(0.5f, 3f))
-            player.play()
+            if (!isNewCastActive()) player.play()
             return
         }
         if (!currentId.isPodcastMediaId() && !currentId.isRadioMediaId() && !isAudiobookMediaId(currentId) &&
@@ -2716,7 +2888,7 @@ class MusicService :
         player.playbackParameters = PlaybackParameters(selection.speed.coerceIn(0.5f, 3f))
         player.skipSilenceEnabled = PodcastLibrary.library.value.index.settings.skipSilence
         player.prepare()
-        player.play()
+        if (!isNewCastActive()) player.play()
         podcastProgressJob?.cancel()
         podcastProgressJob = scope.launch {
             while (player.currentMediaItem?.mediaId.isPodcastMediaId()) {
@@ -2733,6 +2905,8 @@ class MusicService :
     private fun savePodcastPosition() {
         if (!playerInitialized.value) return
         val id = player.currentMediaItem?.mediaId
+        // while casting the cast handler saves the tv's position itself; the paused phone player's is old
+        if (castConnectionHandler?.isCasting?.value == true) return
         if (id.isPodcastMediaId() && player.playbackState == Player.STATE_READY) {
             PodcastPlayback.position(id, player.currentPosition, player.duration)
             PodcastPlayback.persist(this, id, player.currentPosition, player.duration)
@@ -2799,7 +2973,7 @@ class MusicService :
             // the songs the user queued stay: they follow the song picked, and the rest of its queue lands behind them
             player.setMediaItems(listOf(queue.preloadItem!!.toMediaItem()) + manual)
             player.prepare()
-            player.playWhenReady = playWhenReady
+            player.playWhenReady = if (isNewCastActive()) false else playWhenReady
         }
         scope.launch(SilentHandler) {
             try {
@@ -2809,6 +2983,7 @@ class MusicService :
                     initialQueueLoading = false
                     // Even if the initial load failed or came back short, make sure there's something next.
                     ensureQueueRunway()
+                    smartQueue.sync()
                 }
             }
         }
@@ -2874,7 +3049,7 @@ class MusicService :
             } else {
                 player.setMediaItems(items, startIndex, initialStatus.position)
                 player.prepare()
-                player.playWhenReady = playWhenReady
+                player.playWhenReady = if (isNewCastActive()) false else playWhenReady
             }
         }
 
@@ -3090,7 +3265,7 @@ class MusicService :
                     if (nextIndex != C.INDEX_UNSET) {
                         player.seekTo(nextIndex, 0)
                         player.prepare()
-                        player.play()
+                        if (!isNewCastActive()) player.play()
                     }
                 }
                 // That may have been the queue's last page, which is when Autoplay lines up.
@@ -3524,7 +3699,7 @@ class MusicService :
             player.setMediaItems(queued)
             player.prepare()
 
-            if (castConnectionHandler?.isCasting?.value != true) {
+            if (!isLocalPlaybackBlockedByCast()) {
                 player.play()
             }
             return
@@ -3892,23 +4067,61 @@ class MusicService :
         if (castConnectionHandler?.isCasting?.value == true &&
             castConnectionHandler?.isSyncingFromCast != true &&
             mediaItem != null) {
+            logIfPhoneAudibleWhileCasting("onMediaItemTransition")
             val metadata = mediaItem.metadata
-            if (metadata != null) {
-
-                val navigated = castConnectionHandler?.navigateToMediaIfInQueue(metadata.id) ?: false
-                if (!navigated) {
-
-                    castConnectionHandler?.loadMedia(metadata)
-                }
-            }
+            // a song, or radio / a podcast / an audiobook: the handler works out what it is from the item
+            val navigated = metadata?.let { castConnectionHandler?.navigateToMediaIfInQueue(it.id) } ?: false
+            if (!navigated) castConnectionHandler?.loadItem(mediaItem)
         }
+
+        startAutoRadioEdit(mediaItem)
 
         if (reason != Player.MEDIA_ITEM_TRANSITION_REASON_REPEAT) {
             ensureQueueRunway()
+            if (mediaItem?.isSmart == true) SmartPool.heard(smartListId(), mediaItem.mediaId)
+            smartQueue.sync()
         }
 
         if (dataStore.get(PersistentQueueKey, true)) {
             saveQueueToDisk()
+        }
+    }
+
+    private var autoRadioEditJob: Job? = null
+
+    /** plays the saved radio edit of this song by itself; does nothing when it is cast, in a room, with the DJ, with an Extras screen open or when the person chose the Original */
+    private fun startAutoRadioEdit(mediaItem: MediaItem?) {
+        autoRadioEditJob?.cancel()
+        autoRadioEditJob = null
+        val id = mediaItem?.metadata?.id ?: return
+        if (liveRadioItem || podcastItem || audiobookItem) return
+        if (!com.mochyy.mochymusic.extras.AutoRadioEdit.anySaved(this)) return
+        com.mochyy.mochymusic.extras.AutoRadioEdit.load(this)
+        fun blocked() = com.mochyy.mochymusic.extras.AutoRadioEdit.useOriginal.value ||
+            com.mochyy.mochymusic.extras.AutoRadioEdit.screens.get() > 0 ||
+            isLocalPlaybackBlockedByCast() ||
+            listenTogetherClient.roomState.value != null ||
+            djSession.state.value.active ||
+            player.currentMediaItem?.mediaId != id
+        if (blocked()) return
+        autoRadioEditJob = scope.launch {
+            var waited = 0
+            while (player.duration == androidx.media3.common.C.TIME_UNSET && waited < 50) {
+                delay(100)
+                waited++
+            }
+            val duration = player.duration
+            if (duration == androidx.media3.common.C.TIME_UNSET || blocked() || player.currentPosition > 2_000L) return@launch
+            val plan = withContext(Dispatchers.IO) { com.mochyy.mochymusic.extras.AutoRadioEdit.planFor(this@MusicService, id, duration) }
+            if (plan == null || blocked()) return@launch
+            com.mochyy.mochymusic.extras.LoopDriver(
+                player,
+                com.mochyy.mochymusic.extras.SegmentLooper(plan, loop = false),
+                blend = { true },
+                onChange = {},
+                forcePlay = false,
+                allowed = { !blocked() },
+            ).run()
         }
     }
 
@@ -3978,7 +4191,7 @@ class MusicService :
             if (repeatMode == REPEAT_MODE_ALL && player.mediaItemCount > 0) {
                 player.seekTo(0, 0)
                 player.prepare()
-                player.play()
+                if (!isNewCastActive()) player.play()
             } else {
                 // Ran out of songs (e.g. a page load failed earlier): try to extend and keep playing.
                 ensureQueueRunway()
@@ -4018,7 +4231,8 @@ class MusicService :
         if (!playWhenReady) saveAudiobookProgressIfPlaying()
         if (!playWhenReady) savePodcastPosition()
 
-        if (playWhenReady && castConnectionHandler?.isCasting?.value == true) {
+        if (playWhenReady && isLocalPlaybackBlockedByCast()) {
+            logIfPhoneAudibleWhileCasting("onPlayWhenReadyChanged")
             player.pause()
             return
         }
@@ -4054,7 +4268,7 @@ class MusicService :
             scheduleCrossfade()
             val isBufferingOrReady =
                 player.playbackState == Player.STATE_BUFFERING || player.playbackState == Player.STATE_READY
-            if (isBufferingOrReady && player.playWhenReady) {
+            if (isBufferingOrReady && player.playWhenReady && !isNewCastActive()) {
                 val focusGranted = requestAudioFocus()
                 if (focusGranted) {
                     openAudioEffectSession()
@@ -4068,16 +4282,19 @@ class MusicService :
         }
         if (events.contains(EVENT_TIMELINE_CHANGED)) {
             scheduleCrossfade()
+            castConnectionHandler?.onQueueOrModeChanged()
         }
 
         if (events.containsAny(Player.EVENT_IS_PLAYING_CHANGED)) {
-            isPlayingFlow.value = player.isPlaying
+            if (player.isPlaying) logIfPhoneAudibleWhileCasting("onIsPlayingChanged")
+            val playing = effectiveIsPlaying()
+            isPlayingFlow.value = playing
             updateFinePositionWake()
-            updateWidgetUI(player.isPlaying)
-            if (player.isPlaying) {
+            updateWidgetUI(playing)
+            if (player.isPlaying && !isNewCastActive()) {
                 com.mochyy.mochymusic.video.player.EnhancedPlayerManager.getInstance().pause()
                 startWidgetUpdates()
-            } else {
+            } else if (!isNewCastActive()) {
                 stopWidgetUpdates()
             }
         }
@@ -4116,6 +4333,7 @@ class MusicService :
     override fun onShuffleModeEnabledChanged(shuffleModeEnabled: Boolean) {
         if (isAudiobookMediaId(player.currentMediaItem?.mediaId)) return
         updateNotification()
+        updateWidgetUI(player.isPlaying)
         if (shuffleModeEnabled) {
 
             if (player.mediaItemCount == 0) return
@@ -4126,7 +4344,9 @@ class MusicService :
 
             applyShuffleOrder(currentIndex, totalCount, shufflePlaylistFirst, keepHistory = true)
         }
+        smartQueue.sync()
         scheduleCrossfade()
+        castConnectionHandler?.onQueueOrModeChanged()
 
         if (dataStore.get(RememberShuffleAndRepeatKey, true)) {
             scope.launch {
@@ -4148,6 +4368,7 @@ class MusicService :
         updateNotification()
         // a crossfade or mix planned before repeat one went on would still swap players at the end, and the song came round silent
         scheduleCrossfade()
+        castConnectionHandler?.onQueueOrModeChanged()
         scope.launch {
             dataStore.edit { settings ->
                 settings[RepeatModeKey] = repeatMode
@@ -4237,6 +4458,8 @@ class MusicService :
 
     override fun onPlaybackParametersChanged(playbackParameters: PlaybackParameters) {
         super.onPlaybackParametersChanged(playbackParameters)
+        // a book or podcast on the tv follows the speed the person picks
+        castConnectionHandler?.takeIf { it.isCasting.value }?.onSpokenSpeedChanged(playbackParameters.speed)
         // a faster song ends sooner: Discord's bar has to know
         publishPresence()
     }
@@ -4336,7 +4559,7 @@ class MusicService :
                 playOfflineSong(next)
             } else {
                 player.pause()
-                showBanner("Offline mode: nothing after this is on your device")
+                showBanner(appText(R.string.txt_offline_mode_nothing_after_this))
             }
             return
         }
@@ -4383,8 +4606,52 @@ class MusicService :
             )
         }
         // a module's copy that won't parse would fail the same way every time that module is asked
+        if (mediaId != null) moduleStreamUrls.remove(mediaId)?.let { (provider, url) ->
+            val removed = sourceModules.invalidateStream(provider, url)
+            if (removed && error.errorCode == PlaybackException.ERROR_CODE_IO_BAD_HTTP_STATUS &&
+                sourceModules.isUsableForStream(provider) && refreshedModuleUrls.put(mediaId, provider) != provider
+            ) {
+                dropModuleCache(mediaId)
+                val index = player.currentMediaItemIndex
+                val position = player.currentPosition
+                player.stop()
+                player.seekTo(index, position)
+                player.prepare()
+                return
+            }
+        }
         if (mediaId != null && isContainerParseError(error)) dropModuleCache(mediaId)
+        if (mediaId != null && isExpiredUrlError(error)) com.mochyy.mochymusic.backend.VideosStreams.audioRefused(mediaId)
         if (mediaId != null && forceFallBack(mediaId, announce = !decoderNotices.containsKey(mediaId))) return
+
+        // YouTube wants a bot check on every route: the next song would be turned down too, so the queue stays where it is
+        val wall = generateSequence<Throwable>(error) { it.cause }.filterIsInstance<com.mochyy.mochymusic.backend.YouTubeWallException>().firstOrNull()
+        if (wall != null && mediaId != null) {
+            if (forceFallBack(mediaId, includeYouTube = true)) return
+            if (!wall.waited && !hasExceededRetryLimit(mediaId)) {
+                // it failed before it was this song's turn to wait; asked again as the current one, it waits
+                incrementRetryCount(mediaId)
+                retryJob?.cancel()
+                retryJob = scope.launch {
+                    delay(RETRY_DELAY_MS)
+                    player.seekTo(player.currentMediaItemIndex, player.currentPosition)
+                    player.prepare()
+                }
+                return
+            }
+            Timber.tag(TAG).w("YouTube still wants a bot check for $mediaId, staying on it paused")
+            resetRetryCount(mediaId)
+            player.pause()
+            showBanner(getString(R.string.error_bot_check))
+            return
+        }
+
+        // the bot check was only the first route's; the second one turned down the song itself, so it goes on
+        if (CatalogBackend.isBotRejection(error)) {
+            Timber.tag(TAG).w("YouTube wants a bot check for $mediaId, not retrying it")
+            handleFinalFailure()
+            return
+        }
 
         if (mediaId != null && hasExceededRetryLimit(mediaId)) {
             Timber.tag(TAG).w("Song $mediaId has exceeded retry limit, skipping")
@@ -4549,7 +4816,7 @@ class MusicService :
                     if (resume) {
                         delay(500)
                         if ((hasAudioFocus || requestAudioFocus()) && playerInitialized.value) {
-                            if (castConnectionHandler?.isCasting?.value != true) {
+                            if (!isLocalPlaybackBlockedByCast()) {
                                 player.play()
                             }
                         }
@@ -4684,7 +4951,7 @@ class MusicService :
                 player.pause()
             }
         } else if (volume > 0 && !muted && pauseOnMute) {
-            if (wasPlayingBeforeVolumeMute && !player.isPlaying && castConnectionHandler?.isCasting?.value != true) {
+            if (wasPlayingBeforeVolumeMute && !player.isPlaying && !isLocalPlaybackBlockedByCast()) {
                 wasPlayingBeforeVolumeMute = false
                 isPausedByVolumeMute = false
                 player.play()
@@ -4708,6 +4975,12 @@ class MusicService :
             .build()
     }
 
+    private fun streamUpstream() = DefaultDataSource.Factory(
+        this,
+        // YouTube's ranges and a module's LAN streams go through their existing transports.
+        ModuleLanRouter.Factory(ChunkedStreamDataSource.Factory(OkHttpDataSource.Factory(streamHttpClient), CHUNK_LENGTH)),
+    )
+
     private fun createCacheDataSource(): CacheDataSource.Factory =
         CacheDataSource
             .Factory()
@@ -4716,15 +4989,7 @@ class MusicService :
                 CacheDataSource
                     .Factory()
                     .setCache(playerCache)
-                    .setUpstreamDataSourceFactory(
-                        DefaultDataSource.Factory(
-                            this,
-                            // youtube streams go out as short ranges below the cache, so the cache and the player only ever see one whole stream; a module's plain http stream on the home network takes the lan client instead
-                            ModuleLanRouter.Factory(
-                                ChunkedStreamDataSource.Factory(OkHttpDataSource.Factory(streamHttpClient), CHUNK_LENGTH),
-                            ),
-                        ),
-                    ),
+                    .setUpstreamDataSourceFactory(streamUpstream()),
             ).setCacheWriteDataSinkFactory(null)
             .setFlags(FLAG_IGNORE_CACHE_ON_ERROR)
 
@@ -4973,20 +5238,41 @@ class MusicService :
                 actionFactory,
                 onNotificationChangedCallback,
             )
-            val customBmp = AppIcons.smallIconBitmap(context) ?: return mediaNotification
+            val customBmp = AppIcons.brandMark(context).bitmap ?: return mediaNotification
             val updated = Notification.Builder.recoverBuilder(context, mediaNotification.notification)
                 .setSmallIcon(android.graphics.drawable.Icon.createWithBitmap(customBmp))
                 .build()
+            if (Build.VERSION.SDK_INT >= 33) {
+                mediaNotification.notification.extras.getParcelable(
+                    Notification.EXTRA_MEDIA_SESSION,
+                    android.media.session.MediaSession.Token::class.java,
+                )?.let {
+                    updated.extras.putParcelable(Notification.EXTRA_MEDIA_SESSION, it)
+                }
+            } else {
+                @Suppress("DEPRECATION")
+                mediaNotification.notification.extras.getParcelable<android.media.session.MediaSession.Token>(
+                    Notification.EXTRA_MEDIA_SESSION,
+                )?.let {
+                    updated.extras.putParcelable(Notification.EXTRA_MEDIA_SESSION, it)
+                }
+            }
             return MediaNotification(mediaNotification.notificationId, updated)
         }
     }
 
     // the song share's preview and video read the song through this, so they hit the same cache and get the same links playback does
-    fun shareDataSourceFactory(): DataSource.Factory = createDataSourceFactory()
+    fun shareDataSourceFactory(savingAudio: Boolean = false): DataSource.Factory = createDataSourceFactory(savingAudio)
 
-    private fun createDataSourceFactory(): DataSource.Factory {
+    private fun createDataSourceFactory(savingAudio: Boolean = false, allowCache: Boolean = true): DataSource.Factory {
         // songs already on the phone are read straight from their file; only what comes over the network goes through the caches
-        val upstream = LocalBypassDataSource.Factory(DefaultDataSource.Factory(this), createCacheDataSource())
+        val upstream = if (allowCache) {
+            LocalBypassDataSource.Factory(streamUpstream(), createCacheDataSource()) { spec ->
+                val key = spec.key
+                key != null && key.startsWith(ModuleCacheKeyPrefix) &&
+                    !sourceModules.permitsAudioCache(key.removePrefix(ModuleCacheKeyPrefix).substringBefore('|'))
+            }
+        } else streamUpstream()
         return ResolvingDataSource.Factory(upstream) { dataSpec ->
             // a stream a module or backend resolved to a real url has no media id, so its fetched as it is
             val mediaId = dataSpec.key ?: run {
@@ -5003,6 +5289,10 @@ class MusicService :
 
             // a module's stream goes out as the module gave it, a bare media id used to get swapped for youtube's stream
             if (mediaId.startsWith(ModuleCacheKeyPrefix)) {
+                val provider = mediaId.removePrefix(ModuleCacheKeyPrefix).substringBefore('|')
+                if (savingAudio && !sourceModules.permitsSaving(provider)) {
+                    throw java.io.IOException(getString(R.string.module_streaming_only))
+                }
                 // offline mode switched on mid-song: the rest of it isn't fetched either
                 if (com.mochyy.mochymusic.utils.OfflineMode.isOn) throw com.mochyy.mochymusic.backend.OfflineModeException()
                 return@Factory dataSpec.withRequestHeaders(
@@ -5030,19 +5320,38 @@ class MusicService :
                 return@Factory dataSpec
             }
 
+            val metered = connectivityManager.isActiveNetworkMetered
+            val dataSaverOn = com.mochyy.mochymusic.utils.DataSaver.isActive(this)
+            val effectiveTier = StreamCacheQuality.effectiveTier(streamQuality, metered, dataSaverOn)
+            val tierKey = StreamCacheQuality.urlTierKey(streamQuality, metered, dataSaverOn)
+
             if (!shouldBypassCache) {
-                if (holdsWhole(downloadCache, mediaId, dataSpec) || holdsWhole(playerCache, mediaId, dataSpec)) {
+                if (holdsWhole(downloadCache, mediaId, dataSpec)) {
                     scope.launch(Dispatchers.IO) { recoverSong(mediaId) }
                     return@Factory dataSpec
+                }
+                if (holdsWhole(playerCache, mediaId, dataSpec)) {
+                    val offline = com.mochyy.mochymusic.utils.OfflineMode.isOn || !isNetworkConnected.value
+                    val cachedFormat = if (offline || dataSpec.position > 0L) null else runCatching {
+                        runBlocking(Dispatchers.IO) { database.format(mediaId).first() }
+                    }.getOrNull()
+                    if (dataSpec.position > 0L || StreamCacheQuality.isAcceptableForTier(cachedFormat, effectiveTier, offline)) {
+                        scope.launch(Dispatchers.IO) { recoverSong(mediaId) }
+                        return@Factory dataSpec
+                    }
+                    Timber.tag("MusicService").i(
+                        "Dropping lower-quality cached stream for $mediaId (itag=${cachedFormat?.itag}, br=${cachedFormat?.bitrate}) for tier $effectiveTier",
+                    )
+                    runCatching { playerCache.removeResource(mediaId) }
                 }
 
                 // offline mode doesn't fetch what isn't on the device, onplayererror moves on to the next song that is
                 if (com.mochyy.mochymusic.utils.OfflineMode.isOn) throw com.mochyy.mochymusic.backend.OfflineModeException()
 
-                songUrlCache[mediaId]?.takeIf { it.second > System.currentTimeMillis() }?.let { cached ->
+                songUrlCache[mediaId]?.takeIf { it.expiresAtMs > System.currentTimeMillis() && it.tierKey == tierKey }?.let { cached ->
                     scope.launch(Dispatchers.IO) { recoverSong(mediaId) }
                     return@Factory dataSpec
-                        .withUri(cached.first.toUri())
+                        .withUri(cached.url.toUri())
                         .withRequestHeaders(dataSpec.httpRequestHeaders + songStreamHeaders[mediaId].orEmpty())
                 }
             } else {
@@ -5053,7 +5362,7 @@ class MusicService :
 
             Timber.tag("MusicService").i("FETCHING STREAM: $mediaId | quality=$streamQuality")
             val playbackData = runBlocking(Dispatchers.IO) {
-                resolveAudioStreamWithStudio(mediaId)
+                pastYouTubeWall(mediaId) { resolveAudioStreamWithStudio(mediaId) }
             }.getOrElse { throwable ->
                 when (throwable) {
                     is PlaybackException -> throw throwable
@@ -5076,7 +5385,8 @@ class MusicService :
 
                     else -> {
                         val reason = friendlyReason(throwable)
-                        if (mediaId !in listeningOnlyStreams) {
+                        val stillWalled = throwable is com.mochyy.mochymusic.backend.YouTubeWallException && !throwable.waited
+                        if (mediaId !in listeningOnlyStreams && !stillWalled) {
                             notifyPlaybackError(getString(R.string.error_stream_unavailable_title), reason)
                         }
                         throw PlaybackException(
@@ -5121,8 +5431,16 @@ class MusicService :
 
                 val streamUrl = nonNullPlayback.streamUrl
 
-                songUrlCache[mediaId] =
-                    streamUrl to System.currentTimeMillis() + (nonNullPlayback.expiresInSeconds * 1000L)
+                // do not pin emergency 360p progressive fallback (itag 18) in songUrlCache
+                if (nonNullPlayback.itag != StreamCacheQuality.ProgressiveFallbackItag) {
+                    songUrlCache[mediaId] = CachedSongUrl(
+                        url = streamUrl,
+                        expiresAtMs = System.currentTimeMillis() + (nonNullPlayback.expiresInSeconds * 1000L),
+                        tierKey = tierKey,
+                    )
+                } else {
+                    songUrlCache.remove(mediaId)
+                }
                 songStreamHeaders[mediaId] = nonNullPlayback.headers
                 if (nonNullPlayback.fromStudio) {
                     Handler(Looper.getMainLooper()).post {
@@ -5141,6 +5459,43 @@ class MusicService :
                     .withRequestHeaders(dataSpec.httpRequestHeaders + nonNullPlayback.headers)
             }
         }
+    }
+
+    /**
+     * Waits out YouTube's bot check for the song that's playing and the one after it, so they load late instead of failing and skipping the queue.
+     * Anything else that reads a song (analysis, previews) gets the refusal at once.
+     */
+    private suspend fun <T> pastYouTubeWall(mediaId: String, ask: suspend () -> Result<T>): Result<T> {
+        val network = connectivityManager.activeNetwork
+        // counted apart from the waits it did as the next song, so it gets its full turn once it's playing
+        var waitsAsCurrent = 0
+        return CatalogBackend.youTubeWall.waitOut(
+            mayWait = { waits, leftMs ->
+                // another provider can play it right away
+                val hasFallback = dataStore.get(ForcePlaybackKey, false) && sourceModules.order.value.any {
+                    it != com.mochyy.mochymusic.modules.SourceModules.YouTubeId && it !in failedSources[mediaId].orEmpty() && sourceModules.isUsable(it)
+                }
+                if (hasFallback) {
+                    false
+                } else {
+                    withContext(Dispatchers.Main) {
+                        val next = player.nextMediaItemIndex
+                        val nextId = if (next == C.INDEX_UNSET) null else player.getMediaItemAt(next).mediaId
+                        when (mediaId) {
+                            player.currentMediaItem?.mediaId -> {
+                                val waiting = waitsAsCurrent++ < WALL_WAITS_CURRENT
+                                if (waiting) showBanner(getString(R.string.youtube_wall_waiting, ((leftMs + 999L) / 1000L).toInt()))
+                                waiting
+                            }
+                            nextId -> waits < WALL_WAITS_NEXT
+                            else -> false
+                        }
+                    }
+                }
+            },
+            networkChanged = { connectivityManager.activeNetwork.let { it != null && it != network } },
+            ask = ask,
+        )
     }
 
     // swaps a music video for its studio upload when the setting is on, even when the stream pack ignores preferStudio
@@ -5218,7 +5573,7 @@ class MusicService :
         if (decoderNotices.containsKey(mediaId)) return
         val source = resolvedStreamSources[mediaId] ?: return
         lastAnnouncedSourceMediaId = mediaId
-        showBanner("Playing from $source")
+        showBanner(appText(R.string.vid_play_on_controlled_by, source))
     }
 
     // the app's top banner with the song's cover, only shown while mochy is on screen so it doesn't greet the user late
@@ -5253,7 +5608,7 @@ class MusicService :
         val index = player.currentMediaItemIndex
         val position = player.currentPosition
         val wasPlaying = player.playWhenReady
-        if (announce) showBanner("${sourceModules.nameOf(failed)} couldn't play this · trying ${sourceModules.nameOf(next)}")
+        if (announce) showBanner(appText(R.string.txt_couldn_t_play_this_trying, sourceModules.nameOf(failed), sourceModules.nameOf(next)))
         player.stop()
         player.seekTo(index, position)
         player.prepare()
@@ -5261,19 +5616,21 @@ class MusicService :
         return true
     }
 
+    /** how a radio station is opened (https the normal way, http through radio's own socket); the tv bridge opens stations the same way */
+    internal fun radioDataSourceFactory(): androidx.media3.datasource.DataSource.Factory =
+        com.mochyy.mochymusic.radio.RadioDataSource.Factory(
+            OkHttpDataSource.Factory(streamHttpClient.newBuilder().followSslRedirects(false).build())
+                .setUserAgent(RadioBrowser.userAgent),
+            RadioBrowser.userAgent,
+        )
+
     private fun createMediaSourceFactory(): androidx.media3.exoplayer.source.MediaSource.Factory {
         val defaultFactory = DefaultMediaSourceFactory(
             createDataSourceFactory(),
             androidx.media3.extractor.DefaultExtractorsFactory(),
         )
         // https goes the normal way; an http-only station goes through radio's own socket, so plain http stays blocked for everything else
-        val radioFactory = DefaultMediaSourceFactory(
-            com.mochyy.mochymusic.radio.RadioDataSource.Factory(
-                OkHttpDataSource.Factory(streamHttpClient.newBuilder().followSslRedirects(false).build())
-                    .setUserAgent(RadioBrowser.userAgent),
-                RadioBrowser.userAgent,
-            ),
-        )
+        val radioFactory = DefaultMediaSourceFactory(radioDataSourceFactory())
         val podcastFactory = DefaultMediaSourceFactory(
             DefaultDataSource.Factory(this, OkHttpDataSource.Factory(
                 com.mochyy.mochymusic.modules.web.sectionMediaHttp,
@@ -5295,9 +5652,9 @@ class MusicService :
                 }
                 return com.mochyy.mochymusic.playback.custom.DynamicResolvingMediaSource(
                     originalMediaItem = mediaItem,
-                    mediaSourceFactoryProvider = { drmManager ->
+                    mediaSourceFactoryProvider = { drmManager, allowCache ->
                         val factory = DefaultMediaSourceFactory(
-                            createDataSourceFactory(),
+                            createDataSourceFactory(allowCache = allowCache),
                             androidx.media3.extractor.DefaultExtractorsFactory(),
                         )
                         if (drmManager != null) {
@@ -5328,14 +5685,16 @@ class MusicService :
     private fun analysisMediaSourceFactory(
         stream: com.mochyy.mochymusic.playback.custom.CustomStreamResult?,
     ): androidx.media3.exoplayer.source.MediaSource.Factory {
-        fun plain() = DefaultMediaSourceFactory(createDataSourceFactory(), androidx.media3.extractor.DefaultExtractorsFactory())
+        fun plain(allowCache: Boolean = true) = DefaultMediaSourceFactory(
+            createDataSourceFactory(allowCache = allowCache), androidx.media3.extractor.DefaultExtractorsFactory(),
+        )
         if (stream == null) return plain()
         return object : androidx.media3.exoplayer.source.MediaSource.Factory by plain() {
             override fun createMediaSource(mediaItem: androidx.media3.common.MediaItem): androidx.media3.exoplayer.source.MediaSource =
                 com.mochyy.mochymusic.playback.custom.DynamicResolvingMediaSource(
                     originalMediaItem = mediaItem,
-                    mediaSourceFactoryProvider = { drmManager ->
-                        plain().also { factory -> if (drmManager != null) factory.setDrmSessionManagerProvider { drmManager } }
+                    mediaSourceFactoryProvider = { drmManager, allowCache ->
+                        plain(allowCache).also { factory -> if (drmManager != null) factory.setDrmSessionManagerProvider { drmManager } }
                     },
                     fetcherAction = { stream },
                 )
@@ -5543,6 +5902,7 @@ class MusicService :
                     )
                 } catch (_: SQLException) {
                 }
+                com.mochyy.mochymusic.connect.DezzyConnectSession.onListened()
             }
             val meta = mediaItem.metadata
             if (meta != null) {
@@ -5568,6 +5928,7 @@ class MusicService :
             val item = player.getMediaItemAt(i)
             key = 31 * key + item.mediaId.hashCode()
             if (item.isManualQueued) key = 31 * key + 1
+            if (item.isSmart) key = 31 * key + 2
         }
         automixItems.value.forEach { key = 31 * key + it.mediaId.hashCode() }
         return key
@@ -5605,6 +5966,11 @@ class MusicService :
                 player.mediaItems.filter { it.metadata != null }
                     .mapIndexedNotNull { i, item -> if (item.isManualQueued) i else null }
                     .toIntArray()
+            } else null
+
+            val smartMarks = if (writeQueue) {
+                val places = player.mediaItems.filter { it.metadata != null }.mapIndexedNotNull { i, item -> if (item.isSmart) i else null }
+                "${(currentQueue as? ListQueue)?.smartListId.orEmpty()}\n${places.joinToString(",")}"
             } else null
 
             val persistAutomix = if (writeQueue) {
@@ -5667,6 +6033,12 @@ class MusicService :
                         Timber.tag(TAG).e(it, "Failed to save manual queue marks")
                     }
 
+                    if (smartMarks != null) runCatching {
+                        filesDir.resolve(PERSISTENT_SMART_QUEUE_FILE).writeText(smartMarks)
+                    }.onFailure {
+                        Timber.tag(TAG).e(it, "Failed to save smart shuffle marks")
+                    }
+
                     if (persistAutomix != null) runCatching {
                         writeAtomicObject(PERSISTENT_AUTOMIX_FILE, persistAutomix)
                         Timber.tag(TAG).d("Automix saved successfully")
@@ -5725,8 +6097,11 @@ class MusicService :
 
         audioManager.unregisterAudioDeviceCallback(audioDeviceCallback)
         audioOutputs.release()
+        sourceModules.audioOutput.bind(null)
         audioPass.release()
         castConnectionHandler?.release()
+        com.mochyy.mochymusic.cast.CastNotice.hide(this)
+        com.mochyy.mochymusic.cast.CastHub.detach()
         if (dataStore.get(PersistentQueueKey, true)) {
             saveQueueToDisk()
         }
@@ -5795,23 +6170,99 @@ class MusicService :
         if (dataStore.get(StopPlaybackOnTaskRemovedKey, false)) {
             player.stop()
             stopSelf()
+        } else if (castConnectionHandler?.isCasting?.value == true) {
+            return
         } else if (!player.isPlaying) {
             floatingLyrics?.dismissFromTaskRemoval()
         }
         super.onTaskRemoved(rootIntent)
     }
 
+    override fun onUpdateNotification(session: MediaSession, startInForegroundRequired: Boolean) {
+        super.onUpdateNotification(
+            session,
+            startInForegroundRequired || castConnectionHandler?.isCasting?.value == true,
+        )
+    }
+
+    private var castSessionPlayer: CastSessionPlayer? = null
+
+    // casting steps through the phone's queue, so when it runs dry at the end of a song the same top-up that keeps the queue going while playing here is asked for
+    internal fun requestMoreQueueForCast() = ensureQueueRunway()
+
+    internal fun onCastStateChanged() {
+        val cast = castConnectionHandler
+        if (cast != null && cast.newCastEngineEnabled && (cast.isCasting.value || cast.isReconnecting.value)) {
+            // enforce silence and real pause on the phone player while the TV owns playback
+            crossfadeTriggerJob?.cancel()
+            crossfadeTriggerJob = null
+            crossfadeJob?.cancel()
+            crossfadeJob = null
+            if (crossmixDirectorInit && (crossmixDirector.isArmingOrRunning || crossmixDirector.isTransitioning)) {
+                crossmixDirector.onItemChanged()
+            }
+            if (::player.isInitialized) {
+                if (player.playWhenReady) player.playWhenReady = false
+                player.volume = 0f
+            }
+            secondaryPlayer?.let { sec ->
+                sec.playWhenReady = false
+                sec.volume = 0f
+            }
+            fadingPlayer?.let { fade ->
+                fade.playWhenReady = false
+                fade.volume = 0f
+            }
+        }
+        val playing = effectiveIsPlaying()
+        isPlayingFlow.value = playing
+        updateWidgetUI(playing)
+        logIfPhoneAudibleWhileCasting("onCastStateChanged")
+        // the controls on the lock screen are never worth closing the app over
+        try {
+            castSessionPlayer?.refresh()
+        } catch (e: IllegalStateException) {
+            android.util.Log.w("DezzyCast", "Session refresh failed", e)
+        }
+        updateNotification()
+        onUpdateNotification(mediaSession, player.playWhenReady || isNewCastActive())
+    }
+
     // every player the session is handed keeps the car's lyric wrapper, a crossfade's new player used to come without it and the lyrics left the car for good
     private fun sessionPlayer(base: ExoPlayer): CarLyricsPlayer =
-        CarLyricsPlayer(TransportFadingPlayer(base, transport, audioPass)).also { carLyrics?.attach(it) }
+        CarLyricsPlayer(
+            CastSessionPlayer(TransportFadingPlayer(base, transport, audioPass)) { castConnectionHandler }
+                .also { castSessionPlayer = it },
+        ).also { carLyrics?.attach(it) }
 
     override fun onGetSession(controllerInfo: MediaSession.ControllerInfo) = mediaSession
 
+    // a widget button starts this service "in the foreground", and Android closes the app if no notification is put up within seconds,
+    // even when the service was already running quietly
+    private fun answerForegroundStart() {
+        try {
+            val manager = getSystemService(NotificationManager::class.java)
+            val current = manager?.activeNotifications?.firstOrNull { it.id == NOTIFICATION_ID }?.notification
+            startForeground(NOTIFICATION_ID, current ?: buildIdleNotification())
+        } catch (e: Exception) {
+            android.util.Log.w("MusicService", "Foreground start refused: ${e.javaClass.simpleName}")
+        }
+    }
+
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
+        val byWidget = intent?.action?.startsWith("com.mochyy.mochymusic.widget.") == true
+        if (byWidget) answerForegroundStart()
         when (intent?.action) {
+            com.mochyy.mochymusic.cast.CastNotice.ActionDisconnect -> castConnectionHandler?.disconnect(keepPlaying = true)
             MusicWidgetReceiver.ACTION_PLAY_PAUSE -> {
-                if (player.isPlaying) player.pause() else player.play()
-                updateWidgetUI(player.isPlaying)
+                val cast = castConnectionHandler?.takeIf { it.isCasting.value && it.newCastEngineEnabled }
+                if (cast != null) {
+                    if (cast.castIsPlaying.value) cast.pause() else cast.play()
+                    updateWidgetUI(!cast.castIsPlaying.value)
+                } else {
+                    if (player.isPlaying) player.pause() else player.play()
+                    updateWidgetUI(player.isPlaying)
+                }
             }
             MusicWidgetReceiver.ACTION_LIKE -> {
                 toggleLike()
@@ -5827,6 +6278,20 @@ class MusicService :
             MusicWidgetReceiver.ACTION_UPDATE_WIDGET -> {
                 updateWidgetUI(player.isPlaying)
             }
+            MusicWidgetReceiver.ACTION_SHUFFLE -> {
+                player.shuffleModeEnabled = !player.shuffleModeEnabled
+                updateWidgetUI(player.isPlaying)
+            }
+            MusicWidgetReceiver.ACTION_PLAY_SONG -> intent.getStringExtra(MusicWidgetReceiver.EXTRA_SONG_ID)?.let { id ->
+                if (player.currentMediaItem?.mediaId == id) {
+                    player.play()
+                } else {
+                    scope.launch {
+                        val song = withContext(Dispatchers.IO) { database.song(id).first() } ?: return@launch
+                        playQueue(YouTubeQueue.radio(song.toMediaMetadata()))
+                    }
+                }
+            }
             MusicWidgetReceiver.ACTION_REPEAT -> {
                 // off -> all -> one -> off, the same order as the repeat button in the player
                 player.repeatMode = when (player.repeatMode) {
@@ -5838,6 +6303,8 @@ class MusicService :
             }
         }
 
+        // a button pressed while nothing plays leaves no "playing" notification behind; a song picked there is about to play
+        if (byWidget && intent?.action != MusicWidgetReceiver.ACTION_PLAY_SONG && !player.playWhenReady) onUpdateNotification(mediaSession, false)
         return super.onStartCommand(intent, flags, startId)
     }
 
@@ -5874,6 +6341,8 @@ class MusicService :
                     nextLyric = nextLyric,
                     progressOnly = progressOnly,
                     repeatMode = player.repeatMode,
+                    songId = song?.id,
+                    shuffle = player.shuffleModeEnabled,
                 )
                 // a lyric widget was just placed, so draw once more now that its lines get looked up
                 if (!lyricsShown && widgetManager.hasLyricWidgets) updateWidgetUI(isPlaying)
@@ -5960,12 +6429,14 @@ class MusicService :
 
     suspend fun getCastStream(mediaId: String, preferMp4: Boolean = true): CastStream? = withContext(Dispatchers.IO) {
         try {
-            CatalogBackend.resolveAudioStream(
-                videoId = mediaId,
-                quality = streamQuality.name,
-                networkMetered = connectivityManager.isActiveNetworkMetered,
-                preferMp4 = preferMp4,
-            ).getOrNull()?.let { data ->
+            pastYouTubeWall(mediaId) {
+                CatalogBackend.resolveAudioStream(
+                    videoId = mediaId,
+                    quality = streamQuality.name,
+                    networkMetered = connectivityManager.isActiveNetworkMetered,
+                    preferMp4 = preferMp4,
+                )
+            }.getOrNull()?.let { data ->
                 CastStream(
                     url = data.streamUrl,
                     mimeType = data.mimeType.substringBefore(';').trim().ifBlank { "audio/mp4" },
@@ -5975,7 +6446,8 @@ class MusicService :
                 )
             }
         } catch (e: Exception) {
-            timber.log.Timber.e(e, "Failed to get a stream for casting")
+            if (e is kotlinx.coroutines.CancellationException) throw e
+            timber.log.Timber.tag("DezzyCast").w("Source lookup failed: %s", e.javaClass.simpleName)
             null
         }
     }
@@ -5985,6 +6457,16 @@ class MusicService :
             try {
                 castConnectionHandler = CastConnectionHandler(this, scope, this)
                 castConnectionHandler?.initialize()
+                castConnectionHandler?.let { com.mochyy.mochymusic.cast.CastHub.attach(applicationContext, it) }
+                castConnectionHandler?.let { com.mochyy.mochymusic.cast.CastNotice.follow(this, scope, it) }
+                castConnectionHandler?.let { handler ->
+                    scope.launch {
+                        combine(handler.isCasting, handler.isReconnecting) { casting, reconnecting ->
+                            if (handler.newCastEngineEnabled) casting || reconnecting else casting
+                        }.collect { tvHoldsSound.value = it }
+                    }
+                }
+                sourceModules.audioOutput.bind(audioOutputs, castConnectionHandler?.isCasting)
                 timber.log.Timber.d("Google Cast initialized")
             } catch (e: Exception) {
                 timber.log.Timber.e(e, "Failed to initialize Google Cast")
@@ -5998,7 +6480,9 @@ class MusicService :
         reason: Int
     ) {
         val oldId = oldPosition.mediaItem?.mediaId
-        if (isAudiobookMediaId(oldId)) {
+        // casting: the phone's positions are old ones, the tv's progress is saved by the cast handler
+        val casting = castConnectionHandler?.isCasting?.value == true
+        if (isAudiobookMediaId(oldId) && !casting) {
             val newId = newPosition.mediaItem?.mediaId
             if (parseAudiobookBookId(oldId) != parseAudiobookBookId(newId)) {
                 if (player.playbackState != Player.STATE_ENDED) saveAudiobookPosition(oldId, oldPosition.positionMs)
@@ -6006,7 +6490,7 @@ class MusicService :
                 saveAudiobookPosition(newId, newPosition.positionMs)
             }
         }
-        if (oldId.isPodcastMediaId()) {
+        if (oldId.isPodcastMediaId() && !casting) {
             val newId = newPosition.mediaItem?.mediaId
             val active = PodcastPlayback.current.value
             if (oldId != newId && active != null && active.episode.mediaId == oldId && player.playbackState != Player.STATE_ENDED) {
@@ -6040,6 +6524,11 @@ class MusicService :
     }
 
     private fun scheduleCrossfade() {
+        if (isNewCastActive()) {
+            crossfadeTriggerJob?.cancel()
+            crossfadeTriggerJob = null
+            return
+        }
         if (player.currentMediaItem?.mediaId.isRadioMediaId() || player.currentMediaItem?.mediaId.isPodcastMediaId() ||
             isAudiobookMediaId(player.currentMediaItem?.mediaId)
         ) return
@@ -6094,7 +6583,7 @@ class MusicService :
 
     /** the plain fixed-length crossfade (Auto and Manual): two equal-power volume ramps */
     private fun startCrossfade(durationMs: Long = crossfadeDuration.toLong()) {
-        if (isCrossfading || crossmixDirector.isTransitioning) return
+        if (isNewCastActive() || isCrossfading || crossmixDirector.isTransitioning) return
         val targetIndex = player.nextMediaItemIndex
         if (targetIndex == C.INDEX_UNSET) return
         crossfadeTo(targetIndex, durationMs)
@@ -6106,7 +6595,7 @@ class MusicService :
             !player.currentMediaItem?.mediaId.isPodcastMediaId() &&
             !isAudiobookMediaId(player.currentMediaItem?.mediaId) &&
             skipBlend && !isCrossfading && !crossmixDirector.isTransitioning &&
-            castConnectionHandler?.isCasting?.value != true && player.isPlaying
+            !isLocalPlaybackBlockedByCast() && player.isPlaying
 
     // the blend lasts as long as the fade's Length slider says, not a fixed second and a half
     private fun blendLengthMs(): Long = transport.lengthMs.toLong().coerceAtLeast(SkipBlendMinMs)
@@ -6252,6 +6741,7 @@ class MusicService :
 
     // starts a second player on whatever [load] gives it and crosses the two over in durationMs
     private fun crossfadeInto(durationMs: Long, skipCurve: Boolean, load: (ExoPlayer) -> Unit) {
+        if (isNewCastActive()) return
         // a skip calls off what crossmix had lined up for the old song, its tempo ramp included, before the new one copies the speed
         if (skipCurve) crossmixDirector.onItemChanged()
         val savedRepeatMode = dataStore.get(RepeatModeKey, REPEAT_MODE_OFF)
@@ -6518,36 +7008,36 @@ class MusicService :
         }
         if (file != null) {
             forgetModuleFacts(mediaId)
-            notePlayingFrom(mediaId, PlayingFrom(PlayingFrom.Device, "This device"))
+            notePlayingFrom(mediaId, PlayingFrom(PlayingFrom.Device, appText(R.string.vid_linked_this_device)))
             // announced as "Playing from this device"
-            return com.mochyy.mochymusic.playback.custom.CustomStreamResult(streamUrl = file, source = "this device")
+            return com.mochyy.mochymusic.playback.custom.CustomStreamResult(streamUrl = file, source = appText(R.string.vid_linked_this_device))
         }
         if (isFullyDownloaded(mediaId)) {
             forgetModuleFacts(mediaId)
-            notePlayingFrom(mediaId, PlayingFrom(PlayingFrom.Downloads, "Your downloads"))
+            notePlayingFrom(mediaId, PlayingFrom(PlayingFrom.Downloads, appText(R.string.txt_your_downloads)))
             // the same item: the data source finds the download under its media id
             return com.mochyy.mochymusic.playback.custom.CustomStreamResult(
                 streamUrl = uri?.toString() ?: mediaId,
-                source = "your downloads",
+                source = appText(R.string.txt_your_downloads),
             )
         }
         // on a tv, the linked phone's downloads and song files stream from the phone over the wi-fi
         com.mochyy.mochymusic.link.PhoneFiles.streamUrl(mediaId)?.let { url ->
             forgetModuleFacts(mediaId)
-            notePlayingFrom(mediaId, PlayingFrom(PlayingFrom.Device, "Your phone"))
+            notePlayingFrom(mediaId, PlayingFrom(PlayingFrom.Device, appText(R.string.tv_your_phone)))
             return com.mochyy.mochymusic.playback.custom.CustomStreamResult(
                 streamUrl = url,
-                source = "your phone",
+                source = appText(R.string.tv_your_phone),
                 cacheKey = com.mochyy.mochymusic.link.PhoneFiles.cacheKeyOf(mediaId),
             )
         }
         // a song a paired computer shares streams from the computer over the wi-fi
         com.mochyy.mochymusic.link.phone.ComputerFiles.streamUrl(mediaId)?.let { url ->
             forgetModuleFacts(mediaId)
-            notePlayingFrom(mediaId, PlayingFrom(PlayingFrom.Device, "Your computer"))
+            notePlayingFrom(mediaId, PlayingFrom(PlayingFrom.Device, appText(R.string.txt_your_computer)))
             return com.mochyy.mochymusic.playback.custom.CustomStreamResult(
                 streamUrl = url,
-                source = "your computer",
+                source = appText(R.string.txt_your_computer),
                 cacheKey = com.mochyy.mochymusic.link.phone.ComputerFiles.cacheKeyOf(mediaId),
             )
         }
@@ -6622,6 +7112,7 @@ class MusicService :
         stream: com.mochyy.mochymusic.module.SourceStream,
     ): com.mochyy.mochymusic.playback.custom.CustomStreamResult {
         resolvedSourceIds[mediaId] = module.info.id
+        moduleStreamUrls[mediaId] = module.info.id to stream.url
         // the youtube path saves the song, a module has to as well or its plays never reach history
         scope.launch(Dispatchers.IO) { recoverSong(mediaId) }
         val cacheKey = "$ModuleCacheKeyPrefix${module.info.id}|$mediaId"
@@ -6636,6 +7127,7 @@ class MusicService :
             source = "${module.info.name} · ${stream.qualityLabel}",
             widevineLicense = (stream.drm as? com.mochyy.mochymusic.module.StreamDrm.Widevine)?.license,
             cacheKey = cacheKey,
+            allowCache = module.moduleAccess?.current?.allowDownloads != false,
         )
     }
 
@@ -6679,6 +7171,7 @@ class MusicService :
 
     // the stream the switch already found is used once; a later replay asks the provider again (keeping any custom matched query)
     private suspend fun forcedModuleStream(mediaId: String, forced: ForcedRoute): com.mochyy.mochymusic.playback.custom.CustomStreamResult? {
+        if (!sourceModules.isUsable(forced.providerId)) return null
         val module = sourceModules.module(forced.providerId) ?: return null
         val stream = forced.freshStream?.also { forced.freshStream = null }
             ?: runCatching { resolveWith(module, mediaId, forced.overrideQuery) }.getOrNull()
@@ -6729,7 +7222,9 @@ class MusicService :
             return wasPlaying
         }
 
-        override fun resumePlayback() = player.play()
+        override fun resumePlayback() {
+            if (!isNewCastActive()) player.play()
+        }
 
         override suspend fun resolve(providerId: String, mediaId: String): ForcedRoute? = withContext(Dispatchers.IO) {
             if (providerId == com.mochyy.mochymusic.modules.SourceModules.YouTubeId) {
@@ -6806,7 +7301,7 @@ class MusicService :
     private fun playOfflineSong(index: Int) {
         player.seekTo(index, C.TIME_UNSET)
         player.prepare()
-        if (castConnectionHandler?.isCasting?.value != true) player.play()
+        if (!isLocalPlaybackBlockedByCast()) player.play()
     }
 
     /** An imported file, a download, or a song the player has cached whole. */
@@ -6832,6 +7327,61 @@ class MusicService :
         length > 0 && downloadCache.isCached(mediaId, 0, length)
     }.getOrDefault(false)
 
+    /** what kind of thing a MediaItem is for the tv (song, local file, saved song, radio, podcast, audiobook) */
+    internal fun castSourceOf(item: androidx.media3.common.MediaItem): com.mochyy.mochymusic.cast.CastSource {
+        val meta = item.mediaMetadata
+        return com.mochyy.mochymusic.cast.CastSource.decide(
+            com.mochyy.mochymusic.cast.CastSourceInput(
+                mediaId = item.mediaId,
+                uri = item.localConfiguration?.uri?.toString(),
+                title = meta.title?.toString(),
+                artist = meta.artist?.toString(),
+                artworkUri = meta.artworkUri?.toString(),
+                downloaded = isFullyDownloaded(item.mediaId),
+                fullyCached = isFullyCached(item.mediaId),
+            ),
+        )
+    }
+
+    // the cache that holds all of a song, downloads first
+    private fun wholeCacheOf(mediaId: String): androidx.media3.datasource.cache.Cache? =
+        listOf<androidx.media3.datasource.cache.Cache>(downloadCache, playerCache).firstOrNull { cache ->
+            runCatching {
+                val length = androidx.media3.datasource.cache.ContentMetadata.getContentLength(cache.getContentMetadata(mediaId))
+                length > 0 && cache.isCached(mediaId, 0, length)
+            }.getOrDefault(false)
+        }
+
+    /** how many bytes of the song are held whole in the saved or played cache; 0 when they aren't */
+    internal fun cachedSongLength(mediaId: String): Long = runCatching {
+        wholeCacheOf(mediaId)?.let { androidx.media3.datasource.cache.ContentMetadata.getContentLength(it.getContentMetadata(mediaId)) } ?: 0L
+    }.getOrDefault(0L).coerceAtLeast(0L)
+
+    /** the song's bytes from [offset], read from the cache only (no internet); null when they aren't all there. Read it off the main thread. */
+    @androidx.annotation.OptIn(androidx.media3.common.util.UnstableApi::class)
+    internal fun openCachedSong(mediaId: String, offset: Long): java.io.InputStream? {
+        val cache = wholeCacheOf(mediaId) ?: return null
+        val source = androidx.media3.datasource.cache.CacheDataSource.Factory().setCache(cache).createDataSource()
+        val stream = androidx.media3.datasource.DataSourceInputStream(
+            source,
+            androidx.media3.datasource.DataSpec.Builder()
+                .setUri(android.net.Uri.parse("cache://song"))
+                .setKey(mediaId)
+                .setPosition(offset)
+                .build(),
+        )
+        return try {
+            stream.open()
+            stream
+        } catch (e: java.io.IOException) {
+            runCatching { stream.close() }
+            null
+        }
+    }
+
+    /** the speed the person set for books and podcasts, which the tv plays at too */
+    internal fun spokenSpeed(): Float = player.playbackParameters.speed
+
     // what the pause, play and skip fades need from the service
     private inner class TransportHost : TransportTransitions.Host {
         override val player: ExoPlayer get() = this@MusicService.player
@@ -6842,7 +7392,7 @@ class MusicService :
 
         // not while casting or mid-crossmix, which drive the volume themselves, nor into an untouched dac, where a pause played on at full volume through the fade (issue 191)
         override fun canFade(): Boolean =
-            castConnectionHandler?.isCasting?.value != true && !crossmixDirector.isTransitioning && fadingPlayer == null &&
+            !isLocalPlaybackBlockedByCast() && !crossmixDirector.isTransitioning && fadingPlayer == null &&
                 audioPass.status.value !is AudioPass.Status.Playing
 
         override fun beatMsFor(mediaId: String?): Double? =
@@ -6981,26 +7531,26 @@ class MusicService :
 
         override fun crossmixBlocker(hasCustomTransition: Boolean): String? {
             if (com.mochyy.mochymusic.audiobook.isAudiobookMediaId(player.currentMediaItem?.mediaId)) {
-                return "Audiobook playing"
+                return appText(R.string.txt_audiobook_playing)
             }
             when {
-                isCrossfading -> return "A plain crossfade is running"
-                player.repeatMode == REPEAT_MODE_ONE -> return "Repeat one plays the song straight round"
-                castConnectionHandler?.isCasting?.value == true -> return "Casting: Crossmix waits until you're back"
-                sleepTimer.pauseWhenSongEnd -> return "The sleep timer stops after this song"
+                isCrossfading -> return appText(R.string.txt_a_plain_crossfade_is_running)
+                player.repeatMode == REPEAT_MODE_ONE -> return appText(R.string.txt_repeat_one_plays_the_song)
+                isLocalPlaybackBlockedByCast() -> return appText(R.string.txt_casting_crossmix_waits_until_you)
+                sleepTimer.pauseWhenSongEnd -> return appText(R.string.txt_the_sleep_timer_stops_after)
             }
             if (hasCustomTransition) return null
             if (activePlaylistMixItEnabled && activePlaylistFallback != com.mochyy.mochymusic.mixit.MixItFallbackMode.APP_DEFAULT) {
                 return when (activePlaylistFallback) {
                     com.mochyy.mochymusic.mixit.MixItFallbackMode.CROSSMIX -> null
-                    com.mochyy.mochymusic.mixit.MixItFallbackMode.AUTO_CROSSFADE -> "Unconfigured pairs use Auto Crossfade"
-                    com.mochyy.mochymusic.mixit.MixItFallbackMode.OFF -> "Unconfigured pairs have no transition"
+                    com.mochyy.mochymusic.mixit.MixItFallbackMode.AUTO_CROSSFADE -> appText(R.string.txt_unconfigured_pairs_use_auto_crossfade)
+                    com.mochyy.mochymusic.mixit.MixItFallbackMode.OFF -> appText(R.string.txt_unconfigured_pairs_have_no_transition)
                     com.mochyy.mochymusic.mixit.MixItFallbackMode.APP_DEFAULT -> null
                 }
             }
             return when {
-                !crossfadeEnabled -> "Crossfade is off"
-                crossmixMode != CrossmixMode.CROSSMIX -> "Crossfade is set to ${crossmixMode.name.lowercase()}, not Crossmix"
+                !crossfadeEnabled -> appText(R.string.txt_crossfade_is_off)
+                crossmixMode != CrossmixMode.CROSSMIX -> appText(R.string.txt_crossfade_is_set_to_not, crossmixMode.name.lowercase())
                 else -> null
             }
         }
@@ -7139,9 +7689,11 @@ class MusicService :
         const val PERSISTENT_QUEUE_FILE = "persistent_queue.data"
         const val PERSISTENT_AUTOMIX_FILE = "persistent_automix.data"
         const val PERSISTENT_MANUAL_QUEUE_FILE = "persistent_manual_queue.data"
+        const val PERSISTENT_SMART_QUEUE_FILE = "persistent_smart_queue.txt"
         const val PERSISTENT_PLAYLIST_ID_FILE = "persistent_playlist_id.txt"
         const val PERSISTENT_PLAYER_STATE_FILE = "persistent_player_state.data"
         const val MAX_CONSECUTIVE_ERR = 5
+        private const val SMART_OFFLINE_AFTER_MS = 8_000L
         // Keep at least this many songs queued after the current one.
         private const val QUEUE_RUNWAY_SIZE = 5
         private const val MAX_RUNWAY_ATTEMPTS = 3

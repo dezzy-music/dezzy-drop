@@ -1,6 +1,8 @@
 // Ported from OpenTune (DJ)
 package com.mochyy.mochymusic.dj
 
+import com.mochyy.mochymusic.i18n.AppLanguage
+import java.util.Locale
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -27,6 +29,38 @@ class GeminiDjClient(private val client: OkHttpClient, private val apiKey: Strin
 
     private val JSON = "application/json; charset=utf-8".toMediaType()
 
+    private fun languageInstruction(djLanguage: String): String {
+        val code = djLanguage.takeUnless { it.isBlank() || it == "auto" }
+            ?.lowercase(Locale.ROOT)
+            ?.take(2)
+            ?: AppLanguage.current.value.takeIf { it.isNotBlank() }?.lowercase(Locale.ROOT)?.take(2)
+            ?: Locale.getDefault().language.lowercase(Locale.ROOT).take(2)
+        return when (code) {
+            "es" -> "Responde en Español."
+            "en" -> "Respond in English."
+            "ru" -> "Отвечай по-русски."
+            "de" -> "Antworte auf Deutsch."
+            "az" -> "Azərbaycan dilində cavab ver."
+            else -> "Respond in the app's language ($code)."
+        }
+    }
+
+    private fun languageName(djLanguage: String): String {
+        val code = djLanguage.takeUnless { it.isBlank() || it == "auto" }
+            ?.lowercase(Locale.ROOT)
+            ?.take(2)
+            ?: AppLanguage.current.value.takeIf { it.isNotBlank() }?.lowercase(Locale.ROOT)?.take(2)
+            ?: Locale.getDefault().language.lowercase(Locale.ROOT).take(2)
+        return when (code) {
+            "es" -> "Spanish"
+            "en" -> "English"
+            "ru" -> "Russian"
+            "de" -> "German"
+            "az" -> "Azerbaijani"
+            else -> Locale.forLanguageTag(code).getDisplayLanguage(Locale.ENGLISH).ifBlank { "English" }
+        }
+    }
+
     suspend fun generateScript(
         djName: String,
         username: String,
@@ -42,11 +76,7 @@ class GeminiDjClient(private val client: OkHttpClient, private val apiKey: Strin
         try {
             val modelId = MODEL_ID
             
-            val languageInstruction = when (djLanguage) {
-                "es" -> "Responde en Español."
-                "en" -> "Respond in English."
-                else -> "Responde en el idioma predominante de la canción o español por defecto." // Auto
-            }
+            val languageInstruction = languageInstruction(djLanguage)
 
             // Sólo la primera vez se presenta y saluda por su nombre; después ni su nombre ni el del oyente.
             val identity = if (isFirstSong) {
@@ -147,7 +177,7 @@ class GeminiDjClient(private val client: OkHttpClient, private val apiKey: Strin
     ): Result<String> = withContext(Dispatchers.IO) {
         if (!hasKey) return@withContext Result.failure(IllegalStateException("Sin clave de Gemini"))
         try {
-            val language = if (djLanguage == "en") "Respond in English." else "Responde en español."
+            val language = languageInstruction(djLanguage)
             val who = if (username.isNotBlank()) " El usuario se llama $username." else ""
             val tone = when (style) {
                 "party" -> "Estilo: fiesta, animado, frases cortas."
@@ -233,13 +263,14 @@ class GeminiDjClient(private val client: OkHttpClient, private val apiKey: Strin
         }
     }
 
-    suspend fun generateVibeCards(topContext: String): List<String> = withContext(Dispatchers.IO) {
+    suspend fun generateVibeCards(topContext: String, djLanguage: String = "auto"): List<String> = withContext(Dispatchers.IO) {
         if (!hasKey) return@withContext emptyList()
         try {
             val modelId = MODEL_ID
+            val targetLang = languageName(djLanguage)
             val prompt = """
-                Basándote en estos gustos musicales del usuario: "$topContext", genera exactamente 4 sugerencias breves de vibras o estados de ánimo musicales en español, idénticas al estilo de Spotify AI DJ (por ejemplo: "Ritmos de power pop para relajarme esta noche", "Canciones de lo-fi house atmosférico", "Alternativo intenso que tienes en tu playlist", "Éxitos de trap para entrenar").
-                Devuelve un JSON con el campo "vibes": array de 4 strings de máximo 8 palabras cada uno.
+                Based on these user listening habits: "$topContext", generate exactly 4 short music vibe or mood suggestions in $targetLang, in the style of an AI radio DJ (for example: "Atmospheric lo-fi house for tonight", "High-energy trap for working out").
+                Return a JSON object with field "vibes": an array of 4 strings, max 8 words each, all written in $targetLang.
             """.trimIndent()
 
             val jsonBody = JSONObject().apply {

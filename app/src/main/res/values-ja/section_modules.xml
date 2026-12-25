@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="module_section_books">オーディオブック</string>
+    <string name="module_section_movies">映画とTV</string>
+    <string name="module_section_sources">ソース</string>
+    <string name="module_movie_repo_error">映画リポジトリを開けませんでした。</string>
+    <string name="module_movie_repo_added">映画とTVにリポジトリを追加しました。</string>
+</resources>

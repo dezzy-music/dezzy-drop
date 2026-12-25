@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="module_streaming_only">ストリーミング専用</string>
+    <string name="module_lossless_required">有線、USB、またはLDAC対応Bluetoothヘッドホンが必要です</string>
+    <string name="module_lossless_codec">現在のBluetoothコーデック (%1$s)</string>
+    <string name="module_lossless_codec_unknown">不明なBluetoothコーデック</string>
+    <string name="module_nearby_permission">「付近のデバイス」権限を許可してください</string>
+    <string name="module_only_bitchord">このモジュールはBitChordでのみ動作します</string>
+    <string name="module_download_source_changed">ソースが変更されたため、ダウンロードを最初からやり直す必要があります。</string>
+</resources>

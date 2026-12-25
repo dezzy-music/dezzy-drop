@@ -14,7 +14,10 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.mochyy.mochymusic.R
+import com.mochyy.mochymusic.ui.component.LocalZoomOutOverlayState
+import com.mochyy.mochymusic.ui.screens.settings.importsync.showYouTubeSignInSheet
 import com.mochyy.mochymusic.video.data.localmedia.LocalMediaIds
+import com.mochyy.mochymusic.video.innertube.VideoAccountSession
 import com.mochyy.mochymusic.video.data.model.Comment
 import com.mochyy.mochymusic.video.data.model.Video
 import com.mochyy.mochymusic.video.player.EnhancedPlayerManager
@@ -72,12 +75,26 @@ internal fun VideoInfoContent(
 
     // ── Error details panel ─────────────────────────────────────────────────
     if (uiState.error != null) {
+        val overlay = LocalZoomOutOverlayState.current
         PlayerErrorPanel(
             errorHint = uiState.errorHint,
             videoId = video.id,
             context = context,
             onRetryClick = { viewModel.retryLoadVideo() },
             onResetSession = if (uiState.errorOffersSessionReset) ({ viewModel.resetSessionAndRetry() }) else null,
+            onSignInClick =
+                if (uiState.errorOffersSignIn) {
+                    {
+                        val beforeGeneration = VideoAccountSession.generation
+                        overlay.showYouTubeSignInSheet {
+                            if (VideoAccountSession.generation != beforeGeneration && VideoAccountSession.isEnabledAndSignedIn()) {
+                                viewModel.retryLoadVideo()
+                            }
+                        }
+                    }
+                } else {
+                    null
+                },
         )
     }
 
@@ -115,6 +132,7 @@ internal fun VideoInfoContent(
         uploadDate = streamUploadDate ?: video.uploadDate,
         description = video.description,
         isUpcoming = uiState.isUpcoming,
+        isLive = uiState.isLive,
         channelName = resolvedChannelName,
         channelBadge = uiState.watchHeader?.ownerBadge,
         channelAvatarUrl = uiState.channelAvatarUrl ?: video.channelThumbnailUrl,

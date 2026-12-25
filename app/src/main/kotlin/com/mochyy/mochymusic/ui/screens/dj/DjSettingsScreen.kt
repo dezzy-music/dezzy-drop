@@ -17,11 +17,9 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.navigationBarsPadding
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -38,9 +36,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -56,6 +54,7 @@ import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavController
+import coil3.compose.AsyncImage
 import com.mochyy.mochymusic.R
 import com.mochyy.mochymusic.dj.DjVoice
 import com.mochyy.mochymusic.ui.component.LocalZoomOutOverlayState
@@ -105,8 +104,14 @@ private fun DjSettingsContent(navController: NavController, viewModel: DjViewMod
         DjColumn(horizontal = 0.dp) {
             // her head at the right, cut by the edge, with the name over the fade
             Box(Modifier.fillMaxWidth().heightIn(min = 250.dp)) {
-                Box(Modifier.matchParentSize().clipToBounds().fadeBottom(0.45f)) {
-                    DjGirl(DjPose.IDLE, { 0f }, Modifier.align(Alignment.TopEnd).offset(x = 70.dp).wrapContentHeight(Alignment.Top, unbounded = true).width(330.dp))
+                Box(Modifier.matchParentSize().fadeBottom(0.45f)) {
+                    // the model in use, melting into the page on her left
+                    DjPortrait(
+                        pose = DjPortraitPose.DECKS,
+                        light = { roomLight(DjTints.Settings) },
+                        level = { 0f },
+                        modifier = Modifier.align(Alignment.TopEnd).fillMaxHeight().fillMaxWidth(0.72f).fadeStart(0.45f),
+                    )
                 }
                 Column(
                     Modifier
@@ -146,11 +151,12 @@ private fun DjSettingsContent(navController: NavController, viewModel: DjViewMod
                     DjSettingCard(
                         icon = R.drawable.mic,
                         title = stringResource(R.string.dj_voice),
-                        kicker = if (voice.provider == DjVoice.FREE) stringResource(R.string.dj_voice_free) else DjVoice.providerName(voice.provider),
+                        kicker = if (!voice.hasKey) stringResource(R.string.dj_voice_needs_key) else DjVoice.providerName(voice.provider),
                         onClick = { sheets.showDjVoiceSheet(viewModel, prefs.style) },
                         modifier = Modifier.weight(1f).fillMaxHeight(),
                     )
                 }
+                DjModelsCard { navController.navigate("dj_models") }
                 DjHeading(stringResource(R.string.dj_style))
                 Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                     Styles.forEachIndexed { i, key ->
@@ -239,6 +245,30 @@ private fun DjSettingCard(icon: Int, title: String, kicker: String, onClick: () 
     }
 }
 
+/** three photos of the catalogue at the end of the card */
+private val CardPhotos = listOf("100avatars-r1_019", "100avatars-r1_002", "100avatars-r1_003")
+
+@Composable
+private fun DjModelsCard(onClick: () -> Unit) {
+    val models = rememberDjModels()
+    val photos = remember(models) { (models.filter { it.id in CardPhotos } + models.drop(1)).distinct().take(3) }
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .height(IntrinsicSize.Min)
+            .heightIn(min = 104.dp)
+            .clip(RoundedCornerShape(24.dp))
+            .background(DjTints.Card)
+            .clickable(role = Role.Button, onClick = onClick),
+    ) {
+        Column(Modifier.weight(1f).align(Alignment.CenterVertically).padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Text(stringResource(R.string.dj_models), fontFamily = InterFontFamily, fontWeight = FontWeight.Bold, fontSize = 17.sp, color = Color.White)
+            Text(stringResource(R.string.dj_models_hint), fontFamily = InterFontFamily, fontSize = 13.sp, lineHeight = 17.sp, color = DjTints.Soft)
+        }
+        photos.forEach { AsyncImage(it.photo, null, Modifier.width(64.dp).fillMaxHeight(), contentScale = ContentScale.Crop) }
+    }
+}
+
 @Composable
 private fun DjStyleTile(label: String, colors: List<Color>, selected: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier) {
     val shape = RoundedCornerShape(24.dp)
@@ -280,6 +310,62 @@ private fun DjTalkTile(label: String, marks: List<Boolean>, selected: Boolean, o
             }
         }
         Text(label, fontFamily = InterFontFamily, fontWeight = FontWeight.Bold, fontSize = 15.sp, color = ink, modifier = Modifier.padding(top = 10.dp))
+    }
+}
+
+/* ---------------- the keys, asked before the DJ opens ---------------- */
+
+/** The DJ needs both keys, Gemini's and a voice's. This page stands in front of it until they are saved; there is no way around it. */
+@Composable
+internal fun DjKeyGate(onBack: () -> Unit, onEnter: () -> Unit, viewModel: DjViewModel = hiltViewModel()) {
+    ProvideDjArt {
+        val prefs by viewModel.prefs.collectAsStateWithLifecycle()
+        val connected by viewModel.geminiConnected.collectAsStateWithLifecycle()
+        val voice by viewModel.voice.collectAsStateWithLifecycle()
+        val sheets = LocalZoomOutOverlayState.current
+        LaunchedEffect(Unit) { viewModel.load() }
+        Box(Modifier.background(DjTints.Page).djGlow({ DjTints.NoKey }, { DjTints.NoKeyDeep })) {
+            DjColumn(horizontal = 0.dp) {
+                DjGirlStage(pose = DjPose.IDLE, mouthLevel = { 0f }, modifier = Modifier.height(270.dp), topPad = 8.dp)
+                Column(Modifier.padding(horizontal = SideMargin), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    DjTitle(stringResource(R.string.dj_nokey_title))
+                    Text(
+                        stringResource(R.string.dj_nokey_body),
+                        fontFamily = InterFontFamily,
+                        fontSize = 15.sp,
+                        lineHeight = 21.sp,
+                        color = DjTints.Soft,
+                    )
+                    Row(Modifier.padding(top = 8.dp).height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                        DjSettingCard(
+                            icon = if (connected == true) R.drawable.check else R.drawable.key,
+                            title = stringResource(R.string.dj_brain),
+                            kicker = stringResource(if (connected == true) R.string.dj_brain_on else R.string.dj_brain_off),
+                            onClick = { sheets.showDjBrainSheet(viewModel) },
+                            modifier = Modifier.weight(1f).fillMaxHeight(),
+                        )
+                        DjSettingCard(
+                            icon = if (voice.hasKey) R.drawable.check else R.drawable.mic,
+                            title = stringResource(R.string.dj_voice),
+                            kicker = if (voice.hasKey) DjVoice.providerName(voice.provider) else stringResource(R.string.dj_voice_needs_key),
+                            onClick = { sheets.showDjVoiceSheet(viewModel, prefs.style) },
+                            modifier = Modifier.weight(1f).fillMaxHeight(),
+                        )
+                    }
+                    if (connected == true && voice.hasKey) {
+                        DjPill(stringResource(R.string.dj_gate_enter), onEnter, Modifier.fillMaxWidth())
+                    }
+                    Text(
+                        stringResource(R.string.dj_privacy),
+                        fontFamily = InterFontFamily,
+                        fontSize = 13.sp,
+                        lineHeight = 18.sp,
+                        color = DjTints.Soft,
+                    )
+                }
+            }
+            DjTopBar(onBack = onBack, onSettings = null, modifier = Modifier.padding(horizontal = SideMargin).statusBarsPadding())
+        }
     }
 }
 
@@ -361,7 +447,7 @@ private fun DjVoiceSheet(viewModel: DjViewModel, style: String) {
     val status by viewModel.voiceStatus.collectAsStateWithLifecycle()
     val testing by viewModel.testing.collectAsStateWithLifecycle()
     val testError by viewModel.testError.collectAsStateWithLifecycle()
-    var provider by remember { mutableStateOf(saved.provider) }
+    var provider by remember { mutableStateOf(if (saved.provider == DjVoice.FREE) DjVoice.ELEVENLABS else saved.provider) }
     var key by remember { mutableStateOf("") }
     val uri = LocalUriHandler.current
     val testText = stringResource(R.string.dj_voice_test_text)
@@ -370,64 +456,56 @@ private fun DjVoiceSheet(viewModel: DjViewModel, style: String) {
     Column(Modifier.fillMaxWidth().navigationBarsPadding().padding(bottom = 12.dp)) {
         SheetHeader(icon = R.drawable.graphic_eq, title = stringResource(R.string.dj_voice), subtitle = null)
         Spacer(Modifier.height(SheetHeaderGap))
-        listOf(DjVoice.FREE, DjVoice.ELEVENLABS, DjVoice.OPENAI).forEach { p ->
+        listOf(DjVoice.ELEVENLABS, DjVoice.OPENAI).forEach { p ->
             DjProviderRow(
-                name = if (p == DjVoice.FREE) stringResource(R.string.dj_voice_free_name) else DjVoice.providerName(p),
-                detail = stringResource(
-                    when {
-                        saved.provider == p -> R.string.dj_voice_in_use
-                        p == DjVoice.FREE -> R.string.dj_voice_free
-                        else -> R.string.dj_voice_needs_key
-                    },
-                ),
+                name = DjVoice.providerName(p),
+                detail = stringResource(if (saved.provider == p && saved.hasKey) R.string.dj_voice_in_use else R.string.dj_voice_needs_key),
                 selected = provider == p,
                 onClick = {
                     if (provider != p) key = ""
                     provider = p
-                    if (p == DjVoice.FREE) viewModel.useFreeVoice()
                 },
             )
         }
-        if (provider != DjVoice.FREE) {
-            Spacer(Modifier.height(8.dp))
-            SheetTextField(
-                value = key,
-                onValueChange = { key = it },
-                placeholder = stringResource(R.string.dj_key_hint),
-                visualTransformation = PasswordVisualTransformation(),
-                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password, autoCorrectEnabled = false),
-            )
-            DjKeyMessage(
-                text = when {
-                    status.ok -> status.message
-                    status.message != null -> status.message
-                    keptHere -> stringResource(R.string.dj_key_saved)
-                    else -> null
-                },
-            )
-            Spacer(Modifier.height(10.dp))
-            SheetPillButton(
-                text = stringResource(R.string.dj_key_check),
-                enabled = key.isNotBlank() && !status.busy,
-                onClick = { viewModel.saveVoiceKey(provider, key) },
-            )
-            DjSheetAction(stringResource(R.string.dj_key_get)) { uri.openUri(DjVoice.keyUrl(provider)) }
-            if (keptHere) {
-                if (saved.voices.isNotEmpty()) {
-                    Spacer(Modifier.height(6.dp))
-                    LabChips(
-                        chips = saved.voices.map { LabChip(it.id, it.name) },
-                        selectedKey = saved.voiceId,
-                        onSelect = { id -> saved.voices.firstOrNull { it.id == id }?.let(viewModel::pickVoice) },
-                    )
-                }
-                Spacer(Modifier.height(10.dp))
-                SheetPillButton(
-                    text = stringResource(R.string.dj_voice_test),
-                    enabled = !testing,
-                    onClick = { viewModel.testVoice(provider, key, saved.voiceId, testText, style) },
+        Spacer(Modifier.height(8.dp))
+        SheetTextField(
+            value = key,
+            onValueChange = { key = it },
+            placeholder = stringResource(R.string.dj_key_hint),
+            visualTransformation = PasswordVisualTransformation(),
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password, autoCorrectEnabled = false),
+        )
+        DjKeyMessage(
+            text = when {
+                status.ok -> status.message
+                status.message != null -> status.message
+                keptHere -> stringResource(R.string.dj_key_saved)
+                else -> null
+            },
+        )
+        Spacer(Modifier.height(10.dp))
+        SheetPillButton(
+            text = stringResource(R.string.dj_key_check),
+            enabled = key.isNotBlank() && !status.busy,
+            onClick = { viewModel.saveVoiceKey(provider, key) },
+        )
+        if (keptHere) DjSheetAction(stringResource(R.string.dj_key_remove)) { viewModel.useFreeVoice() }
+        DjSheetAction(stringResource(R.string.dj_key_get)) { uri.openUri(DjVoice.keyUrl(provider)) }
+        if (keptHere) {
+            if (saved.voices.isNotEmpty()) {
+                Spacer(Modifier.height(6.dp))
+                LabChips(
+                    chips = saved.voices.map { LabChip(it.id, it.name) },
+                    selectedKey = saved.voiceId,
+                    onSelect = { id -> saved.voices.firstOrNull { it.id == id }?.let(viewModel::pickVoice) },
                 )
             }
+            Spacer(Modifier.height(10.dp))
+            SheetPillButton(
+                text = stringResource(R.string.dj_voice_test),
+                enabled = !testing,
+                onClick = { viewModel.testVoice(provider, key, saved.voiceId, testText, style) },
+            )
         }
         testError?.let { DjKeyMessage(stringResource(R.string.dj_voice_test_failed, it)) }
         Text(

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fcast_drm">Bu film qorunur, ona görə TV-yə göndərmək olmur. Telefonunuzda davam edir.</string>
+    <string name="fcast_torrent">Bu link torrentdir, Dezzy onları TV-yə göndərə bilmir. Telefonunuzda davam edir.</string>
+    <string name="fcast_torrent_preparing">Torrent hazırlanır…</string>
+    <string name="fcast_torrent_status">Torrent hazırlanır · %1$s · %2$d paylaşan</string>
+    <string name="fcast_torrent_no_seeds">Hazırda bu torrenti heç kim paylaşmır. Başqa mənbə sınayın və ya telefonda baxmağa davam edin.</string>
+    <string name="fcast_torrent_failed">Dezzy bu torrenti TV üçün yükləyə bilmədi. Başqa mənbə sınayın və ya telefonda baxmağa davam edin.</string>
+    <string name="fcast_no_link">TV-yə göndərmək üçün video linki yoxdur. Telefonunuzda davam edir.</string>
+    <string name="fcast_no_address">Dezzy bu Wi-Fi şəbəkəsindən TV-yə çata bilmir. Telefonunuzda davam edir.</string>
+    <string name="fcast_trying_other">Bu mənbə TV-də işləmədi. Başqası sınanır.</string>
+    <string name="fcast_fail_video_format">Dezzy TV üçün görüntünü hazırlaya bilmədi. Başqa mənbə sınayın və ya telefonda baxmağa davam edin.</string>
+    <string name="fcast_fail_video_big">Dezzy bu görüntünü TV üçün hazırlaya bilmədi. Daha kiçik nüsxə sınayın və ya telefonda baxmağa davam edin.</string>
+    <string name="fcast_fail_audio">Dezzy TV üçün səsi hazırlaya bilmədi. Başqa mənbə sınayın və ya telefonda baxmağa davam edin.</string>
+    <string name="fcast_fail_source">TV bu filmi aça bilmədi, digər mənbələr də alınmadı. Telefonunuza qayıdır.</string>
+    <string name="fcast_video_local_format">Dezzy bu videonu TV üçün hazırlaya bilmədi. Telefonda açmağa və ya yenidən endirməyə cəhd edin.</string>
+    <string name="fcast_video_none">Dezzy bu videonun TV-də oxunan versiyasını ala bilmədi. Telefonunuzda qalır.</string>
+    <string name="fcast_video_ended">Video TV-də bitdi.</string>
+    <string name="fcast_video_preparing">Video TV üçün hazırlanır…</string>
+    <string name="fcast_video_lower_quality">Video TV-də davam etsin deyə Dezzy keyfiyyəti azaltdı.</string>
+    <string name="fcast_video_slow">Telefonunuz videonu yavaş hazırlayır. Dezzy başlamazdan əvvəl daha bir neçə saniyə yığacaq.</string>
+    <string name="fcast_video_missing_start">Endirilmiş faylın əvvəli yoxdur. Videonu Dezzy ilə yenidən endirin.</string>
+    <string name="fcast_video_prepare_failed">Dezzy bu videonu TV üçün hazırlaya bilmədi. Telefonda açmağa və ya yenidən endirməyə cəhd edin.</string>
+    <string name="fcast_video_picture_failed">Dezzy TV üçün görüntünü hazırlaya bilmədi. Başqa mənbə sınayın və ya telefonda baxmağa davam edin.</string>
+    <string name="fcast_video_size_failed">Dezzy TV üçün görüntünü hazırlaya bilmədi. Daha kiçik nüsxə sınayın və ya telefonda baxmağa davam edin.</string>
+    <string name="fcast_video_sound_failed">Dezzy TV üçün səsi hazırlaya bilmədi. Başqa mənbə sınayın və ya telefonda baxmağa davam edin.</string>
+</resources>

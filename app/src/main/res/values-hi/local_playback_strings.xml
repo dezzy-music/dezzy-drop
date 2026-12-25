@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="local_already_on_phone">यह गाना पहले से आपके फ़ोन पर है</string>
+    <string name="local_error_file_gone">इस गाने की फ़ाइल अब आपके फ़ोन पर नहीं है। हो सकता है वह किसी और जगह चली गई हो या मिटा दी गई हो।</string>
+    <string name="local_error_access_lost">Dezzy अब यह फ़ाइल नहीं खोल सकता। इसे वापस लाने के लिए लाइब्रेरी से इसका फ़ोल्डर फिर से जोड़ें।</string>
+    <string name="local_error_permission">इस गाने को चलाने के लिए Dezzy को आपका संगीत पढ़ने की अनुमति चाहिए</string>
+    <string name="local_error_format">Dezzy अभी इस तरह की फ़ाइल नहीं चला सकता</string>
+    <string name="local_error_damaged">यह फ़ाइल खराब लगती है, इसलिए चलाई नहीं जा सकती</string>
+    <string name="local_import_folder_cap">उस फ़ोल्डर में %1$d से ज़्यादा गाने हैं, इसलिए सिर्फ़ पहले %1$d आए। बाकी के लिए उसके फ़ोल्डर एक-एक करके जोड़ें।</string>
+    <string name="local_import_pick_folder_hint">इतने गानों के लिए इसके बजाय फ़ोल्डर जोड़ें। Android सिर्फ़ लगभग 500 अलग फ़ाइलों तक पहुँच रखता है, फिर सबसे पुरानी बजना बंद हो जाती हैं।</string>
+    <plurals name="local_import_skipped_formats">
+        <item quantity="one">Dezzy अभी नहीं चला सकता, ऐसी %1$d फ़ाइल छोड़ी गई (WMA, AIFF, APE, WavPack या DSD)</item>
+        <item quantity="other">Dezzy अभी नहीं चला सकता, ऐसी %1$d फ़ाइलें छोड़ी गईं (WMA, AIFF, APE, WavPack या DSD)</item>
+    </plurals>
+    <plurals name="local_missing_files">
+        <item quantity="one">आपके फ़ोन से %1$d गाने की फ़ाइल गायब है</item>
+        <item quantity="other">आपके फ़ोन से %1$d गानों की फ़ाइलें गायब हैं</item>
+    </plurals>
+</resources>

@@ -28,6 +28,7 @@ import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -169,15 +170,16 @@ internal fun PillButton(text: String, modifier: Modifier = Modifier, bright: Boo
 
 // the wide button at the bottom of a sheet; a grey one sits beside it for the second choice
 @Composable
-internal fun SheetButton(text: String, modifier: Modifier = Modifier, bright: Boolean = false, onClick: () -> Unit) {
+internal fun SheetButton(text: String, modifier: Modifier = Modifier, bright: Boolean = false, enabled: Boolean = true, onClick: () -> Unit) {
     val interaction = remember { MutableInteractionSource() }
     Box(
         modifier = modifier
             .pressBounce(interaction, pressedScale = 0.97f)
             .height(50.dp)
             .clip(CircleShape)
+            .alpha(if (enabled) 1f else 0.45f)
             .background(if (bright) DeviceBrightBg else DeviceDimBg)
-            .clickable(interactionSource = interaction, indication = RemoteFocus, onClick = onClick),
+            .clickable(interactionSource = interaction, indication = RemoteFocus, enabled = enabled, onClick = onClick),
         contentAlignment = Alignment.Center,
     ) {
         Text(text, fontSize = 17.sp, fontWeight = FontWeight.Bold, letterSpacing = (-0.4).sp, color = if (bright) DeviceBrightText else DevicePrimary)

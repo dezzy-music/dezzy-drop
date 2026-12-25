@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="library_card_audiobooks">ऑडियोबुक</string>
+    <string name="dezzy_author_of">Dezzy के लेखक</string>
+    <string name="dezzy_author_role">लेखक और मुख्य डेवलपर</string>
+    <string name="dezzy_support_dezzy">Dezzy का समर्थन करें</string>
+    <string name="dezzy_support_paypal">PayPal से हमारा समर्थन करें</string>
+    <string name="dezzy_support_creators">Mochy Music के निर्माताओं का समर्थन करें</string>
+    <string name="library_card_saved_videos">सहेजे वीडियो</string>
+    <string name="library_card_radios">पसंदीदा रेडियो</string>
+</resources>

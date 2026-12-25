@@ -176,15 +176,6 @@ internal object AppearanceIndex {
             section = R.string.vid_settings_section_style,
             destination = page,
         )
-    val classicLoadingIndicator =
-        SettingEntry(
-            key = "appearance.classic_loading_indicator",
-            title = R.string.vid_settings_classic_loader_title,
-            summary = R.string.vid_settings_classic_loader_summary,
-            keywords = R.string.vid_settings_classic_loader_keywords,
-            section = R.string.vid_settings_section_style,
-            destination = page,
-        )
     val haptics =
         SettingEntry(
             key = "appearance.haptics",
@@ -229,7 +220,6 @@ internal object AppearanceIndex {
             skeletonGradient,
             loadingAnimation,
             marquee,
-            classicLoadingIndicator,
             haptics,
             hapticsIgnoreSystem,
             highlightNewSettings,

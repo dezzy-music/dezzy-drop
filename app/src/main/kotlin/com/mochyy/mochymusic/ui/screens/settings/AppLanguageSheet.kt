@@ -1,5 +1,6 @@
 package com.mochyy.mochymusic.ui.screens.settings
 
+import android.widget.Toast
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -16,6 +17,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
@@ -26,13 +28,18 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.mochyy.mochymusic.R
 import com.mochyy.mochymusic.constants.SYSTEM_DEFAULT
+import com.mochyy.mochymusic.i18n.AppLanguage
+import com.mochyy.mochymusic.i18n.activityOrNull
+import com.mochyy.mochymusic.ui.component.LocalZoomOutOverlayState
 import com.mochyy.mochymusic.ui.component.PopupSheetHandle
 import com.mochyy.mochymusic.ui.component.PopupSheetState
 import com.mochyy.mochymusic.ui.component.SheetLabel
 import com.mochyy.mochymusic.ui.component.SheetOptionRow
 import com.mochyy.mochymusic.ui.component.SheetSearchField
 import com.mochyy.mochymusic.ui.utils.stableSystemBars
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.util.Locale
 
@@ -45,6 +52,34 @@ internal fun appLanguageNativeName(tag: String): String {
     if (tag == "id" || tag == "in") return "Bahasa Indonesia"
     val locale = Locale.forLanguageTag(tag)
     return locale.getDisplayName(locale).ifBlank { tag }
+}
+
+/** Opens the one language picker of the app, for every screen that offers it, and applies what is chosen. */
+@Composable
+internal fun rememberAppLanguagePicker(): () -> Unit {
+    val overlay = LocalZoomOutOverlayState.current
+    val context = LocalContext.current
+    val failure = stringResource(R.string.app_language_update_failed)
+    val scope = rememberCoroutineScope()
+    return {
+        val activity = context.activityOrNull()
+        val language = AppLanguage.selection(context)
+        if (activity != null) {
+            overlay.showAppLanguageSheet(selected = language) { tag ->
+                if (tag != language) {
+                    scope.launch {
+                        try {
+                            AppLanguage.select(activity, tag)
+                        } catch (cancelled: CancellationException) {
+                            throw cancelled
+                        } catch (_: Exception) {
+                            Toast.makeText(context, failure, Toast.LENGTH_LONG).show()
+                        }
+                    }
+                }
+            }
+        }
+    }
 }
 
 // the app's own language, searchable by its own name, its english name or its code

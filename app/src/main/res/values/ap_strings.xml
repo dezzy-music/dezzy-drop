@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Encargo 76: Apariencia de Dezzy Firma, Letras V2 y fuentes -->
+    <string name="ap_face_title">App face</string>
+    <string name="ap_reset_cd">Reset to default</string>
+    <string name="ap_section_color">Color &amp; palette</string>
+    <string name="ap_dynamic_color">Color from cover</string>
+    <string name="ap_dynamic_color_desc">Tints Dezzy with the current song artwork</string>
+    <string name="ap_random_theme">Random palette on launch</string>
+    <string name="ap_random_theme_desc">Picks a different palette each time Dezzy opens</string>
+    <string name="ap_open_palettes">Palette &amp; theme creator</string>
+    <string name="ap_open_palettes_desc">Pick a built-in palette or build your own</string>
+
+    <string name="ap_section_dark">Light &amp; dark</string>
+    <string name="ap_dark_mode">Appearance</string>
+    <string name="ap_dark_auto">System</string>
+    <string name="ap_dark_light">Light</string>
+    <string name="ap_dark_dark">Dark</string>
+    <string name="ap_pure_black">Pure black</string>
+    <string name="ap_pure_black_desc">True OLED black background in dark mode</string>
+
+    <string name="ap_section_blur">Blur</string>
+    <string name="ap_disable_blur">Turn off blur</string>
+    <string name="ap_disable_blur_desc">Use solid bars instead of frosted glass</string>
+
+    <string name="ap_section_wallpaper">Image &amp; video wallpaper</string>
+    <string name="ap_wallpaper_enable">Image wallpaper</string>
+    <string name="ap_wallpaper_video_enable">Video wallpaper</string>
+    <string name="ap_wallpaper_portrait">Portrait</string>
+    <string name="ap_wallpaper_landscape">Landscape</string>
+    <string name="ap_wallpaper_pick">Choose</string>
+    <string name="ap_wallpaper_clear">Clear</string>
+    <string name="ap_wallpaper_opacity">Opacity</string>
+    <string name="ap_wallpaper_video_note">Muted automatically; pauses off-screen and in battery saver.</string>
+
+    <string name="ap_section_inactivity">Inactivity</string>
+    <string name="ap_inactivity_fade">Fade Home when idle</string>
+    <string name="ap_inactivity_fade_desc">Dims Home after a short pause and restores on touch</string>
+
+    <string name="ap_section_nav">Bottom bar</string>
+    <string name="ap_unified_dock">Smart dock</string>
+    <string name="ap_unified_dock_desc">Joins the mini player and navigation bar into one pill</string>
+    <string name="ap_slim_nav">Slim bar</string>
+    <string name="ap_slim_nav_desc">Reduces bottom bar height</string>
+
+    <string name="ap_section_mini">Mini player</string>
+    <string name="ap_mini_pill">Pill</string>
+    <string name="ap_mini_card">Card</string>
+    <string name="ap_mini_glass">Glass</string>
+    <string name="ap_mini_compact">Compact</string>
+    <string name="ap_mini_glow">Animated glow</string>
+    <string name="ap_mini_dynamic_color">Tint from cover</string>
+    <string name="ap_mini_bg_default">Default background</string>
+    <string name="ap_mini_bg_gradient">Gradient</string>
+    <string name="ap_mini_bg_blur">Blur</string>
+
+    <string name="ap_section_player_bg">Player background</string>
+    <string name="ap_pbg_default">Theme</string>
+    <string name="ap_pbg_gradient">Gradient</string>
+    <string name="ap_pbg_custom">Custom</string>
+    <string name="ap_pbg_blur">Blur</string>
+    <string name="ap_pbg_coloring">Color</string>
+    <string name="ap_pbg_blur_gradient">Soft gradient</string>
+    <string name="ap_pbg_glow">Glow</string>
+    <string name="ap_pbg_glow_animated">Animated glow</string>
+
+    <string name="ap_section_slider">Progress bar</string>
+    <string name="ap_sl_standard">Standard</string>
+    <string name="ap_sl_wavy">Wavy</string>
+    <string name="ap_sl_thick">Thick</string>
+    <string name="ap_sl_circular">Circular</string>
+    <string name="ap_sl_simple">Simple</string>
+    <string name="ap_sl_neon">Neon glow</string>
+    <string name="ap_sl_capsule">Capsule</string>
+    <string name="ap_sl_double">Double line</string>
+    <string name="ap_sl_dotted">Dotted</string>
+    <string name="ap_sl_waveform">Waveform</string>
+    <string name="ap_sl_star">Shooting star</string>
+    <string name="ap_sl_aurora">Aurora</string>
+
+    <string name="ap_section_buttons">Player buttons</string>
+    <string name="ap_btn_default">Normal</string>
+    <string name="ap_btn_primary">Accent</string>
+    <string name="ap_btn_tertiary">Secondary</string>
+
+    <string name="ap_section_artwork">Artwork</string>
+    <string name="ap_hide_artwork">Hide artwork</string>
+    <string name="ap_rotate_artwork">Rotate artwork</string>
+    <string name="ap_crop_square">Crop to square</string>
+    <string name="ap_swipe_artwork">Swipe cover to skip</string>
+    <string name="ap_swipe_sensitivity">Swipe sensitivity</string>
+    <string name="ap_cover_radius">Corner radius</string>
+    <string name="ap_cover_radius_value">%1$d dp</string>
+    <string name="ap_opacity_value">%1$d%%</string>
+
+    <string name="ap_section_canvas">Animated artwork</string>
+    <string name="ap_canvas_song">Song canvas</string>
+    <string name="ap_canvas_artist">Artist canvas</string>
+    <string name="ap_canvas_apple_fb">Apple + fallback</string>
+    <string name="ap_canvas_apple">Apple only</string>
+    <string name="ap_canvas_spotify_fb">Spotify + fallback</string>
+    <string name="ap_canvas_spotify">Spotify only</string>
+    <string name="ap_canvas_none">Off</string>
+
+    <string name="ap_section_player_extras">Player options</string>
+    <string name="ap_keep_awake">Keep screen awake</string>
+    <string name="ap_show_comments">Show comments button</string>
+    <string name="ap_show_codec">Show audio codec</string>
+    <string name="ap_hide_status_bar">Hide status bar in player</string>
+    <string name="ap_style_hint">Applies in %1$s</string>
+
+    <string name="ap_section_visualizer">Visualizer</string>
+    <string name="ap_vis_swipe">Swipe to change style</string>
+    <string name="ap_vis_bars">Bars</string>
+    <string name="ap_vis_wave">Wave</string>
+    <string name="ap_vis_mirror">Mirror</string>
+    <string name="ap_vis_dots">Dots</string>
+
+    <string name="ap_section_lyrics_v2">Lyrics V2</string>
+    <string name="ap_lyrics_v2_enable">Enable Lyrics V2 styles</string>
+    <string name="ap_lv2_liquid">Liquid flow</string>
+    <string name="ap_lv2_spotlight">Spotlight</string>
+    <string name="ap_lv2_depth">3D depth</string>
+    <string name="ap_lv2_chromatic">Chromatic</string>
+    <string name="ap_lv2_glass">Glass cards</string>
+    <string name="ap_lv2_geometric">Geometric</string>
+    <string name="ap_lv2_typewriter">Typewriter</string>
+    <string name="ap_lv2_heatmap">Heat map</string>
+    <string name="ap_lv2_minimal">Minimal fade</string>
+    <string name="ap_lv2_bounce">Bounce</string>
+    <string name="ap_lyrics_pos">Text alignment</string>
+    <string name="ap_lyrics_pos_left">Left</string>
+    <string name="ap_lyrics_pos_center">Center</string>
+    <string name="ap_lyrics_pos_right">Right</string>
+    <string name="ap_lyrics_size">Text size</string>
+    <string name="ap_lyrics_size_value">%1$d sp</string>
+    <string name="ap_lyrics_spacing">Line spacing</string>
+    <string name="ap_lyrics_blur">Standard blur</string>
+    <string name="ap_lyrics_apple_blur">Apple-style blur</string>
+    <string name="ap_lyrics_click">Tap line to seek</string>
+    <string name="ap_lyrics_scroll">Auto-scroll</string>
+
+    <string name="ap_section_home_lib">Home &amp; Library</string>
+    <string name="ap_open_tab">Default tab</string>
+    <string name="ap_tab_home">Home</string>
+    <string name="ap_tab_search">Search</string>
+    <string name="ap_tab_library">Library</string>
+    <string name="ap_home_chips">Category chips on Home</string>
+    <string name="ap_lib_tags">Tags in Library</string>
+    <string name="ap_grid_size">Grid size</string>
+    <string name="ap_grid_big">Large</string>
+    <string name="ap_grid_small">Compact</string>
+
+    <string name="ap_section_auto_pl">Auto playlists</string>
+    <string name="ap_pl_liked">Liked songs</string>
+    <string name="ap_pl_downloaded">Downloaded</string>
+    <string name="ap_pl_top">Most played</string>
+    <string name="ap_pl_cached">Cached</string>
+
+    <string name="ap_section_artist">Artist profile</string>
+    <string name="ap_artist_video">Header video</string>
+    <string name="ap_artist_bg_video">Moving background</string>
+
+    <string name="ap_fonts_title">Fonts</string>
+    <string name="ap_fonts_subtitle">Previewed in each typeface</string>
+    <string name="ap_fonts_role_global">Global</string>
+    <string name="ap_fonts_role_heading">Headings</string>
+    <string name="ap_fonts_role_subheading">Subheadings</string>
+</resources>

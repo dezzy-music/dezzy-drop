@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Phone copy on the computer and "Sigue en la PC" -->
+    <string name="copia_toggle_title">Kopie meines ganzen Handys</string>
+    <string name="copia_toggle_sub">Playlists, gespeicherte Songs, Alben, Künstler, Verlauf, Radio, Podcasts und Hörbücher werden auf deinen Computer kopiert, danach nur die Änderungen. Nie Passwörter oder Schlüssel.</string>
+    <string name="copia_off">Aus. Es wird nichts kopiert.</string>
+    <string name="copia_running">Kopiere… %1$d von %2$d</string>
+    <string name="copia_failed">Unterbrochen. Es geht weiter, sobald dein Computer wieder da ist.</string>
+    <string name="copia_never">Warte auf die erste Kopie</string>
+    <string name="copia_last">Letzte Kopie: %1$s</string>
+    <string name="copia_counts">%1$d Playlists, %2$d Songs</string>
+    <string name="copia_now">Jetzt kopieren</string>
+    <string name="sigue_moved_title">Auf deinen PC gewechselt</string>
+    <string name="sigue_moved_sub">Tippen zum Zurückholen</string>
+</resources>

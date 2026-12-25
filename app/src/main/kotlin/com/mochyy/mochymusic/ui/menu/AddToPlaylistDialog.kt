@@ -69,6 +69,7 @@ import timber.log.Timber
 import java.text.Collator
 import java.time.LocalDateTime
 import java.util.Locale
+import com.mochyy.mochymusic.i18n.appText
 
 /** How many playlists the "recents" section shows. */
 private const val RecentCount = 4
@@ -96,9 +97,9 @@ internal fun announceAddedToPlaylist(
                         context.getString(R.string.pc_added_many, ids.size, name)
                     }
                 } else if (ids.size == 1) {
-                    "Added ${first?.title ?: "song"} to $name"
+                    appText(R.string.pc_added_one, first?.title ?: appText(R.string.pc_song_fallback), name)
                 } else {
-                    "Added ${ids.size} songs to $name"
+                    appText(R.string.pc_added_many, ids.size, name)
                 },
             thumbnail = first?.thumbnailUrl,
             iconRes = R.drawable.playlist_add,

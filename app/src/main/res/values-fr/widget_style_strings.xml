@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="customise_widgets">Widgets</string>
+    <string name="wst_open">Choisir un widget</string>
+    <string name="wst_open_desc">Placez votre musique sur l\'écran d\'accueil dans le style de votre choix</string>
+    <string name="wst_title">Style du widget</string>
+    <string name="wst_subtitle">Affiche le titre en cours</string>
+    <string name="wst_preview_hint">Voici à quoi il ressemblera sur votre écran</string>
+    <string name="wst_size_large">Grand</string>
+    <string name="wst_size_square">Carré</string>
+    <string name="wst_size_bar">Barre</string>
+    <string name="wst_lyrics">Paroles</string>
+    <string name="wst_disc">Disque</string>
+    <string name="wst_full_cover">Pochette entière</string>
+    <string name="wst_controls">Contrôles</string>
+    <string name="wst_polaroid">Polaroid</string>
+    <string name="wst_recent">Récents</string>
+    <string name="wst_vinyl">Vinyle</string>
+    <string name="wst_cover">Pochette</string>
+    <string name="wst_mini">Mini</string>
+    <string name="wst_background">Arrière-plan</string>
+    <string name="wst_bg_cover">Pochette</string>
+    <string name="wst_bg_light">Clair</string>
+    <string name="wst_bg_dark">Sombre</string>
+    <string name="wst_bg_clear">Transparent</string>
+    <string name="wst_like_button">Bouton J\'aime</string>
+    <string name="wst_progress_bar">Barre de progression</string>
+    <string name="wst_continue">Continuer</string>
+    <string name="wst_add">Ajouter à l\'écran d\'accueil</string>
+    <string name="wst_save">Enregistrer</string>
+    <string name="wst_back">Retour</string>
+    <string name="wst_pin_unsupported">Votre téléphone ne permet pas aux apps d\'ajouter des widgets. Maintenez l\'écran d\'accueil, ouvrez Widgets et choisissez Dezzy.</string>
+    <string name="wst_play">Lire</string>
+    <string name="wst_pause">Pause</string>
+    <string name="wst_like">Aimer</string>
+    <string name="wst_shuffle">Aléatoire</string>
+    <string name="wst_recent_title">Continuer l\'écoute</string>
+    <string name="wst_recent_hint">Touchez un titre pour le lire</string>
+    <string name="wst_idle_title">Rien en lecture</string>
+    <string name="wst_idle_hint">Touchez pour reprendre avec %1$s</string>
+</resources>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="car_home_empty">अपने फ़ोन पर कुछ गाने चलाएँ, और आपकी पसंद यहाँ दिखेगी!</string>
+    <string name="car_recent_lists">एल्बम और प्लेलिस्ट</string>
+    <string name="car_recent_empty">आपके चलाए गाने यहाँ दिखते हैं।</string>
+    <string name="car_list_empty">यहाँ अभी कुछ नहीं है।</string>
+    <string name="car_couldnt_load">यह लोड नहीं हो सका। अपना कनेक्शन जाँचें और फिर कोशिश करें।</string>
+    <string name="car_lyrics_on_player">प्लेयर पर</string>
+    <string name="car_lyrics_none">इस गाने के बोल नहीं हैं।</string>
+    <string name="car_lyrics_player_on">अब गाड़ी चलाते समय प्लेयर पर बोल दिख सकते हैं, अरे, यह बीटा में है!</string>
+    <string name="car_lyrics_player_off">प्लेयर पर बोल बंद हैं।</string>
+    <string name="car_pair_code">पेयरिंग कोड</string>
+    <string name="car_pair_how">पेयर कैसे करें</string>
+    <string name="car_pair_steps">दूसरे फ़ोन पर Dezzy खोलें, फिर सेटिंग › डिवाइस इंटीग्रेशन › डिवाइस जोड़ें पर जाएँ, और यह कोड टाइप करें। दोनों फ़ोन पर एक ही Wi-Fi होना चाहिए।</string>
+    <string name="car_pair_waiting">कनेक्ट नहीं है। पेयर करने के लिए किसी फ़ोन का इंतज़ार है।</string>
+    <string name="car_pair_connected">%1$s से जुड़ा</string>
+    <string name="car_pair_getting_code">कोड तैयार किया जा रहा है…</string>
+    <plurals name="car_pair_connected_more">
+        <item quantity="one">%1$s और %2$d और फ़ोन से जुड़ा है</item>
+        <item quantity="other">%1$s और %2$d और फ़ोनों से जुड़ा है</item>
+    </plurals>
+</resources>

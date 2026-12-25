@@ -41,6 +41,7 @@ import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onStart
 import java.util.Locale
+import com.mochyy.mochymusic.i18n.appText
 
 /** the placeholders' words by lowercase name, changing only when one of them does */
 @Stable
@@ -164,7 +165,7 @@ private fun pcmBits(encoding: Int?): Int? = when (encoding) {
 private const val Unknown = "–"
 private const val LiveTickMs = 1_000L
 private val Lossless = setOf("FLAC", "ALAC", "PCM")
-private val PreviewFields = mapOf(
+private val PreviewFields: Map<String, String> get() = mapOf(
     "codec" to "MP3", "khz" to "44.1", "kbps" to "320", "bits" to "16", "size" to "7.4",
-    "quality" to "Lossy", "device" to "Speaker", "volume" to "60", "cpu" to "3",
+    "quality" to appText(R.string.skin_audio_lossy), "device" to appText(R.string.stage_kind_speaker), "volume" to "60", "cpu" to "3",
 )

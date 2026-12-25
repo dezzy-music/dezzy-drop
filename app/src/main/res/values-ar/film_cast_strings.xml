@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fcast_drm">هذا الفيلم محمي، لذلك لا يمكن إرساله إلى التلفاز. يستمر تشغيله على هاتفك.</string>
+    <string name="fcast_torrent">هذا الرابط تورنت، ولا يستطيع Dezzy إرسال مثل هذه الروابط إلى التلفاز. يستمر تشغيله على هاتفك.</string>
+    <string name="fcast_torrent_preparing">جارٍ تجهيز التورنت…</string>
+    <string name="fcast_torrent_status">جارٍ تجهيز التورنت · %1$s · %2$d نظراء</string>
+    <string name="fcast_torrent_no_seeds">لا يشارك أحد هذا التورنت الآن. جرّب مصدراً آخر أو تابع المشاهدة على هاتفك.</string>
+    <string name="fcast_torrent_failed">تعذّر على Dezzy تحميل هذا التورنت للتلفاز. جرّب مصدراً آخر أو تابع المشاهدة على هاتفك.</string>
+    <string name="fcast_no_link">لا يوجد رابط فيديو لإرساله إلى التلفاز. يستمر تشغيله على هاتفك.</string>
+    <string name="fcast_no_address">لا يستطيع Dezzy الوصول إلى التلفاز من شبكة Wi-Fi هذه. يستمر تشغيله على هاتفك.</string>
+    <string name="fcast_trying_other">لم ينجح ذلك المصدر على التلفاز. جارٍ تجربة آخر.</string>
+    <string name="fcast_fail_video_format">تعذّر على Dezzy تجهيز الصورة لتلفازك. جرّب مصدراً آخر أو تابع المشاهدة على هاتفك.</string>
+    <string name="fcast_fail_video_big">تعذّر على Dezzy تجهيز هذه الصورة لتلفازك. جرّب نسخة أصغر أو تابع المشاهدة على هاتفك.</string>
+    <string name="fcast_fail_audio">تعذّر على Dezzy تجهيز الصوت لتلفازك. جرّب مصدراً آخر أو تابع المشاهدة على هاتفك.</string>
+    <string name="fcast_fail_source">لم يتمكن التلفاز من فتح هذا الفيلم، وفشلت المصادر الأخرى أيضاً. يعود إلى هاتفك.</string>
+    <string name="fcast_video_local_format">تعذّر على Dezzy تجهيز هذا الفيديو لتلفازك. جرّب فتحه على هاتفك أو تنزيله مرة أخرى.</string>
+    <string name="fcast_video_none">تعذّر على Dezzy الحصول على نسخة من هذا الفيديو يستطيع التلفاز تشغيلها. يبقى على هاتفك.</string>
+    <string name="fcast_video_ended">انتهى الفيديو على التلفاز.</string>
+    <string name="fcast_video_preparing">جارٍ تجهيز الفيديو لتلفازك…</string>
+    <string name="fcast_video_lower_quality">خفّض Dezzy الجودة حتى يستمر تشغيل الفيديو على التلفاز.</string>
+    <string name="fcast_video_slow">هاتفك بطيء في تجهيز الفيديو. سيحفظ Dezzy بضع ثوانٍ إضافية قبل البدء.</string>
+    <string name="fcast_video_missing_start">التنزيل ينقصه بدايته. نزّل الفيديو مرة أخرى عبر Dezzy.</string>
+    <string name="fcast_video_prepare_failed">تعذّر على Dezzy تجهيز هذا الفيديو لتلفازك. جرّب فتحه على الهاتف أو تنزيله مرة أخرى.</string>
+    <string name="fcast_video_picture_failed">تعذّر على Dezzy تجهيز الصورة لتلفازك. جرّب مصدراً آخر أو تابع المشاهدة على الهاتف.</string>
+    <string name="fcast_video_size_failed">تعذّر على Dezzy تجهيز هذه الصورة لتلفازك. جرّب نسخة أصغر أو تابع المشاهدة على الهاتف.</string>
+    <string name="fcast_video_sound_failed">تعذّر على Dezzy تجهيز الصوت لتلفازك. جرّب مصدراً آخر أو تابع المشاهدة على الهاتف.</string>
+</resources>

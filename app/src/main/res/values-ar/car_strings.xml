@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="car_downloaded">التحميلات</string>
+    <string name="car_tab_recent">الأخيرة</string>
+    <string name="car_home_empty">شغّل بعض الأغاني على هاتفك وستظهر اختياراتك هنا!</string>
+    <string name="car_recent_lists">الألبومات وقوائم التشغيل</string>
+    <string name="car_recent_empty">تظهر الأغاني التي تشغّلها هنا.</string>
+    <string name="car_list_empty">لا يوجد شيء هنا بعد.</string>
+    <string name="car_couldnt_load">تعذّر تحميل هذا. تحقق من اتصالك وحاول مرة أخرى.</string>
+    <string name="car_lyrics_on_player">في المشغل</string>
+    <string name="car_lyrics_none">لا توجد كلمات لهذه الأغنية.</string>
+    <string name="car_lyrics_player_on">قد تظهر الكلمات الآن على المشغل أثناء القيادة، فهذه الميزة ما زالت تجريبية!</string>
+    <string name="car_lyrics_player_off">الكلمات في المشغل متوقفة.</string>
+    <string name="car_pair_code">رمز الاقتران</string>
+    <string name="car_pair_how">كيفية الاقتران</string>
+    <string name="car_pair_steps">في الهاتف الآخر، افتح Dezzy وادخل إلى الإعدادات ← تكامل الأجهزة ← إضافة جهاز، ثم اكتب هذا الرمز. يحتاج الهاتفان إلى شبكة Wi-Fi نفسها.</string>
+    <string name="car_pair_waiting">غير متصل. بانتظار هاتف للاقتران.</string>
+    <string name="car_pair_connected">متصل بـ %1$s</string>
+    <string name="car_pair_getting_code">جارٍ تجهيز رمز…</string>
+    <plurals name="car_pair_connected_more">
+        <item quantity="zero">متصل بـ%1$s فقط</item>
+        <item quantity="one">متصل بـ%1$s وهاتف آخر واحد</item>
+        <item quantity="two">متصل بـ%1$s وهاتفين آخرين</item>
+        <item quantity="few">متصل بـ%1$s و%2$d هواتف أخرى</item>
+        <item quantity="many">متصل بـ%1$s و%2$d هاتفًا آخر</item>
+        <item quantity="other">متصل بـ%1$s و%2$d هاتف آخر</item>
+    </plurals>
+</resources>

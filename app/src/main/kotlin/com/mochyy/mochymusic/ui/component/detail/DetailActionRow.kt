@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -24,6 +23,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.media3.exoplayer.offline.Download
 import com.mochyy.mochymusic.R
+import com.mochyy.mochymusic.ui.component.SkeletonMark
 import com.mochyy.mochymusic.ui.theme.CircleShape
 
 sealed class DetailSecondaryAction {
@@ -95,7 +95,7 @@ fun DetailActionRow(
                     modifier = Modifier.size(48.dp),
                 ) {
                     androidx.compose.foundation.layout.Box(contentAlignment = Alignment.Center, modifier = Modifier.padding(14.dp)) {
-                        CircularProgressIndicator(strokeWidth = 2.dp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        SkeletonMark(modifier = Modifier.size(width = 72.dp, height = 24.dp), color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                 }
                 else -> DetailCircleButton(

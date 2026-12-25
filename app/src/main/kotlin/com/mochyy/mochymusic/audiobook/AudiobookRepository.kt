@@ -32,6 +32,12 @@ import java.util.UUID
 import javax.inject.Inject
 import javax.inject.Singleton
 
+import com.mochyy.mochymusic.ui.component.pageSources
+import com.mochyy.mochymusic.ui.component.sectionPagedResults
+
+internal fun eligibleSourcesForPage(sources: List<SectionSource>, page: Int): List<SectionSource> =
+    pageSources(sources, isFirstPage = page == 1) { it.module != null }
+
 @Singleton
 class AudiobookRepository @Inject constructor(
     @ApplicationContext private val context: Context,
@@ -85,16 +91,34 @@ class AudiobookRepository @Inject constructor(
         text: String, language: ArchiveLanguage, genre: ArchiveGenre?, alphabetical: Boolean, page: Int,
         sources: List<SectionSource>,
     ): ArchivePage {
-        val eligible = sources.filter { page == 1 || it.module == null }
-        val results = sectionResults(eligible, { listOf(archive.search(text, language, genre, alphabetical, page)) }) { module ->
-            val params = mapOf("q" to text, "language" to language.name.lowercase(), "genre" to genre?.name.orEmpty(),
-                "sort" to if (alphabetical) "title" else "popular")
-            val rows = readSectionBooks(module.section("audiobooks", "search", params) ?: return@sectionResults emptyList())
-                .map { it.asBook(module.info.id) }
-            details.update { old -> (old + rows.associateBy { it.id }).entries.takeLastEntries(160) }
-            listOf(ArchivePage(rows, rows.size))
-        }
-        return ArchivePage(results.flatMap { it.books }.distinctBy { it.id }, results.sumOf { it.count })
+        val eligible = eligibleSourcesForPage(sources, page)
+        val outcome = sectionPagedResults(
+            sources = eligible,
+            builtin = { listOf(archive.search(text, language, genre, alphabetical, page)) },
+            module = { module ->
+                val params = mapOf(
+                    "q" to text,
+                    "language" to language.name.lowercase(),
+                    "genre" to genre?.name.orEmpty(),
+                    "sort" to if (alphabetical) "title" else "popular",
+                )
+                val rows = readSectionBooks(module.section("audiobooks", "search", params) ?: return@sectionPagedResults emptyList())
+                    .map { it.asBook(module.info.id) }
+                details.update { old -> (old + rows.associateBy { it.id }).entries.takeLastEntries(160) }
+                listOf(ArchivePage(rows, rows.size, rawSize = rows.size))
+            },
+        )
+        val results = outcome.items
+        val totalCount = results.sumOf { it.count }
+        val rawSize = results.maxOfOrNull { it.rawSize } ?: 0
+        val depthLimit = results.any { it.reachedDepthLimit }
+        return ArchivePage(
+            books = results.flatMap { it.books }.distinctBy { it.id },
+            count = totalCount,
+            rawSize = rawSize,
+            reachedDepthLimit = depthLimit,
+            builtinError = outcome.builtinError,
+        )
     }
 
     internal suspend fun openBook(id: String): Audiobook {

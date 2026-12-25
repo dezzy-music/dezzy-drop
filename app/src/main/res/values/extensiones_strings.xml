@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ext_all">All</string>
+    <string name="ext_chip">Extensions</string>
+    <string name="ext_title">Movies and series extensions</string>
+    <string name="ext_included">Included</string>
+    <string name="ext_added">Added by you</string>
+    <string name="ext_on">On</string>
+    <string name="ext_off">Off</string>
+    <string name="ext_responds">Responds</string>
+    <string name="ext_no_response">Does not respond</string>
+    <string name="ext_banner_down">%1$s does not respond</string>
+    <string name="ext_checking">Checking…</string>
+    <string name="ext_add_link">Add another with a link</string>
+    <string name="ext_link_hint">Paste the extension link</string>
+    <string name="ext_add">Add</string>
+    <string name="ext_link_invalid">That link is not a valid extension.</string>
+    <string name="ext_added_ok">Added.</string>
+    <string name="ext_view_catalog">View catalog</string>
+    <string name="ext_test">Test</string>
+    <string name="ext_turn_off">Turn off</string>
+    <string name="ext_turn_on">Turn on</string>
+    <string name="ext_close">Close</string>
+    <string name="ext_none_title">Nothing included yet</string>
+    <string name="ext_none_body">Dezzy comes with no content. Add an extension with its link and what you see depends on it.</string>
+    <string name="ext_languages">Languages</string>
+    <string name="ext_author">Author</string>
+    <string name="ext_version">Version</string>
+    <string name="ext_quality">Quality</string>
+    <string name="ext_catalog_failed">Catalog could not be loaded.</string>
+    <string name="ext_card_title">Included extensions are ready</string>
+    <string name="ext_card_body">Dezzy added them for you. You can turn any of them off.</string>
+    <string name="ext_card_ok">Got it</string>
+    <string name="ext_open_stream">Open Stream</string>
+    <string name="ext_reply_ms">Reply in %1$d ms</string>
+    <string name="ext_open">Open</string>
+    <plurals name="ext_plugins_count">
+        <item quantity="one">%1$d plugin</item>
+        <item quantity="other">%1$d plugins</item>
+    </plurals>
+</resources>

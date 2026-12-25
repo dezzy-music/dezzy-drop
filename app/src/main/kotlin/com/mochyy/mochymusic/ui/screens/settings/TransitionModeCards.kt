@@ -154,6 +154,7 @@ private fun CardHeader(title: String, selectedLabel: String, opened: State<Float
             color = LabColors.Primary,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
+            autoSize = androidx.compose.foundation.text.TextAutoSize.StepBased(minFontSize = 11.sp, maxFontSize = 15.sp),
             modifier = Modifier.align(Alignment.CenterStart),
         )
         Text(

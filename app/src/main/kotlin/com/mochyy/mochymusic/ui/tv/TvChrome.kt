@@ -120,7 +120,7 @@ internal fun TvNowPlayingPill(
         ) {
             AnimatedVisibility(visible = focusedInside, enter = fadeIn() + expandHorizontally(), exit = fadeOut() + shrinkHorizontally()) {
                 Row(horizontalArrangement = Arrangement.spacedBy(2.dp), verticalAlignment = Alignment.CenterVertically) {
-                    TvIconButton(R.drawable.shuffle, onClick = { player.player.shuffleModeEnabled = !shuffle }, size = 26.dp, tint = if (shuffle) Color.White else TvColors.Muted)
+                    TvIconButton(R.drawable.shuffle, onClick = { player.toggleShuffle() }, size = 26.dp, tint = if (shuffle) Color.White else TvColors.Muted)
                     TvIconButton(R.drawable.skip_previous, onClick = player::seekToPrevious, size = 26.dp)
                     TvIconButton(if (isPlaying) R.drawable.pause else R.drawable.play, onClick = { player.player.togglePlayPause() }, size = 26.dp)
                     TvIconButton(R.drawable.skip_next, onClick = player::seekToNext, size = 26.dp)

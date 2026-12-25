@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="local_already_on_phone">Dieser Song ist schon auf deinem Handy</string>
+    <string name="local_error_file_gone">Die Datei dieses Songs ist nicht mehr auf deinem Handy. Sie wurde vielleicht verschoben oder gelöscht.</string>
+    <string name="local_error_access_lost">Dezzy kann diese Datei nicht mehr öffnen. Füge den Ordner in der Mediathek erneut hinzu.</string>
+    <string name="local_error_permission">Dezzy braucht die Berechtigung zum Lesen deiner Musik, um diesen Song abzuspielen</string>
+    <string name="local_error_format">Dezzy kann dieses Dateiformat noch nicht abspielen</string>
+    <string name="local_error_damaged">Diese Datei wirkt beschädigt und kann nicht abgespielt werden</string>
+    <plurals name="local_import_skipped_formats">
+        <item quantity="one">%1$d Datei übersprungen, die Dezzy noch nicht abspielen kann (WMA, AIFF, APE, WavPack oder DSD)</item>
+        <item quantity="other">%1$d Dateien übersprungen, die Dezzy noch nicht abspielen kann (WMA, AIFF, APE, WavPack oder DSD)</item>
+    </plurals>
+    <string name="local_import_folder_cap">Dieser Ordner enthält mehr als %1$d Songs, daher wurden nur die ersten %1$d übernommen. Füge die Unterordner einzeln hinzu für den Rest.</string>
+    <string name="local_import_pick_folder_hint">Füge bei so vielen Songs lieber den ganzen Ordner hinzu. Android merkt sich nur den Zugriff auf rund 500 Einzeldateien, danach stoppen die ältesten.</string>
+    <plurals name="local_missing_files">
+        <item quantity="one">Die Datei von %1$d Song fehlt auf deinem Handy</item>
+        <item quantity="other">Die Dateien von %1$d Songs fehlen auf deinem Handy</item>
+    </plurals>
+</resources>

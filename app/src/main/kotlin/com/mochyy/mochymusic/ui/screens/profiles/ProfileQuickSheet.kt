@@ -28,7 +28,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -82,6 +81,7 @@ import com.mochyy.mochymusic.profiles.ProfileActions
 import com.mochyy.mochymusic.profiles.Profiles
 import com.mochyy.mochymusic.ui.component.PopupSheetHandle
 import com.mochyy.mochymusic.ui.component.PopupSheetState
+import com.mochyy.mochymusic.ui.component.SkeletonMark
 import com.mochyy.mochymusic.ui.component.navigateToTab
 import com.mochyy.mochymusic.ui.screens.Screens
 import com.mochyy.mochymusic.ui.screens.recap.lerpF
@@ -93,8 +93,8 @@ import com.mochyy.mochymusic.ui.theme.InterFontFamily
 import com.mochyy.mochymusic.ui.theme.RoundedCornerShape
 import com.mochyy.mochymusic.ui.utils.stableStatusBars
 import com.mochyy.mochymusic.utils.rememberPreference
-import kotlinx.coroutines.launch
 import kotlin.math.roundToInt
+import kotlinx.coroutines.launch
 
 private val PopupShellSurface = Color(0xFF121214)
 private val PopupCardSurface = Color(0xFF1D1D20)
@@ -663,11 +663,7 @@ private fun PopupSwitchProfileRow(
             )
         }
         if (busy) {
-            CircularProgressIndicator(
-                color = Color.White,
-                strokeWidth = 2.dp,
-                modifier = Modifier.size(15.dp),
-            )
+            SkeletonMark(modifier = Modifier.size(15.dp), color = Color.White)
         } else if (profile.hasPasscode) {
             Icon(
                 painter = painterResource(R.drawable.lock),

@@ -322,7 +322,7 @@
     <string name="scrobble_page_subtitle">Scrobbling</string>
     <string name="scrobble_account">Compte</string>
     <string name="scrobble_sign_in_title">Se connecter à %1$s</string>
-    <string name="scrobble_not_set_up">Non configuré dans cette version de Mochy</string>
+    <string name="scrobble_not_set_up">Non configuré dans cette version de Dezzy</string>
     <string name="scrobble_to">Scrobbler vers %1$s</string>
     <string name="scrobble_signed_in_as">Connecté en tant que %1$s</string>
     <string name="scrobble_paused_signed_in_as">En pause. Connecté en tant que %1$s</string>
@@ -336,10 +336,10 @@
         <item quantity="other">%d lectures en attente d\'envoi</item>
     </plurals>
     <string name="scrobble_all_sent">Tout est envoyé</string>
-    <string name="scrobble_send_later">Envoi impossible pour l\'instant. Mochy réessaiera dès que vous serez en ligne.</string>
+    <string name="scrobble_send_later">Envoi impossible pour l\'instant. Dezzy réessaiera dès que vous serez en ligne.</string>
     <string name="scrobble_signed_in">Connecté à %1$s en tant que %2$s. Les titres que vous écoutez seront désormais scrobblés.</string>
-    <string name="scrobble_signed_out">%1$s a déconnecté Mochy. Reconnectez-vous dans Paramètres → Intégrations pour continuer le scrobbling.</string>
-    <string name="scrobble_sign_in_body">Utilisez votre nom d\'utilisateur et votre mot de passe %1$s. Mochy ne conserve que la clé de connexion renvoyée par %1$s, jamais votre mot de passe.</string>
+    <string name="scrobble_signed_out">%1$s a déconnecté Dezzy. Reconnectez-vous dans Paramètres → Intégrations pour continuer le scrobbling.</string>
+    <string name="scrobble_sign_in_body">Utilisez votre nom d\'utilisateur et votre mot de passe %1$s. Dezzy ne conserve que la clé de connexion renvoyée par %1$s, jamais votre mot de passe.</string>
     <string name="scrobble_token_sign_in_body">Collez votre jeton utilisateur %1$s. Vous pouvez le copier depuis la page des paramètres de %1$s.</string>
     <string name="scrobble_username_hint">Votre nom d\'utilisateur %1$s</string>
     <string name="scrobble_password_hint">Votre mot de passe %1$s</string>
@@ -757,7 +757,7 @@ est irréversible.
     <string name="discord_clear_on_pause">Effacer le statut en pause</string>
     <string name="discord_clear_on_pause_desc">Retire le titre de votre profil dès que vous mettez en pause, et le remet lorsque vous reprenez la lecture.</string>
     <string name="discord_login_note">Ouvre la page de connexion officielle de Discord dans votre navigateur. Votre mot de passe reste chez Discord.</string>
-    <string name="discord_permissions_note">La page de Discord mentionne aussi vos amis et invitations, car ils sont groupés avec le partage de statut. Mochy lit uniquement votre nom et votre avatar, et affiche ce que vous écoutez.</string>
+    <string name="discord_permissions_note">La page de Discord mentionne aussi vos amis et invitations, car ils sont groupés avec le partage de statut. Dezzy lit uniquement votre nom et votre avatar, et affiche ce que vous écoutez.</string>
     <string name="discord_button_text_variables">Variables : {song_name}, {artist_name}, {album_name}</string>
     <string name="discord_rpc_preview">Aperçu de Rich Presence</string>
     <string name="discord_presence">Présence</string>
@@ -888,7 +888,7 @@ est irréversible.
     <string name="home_new_from_your_artists">Nouveautés de vos artistes</string>
     <string name="computer_songs_title">Titres sur %1$s</string>
     <string name="computer_songs_count">%1$d titres. Appuyez sur un titre pour le lire depuis l\'ordinateur.</string>
-    <string name="computer_songs_empty">%1$s ne partage encore aucun titre. Activez le partage de titres dans Mochy sur cet ordinateur et laissez-le ouvert.</string>
+    <string name="computer_songs_empty">%1$s ne partage encore aucun titre. Activez le partage de titres dans Dezzy sur cet ordinateur et laissez-le ouvert.</string>
     <string name="computer_save">Copier sur ce téléphone</string>
     <string name="computer_copying">Copie de %1$s sur ce téléphone…</string>
     <string name="computer_copied">%1$s est maintenant sur ce téléphone, dans Music/Mochy</string>
@@ -1095,8 +1095,8 @@ est irréversible.
     <string name="settings_blend_ahead_desc">Précharger plus de titres garde des transitions fluides lorsque vous en passez plusieurs d\'affilée. Cela consomme un peu plus de données.</string>
     <string name="settings_blend_ahead_saver">L\'économiseur de données est activé, donc seul le titre suivant est préchargé.</string>
     <string name="crossmix_style_title">Transition</string>
-    <string name="crossmix_style_desc">Laissez Mochy choisir celle qui convient à chaque paire, ou écoutez toujours la même</string>
-    <string name="crossmix_style_auto">Laisser Mochy choisir</string>
+    <string name="crossmix_style_desc">Laissez Dezzy choisir celle qui convient à chaque paire, ou écoutez toujours la même</string>
+    <string name="crossmix_style_auto">Laisser Dezzy choisir</string>
     <string name="crossmix_style_choose">Choisir une transition</string>
     <string name="crossmix_length_title">Durée</string>
     <string name="crossmix_length_desc">Durée pendant laquelle les deux titres jouent ensemble. Les fondus longs nécessitent deux titres calés sur le rythme.</string>
@@ -1128,7 +1128,7 @@ est irréversible.
     <string name="speed_only_this_song_detail">%1$s conserve cette vitesse et cette hauteur. Les autres titres sont lus normalement.</string>
     <string name="discord_custom_pick">Choisir une image</string>
     <string name="discord_custom_change">Changer d\'image</string>
-    <string name="discord_custom_note">Discord n\'affiche que les images provenant du Web ; Mochy héberge donc la vôtre sur un serveur gratuit et l\'affiche depuis celui-ci.</string>
+    <string name="discord_custom_note">Discord n\'affiche que les images provenant du Web ; Dezzy héberge donc la vôtre sur un serveur gratuit et l\'affiche depuis celui-ci.</string>
     <string name="discord_custom_failed">Impossible d\'utiliser cette image. Essayez-en une autre.</string>
     <string name="search_in_playlist">Rechercher dans cette playlist…</string>
     <string name="search_in_album">Rechercher dans cet album…</string>
@@ -1146,11 +1146,11 @@ est irréversible.
     <string name="recent_search_playlist">Playlist · %1$s</string>
     <string name="recent_search_artist">Artiste</string>
     <string name="recent_search_remove">Supprimer des recherches récentes</string>
-    <string name="floating_lyrics_open">Ouvrir Mochy</string>
+    <string name="floating_lyrics_open">Ouvrir Dezzy</string>
     <string name="floating_lyrics_close">Fermer</string>
     <string name="floating_lyrics_never">Ne plus afficher</string>
     <string name="floating_lyrics_turned_off">Les paroles flottantes sont désactivées. Vous pouvez les réactiver dans les Paramètres.</string>
-    <string name="floating_lyrics_permission">Autorisez Mochy à s\'afficher par-dessus d\'autres applications pour que les paroles puissent flotter</string>
+    <string name="floating_lyrics_permission">Autorisez Dezzy à s\'afficher par-dessus d\'autres applications pour que les paroles puissent flotter</string>
     <string name="swipe_action_library">Ajouter ou retirer de la bibliothèque</string>
     <string name="swipe_action_details">Voir les détails</string>
     <string name="menu_ai_translation">Traduction par IA</string>
@@ -1165,4 +1165,19 @@ est irréversible.
     <string name="menu_resync_paste">Collez son lien %1$s</string>
     <string name="menu_choose_version">Choisir une autre version</string>
     <string name="menu_choose_version_desc">Mauvais enregistrement ? Choisissez le bon dans une liste</string>
+    <string name="scrobble_sign_in_desc">Conservez votre historique, vos stats et recommandations là-bas</string>
+    <string name="scrobble_sign_out_desc">Dezzy cesse de scrobbler vers %1$s</string>
+    <string name="tvc_playing_here_now">Lecture ici</string>
+    <string name="tvc_live">En direct</string>
+    <string name="tvc_this_phone_detail">La chanson continue depuis ici</string>
+    <string name="tvc_switch_to">Basculer vers</string>
+    <string name="tvc_tv_style">Style TV</string>
+    <string name="tvc_subtitled">Sous-titré</string>
+    <string name="tvc_official_video">Clip officiel</string>
+    <string name="tvc_official_video_desc">Affiché quand la chanson a une vidéo</string>
+    <string name="tvc_video_fallback">S\'il n\'y a pas de clip officiel, la pochette est affichée.</string>
+    <string name="tvc_seek_bar">Position du titre</string>
+    <string name="tvc_volume">Volume</string>
+    <string name="customise_tv_styles">Styles TV</string>
+    <string name="cast_reconnecting">Reconnexion à %1$s…</string>
 </resources>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vault_password_button">Seyf parolu ilə aç</string>
+    <string name="vault_password_locked">Seyf kilidlidir. Parolundan, ya da yandırmısınızsa, qeydə alınmış biometrikadan istifadə edin.</string>
+    <string name="vault_password_create">Seyf parolu yarat</string>
+    <string name="vault_password_change">Parolu dəyiş</string>
+    <string name="vault_password_help">Yalnız seyfiniz üçün PIN və ya parol seçin. Ən azı 4 simvol olsun.</string>
+    <string name="vault_password_current">Hazırkı parol</string>
+    <string name="vault_password_label">Seyf PIN-i və ya parolu</string>
+    <string name="vault_password_repeat">Parolu təkrarla</string>
+    <string name="vault_password_invalid">Ən azı 4 simvol işlədin və eyni parolu iki dəfə yazın.</string>
+    <string name="vault_password_wrong">Seyf parolu səhvdir.</string>
+    <string name="vault_password_save_error">Seyf dəyişikliyi saxlanmadı. Yenidən cəhd edin.</string>
+    <string name="vault_password_forgot">Parolu unutmusunuz?</string>
+    <string name="vault_reset_title">Seyfi sil</string>
+    <string name="vault_reset_body">Parolunuzu bərpa etmək mümkün deyil. Seyfi silmək içindəki bütün videoları həmişəlik silir. Sonra yeni parol təyin edə bilərsiniz.</string>
+    <string name="vault_biometric">Biometrika ilə aç</string>
+    <string name="vault_biometric_enable">Güclü biometrikaya icazə ver</string>
+    <string name="open_map_unavailable">Xəritə əlçatan deyil</string>
+</resources>

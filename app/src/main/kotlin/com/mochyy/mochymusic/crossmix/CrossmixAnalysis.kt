@@ -500,6 +500,10 @@ class StreamingTrackAnalyzer {
         val score = FloatArray(n)
         val back = IntArray(n) { -1 }
         val tightness = 400f
+        // measured against the song's usual jump, not its single loudest one: one huge hit made every other beat
+        // weigh less than the spacing cost, and the chain broke down to a beat or two
+        val mean = onset.average()
+        val spread = sqrt(onset.sumOf { (it - mean) * (it - mean) } / n.coerceAtLeast(1)).toFloat().coerceAtLeast(1e-6f)
         val longest = (2f * period).roundToInt()
         val shortest = (period / 2f).roundToInt().coerceAtLeast(1)
         // the cost of a gap of d frames, worked out once instead of a log per comparison
@@ -517,7 +521,7 @@ class StreamingTrackAnalyzer {
                 if (bestFrom < 0 || candidate > best) { best = candidate; bestFrom = tau }
                 tau++
             }
-            score[t] = onset[t] + if (bestFrom >= 0) max(0f, best) else 0f
+            score[t] = onset[t] / spread + if (bestFrom >= 0) max(0f, best) else 0f
             back[t] = if (bestFrom >= 0 && best > 0f) bestFrom else -1
         }
         var t = (n - period.roundToInt()).coerceAtLeast(0)

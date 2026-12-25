@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="smart_shuffle_some">عادي</string>
+    <string name="smart_shuffle_off_text">أغانٍ بترتيب القائمة.</string>
+    <string name="smart_shuffle_normal_text">يخلط أغانيك فقط.</string>
+    <string name="smart_shuffle_smart">ذكي</string>
+    <string name="smart_shuffle_smart_text">يخلط أغانيك مع أغانٍ جديدة تناسب القائمة.</string>
+    <string name="smart_shuffle_offline">يحتاج إلى إنترنت. تعود تلقائيًا عند الاتصال.</string>
+    <string name="smart_shuffle_amount">أغانٍ جديدة</string>
+    <string name="smart_shuffle_amount_text">1 مقابل كل %1$d من أغانيك</string>
+    <string name="smart_shuffle_few">قليل</string>
+    <string name="smart_shuffle_on_toast">التشغيل العشوائي الذكي مفعّل</string>
+    <string name="smart_shuffle_for_list">لهذه القائمة</string>
+    <string name="smart_shuffle_mixing">يتم الخلط مع قائمتك</string>
+    <string name="smart_shuffle_add">إضافة إلى القائمة</string>
+    <string name="smart_shuffle_remove">لا تقترح لهذه القائمة</string>
+    <string name="smart_shuffle_added">أُضيفت إلى %1$s</string>
+    <string name="smart_shuffle_removed">لن تُقترح لهذه القائمة مرة أخرى</string>
+</resources>

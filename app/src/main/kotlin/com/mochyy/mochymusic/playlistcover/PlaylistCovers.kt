@@ -37,13 +37,17 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.File
+import com.mochyy.mochymusic.i18n.appText
+import androidx.annotation.StringRes
 
 // the generated playlist covers, drawn from the title and the colours of its top song in four layouts from the reference frames, drawn into a real bitmap and stored as a file so every playlist gets its own colours for one small image
-enum class PlaylistCoverStyle(val key: String, val displayName: String) {
-    GRADIENT_TOP("gt", "Gradient"),
-    GRADIENT_BOTTOM("gb", "Gradient, title below"),
-    BLOOM("bl", "Bloom"),
-    BACKDROP("bd", "Backdrop");
+enum class PlaylistCoverStyle(val key: String, @StringRes private val displayNameRes: Int) {
+    GRADIENT_TOP("gt", R.string.ap_mini_bg_gradient),
+    GRADIENT_BOTTOM("gb", R.string.txt_gradient_title_below),
+    BLOOM("bl", R.string.txt_bloom),
+    BACKDROP("bd", R.string.txt_backdrop);
+
+    val displayName: String get() = appText(displayNameRes)
 
     companion object {
         fun fromKey(key: String?): PlaylistCoverStyle? = entries.firstOrNull { it.key == key }

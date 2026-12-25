@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ext_close">बंद करें</string>
+    <string name="ext_title">फ़िल्म और सीरीज़ के एक्सटेंशन</string>
+    <string name="ext_included">शामिल</string>
+    <string name="ext_added">आपके द्वारा जोड़ा गया</string>
+    <string name="ext_responds">जवाब देता है</string>
+    <string name="ext_no_response">जवाब नहीं देता</string>
+    <string name="ext_banner_down">%1$s जवाब नहीं देता</string>
+    <string name="ext_add_link">लिंक से एक और जोड़ें</string>
+    <string name="ext_link_hint">एक्सटेंशन का लिंक चिपकाएँ</string>
+    <string name="ext_link_invalid">वह लिंक एक मान्य एक्सटेंशन नहीं है।</string>
+    <string name="ext_added_ok">जोड़ दिया गया।</string>
+    <string name="ext_view_catalog">कैटलॉग देखें</string>
+    <string name="ext_turn_off">बंद करें</string>
+    <string name="ext_none_title">अभी तक कुछ शामिल नहीं है</string>
+    <string name="ext_none_body">Dezzy बिना किसी सामग्री के आता है। लिंक के साथ एक्सटेंशन जोड़ें, तो आप जो देखते हैं वह उस पर निर्भर करता है।</string>
+    <string name="ext_languages">भाषाएँ</string>
+    <string name="ext_author">लेखक</string>
+    <string name="ext_catalog_failed">कैटलॉग लोड नहीं हो सका।</string>
+    <string name="ext_card_title">शामिल एक्सटेंशन तैयार हैं</string>
+    <string name="ext_card_body">Dezzy ने आपके लिए इन्हें जोड़ दिया है। आप इनमें से कोई भी बंद कर सकते हैं।</string>
+    <string name="ext_open_stream">Stream खोलें</string>
+    <string name="ext_reply_ms">%1$d ms में जवाब</string>
+    <plurals name="ext_plugins_count">
+        <item quantity="one">%1$d प्लगइन</item>
+        <item quantity="other">%1$d प्लगइन</item>
+    </plurals>
+</resources>

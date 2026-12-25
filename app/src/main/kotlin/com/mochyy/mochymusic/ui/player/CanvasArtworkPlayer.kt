@@ -6,6 +6,7 @@ import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import com.mochyy.mochymusic.ui.component.damageBoundary
 import com.mochyy.mochymusic.ui.utils.rememberSettled
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -290,7 +291,10 @@ fun CanvasArtworkPlayer(
                 )
             }
         },
-        modifier = modifier.graphicsLayer { this.alpha = alphaState.value },
+        modifier = modifier
+            .graphicsLayer { this.alpha = alphaState.value }
+            // a new video frame repaints only its own box, not the whole window
+            .damageBoundary(),
     )
 }
 

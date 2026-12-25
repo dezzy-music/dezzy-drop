@@ -326,7 +326,7 @@ fun AddToPlaylistDialogOnline(
                                                             try {
                                                                 database.insert(firstSongMedia)
                                                                 database.query {
-                                                                    update(firstSongEnt.toggleLike())
+                                                                    update(firstSongEnt.toggleLike(quiet = true))
                                                                 }
                                                             } catch (e: Exception) {
                                                                 Timber.tag("Exception inserting song in database:")

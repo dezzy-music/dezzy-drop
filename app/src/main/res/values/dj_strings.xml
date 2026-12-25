@@ -36,10 +36,9 @@
     <string name="dj_err_failed">Something went wrong preparing the mix. Try again.</string>
 
     <!-- no key -->
-    <string name="dj_nokey_title">Connect Gemini so the DJ can talk about your music</string>
-    <string name="dj_nokey_body">The key is yours and free to create. Without it you can use the DJ with basic phrases.</string>
-    <string name="dj_nokey_connect">Connect key</string>
-    <string name="dj_nokey_skip">Use without key</string>
+    <string name="dj_nokey_title">Connect your keys to open the DJ</string>
+    <string name="dj_nokey_body">The DJ needs two keys of your own: Gemini, which writes what it says, and a voice service, which says it. It opens once both are saved.</string>
+    <string name="dj_gate_enter">Open the DJ</string>
 
     <!-- generating -->
     <string name="dj_gen_title">Preparing the mix</string>
@@ -72,18 +71,16 @@
     <string name="dj_brain_on">Gemini, connected</string>
     <string name="dj_brain_off">Gemini, not connected</string>
     <string name="dj_voice">Voice</string>
-    <string name="dj_voice_free">Free, no key</string>
-    <string name="dj_voice_free_name">Free</string>
     <string name="dj_voice_in_use">In use</string>
     <string name="dj_voice_needs_key">Needs your key</string>
     <string name="dj_style">Style</string>
     <string name="dj_style_radio">Radio</string>
     <string name="dj_style_party">Party</string>
     <string name="dj_style_chill">Chill</string>
-    <string name="dj_talk">How often it talks</string>
-    <string name="dj_talk_start">At the start</string>
-    <string name="dj_talk_blocks">In blocks</string>
-    <string name="dj_talk_often">Often</string>
+    <string name="dj_talk">How much it talks</string>
+    <string name="dj_talk_start">Only at the start</string>
+    <string name="dj_talk_blocks">When it makes sense</string>
+    <string name="dj_talk_often">A lot</string>
     <string name="dj_name">DJ name</string>
     <string name="dj_name_hint">DJ</string>
     <string name="dj_language">Language</string>
@@ -101,7 +98,7 @@
     <string name="dj_voice_test_text">Hi, I am your DJ. This is how I sound.</string>
     <string name="dj_voice_test_failed">Could not play the voice: %1$s</string>
     <string name="dj_voice_test_needs_key">Check a key first to test this voice</string>
-    <string name="dj_privacy">The free voice sends the DJ\'s text to the OmniVoice server. Your keys are stored encrypted on this phone.</string>
+    <string name="dj_privacy">Your keys are stored encrypted on this phone. The DJ\'s text is sent only to the voice service you choose.</string>
     <string name="dj_dial_pick">Your pick</string>
     <string name="dj_dial_calm">Calm</string>
     <string name="dj_dial_energy">Energetic</string>
@@ -110,4 +107,99 @@
     <string name="dj_dial_cd">Mood dial. Drag it or tap a mood to choose.</string>
     <string name="dj_dial_start">Start with %1$s</string>
     <string name="dj_status_done_cd">Done: %1$s</string>
+    <string name="dj3d_description">3D DJ stage</string>
+    <string name="dj_host_skip">Skip song</string>
+    <string name="dj_host_resume">Continue</string>
+    <string name="dj_host_close">Close</string>
+    <string name="dj_models">DJ models</string>
+    <string name="dj_models_hint">Change who mixes</string>
+    <string name="dj_models_all">All</string>
+    <string name="dj_models_mine">Mine</string>
+    <string name="dj_models_series">Series %1$d</string>
+    <string name="dj_models_xmas">Christmas</string>
+    <string name="dj_models_halloween">Halloween</string>
+    <string name="dj_models_more">More</string>
+    <string name="dj_models_search">Search models</string>
+    <string name="dj_models_none">No model has that name</string>
+    <string name="dj_models_in_use">In use</string>
+    <string name="dj_models_use">Use</string>
+    <string name="dj_models_get">Download and use</string>
+    <string name="dj_models_getting">Downloading %1$d%%</string>
+    <string name="dj_models_getting_some">Downloading…</string>
+    <string name="dj_models_by">Made by %1$s</string>
+    <string name="dj_models_license">Free %1$s licence</string>
+    <string name="dj_models_original">See the original</string>
+    <string name="dj_models_own">Use my VRM file</string>
+    <string name="dj_models_own_name">My file</string>
+    <string name="dj_models_delete">Delete from phone</string>
+    <string name="dj_models_failed">It could not be downloaded. Check your internet and try again.</string>
+    <string name="dj_models_space">There is not enough space on your phone.</string>
+    <string name="dj_models_bad">That model could not be opened. Try another one.</string>
+
+    <!-- spoken lines, fallbacks and reasons -->
+    <string name="dj_generic_song">a song</string>
+    <string name="dj_generic_artist">your favorite artist</string>
+    <string name="dj_mix_title">%1$s Mix</string>
+    <string name="dj_unknown_artist">Unknown</string>
+    <string name="dj_ask_why_yours">You picked this one yourself, and you have great taste.</string>
+    <string name="dj_ask_why_reason">Here\'s why I played it: %1$s</string>
+    <string name="dj_ask_why_default">I played it because it fits what you usually listen to.</string>
+    <string name="dj_ask_rhythm">Follow the bass and the drums: that\'s what drives «%1$s».</string>
+    <string name="dj_ask_listen_for">Notice how the instruments come in, one by one.</string>
+    <string name="dj_follow_fallback">Hi%1$s! I\'m %2$s. Keep doing your thing, «%3$s» fits right in — I\'ll keep you company.</string>
+    <string name="dj_ask_taste_fallback">Hi%1$s, I\'m %2$s. I don\'t know you yet: tell me what you like (artists, genres, the mood you\'re in) and I\'ll build you a station around it.</string>
+    <string name="dj_skip_fallback_following">Take your time looking, I\'m right here.</string>
+    <string name="dj_skip_fallback_dj">Got it, those weren\'t the vibe. Changing direction.</string>
+    <string name="dj_plain_first_1">Hi%1$s! I\'m %2$s. Here comes a mix starting with %3$s. Turn it up!</string>
+    <string name="dj_plain_first_2">What\'s up%1$s? This is %2$s. Let the music roll with %3$s.</string>
+    <string name="dj_plain_next_1">Now, %1$s with «%2$s».</string>
+    <string name="dj_plain_next_2">Here comes «%1$s». Listen to how it kicks off.</string>
+    <string name="dj_plain_next_3">Change of vibe: %1$s.</string>
+    <string name="dj_plain_next_4">I love this one from %1$s. «%2$s».</string>
+    <string name="dj_plain_next_fallback">Let %1$s play.</string>
+    <string name="dj_fb_hi">Hi%1$s! I\'m %2$s. </string>
+    <string name="dj_fb_fav_1">Starting with the ones you can\'t get out of your head: here\'s «%1$s» by %2$s.</string>
+    <string name="dj_fb_fav_2">Time for a block of your favorites. Kicking off with %1$s.</string>
+    <string name="dj_fb_throw_1">Going back in time: it\'s been a while since you played «%1$s».</string>
+    <string name="dj_fb_throw_2">A throwback with %1$s. Let\'s see if you remember this one.</string>
+    <string name="dj_fb_artist_new_1">You already know %1$s, but not this one yet: «%2$s».</string>
+    <string name="dj_fb_artist_new_2">Something from %1$s you hadn\'t heard yet. I think you\'ll like it.</string>
+    <string name="dj_fb_disc_1">Now something new for you: «%1$s» by %2$s.</string>
+    <string name="dj_fb_disc_1_seed">Now something new for you, similar to «%1$s»: «%2$s» by %3$s.</string>
+    <string name="dj_fb_disc_2">Bringing you some discoveries. Starting with %1$s, I think you\'ll like it.</string>
+    <string name="dj_fb_req_1">Here\'s what you asked for: «%1$s» by %2$s.</string>
+    <string name="dj_fb_req_2">Continuing with your request. Let %1$s play.</string>
+    <string name="dj_reason_artist_new">It\'s by %1$s, an artist you listen to a lot, and you haven\'t heard this one yet.</string>
+    <plurals name="dj_reason_artist_new_plays">
+        <item quantity="one">It\'s by %1$s, an artist you listen to a lot (%2$d time this year), and you haven\'t heard this one yet.</item>
+        <item quantity="other">It\'s by %1$s, an artist you listen to a lot (%2$d times this year), and you haven\'t heard this one yet.</item>
+    </plurals>
+    <plurals name="dj_reason_discovery_many">
+        <item quantity="one">Shows up in the radio of %1$d of your favorites: matches your taste.</item>
+        <item quantity="other">Shows up in the radio of %1$d of your favorites at once: matches your taste.</item>
+    </plurals>
+    <string name="dj_reason_discovery_two">Shows up in the radio of two of your favorites.</string>
+    <string name="dj_reason_discovery_two_seed">Shows up in the radio of two of your favorites, including «%1$s».</string>
+    <string name="dj_reason_discovery_seed">Sounds similar to «%1$s», which you love.</string>
+    <string name="dj_reason_heavy_hour">One of the songs you play most at this time of day.</string>
+    <plurals name="dj_reason_heavy_recent">
+        <item quantity="one">You\'ve played it %1$d time in the last two weeks.</item>
+        <item quantity="other">You\'ve played it %1$d times in the last two weeks.</item>
+    </plurals>
+    <string name="dj_reason_heavy_liked">You liked it and keep coming back to it.</string>
+    <string name="dj_reason_heavy_default">One of your favorites these days.</string>
+    <string name="dj_reason_throwback_year">You used to play it a lot and haven\'t heard it in over a year.</string>
+    <plurals name="dj_reason_throwback_months">
+        <item quantity="one">You used to play it a lot and haven\'t heard it in %1$d month.</item>
+        <item quantity="other">You used to play it a lot and haven\'t heard it in %1$d months.</item>
+    </plurals>
+    <string name="dj_reason_more_like">Because you liked «%1$s», here is more in that direction.</string>
+    <string name="dj_reason_requested">What you asked for.</string>
+    <string name="dj_reason_request_discovery">Matches what you asked for.</string>
+    <string name="dj_reason_request_discovery_seed">Matches what you asked for and sounds like «%1$s».</string>
+    <string name="dj_reason_vibe_yours">One of yours that fits what you asked for.</string>
+    <string name="dj_err_no_voice">No voice configured</string>
+    <string name="dj_err_no_key">No API key</string>
+    <string name="dj_err_provider_code">%1$s responded %2$d</string>
+    <string name="dj_err_empty_response">Empty response</string>
 </resources>

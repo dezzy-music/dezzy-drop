@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="radio_title">Radio</string>
+    <string name="radio_experience_detail">Stations en direct du monde entier</string>
+    <string name="radio_search">Rechercher une radio</string>
+    <string name="radio_search_hint">Nom, ville ou genre</string>
+    <string name="radio_favorites">Vos favorites</string>
+    <string name="radio_favorites_empty">Touchez le cœur d\'une station pour la garder ici.</string>
+    <string name="radio_popular">Populaire (%1$s)</string>
+    <string name="radio_see_all">Tout voir ›</string>
+    <string name="radio_recent">Stations récentes</string>
+    <string name="radio_country">Choisir un pays</string>
+    <string name="radio_stations">Stations</string>
+    <string name="radio_stations_for">Stations pour %1$s</string>
+    <string name="radio_catalog_credit">Plus de 50 000 stations via radio-browser.info</string>
+    <string name="radio_vote_counts">%1$s ♥ · %2$s écoutes</string>
+    <string name="radio_offline">Pas de connexion internet.</string>
+    <string name="radio_catalog_error">Impossible de charger l\'annuaire radio.</string>
+    <string name="radio_station_down">Cette station est indisponible. Essayez-en une autre.</string>
+    <string name="radio_empty">Aucune station trouvée.</string>
+    <string name="radio_favorite">Favorite</string>
+    <string name="radio_search_song">Chercher le titre dans Dezzy</string>
+    <string name="radio_track_history">Titres diffusés</string>
+    <string name="radio_history_empty">Les titres apparaissent ici quand la station envoie leur nom.</string>
+    <string name="radio_save_song">+ Enregistrer</string>
+    <string name="radio_song_saved">Enregistré dans Titres aimés</string>
+    <string name="radio_song_missing">Aucun titre correspondant dans Dezzy.</string>
+    <string name="radio_song_error">Impossible d\'enregistrer le titre. Réessayez.</string>
+    <string name="radio_loading">Chargement des stations</string>
+    <string name="radio_genre_pop">Pop</string>
+    <string name="radio_genre_rock">Rock</string>
+    <string name="radio_genre_lofi">Lo-fi</string>
+    <string name="radio_genre_jazz">Jazz</string>
+</resources>

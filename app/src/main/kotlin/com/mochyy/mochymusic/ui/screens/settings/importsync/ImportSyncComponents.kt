@@ -15,7 +15,6 @@ import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
@@ -44,13 +43,14 @@ import com.mochyy.mochymusic.R
 import com.mochyy.mochymusic.constants.InnerTubeCookieKey
 import com.mochyy.mochymusic.importer.LinkSource
 import com.mochyy.mochymusic.importer.ParsedImport
+import com.mochyy.mochymusic.module.catalog.hasYouTubeAuthCookie
 import com.mochyy.mochymusic.ui.component.AppSwitch
 import com.mochyy.mochymusic.ui.component.DefaultDialog
+import com.mochyy.mochymusic.ui.component.SkeletonMark
 import com.mochyy.mochymusic.ui.theme.RoundedCornerShape
 import com.mochyy.mochymusic.utils.rememberPreference
 import com.mochyy.mochymusic.viewmodels.ImportSyncViewModel
 import com.mochyy.mochymusic.viewmodels.PendingImport
-import com.mochyy.mochymusic.module.catalog.hasYouTubeAuthCookie
 
 const val ImportSyncRoute = "import_sync"
 const val ImportProvidersRoute = "import_providers"
@@ -155,7 +155,7 @@ fun PendingImportHost(
                 buttons = { TextButton(onClick = viewModel::dismissPending) { Text(stringResource(R.string.yt_sync_cancel)) } },
             ) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    CircularProgressIndicator(modifier = Modifier.size(28.dp), strokeWidth = 3.dp)
+                    SkeletonMark(modifier = Modifier.size(28.dp))
                     Spacer(Modifier.width(16.dp))
                     Text(state.label, style = MaterialTheme.typography.bodyLarge)
                 }

@@ -67,15 +67,19 @@ import com.mochyy.mochymusic.utils.makeTimeString
 import com.mochyy.mochymusic.utils.rememberPreference
 import com.mochyy.mochymusic.ui.component.RemoteFocus
 import com.mochyy.mochymusic.ui.component.sheetHandleRoom
+import com.mochyy.mochymusic.i18n.appText
+import androidx.annotation.StringRes
 
 /** where the "about" text comes from; the chip beside the title swaps it */
-enum class AboutSource(val id: String, val label: String) {
-    Musixmatch("musixmatch", "Musixmatch"),
-    Genius("genius", "Genius"),
-    Wikipedia("wikipedia", "Wikipedia"),
-    YouTube("youtube", "YouTube"),
+enum class AboutSource(val id: String, @StringRes private val labelRes: Int) {
+    Musixmatch("musixmatch", R.string.txt_brand_musixmatch),
+    Genius("genius", R.string.txt_brand_genius),
+    Wikipedia("wikipedia", R.string.txt_brand_wikipedia),
+    YouTube("youtube", R.string.txt_brand_youtube),
     // the song facts modules that are on, only offered while one is
-    Modules("modules", "Modules"),
+    Modules("modules", R.string.module_settings_open_modules);
+
+    val label: String get() = appText(labelRes)
 }
 
 /** "about song": the song's facts, what it's about, who made it and where else it plays */

@@ -420,7 +420,7 @@ internal fun ModeNodeFace(offline: Boolean, onOffline: (Boolean) -> Unit, header
         SpinePort(state.inKey(GraphRules.ModeId), holder, state)
         NodeCard(LeftColumnWidth, modifier = header) {
             NodeTitle(stringResource(R.string.graph_mode), null) {
-                Image(painterResource(R.drawable.ic_mochy_mark), null, modifier = Modifier.size(20.dp))
+                Image(com.mochyy.mochymusic.ui.component.rememberAppMarkPainter(), null, modifier = Modifier.size(20.dp))
             }
             ModeSegmented(offline = offline, onOffline = onOffline)
         }
@@ -459,7 +459,7 @@ internal fun PacksNodeFace(
                     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         if (isOffline) {
                             NodeTitle(stringResource(R.string.graph_mochy), stringResource(R.string.graph_mochy_offline_caption)) {
-                                Image(painterResource(R.drawable.ic_mochy_mark), null, modifier = Modifier.size(20.dp))
+                                Image(com.mochyy.mochymusic.ui.component.rememberAppMarkPainter(), null, modifier = Modifier.size(20.dp))
                             }
                             OfflineMochyRow()
                         } else {
@@ -575,7 +575,7 @@ private fun OfflineMochyRow() {
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Box(Modifier.size(28.dp).clip(RoundedCornerShape(8.dp)).background(Color(0xFF2D2D33)), contentAlignment = Alignment.Center) {
-            Image(painterResource(R.drawable.ic_mochy_mark), null, modifier = Modifier.size(16.dp))
+            Image(com.mochyy.mochymusic.ui.component.rememberAppMarkPainter(), null, modifier = Modifier.size(16.dp))
         }
         Spacer(Modifier.width(10.dp))
         Column(Modifier.weight(1f)) {

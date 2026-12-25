@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="customise_widgets">Widgets</string>
+    <string name="wst_open">Widget auswählen</string>
+    <string name="wst_open_desc">Deine Musik auf dem Startbildschirm, im Stil deiner Wahl</string>
+    <string name="wst_title">Widget-Stil</string>
+    <string name="wst_subtitle">Zeigt, was gerade läuft</string>
+    <string name="wst_preview_hint">So sieht es auf deinem Bildschirm aus</string>
+    <string name="wst_size_large">Groß</string>
+    <string name="wst_size_square">Quadrat</string>
+    <string name="wst_size_bar">Leiste</string>
+    <string name="wst_lyrics">Songtext</string>
+    <string name="wst_disc">Platte</string>
+    <string name="wst_full_cover">Volles Cover</string>
+    <string name="wst_controls">Steuerung</string>
+    <string name="wst_polaroid">Polaroid</string>
+    <string name="wst_recent">Zuletzt</string>
+    <string name="wst_vinyl">Vinyl</string>
+    <string name="wst_cover">Cover</string>
+    <string name="wst_mini">Mini</string>
+    <string name="wst_background">Hintergrund</string>
+    <string name="wst_bg_cover">Cover</string>
+    <string name="wst_bg_light">Hell</string>
+    <string name="wst_bg_dark">Dunkel</string>
+    <string name="wst_bg_clear">Transparent</string>
+    <string name="wst_like_button">Gefällt-mir-Taste</string>
+    <string name="wst_progress_bar">Fortschrittsleiste</string>
+    <string name="wst_continue">Weiter</string>
+    <string name="wst_add">Auf den Startbildschirm</string>
+    <string name="wst_save">Speichern</string>
+    <string name="wst_back">Zurück</string>
+    <string name="wst_pin_unsupported">Dein Handy erlaubt Apps nicht, Widgets hinzuzufügen. Halte den Startbildschirm gedrückt, öffne „Widgets“ und wähle Dezzy.</string>
+    <string name="wst_play">Abspielen</string>
+    <string name="wst_pause">Pausieren</string>
+    <string name="wst_like">Gefällt mir</string>
+    <string name="wst_shuffle">Zufallswiedergabe</string>
+    <string name="wst_recent_title">Weiterhören</string>
+    <string name="wst_recent_hint">Tippe zum Abspielen</string>
+    <string name="wst_idle_title">Nichts läuft</string>
+    <string name="wst_idle_hint">Tippen, um mit %1$s weiterzumachen</string>
+</resources>

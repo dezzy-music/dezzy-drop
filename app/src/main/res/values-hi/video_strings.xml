@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="videos_drawer_subscriptions">सदस्यताएँ</string>
+    <string name="vid_import_youtube_account_subscriptions">सदस्यताएँ</string>
+    <string name="videos_coming_soon">जल्द आ रहा है</string>
+    <string name="videos_drawer_shorts">Shorts</string>
+    <string name="videos_credit_flow">A-EDev द्वारा Flow पर आधारित वीडियो</string>
+    <string name="videos_drawer_channels">आपके चैनल</string>
+    <string name="videos_drawer_settings">वीडियो सेटिंग</string>
+    <string name="watch_in_videos">वीडियो में देखें</string>
+    <string name="watch_in_videos_not_found">इस गाने के लिए कोई वीडियो नहीं मिला</string>
+    <string name="artist_view_channel">चैनल देखें</string>
+    <string name="channel_open_in_music">संगीत में खोलें</string>
+    <string name="search_see_more_in_videos">वीडियो में और देखें</string>
+    <string name="library_downloaded_videos">डाउनलोड किए गए वीडियो</string>
+    <string name="library_downloaded_videos_search">डाउनलोड किए वीडियो खोजें</string>
+    <string name="vid_import_youtube_account_header">YouTube खाता</string>
+    <string name="vid_import_youtube_account_title">मेरे YouTube खाते से लाएँ</string>
+    <string name="vid_import_youtube_account_summary">सदस्यताएँ, प्लेलिस्ट, पसंद, बाद में देखें और वैकल्पिक इतिहास कॉपी करें</string>
+    <string name="vid_import_youtube_account_not_signed_in">पहले सेटिंग → खाता में अपने YouTube खाते से साइन इन करें।</string>
+    <string name="vid_import_youtube_account_history">YouTube इतिहास</string>
+    <string name="vid_import_youtube_account_importing">YouTube से इंपोर्ट हो रहा है…</string>
+    <string name="vid_import_youtube_account_done">इंपोर्ट हुआ: %1$s</string>
+</resources>

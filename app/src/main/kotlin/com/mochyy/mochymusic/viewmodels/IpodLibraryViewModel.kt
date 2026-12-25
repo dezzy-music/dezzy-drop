@@ -31,6 +31,9 @@ import java.text.Collator
 import java.util.Locale
 import java.util.concurrent.ConcurrentHashMap
 import javax.inject.Inject
+import com.mochyy.mochymusic.R
+import com.mochyy.mochymusic.i18n.appText
+import com.mochyy.mochymusic.i18n.appPlural
 
 // one album as cover flow shows it
 @Immutable
@@ -101,7 +104,7 @@ class IpodLibraryViewModel @Inject constructor(
                     art = it.thumbnails.firstOrNull()?.resize(RowPx, RowPx),
                 )
             },
-            "No playlists yet",
+            appText(R.string.module_page_empty_playlists),
         )
         IpodPage.Artists -> withArt(
             database.artists(ArtistSortType.NAME, false).first().map {
@@ -114,7 +117,7 @@ class IpodLibraryViewModel @Inject constructor(
                     roundArt = true,
                 )
             },
-            "No artists yet",
+            appText(R.string.module_page_empty_artists),
         )
         IpodPage.Albums -> withArt(
             albums().map {
@@ -126,7 +129,7 @@ class IpodLibraryViewModel @Inject constructor(
                     art = it.album.thumbnailUrl?.resize(RowPx, RowPx),
                 )
             },
-            "No albums yet",
+            appText(R.string.module_page_empty_albums),
         )
         IpodPage.Songs -> songs(database.songs(SongSortType.NAME, false).first(), art = true)
         IpodPage.LikedSongs -> songs(database.likedSongs(SongSortType.NAME, false).first(), art = true)
@@ -198,7 +201,7 @@ class IpodLibraryViewModel @Inject constructor(
         return IpodList(rows, songs, art = art)
     }
 
-    private fun songCount(count: Int) = if (count == 1) "1 song" else "$count songs"
+    private fun songCount(count: Int) = appPlural(R.plurals.txt_songs_count, count, count)
 
     private companion object {
         const val CoverPx = 400

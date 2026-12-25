@@ -186,26 +186,30 @@ fun YouTubeSongMenu(
             song.duration?.let { makeTimeString(it * 1000L) },
         ),
         trailing = {
+            val likeTarget = com.mochyy.mochymusic.ui.player.rememberLikeTarget()
             SheetHeaderButton(
                 icon = if (librarySong?.song?.liked == true) R.drawable.favorite else R.drawable.favorite_border,
                 tint = if (librarySong?.song?.liked == true) MaterialTheme.colorScheme.error else com.mochyy.mochymusic.ui.theme.AppThemeState.palette.primary,
+                modifier = likeTarget.modifier,
                 onClick = {
-                    database.transaction {
-                        librarySong.let { librarySong ->
-                            val s: SongEntity
-                            if (librarySong == null) {
-                                insert(song.toMediaMetadata(), SongEntity::toggleLike)
-                                s = song.toMediaMetadata().toSongEntity().let(SongEntity::toggleLike)
-                            } else {
-                                s = librarySong.song.toggleLike()
-                                update(s)
+                    likeTarget.like(librarySong?.song?.liked == true) {
+                        database.transaction {
+                            librarySong.let { librarySong ->
+                                val s: SongEntity
+                                if (librarySong == null) {
+                                    insert(song.toMediaMetadata(), SongEntity::toggleLike)
+                                    s = song.toMediaMetadata().toSongEntity().let(SongEntity::toggleLike)
+                                } else {
+                                    s = librarySong.song.toggleLike()
+                                    update(s)
+                                }
+                                syncUtils.likeSong(s)
+                                com.mochyy.mochymusic.video.data.engagement.SharedLikeBridge.syncFromMusic(
+                                    context,
+                                    s,
+                                    song.artists.joinToString(", ") { it.name },
+                                )
                             }
-                            syncUtils.likeSong(s)
-                            com.mochyy.mochymusic.video.data.engagement.SharedLikeBridge.syncFromMusic(
-                                context,
-                                s,
-                                song.artists.joinToString(", ") { it.name },
-                            )
                         }
                     }
                 },

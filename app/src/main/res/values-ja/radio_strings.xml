@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="radio_experience_detail">世界中のライブステーション</string>
+    <string name="radio_search">ラジオを検索</string>
+    <string name="radio_search_hint">局名、都市、ジャンル</string>
+    <string name="radio_favorites">お気に入り</string>
+    <string name="radio_favorites_empty">局のハートをタップするとここに保存されます。</string>
+    <string name="radio_popular">%1$s で人気</string>
+    <string name="radio_see_all">すべて見る ›</string>
+    <string name="radio_recent">最近のステーション</string>
+    <string name="radio_country">国を選択</string>
+    <string name="radio_country_label">%1$s %2$s</string>
+    <string name="radio_stations">ステーション</string>
+    <string name="radio_stations_for">%1$s のステーション</string>
+    <string name="radio_catalog_credit">radio-browser.info の50,000以上の局</string>
+    <string name="radio_vote_counts">%1$s ♥ · %2$s 回再生</string>
+    <string name="radio_bitrate">%1$d kbps</string>
+    <string name="radio_offline">インターネット接続がありません。</string>
+    <string name="radio_catalog_error">ラジオディレクトリを読み込めませんでした。</string>
+    <string name="radio_station_down">この局は利用できません。別の局をお試しください。</string>
+    <string name="radio_empty">ステーションが見つかりませんでした。</string>
+    <string name="radio_favorite">お気に入り</string>
+    <string name="radio_search_song">Dezzyでこの曲を検索</string>
+    <string name="radio_track_history">再生された曲</string>
+    <string name="radio_history_empty">ステーションが曲名を送信するとここに表示されます。</string>
+    <string name="radio_save_song">+ 保存</string>
+    <string name="radio_song_saved">高評価の曲に保存しました</string>
+    <string name="radio_song_missing">Dezzyに一致する曲はありません。</string>
+    <string name="radio_song_error">曲を保存できませんでした。再試行してください。</string>
+    <string name="radio_loading">ステーションを読み込み中</string>
+    <string name="radio_genre_lofi">Lo-fi</string>
+</resources>

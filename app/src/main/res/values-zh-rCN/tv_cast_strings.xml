@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cast_tv_no_video">此歌曲没有官方视频</string>
+    <string name="cast_tv_no_sync">无法将歌词与此视频同步</string>
+    <string name="cast_tv_unsupported">电视无法播放此文件，已跳过</string>
+    <string name="cast_tv_radio_codec">电视无法播放此电台，将继续在此处播放</string>
+    <string name="cast_tv_radio_dropped">电台已在电视上停止，将继续在此处播放</string>
+    <string name="cast_tv_external_failed">%1$s 无法播放此内容</string>
+    <string name="cast_roku_open_channel">你的 Roku 处于受限模式。请在电视上打开 Dezzy 频道以连接。</string>
+    <string name="cast_roku_not_installed">此 Roku 上未安装 Dezzy 频道。</string>
+</resources>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Phone copy on the computer and "Sigue en la PC" -->
+    <string name="copia_toggle_title">Копия всего моего телефона</string>
+    <string name="copia_toggle_sub">Плейлисты, сохранённые песни, альбомы, исполнители, история, радио, подкасты и аудиокниги копируются на компьютер, затем только изменения. Никогда пароли и ключи.</string>
+    <string name="copia_off">Выключено. Ничего не копируется.</string>
+    <string name="copia_running">Копирование… %1$d из %2$d</string>
+    <string name="copia_failed">Прервано. Продолжится, когда компьютер вернётся.</string>
+    <string name="copia_never">Ждём первую копию</string>
+    <string name="copia_last">Последняя копия: %1$s</string>
+    <string name="copia_counts">Плейлистов: %1$d, песен: %2$d</string>
+    <string name="copia_now">Копировать сейчас</string>
+    <string name="sigue_moved_title">Перешло на твой ПК</string>
+    <string name="sigue_moved_sub">Нажми, чтобы вернуть</string>
+</resources>

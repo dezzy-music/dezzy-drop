@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="intro_lang_title">¿En qué idioma hablamos?</string>
+    <string name="intro_lang_sub">Puedes cambiarlo cuando quieras.</string>
+    <string name="intro_lang_phone">El idioma de tu celular</string>
+    <string name="intro_lang_en">Inglés</string>
+    <string name="intro_lang_es">Español</string>
+    <string name="intro_lang_ru">Ruso</string>
+    <string name="intro_lang_de">Alemán</string>
+    <string name="intro_lang_az">Azerbaiyano</string>
+    <string name="intro_continue">Continuar</string>
+    <string name="intro_face_title">¿Cómo la quieres ver?</string>
+    <string name="intro_face_sub">Es la misma app con la misma música. Solo cambia el diseño. Las dos caras funcionan con un fondo de imagen.</string>
+    <string name="intro_face_mochy_desc">Negra, de vidrio, con barra flotante</string>
+    <string name="intro_face_dezzy_desc">Cálida, con los colores de tu música</string>
+    <string name="intro_face_use_mochy">Usar Mochy</string>
+    <string name="intro_face_use_dezzy">Usar Dezzy</string>
+    <string name="intro_face_full_hint">Toca una para verla en pantalla completa</string>
+    <string name="intro_face_swipe">Desliza para ver la otra.</string>
+    <string name="intro_face_close">Cerrar</string>
+    <string name="intro_look_title">Dale tu toque</string>
+    <string name="intro_look_sub">Fondo y color. O sáltalo y sigue.</string>
+    <string name="intro_look_light">Claro</string>
+    <string name="intro_look_dark">Oscuro</string>
+    <string name="intro_look_image">Tu imagen</string>
+    <string name="intro_look_color">Color</string>
+    <string name="intro_color_song">Canción</string>
+    <string name="intro_color_neutral">Neutro</string>
+    <string name="intro_color_ocean">Océano</string>
+    <string name="intro_color_forest">Bosque</string>
+    <string name="intro_color_sunset">Atardecer</string>
+    <string name="intro_look_image_failed">No se pudo usar esa imagen. Prueba con otra.</string>
+    <string name="intro_skip">Saltar</string>
+</resources>

@@ -7,39 +7,33 @@ import android.content.ClipboardManager
 import android.content.Context
 import android.view.WindowManager
 import androidx.activity.compose.BackHandler
-import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.imePadding
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Check
-import androidx.compose.material.icons.rounded.ContentPaste
+import androidx.compose.material.icons.rounded.Computer
+import androidx.compose.material.icons.rounded.ErrorOutline
+import androidx.compose.material.icons.rounded.Link
 import androidx.compose.material.icons.rounded.QrCodeScanner
+import androidx.compose.material.icons.rounded.Smartphone
+import androidx.compose.material.icons.rounded.TabletAndroid
+import androidx.compose.material.icons.rounded.Tv
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -53,46 +47,57 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavBackStackEntry
 import androidx.navigation.NavController
-import com.google.zxing.BarcodeFormat
-import com.google.zxing.EncodeHintType
-import com.google.zxing.qrcode.QRCodeWriter
 import com.mochyy.mochymusic.R
 import com.mochyy.mochymusic.connect.DeviceForm
 import com.mochyy.mochymusic.connect.DezzyConnect
 import com.mochyy.mochymusic.connect.link.DesktopLink
-import com.mochyy.mochymusic.ui.screens.listentogether.LtGlass
+import com.mochyy.mochymusic.ui.player.menu.MenuRowSurface
+import com.mochyy.mochymusic.ui.screens.devices.Card
+import com.mochyy.mochymusic.ui.screens.devices.CardShape
+import com.mochyy.mochymusic.ui.screens.devices.CodeWithBars
+import com.mochyy.mochymusic.ui.screens.devices.DeviceDanger
+import com.mochyy.mochymusic.ui.screens.devices.DeviceDimBg
+import com.mochyy.mochymusic.ui.screens.devices.DevicePrimary
+import com.mochyy.mochymusic.ui.screens.devices.GroupLabel
+import com.mochyy.mochymusic.ui.screens.devices.LinkPicture
+import com.mochyy.mochymusic.ui.screens.devices.LookingDots
+import com.mochyy.mochymusic.ui.screens.devices.Muted
+import com.mochyy.mochymusic.ui.screens.devices.PillButton
+import com.mochyy.mochymusic.ui.screens.devices.SheetButton
+import com.mochyy.mochymusic.ui.screens.devices.SheetTitle
+import com.mochyy.mochymusic.ui.screens.devices.ToggleRow
+import com.mochyy.mochymusic.ui.screens.listentogether.LtIconButton
 import com.mochyy.mochymusic.ui.screens.listentogether.ltBottomInset
 import com.mochyy.mochymusic.ui.screens.listentogether.ltTopInset
+import com.mochyy.mochymusic.ui.theme.AppThemeState
+import com.mochyy.mochymusic.ui.theme.CircleShape
+import com.mochyy.mochymusic.ui.theme.InterFontFamily
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
-private enum class Step { Choose, Confirm, Type, ShowMine, Lose, Done }
+private enum class Step { Choose, Confirm, Consent, Type, ShowMine, Lose, Done }
 
 /** what the person typed or pasted, cleaned: a whole link or code is read as one, anything else is letters and digits */
 private fun cleanCode(raw: String): String {
@@ -117,6 +122,7 @@ fun ConnectLinkScreen(navController: NavController, entry: NavBackStackEntry) {
     var phonePath by rememberSaveable { mutableStateOf(false) }
     var before by remember { mutableStateOf<Set<String>>(emptySet()) }
     var doneName by rememberSaveable { mutableStateOf<String?>(null) }
+    var doneGot by rememberSaveable { mutableStateOf<List<String>>(emptyList()) }
 
     // the new device answers on the wi-fi after the link, so the radar stays open here
     HoldRadarOpen()
@@ -159,10 +165,18 @@ fun ConnectLinkScreen(navController: NavController, entry: NavBackStackEntry) {
         step = Step.Type
     }
     LaunchedEffect(link) {
-        val done = link as? DesktopLink.LinkState.Done ?: return@LaunchedEffect
-        if (step == Step.Confirm || step == Step.Type || step == Step.ShowMine) {
-            doneName = done.device
-            step = Step.Done
+        when (val s = link) {
+            is DesktopLink.LinkState.Consent -> {
+                if (step == Step.Confirm || step == Step.Type) step = Step.Consent
+            }
+            is DesktopLink.LinkState.Done -> {
+                if (step == Step.Confirm || step == Step.Consent || step == Step.Type || step == Step.ShowMine) {
+                    doneName = s.device
+                    doneGot = s.got
+                    step = Step.Done
+                }
+            }
+            else -> Unit
         }
     }
 
@@ -196,20 +210,38 @@ fun ConnectLinkScreen(navController: NavController, entry: NavBackStackEntry) {
 
     when (step) {
         Step.Choose -> ChooseStep(
-            cover = cover,
             onClose = leave,
+            onCode = { reset(); code = it; phonePath = false; step = Step.Confirm },
             onComputer = { phonePath = false; navController.navigate(ConnectRoutes.Scan) },
             onPhone = { phonePath = true; if (DezzyConnect.hasLinked(context)) step = Step.Lose else showMine() },
         )
         Step.Confirm -> ConfirmStep(
             code = code,
-            cover = cover,
             failure = failure,
             connecting = connecting,
             onBack = goBack,
             onScanAgain = { reset(); navController.navigate(ConnectRoutes.Scan) },
             onLink = ::send,
         )
+        Step.Consent -> {
+            val consent = link as? DesktopLink.LinkState.Consent
+            if (consent != null) {
+                ConsentStep(
+                    consent = consent,
+                    onBack = goBack,
+                    onSend = { opts -> DesktopLink.confirmConsent(opts) },
+                )
+            } else {
+                ConfirmStep(
+                    code = code,
+                    failure = failure,
+                    connecting = connecting,
+                    onBack = goBack,
+                    onScanAgain = { reset(); navController.navigate(ConnectRoutes.Scan) },
+                    onLink = ::send,
+                )
+            }
+        }
         Step.Type -> TypeStep(
             code = code,
             onCode = { code = cleanCode(it); if (failure != null) DesktopLink.reset() },
@@ -235,6 +267,7 @@ fun ConnectLinkScreen(navController: NavController, entry: NavBackStackEntry) {
             val found = devices.firstOrNull { it.id !in before }?.takeIf { before.isNotEmpty() || !phonePath }
             DoneStep(
                 name = found?.name ?: doneName,
+                got = doneGot,
                 form = found?.form ?: if (phonePath) DeviceForm.Phone else DeviceForm.Desktop,
                 known = found != null,
                 phonePath = phonePath,
@@ -243,154 +276,172 @@ fun ConnectLinkScreen(navController: NavController, entry: NavBackStackEntry) {
                 onRadar = {
                     if (!navController.popBackStack(ConnectRoutes.Radar, inclusive = false)) navController.navigate(ConnectRoutes.Radar)
                 },
-                onAnother = { reset(); doneName = null; step = Step.Choose },
+                onAnother = { reset(); doneName = null; doneGot = emptyList(); step = Step.Choose },
             )
         }
     }
 }
 
-/* ---------------- shared page and pieces ---------------- */
+/* ---------------- shared page and pieces, in the look of the Devices sheets ---------------- */
 
 @Composable
 private fun Page(
-    background: @Composable () -> Unit,
-    start: @Composable () -> Unit,
-    modifier: Modifier = Modifier,
+    title: String,
+    onBack: () -> Unit,
+    close: Boolean = false,
     end: (@Composable () -> Unit)? = null,
-    center: (@Composable () -> Unit)? = null,
-    actions: @Composable ColumnScope.() -> Unit = {},
+    picture: @Composable () -> Unit = { LinkPicture(Modifier.fillMaxSize(), scale = 1.55f) },
+    pictureHeight: Dp = 112.dp,
+    actions: (@Composable ColumnScope.() -> Unit)? = null,
     content: @Composable ColumnScope.() -> Unit,
 ) {
-    Box(modifier.fillMaxSize()) {
-        background()
+    Box(Modifier.fillMaxSize().background(AppThemeState.palette.page)) {
         Column(Modifier.fillMaxSize().imePadding()) {
             Column(
                 Modifier
                     .weight(1f)
                     .fillMaxWidth()
                     .verticalScroll(rememberScrollState())
-                    .padding(horizontal = 16.dp)
-                    .padding(top = ltTopInset() + 72.dp),
-                content = content,
-            )
-            Column(
-                Modifier.fillMaxWidth().padding(horizontal = 16.dp).padding(top = 8.dp, bottom = ltBottomInset() + 22.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp),
-                content = actions,
-            )
-        }
-        ConnectTopBar(start = start, center = center, end = end)
-    }
-}
-
-private fun gradient(vararg c: Long) = Brush.verticalGradient(c.map { Color(it) })
-
-@Composable
-private fun Backdrop(brush: Brush) {
-    Box(Modifier.fillMaxSize().background(brush))
-}
-
-/** the eight boxes of a code; [cursor] is the one being typed */
-@Composable
-private fun CodeCells(text: String, cursor: Int? = null, modifier: Modifier = Modifier) {
-    Row(modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-        repeat(8) { i ->
-            val shape = RoundedCornerShape(12.dp)
-            Box(
-                Modifier
-                    .weight(1f)
-                    .aspectRatio(0.78f)
-                    .clip(shape)
-                    .background(if (i < text.length) LtGlass else Color.White.copy(alpha = 0.07f))
-                    .then(if (i == cursor) Modifier.border(2.dp, Color.White, shape) else Modifier),
-                contentAlignment = Alignment.Center,
+                    .padding(horizontal = 18.dp)
+                    .padding(top = ltTopInset() + 64.dp, bottom = 16.dp),
             ) {
-                ConnectText(text.getOrNull(i)?.toString().orEmpty(), size = 22.sp, weight = FontWeight.ExtraBold, align = TextAlign.Center)
+                SheetTitle(title)
+                Spacer(Modifier.height(14.dp))
+                Box(
+                    Modifier.fillMaxWidth().height(pictureHeight).clip(CardShape).background(MenuRowSurface),
+                    contentAlignment = Alignment.Center,
+                ) { picture() }
+                Spacer(Modifier.height(18.dp))
+                content()
+            }
+            if (actions != null) {
+                Column(
+                    Modifier.fillMaxWidth().padding(horizontal = 18.dp).padding(top = 8.dp, bottom = ltBottomInset() + 22.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                    content = actions,
+                )
+            } else {
+                Spacer(Modifier.height(ltBottomInset() + 8.dp))
             }
         }
+        ConnectTopBar(
+            // solid behind the buttons, so the page never shows through them when it scrolls
+            modifier = Modifier.background(AppThemeState.palette.page),
+            start = {
+                LtIconButton(
+                    icon = if (close) R.drawable.close else R.drawable.arrow_back,
+                    description = stringResource(if (close) R.string.connect_close else R.string.connect_back),
+                    onClick = onBack,
+                    container = DeviceDimBg,
+                    tint = DevicePrimary,
+                )
+            },
+            end = end,
+        )
     }
 }
 
-/** the QR of a link code, drawn module by module (decoration for the "is this your computer" check) */
+/** a card row: a round icon, what it is with a line under it, and something at the end */
 @Composable
-private fun QrPicture(text: String, modifier: Modifier = Modifier) {
-    val matrix = remember(text) {
-        runCatching { QRCodeWriter().encode(text, BarcodeFormat.QR_CODE, 0, 0, mapOf(EncodeHintType.MARGIN to 0)) }.getOrNull()
-    }
-    Canvas(modifier) {
-        val m = matrix ?: return@Canvas
-        val cell = size.minDimension / m.width
-        for (y in 0 until m.height) for (x in 0 until m.width) {
-            if (m.get(x, y)) drawRect(Color(0xFF2B0D04), Offset(x * cell, y * cell), Size(cell + 0.5f, cell + 0.5f))
+private fun LinkRow(icon: ImageVector, title: String, detail: String?, danger: Boolean = false, end: (@Composable () -> Unit)? = null) {
+    Row(
+        Modifier.fillMaxWidth().clip(CardShape).background(MenuRowSurface).padding(horizontal = 14.dp, vertical = 14.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        Box(Modifier.size(36.dp).clip(CircleShape).background(DeviceDimBg), contentAlignment = Alignment.Center) {
+            Icon(icon, null, tint = DevicePrimary, modifier = Modifier.size(19.dp))
         }
+        Column(Modifier.weight(1f)) {
+            ConnectText(title, size = 15.sp, weight = FontWeight.SemiBold, color = if (danger) DeviceDanger else DevicePrimary, lineHeight = 20.sp)
+            if (detail != null) ConnectText(detail, size = 12.sp, weight = FontWeight.Normal, color = Muted, lineHeight = 16.sp)
+        }
+        end?.invoke()
+    }
+}
+
+/** how the link is going: moving dots while it looks for the other one, the reason when it failed */
+@Composable
+private fun LinkStatus(connecting: Boolean, failure: String?) {
+    if (!connecting && failure == null) return
+    Spacer(Modifier.height(20.dp))
+    GroupLabel(stringResource(R.string.connect_status_label))
+    if (connecting) {
+        LinkRow(Icons.Rounded.Link, stringResource(R.string.connect_linking), stringResource(R.string.connect_linking_detail)) { LookingDots() }
+    } else {
+        LinkRow(Icons.Rounded.ErrorOutline, failure.orEmpty(), null, danger = true)
     }
 }
 
 @Composable
-private fun ErrorLine(message: String?) {
-    if (message != null) {
-        ConnectText(message, size = 14.sp, color = Color(0xFFFFB4A8), lineHeight = 19.sp, modifier = Modifier.padding(top = 10.dp))
+private fun Note(text: String, modifier: Modifier = Modifier) {
+    ConnectText(text, size = 12.sp, weight = FontWeight.Normal, color = Muted, lineHeight = 17.sp, modifier = modifier.padding(start = 2.dp, top = 8.dp))
+}
+
+/** what a link shares and what it cuts */
+@Composable
+private fun LinkNotes() {
+    Spacer(Modifier.height(10.dp))
+    Note(stringResource(R.string.connect_key_note))
+    Note(stringResource(R.string.connect_other_dezzy_note))
+}
+
+/** a link code in big type over its strip, read out letter by letter */
+@Composable
+private fun LinkCode(code: String) {
+    val plain = code.filter { it != '-' }
+    Column(Modifier.clearAndSetSemantics { contentDescription = plain.toList().joinToString(" ") }) {
+        CodeWithBars(text = if (plain.length > 4) plain.take(4) + " " + plain.drop(4) else plain, seed = plain, letterSpacing = 5.sp)
     }
+}
+
+/** the field a code is typed or pasted in; it takes the whole dezzy:// link too */
+@Composable
+private fun CodeField(code: String, onCode: (String) -> Unit, enabled: Boolean = true, onDone: () -> Unit = {}, modifier: Modifier = Modifier) {
+    val label = stringResource(R.string.connect_code_field)
+    BasicTextField(
+        value = code,
+        onValueChange = { onCode(cleanCode(it)) },
+        enabled = enabled,
+        singleLine = true,
+        textStyle = TextStyle(fontFamily = InterFontFamily, fontSize = 17.sp, fontWeight = FontWeight.SemiBold, color = DevicePrimary, letterSpacing = 4.sp),
+        cursorBrush = SolidColor(DevicePrimary),
+        keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Characters, keyboardType = KeyboardType.Ascii, imeAction = ImeAction.Done),
+        keyboardActions = KeyboardActions(onDone = { onDone() }),
+        modifier = modifier
+            .fillMaxWidth()
+            .clip(CircleShape)
+            .background(MenuRowSurface)
+            .semantics { contentDescription = label }
+            .padding(horizontal = 20.dp, vertical = 16.dp),
+        decorationBox = { inner ->
+            if (code.isEmpty()) ConnectText(label, size = 17.sp, weight = FontWeight.SemiBold, color = Muted, maxLines = 1)
+            inner()
+        },
+    )
 }
 
 /* ---------------- 1. what to link ---------------- */
 
 @Composable
-private fun ChooseStep(cover: String?, onClose: () -> Unit, onComputer: () -> Unit, onPhone: () -> Unit) {
-    Page(
-        background = { ConnectBackdrop(cover, vignette = 0.7f) },
-        start = { ConnectBack(onClose, close = true) },
-        content = {
-            ConnectTitle(stringResource(R.string.connect_choose_title))
-            Spacer(Modifier.height(22.dp))
-            ChooseCard(
-                title = stringResource(R.string.connect_card_computer),
-                sub = stringResource(R.string.connect_card_computer_sub),
-                brush = Brush.linearGradient(listOf(Color(0xFFFFC2A3), Color(0xFFE2673F))),
-                ink = Color(0xFF2B0D04),
-                onClick = onComputer,
-            ) {
-                ConnectDeviceArt(DeviceForm.Desktop, cover, 110.dp)
-                ConnectDeviceArt(DeviceForm.Laptop, null, 96.dp)
-            }
-            Spacer(Modifier.height(12.dp))
-            ChooseCard(
-                title = stringResource(R.string.connect_card_phone),
-                sub = stringResource(R.string.connect_card_phone_sub),
-                brush = Brush.linearGradient(listOf(Color(0xFF6A3350), Color(0xFF2B1428))),
-                ink = Color.White,
-                onClick = onPhone,
-            ) {
-                ConnectDeviceArt(DeviceForm.Phone, cover, 58.dp, modifier = Modifier.graphicsLayer { rotationZ = -9f })
-                ConnectDeviceArt(DeviceForm.Phone, null, 58.dp, modifier = Modifier.graphicsLayer { rotationZ = 8f })
-            }
-            Spacer(Modifier.height(16.dp))
-        },
-    )
-}
-
-@Composable
-private fun ChooseCard(
-    title: String,
-    sub: String,
-    brush: Brush,
-    ink: Color,
-    onClick: () -> Unit,
-    art: @Composable () -> Unit,
-) {
-    Column(
-        Modifier
-            .fillMaxWidth()
-            .heightIn(min = 240.dp)
-            .clip(RoundedCornerShape(36.dp))
-            .background(brush)
-            .clickable(role = Role.Button, onClick = onClick)
-            .padding(22.dp),
-    ) {
-        Row(Modifier.fillMaxWidth().weight(1f), horizontalArrangement = Arrangement.spacedBy(18.dp, Alignment.CenterHorizontally), verticalAlignment = Alignment.CenterVertically) { art() }
-        Spacer(Modifier.height(12.dp))
-        ConnectText(title, size = 32.sp, weight = FontWeight.ExtraBold, color = ink, lineHeight = 36.sp)
-        ConnectText(sub, size = 15.sp, color = ink.copy(alpha = 0.85f), lineHeight = 20.sp)
+private fun ChooseStep(onClose: () -> Unit, onComputer: () -> Unit, onCode: (String) -> Unit, onPhone: () -> Unit) {
+    var typed by rememberSaveable { mutableStateOf("") }
+    Page(title = stringResource(R.string.connect_link_device), onBack = onClose, close = true) {
+        GroupLabel(stringResource(R.string.connect_card_computer))
+        LinkRow(Icons.Rounded.QrCodeScanner, stringResource(R.string.connect_scan_their_code), stringResource(R.string.connect_scan_body)) {
+            PillButton(stringResource(R.string.connect_scan), bright = true, onClick = onComputer)
+        }
+        Spacer(Modifier.height(8.dp))
+        // a whole code only opens the check screen: nothing is linked without a tap on Link
+        CodeField(typed, onCode = { value ->
+            typed = value
+            DesktopLink.parseCode(value)?.let(onCode)
+        })
+        Spacer(Modifier.height(20.dp))
+        GroupLabel(stringResource(R.string.connect_other_phone))
+        LinkRow(Icons.Rounded.Smartphone, stringResource(R.string.connect_show_my_code), stringResource(R.string.connect_card_phone_sub)) {
+            PillButton(stringResource(R.string.connect_show), onClick = onPhone)
+        }
     }
 }
 
@@ -399,7 +450,6 @@ private fun ChooseCard(
 @Composable
 private fun ConfirmStep(
     code: String,
-    cover: String?,
     failure: String?,
     connecting: Boolean,
     onBack: () -> Unit,
@@ -407,43 +457,21 @@ private fun ConfirmStep(
     onLink: () -> Unit,
 ) {
     Page(
-        background = { ConnectBackdrop(cover, vignette = 0.8f) },
-        start = { ConnectBack(onBack) },
+        title = stringResource(R.string.connect_confirm_title),
+        onBack = onBack,
         actions = {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                ConnectButton(stringResource(R.string.connect_scan_again), onScanAgain, Modifier.weight(1f), enabled = !connecting)
-                ConnectButton(
-                    stringResource(if (connecting) R.string.connect_linking else R.string.connect_link),
-                    onLink, Modifier.weight(1f), filled = true, enabled = !connecting,
-                )
+                SheetButton(stringResource(R.string.connect_scan_again), Modifier.weight(1f), enabled = !connecting, onClick = onScanAgain)
+                SheetButton(stringResource(R.string.connect_link), Modifier.weight(1f), bright = true, enabled = !connecting, onClick = onLink)
             }
         },
-        content = {
-            Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
-                Box {
-                    ConnectDeviceArt(
-                        DeviceForm.Laptop, null, 250.dp, lit = true,
-                        screen = {
-                            Box(Modifier.matchParentSize().background(Color(0xFFFFE9DF)).padding(10.dp)) {
-                                QrPicture("dezzy://link?c=$code", Modifier.matchParentSize())
-                            }
-                        },
-                    )
-                    Box(
-                        Modifier.align(Alignment.BottomEnd).offset(x = 8.dp, y = 6.dp).size(54.dp).clip(CircleShape).background(Color.White),
-                        contentAlignment = Alignment.Center,
-                    ) { Icon(Icons.Rounded.Check, null, tint = Color.Black, modifier = Modifier.size(30.dp)) }
-                }
-            }
-            Spacer(Modifier.height(18.dp))
-            ConnectTitle(stringResource(R.string.connect_confirm_title), stringResource(R.string.connect_confirm_body))
-            Spacer(Modifier.height(18.dp))
-            CodeCells(code, modifier = Modifier.semantics { contentDescription = code.toList().joinToString(" ") })
-            ConnectText(stringResource(R.string.connect_key_note), size = 13.sp, color = Color.White.copy(alpha = 0.75f), lineHeight = 18.sp, modifier = Modifier.padding(top = 14.dp))
-            ConnectText(stringResource(R.string.connect_other_dezzy_note), size = 13.sp, color = Color.White.copy(alpha = 0.75f), lineHeight = 18.sp, modifier = Modifier.padding(top = 6.dp))
-            ErrorLine(failure)
-        },
-    )
+    ) {
+        GroupLabel(stringResource(R.string.connect_code_field))
+        LinkCode(code)
+        Note(stringResource(R.string.connect_confirm_body))
+        LinkStatus(connecting, failure)
+        LinkNotes()
+    }
 }
 
 /* ---------------- 4. write the code ---------------- */
@@ -461,64 +489,28 @@ private fun TypeStep(
     val context = LocalContext.current
     val focus = remember { FocusRequester() }
     val valid = DesktopLink.parseCode(code) != null
-    val label = stringResource(R.string.connect_code_field)
     LaunchedEffect(Unit) { runCatching { focus.requestFocus() } }
     Page(
-        background = {
-            Backdrop(gradient(0xFF4A1A3A, 0xFF2A1026, 0xFF120810))
-        },
-        start = { ConnectBack(onBack) },
-        end = {
-            Row(
-                Modifier
-                    .heightIn(min = 48.dp)
-                    .clip(RoundedCornerShape(24.dp))
-                    .background(LtGlass)
-                    .clickable(role = Role.Button, onClick = onScan)
-                    .padding(horizontal = 18.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                Icon(Icons.Rounded.QrCodeScanner, null, tint = Color.White, modifier = Modifier.size(20.dp))
-                ConnectText(stringResource(R.string.connect_scan), size = 15.sp, weight = FontWeight.SemiBold)
-            }
-        },
-        content = {
-            ConnectTitle(stringResource(R.string.connect_type_title), stringResource(R.string.connect_type_body))
-            Spacer(Modifier.height(22.dp))
-            Box {
-                CodeCells(code, cursor = if (code.length < 8) code.length else null)
-                // one real field behind the boxes: the system keyboard, paste and accessibility all work on it
-                BasicTextField(
-                    value = code,
-                    onValueChange = onCode,
-                    singleLine = true,
-                    keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Characters, keyboardType = KeyboardType.Ascii, imeAction = ImeAction.Done),
-                    keyboardActions = KeyboardActions(onDone = { if (valid && !connecting) onLink() }),
-                    modifier = Modifier.matchParentSize().alpha(0f).focusRequester(focus).semantics { contentDescription = label },
-                )
-            }
-            Spacer(Modifier.height(12.dp))
+        title = stringResource(R.string.connect_type_title),
+        onBack = onBack,
+        end = { PillButton(stringResource(R.string.connect_scan), enabled = !connecting, onClick = onScan) },
+        actions = {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                ConnectButton(
-                    stringResource(R.string.connect_paste),
-                    {
-                        val cm = context.getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager
-                        val text = cm?.primaryClip?.takeIf { it.itemCount > 0 }?.getItemAt(0)?.coerceToText(context)?.toString()
-                        if (text != null) onCode(text)
-                    },
-                    Modifier.weight(1f), icon = Icons.Rounded.ContentPaste,
-                )
-                ConnectButton(
-                    stringResource(if (connecting) R.string.connect_linking else R.string.connect_link),
-                    onLink, Modifier.weight(1f), filled = true, enabled = valid && !connecting,
-                )
+                SheetButton(stringResource(R.string.connect_paste), Modifier.weight(1f), enabled = !connecting) {
+                    val cm = context.getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager
+                    val text = cm?.primaryClip?.takeIf { it.itemCount > 0 }?.getItemAt(0)?.coerceToText(context)?.toString()
+                    if (text != null) onCode(text)
+                }
+                SheetButton(stringResource(R.string.connect_link), Modifier.weight(1f), bright = true, enabled = valid && !connecting, onClick = onLink)
             }
-            ConnectText(stringResource(R.string.connect_key_note), size = 13.sp, color = Color.White.copy(alpha = 0.75f), lineHeight = 18.sp, modifier = Modifier.padding(top = 16.dp))
-            ConnectText(stringResource(R.string.connect_other_dezzy_note), size = 13.sp, color = Color.White.copy(alpha = 0.75f), lineHeight = 18.sp, modifier = Modifier.padding(top = 6.dp))
-            ErrorLine(failure)
         },
-    )
+    ) {
+        GroupLabel(stringResource(R.string.connect_code_field))
+        CodeField(code, onCode, enabled = !connecting, onDone = { if (valid && !connecting) onLink() }, modifier = Modifier.focusRequester(focus))
+        Note(stringResource(R.string.connect_type_body))
+        LinkStatus(connecting, failure)
+        LinkNotes()
+    }
 }
 
 /* ---------------- 6. show my code (phone with phone) ---------------- */
@@ -541,44 +533,34 @@ private fun ShowMineStep(link: DesktopLink.LinkState, onBack: () -> Unit, onType
         }
     }
     Page(
-        background = { Backdrop(gradient(0xFF0F2C36, 0xFF0A1B22, 0xFF050D11)) },
-        start = { ConnectBack(onBack) },
+        title = stringResource(R.string.connect_mine_title),
+        onBack = onBack,
         end = {
             if (waiting != null) {
                 val secs = (left / 1000).toInt()
-                Box(Modifier.heightIn(min = 48.dp).clip(RoundedCornerShape(24.dp)).background(LtGlass).padding(horizontal = 18.dp), contentAlignment = Alignment.Center) {
-                    ConnectText("%d:%02d".format(secs / 60, secs % 60), size = 15.sp, weight = FontWeight.SemiBold)
-                }
+                ConnectText(
+                    "%d:%02d".format(secs / 60, secs % 60),
+                    size = 15.sp,
+                    weight = FontWeight.SemiBold,
+                    color = DevicePrimary,
+                    modifier = Modifier.clip(CircleShape).background(DeviceDimBg).padding(horizontal = 16.dp, vertical = 9.dp),
+                )
             }
         },
         actions = {
             // Idle: Android rebuilt the screen and the code that was on it is gone
             val noCode = link is DesktopLink.LinkState.Failed || link is DesktopLink.LinkState.Idle
-            if (noCode) ConnectButton(stringResource(R.string.connect_new_code), onAgain, Modifier.fillMaxWidth(), filled = true)
-            ConnectButton(stringResource(R.string.connect_write_theirs), onType, Modifier.fillMaxWidth())
+            if (noCode) SheetButton(stringResource(R.string.connect_new_code), Modifier.fillMaxWidth(), bright = true, onClick = onAgain)
+            SheetButton(stringResource(R.string.connect_write_theirs), Modifier.fillMaxWidth(), onClick = onType)
         },
-        content = {
-            val shown = waiting?.code?.split('-').orEmpty()
-            Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
-                ConnectDeviceArt(
-                    DeviceForm.Phone, null, 180.dp, lit = true,
-                    screen = {
-                        Column(Modifier.matchParentSize().background(Color(0xFFFFE9DF)), verticalArrangement = Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally) {
-                            // the code, big, as plain text: no QR here
-                            for (line in shown) ConnectText(line, size = 44.sp, weight = FontWeight.ExtraBold, color = Color(0xFF2B0D04), lineHeight = 50.sp, maxLines = 1)
-                        }
-                    },
-                )
-            }
-            Spacer(Modifier.height(20.dp))
-            ConnectTitle(
-                stringResource(if (link is DesktopLink.LinkState.Connecting) R.string.connect_linking else R.string.connect_mine_title),
-                stringResource(R.string.connect_mine_body),
-                size = 42,
-            )
-            ErrorLine((link as? DesktopLink.LinkState.Failed)?.message)
-        },
-    )
+    ) {
+        if (waiting != null) {
+            GroupLabel(stringResource(R.string.connect_code_field))
+            LinkCode(waiting.code)
+            Note(stringResource(R.string.connect_mine_body))
+        }
+        LinkStatus(link is DesktopLink.LinkState.Connecting, (link as? DesktopLink.LinkState.Failed)?.message)
+    }
 }
 
 /* ---------------- 7. before changing: what would be lost ---------------- */
@@ -586,31 +568,93 @@ private fun ShowMineStep(link: DesktopLink.LinkState, onBack: () -> Unit, onType
 @Composable
 private fun LoseStep(devices: List<DezzyConnect.Device>, onBack: () -> Unit, onType: () -> Unit, onContinue: () -> Unit) {
     Page(
-        background = { Backdrop(gradient(0xFF123222, 0xFF0A1A12, 0xFF000000)) },
-        start = { ConnectBack(onBack) },
+        title = if (devices.isNotEmpty()) pluralStringResource(R.plurals.connect_lose_title, devices.size, devices.size) else stringResource(R.string.connect_lose_title_generic),
+        onBack = onBack,
         actions = {
-            ConnectButton(stringResource(R.string.connect_write_theirs), onType, Modifier.fillMaxWidth(), filled = true)
-            ConnectButton(stringResource(R.string.connect_lose_continue), onContinue, Modifier.fillMaxWidth())
+            SheetButton(stringResource(R.string.connect_write_theirs), Modifier.fillMaxWidth(), bright = true, onClick = onType)
+            SheetButton(stringResource(R.string.connect_lose_continue), Modifier.fillMaxWidth(), onClick = onContinue)
         },
-        content = {
-            // the ones that would be lost, as the real objects with their real names
-            Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(20.dp, Alignment.CenterHorizontally), verticalAlignment = Alignment.Bottom) {
-                devices.forEach { d ->
-                    Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.widthIn(max = 150.dp)) {
-                        ConnectDeviceArt(d.form, connectCoverUrl(d.now), if (d.form == DeviceForm.Phone) 50.dp else 110.dp, dimmed = true)
-                        Spacer(Modifier.height(6.dp))
-                        ConnectText(d.name, size = 14.sp, weight = FontWeight.SemiBold, maxLines = 2, align = TextAlign.Center, lineHeight = 18.sp)
-                    }
-                }
+    ) {
+        // the ones that would be lost, with their real names
+        devices.forEach { d ->
+            LinkRow(formIcon(d.form), d.name, deviceTypeName(d.form))
+            Spacer(Modifier.height(8.dp))
+        }
+        Note(stringResource(R.string.connect_lose_body))
+    }
+}
+
+private fun formIcon(form: DeviceForm): ImageVector = when (form) {
+    DeviceForm.Desktop, DeviceForm.Laptop -> Icons.Rounded.Computer
+    DeviceForm.Phone -> Icons.Rounded.Smartphone
+    DeviceForm.Tablet -> Icons.Rounded.TabletAndroid
+    DeviceForm.Tv -> Icons.Rounded.Tv
+}
+
+/* ---------------- 3b. desktop consent toggles ---------------- */
+
+@Composable
+private fun ConsentStep(
+    consent: DesktopLink.LinkState.Consent,
+    onBack: () -> Unit,
+    onSend: (DesktopLink.LinkOptions) -> Unit,
+) {
+    var shareYoutube by rememberSaveable { mutableStateOf(false) }
+    var shareStream by rememberSaveable { mutableStateOf(false) }
+    var shareLibrary by rememberSaveable { mutableStateOf(false) }
+    // la copia de todo el celular viene encendida y bien visible; se puede apagar aquí
+    var shareBackup by rememberSaveable { mutableStateOf(true) }
+
+    Page(
+        title = consent.deviceName?.takeIf { it.isNotBlank() } ?: stringResource(R.string.connect_consent_title),
+        onBack = onBack,
+        actions = {
+            SheetButton(stringResource(R.string.connect_consent_send), Modifier.fillMaxWidth(), bright = true) {
+                onSend(
+                    DesktopLink.LinkOptions(
+                        shareYoutube = consent.hasYoutube && shareYoutube,
+                        shareStream = shareStream,
+                        shareLibrary = shareLibrary,
+                        shareBackup = shareBackup,
+                    ),
+                )
             }
-            Spacer(Modifier.height(22.dp))
-            ConnectTitle(
-                if (devices.isNotEmpty()) pluralStringResource(R.plurals.connect_lose_title, devices.size, devices.size) else stringResource(R.string.connect_lose_title_generic),
-                stringResource(R.string.connect_lose_body),
-                size = 38,
-            )
         },
-    )
+    ) {
+        Card {
+            if (consent.hasYoutube) {
+                ToggleRow(
+                    icon = null,
+                    title = stringResource(R.string.connect_consent_youtube),
+                    detail = stringResource(R.string.connect_consent_youtube_sub),
+                    checked = shareYoutube,
+                    onChange = { shareYoutube = it },
+                )
+            }
+            ToggleRow(
+                icon = null,
+                title = stringResource(R.string.connect_consent_stream),
+                detail = stringResource(R.string.connect_consent_stream_sub, consent.repoCount),
+                checked = shareStream,
+                onChange = { shareStream = it },
+            )
+            ToggleRow(
+                icon = null,
+                title = stringResource(R.string.connect_consent_library),
+                detail = stringResource(R.string.connect_consent_library_sub, consent.libraryCount),
+                checked = shareLibrary,
+                onChange = { shareLibrary = it },
+            )
+            ToggleRow(
+                icon = null,
+                title = stringResource(R.string.copia_toggle_title),
+                detail = stringResource(R.string.copia_toggle_sub),
+                checked = shareBackup,
+                onChange = { shareBackup = it },
+            )
+        }
+        Note(stringResource(R.string.connect_consent_body))
+    }
 }
 
 /* ---------------- 5. done ---------------- */
@@ -618,6 +662,7 @@ private fun LoseStep(devices: List<DezzyConnect.Device>, onBack: () -> Unit, onT
 @Composable
 private fun DoneStep(
     name: String?,
+    got: List<String>,
     form: DeviceForm,
     known: Boolean,
     phonePath: Boolean,
@@ -626,23 +671,36 @@ private fun DoneStep(
     onRadar: () -> Unit,
     onAnother: () -> Unit,
 ) {
+    // the real name and type arrive when it answers on the wi-fi; until then it only says it is linked
+    val linked = stringResource(if (phonePath) R.string.connect_done_phone else R.string.connect_done_computer)
     Page(
-        background = { ConnectBackdrop(cover, vignette = 0.8f) },
-        start = { ConnectBack(onClose, close = true) },
+        title = name ?: linked,
+        onBack = onClose,
+        close = true,
+        pictureHeight = 210.dp,
+        picture = { ConnectDeviceArt(form, cover, minOf(240.dp, 170.dp / deviceArtRatio(form)), lit = true) },
         actions = {
-            ConnectButton(stringResource(R.string.connect_see_radar), onRadar, Modifier.fillMaxWidth(), filled = true)
-            ConnectButton(stringResource(if (phonePath) R.string.connect_link_another_phone else R.string.connect_link_another_computer), onAnother, Modifier.fillMaxWidth())
+            SheetButton(stringResource(R.string.connect_see_radar), Modifier.fillMaxWidth(), bright = true, onClick = onRadar)
+            SheetButton(stringResource(if (phonePath) R.string.connect_link_another_phone else R.string.connect_link_another_computer), Modifier.fillMaxWidth(), onClick = onAnother)
         },
-        content = {
-            BoxWithConstraints(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
-                val ratio = deviceArtRatio(form)
-                ConnectDeviceArt(form, cover, minOf(maxWidth * 0.74f, 250.dp / ratio), lit = true)
-            }
-            Spacer(Modifier.height(20.dp))
-            // the real name and type arrive when it answers on the wi-fi; until then it only says it is linked
-            val title = name ?: stringResource(if (phonePath) R.string.connect_done_phone else R.string.connect_done_computer)
-            val sub = if (known) stringResource(R.string.connect_linked_as, deviceTypeName(form)) else if (name != null) null else stringResource(R.string.connect_done_waiting)
-            ConnectTitle(title, sub, size = 56)
-        },
-    )
+    ) {
+        GroupLabel(stringResource(R.string.connect_status_label))
+        LinkRow(
+            Icons.Rounded.Check,
+            if (known) stringResource(R.string.connect_linked_as, deviceTypeName(form)) else linked,
+            if (known || name != null) null else stringResource(R.string.connect_done_waiting),
+        )
+        if (got.isNotEmpty()) {
+            val labels = got.map { key ->
+                when (key) {
+                    "connect" -> stringResource(R.string.connect_got_connect)
+                    "youtube" -> stringResource(R.string.connect_got_youtube)
+                    "stream" -> stringResource(R.string.connect_got_stream)
+                    "library" -> stringResource(R.string.connect_got_library)
+                    else -> key
+                }
+            }.joinToString(", ")
+            Note(stringResource(R.string.connect_done_got, labels))
+        }
+    }
 }

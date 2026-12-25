@@ -2,6 +2,7 @@
 
 package com.mochyy.mochymusic.ui.player
 
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.animateFloatAsState
@@ -483,6 +484,9 @@ fun PressScaleActionButton(
     badgeText: String? = null,
     hasShadow: Boolean = false,
     size: androidx.compose.ui.unit.Dp = 34.dp,
+    onLongClick: (() -> Unit)? = null,
+    /** smart shuffle's mark, on the rim at the top */
+    sparkle: Boolean = false,
 ) {
     val interactionSource = remember { MutableInteractionSource() }
     val isPressed by interactionSource.collectIsPressedAsState()
@@ -496,9 +500,10 @@ fun PressScaleActionButton(
     Box(
         modifier = modifier
             .size(size)
-            .clickable(
+            .combinedClickable(
                 indication = RemoteFocus,
                 interactionSource = interactionSource,
+                onLongClick = onLongClick,
                 onClick = onClick
             )
     ) {
@@ -536,6 +541,7 @@ fun PressScaleActionButton(
                     modifier = Modifier.size(18.dp)
                 )
             }
+            if (sparkle) com.mochyy.mochymusic.ui.component.SmartSparkle(12.dp, Modifier.align(Alignment.TopEnd).offset(x = 1.dp, y = (-1).dp))
             // outside the round clip, sitting on the rim: inside it the circle cut the 1 in half
             if (badgeText != null) {
                 Box(

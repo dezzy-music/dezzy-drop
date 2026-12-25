@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_language_search">搜索语言</string>
+    <string name="app_language_follow_device">跟随系统语言</string>
+    <string name="app_language_incomplete">部分文本可能仍为英文</string>
+    <string name="app_language_update_failed">无法更改应用语言，请重试。</string>
+    <string name="general_app_settings">通用应用设置</string>
+    <string name="settings_updates_notice">禁用应用更新提示</string>
+    <string name="settings_offline_mode">离线模式</string>
+    <string name="settings_data_saver_mobile">仅在移动数据下</string>
+    <string name="settings_local_auto_metadata">本地歌曲自动元数据</string>
+    <string name="settings_disable_video_autoplay">禁用 YouTube 视频自动播放</string>
+    <string name="settings_youtube_translations">来自 YouTube 的翻译</string>
+    <string name="settings_sync_lyrics_video">将歌词同步到音乐视频</string>
+    <string name="settings_sync_lyrics_video_desc">将歌词与视频自带字幕对齐</string>
+    <string name="settings_sync_lyrics_video_detail">歌词通常按专辑版本打轴。播放音乐视频时，字幕加载后会自动调整对齐。</string>
+    <string name="settings_lyrics_order_override">覆盖歌词排序</string>
+    <string name="settings_lyrics_order_override_desc">功能最全的歌词优先，如对唱与逐词时间轴</string>
+    <string name="settings_lyrics_order_override_on">使用你的顺序，%1$s 优先</string>
+    <string name="settings_lyrics_order_override_detail">Dezzy 会先查找歌曲原语言歌词，再选择功能最丰富的版本（对唱、逐词、和声）。开启后改用你自定义的来源顺序。语言错误或无时间轴的歌词仍会被跳过，已有歌词保持不变直到重新获取。</string>
+    <string name="lyrics_sort_title">排序来源</string>
+    <string name="settings_dont_skip_failure">失败时不跳过</string>
+    <string name="settings_skip_timeout">跳过超时</string>
+    <string name="settings_youtube_plays">在 YouTube 中计入播放次数</string>
+    <string name="settings_youtube_plays_desc">收听的歌曲会记入 YouTube 播放记录</string>
+    <string name="settings_youtube_plays_detail">当歌曲播放时长足以记入历史后，Dezzy 会像 YouTube Music 一样通知 YouTube。已登录时也会显示在 YouTube 历史中。跳过、本地及离线歌曲永不上报。</string>
+    <string name="settings_customisation_category">个性化</string>
+    <string name="settings_modules_category">模块管理器</string>
+    <string name="settings_recommended_item">为你推荐</string>
+    <string name="settings_nothing_matches">没有匹配“%1$s”的项。</string>
+    <string name="settings_pane_hint">在左侧选择一项设置以在此处打开。</string>
+    <string name="library_local_search">搜索本地音乐</string>
+    <string name="library_cached_search">搜索缓存音乐</string>
+    <string name="library_all_search">搜索音乐库</string>
+    <string name="search_tracks_placeholder">搜索歌曲、专辑、歌词…</string>
+    <string name="home_start_listening">立即开始收听</string>
+    <string name="home_hop_in">立刻体验</string>
+    <string name="library_empty_import">这里还是空的，在上方导入音乐来充实你的音乐库吧。</string>
+    <string name="library_albums_subtitle">你保存的专辑，以及已添加歌曲所属的专辑。</string>
+    <string name="library_albums_search">查找此处列出的专辑</string>
+    <string name="library_imported_albums_subtitle">从 %1$s 导入歌曲所属的专辑。</string>
+    <string name="search_offline_no_matches">离线模式：音乐库中无匹配项</string>
+    <string name="settings_lyrics_sources">歌词来源</string>
+</resources>

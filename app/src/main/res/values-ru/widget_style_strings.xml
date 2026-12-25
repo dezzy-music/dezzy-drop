@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="customise_widgets">Виджеты</string>
+    <string name="wst_open">Выбрать виджет</string>
+    <string name="wst_open_desc">Музыка на главном экране в том стиле, который вам нравится</string>
+    <string name="wst_title">Стиль виджета</string>
+    <string name="wst_subtitle">Показывает, что играет</string>
+    <string name="wst_preview_hint">Так он будет выглядеть на экране</string>
+    <string name="wst_size_large">Большой</string>
+    <string name="wst_size_square">Квадрат</string>
+    <string name="wst_size_bar">Полоса</string>
+    <string name="wst_lyrics">Текст</string>
+    <string name="wst_disc">Диск</string>
+    <string name="wst_full_cover">Во всю обложку</string>
+    <string name="wst_controls">Управление</string>
+    <string name="wst_polaroid">Полароид</string>
+    <string name="wst_recent">Недавние</string>
+    <string name="wst_vinyl">Винил</string>
+    <string name="wst_cover">Обложка</string>
+    <string name="wst_mini">Мини</string>
+    <string name="wst_background">Фон</string>
+    <string name="wst_bg_cover">Обложка</string>
+    <string name="wst_bg_light">Светлый</string>
+    <string name="wst_bg_dark">Тёмный</string>
+    <string name="wst_bg_clear">Прозрачный</string>
+    <string name="wst_like_button">Кнопка «Нравится»</string>
+    <string name="wst_progress_bar">Полоса прогресса</string>
+    <string name="wst_continue">Продолжить</string>
+    <string name="wst_add">Добавить на главный экран</string>
+    <string name="wst_save">Сохранить</string>
+    <string name="wst_back">Назад</string>
+    <string name="wst_pin_unsupported">Телефон не разрешает приложениям добавлять виджеты. Удерживайте главный экран, откройте «Виджеты» и выберите Dezzy.</string>
+    <string name="wst_play">Воспроизвести</string>
+    <string name="wst_pause">Пауза</string>
+    <string name="wst_like">Нравится</string>
+    <string name="wst_shuffle">Перемешать</string>
+    <string name="wst_recent_title">Продолжить слушать</string>
+    <string name="wst_recent_hint">Нажмите, чтобы включить</string>
+    <string name="wst_idle_title">Ничего не играет</string>
+    <string name="wst_idle_hint">Нажмите, чтобы продолжить: %1$s</string>
+</resources>

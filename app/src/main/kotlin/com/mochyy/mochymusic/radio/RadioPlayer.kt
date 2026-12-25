@@ -41,12 +41,13 @@ import com.mochyy.mochymusic.ui.component.BottomSheet
 import com.mochyy.mochymusic.ui.component.BottomSheetState
 import com.mochyy.mochymusic.ui.component.CollapsedSwipe
 import com.mochyy.mochymusic.ui.component.LocalMiniPillFrame
+import com.mochyy.mochymusic.ui.component.SkeletonMark
 import com.mochyy.mochymusic.ui.player.menu.SleepTimerSheet
 import com.mochyy.mochymusic.ui.theme.LocalAppPalette
 import com.mochyy.mochymusic.video.data.engagement.SharedLikeBridge
+import java.util.Date
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
-import java.util.Date
 
 private object LiveRadioSwipe : CollapsedSwipe {
     override fun onStart() = Unit
@@ -242,8 +243,16 @@ private fun RadioPlayerContent(
                         Modifier.fillMaxWidth().padding(top = 18.dp),
                         horizontalArrangement = Arrangement.SpaceEvenly,
                     ) {
-                        RadioPlayerAction(R.string.radio_favorite, if (favorite) R.drawable.favorite else R.drawable.favorite_border,
-                            tint = if (favorite) colors.accent else colors.text) { RadioStore.toggleFavorite(context, station) }
+                        val likeTarget = com.mochyy.mochymusic.ui.player.rememberLikeTarget()
+                        androidx.compose.foundation.layout.Box(modifier = likeTarget.modifier) {
+                            RadioPlayerAction(
+                                R.string.radio_favorite,
+                                if (favorite) R.drawable.favorite else R.drawable.favorite_border,
+                                tint = if (favorite) colors.accent else colors.text,
+                            ) {
+                                likeTarget.like(favorite) { RadioStore.toggleFavorite(context, station) }
+                            }
+                        }
                         RadioPlayerAction(R.string.radio_sleep, R.drawable.sleep_timer,
                             tint = if (connection.service.sleepTimer.isActive) colors.accent else colors.text) { sleep = true }
                         RadioPlayerAction(R.string.radio_share, R.drawable.share, onClick = ::share)
@@ -289,7 +298,7 @@ private fun RadioPlayerContent(
                                         if (song.artist.isNotBlank()) Text(song.artist, fontSize = 12.sp, color = colors.secondary,
                                             maxLines = 1, overflow = TextOverflow.Ellipsis)
                                     }
-                                    if (saving == song) CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp)
+                                    if (saving == song) SkeletonMark(modifier = Modifier.size(18.dp))
                                     else if (song in saved) Icon(painterResource(R.drawable.favorite),
                                         stringResource(R.string.radio_song_saved), Modifier.size(20.dp), tint = colors.accent)
                                     else Text(stringResource(R.string.radio_save_song), fontSize = 13.sp, fontWeight = FontWeight.Bold,

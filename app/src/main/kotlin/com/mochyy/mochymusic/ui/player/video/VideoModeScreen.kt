@@ -320,6 +320,7 @@ private fun VideoModeLayout(
                     state = state,
                     frame = frame,
                     onCollapse = { sheet?.collapseSoft() },
+                    onLongPress = com.mochyy.mochymusic.ui.player.styles.LocalOpenPlayerSelector.current,
                     onSeek = { forward ->
                         val conn = connection ?: return@videoGestures
                         val duration = conn.effectiveDurationMs.takeIf { it > 0L } ?: Long.MAX_VALUE
@@ -467,10 +468,12 @@ private fun Modifier.videoGestures(
     state: VideoModeState,
     frame: VideoFrame,
     onCollapse: () -> Unit,
+    onLongPress: (() -> Unit)? = null,
     onSeek: (forward: Boolean) -> Unit,
 ): Modifier = this
-    .pointerInput(state, frame) {
+    .pointerInput(state, frame, onLongPress) {
         detectTapGestures(
+            onLongPress = { onLongPress?.invoke() },
             onDoubleTap = { offset ->
                 // the video's own part of the screen; an open pane keeps its taps to itself
                 val videoWidth = size.width - (frame.paneWidth.toPx() * state.pane.value)

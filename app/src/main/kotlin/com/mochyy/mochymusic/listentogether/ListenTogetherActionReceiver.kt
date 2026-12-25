@@ -5,6 +5,7 @@ import android.content.Context
 import android.content.Intent
 import android.widget.Toast
 import androidx.core.app.NotificationManagerCompat
+import com.mochyy.mochymusic.R
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -23,7 +24,7 @@ class ListenTogetherActionReceiver : BroadcastReceiver() {
             CoroutineScope(Dispatchers.Main).launch {
                 Toast.makeText(
                     context,
-                    "Session expired. Please reopen the app and reconnect.",
+                    context.getString(R.string.listen_together_session_expired),
                     Toast.LENGTH_LONG
                 ).show()
             }

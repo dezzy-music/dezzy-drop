@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ext_title">映画とシリーズの拡張機能</string>
+    <string name="ext_included">同梱</string>
+    <string name="ext_added">手動追加</string>
+    <string name="ext_responds">応答あり</string>
+    <string name="ext_no_response">応答なし</string>
+    <string name="ext_banner_down">%1$s が応答しません</string>
+    <string name="ext_add_link">リンクから追加</string>
+    <string name="ext_link_hint">拡張機能のリンクを貼り付け</string>
+    <string name="ext_link_invalid">有効な拡張機能リンクではありません。</string>
+    <string name="ext_added_ok">追加しました。</string>
+    <string name="ext_view_catalog">カタログを見る</string>
+    <string name="ext_turn_off">オフにする</string>
+    <string name="ext_none_title">まだ何も追加されていません</string>
+    <string name="ext_none_body">Dezzyにはコンテンツは同梱されていません。リンクから拡張機能を追加してください。</string>
+    <string name="ext_languages">言語</string>
+    <string name="ext_author">作者</string>
+    <string name="ext_catalog_failed">カタログを読み込めませんでした。</string>
+    <string name="ext_card_title">同梱の拡張機能の準備ができました</string>
+    <string name="ext_card_body">Dezzyがあらかじめ追加しました。いつでもオフにできます。</string>
+    <string name="ext_open_stream">Streamを開く</string>
+    <string name="ext_reply_ms">%1$d ms で応答</string>
+    <plurals name="ext_plugins_count">
+        <item quantity="other">%1$d 個のプラグイン</item>
+    </plurals>
+</resources>

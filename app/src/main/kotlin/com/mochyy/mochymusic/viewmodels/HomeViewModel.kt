@@ -1387,6 +1387,22 @@ class HomeViewModel @Inject constructor(
         }
 
         viewModelScope.launch(Dispatchers.IO) {
+            // another language: everything titled in the one before goes, on screen and saved
+            var shown: String? = null
+            CatalogBackend.contentLanguage.collect { language ->
+                val before = shown
+                shown = language ?: return@collect
+                if (before == null || before == language) return@collect
+                homeFeedCache.dropOtherLanguage()
+                homePage.value = null
+                explorePage.value = null
+                categoryParts.clear()
+                homeCategories.value = null
+                load()
+            }
+        }
+
+        viewModelScope.launch(Dispatchers.IO) {
             // automatically load catalog shelves as soon as a user installs a .mochypck catalog backend
             var seenInitial = false
             CatalogBackend.isAvailable.collect { available ->

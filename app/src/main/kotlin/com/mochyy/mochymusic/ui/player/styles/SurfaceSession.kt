@@ -2,6 +2,8 @@
 
 package com.mochyy.mochymusic.ui.player.styles
 
+import com.mochyy.mochymusic.R
+import com.mochyy.mochymusic.i18n.appText
 import android.graphics.Bitmap
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
@@ -260,7 +262,7 @@ internal object SurfaceSession {
     internal fun sanitizeError(raw: String?): String {
         val redacted = SecretGuard.redact(raw.orEmpty())
         val cleaned = redacted.replace(ControlChars, " ").trim().take(MaxErrorChars)
-        return cleaned.ifBlank { "engine error" }
+        return cleaned.ifBlank { appText(R.string.txt_b_engine_error) }
     }
 
     private const val Tag = "ModuleSurface"

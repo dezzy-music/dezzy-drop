@@ -2,6 +2,10 @@
 package com.mochyy.mochymusic.video.utils.potoken
 
 import android.util.Log
+import com.mochyy.mochymusic.video.innertube.VideoAccountSession
+import com.mochyy.mochymusic.video.innertube.YouTubeAccountCredentials
+import com.mochyy.mochymusic.video.innertube.YouTubeAuthGuardInterceptor
+import com.mochyy.mochymusic.video.innertube.YouTubeWebAuth
 import com.mochyy.mochymusic.video.network.ProxyAwareClient
 import com.mochyy.mochymusic.video.utils.cipher.CipherDeobfuscator
 import kotlinx.coroutines.CancellationException
@@ -23,6 +27,7 @@ import kotlinx.coroutines.withContext
  */
 class PagePoToken private constructor(
     private val surface: Surface,
+    private val authenticated: Boolean = false,
 ) {
     enum class Surface(
         val clientName: String,
@@ -60,6 +65,9 @@ class PagePoToken private constructor(
     @Volatile
     private var discarded = false
 
+    @Volatile
+    private var credentialGeneration = -1
+
     /**
      * A token for [videoId], or null when the page or the WebView could not produce one.
      *
@@ -72,7 +80,11 @@ class PagePoToken private constructor(
     ): Minted? =
         mutex.withLock {
             try {
-                val (minter, boot) = minter(fresh)
+                val generation = VideoAccountSession.generation
+                val credentials = if (authenticated) VideoAccountSession.activeCredentialsIfGeneration(generation) else null
+                if (authenticated && credentials == null) return@withLock null
+                val staleCredentials = credentials != null && generation != credentialGeneration
+                val (minter, boot) = minter(fresh || staleCredentials, credentials, generation)
                 val identifier =
                     when (boot.binding) {
                         PageBootstrap.Binding.CONTENT -> videoId
@@ -82,8 +94,8 @@ class PagePoToken private constructor(
                 Minted(minter.generatePoToken(identifier), boot.visitorData, boot.clientVersion)
             } catch (e: CancellationException) {
                 throw e
-            } catch (e: Exception) {
-                Log.w(TAG, "${surface.clientName} page token unavailable: ${e.javaClass.simpleName}: ${e.message}")
+            } catch (e: Throwable) {
+                runCatching { Log.w(TAG, "${surface.clientName} page token unavailable: ${e.javaClass.simpleName}: ${e.message}") }
                 null
             }
         }
@@ -91,9 +103,14 @@ class PagePoToken private constructor(
     /** The next [mint] starts from a new page, for a visitor YouTube has walled at /player. */
     fun discard() {
         discarded = true
+        credentialGeneration = -1
     }
 
-    private suspend fun minter(fresh: Boolean): Pair<PoTokenWebView, PageBootstrap> {
+    private suspend fun minter(
+        fresh: Boolean,
+        credentials: YouTubeAccountCredentials?,
+        credGeneration: Int,
+    ): Pair<PoTokenWebView, PageBootstrap> {
         val current = webView
         val boot = page
         val reusable = !fresh && !discarded && current != null && boot != null && !current.isDestroyed && !current.isExpired
@@ -104,25 +121,34 @@ class PagePoToken private constructor(
         page = null
         val context = CipherDeobfuscator.appContext
         val userAgent = withContext(Dispatchers.Main) { PoTokenWebView.webViewUserAgent(context) }
-        val fetched = withContext(Dispatchers.IO) { fetchHomePage(userAgent) }
-        Log.i(TAG, "${surface.clientName} home page challenge: binding=${fetched.binding} client=${fetched.clientVersion}")
+        val fetched = withContext(Dispatchers.IO) { fetchHomePage(userAgent, credentials) }
+        credentialGeneration = if (credentials != null) credGeneration else -1
+        runCatching { Log.i(TAG, "${surface.clientName} home page challenge: binding=${fetched.binding} client=${fetched.clientVersion} auth=${credentials != null}") }
         val created = PoTokenWebView.create(context, fetched)
         webView = created
         page = fetched
         return created to fetched
     }
 
-    private fun fetchHomePage(userAgent: String): PageBootstrap {
-        val request =
+    private fun fetchHomePage(
+        userAgent: String,
+        credentials: YouTubeAccountCredentials?,
+    ): PageBootstrap {
+        val builder =
             okhttp3.Request
                 .Builder()
                 .url(surface.homeUrl)
                 .header("User-Agent", userAgent)
                 .header("Accept-Language", "en-US")
                 .header("Cookie", surface.cookie)
-                .build()
+        if (credentials != null) {
+            val authHeaders = YouTubeWebAuth.buildAuthHeaders(credentials, surface.origin)
+            authHeaders.forEach { (name, value) -> builder.header(name, value) }
+        }
+        val request = builder.build()
+        val callClient = if (credentials != null) authHttp else http.get()
         val html =
-            http.get().newCall(request).execute().use { response ->
+            callClient.newCall(request).execute().use { response ->
                 if (!response.isSuccessful) throw PoTokenException("home page answered ${response.code}")
                 response.body.string()
             }
@@ -132,12 +158,27 @@ class PagePoToken private constructor(
     companion object {
         private const val TAG = "PagePoToken"
         private val http = ProxyAwareClient()
-        private val minters = Surface.entries.associateWith { PagePoToken(it) }
+        private val authHttp by lazy {
+            http
+                .get()
+                .newBuilder()
+                .addNetworkInterceptor(YouTubeAuthGuardInterceptor())
+                .build()
+        }
+        private val minters = Surface.entries.associateWith { PagePoToken(it, authenticated = false) }
+        private val authenticatedMinters = Surface.entries.associateWith { PagePoToken(it, authenticated = true) }
 
         /** The page minter for [clientName], or null for a client no home page is served as. */
         fun forClient(clientName: String): PagePoToken? = minters.entries.firstOrNull { it.key.clientName == clientName }?.value
 
+        /** The authenticated page minter for [clientName], strictly separate from anonymous [minters]. */
+        fun forAuthenticatedClient(clientName: String): PagePoToken? =
+            authenticatedMinters.entries.firstOrNull { it.key.clientName == clientName }?.value
+
         /** Every next mint starts from a new page, for a visitor YouTube has walled at /player. */
         fun discardAll() = minters.values.forEach { it.discard() }
+
+        /** Drops any cached authenticated home-page attestation state without touching anonymous minters. */
+        fun discardAuthenticated() = authenticatedMinters.values.forEach { it.discard() }
     }
 }

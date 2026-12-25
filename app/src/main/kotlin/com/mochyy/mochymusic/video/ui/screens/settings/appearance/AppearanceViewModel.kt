@@ -80,7 +80,6 @@ class AppearanceViewModel
         val skeletonGradient = localDataManager.skeletonGradient.asState(false)
         val loadingAnimation = localDataManager.loadingAnimation.asState(LoadingAnimation.PULSE)
         val marqueeEnabled = localDataManager.marqueeEnabled.asState(true)
-        val classicLoadingIndicator = localDataManager.classicLoadingIndicator.asState(false)
         val haptics = preferences.hapticsEnabled.asState(true)
         val hapticsIgnoreSystem = preferences.hapticsIgnoreSystem.asState(false)
         val newSettingsHighlight = preferences.newSettingsHighlight.asState(DEFAULT_NEW_SETTINGS_HIGHLIGHT)
@@ -92,7 +91,6 @@ class AppearanceViewModel
 
         fun setMarqueeEnabled(enabled: Boolean) = write { localDataManager.setMarqueeEnabled(enabled) }
 
-        fun setClassicLoadingIndicator(enabled: Boolean) = write { localDataManager.setClassicLoadingIndicator(enabled) }
 
         fun setHaptics(enabled: Boolean) = write { preferences.setHapticsEnabled(enabled) }
 

@@ -1,4 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="more_options">Tetapan tambahan</string>
+
+    <!-- Dezzy Firma (from OpenTune) -->
+    <string name="firma_now_playing">Kini memainkan</string>
 </resources>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rebound_streak">連続 x%d</string>
+    <string name="rebound_escaped">脱出成功！</string>
+    <string name="atmosphere_title">アトモスフィア</string>
+    <string name="atmosphere_ethereal">幻想的なドロップ</string>
+    <string name="atmosphere_muffled">こもった音</string>
+</resources>

@@ -2,6 +2,8 @@
 
 package com.mochyy.mochymusic.ui.player
 
+import com.mochyy.mochymusic.ui.component.queuePick
+import com.mochyy.mochymusic.ui.component.CoverSpot
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -128,6 +130,7 @@ fun QueueScreen(
     val playerConnection = LocalPlayerConnection.current ?: return
     // one value for list, current index and title so the sections are never split against a stale index
     val snapshot by playerConnection.queueSnapshot.collectAsState()
+    val smartShuffle by playerConnection.smartShuffle.collectAsState()
     val queueItems = snapshot.items
     val currentIndex = snapshot.currentIndex
     val queueTitle = snapshot.title
@@ -394,6 +397,7 @@ fun QueueScreen(
                     is QueueRow.Header -> QueueSectionHeader(
                         section = row.section,
                         queueTitle = queueTitle,
+                        smart = smartShuffle,
                         onClearHistory = {
                             playerConnection.removeQueueItems(
                                 rows.mapNotNull { (it as? QueueRow.Song)?.takeIf { song -> song.section == QueueSection.HISTORY }?.item?.uid }
@@ -577,6 +581,7 @@ private fun precedingUid(rows: List<QueueRow>, index: Int, currentUid: Int?): In
 private fun QueueSectionHeader(
     section: QueueSection,
     queueTitle: String?,
+    smart: Boolean,
     onClearHistory: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -591,7 +596,7 @@ private fun QueueSectionHeader(
     val similar = stringResource(R.string.pc_queue_similar)
     val subtitle = when (section) {
         QueueSection.HISTORY, QueueSection.NOW_PLAYING, QueueSection.NEXT_IN_QUEUE -> null
-        QueueSection.CONTINUE -> fromTitle
+        QueueSection.CONTINUE -> if (smart) stringResource(R.string.smart_shuffle_mixing) else fromTitle
         QueueSection.AUTOPLAY -> similar
     }
 
@@ -610,14 +615,20 @@ private fun QueueSectionHeader(
                 color = Color.White,
             )
             if (subtitle != null) {
-                Text(
-                    text = subtitle,
-                    fontSize = 13.sp,
-                    lineHeight = 17.sp,
-                    color = Color.White.copy(alpha = 0.6f),
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    if (smart && section == QueueSection.CONTINUE) {
+                        com.mochyy.mochymusic.ui.component.SmartSparkle(12.dp)
+                        Spacer(Modifier.width(5.dp))
+                    }
+                    Text(
+                        text = subtitle,
+                        fontSize = 13.sp,
+                        lineHeight = 17.sp,
+                        color = Color.White.copy(alpha = 0.6f),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
             }
         }
         if (section == QueueSection.HISTORY) {
@@ -662,6 +673,7 @@ private fun QueueSongRow(
         modifier = Modifier
             .fillMaxWidth()
             .height(60.dp)
+            .queuePick(item, CoverSpot(RowArtSize, LyricsHeaderArtX))
             .graphicsLayer {
                 val s = if (isDragging) 1.02f else 1f
                 scaleX = s
@@ -713,14 +725,32 @@ private fun QueueSongRow(
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
-            if (item.artist.isNotBlank()) {
-                Text(
-                    text = item.artist,
-                    fontSize = 13.sp,
-                    lineHeight = 17.sp,
-                    color = Color.White.copy(alpha = 0.6f),
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
+            if (item.artist.isNotBlank() || item.isSmart) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    if (item.isSmart) {
+                        com.mochyy.mochymusic.ui.component.SmartSparkle(11.dp)
+                        Spacer(Modifier.width(4.dp))
+                    }
+                    Text(
+                        text = if (item.isSmart) stringResource(R.string.smart_shuffle_for_list) + " · " + item.artist else item.artist,
+                        fontSize = 13.sp,
+                        lineHeight = 17.sp,
+                        color = Color.White.copy(alpha = 0.6f),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
+            }
+        }
+        if (item.isSmart && !dimmed) {
+            val connection = LocalPlayerConnection.current
+            Spacer(modifier = Modifier.width(6.dp))
+            if (nowPlaying) {
+                com.mochyy.mochymusic.ui.component.SmartRoundButton(add = true) { connection?.keepSmart(item.uid) }
+            } else {
+                com.mochyy.mochymusic.ui.component.SmartRowButtons(
+                    onRemove = { connection?.rejectSmart(item.uid) },
+                    onAdd = { connection?.keepSmart(item.uid) },
                 )
             }
         }

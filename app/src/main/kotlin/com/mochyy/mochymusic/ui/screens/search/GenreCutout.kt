@@ -26,6 +26,7 @@ import java.io.File
  */
 internal object GenreCutout {
     private const val MODEL = "selfie_multiclass_256x256.tflite"
+    private const val MAX_FILES = 120
     private val lock = Mutex()
     private var segmenter: ImageSegmenter? = null
 
@@ -69,7 +70,15 @@ internal object GenreCutout {
                 // almost nothing found (no person in the photo): keep the photo inside the shape instead
                 if (kept < pixels.size / 25) return@runCatching null
                 out.setPixels(pixels, 0, w, 0, 0, w, h)
-                file.outputStream().use { out.compress(Bitmap.CompressFormat.PNG, 100, it) }
+                // written aside and renamed, so a cut interrupted half way never leaves a broken picture behind
+                val part = File(dir, "${file.name}.part")
+                part.outputStream().use { out.compress(Bitmap.CompressFormat.PNG, 100, it) }
+                if (!part.renameTo(file)) {
+                    part.delete()
+                    return@runCatching null
+                }
+                // the folder has a limit: the oldest cuts go first
+                dir.listFiles()?.sortedByDescending { it.lastModified() }?.drop(MAX_FILES)?.forEach { it.delete() }
                 file.absolutePath
             }.getOrNull()
         }

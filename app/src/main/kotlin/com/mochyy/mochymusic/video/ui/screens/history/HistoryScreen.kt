@@ -13,7 +13,6 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.outlined.History
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
@@ -35,6 +34,7 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.mochyy.mochymusic.R
+import com.mochyy.mochymusic.ui.component.SkeletonRows
 import com.mochyy.mochymusic.video.data.local.VideoHistoryEntry
 import com.mochyy.mochymusic.video.data.model.Video
 import com.mochyy.mochymusic.video.data.shorts.queue.ShortsQueueSource
@@ -166,7 +166,7 @@ fun HistoryScreen(
                         modifier = Modifier.fillMaxSize(),
                         contentAlignment = Alignment.Center,
                     ) {
-                        CircularProgressIndicator()
+                        SkeletonRows()
                     }
                 }
 

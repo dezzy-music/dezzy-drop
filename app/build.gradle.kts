@@ -31,12 +31,12 @@ extensions.configure<ApplicationExtension> {
     ndkVersion = "27.0.12077973"
 
     defaultConfig {
-        // Dezzy keeps its own id (com.mochyy.mochymusic) so it updates over the installed app; Mochy 10 moved to com.mochy.mochymusic
-        applicationId = "com.mochyy.mochymusic"
+        // Dezzy uses its own package id (com.dezzy.app) while keeping namespace com.mochyy.mochymusic for code, JNI and ProGuard stability
+        applicationId = "com.dezzy.app"
         minSdk = 24
         targetSdk = 37
-        versionCode = 75
-        versionName = "8.5.2 build#1313"
+        versionCode = 76
+        versionName = "9.0.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables.useSupportLibrary = true
@@ -430,10 +430,12 @@ tasks.withType<org.jetbrains.kotlin.gradle.tasks.KotlinCompile>().configureEach 
 }
 
 dependencies {
-    implementation("com.lagradost:cloudstream3-app:4.9.1-4e4ab08") {
+    implementation("com.lagradost:cloudstream3-app:4.9.1-e873fe0") {
         // Dezzy already ships this extractor. Upstream spells the JitPack group in lowercase.
         exclude(group = "com.github.teamnewpipe", module = "NewPipeExtractor")
     }
+    // already inside the line above; named here so the app can also see the providers' own classes (keep both versions equal)
+    compileOnly("com.lagradost:library:4.9.1-e873fe0") { isTransitive = false }
     implementation(libs.newpipeextractor)
     implementation("io.github.junkfood02.youtubedl-android:library:0.18.1")
     implementation("io.github.junkfood02.youtubedl-android:ffmpeg:0.18.1")

@@ -30,6 +30,7 @@ import com.mochyy.mochymusic.ui.screens.devices.showDeviceIntegration
 import com.mochyy.mochymusic.ui.theme.CircleShape
 import com.mochyy.mochymusic.viewmodels.ImportSyncViewModel
 import java.time.LocalDate
+import com.mochyy.mochymusic.i18n.appText
 
 /** experimental hub: import from other services, sync a youtube account, tunemymusic csv, and backup */
 @Composable
@@ -93,7 +94,7 @@ fun ImportSyncScreen(
                 style = SettingsGroupStyle.Grouped,
                 items = listOf(
                     SettingsItem(
-                        title = { Text(if (progress.isRunning) "See progress" else "See results") },
+                        title = { Text(if (progress.isRunning) stringResource(R.string.import_sync_see_progress) else stringResource(R.string.import_sync_see_results)) },
                         icon = painterResource(R.drawable.playlist_play),
                         iconShape = CircleShape,
                         onClick = { navController.navigate(ImportProgressRoute) { launchSingleTop = true } },
@@ -156,7 +157,7 @@ fun ImportSyncScreen(
     }
 
     exportMessage?.let { message ->
-        val working = message == "Exporting…"
+        val working = message == appText(R.string.import_sync_exporting)
         DefaultDialog(
             onDismiss = { if (!working) viewModel.clearExportMessage() },
             buttons = {

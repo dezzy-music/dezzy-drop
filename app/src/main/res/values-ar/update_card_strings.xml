@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="upc_update">تَحدِيث</string>
+    <string name="upc_section_new">جديد</string>
+    <string name="upc_retry">حاول مرة أخرى</string>
+    <string name="upc_close">إغلاق</string>
+    <string name="upc_perm_not_now">ليس الآن</string>
+    <string name="upc_settings_title">تحديثات التطبيق</string>
+    <string name="upc_failed_text">تحقق من اتصالك وحاول مرة أخرى.</string>
+    <string name="upc_status_offline">لا يوجد اتصال</string>
+    <string name="upc_perm_grant">سماح</string>
+    <string name="upc_wifi_only">التنزيل عبر Wi-Fi فقط</string>
+    <string name="upc_later">لاحقًا</string>
+    <string name="upc_new_version">إصدار جديد</string>
+    <string name="upc_you_have">لديك %1$s</string>
+    <string name="upc_you_now_have">لديك الآن</string>
+    <string name="upc_update_size">تحديث · %1$s</string>
+    <string name="upc_use_data_size">استخدم بياناتي · %1$s</string>
+    <string name="upc_metered_note">أنت على بيانات الجوال. لا تُنزَّل التحديثات إلا عبر الواي فاي ما لم تسمح بغير ذلك.</string>
+    <string name="upc_install">تثبيت</string>
+    <string name="upc_section_improved">تحسينات</string>
+    <string name="upc_section_fixed">إصلاحات</string>
+    <string name="upc_expand">اطلع على كل الجديد</string>
+    <string name="upc_collapse">العودة إلى البطاقة</string>
+    <string name="upc_downloading">جارٍ تنزيل %1$s</string>
+    <string name="upc_progress_of">%1$d من %2$d ميغابايت</string>
+    <string name="upc_ready_title">%1$s جاهز</string>
+    <string name="upc_ready_text">تبقى موسيقاك وقوائم تشغيلك</string>
+    <string name="upc_failed_title">تعذّر التنزيل</string>
+    <string name="upc_cancel_download">إلغاء التنزيل</string>
+    <string name="upc_perm_title">دع Dezzy يحدّث نفسه</string>
+    <string name="upc_perm_text">يطلب Android هذا الإذن مرة واحدة. فعّله ثم عُد إلى هنا للتثبيت.</string>
+    <string name="upc_try_now">جرّبه الآن</string>
+    <string name="upc_status_latest">لديك أحدث إصدار</string>
+    <string name="upc_status_available">صدر إصدار جديد: %1$s</string>
+    <string name="upc_check_now">تحقّق الآن</string>
+    <string name="upc_see_news">اطلع على الجديد</string>
+    <string name="upc_notify_open">أخبرني عند فتح التطبيق</string>
+    <string name="upc_notify_open_desc">مرة لكل إصدار</string>
+    <string name="upc_wifi_only_desc">لا يستهلك بياناتك</string>
+    <string name="upc_this_version">الجديد في هذا الإصدار</string>
+    <string name="upc_past_versions">الإصدارات السابقة</string>
+    <string name="upc_past_versions_desc">ما الذي جلبته كل نسخة</string>
+    <string name="upc_no_past">لم يُعثر على إصدارات سابقة</string>
+    <string name="upc_mark_desc">علامة التطبيق</string>
+</resources>

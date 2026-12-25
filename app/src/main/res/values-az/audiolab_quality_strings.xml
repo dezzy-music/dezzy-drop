@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="aq_section_provider">Provayder</string>
+    <string name="aq_quality_auto">Avto</string>
+    <string name="aq_status_sign_in_again">Yenidən daxil ol</string>
+    <string name="aq_youtube_tier">YouTube · %1$s</string>
+    <string name="aq_nothing_on">Heç nə yanılı deyil</string>
+    <string name="aq_turn_provider_on">Bir mənbəni yandırın</string>
+    <string name="aq_section_streaming">Yayım</string>
+    <string name="aq_youtube_status_on">Digərlərində olmayanı oxudur</string>
+    <string name="aq_youtube_status_off_none">Sönülüdür və başqa heç nə yanılı deyil, ona görə mahnılar oxunmayacaq</string>
+    <string name="aq_youtube_status_off">Sönülü: digərlərində olmayan mahnılar keçilir</string>
+    <string name="aq_quality_lossless">İtkisiz</string>
+    <string name="aq_desc_auto">Wi-Fi-da yüksək, mobil datada orta</string>
+    <string name="aq_desc_high">Mənbədəki ən yaxşısı: az sıxılma, çox data</string>
+    <string name="aq_desc_medium">Təxminən 128 kbps, dataya qənaət edir</string>
+    <string name="aq_desc_low">Zəif bağlantılar üçün ən kiçik yayımlar</string>
+    <string name="aq_fmt_adaptive">Adaptiv</string>
+    <string name="aq_fmt_high">~160 kbps · Opus</string>
+    <string name="aq_fmt_medium">~128 kbps · AAC</string>
+    <string name="aq_fmt_low">~50–70 kbps · Opus</string>
+    <string name="aq_desc_monochrome_lossless">Monochrome-da olduğu kimi FLAC: CD keyfiyyəti və ya daha yaxşı</string>
+    <string name="aq_module_settings">%1$s ayarları</string>
+    <string name="aq_dl_desc_high">YouTube-dakı ən yaxşısı: ~160 kbps Opus</string>
+    <string name="aq_dl_desc_medium">Təxminən 128 kbps, yarı qədər yer</string>
+    <string name="aq_dl_desc_low">Ən kiçik fayllar, ~50–70 kbps</string>
+    <string name="aq_status_sign_in">Buradan oxutmaq üçün daxil olun</string>
+    <string name="aq_status_off_tap">Sönülüdür, yandırmaq üçün toxunun</string>
+</resources>

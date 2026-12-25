@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dj_card_tagline">Твой DJ · %1$s</string>
+    <string name="dj_card_today">Сегодня ставлю %1$s.</string>
+    <string name="dj_card_join3">%1$s, %2$s и %3$s</string>
+    <string name="dj_card_today_none">Я собираю сет по тому, что ты слушаешь.</string>
+    <string name="dj_card_today_short">Сегодня: %1$s и ещё %2$d</string>
+    <string name="dj_card_today_short_one">Сегодня: %1$s</string>
+    <string name="dj_card_mood_cd">Выбрать настроение, сейчас %1$s</string>
+    <string name="dj_card_open_cd">Твой DJ, открыть пульт</string>
+    <string name="dj_card_on_air">В эфире · %1$s</string>
+    <string name="dj_card_open">Открыть пульт</string>
+    <string name="dj_card_follows">Дальше: %1$s.</string>
+    <plurals name="dj_card_talk_in">
+        <item quantity="one">Снова заговорю через %1$d трек.</item>
+        <item quantity="few">Снова заговорю через %1$d трека.</item>
+        <item quantity="many">Снова заговорю через %1$d треков.</item>
+        <item quantity="other">Снова заговорю через %1$d трека.</item>
+    </plurals>
+    <string name="dj_card_end_title">Завершить сеанс?</string>
+    <string name="dj_card_end_body">Музыка продолжит играть, просто DJ перестанет говорить.</string>
+    <string name="dj_card_keep">Продолжить</string>
+    <string name="dj_card_first_label">Познакомься с DJ</string>
+    <string name="dj_card_first_title">Привет, я\nтвой DJ</string>
+    <string name="dj_card_first_body">Я собираю сеты из того, что ты слушаешь, и говорю между треками. Ключи ты добавляешь свои.</string>
+    <string name="dj_card_first_short">Со своими ключами</string>
+    <string name="dj_card_meet">Познакомиться</string>
+    <string name="dj_card_offline_tag">Твой DJ · %1$s · офлайн</string>
+    <string name="dj_card_offline_title">Нет подключения</string>
+    <string name="dj_card_offline_body">Я включу скачанную музыку и вернусь с голосом, когда появится сеть.</string>
+    <string name="dj_card_offline_start">Начать со скачанного</string>
+    <string name="dj_card_offline_none">Подключись к сети, чтобы DJ собрал сет</string>
+    <string name="dj_card_offline_short">Скачанная музыка продолжает играть</string>
+</resources>

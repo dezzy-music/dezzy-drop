@@ -19,7 +19,6 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -49,6 +48,7 @@ import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.DialogProperties
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.lagradost.cloudstream3.ui.settings.SkeletonMark
 import com.lagradost.cloudstream3.APIHolder.allProviders
 import com.lagradost.cloudstream3.R
 import com.lagradost.cloudstream3.ui.settings.SettingsFragmentScreen.SettingsSearch
@@ -165,7 +165,7 @@ object TestScreen : Screen {
                             }
                         }) {
                         if (loading) {
-                            CircularProgressIndicator(
+                            SkeletonMark(
                                 modifier = Modifier.size(24.dp),
                                 color = MaterialTheme.colorScheme.onBackground,
                             )
@@ -439,8 +439,8 @@ object TestScreen : Screen {
                 colors = IconButtonDefaults.iconButtonColors(contentColor = MaterialTheme.colorScheme.onBackground)
             ) {
                 if (result.isLoading) {
-                    CircularProgressIndicator(
-                        modifier = Modifier.padding(MaterialTheme.padding.small),
+                    SkeletonMark(
+                        modifier = Modifier.padding(MaterialTheme.padding.small).size(24.dp),
                         color = MaterialTheme.colorScheme.onBackground,
                     )
                 } else {

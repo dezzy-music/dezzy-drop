@@ -28,4 +28,9 @@
     <string name="xmix_effect_reverb">Réverbération</string>
     <string name="xmix_effect_filter">Balayage de filtre</string>
     <string name="xmix_test_title">Tester sur ce titre</string>
+    <string name="xmix_gapless_desc">Les pistes d\'album qui s\'enchaînent sont lues sans mixage</string>
+    <string name="xmix_art_transition">Transition de pochette</string>
+    <string name="xmix_art_transition_desc">La pochette apparaît progressivement pendant le mixage</string>
+    <string name="xmix_mini_art_transition">Transition de pochette dans le mini-lecteur</string>
+    <string name="xmix_mini_art_transition_desc">Idem dans le mini-lecteur</string>
 </resources>

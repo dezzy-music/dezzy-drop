@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dispositivos_btn_searching">デバイスを検索中</string>
+    <string name="dispositivos_btn_lost">接続が切れました。タップして再試行</string>
+    <string name="dispositivos_retry">タップして再試行</string>
+    <string name="dispositivos_switch_note">曲は同じ秒数から続きを再生します。</string>
+    <string name="dispositivos_failed">%1$s に接続できませんでした。%2$s に戻ります。</string>
+    <string name="dispositivos_play_on">%1$s で再生</string>
+    <string name="dispositivos_notice_text">このスマホがリモコンです</string>
+</resources>

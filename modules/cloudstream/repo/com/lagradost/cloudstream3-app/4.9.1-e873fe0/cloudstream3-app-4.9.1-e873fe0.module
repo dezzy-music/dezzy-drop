@@ -1,0 +1,564 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "com.lagradost",
+    "module": "cloudstream3-app",
+    "version": "4.9.1-e873fe0",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.4.1"
+    }
+  },
+  "variants": [
+    {
+      "name": "releaseVariantReleaseApiPublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.4.0"
+          }
+        },
+        {
+          "group": "androidx.databinding",
+          "module": "viewbinding",
+          "version": {
+            "requires": "9.1.1"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "cloudstream3-app-4.9.1-e873fe0.aar",
+          "url": "cloudstream3-app-4.9.1-e873fe0.aar",
+          "size": 14000717,
+          "sha512": "d77d3463f8a1e45cd0d441862c2931a9ebd479cc6ad9cfad73d68d187fcc439e84b59351eba277ecb35a038bef5ee5c15250e5f4ca5d83a1c759ed5aeba71477",
+          "sha256": "7d1a780cb0f36e4f67124f15d1d1a01a99008deefc0506d4a8b2ef63595c19c7",
+          "sha1": "de5c3c746de0b0249c147be82ffa333dba48993a",
+          "md5": "15f6c8e4ad20ff353755848ae5767adb"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseRuntimePublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "androidx.core",
+          "module": "core-ktx",
+          "version": {
+            "requires": "1.18.0"
+          }
+        },
+        {
+          "group": "androidx.activity",
+          "module": "activity-ktx",
+          "version": {
+            "requires": "1.13.0"
+          }
+        },
+        {
+          "group": "androidx.annotation",
+          "module": "annotation",
+          "version": {
+            "requires": "1.10.0"
+          }
+        },
+        {
+          "group": "androidx.appcompat",
+          "module": "appcompat",
+          "version": {
+            "requires": "1.7.1"
+          }
+        },
+        {
+          "group": "androidx.fragment",
+          "module": "fragment-ktx",
+          "version": {
+            "requires": "1.8.9"
+          }
+        },
+        {
+          "group": "androidx.lifecycle",
+          "module": "lifecycle-livedata-ktx",
+          "version": {
+            "requires": "2.10.0"
+          }
+        },
+        {
+          "group": "androidx.lifecycle",
+          "module": "lifecycle-viewmodel-ktx",
+          "version": {
+            "requires": "2.10.0"
+          }
+        },
+        {
+          "group": "androidx.navigation",
+          "module": "navigation-fragment-ktx",
+          "version": {
+            "requires": "2.9.8"
+          }
+        },
+        {
+          "group": "androidx.navigation",
+          "module": "navigation-ui-ktx",
+          "version": {
+            "requires": "2.9.8"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-collections-immutable",
+          "version": {
+            "requires": "0.5.2"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-serialization-json",
+          "version": {
+            "requires": "1.11.0"
+          }
+        },
+        {
+          "group": "androidx.preference",
+          "module": "preference-ktx",
+          "version": {
+            "requires": "1.2.1"
+          }
+        },
+        {
+          "group": "com.google.android.material",
+          "module": "material",
+          "version": {
+            "requires": "1.14.0"
+          }
+        },
+        {
+          "group": "androidx.constraintlayout",
+          "module": "constraintlayout",
+          "version": {
+            "requires": "2.2.1"
+          }
+        },
+        {
+          "group": "io.coil-kt.coil3",
+          "module": "coil",
+          "version": {
+            "strictly": "3.3.0",
+            "requires": "3.3.0"
+          }
+        },
+        {
+          "group": "io.coil-kt.coil3",
+          "module": "coil-network-okhttp",
+          "version": {
+            "strictly": "3.3.0",
+            "requires": "3.3.0"
+          }
+        },
+        {
+          "group": "androidx.media3",
+          "module": "media3-cast",
+          "version": {
+            "requires": "1.9.3"
+          }
+        },
+        {
+          "group": "androidx.media3",
+          "module": "media3-common",
+          "version": {
+            "requires": "1.9.3"
+          }
+        },
+        {
+          "group": "androidx.media3",
+          "module": "media3-container",
+          "version": {
+            "requires": "1.9.3"
+          }
+        },
+        {
+          "group": "androidx.media3",
+          "module": "media3-datasource-cronet",
+          "version": {
+            "requires": "1.9.3"
+          }
+        },
+        {
+          "group": "androidx.media3",
+          "module": "media3-datasource-okhttp",
+          "version": {
+            "requires": "1.9.3"
+          }
+        },
+        {
+          "group": "androidx.media3",
+          "module": "media3-exoplayer",
+          "version": {
+            "requires": "1.9.3"
+          }
+        },
+        {
+          "group": "androidx.media3",
+          "module": "media3-exoplayer-dash",
+          "version": {
+            "requires": "1.9.3"
+          }
+        },
+        {
+          "group": "androidx.media3",
+          "module": "media3-exoplayer-hls",
+          "version": {
+            "requires": "1.9.3"
+          }
+        },
+        {
+          "group": "androidx.media3",
+          "module": "media3-session",
+          "version": {
+            "requires": "1.9.3"
+          }
+        },
+        {
+          "group": "androidx.media3",
+          "module": "media3-ui",
+          "version": {
+            "requires": "1.9.3"
+          }
+        },
+        {
+          "group": "io.github.anilbeesetti",
+          "module": "nextlib-media3ext",
+          "version": {
+            "requires": "1.9.3-0.12.0"
+          }
+        },
+        {
+          "group": "io.github.anilbeesetti",
+          "module": "nextlib-mediainfo",
+          "version": {
+            "requires": "1.9.3-0.12.0"
+          }
+        },
+        {
+          "group": "com.github.recloudstream",
+          "module": "anime-db",
+          "version": {
+            "requires": "1.0.2"
+          }
+        },
+        {
+          "group": "com.github.recloudstream",
+          "module": "color-picker-android",
+          "version": {
+            "requires": "6b46b49"
+          }
+        },
+        {
+          "group": "com.github.teamnewpipe",
+          "module": "NewPipeExtractor",
+          "version": {
+            "requires": "v0.26.3"
+          }
+        },
+        {
+          "group": "com.github.albfernandez",
+          "module": "juniversalchardet",
+          "version": {
+            "requires": "2.5.0"
+          }
+        },
+        {
+          "group": "com.facebook.shimmer",
+          "module": "shimmer",
+          "version": {
+            "requires": "0.5.0"
+          }
+        },
+        {
+          "group": "androidx.palette",
+          "module": "palette-ktx",
+          "version": {
+            "requires": "1.0.0"
+          }
+        },
+        {
+          "group": "androidx.tvprovider",
+          "module": "tvprovider",
+          "version": {
+            "requires": "1.1.0"
+          }
+        },
+        {
+          "group": "com.github.discord",
+          "module": "OverlappingPanels",
+          "version": {
+            "requires": "0.1.5"
+          }
+        },
+        {
+          "group": "androidx.biometric",
+          "module": "biometric",
+          "version": {
+            "requires": "1.4.0-alpha07"
+          }
+        },
+        {
+          "group": "com.github.recloudstream",
+          "module": "torrentserver",
+          "version": {
+            "requires": "7861970"
+          }
+        },
+        {
+          "group": "com.github.rubensousa",
+          "module": "previewseekbar-media3",
+          "version": {
+            "requires": "1.1.1.0"
+          }
+        },
+        {
+          "group": "io.github.g0dkar",
+          "module": "qrcode-kotlin",
+          "version": {
+            "requires": "4.5.0"
+          }
+        },
+        {
+          "group": "org.jsoup",
+          "module": "jsoup",
+          "version": {
+            "requires": "1.22.1"
+          }
+        },
+        {
+          "group": "com.fleeksoft.ksoup",
+          "module": "ksoup",
+          "version": {
+            "requires": "0.2.6"
+          }
+        },
+        {
+          "group": "org.mozilla",
+          "module": "rhino",
+          "version": {
+            "strictly": "1.8.1",
+            "requires": "1.8.1"
+          }
+        },
+        {
+          "group": "com.github.LagradOst",
+          "module": "SafeFile",
+          "version": {
+            "requires": "0.0.8"
+          }
+        },
+        {
+          "group": "org.conscrypt",
+          "module": "conscrypt-android",
+          "version": {
+            "strictly": "2.5.2",
+            "requires": "2.5.2"
+          }
+        },
+        {
+          "group": "com.fasterxml.jackson.module",
+          "module": "jackson-module-kotlin",
+          "version": {
+            "strictly": "2.13.1",
+            "requires": "2.13.1"
+          }
+        },
+        {
+          "group": "app.cash.zipline",
+          "module": "zipline-android",
+          "version": {
+            "requires": "1.27.0"
+          }
+        },
+        {
+          "group": "com.google.code.gson",
+          "module": "gson",
+          "version": {
+            "requires": "2.11.0"
+          }
+        },
+        {
+          "group": "me.xdrop",
+          "module": "fuzzywuzzy",
+          "version": {
+            "requires": "1.4.0"
+          }
+        },
+        {
+          "group": "androidx.work",
+          "module": "work-runtime-ktx",
+          "version": {
+            "requires": "2.11.2"
+          }
+        },
+        {
+          "group": "com.github.Blatzar",
+          "module": "NiceHttp",
+          "version": {
+            "requires": "0.4.18"
+          }
+        },
+        {
+          "group": "org.jetbrains.compose.foundation",
+          "module": "foundation",
+          "version": {
+            "requires": "1.12.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.compose.material3",
+          "module": "material3",
+          "version": {
+            "requires": "1.12.0-alpha03"
+          }
+        },
+        {
+          "group": "org.jetbrains.compose.components",
+          "module": "components-resources",
+          "version": {
+            "requires": "1.12.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.compose.runtime",
+          "module": "runtime",
+          "version": {
+            "requires": "1.12.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.compose.ui",
+          "module": "ui",
+          "version": {
+            "requires": "1.12.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.compose.ui",
+          "module": "ui-tooling",
+          "version": {
+            "requires": "1.12.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.compose.ui",
+          "module": "ui-tooling-preview",
+          "version": {
+            "requires": "1.12.0"
+          }
+        },
+        {
+          "group": "androidx.lifecycle",
+          "module": "lifecycle-viewmodel-compose",
+          "version": {
+            "requires": "2.11.0"
+          }
+        },
+        {
+          "group": "io.coil-kt.coil3",
+          "module": "coil-compose",
+          "version": {
+            "strictly": "3.3.0",
+            "requires": "3.3.0"
+          }
+        },
+        {
+          "group": "androidx.activity",
+          "module": "activity-compose",
+          "version": {
+            "requires": "1.13.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-io-core",
+          "version": {
+            "requires": "0.9.1"
+          }
+        },
+        {
+          "group": "com.lagradost",
+          "module": "library",
+          "version": {
+            "requires": "4.9.1-e873fe0"
+          }
+        },
+        {
+          "group": "com.lagradost",
+          "module": "shared",
+          "version": {
+            "requires": "4.9.1-e873fe0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.4.0"
+          }
+        },
+        {
+          "group": "androidx.databinding",
+          "module": "viewbinding",
+          "version": {
+            "requires": "9.1.1"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "cloudstream3-app-4.9.1-e873fe0.aar",
+          "url": "cloudstream3-app-4.9.1-e873fe0.aar",
+          "size": 14000717,
+          "sha512": "d77d3463f8a1e45cd0d441862c2931a9ebd479cc6ad9cfad73d68d187fcc439e84b59351eba277ecb35a038bef5ee5c15250e5f4ca5d83a1c759ed5aeba71477",
+          "sha256": "7d1a780cb0f36e4f67124f15d1d1a01a99008deefc0506d4a8b2ef63595c19c7",
+          "sha1": "de5c3c746de0b0249c147be82ffa333dba48993a",
+          "md5": "15f6c8e4ad20ff353755848ae5767adb"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseSourcePublication",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "cloudstream3-app-4.9.1-e873fe0-sources.jar",
+          "url": "cloudstream3-app-4.9.1-e873fe0-sources.jar",
+          "size": 976385,
+          "sha512": "3f5651e031cca190717be15e686dea6e11c366a23b2e2ac711f22d2fabf7d490658b9bbb3333b26040c5378f06b73e5bda645694493c99956353b99387c4434d",
+          "sha256": "e89667dff12ed2d8c6c39dbd3142798ad2f4f055d4939aebd32b073266630048",
+          "sha1": "c43beea5f4f91626cbce89eabd74875073cbf643",
+          "md5": "6470212eef78ec51bb607dd94e3c8e5f"
+        }
+      ]
+    }
+  ]
+}

@@ -25,6 +25,8 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
 import androidx.navigation.NavController
 import androidx.work.WorkInfo
 import androidx.work.WorkManager
@@ -34,6 +36,8 @@ import com.mochyy.mochymusic.R
 import com.mochyy.mochymusic.radio.LocalRadioColors
 import com.mochyy.mochymusic.radio.RadioIconButton
 import com.mochyy.mochymusic.radio.radioOffline
+import com.mochyy.mochymusic.ui.component.PagedCatalogController
+import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.launch
 import java.text.NumberFormat
 import java.time.Instant
@@ -41,6 +45,20 @@ import java.time.LocalDate
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.util.Locale
+import javax.inject.Inject
+
+@HiltViewModel
+class PodcastCatalogViewModel @Inject constructor() : ViewModel() {
+    internal val chartCatalog = PagedCatalogController<PodcastResult, Int>(
+        scope = viewModelScope,
+        itemId = { it.feed },
+    )
+    internal val searchCatalog = PagedCatalogController<PodcastResult, PodcastSearchCursor>(
+        scope = viewModelScope,
+        itemId = { it.feed },
+    )
+    internal val cachedChartIds = mutableMapOf<Pair<String, Int?>, List<String>>()
+}
 
 internal val PodcastPink = Color(0xFFFF4F7B)
 internal val PodcastSpeeds = listOf(0.75f, 1f, 1.2f, 1.5f, 1.75f, 2f, 2.5f, 3f)

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vault_password_button">使用保险箱密码解锁</string>
+    <string name="vault_password_locked">保险箱已锁定。请使用密码或已启用的生物识别解锁。</string>
+    <string name="vault_password_create">创建保险箱密码</string>
+    <string name="vault_password_change">更改密码</string>
+    <string name="vault_password_help">为保险箱设置专属 PIN 或密码，至少 4 个字符。</string>
+    <string name="vault_password_current">当前密码</string>
+    <string name="vault_password_label">保险箱 PIN 或密码</string>
+    <string name="vault_password_repeat">重复密码</string>
+    <string name="vault_password_invalid">请至少输入 4 个字符，并确保两次密码一致。</string>
+    <string name="vault_password_wrong">保险箱密码不正确。</string>
+    <string name="vault_password_save_error">无法保存保险箱更改，请重试。</string>
+    <string name="vault_password_forgot">忘记密码？</string>
+    <string name="vault_reset_title">清空保险箱</string>
+    <string name="vault_reset_body">密码无法找回。清空保险箱会永久删除里面的所有视频，之后你可以设置新密码。</string>
+    <string name="vault_biometric">使用生物识别解锁</string>
+    <string name="vault_biometric_enable">允许强生物识别</string>
+    <string name="open_map_unavailable">地图暂不可用</string>
+</resources>

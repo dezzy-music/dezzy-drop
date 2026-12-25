@@ -23,6 +23,7 @@ import com.mochyy.mochymusic.video.ui.components.home.ContinueWatchingShelf
 import com.mochyy.mochymusic.video.ui.components.home.ContinueWatchingShelfDefaults
 import com.mochyy.mochymusic.video.ui.components.layout.flowBottomContentPadding
 import com.mochyy.mochymusic.video.ui.components.shared.FlowFeedProgress
+import com.mochyy.mochymusic.video.ui.components.shared.FlowLoadMoreFailed
 import com.mochyy.mochymusic.video.ui.components.shared.MediaShortsShelf
 import com.mochyy.mochymusic.video.ui.components.shared.card.MediaVideoCard
 import com.mochyy.mochymusic.video.ui.components.shared.dpadFocusGroup
@@ -158,7 +159,7 @@ internal fun HomeFeedGrid(
                 contentType = HomeContentType.LoadMoreFailed,
                 span = { GridItemSpan(maxLineSpan) },
             ) {
-                HomeLoadMoreFailed(onRetry = onRetryLoadMore)
+                FlowLoadMoreFailed(onRetry = onRetryLoadMore)
             }
         }
 

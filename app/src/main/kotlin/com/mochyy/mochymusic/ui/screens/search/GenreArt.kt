@@ -5,52 +5,43 @@ package com.mochyy.mochymusic.ui.screens.search
 import androidx.annotation.DrawableRes
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
-import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.shape.GenericShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.graphics.ColorFilter
-import androidx.compose.ui.graphics.ColorMatrix
-import androidx.compose.ui.graphics.Matrix
-import androidx.compose.ui.graphics.Path
-import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.graphics.drawscope.translate
-import androidx.compose.ui.graphics.vector.PathParser
 import com.valentinilk.shimmer.shimmer
-import java.io.File
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.layout.layout
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import android.content.Context
+import androidx.compose.ui.platform.LocalContext
 import coil3.compose.AsyncImage
+import coil3.request.CachePolicy
+import coil3.request.ImageRequest
 import com.mochyy.mochymusic.R
 import com.mochyy.mochymusic.ui.component.RemoteFocus
-import kotlin.math.max
-import kotlin.math.roundToInt
+import com.mochyy.mochymusic.ui.theme.RoundedCornerShape
 
-/** a genre's drawing, its height for a 174 wide card, and its border colour */
+/** a genre's drawing, its height for a 174 wide card, and its colour */
 data class GenreArt(
     @DrawableRes val image: Int,
     val height: Int,
@@ -125,63 +116,46 @@ fun genreArt(params: String?, title: String? = null): GenreArt =
     genreArtOrNull(params)
         ?: GenreArtOther[Math.floorMod((normalizeGenreParams(params) ?: title).orEmpty().hashCode(), GenreArtOther.size)]
 
-private val GenreTileShape = RoundedCornerShape(12.dp)
-
-// the drawings, in a 100 x 100 box, one fixed per genre (from the approved mockup); the star is Dezzy's Midnight star
-private const val StarPath = "M233,840L298,559L80,370L368,345L480,80L592,345L880,370L662,559L727,840L480,691L233,840Z"
-private val GenreShapePaths = listOf(
-    "M0 100V45a22 22 0 0 1 44 0a22 22 0 0 1 44 0V100Z",
-    "M8 30h70a14 14 0 0 1 0 28H30a14 14 0 0 0 0 28h62v14H8Z",
-    "M2 100V45a30 30 0 0 1 48-20a30 30 0 0 1 48 20V100Z",
-    "M40 100Q50 20 98 8V100Z",
-    "M2 100V60a38 38 0 0 1 76 0v-10a12 12 0 0 1 22 0V100Z",
-    StarPath,
-    "M50 100A50 50 0 1 1 50.1 100Z",
-    "M50 6L92 30V78L50 100L8 78V30Z",
+// the accents, one step deeper: white text has to be readable on them
+private val DeepAccents = mapOf(
+    Color(0xFF5B8DFF) to Color(0xFF3E6FE0),
+    Color(0xFF4CC98A) to Color(0xFF2E9E5B),
+    Color(0xFFFFD64A) to Color(0xFFB8860B),
+    Color(0xFFFF8552) to Color(0xFFE07A1F),
+    Color(0xFFA56BE8) to Color(0xFF7A4DE0),
+    Color(0xFFFF62A4) to Color(0xFFE8437A),
+    Color(0xFF1FA5A3) to Color(0xFF1F9E98),
+    Color(0xFFE0263C) to Color(0xFFD9412E),
 )
-private const val StarIndex = 5
-private const val VinylIndex = 6
-private val ParsedGenreShapes by lazy { GenreShapePaths.map { PathParser().parsePathString(it).toPath() } }
 
-/** the drawing fitted to a card of this size: the full width when tall, the right part when short */
-private fun genrePath(index: Int, short: Boolean, size: Size): Path {
-    val s = size.width / 174f
-    val top = if (short) 0f else 62f * s
-    val ah = size.height - top
-    val x0 = if (short) size.width * 0.42f else 0f
-    val ww = if (short) size.width * 0.58f else size.width
-    val m = Matrix()
-    if (index == StarIndex) {
-        m.translate(x0 + ww * 0.08f, top + 4f * s)
-        m.scale(ww * 0.9f / 800f, (ah - 4f * s) / 760f)
-        m.translate(-80f, -80f)
-    } else {
-        m.translate(x0, top)
-        m.scale(ww / 100f, ah / 100f)
-    }
-    return Path().apply {
-        addPath(ParsedGenreShapes[index])
-        transform(m)
-    }
-}
+/** the genre's own colour, deep enough for white text */
+internal fun genreColor(params: String?, title: String?): Color =
+    genreArt(params, title).accent.let { DeepAccents[it] ?: it }
 
+/** the photo asked at the card's size (not the full picture), kept in the app's memory and disk cache; the preload uses the same request */
+internal fun genreCoverRequest(context: Context, url: String): ImageRequest =
+    ImageRequest.Builder(context)
+        .data(url)
+        .size(420, 280)
+        .memoryCachePolicy(CachePolicy.ENABLED)
+        .diskCachePolicy(CachePolicy.ENABLED)
+        .build()
+
+/** a genre's card: its photo washed in the genre's colour, solid behind the name and clear on the right */
 @Composable
 fun GenreTile(
     title: String,
     art: GenreArt,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
-    height: Int = art.height,
     coverUrl: String? = null,
-    /** the person cut out of the cover, once MediaPipe has done it */
-    cutoutPath: String? = null,
+    // the Dezzy face is rounder and its names are lighter
+    firma: Boolean = false,
 ) {
     val interaction = remember { MutableInteractionSource() }
     val pressed by interaction.collectIsPressedAsState()
     val scale = animateFloatAsState(if (pressed) 0.97f else 1f, tween(100), label = "genreTilePress")
-    val ratio = height / 174f
-    val short = art.height <= 80
-    val shapeIndex = remember(title) { Math.floorMod(title.hashCode(), GenreShapePaths.size) }
+    val color = DeepAccents[art.accent] ?: art.accent
 
     Box(
         modifier = modifier
@@ -190,15 +164,10 @@ fun GenreTile(
                 scaleX = scale.value
                 scaleY = scale.value
             }
-            // the minimum height comes from the width, so big text makes the card taller instead of cutting the title
-            .layout { measurable, constraints ->
-                val minH = max(constraints.minHeight, (constraints.maxWidth * ratio).roundToInt())
-                val placeable = measurable.measure(constraints.copy(minHeight = minH))
-                layout(placeable.width, placeable.height) { placeable.place(0, 0) }
-            }
-            .clip(GenreTileShape)
-            .background(SearchColors.Tile)
-            .border(1.5.dp, art.accent, GenreTileShape)
+            // a minimum, so big text makes the card taller instead of cutting the name
+            .heightIn(min = 104.dp)
+            .clip(RoundedCornerShape(if (firma) 28.dp else 20.dp))
+            .background(color)
             .clickable(
                 interactionSource = interaction,
                 indication = RemoteFocus,
@@ -206,169 +175,42 @@ fun GenreTile(
                 onClick = onClick,
             ),
     ) {
-        GenreDuotoneArt(
-            coverUrl = coverUrl,
-            cutoutPath = cutoutPath,
-            accent = art.accent,
-            shapeIndex = shapeIndex,
-            short = short,
-            modifier = Modifier.matchParentSize(),
-        )
-        Text(
-            text = title,
-            style = MaterialTheme.typography.titleMedium.copy(
-                fontSize = 19.sp,
-                lineHeight = 22.sp,
-                fontWeight = FontWeight.Bold,
-                letterSpacing = (-0.2).sp,
-            ),
-            color = SearchColors.Primary,
-            maxLines = if (short) 2 else 3,
-            overflow = TextOverflow.Ellipsis,
-            modifier = if (short) {
-                Modifier.align(Alignment.CenterStart).fillMaxWidth(0.58f).padding(horizontal = 14.dp)
-            } else {
-                Modifier.align(Alignment.TopStart).padding(top = 18.dp, start = 14.dp, end = 14.dp)
-            },
-        )
-    }
-}
-
-/** the shape in the genre's colour with five echo outlines, and the artist in duotone: cut out on top, or inside the shape until it is cut */
-@Composable
-private fun GenreDuotoneArt(
-    coverUrl: String?,
-    cutoutPath: String?,
-    accent: Color,
-    shapeIndex: Int,
-    short: Boolean,
-    modifier: Modifier = Modifier,
-) {
-    // black shadows, the genre's colour in the lights
-    val duotone = remember(accent) {
-        fun row(c: Float) = floatArrayOf(0.35f * c * 1.4f, 0.70f * c * 1.4f, 0.13f * c * 1.4f, 0f, -20f * c)
-        ColorFilter.colorMatrix(
-            ColorMatrix(
-                row(accent.red) + row(accent.green) + row(accent.blue) + floatArrayOf(0f, 0f, 0f, 1f, 0f),
-            ),
-        )
-    }
-    val shapeClip = remember(shapeIndex, short) {
-        GenericShape { size, _ -> addPath(genrePath(shapeIndex, short, size)) }
-    }
-    val cutout = remember(cutoutPath) { cutoutPath?.let(::File) }
-
-    Box(modifier = modifier) {
-        Canvas(modifier = Modifier.matchParentSize()) {
-            val s = size.width / 174f
-            val path = genrePath(shapeIndex, short, size)
-            for (k in 1..5) {
-                translate(k * 7f * s, k * 4f * s) { drawPath(path, accent, style = Stroke(width = 1.4f * s)) }
-            }
-        }
-        Box(modifier = Modifier.matchParentSize().clip(shapeClip).background(accent)) {
-            if (coverUrl == null) {
-                // still loading: an empty shape that shines softly, never a made-up picture
-                Box(Modifier.matchParentSize().shimmer().background(SearchColors.TileHigh.copy(alpha = 0.45f)))
-            } else if (cutout == null) {
-                AsyncImage(
-                    model = coverUrl,
-                    contentDescription = null,
-                    contentScale = ContentScale.Crop,
-                    alignment = if (short) Alignment.TopEnd else Alignment.TopCenter,
-                    colorFilter = duotone,
-                    modifier = Modifier.matchParentSize(),
-                )
-            }
-        }
-        if (shapeIndex == VinylIndex) {
-            Canvas(modifier = Modifier.matchParentSize()) {
-                val s = size.width / 174f
-                val ah = size.height - if (short) 0f else 62f * s
-                val ww = if (short) size.width * 0.58f else size.width
-                val c = Offset(
-                    (if (short) size.width * 0.42f else 0f) + ww * 0.5f,
-                    (if (short) 0f else 62f * s) + ah * 0.5f,
-                )
-                drawCircle(accent, radius = ww * 0.09f, center = c)
-                drawCircle(Color(0xFF232326), radius = 3f * s, center = c)
-            }
-        }
-        // the person goes over the shape and can stick out of its top, as on SoundCloud
-        if (cutout != null) {
+        if (coverUrl == null) {
+            // still loading: the flat colour shining softly, never a made-up picture
+            Box(Modifier.matchParentSize().shimmer().background(Color.White.copy(alpha = 0.12f)))
+        } else {
+            val context = LocalContext.current
             AsyncImage(
-                model = cutout,
+                model = remember(coverUrl) { genreCoverRequest(context, coverUrl) },
                 contentDescription = null,
-                contentScale = ContentScale.FillWidth,
-                alignment = Alignment.BottomCenter,
-                colorFilter = duotone,
-                modifier = if (short) {
-                    Modifier.align(Alignment.BottomEnd).fillMaxWidth(0.58f)
-                } else {
-                    Modifier.align(Alignment.BottomCenter).fillMaxWidth()
+                contentScale = ContentScale.Crop,
+                modifier = Modifier.matchParentSize(),
+            )
+            Box(
+                Modifier.matchParentSize().drawWithCache {
+                    val wash = Brush.linearGradient(
+                        0.18f to color,
+                        0.55f to color.copy(alpha = 0.69f),
+                        1f to color.copy(alpha = 0.19f),
+                        start = Offset.Zero,
+                        end = Offset(size.width, size.width * 0.18f),
+                    )
+                    onDrawBehind { drawRect(wash) }
                 },
             )
         }
+        Text(
+            text = title,
+            style = MaterialTheme.typography.titleMedium.copy(
+                fontSize = 17.sp,
+                lineHeight = 20.sp,
+                fontWeight = if (firma) FontWeight.Medium else FontWeight.ExtraBold,
+                letterSpacing = (-0.2).sp,
+            ),
+            color = Color.White,
+            maxLines = 2,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.fillMaxWidth().padding(start = 14.dp, end = 8.dp, top = 13.dp, bottom = 13.dp),
+        )
     }
-}
-
-/** a card's place in the mosaic: which one it is and its height for a 174 wide card */
-internal data class GenreSlot(val index: Int, val height: Int)
-
-/**
- * Splits a section's cards into blocks, so a lazy list only composes a few at a time. Inside a block
- * each next card goes to the shortest column, and the shorter columns grow a little (up to
- * [maxStretch]) so every block ends level and no gap shows between two of them.
- * Returns blocks -> columns -> slots, in reading order inside each column.
- */
-internal fun genreBlocks(
-    heights: List<Int>,
-    columns: Int,
-    gap: Int = 10,
-    minBlock: Int = 6,
-    maxBlock: Int = 12,
-    maxStretch: Float = 1.5f,
-): List<List<List<GenreSlot>>> {
-    if (heights.isEmpty() || columns < 1) return emptyList()
-
-    fun place(from: Int, count: Int): List<List<Int>> {
-        val totals = IntArray(columns)
-        val cols = List(columns) { mutableListOf<Int>() }
-        for (i in from until from + count) {
-            val target = totals.indices.minByOrNull { totals[it] } ?: 0
-            cols[target].add(i)
-            totals[target] += heights[i] + gap
-        }
-        return cols
-    }
-
-    fun total(column: List<Int>) = column.sumOf { heights[it] + gap }
-
-    fun spread(cols: List<List<Int>>) = cols.maxOf(::total) - cols.minOf(::total)
-
-    val blocks = mutableListOf<List<List<GenreSlot>>>()
-    var start = 0
-    while (start < heights.size) {
-        val left = heights.size - start
-        val count =
-            if (left <= maxBlock) {
-                left
-            } else {
-                // never leaves a last block too small to fill its columns
-                (minBlock..maxBlock)
-                    .filter { left - it >= columns * 2 }
-                    .ifEmpty { listOf(minBlock) }
-                    .minByOrNull { spread(place(start, it)) } ?: minBlock
-            }
-        val cols = place(start, count)
-        val tallest = cols.maxOf(::total)
-        blocks +=
-            cols.map { col ->
-                val own = col.sumOf { heights[it] }
-                val stretch = if (own == 0) 1f else ((tallest - col.size * gap).toFloat() / own).coerceIn(1f, maxStretch)
-                col.map { GenreSlot(it, (heights[it] * stretch).roundToInt()) }
-            }
-        start += count
-    }
-    return blocks
 }

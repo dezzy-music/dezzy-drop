@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="link_download_detect">Sugerir links da área de transferência</string>
+    <string name="link_download_link">Link público</string>
+    <string name="link_download_inspect">Ver opções</string>
+    <string name="link_download_private">Este link é privado</string>
+    <string name="link_download_unsupported">Não há download suportado sem marca d\'água para este link</string>
+    <string name="link_download_network">Sem conexão. O download retoma quando voltar.</string>
+    <string name="link_download_waiting">Aguardando para baixar</string>
+    <string name="link_download_no_space">Espaço insuficiente</string>
+    <string name="link_download_storage">Permita acesso ao armazenamento para salvar o arquivo</string>
+    <string name="link_download_progress">Downloads: %1$d · %2$d %%</string>
+    <string name="link_download_mp3">MP3 320</string>
+    <string name="link_download_m4a">M4A</string>
+    <string name="link_download_opus">Opus</string>
+    <string name="link_download_photos">Fotos</string>
+    <string name="link_download_remember">Lembrar minha escolha</string>
+    <string name="link_download_save_song">Salvar como música</string>
+    <string name="link_download_flow">Downloads de vídeo</string>
+    <string name="link_download_wallpaper">Definir papel de parede</string>
+    <string name="link_download_wallpaper_ok">Papel de parede aplicado</string>
+    <string name="link_download_your_videos">Seus vídeos</string>
+    <string name="link_download_import">Importar arquivos</string>
+    <string name="link_download_scan">Verificar de novo</string>
+    <string name="link_download_pick_files">Escolher arquivos</string>
+    <string name="link_download_import_video">Importar vídeos</string>
+    <string name="link_download_import_music">Importar músicas</string>
+    <string name="link_download_copied">Vídeos importados</string>
+</resources>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="radio_viaje_enter">%1$s betreten</string>
+    <string name="radio_viaje_tap_country">Dreh die Welt und tippe auf ein Land</string>
+    <string name="radio_viaje_spin_hint">Ziehen, um den Planeten zu drehen. Beim Loslassen wird das Land in der Mitte markiert.</string>
+    <string name="radio_viaje_antenna_hint">Wischen, um zwischen Antennen zu wechseln, tippen zum Hören</string>
+    <string name="radio_viaje_city">%1$s ansehen</string>
+    <string name="radio_viaje_all">Ganze Liste</string>
+    <string name="radio_viaje_map">Karte</string>
+    <string name="radio_viaje_menu">Menü</string>
+    <string name="radio_viaje_player">Player öffnen</string>
+    <plurals name="radio_viaje_stations">
+        <item quantity="one">%1$s Sender</item>
+        <item quantity="other">%1$s Sender</item>
+    </plurals>
+</resources>

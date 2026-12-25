@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- update card: new version, previews, download -->
+<resources>
+    <string name="upc_new_version">Yeni versiya</string>
+    <string name="upc_you_have">Sizdə %1$s var</string>
+    <string name="upc_you_now_have">İndi sizdə var</string>
+    <string name="upc_update">Yenilə</string>
+    <string name="upc_update_size">Yenilə · %1$s</string>
+    <string name="upc_use_data_size">Mobil datamdan istifadə et · %1$s</string>
+    <string name="upc_metered_note">Mobil datadasınız. İcazə verməsəniz, yeniləmələr yalnız Wi-Fi ilə endirilir.</string>
+    <string name="upc_later">Sonra</string>
+    <string name="upc_install">Quraşdır</string>
+    <string name="upc_section_new">Yeni</string>
+    <string name="upc_section_improved">Təkmilləşdirildi</string>
+    <string name="upc_section_fixed">Düzəldildi</string>
+    <string name="upc_expand">Bütün yenilikləri gör</string>
+    <string name="upc_collapse">Kartə qayıt</string>
+    <string name="upc_downloading">%1$s endirilir</string>
+    <string name="upc_progress_of">%1$d / %2$d MB</string>
+    <string name="upc_ready_title">%1$s hazırdır</string>
+    <string name="upc_ready_text">Musiqiniz və pleylistləriniz qalır</string>
+    <string name="upc_failed_title">Endirmək alınmadı</string>
+    <string name="upc_failed_text">Bağlantını yoxlayın və yenidən cəhd edin.</string>
+    <string name="upc_retry">Yenidən cəhd et</string>
+    <string name="upc_cancel_download">Endirməni ləğv et</string>
+    <string name="upc_close">Bağla</string>
+    <string name="upc_perm_title">Dezzy-nin özünü yeniləməsinə icazə verin</string>
+    <string name="upc_perm_text">Android bu icazəni yalnız bir dəfə istəyir. Onu aktivləşdirin və quraşdırmaq üçün bura qayıdın.</string>
+    <string name="upc_perm_grant">İcazə ver</string>
+    <string name="upc_perm_not_now">İndi yox</string>
+    <string name="upc_try_now">İndi sına</string>
+    <string name="upc_settings_title">Tətbiq yeniləmələri</string>
+    <string name="upc_status_latest">Sizdə ən son versiya var</string>
+    <string name="upc_status_available">Yeni versiya çıxıb: %1$s</string>
+    <string name="upc_status_offline">Bağlantı yoxdur</string>
+    <string name="upc_check_now">İndi yoxla</string>
+    <string name="upc_see_news">Yeniliklərə bax</string>
+    <string name="upc_notify_open">Tətbiqi açanda xəbər ver</string>
+    <string name="upc_notify_open_desc">Hər versiyada bir dəfə</string>
+    <string name="upc_wifi_only">Yalnız Wi-Fi ilə endir</string>
+    <string name="upc_wifi_only_desc">Datanızı işlətmir</string>
+    <string name="upc_this_version">Bu versiyanın yenilikləri</string>
+    <string name="upc_past_versions">Əvvəlki versiyalar</string>
+    <string name="upc_past_versions_desc">Hər birinin gətirdikləri</string>
+    <string name="upc_no_past">Əvvəlki versiya tapılmadı</string>
+    <string name="upc_mark_desc">Tətbiq loqosu</string>
+</resources>

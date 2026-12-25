@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="txt_b_flac_lossless">FLAC · itkisiz</string>
+    <string name="txt_b_original_lossless">Orijinal · itkisiz</string>
+    <string name="txt_b_kbps">%1$d Kbps</string>
+    <string name="txt_b_not_available">Yoxdur</string>
+    <string name="txt_b_starting">Başlayır…</string>
+    <string name="txt_b_resample_failed">Səsin diskretləşdirmə tezliyini dəyişmək olmadı: %1$s</string>
+    <string name="txt_b_fingerprint_failed">Səs izini yaratmaq olmadı: %1$s</string>
+    <string name="txt_b_shader_missing">%1$s modulda yoxdur</string>
+    <string name="txt_b_shader_too_big">%1$s %2$d KB-dan böyükdür</string>
+    <string name="txt_b_shader_convert_failed">%1$s: şeyderi bu Android versiyası üçün çevirmək olmadı</string>
+    <string name="txt_b_shader_nested">%1$s: iç-içə şeyder girişləri üçün Android 13 lazımdır</string>
+    <string name="txt_b_engine_error">mühərrik xətası</string>
+    <string name="txt_b_listenbrainz_answered">ListenBrainz %1$d cavabını verdi</string>
+    <string name="txt_b_navidrome_not_installed">Navidrome paketi quraşdırılmayıb.</string>
+    <string name="txt_b_navidrome_unreachable">Navidrome serverinə qoşulmaq olmadı.</string>
+    <string name="txt_b_asking_license">Bu telefonda lisenziya istənilir…</string>
+    <string name="txt_b_decoding_start">Mahnının əvvəli səssiz dekodlanır…</string>
+    <string name="txt_b_asking_lyrics">%1$s-dən mahnı mətni istənilir…</string>
+    <string name="txt_b_no_lyrics_for">“%1$s” üçün mahnı mətni yoxdur</string>
+    <string name="txt_b_asking_about_song">%1$s-dən mahnı haqqında soruşulur…</string>
+    <string name="txt_b_nothing_about">“%1$s” haqqında heç nə yoxdur</string>
+    <string name="txt_b_written_by">müəllifi: %1$s</string>
+    <string name="txt_b_says_about">nə haqqında olduğunu deyir</string>
+    <string name="txt_b_empty_answer">İçi boş cavab</string>
+    <plurals name="txt_b_timed_lines">
+        <item quantity="one">%1$d vaxtlı sətir · “%2$s”</item>
+        <item quantity="other">%1$d vaxtlı sətir · “%2$s”</item>
+    </plurals>
+    <plurals name="txt_b_plain_lines">
+        <item quantity="one">%1$d sadə sətir · “%2$s”</item>
+        <item quantity="other">%1$d sadə sətir · “%2$s”</item>
+    </plurals>
+    <plurals name="txt_b_licensed">
+        <item quantity="one">Bu telefonda lisenziyalı (Widevine %1$s, %2$d açar)</item>
+        <item quantity="other">Bu telefonda lisenziyalı (Widevine %1$s, %2$d açar)</item>
+    </plurals>
+</resources>

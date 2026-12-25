@@ -1,6 +1,5 @@
 package com.mochyy.mochymusic.ui.screens.settings
 
-import android.widget.Toast
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.shape.CircleShape
@@ -14,7 +13,6 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -45,7 +43,6 @@ import com.mochyy.mochymusic.constants.ShareToStreamingAppsKey
 import com.mochyy.mochymusic.constants.YtReportPlaysKey
 import com.mochyy.mochymusic.core.updater.saveUpdateNotificationsSetting
 import com.mochyy.mochymusic.i18n.AppLanguage
-import com.mochyy.mochymusic.i18n.activityOrNull
 import com.mochyy.mochymusic.linkresolver.ResolverConfigs
 import com.mochyy.mochymusic.ui.component.AppSwitch
 import com.mochyy.mochymusic.ui.component.LocalZoomOutOverlayState
@@ -58,8 +55,6 @@ import com.mochyy.mochymusic.utils.AiMusicFilter
 import com.mochyy.mochymusic.utils.AppProxy
 import com.mochyy.mochymusic.utils.rememberEnumPreference
 import com.mochyy.mochymusic.utils.rememberPreference
-import kotlinx.coroutines.CancellationException
-import kotlinx.coroutines.launch
 
 // settings > app behaviour: the app itself, its network and your library; playback and the player's looks have their own pages now
 @Composable
@@ -73,7 +68,7 @@ fun AppBehaviourSettingsScreen(navController: NavController) {
     ) {
         // larpaspriority
         SettingsSection(title = null, items = larpItems().matching(query))
-        SettingsSection(stringResource(R.string.general_app_settings), generalItems().matching(query))
+        SettingsSection(stringResource(R.string.general_app_settings), generalItems(navController).matching(query))
         SettingsSection(stringResource(R.string.settings_section_network), networkItems(navController).matching(query))
         SettingsSection(stringResource(R.string.settings_section_library_privacy), libraryItems().matching(query))
         SettingsSection(stringResource(R.string.settings_section_recommendations), recommendationItems().matching(query))
@@ -117,7 +112,7 @@ private fun larpItems(): List<SettingsItem> {
 }
 
 @Composable
-private fun generalItems(): List<SettingsItem> {
+private fun generalItems(navController: NavController): List<SettingsItem> {
     val context = LocalContext.current
     val (noticeHidden, onNoticeHidden) = rememberPreference(HideUpdateNoticeKey, defaultValue = false)
     // the launch check's notification reads its own switch, so it follows this one too
@@ -134,32 +129,22 @@ private fun generalItems(): List<SettingsItem> {
             checked = noticeHidden,
             onCheckedChange = setNoticeHidden,
         ),
+        linkItem(
+            key = "App updates",
+            title = stringResource(R.string.upc_settings_title),
+            icon = painterResource(R.drawable.update),
+            onClick = { navController.navigate(AppUpdatesRoute) },
+        ),
     )
 }
 
 // the app's own language, apart from the phone's; android 13+ keeps it in the system's per-app setting too
 @Composable
 private fun languageItem(): SettingsItem {
-    val overlay = LocalZoomOutOverlayState.current
     val context = LocalContext.current
-    val activity = remember(context) { context.activityOrNull() }
     val language = remember(context) { AppLanguage.selection(context) }
     val languageName = if (language == SYSTEM_DEFAULT) stringResource(R.string.system_default) else appLanguageNativeName(language)
-    val failure = stringResource(R.string.app_language_update_failed)
-    val scope = rememberCoroutineScope()
-    val pick = { tag: String ->
-        if (tag != language && activity != null) {
-            scope.launch {
-                try {
-                    AppLanguage.select(activity, tag)
-                } catch (cancelled: CancellationException) {
-                    throw cancelled
-                } catch (_: Exception) {
-                    Toast.makeText(context, failure, Toast.LENGTH_LONG).show()
-                }
-            }
-        }
-    }
+    val openPicker = rememberAppLanguagePicker()
     return SettingsItem(
         title = { Text(stringResource(R.string.app_language)) },
         highlightKey = "App language",
@@ -167,8 +152,7 @@ private fun languageItem(): SettingsItem {
         searchText = stringResource(R.string.app_language),
         icon = painterResource(R.drawable.translate),
         iconShape = CircleShape,
-        enabled = activity != null,
-        onClick = { overlay.showAppLanguageSheet(selected = language, onSelect = { pick(it) }) },
+        onClick = openPicker,
     )
 }
 

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dispositivos_btn_desc">Devices</string>
+    <string name="dispositivos_btn_searching">Looking for devices</string>
+    <string name="dispositivos_btn_connected">Playing on %1$s</string>
+    <string name="dispositivos_btn_lost">Connection lost. Tap to retry</string>
+    <string name="dispositivos_retry">Tap to retry</string>
+    <string name="dispositivos_here">Playing here</string>
+    <string name="dispositivos_switching">Switching to %1$s</string>
+    <string name="dispositivos_switch_note">The song keeps going from the same second.</string>
+    <string name="dispositivos_failed">Couldn\'t connect to %1$s. Back on %2$s.</string>
+    <string name="dispositivos_play_on">Play on %1$s</string>
+    <string name="dispositivos_notice_title">Playing on %1$s</string>
+    <string name="dispositivos_notice_text">Your phone is the remote</string>
+    <string name="dispositivos_notice_change">Change</string>
+</resources>

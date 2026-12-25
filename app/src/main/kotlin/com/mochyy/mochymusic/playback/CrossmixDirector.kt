@@ -34,6 +34,8 @@ import kotlin.math.abs
 import kotlin.math.ceil
 import kotlin.math.max
 import kotlin.math.min
+import com.mochyy.mochymusic.R
+import com.mochyy.mochymusic.i18n.appText
 
 // runs crossmix transitions by analysing both songs, planning the hand over and playing it on two players, and if the next song isn't ready in time the sogn just ends as it always did
 @UnstableApi
@@ -164,7 +166,7 @@ class CrossmixDirector(
         if (nextIndex == C.INDEX_UNSET) {
             if (activeRunning == null) {
                 host.crossmixBlocker(hasCustomTransition = false)?.let { report(it); return cancelPending() }
-                report("Nothing queued after this song")
+                report(appText(R.string.txt_nothing_queued_after_this_song))
                 cancelPending()
             }
             return
@@ -182,7 +184,7 @@ class CrossmixDirector(
         }
         val minTrackMs = if (custom != null) MixItLimits.MinTrackMs else MinTrackMs
         if (duration < minTrackMs) {
-            report("This song is too short to mix", quietWhileMixing = true)
+            report(appText(R.string.txt_this_song_is_too_short), quietWhileMixing = true)
             return cancelPending()
         }
         val key = "${item.mediaId}→${next.mediaId}@$nextIndex#${custom?.updatedAt ?: 0L}"
@@ -263,7 +265,7 @@ class CrossmixDirector(
         custom: PlaylistTransition? = null,
     ) {
         report(
-            if (custom != null) "Preparing Mix It transition…" else "Listening to this song and the next one…",
+            if (custom != null) appText(R.string.txt_preparing_mix_it_transition) else appText(R.string.txt_listening_to_this_song_and),
             quietWhileMixing = true,
         )
         // if the track after the next also has a nearby custom transition, pre warm its analysis now so it never stalls on decoding when the first promotes
@@ -347,7 +349,7 @@ class CrossmixDirector(
                     outAnalysis.complete && outAnalysis.trailingSilenceStartMs >= durationMs - SeamlessMs &&
                     inAnalysis.leadingSilenceEndMs <= SeamlessMs
                 ) {
-                    report("Continuous album: playing straight through", quietWhileMixing = true)
+                    report(appText(R.string.txt_continuous_album_playing_straight_through), quietWhileMixing = true)
                     return
                 }
 
@@ -379,11 +381,11 @@ class CrossmixDirector(
         }
         val settings = host.settings()
         report(
-            "${plan.displayLabel} at ${clock(plan.outStartMs.toDouble())}" +
-                (if (custom != null) ", Mix It" else if (settings.style != null && plan.style == settings.style) ", your pick" else "") +
-                (if (plan.beatMatched) ", beat-matched" else "") +
-                (if (plan.yieldAmount > 0f) ", voices kept apart" else "") +
-                (if (plan.inCueMs > 1_000) ", landing on ${clock(plan.inCueMs.toDouble())} of the next" else ""),
+            appText(R.string.rc_stats_date_at_time, plan.displayLabel, clock(plan.outStartMs.toDouble())) +
+                (if (custom != null) appText(R.string.txt_mix_it) else if (settings.style != null && plan.style == settings.style) appText(R.string.txt_your_pick) else "") +
+                (if (plan.beatMatched) appText(R.string.txt_beat_matched) else "") +
+                (if (plan.yieldAmount > 0f) appText(R.string.txt_voices_kept_apart) else "") +
+                (if (plan.inCueMs > 1_000) appText(R.string.txt_landing_on_of_the_next, clock(plan.inCueMs.toDouble())) else ""),
             quietWhileMixing = true,
         )
         android.util.Log.i(
@@ -412,11 +414,11 @@ class CrossmixDirector(
         }
         if (custom != null) {
             if (outgoing.currentPosition > plan.outStartMs + CustomCatchUpMs) {
-                report("Too close to the transition point to mix this one", quietWhileMixing = true)
+                report(appText(R.string.txt_too_close_to_the_transition), quietWhileMixing = true)
                 return
             }
         } else if (outgoing.currentPosition > firstMoveMs - MinArmLeadMs) {
-            report("Too close to the transition point to mix this one", quietWhileMixing = true)
+            report(appText(R.string.txt_too_close_to_the_transition), quietWhileMixing = true)
             return
         }
         try {
@@ -431,8 +433,8 @@ class CrossmixDirector(
                         prev.jobs.forEach { it.cancel() }
                     }
                     report(
-                        if (plan.outSpeed > 1f) "Bringing this song up to the next one's tempo…"
-                        else "Matching this song to the next one's tempo…",
+                        if (plan.outSpeed > 1f) appText(R.string.txt_bringing_this_song_up_to)
+                        else appText(R.string.txt_matching_this_song_to_the),
                         quietWhileMixing = true,
                     )
                     if (!rampOutgoing(outgoing, item, plan, base, firstMoveMs - ArmLeadMs)) return
@@ -460,7 +462,7 @@ class CrossmixDirector(
                 // still at the listener's own speed after a step up was asked for: the phone refused it, so the mix is planned again without one
                 if (abs(heard - base.speed) < 0.0005f && !trackSpeedRefused) {
                     trackSpeedRefused = true
-                    report("This phone kept this song at its own speed: mixing without tempo changes from now on")
+                    report(appText(R.string.txt_this_phone_kept_this_song))
                     planningKey = null
                     schedule()
                 }
@@ -496,18 +498,18 @@ class CrossmixDirector(
         host.crossmixBlocker(hasCustomTransition = hasCustom)?.let { report(it, quietWhileMixing = true); return }
         if (hasCustom) {
             if (outgoing.currentPosition > plan.outStartMs + CustomCatchUpMs) {
-                report("Too close to the transition point to mix this one", quietWhileMixing = true)
+                report(appText(R.string.txt_too_close_to_the_transition), quietWhileMixing = true)
                 return
             }
         } else if (outgoing.currentPosition > firstMoveMs - MinArmLeadMs) {
-            report("Too close to the transition point to mix this one", quietWhileMixing = true)
+            report(appText(R.string.txt_too_close_to_the_transition), quietWhileMixing = true)
             return
         }
-        report("Getting the next song ready for ${plan.displayLabel}…", quietWhileMixing = true)
+        report(appText(R.string.txt_getting_the_next_song_ready, plan.displayLabel), quietWhileMixing = true)
 
         val outProcessor = host.processorFor(outgoing)
         if (outProcessor == null || !outProcessor.canRender) {
-            report("This song's audio (${outProcessor?.format ?: "no renderer"}) can't be mixed: played through", quietWhileMixing = true)
+            report(appText(R.string.txt_this_song_s_audio_can, outProcessor?.format ?: "no renderer"), quietWhileMixing = true)
             return
         }
 
@@ -533,7 +535,7 @@ class CrossmixDirector(
         val parameters = PlaybackParameters((base.speed * effectivePlan.inSpeed).coerceIn(0.25f, 4f), base.pitch)
         val incoming = runCatching { host.createIncoming(nextIndex, effectivePlan.inStartMs, parameters) }.getOrNull()
         if (incoming == null) {
-            report("Couldn't open a player for the next song: played through", quietWhileMixing = true)
+            report(appText(R.string.txt_couldn_t_open_a_player), quietWhileMixing = true)
             return
         }
         armed = incoming
@@ -556,9 +558,9 @@ class CrossmixDirector(
                 if (stillCurrent(outgoing, item)) {
                     report(
                         when {
-                            failed -> "The next song failed to load: played through"
-                            incoming.playbackState == Player.STATE_READY -> "The next song's audio didn't start in time: played through"
-                            else -> "The next song didn't load in time: played through"
+                            failed -> appText(R.string.txt_the_next_song_failed_to)
+                            incoming.playbackState == Player.STATE_READY -> appText(R.string.txt_the_next_song_s_audio)
+                            else -> appText(R.string.txt_the_next_song_didn_t)
                         },
                         quietWhileMixing = true,
                     )
@@ -570,7 +572,7 @@ class CrossmixDirector(
         incoming.removeListener(errorListener)
         // both sides must be able to render the transition, or neither is touched
         if (inProcessor.unsupported) {
-            report("The next song's audio (${inProcessor.format}) can't be mixed: played through", quietWhileMixing = true)
+            report(appText(R.string.txt_the_next_song_s_audio_2, inProcessor.format), quietWhileMixing = true)
             return giveUp(incoming)
         }
         android.util.Log.i(Tag, "next song ready: ${inProcessor.format}, this song ${outProcessor.format}")
@@ -580,11 +582,11 @@ class CrossmixDirector(
             giveUp(incoming)
             // planned again once, without a stretch; a phone that still won't play it as asked just plays this one through
             if (trackSpeedRefused) {
-                report("The next song didn't start at the speed it needs: played through", quietWhileMixing = true)
+                report(appText(R.string.txt_the_next_song_didn_t_2), quietWhileMixing = true)
                 return
             }
             trackSpeedRefused = true
-            report("This phone kept the next song at ${"%.3f".format(gotSpeed)}x instead of ${"%.3f".format(parameters.speed)}x: mixing without tempo changes from now on")
+            report(appText(R.string.txt_this_phone_kept_the_next, "%.3f".format(gotSpeed), "%.3f".format(parameters.speed)))
             planningKey = null
             schedule()
             return
@@ -639,7 +641,7 @@ class CrossmixDirector(
         host.promote(incoming, outgoing)
         incoming.play()
         host.onMixingChanged(true)
-        report("Mixing · ${effectivePlan.displayLabel}")
+        report(appText(R.string.txt_mixing, effectivePlan.displayLabel))
         session.lastSetSpeed = incoming.playbackParameters.speed
 
         session.jobs += scope.launch { lockBeat(session) }
@@ -814,7 +816,7 @@ class CrossmixDirector(
             host.onMixingProgress(null)
             host.onMixingChanged(false)
             letIncomingThrough(session)
-            report("Mixed with ${plan.displayLabel}")
+            report(appText(R.string.txt_mixed_with, plan.displayLabel))
             finishSession(session)
             // Even while relaxTempo eases speed/delay back, allow planning the next track now
             if (running === session) schedule()
@@ -842,7 +844,7 @@ class CrossmixDirector(
 
     private fun abortRunning(reason: String) {
         val session = running ?: return
-        report("Mix stopped early ($reason)")
+        report(appText(R.string.txt_mix_stopped_early, reason))
         running = null
         cancelPending(clearCurrentProcessor = false)
         session.jobs.forEach { it.cancel() }

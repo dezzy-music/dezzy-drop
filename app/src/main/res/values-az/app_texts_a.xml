@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="txt_a_deezer">Deezer %1$s</string>
+    <string name="txt_a_other_sources">digər mənbələr</string>
+    <string name="txt_a_youtube_track">YouTube treki %1$s</string>
+</resources>

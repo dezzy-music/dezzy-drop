@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="origin_card_queue_empty">Nichts in der Warteschlange</string>
+    <string name="origin_card_queue_empty_hint">Spiel etwas in Dezzy ab</string>
+    <string name="origin_card_liked_empty_hint">Songs, die dir in Dezzy gefallen, erscheinen hier</string>
+    <string name="origin_card_local_empty_hint">Songs, die du in Dezzy herunterlädst, erscheinen hier</string>
+</resources>

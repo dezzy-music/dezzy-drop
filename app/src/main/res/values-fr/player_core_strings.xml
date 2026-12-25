@@ -123,7 +123,7 @@
     <string name="pc_resync_open_playlist">Ouvrez la playlist et resynchronisez-la depuis son menu.</string>
     <string name="pc_resync_busy">Une importation est encore en cours. Réessayez une fois terminée.</string>
     <string name="pc_resync_nothing">Aucune de vos playlists ne provient d\'un service musical ; il n\'y a rien à resynchroniser.</string>
-    <string name="pc_resync_link_hint">Cette playlist a été importée avant que Mochy n\'enregistre sa provenance. Son lien permet à Resynchroniser de la retrouver.</string>
+    <string name="pc_resync_link_hint">Cette playlist a été importée avant que Dezzy n\'enregistre sa provenance. Son lien permet à Resynchroniser de la retrouver.</string>
     <string name="pc_search_playlist_songs">Rechercher un titre dans la playlist</string>
     <string name="pc_search_songs_here">Rechercher un titre ici</string>
     <string name="pc_lock_order">Verrouiller l\'ordre</string>
@@ -185,7 +185,7 @@
     <string name="pc_stat_speed">Vitesse</string>
     <string name="pc_stat_pitch">Hauteur</string>
     <string name="pc_stat_semitones">%1$s demi-tons</string>
-    <string name="pc_stat_rs_mochy">Mochy hi-fi, sinc fenêtré (Kaiser)</string>
+    <string name="pc_stat_rs_mochy">Dezzy hi-fi, sinc fenêtré (Kaiser)</string>
     <string name="pc_stat_passband">Bande passante</string>
     <string name="pc_stat_flat_to">plate jusqu\'à %1$s</string>
     <string name="pc_stat_stopband">bande atténuée −%1$d dB, flottant 32 bits</string>
@@ -265,4 +265,14 @@
         <item quantity="one">%1$d importation plus ancienne nécessite son lien ; resynchronisez-la depuis son propre menu.</item>
         <item quantity="other">%1$d importations plus anciennes nécessitent leur lien ; resynchronisez-les depuis leur propre menu.</item>
     </plurals>
+    <string name="pc_provider_search_title">Rechercher sur le fournisseur</string>
+    <string name="pc_provider_search_hint">Trouvez le titre exact sur un fournisseur et forcez la lecture depuis le début.</string>
+    <string name="pc_provider_search_placeholder">Rechercher un titre ou un artiste…</string>
+    <string name="pc_provider_search_direct">Forcer « %1$s » sur %2$s</string>
+    <string name="pc_provider_search_direct_sub">Envoyer cette requête exacte au fournisseur et lire depuis 0:00</string>
+    <string name="pc_provider_search_empty">Aucun résultat. Modifiez le titre ou essayez un autre fournisseur.</string>
+    <string name="pc_provider_search_no_providers">Activez une source dans Modules pour rechercher ici.</string>
+    <string name="pc_lyrics_reading_source">Prononciation</string>
+    <string name="pc_lyrics_reading_in_hangul">%1$s, en hangul</string>
+    <string name="pc_lyrics_reading_note">La prononciation est générée automatiquement ; certains mots peuvent différer du chant réel.</string>
 </resources>

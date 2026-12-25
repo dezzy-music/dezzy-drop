@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Time machine: one device for every era, from the clay tablet to today -->
+    <string name="epocas_date_bc1400">1400 a. C.</string>
+    <string name="epocas_date_century2">Siglo II</string>
+    <string name="epocas_date_today">Hoy</string>
+    <string name="epocas_dev_0">Tablilla de barro</string>
+    <string name="epocas_dev_1">Columna de mármol</string>
+    <string name="epocas_dev_2">Fonautógrafo</string>
+    <string name="epocas_dev_3">Fonógrafo</string>
+    <string name="epocas_dev_4">Gramófono</string>
+    <string name="epocas_dev_5">Radio de capilla</string>
+    <string name="epocas_dev_6">Rocola</string>
+    <string name="epocas_dev_7">Tocadiscos de maleta</string>
+    <string name="epocas_dev_8">Grabadora de carretes</string>
+    <string name="epocas_dev_9">Casete</string>
+    <string name="epocas_dev_10">Reproductor de CD</string>
+    <string name="epocas_dev_11">Reproductor MP3</string>
+    <string name="epocas_dev_12">Celular y la nube</string>
+    <string name="epocas_dev_13">Audífonos y celular</string>
+    <string name="epocas_title_0">La canción más antigua</string>
+    <string name="epocas_title_1">La primera completa</string>
+    <string name="epocas_title_2">La primera voz grabada</string>
+    <string name="epocas_title_3">El primer eco</string>
+    <string name="epocas_title_4">Ya cabe en un disco</string>
+    <string name="epocas_title_5">La sala se reúne</string>
+    <string name="epocas_title_6">Una moneda, una canción</string>
+    <string name="epocas_title_7">La fiesta se lleva</string>
+    <string name="epocas_title_8">Se graba en cinta</string>
+    <string name="epocas_title_9">Éxitos de 1980</string>
+    <string name="epocas_title_10">Brilla y no se raya</string>
+    <string name="epocas_title_11">Mil en el bolsillo</string>
+    <string name="epocas_title_12">Bajan de la nube</string>
+    <string name="epocas_title_13">Lo que suena hoy</string>
+    <string name="epocas_line_0">El himno hurrita de Ugarit, escrito en barro. La escuchas en versiones reconstruidas.</string>
+    <string name="epocas_line_1">El epitafio de Seikilos: letra y melodía en una columna de mármol.</string>
+    <string name="epocas_line_2">«Au clair de la lune», dibujada por el sonido sobre papel con humo.</string>
+    <string name="epocas_line_3">El cilindro de Edison no solo graba: también lo repite.</string>
+    <string name="epocas_line_4">Valses, ópera y ragtime a 78 vueltas.</string>
+    <string name="epocas_line_5">Swing, tango y boleros por la radio.</string>
+    <string name="epocas_line_6">Rock and roll, doo-wop y mambo.</string>
+    <string name="epocas_line_7">Discos de 45 en una maleta: soul, surf y yeyé.</string>
+    <string name="epocas_line_8">Disco, funk y rock progresivo.</string>
+    <string name="epocas_line_9">La música se vuelve portátil: casetes, walkman y pop de sintetizador.</string>
+    <string name="epocas_line_10">Grunge, eurodance y pop en CD.</string>
+    <string name="epocas_line_11">Reguetón, pop punk y R&amp;B.</string>
+    <string name="epocas_line_12">EDM, trap e indie sin guardar nada.</string>
+    <string name="epocas_line_13">Tus canciones de este año y lo que acaba de salir.</string>
+    <string name="epocas_open">Épocas</string>
+    <string name="epocas_open_cd">Recorre las épocas de la música, de la canción más antigua a hoy</string>
+    <string name="epocas_listen_then">Escuchar algo de entonces</string>
+    <string name="epocas_pager_cd">%1$s, época %2$d de %3$d. Desliza hacia un lado para cambiar de época.</string>
+</resources>

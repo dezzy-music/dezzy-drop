@@ -3,6 +3,7 @@ package com.mochyy.mochymusic.audiobook
 import androidx.core.net.toUri
 import androidx.media3.common.MediaItem
 import androidx.media3.common.MediaMetadata
+import com.mochyy.mochymusic.modules.web.sectionRegistry
 import com.mochyy.mochymusic.playback.PlayerConnection
 import com.mochyy.mochymusic.podcast.podcastLink
 import com.mochyy.mochymusic.radio.radioOffline
@@ -41,6 +42,7 @@ object AudiobookPlaybackHelper {
         val context = playerConnection.context
         val selection = withContext(Dispatchers.IO) {
             val offline = radioOffline(context)
+            val allowsPlayback = audiobookModuleId(book.id)?.let { sectionRegistry(context).permitsSectionMedia(it, saving = false) } ?: true
             val available = book.chapters.mapNotNull { chapter ->
                 val local = AudiobookDownloads.localFile(context, book, chapter)
                 val legacy = AudiobookDownloads.legacyCacheId(book, chapter)
@@ -48,7 +50,7 @@ object AudiobookPlaybackHelper {
                 val remote = podcastLink(chapter.audioUrl)
                 val content = chapter.audioUrl.toUri().takeIf { it.scheme == "content" }
                 val uri = local?.toUri() ?: content ?: remote?.toUri()
-                if (uri == null || offline && local == null && content == null && legacy == null) {
+                if (uri == null || (offline || !allowsPlayback) && local == null && content == null && legacy == null) {
                     return@mapNotNull null
                 }
                 val metadata = MediaMetadata.Builder().setTitle(chapter.title)

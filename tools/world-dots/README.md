@@ -18,3 +18,9 @@ Generates `app/src/main/res/raw/world_dots.bin` for the Music Map globe and flat
 ```bash
 python tools/world-dots/generate_world_dots.py
 ```
+
+## Country shapes for the Music Map (`generate_map_shapes.py`)
+
+Writes `app/src/main/res/raw/music_map_shapes.bin`: the country each globe dot belongs to and a dotted outline per country.
+It reads two files that are not in this repo: `world_lines.json` (country rings, believed to be Natural Earth, origin not confirmed)
+and the Organic Maps `data/borders/*.poly` files, used only to tell which country a ring is.

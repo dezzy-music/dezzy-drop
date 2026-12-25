@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="module_section_podcasts">Podcasts</string>
+    <string name="module_section_books">Audiolivros</string>
+    <string name="module_section_movies">Filmes e TV</string>
+    <string name="module_movie_repo_error">Não foi possível abrir o repositório de filmes.</string>
+    <string name="module_movie_repo_added">Repositório adicionado em Filmes e TV.</string>
+</resources>

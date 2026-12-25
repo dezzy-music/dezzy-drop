@@ -4,6 +4,7 @@ package com.mochyy.mochymusic.video.player.error
 import android.content.Context
 import android.util.Log
 import com.mochyy.mochymusic.R
+import com.mochyy.mochymusic.video.innertube.VideoAccountSession
 import com.mochyy.mochymusic.video.network.appTrafficUsesVpn
 import com.mochyy.mochymusic.video.player.stream.PlaybackBlock
 import com.mochyy.mochymusic.video.player.stream.PlaybackBlockedException
@@ -40,7 +41,18 @@ object VideoErrorMapper {
         val isUserActionable: Boolean = false,
         /** A fresh YouTube session may get past it, so the panel offers the reset. */
         val offersSessionReset: Boolean = false,
+        /** Signing in (or refreshing an expired YouTube session) may unlock this video. */
+        val offersSignIn: Boolean = false,
     )
+
+    private val SignInEligibleRefusals =
+        setOf(
+            RefusalKind.AGE_RESTRICTED,
+            RefusalKind.PRIVATE,
+            RefusalKind.MEMBERS_ONLY,
+            RefusalKind.PAID,
+            RefusalKind.MUSIC_PREMIUM,
+        )
 
     /**
      * Converts any [Throwable] thrown during stream resolution or playback to a
@@ -55,9 +67,62 @@ object VideoErrorMapper {
         throwable: Throwable?,
         videoId: String? = null,
     ): VideoError {
-        Log.w(TAG, "Mapping error for video=$videoId: ${throwable?.javaClass?.simpleName}: ${throwable?.message}")
+        runCatching { Log.w(TAG, "Mapping error for video=$videoId: ${throwable?.javaClass?.simpleName}: ${throwable?.message}") }
+
+        val blockedCause = throwable?.let { causes(it).filterIsInstance<PlaybackBlockedException>().firstOrNull() }
+        val unavailCause = throwable?.let(::unavailableCause)
+        val attemptedWithAccount = blockedCause?.attemptedWithAccount == true || unavailCause?.attemptedWithAccount == true
+        val specificRefusalOrNull = throwable?.let(::specificRefusal) ?: unavailCause?.refusal
 
         return when {
+            blockedCause?.block == PlaybackBlock.SESSION_EXPIRED -> {
+                VideoError(
+                    message = context.getString(R.string.vid_error_session_expired),
+                    hint = context.getString(R.string.vid_error_session_expired_hint),
+                    isRetryable = true,
+                    isUserActionable = true,
+                    offersSignIn = true,
+                )
+            }
+
+            !attemptedWithAccount &&
+                !VideoAccountSession.hasAccount() &&
+                (blockedCause?.block == PlaybackBlock.LOGIN_REQUIRED || specificRefusalOrNull?.kind in SignInEligibleRefusals) -> {
+                VideoError(
+                    message = context.getString(R.string.vid_error_sign_in_required_video),
+                    hint = context.getString(R.string.vid_error_sign_in_required_video_hint),
+                    isRetryable = true,
+                    isUserActionable = true,
+                    offersSignIn = true,
+                )
+            }
+
+            attemptedWithAccount && (specificRefusalOrNull != null || blockedCause != null) -> {
+                val base =
+                    when {
+                        specificRefusalOrNull != null -> refusalError(context, specificRefusalOrNull)
+                        blockedCause?.block == PlaybackBlock.MEMBERS_OR_PAID ->
+                            VideoError(
+                                message = context.getString(R.string.vid_error_members_or_paid),
+                                hint = context.getString(R.string.vid_error_members_or_paid_hint),
+                                isRetryable = false,
+                                isUserActionable = false,
+                            )
+                        else ->
+                            VideoError(
+                                message = context.getString(R.string.vid_error_login_required),
+                                hint = context.getString(R.string.vid_error_login_required_hint),
+                                isRetryable = false,
+                                isUserActionable = false,
+                            )
+                    }
+                val note = context.getString(R.string.vid_error_account_rejected_note)
+                base.copy(
+                    hint = listOfNotNull(base.hint?.takeIf { it.isNotBlank() }, note).joinToString(" "),
+                    offersSignIn = false,
+                )
+            }
+
             throwable != null && specificRefusal(throwable) != null -> {
                 refusalError(context, specificRefusal(throwable)!!)
             }

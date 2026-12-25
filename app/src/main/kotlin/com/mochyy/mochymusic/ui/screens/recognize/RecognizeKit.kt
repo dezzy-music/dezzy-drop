@@ -81,7 +81,7 @@ internal fun RecognizePage(content: @Composable BoxScope.() -> Unit) {
     Box(
         Modifier
             .fillMaxSize()
-            .background(palette.page)
+            .background(com.mochyy.mochymusic.ui.screens.experiences.experiencePageColor())
             .statusBarsPadding(),
     ) { content() }
 }

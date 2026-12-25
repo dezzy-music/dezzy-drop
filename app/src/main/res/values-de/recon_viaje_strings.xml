@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="recon_about_song">Über den Song</string>
+    <string name="recon_attempt_body">Versuch %1$d von %2$d. Du musst nichts tun.</string>
+    <string name="recon_blocked">Diese App lässt sich nicht mithören</string>
+    <string name="recon_blocked_body">Oder es lief gerade nichts. Läuft es über den Lautsprecher, kann das Mikrofon es hören.</string>
+    <string name="recon_by_words">Nach Text suchen</string>
+    <string name="recon_go_on">In Dezzy weiterhören</string>
+    <string name="recon_go_on_from">Weiter ab %1$s</string>
+    <string name="recon_keep">Aufheben</string>
+    <string name="recon_listen_other">Anderen Song hören</string>
+    <string name="recon_listening_body">Ich suche schon. Ist es deutlich, dauert es nur Sekunden.</string>
+    <string name="recon_match_most">fast alles stimmt überein</string>
+    <string name="recon_match_part">ein Teil stimmt überein</string>
+    <string name="recon_no_lyrics">Zu diesem Song habe ich keinen Text gefunden</string>
+    <string name="recon_noisy_title">Es ist laut, ich filtere das heraus</string>
+    <string name="recon_none_title">Diesmal nicht erkannt</string>
+    <string name="recon_none_body">Ich habe %1$d Sekunden zugehört und es %2$d-mal versucht. Geh näher an den Lautsprecher, dreh lauter und meide Stimmen und Lärm.</string>
+    <string name="recon_offline_body">Keine Verbindung, und unter deinen Downloads ist es nicht.</string>
+    <string name="recon_party_discard">Verwerfen</string>
+    <string name="recon_party_empty">Noch lief nichts. Du kannst das Handy sperren, ich höre weiter zu.</string>
+    <string name="recon_party_finish">Beenden und Playlist speichern</string>
+    <string name="recon_party_go_on">Weiter zuhören</string>
+    <string name="recon_party_hours_short">%1$d Std.</string>
+    <string name="recon_party_intro">Ich notiere jeden Song mit Uhrzeit und hinterlasse dir am Ende die Playlist. Solange ich zuhöre, siehst du immer einen Hinweis. Das braucht das Mikrofon und etwas Akku.</string>
+    <string name="recon_party_list">Party %1$s</string>
+    <string name="recon_party_not_saved">Die Playlist ließ sich nicht speichern. Deine Songs sind noch da, versuch es mit Internet.</string>
+    <string name="recon_party_notice">Der Partymodus hört zu</string>
+    <string name="recon_party_over">Die Party ist vorbei</string>
+    <string name="recon_party_save">Playlist speichern</string>
+    <string name="recon_party_saving">Wird gespeichert…</string>
+    <string name="recon_party_since">Hört zu seit %1$s · schaltet sich um %2$s aus</string>
+    <string name="recon_party_start">Party starten</string>
+    <string name="recon_party_stop">Stoppen</string>
+    <string name="recon_party_title">Partymodus</string>
+    <string name="recon_party_turns_off">Schaltet sich selbst aus nach</string>
+    <string name="recon_party_until">schaltet sich um %1$s aus</string>
+    <string name="recon_phone_body">Ich erkenne es ohne Mikrofon. Manche Apps erlauben das nicht.</string>
+    <string name="recon_phone_title">Läuft in einer anderen App</string>
+    <string name="recon_source_around">Umgebung</string>
+    <string name="recon_source_party">Party</string>
+    <string name="recon_source_phone">Dieses Handy</string>
+    <string name="recon_to_dj">Zum DJ</string>
+    <string name="recon_use_mic">Mikrofon benutzen</string>
+    <string name="recon_waiting_found">%1$s · war einer deiner wartenden Klänge</string>
+    <string name="recon_waiting_title">Für später aufgehoben</string>
+    <string name="recon_words_again">Noch einmal sagen</string>
+    <string name="recon_words_body">Ein paar Worte aus dem Text reichen, auch wenn sie nicht genau stimmen.</string>
+    <string name="recon_words_example">sag mir die Worte, die du noch weißt</string>
+    <string name="recon_words_failed">Die Suche ging nicht. Prüfe dein Internet und versuch es noch einmal.</string>
+    <string name="recon_words_found">Ist es einer davon?</string>
+    <string name="recon_words_none">Dazu habe ich nichts gefunden</string>
+    <string name="recon_words_say">Sagen</string>
+    <string name="recon_words_title">Sag mir ein Stück</string>
+    <string name="recon_words_write">Schreiben</string>
+    <plurals name="recon_found_in">
+        <item quantity="one">In %d Sekunde gefunden</item>
+        <item quantity="other">In %d Sekunden gefunden</item>
+    </plurals>
+    <plurals name="recon_party_more_hours">
+        <item quantity="one">Noch %d Stunde zuhören</item>
+        <item quantity="other">Noch %d Stunden zuhören</item>
+    </plurals>
+    <plurals name="recon_party_saved">
+        <item quantity="one">%1$d Song in %2$s gespeichert</item>
+        <item quantity="other">%1$d Songs in %2$s gespeichert</item>
+    </plurals>
+    <plurals name="recon_party_songs">
+        <item quantity="one">%d Song</item>
+        <item quantity="other">%d Songs</item>
+    </plurals>
+    <plurals name="recon_waiting_count">
+        <item quantity="one">%d Klang wartet, ich suche ihn von selbst, sobald es Verbindung gibt.</item>
+        <item quantity="other">%d Klänge warten, ich suche sie von selbst, sobald es Verbindung gibt.</item>
+    </plurals>
+</resources>

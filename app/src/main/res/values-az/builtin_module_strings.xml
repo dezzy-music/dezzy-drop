@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="builtin_module_apple_description">Apple Music abunəliyinizi Dezzy-də AAC 256 formatında, bütün Audio Lab effektləri ilə oxudur</string>
+    <string name="builtin_module_monochrome_description">Monochrome-da olan hər mahnı üçün itkisiz FLAC, hesab lazım deyil, bütün Audio Lab effektləri ilə</string>
+    <string name="builtin_module_jiosaavn_description">JioSaavn kataloqu 320 kbps-ə qədər AAC formatında, hesab lazım deyil. Hind musiqisində ən güclüdür</string>
+    <string name="builtin_module_stream">Yayım</string>
+    <string name="builtin_module_apple_aac_description">Apple Music-in standart stereo yayımı</string>
+    <string name="builtin_module_apple_he_description">Dörddə bir data, zəif və ya limitli şəbəkələr üçün</string>
+    <string name="builtin_module_saavn_320_description">JioSaavn-ın ən yaxşısı, olmayan mahnılarda 160</string>
+    <string name="builtin_module_saavn_160_description">Yarı qədər data, yenə də təmiz</string>
+    <string name="builtin_module_saavn_96_description">Zəif və ya limitli şəbəkələr üçün</string>
+    <string name="builtin_module_region">Region</string>
+    <string name="builtin_module_account_region">Hesabınızınkı</string>
+    <string name="builtin_module_account_region_description">Apple hesabınızın ölkəsinin kataloqunda axtarır</string>
+    <string name="builtin_module_region_description">%1$s kataloqunda axtarır. Hesabınızın ölkəsində lisenziyası olmayan mahnılar yenə rədd edilə bilər</string>
+    <string name="builtin_module_spotify_description">Pleylistlər, saxlanmış albomlar, dinləmə tarixçəsi, link kopyalama və Canvas üçün Spotify hesabınızı qoşur</string>
+</resources>

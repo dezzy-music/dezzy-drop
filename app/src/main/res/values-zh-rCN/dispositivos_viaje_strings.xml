@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dispositivos_btn_searching">正在搜索设备</string>
+    <string name="dispositivos_btn_lost">连接已断开，点击重试</string>
+    <string name="dispositivos_retry">点击重试</string>
+    <string name="dispositivos_switch_note">歌曲将从同一秒继续播放。</string>
+    <string name="dispositivos_failed">无法连接到 %1$s，已切回 %2$s。</string>
+    <string name="dispositivos_notice_text">你的手机就是遥控器</string>
+</resources>

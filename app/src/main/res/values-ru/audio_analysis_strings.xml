@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="aa_dbfs">%1$s дБFS</string>
+    <string name="aa_dbtp">%1$s дБTP</string>
+    <string name="aa_lufs">%1$s LUFS</string>
+    <string name="aa_lufs_unit">LUFS</string>
+    <string name="aa_lu">%1$s LU</string>
+    <string name="aa_bpm">%1$s BPM</string>
+    <string name="aa_percent">%1$s%%</string>
+    <string name="aa_expected_lossy">%1$s · %2$s</string>
+    <string name="aa_probe">%1$s · %2$s · %3$s</string>
+    <string name="aa_dr">DR%1$d</string>
+    <string name="aa_rms">RMS</string>
+    <plurals name="aa_clipped_runs">
+        <item quantity="one">%1$s участок клиппинга</item>
+        <item quantity="few">%1$s участка клиппинга</item>
+        <item quantity="many">%1$s участков клиппинга</item>
+        <item quantity="other">%1$s участка клиппинга</item>
+    </plurals>
+    <plurals name="aa_decoder_overs">
+        <item quantity="one">%1$s сэмпл выше полной шкалы</item>
+        <item quantity="few">%1$s сэмпла выше полной шкалы</item>
+        <item quantity="many">%1$s сэмплов выше полной шкалы</item>
+        <item quantity="other">%1$s сэмпла выше полной шкалы</item>
+    </plurals>
+    <string name="aa_score_part">%1$d/%2$d</string>
+    <plurals name="aa_gaps_count">
+        <item quantity="one">%1$d пауза, %2$s с</item>
+        <item quantity="few">%1$d паузы, %2$s с</item>
+        <item quantity="many">%1$d пауз, %2$s с</item>
+        <item quantity="other">%1$d паузы, %2$s с</item>
+    </plurals>
+</resources>

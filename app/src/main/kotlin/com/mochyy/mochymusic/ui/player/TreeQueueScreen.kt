@@ -28,7 +28,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
+import com.mochyy.mochymusic.R
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
@@ -116,7 +118,7 @@ internal fun TreeQueueScreen(
                     modifier = Modifier.weight(1f),
                 )
                 TerminalActionChip(
-                    if (transport.shuffleModeEnabled) "[SHF:ON]" else "[SHF]",
+                    if (transport.smartShuffle) "[SHF:*]" else if (transport.shuffleModeEnabled) "[SHF:ON]" else "[SHF]",
                     if (transport.shuffleModeEnabled) accent else muted,
                     line,
                     outlineWidth,
@@ -139,7 +141,7 @@ internal fun TreeQueueScreen(
             if (!queue.title.isNullOrBlank()) {
                 Spacer(Modifier.height(4.dp))
                 Text(
-                    text = "ROOT: /${queue.title}",
+                    text = stringResource(R.string.tree_root, queue.title.orEmpty()),
                     color = muted,
                     fontFamily = mono,
                     fontSize = 12.sp,
@@ -168,7 +170,7 @@ internal fun TreeQueueScreen(
                     item(key = "branch_history") {
                         TreeBranchHeader(
                             connector = "├─ ",
-                            label = "HISTORY [${history.size}]",
+                            label = "${stringResource(R.string.tree_history)} [${history.size}]",
                             expanded = historyOpen,
                             color = muted,
                             fontFamily = mono,
@@ -207,7 +209,7 @@ internal fun TreeQueueScreen(
                     val hasUpNext = upNext.isNotEmpty()
                     TreeBranchHeader(
                         connector = if (hasUpNext) "├─ " else "└─ ",
-                        label = "NOW_PLAYING",
+                        label = stringResource(R.string.tree_now_playing),
                         expanded = true,
                         color = accent,
                         fontFamily = mono,
@@ -248,7 +250,7 @@ internal fun TreeQueueScreen(
                 item(key = "branch_upnext") {
                     TreeBranchHeader(
                         connector = "└─ ",
-                        label = "UP_NEXT [${upNext.size}]",
+                        label = "${stringResource(R.string.tree_up_next)} [${upNext.size}]",
                         expanded = upNextOpen,
                         color = ink,
                         fontFamily = mono,
@@ -259,7 +261,7 @@ internal fun TreeQueueScreen(
                     if (upNext.isEmpty()) {
                         item(key = "empty_upnext") {
                             Text(
-                                text = "   └─ (EMPTY)",
+                                text = "   └─ ${stringResource(R.string.tree_empty)}",
                                 color = muted,
                                 fontFamily = mono,
                                 fontSize = 13.sp,

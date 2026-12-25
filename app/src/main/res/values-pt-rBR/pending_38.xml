@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vault_password_button">Desbloquear com senha do cofre</string>
+    <string name="vault_password_locked">O cofre está bloqueado. Use a senha ou biometria cadastrada, se ativada.</string>
+    <string name="vault_password_create">Criar uma senha para o cofre</string>
+    <string name="vault_password_change">Alterar senha</string>
+    <string name="vault_password_help">Escolha um PIN ou senha só para o cofre. Use pelo menos 4 caracteres.</string>
+    <string name="vault_password_current">Senha atual</string>
+    <string name="vault_password_label">PIN ou senha do cofre</string>
+    <string name="vault_password_repeat">Repetir senha</string>
+    <string name="vault_password_invalid">Use pelo menos 4 caracteres e digite a mesma senha duas vezes.</string>
+    <string name="vault_password_wrong">A senha do cofre está incorreta.</string>
+    <string name="vault_password_save_error">Não foi possível salvar a alteração do cofre. Tente de novo.</string>
+    <string name="vault_password_forgot">Esqueceu a senha?</string>
+    <string name="vault_reset_title">Apagar cofre</string>
+    <string name="vault_reset_body">Não é possível recuperar sua senha. Apagar o cofre exclui permanentemente todos os vídeos dele. Depois você pode definir uma nova senha.</string>
+    <string name="vault_biometric">Desbloquear com biometria</string>
+    <string name="vault_biometric_enable">Permitir biometria forte</string>
+    <string name="open_map_unavailable">Mapa indisponível</string>
+</resources>

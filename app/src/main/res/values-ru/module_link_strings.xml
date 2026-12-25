@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="modules_link_json_no_purpose">Эта ссылка ведёт на JSON-файл, но в нём не указано назначение. Модулю нужны ресурсы (например, тексты песен, поиск или поток), оформление или аудиоэффекты.</string>
+    <string name="modules_link_json_list">Эта ссылка содержит список ссылок. Открой её отдельно, чтобы добавить все сразу.</string>
+</resources>

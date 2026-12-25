@@ -4,6 +4,8 @@ package com.mochyy.mochymusic.modules.code
 
 import com.mochyy.mochymusic.module.AccountState
 import com.mochyy.mochymusic.module.DiagnosticStep
+import com.mochyy.mochymusic.module.HttpRequest
+import com.mochyy.mochymusic.module.HttpResponse
 import com.mochyy.mochymusic.module.LookModule
 import com.mochyy.mochymusic.module.LyricsModule
 import com.mochyy.mochymusic.module.MetadataModule
@@ -23,6 +25,10 @@ import com.mochyy.mochymusic.module.TrackMetadata
 import com.mochyy.mochymusic.module.TrackQuery
 import com.mochyy.mochymusic.module.bridge.BridgedModule
 import com.mochyy.mochymusic.modules.AudioModule
+import com.mochyy.mochymusic.modules.LosslessOutput
+import com.mochyy.mochymusic.modules.ModuleAccess
+import com.mochyy.mochymusic.modules.ModulePermissions
+import com.mochyy.mochymusic.modules.PermissionedModule
 import com.mochyy.mochymusic.modules.ModuleAudio
 import com.mochyy.mochymusic.modules.skin.ModuleSkin
 import com.mochyy.mochymusic.modules.skin.SkinGlass
@@ -42,7 +48,10 @@ internal class CodeSkinModule private constructor(
     private val manifest: WebModuleManifest,
     files: File?,
     nativeDir: File?,
-) : SourceModule, LyricsModule, LookModule, MetadataModule, ModuleArt, ModuleFields, ModuleIdentity, SkinSource, FieldRanges, AudioModule, AutoCloseable {
+    output: () -> LosslessOutput,
+) : SourceModule, LyricsModule, LookModule, MetadataModule, ModuleArt, ModuleFields, ModuleIdentity, SkinSource, FieldRanges, AudioModule, AutoCloseable, PermissionedModule {
+
+    override val access = ModuleAccess(ModulePermissions.from(manifest), output)
 
     override val info: ModuleInfo get() = inner.info
 
@@ -97,24 +106,29 @@ internal class CodeSkinModule private constructor(
 
     override val glass: SkinGlass? get() = settings.glass(skin?.glass)
 
-    override fun attach(host: ModuleHost) = inner.attach(host)
+    override fun attach(host: ModuleHost) = inner.attach(object : ModuleHost by host {
+        override fun http(request: HttpRequest): HttpResponse =
+            if (access.waitingForOutput) HttpResponse(0, ByteArray(0)) else host.http(request)
+    })
 
     override fun accountState(): AccountState = inner.accountState()
 
     override fun onSignInHeader(name: String, value: String, url: String): Boolean = inner.onSignInHeader(name, value, url)
 
-    override suspend fun verifyAccount(): AccountState = inner.verifyAccount()
+    override suspend fun verifyAccount(): AccountState =
+        if (access.waitingForOutput) AccountState.Expired(ModuleAccess.OutputBlocked) else inner.verifyAccount()
 
     override fun signOut() = inner.signOut()
 
-    override suspend fun resolve(track: TrackQuery, picks: Map<String, String>): ResolveResult = inner.resolve(track, picks)
+    override suspend fun resolve(track: TrackQuery, picks: Map<String, String>): ResolveResult =
+        if (access.waitingForOutput) access.blockedResult() else inner.resolve(track, picks)
 
     override suspend fun diagnose(track: TrackQuery, picks: Map<String, String>, report: (DiagnosticStep) -> Unit): ResolveResult =
-        inner.diagnose(track, picks, report)
+        if (access.waitingForOutput) access.blockedResult() else inner.diagnose(track, picks, report)
 
-    override suspend fun lyrics(track: TrackQuery): String? = inner.lyrics(track)
+    override suspend fun lyrics(track: TrackQuery): String? = if (access.waitingForOutput) null else inner.lyrics(track)
 
-    override suspend fun metadata(track: TrackQuery): TrackMetadata? = inner.metadata(track)
+    override suspend fun metadata(track: TrackQuery): TrackMetadata? = if (access.waitingForOutput) null else inner.metadata(track)
 
     override fun close() {
         SurfaceSession.release(inner.surface)
@@ -123,11 +137,13 @@ internal class CodeSkinModule private constructor(
 
     companion object {
         /** returns [inner] untouched when the manifest has no skin, look or art of its own (so older code zips like js modules stay as-is) */
-        fun wrap(inner: BridgedModule, manifest: WebModuleManifest?, files: File?, nativeDir: File? = null): MochyModule {
+        fun wrap(inner: BridgedModule, manifest: WebModuleManifest?, files: File?, nativeDir: File?, audioOutput: () -> LosslessOutput): MochyModule {
             if (manifest == null) return inner
             val hasExtras = manifest.changesLook || manifest.icon != null || manifest.banner != null || manifest.settings.isNotEmpty() || manifest.bringsAudio ||
                 manifest.categoryName != null || manifest.flairNames.isNotEmpty()
-            return if (hasExtras) CodeSkinModule(inner, manifest, files, nativeDir) else inner
+            return if (hasExtras || ModulePermissions.from(manifest) != ModulePermissions()) {
+                CodeSkinModule(inner, manifest, files, nativeDir, audioOutput)
+            } else inner
         }
     }
 }

@@ -61,6 +61,7 @@ import com.mochyy.mochymusic.ui.theme.RoundedCornerShape
 import com.mochyy.mochymusic.ui.theme.squarable
 import com.mochyy.mochymusic.ui.utils.resize
 import com.mochyy.mochymusic.utils.ArtistPageCache
+import androidx.compose.ui.res.stringResource
 
 private val CellShape by squarable { RoundedCornerShape(18.dp) }
 internal val SubpageGridGap = 14.dp
@@ -104,9 +105,9 @@ internal fun ArtistSubpageHeader(
                 )
                 if (isGrid != null) {
                     Spacer(Modifier.width(10.dp))
-                    LayoutToggle(icon = R.drawable.grid_view, selected = isGrid, description = "Grid") { onGridChange(true) }
+                    LayoutToggle(icon = R.drawable.grid_view, selected = isGrid, description = stringResource(R.string.vid_content_settings_layout_grid)) { onGridChange(true) }
                     Spacer(Modifier.width(6.dp))
-                    LayoutToggle(icon = R.drawable.list, selected = !isGrid, description = "List") { onGridChange(false) }
+                    LayoutToggle(icon = R.drawable.list, selected = !isGrid, description = stringResource(R.string.vid_content_settings_layout_list)) { onGridChange(false) }
                 }
             }
             if (!subtitle.isNullOrBlank()) {

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="stats_viaje_tab_days">दिन</string>
+    <string name="stats_viaje_tab_hours">घंटे</string>
+    <string name="stats_viaje_best_day">आपका सबसे अच्छा दिन</string>
+    <string name="stats_viaje_best_month">आपका सबसे अच्छा महीना</string>
+    <string name="stats_viaje_streak">सबसे लंबा सिलसिला</string>
+    <string name="stats_viaje_vs">%1$s से ज़्यादा</string>
+    <string name="stats_viaje_vs_so_far">अब तक के %1$s से ज़्यादा</string>
+    <string name="stats_viaje_night">इसका रात में</string>
+    <string name="stats_viaje_other_hour">आपका दूसरा घंटा</string>
+    <string name="stats_viaje_rare">लगभग कभी नहीं</string>
+    <string name="stats_viaje_marbles">आपका संगीत, कण-कण करके</string>
+    <string name="stats_viaje_open_artist">%1$s खोलें</string>
+    <plurals name="stats_viaje_days">
+        <item quantity="one">%1$s दिन</item>
+        <item quantity="other">%1$s दिन</item>
+    </plurals>
+</resources>

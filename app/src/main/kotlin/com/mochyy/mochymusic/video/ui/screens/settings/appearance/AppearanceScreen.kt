@@ -5,7 +5,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ViewList
 import androidx.compose.material.icons.outlined.Animation
 import androidx.compose.material.icons.outlined.AppShortcut
-import androidx.compose.material.icons.outlined.Autorenew
 import androidx.compose.material.icons.outlined.EdgesensorHigh
 import androidx.compose.material.icons.outlined.FiberNew
 import androidx.compose.material.icons.outlined.Gradient
@@ -125,12 +124,6 @@ internal fun AppearanceScreen(
                 viewModel.marqueeEnabled,
                 viewModel::setMarqueeEnabled,
                 icon = Icons.Outlined.TextRotationNone,
-            )
-            switch(
-                AppearanceIndex.classicLoadingIndicator,
-                viewModel.classicLoadingIndicator,
-                viewModel::setClassicLoadingIndicator,
-                icon = Icons.Outlined.Autorenew,
             )
             switch(AppearanceIndex.haptics, haptics, viewModel::setHaptics, icon = Icons.Outlined.Vibration)
             switch(

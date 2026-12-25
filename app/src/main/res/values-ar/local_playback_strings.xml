@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="local_already_on_phone">هذه الأغنية موجودة بالفعل على هاتفك</string>
+    <string name="local_error_file_gone">ملف هذه الأغنية لم يعد على هاتفك. ربما نُقل أو حُذف.</string>
+    <string name="local_error_access_lost">لم يعد Dezzy قادراً على فتح هذا الملف. أضف مجلده مرة أخرى من المكتبة لاستعادته.</string>
+    <string name="local_error_permission">يحتاج Dezzy إلى إذن قراءة موسيقاك لتشغيل هذه الأغنية</string>
+    <string name="local_error_format">لا يستطيع Dezzy تشغيل هذا النوع من الملفات بعد</string>
+    <string name="local_error_damaged">يبدو هذا الملف تالفاً، لذلك لا يمكن تشغيله</string>
+    <string name="local_import_folder_cap">يحتوي ذلك المجلد على أكثر من %1$d أغنية، لذلك دخلت أول %1$d فقط. أضف مجلداته واحداً تلو الآخر للباقي.</string>
+    <string name="local_import_pick_folder_hint">لعدد كبير من الأغاني، أضف المجلد بدلاً من ذلك. يحتفظ Android بالوصول إلى نحو 500 ملف فردي فقط، ثم تتوقف الأقدم عن التشغيل.</string>
+    <plurals name="local_import_skipped_formats">
+        <item quantity="zero">لم يُتخطَّ أي ملف لا يستطيع Dezzy تشغيله بعد (WMA، AIFF، APE، WavPack أو DSD)</item>
+        <item quantity="one">تم تخطي ملف واحد لا يستطيع Dezzy تشغيله بعد (WMA، AIFF، APE، WavPack أو DSD)</item>
+        <item quantity="two">تم تخطي ملفين لا يستطيع Dezzy تشغيلهما بعد (WMA، AIFF، APE، WavPack أو DSD)</item>
+        <item quantity="few">تم تخطي %1$d ملفات لا يستطيع Dezzy تشغيلها بعد (WMA، AIFF، APE، WavPack أو DSD)</item>
+        <item quantity="many">تم تخطي %1$d ملفًا لا يستطيع Dezzy تشغيله بعد (WMA، AIFF، APE، WavPack أو DSD)</item>
+        <item quantity="other">تم تخطي %1$d ملف لا يستطيع Dezzy تشغيله بعد (WMA، AIFF، APE، WavPack أو DSD)</item>
+    </plurals>
+    <plurals name="local_missing_files">
+        <item quantity="zero">لم يختفِ ملف أي أغنية من هاتفك</item>
+        <item quantity="one">اختفى ملف أغنية واحدة من هاتفك</item>
+        <item quantity="two">اختفى ملفا أغنيتين من هاتفك</item>
+        <item quantity="few">اختفت ملفات %1$d أغانٍ من هاتفك</item>
+        <item quantity="many">اختفت ملفات %1$d أغنيةً من هاتفك</item>
+        <item quantity="other">اختفى ملف %1$d أغنية من هاتفك</item>
+    </plurals>
+</resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="locutor_aire">%1$s on air</string>
+    <string name="locutor_ahora_viene">Up next</string>
+    <string name="locutor_siguiente">Next song</string>
+</resources>

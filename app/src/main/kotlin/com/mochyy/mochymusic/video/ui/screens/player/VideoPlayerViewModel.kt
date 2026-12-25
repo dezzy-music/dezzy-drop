@@ -60,6 +60,8 @@ private const val QUEUE_SAVE_DEBOUNCE_MS = 1_000L
  */
 @OptIn(FlowPreview::class)
 @HiltViewModel
+// @Stable: without it the compiler walks this whole object graph again for every lambda (hours in a full build)
+@androidx.compose.runtime.Stable
 class VideoPlayerViewModel
     @Inject
     constructor(
@@ -185,7 +187,9 @@ class VideoPlayerViewModel
                 scope = viewModelScope,
             )
 
-        val expandPlayerRequest: SharedFlow<Unit> = requests.expandPlayerRequest
+        val expandPlayerRequest: StateFlow<Boolean> = requests.expandPlayerRequest
+
+        fun expandRequestHandled() = requests.expandRequestHandled()
         val fullscreenOpen: StateFlow<String?> = presence.fullscreenOpen
 
         fun consumeFullscreenOpen(videoId: String) = presence.consumeFullscreenOpen(videoId)

@@ -21,7 +21,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -72,6 +71,7 @@ import com.mochyy.mochymusic.constants.YtSyncPlaylistsKey
 import com.mochyy.mochymusic.constants.YtmSyncKey
 import com.mochyy.mochymusic.ui.component.DefaultDialog
 import com.mochyy.mochymusic.ui.component.LocalZoomOutOverlayState
+import com.mochyy.mochymusic.ui.component.SkeletonMark
 import com.mochyy.mochymusic.ui.component.SubSettingsScaffold
 import com.mochyy.mochymusic.ui.component.TopToaster
 import com.mochyy.mochymusic.ui.screens.settings.integrations.IntegrationPageSubtitle
@@ -634,11 +634,7 @@ private fun YouTubeLiveSyncCard(
     DiscordCard {
         if (running) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                CircularProgressIndicator(
-                    modifier = Modifier.size(18.dp),
-                    strokeWidth = 2.dp,
-                    color = Color.White,
-                )
+                SkeletonMark(modifier = Modifier.size(18.dp), color = Color.White)
                 Spacer(Modifier.width(12.dp))
                 Text(
                     text = label.ifBlank { stringResource(R.string.yt_sync_now_title) },
@@ -740,11 +736,7 @@ private fun PrimaryPillButton(
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             if (loading) {
-                CircularProgressIndicator(
-                    modifier = Modifier.size(16.dp),
-                    strokeWidth = 2.dp,
-                    color = Color.Black,
-                )
+                SkeletonMark(modifier = Modifier.size(16.dp), color = Color.Black)
                 Spacer(Modifier.width(10.dp))
             }
             Text(

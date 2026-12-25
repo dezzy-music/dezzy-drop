@@ -18,7 +18,7 @@
     <string name="storage_junk_title">Opciones para liberar espacio</string>
     <string name="storage_hint_full">Tu teléfono está casi lleno.</string>
     <string name="storage_hint_cache">Limpiar la caché libera %1$s y las canciones simplemente se volverán a transmitir al escucharlas.</string>
-    <string name="storage_hint_downloads">Las descargas ocupan la mayor parte del espacio.</string>
+    <string name="storage_hint_downloads">Las descargas ocupan la mayor parte del espacio. Gestionar descargas muestra las más grandes y las que casi no escuchas.</string>
     <string name="storage_cache_limit">Establecer límite de caché de música</string>
     <string name="storage_cache_none">Sin caché</string>
     <string name="storage_cache_unlimited">Ilimitado</string>
@@ -36,7 +36,7 @@
     <string name="storage_clear_local_covers">Limpiar portadas de canciones locales</string>
     <string name="storage_local_covers_detail">%1$s de imágenes guardadas de tus archivos de música</string>
     <string name="storage_clear_local_covers_title">¿Limpiar portadas de canciones locales?</string>
-    <string name="storage_clear_local_covers_message">Las imágenes guardadas de tus archivos locales se eliminarán sin afectar los archivos originales.</string>
+    <string name="storage_clear_local_covers_message">Se eliminan las imágenes que Dezzy guardó de tus archivos de música. Tus canciones y los archivos originales no se tocan. Cada canción recupera su imagen al reproducirla, y Biblioteca → Local → Volver a escanear las recupera todas.</string>
     <string name="storage_clear_local_covers_action">Limpiar portadas</string>
     <string name="storage_manage_downloads">Gestionar descargas</string>
 
@@ -74,7 +74,7 @@
     <string name="storage_export_layout_playlists">Música y listas de reproducción</string>
     <string name="storage_export_layout_playlists_detail">Una carpeta por cada lista y canciones preferidas, el resto va a Música</string>
     <string name="storage_export_layout_albums">Álbumes</string>
-    <string name="storage_export_layout_albums_detail">Una carpeta por cada álbum</string>
+    <string name="storage_export_layout_albums_detail">Una carpeta por cada álbum; las canciones sin álbum van a Music</string>
     <string name="storage_export_covers">Imágenes de portada</string>
     <string name="storage_export_lyrics">Letras</string>
     <string name="storage_export_pick">Elegir una carpeta</string>
@@ -104,4 +104,9 @@
     <string name="storage_import_title">¿Reemplazar tu biblioteca?</string>
     <string name="storage_import_message">Todo en Dezzy se reemplazará con los datos de la exportación (biblioteca, historial, descargas y ajustes). Dezzy se reiniciará al finalizar.</string>
     <string name="storage_import_action">Elegir el .zip</string>
+    <string name="storage_export_destination">Dónde exportar</string>
+    <string name="storage_export_to_card">Exportar a %1$s</string>
+    <string name="storage_export_card_detail">Se guarda en Dezzy-preserve de tu tarjeta de memoria</string>
+    <string name="storage_export_pick_folder">Otra carpeta</string>
+    <string name="storage_export_pick_folder_detail">Elige cualquier carpeta de este teléfono o de una tarjeta de memoria</string>
 </resources>

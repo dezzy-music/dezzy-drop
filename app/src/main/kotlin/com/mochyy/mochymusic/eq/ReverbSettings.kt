@@ -2,6 +2,9 @@ package com.mochyy.mochymusic.eq
 
 import com.mochyy.mochymusic.eq.audio.ReverbParams
 import kotlinx.serialization.Serializable
+import com.mochyy.mochymusic.R
+import com.mochyy.mochymusic.i18n.appText
+import androidx.annotation.StringRes
 
 @Serializable
 data class ReverbSettings(
@@ -35,7 +38,7 @@ data class ReverbSettings(
 object ReverbPresets {
     class Preset(
         val id: String,
-        val name: String,
+        @StringRes private val nameRes: Int,
         val mix: Float,
         val roomSize: Float,
         val damping: Float,
@@ -43,18 +46,20 @@ object ReverbPresets {
         val width: Float,
         val preDelayMs: Float,
         val lowCutHz: Float,
-    )
+    ) {
+        val name: String get() = appText(nameRes)
+    }
 
-    val Default = Preset("room", "Room", 0.5f, 0.55f, 0.45f, 0.6f, 1f, 12f, 180f)
+    val Default = Preset("room", R.string.fx_reverb_room, 0.5f, 0.55f, 0.45f, 0.6f, 1f, 12f, 180f)
 
     val All = listOf(
         Default,
-        Preset("studio", "Studio", 0.4f, 0.3f, 0.65f, 0.45f, 0.8f, 5f, 250f),
-        Preset("bathroom", "Bathroom", 0.5f, 0.42f, 0.05f, 0.7f, 0.6f, 2f, 120f),
-        Preset("plate", "Plate", 0.45f, 0.65f, 0.1f, 0.55f, 1f, 0f, 300f),
-        Preset("hall", "Hall", 0.5f, 0.78f, 0.35f, 0.6f, 1f, 25f, 150f),
-        Preset("cathedral", "Cathedral", 0.55f, 0.95f, 0.2f, 0.7f, 1f, 40f, 120f),
-        Preset("stadium", "Stadium", 0.6f, 0.9f, 0.5f, 0.65f, 1f, 60f, 200f),
-        Preset("dream", "Dreamy", 0.7f, 0.93f, 0.6f, 0.85f, 1f, 30f, 300f),
+        Preset("studio", R.string.fx_reverb_studio, 0.4f, 0.3f, 0.65f, 0.45f, 0.8f, 5f, 250f),
+        Preset("bathroom", R.string.fx_reverb_bathroom, 0.5f, 0.42f, 0.05f, 0.7f, 0.6f, 2f, 120f),
+        Preset("plate", R.string.fx_reverb_plate, 0.45f, 0.65f, 0.1f, 0.55f, 1f, 0f, 300f),
+        Preset("hall", R.string.fx_reverb_hall, 0.5f, 0.78f, 0.35f, 0.6f, 1f, 25f, 150f),
+        Preset("cathedral", R.string.fx_reverb_cathedral, 0.55f, 0.95f, 0.2f, 0.7f, 1f, 40f, 120f),
+        Preset("stadium", R.string.fx_reverb_stadium, 0.6f, 0.9f, 0.5f, 0.65f, 1f, 60f, 200f),
+        Preset("dream", R.string.fx_reverb_dream, 0.7f, 0.93f, 0.6f, 0.85f, 1f, 30f, 300f),
     )
 }

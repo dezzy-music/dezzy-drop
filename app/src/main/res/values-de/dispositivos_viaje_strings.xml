@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dispositivos_btn_desc">Geräte</string>
+    <string name="dispositivos_btn_searching">Suche nach Geräten</string>
+    <string name="dispositivos_btn_connected">Läuft auf %1$s</string>
+    <string name="dispositivos_btn_lost">Verbindung verloren. Zum Wiederholen tippen</string>
+    <string name="dispositivos_retry">Zum Wiederholen tippen</string>
+    <string name="dispositivos_here">Läuft hier</string>
+    <string name="dispositivos_switching">Wechsel zu %1$s</string>
+    <string name="dispositivos_switch_note">Der Song läuft in derselben Sekunde weiter.</string>
+    <string name="dispositivos_failed">Verbindung mit %1$s fehlgeschlagen. Zurück auf %2$s.</string>
+    <string name="dispositivos_play_on">Auf %1$s abspielen</string>
+    <string name="dispositivos_notice_title">Läuft auf %1$s</string>
+    <string name="dispositivos_notice_text">Dein Handy ist die Fernbedienung</string>
+    <string name="dispositivos_notice_change">Wechseln</string>
+</resources>

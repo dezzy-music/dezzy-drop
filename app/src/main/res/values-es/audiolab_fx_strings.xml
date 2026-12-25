@@ -14,7 +14,7 @@
     <string name="fx_rg_track">Pista</string>
     <string name="fx_rg_album">Álbum</string>
     <string name="fx_preamp">Preamplificador</string>
-    <string name="fx_replaygain_note">Ajusta el nivel de sonoridad según los metadatos de ReplayGain.</string>
+    <string name="fx_replaygain_note">Las canciones con ReplayGain (los FLAC de Monochrome y muchos de tus archivos) se nivelan con él: Pista iguala todas las canciones; Álbum respeta las partes suaves y fuertes del álbum como se masterizó. Las de YouTube usan la sonoridad de YouTube.</string>
     <string name="fx_spatial_title">Audio espacial</string>
     <string name="fx_mode_crossfeed">Mezcla cruzada (Crossfeed)</string>
     <string name="fx_mode_speakers">Altavoces virtuales</string>
@@ -24,7 +24,7 @@
     <string name="fx_head_shadow">Sombra de cabeza</string>
     <string name="fx_amount">Intensidad</string>
     <string name="fx_speaker_angle">Ángulo de altavoces</string>
-    <string name="fx_speakers_note">Modela dos altavoces virtuales frente a la cabeza.</string>
+    <string name="fx_speakers_note">Dos altavoces virtuales frente a una cabeza modelada: el oído lejano oye cada uno un poco más tarde y más apagado, como en una habitación. 30° equivale a un par de estudio.</string>
     <string name="fx_mono_title">Audio mono</string>
     <string name="fx_atmos_title">Dolby Atmos y envolvente</string>
     <string name="fx_atmos_decoder">Decodificador Atmos</string>
@@ -54,7 +54,7 @@
     <string name="fx_curve_steep">Pronunciada</string>
     <string name="fx_curve">Curva</string>
     <string name="fx_volume_limit">Límite de volumen</string>
-    <string name="fx_volume_note">Ajusta la curva de volumen del reproductor.</string>
+    <string name="fx_volume_note">Da forma al volumen propio de Dezzy (el control del reproductor, los fundidos y la atenuación). El límite fija lo más fuerte que puede sonar la app.</string>
     <string name="fx_reverb_title">Reverberación</string>
     <string name="fx_reverb_room">Habitación</string>
     <string name="fx_reverb_studio">Estudio</string>
@@ -77,4 +77,5 @@
     <string name="fx_presets">Ajustes predefinidos</string>
     <string name="fx_presets_place">Efectos de audio (FX)</string>
     <string name="fx_preset_hint">Conducción nocturna</string>
+    <string name="fx_atmos_sub">Reproduce las pistas 5.1, 7.1 y Atmos como sonido 3D en cualquier audífono, con el modelo de cabeza de Dezzy, en lugar de convertirlas a estéreo. A partir de la siguiente canción.</string>
 </resources>

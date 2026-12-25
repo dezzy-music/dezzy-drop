@@ -56,13 +56,14 @@ import com.mochyy.mochymusic.models.toMediaMetadata
 import com.mochyy.mochymusic.playback.queues.ListQueue
 import com.mochyy.mochymusic.timemachine.TimeMachineRules
 import com.mochyy.mochymusic.ui.component.TopToaster
+import com.mochyy.mochymusic.ui.component.viaje.ViajeBone
+import com.mochyy.mochymusic.ui.component.viaje.ViajePill
+import com.mochyy.mochymusic.ui.theme.LocalAppPalette
 import com.mochyy.mochymusic.ui.screens.social.SocialColors
 import com.mochyy.mochymusic.ui.screens.social.SocialIconButton
 import com.mochyy.mochymusic.ui.screens.social.socialTextStyle
 import com.mochyy.mochymusic.ui.screens.songdna.DnaBackdrop
-import com.mochyy.mochymusic.ui.screens.songdna.DnaChip
 import com.mochyy.mochymusic.ui.screens.songdna.DnaPill
-import com.mochyy.mochymusic.ui.screens.songdna.DnaSkeleton
 import com.mochyy.mochymusic.ui.screens.songdna.dnaBottomPadding
 import com.mochyy.mochymusic.ui.screens.songdna.dnaRise
 import com.mochyy.mochymusic.ui.screens.songdna.dnaTap
@@ -76,26 +77,42 @@ import kotlinx.coroutines.withContext
 /**
  * @param message why there is nothing here (before the first play, a quiet month or nothing saved at all)
  * @param goToLabel "Go to February 2025" or null when nothing was ever played
+ * @param query what is searched (the hits of [year] when null); [listTitle] names the list, [headline] and [subtitle] replace the year at the
+ *   top (the era picker uses them for dates like "1400 BC") and then the "no music of yours" card is left out
  */
 @Composable
-internal fun TimeMachineEmptyView(year: Int, message: String, goToLabel: String?, onGoTo: () -> Unit, onBack: () -> Unit) {
+internal fun TimeMachineEmptyView(
+    year: Int,
+    message: String,
+    goToLabel: String?,
+    onGoTo: () -> Unit,
+    onBack: () -> Unit,
+    query: String? = null,
+    listTitle: String? = null,
+    headline: String? = null,
+    subtitle: String? = null,
+) {
     val database = LocalDatabase.current
     val playerConnection = LocalPlayerConnection.current
     val scope = rememberCoroutineScope()
     var attempt by remember { mutableIntStateOf(0) }
     var songs by remember { mutableStateOf<List<SongItem>?>(null) }
     var failed by remember { mutableStateOf(false) }
-    val title = stringResource(R.string.timemachine_playlist_hits, year)
+    val title = listTitle ?: stringResource(R.string.timemachine_playlist_hits, year)
     val savedText = stringResource(R.string.timemachine_saved, title)
     val saveFailed = stringResource(R.string.timemachine_save_failed)
     val playLabel = stringResource(R.string.timemachine_play_list)
     val grey = Color(0xFF6A6A70)
+    // the list follows the theme (light, dark, over a wallpaper)
+    val palette = LocalAppPalette.current
+    val ink = palette.primary
+    val soft = palette.secondary
 
-    LaunchedEffect(year, attempt) {
+    LaunchedEffect(year, query, attempt) {
         songs = null
         failed = false
         val found = withContext(Dispatchers.IO) {
-            CatalogBackend.search(TimeMachineRules.hitsQuery(year), SearchFilter.FILTER_SONG)
+            CatalogBackend.search(query ?: TimeMachineRules.hitsQuery(year), SearchFilter.FILTER_SONG)
                 .getOrNull()?.items?.filterIsInstance<SongItem>()?.distinctBy { it.id }
         }
         if (found.isNullOrEmpty()) failed = true else songs = found
@@ -106,7 +123,7 @@ internal fun TimeMachineEmptyView(year: Int, message: String, goToLabel: String?
     }
 
     Box(Modifier.fillMaxSize()) {
-        DnaBackdrop(null)
+        if (palette.isDark) DnaBackdrop(null)
         LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = dnaBottomPadding() + 24.dp)) {
             item(key = "bar") {
                 Row(Modifier.fillMaxWidth().padding(start = 12.dp, end = 12.dp, top = tmTopInset() + 8.dp, bottom = 8.dp)) {
@@ -116,28 +133,28 @@ internal fun TimeMachineEmptyView(year: Int, message: String, goToLabel: String?
             item(key = "head") {
                 Row(Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 4.dp).dnaRise(0), verticalAlignment = Alignment.CenterVertically) {
                     Column(Modifier.weight(1f)) {
-                        Text(eraLine(year), style = socialTextStyle(13, FontWeight.Bold, TmGrey), modifier = Modifier.semantics { heading() })
-                        Text(year.toString(), style = tmGiantLines(84, grey), maxLines = 1)
+                        Text(subtitle ?: eraLine(year), style = socialTextStyle(13, FontWeight.Bold, TmGrey), modifier = Modifier.semantics { heading() })
+                        Text(headline ?: year.toString(), style = tmGiantLines(if (headline != null) 52 else 84, grey), maxLines = 1)
                     }
-                    TimeMachineDevice(TimeMachineRules.eraFor(year), TmGrey, Modifier.size(96.dp), glow = 0.25f)
+                    if (headline == null) TimeMachineDevice(TimeMachineRules.eraFor(year), TmGrey, Modifier.size(96.dp), glow = 0.25f)
                 }
             }
-            item(key = "info") {
+            if (headline == null) item(key = "info") {
                 Column(
                     Modifier
                         .padding(horizontal = 24.dp, vertical = 16.dp)
                         .fillMaxWidth()
                         .dnaRise(1)
                         .clip(RoundedCornerShape(22.dp))
-                        .background(Color(0xFF1A1A1D))
+                        .background(ink.copy(alpha = 0.08f))
                         .padding(16.dp),
                 ) {
                     Row(verticalAlignment = Alignment.Top) {
-                        Icon(painterResource(R.drawable.info), contentDescription = null, tint = Color.White, modifier = Modifier.size(22.dp))
+                        Icon(painterResource(R.drawable.info), contentDescription = null, tint = ink, modifier = Modifier.size(22.dp))
                         Spacer(Modifier.width(10.dp))
                         Column {
-                            Text(stringResource(R.string.timemachine_empty_title), style = socialTextStyle(16, FontWeight.Bold))
-                            Text(message, style = socialTextStyle(13, color = Color.White.copy(alpha = 0.8f)), modifier = Modifier.padding(top = 4.dp))
+                            Text(stringResource(R.string.timemachine_empty_title), style = socialTextStyle(16, FontWeight.Bold, ink))
+                            Text(message, style = socialTextStyle(13, color = ink.copy(alpha = 0.8f)), modifier = Modifier.padding(top = 4.dp))
                         }
                     }
                     if (goToLabel != null) {
@@ -154,7 +171,7 @@ internal fun TimeMachineEmptyView(year: Int, message: String, goToLabel: String?
             item(key = "hits_head") {
                 Column(Modifier.padding(horizontal = 24.dp).dnaRise(2)) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        Text(title, style = tmGiantLines(30), modifier = Modifier.weight(1f).semantics { heading() })
+                        Text(title, style = tmGiantLines(30, ink), modifier = Modifier.weight(1f).semantics { heading() })
                         val list = songs
                         if (list != null) {
                             Box(
@@ -162,11 +179,11 @@ internal fun TimeMachineEmptyView(year: Int, message: String, goToLabel: String?
                                     .size(48.dp)
                                     .dnaTap({ play(list) })
                                     .clip(CircleShape)
-                                    .background(Color.White)
+                                    .background(palette.pillActiveBg)
                                     .semantics { contentDescription = playLabel },
                                 contentAlignment = Alignment.Center,
                             ) {
-                                Icon(painterResource(R.drawable.play), contentDescription = null, tint = Color.Black, modifier = Modifier.size(24.dp))
+                                Icon(painterResource(R.drawable.play), contentDescription = null, tint = palette.pillActiveText, modifier = Modifier.size(24.dp))
                             }
                             Spacer(Modifier.width(8.dp))
                             SocialIconButton(
@@ -181,7 +198,12 @@ internal fun TimeMachineEmptyView(year: Int, message: String, goToLabel: String?
                             )
                         }
                     }
-                    DnaChip(stringResource(R.string.timemachine_hits_source), Modifier.padding(top = 8.dp, bottom = 8.dp), glass = true)
+                    Box(
+                        Modifier.padding(top = 8.dp, bottom = 8.dp).heightIn(min = 40.dp).clip(RoundedCornerShape(50)).background(ink.copy(alpha = 0.12f)).padding(horizontal = 14.dp),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Text(stringResource(R.string.timemachine_hits_source), style = socialTextStyle(13, FontWeight.SemiBold, ink), maxLines = 1)
+                    }
                 }
             }
             val list = songs
@@ -189,20 +211,20 @@ internal fun TimeMachineEmptyView(year: Int, message: String, goToLabel: String?
                 failed ->
                     item(key = "failed") {
                         Column(Modifier.fillMaxWidth().padding(24.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                            Text(stringResource(R.string.timemachine_hits_error), style = socialTextStyle(16, color = SocialColors.Soft), textAlign = TextAlign.Center)
+                            Text(stringResource(R.string.timemachine_hits_error), style = socialTextStyle(16, color = soft), textAlign = TextAlign.Center)
                             Spacer(Modifier.height(16.dp))
-                            DnaPill(stringResource(R.string.timemachine_retry), { attempt++ })
+                            ViajePill(stringResource(R.string.timemachine_retry), { attempt++ }, main = true)
                         }
                     }
                 list == null ->
                     items(5, key = { "skeleton_$it" }) {
                         Row(Modifier.fillMaxWidth().heightIn(min = 64.dp).padding(horizontal = 24.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
-                            DnaSkeleton(Modifier.size(52.dp), RoundedCornerShape(14.dp))
+                            ViajeBone(Modifier.size(52.dp))
                             Spacer(Modifier.width(12.dp))
                             Column {
-                                DnaSkeleton(Modifier.size(width = 160.dp, height = 16.dp))
+                                ViajeBone(Modifier.size(width = 160.dp, height = 16.dp))
                                 Spacer(Modifier.height(6.dp))
-                                DnaSkeleton(Modifier.size(width = 100.dp, height = 14.dp))
+                                ViajeBone(Modifier.size(width = 100.dp, height = 14.dp))
                             }
                         }
                     }
@@ -216,7 +238,7 @@ internal fun TimeMachineEmptyView(year: Int, message: String, goToLabel: String?
                                 .clickable(role = Role.Button) { play(list, index) }
                                 .padding(horizontal = 24.dp, vertical = 6.dp),
                         ) {
-                            Text((index + 1).toString(), style = socialTextStyle(16, FontWeight.ExtraBold, SocialColors.Soft), modifier = Modifier.width(32.dp))
+                            Text((index + 1).toString(), style = socialTextStyle(16, FontWeight.ExtraBold, soft), modifier = Modifier.width(32.dp))
                             AsyncImage(
                                 model = song.thumbnail,
                                 contentDescription = null,
@@ -225,10 +247,10 @@ internal fun TimeMachineEmptyView(year: Int, message: String, goToLabel: String?
                             )
                             Spacer(Modifier.width(12.dp))
                             Column(Modifier.weight(1f)) {
-                                Text(song.title, style = socialTextStyle(16, FontWeight.Bold), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                Text(song.title, style = socialTextStyle(16, FontWeight.Bold, ink), maxLines = 1, overflow = TextOverflow.Ellipsis)
                                 Text(
                                     song.artists.joinToString { it.name },
-                                    style = socialTextStyle(14, color = SocialColors.Soft),
+                                    style = socialTextStyle(14, color = soft),
                                     maxLines = 1,
                                     overflow = TextOverflow.Ellipsis,
                                 )

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="origin_card_queue_empty">कतार में कुछ नहीं</string>
+    <string name="origin_card_queue_empty_hint">Dezzy में कुछ चलाएँ</string>
+    <string name="origin_card_liked_empty_hint">Dezzy में आपके पसंद किए गाने यहाँ दिखते हैं</string>
+    <string name="origin_card_local_empty_hint">Dezzy में आपके डाउनलोड किए गाने यहाँ दिखते हैं</string>
+</resources>

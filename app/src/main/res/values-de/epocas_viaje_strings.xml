@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Time machine: one device for every era, from the clay tablet to today -->
+    <string name="epocas_date_bc1400">1400 v. Chr.</string>
+    <string name="epocas_date_century2">2. Jahrhundert</string>
+    <string name="epocas_date_today">Heute</string>
+    <string name="epocas_dev_0">Tontafel</string>
+    <string name="epocas_dev_1">Marmorsäule</string>
+    <string name="epocas_dev_2">Phonautograph</string>
+    <string name="epocas_dev_3">Phonograph</string>
+    <string name="epocas_dev_4">Grammophon</string>
+    <string name="epocas_dev_5">Röhrenradio</string>
+    <string name="epocas_dev_6">Jukebox</string>
+    <string name="epocas_dev_7">Koffer-Plattenspieler</string>
+    <string name="epocas_dev_8">Tonbandgerät</string>
+    <string name="epocas_dev_9">Kassette</string>
+    <string name="epocas_dev_10">CD-Player</string>
+    <string name="epocas_dev_11">MP3-Player</string>
+    <string name="epocas_dev_12">Handy und die Cloud</string>
+    <string name="epocas_dev_13">Kopfhörer und Handy</string>
+    <string name="epocas_title_0">Das älteste Lied</string>
+    <string name="epocas_title_1">Das erste vollständige</string>
+    <string name="epocas_title_2">Die erste aufgenommene Stimme</string>
+    <string name="epocas_title_3">Das erste Echo</string>
+    <string name="epocas_title_4">Jetzt passt es auf eine Platte</string>
+    <string name="epocas_title_5">Die Familie versammelt sich</string>
+    <string name="epocas_title_6">Eine Münze, ein Lied</string>
+    <string name="epocas_title_7">Die Party kommt mit</string>
+    <string name="epocas_title_8">Auf Band aufgenommen</string>
+    <string name="epocas_title_9">Hits von 1980</string>
+    <string name="epocas_title_10">Es glänzt und kratzt nie</string>
+    <string name="epocas_title_11">Tausend Lieder in der Tasche</string>
+    <string name="epocas_title_12">Sie kommen aus der Cloud</string>
+    <string name="epocas_title_13">Was heute läuft</string>
+    <string name="epocas_line_0">Die hurritische Hymne aus Ugarit, in Ton geschrieben. Du hörst sie in rekonstruierten Fassungen.</string>
+    <string name="epocas_line_1">Das Seikilos-Epitaph: Text und Melodie auf einer Marmorsäule.</string>
+    <string name="epocas_line_2">„Au clair de la lune“, vom Schall auf rußgeschwärztes Papier gezeichnet.</string>
+    <string name="epocas_line_3">Edisons Walze nimmt nicht nur auf, sie spielt auch wieder ab.</string>
+    <string name="epocas_line_4">Walzer, Oper und Ragtime mit 78 Umdrehungen.</string>
+    <string name="epocas_line_5">Swing, Tango und Bolero im Radio.</string>
+    <string name="epocas_line_6">Rock ’n’ Roll, Doo-Wop und Mambo.</string>
+    <string name="epocas_line_7">Singles mit 45 Umdrehungen im Koffer: Soul, Surf und Yé-yé.</string>
+    <string name="epocas_line_8">Disco, Funk und Progressive Rock.</string>
+    <string name="epocas_line_9">Musik wird tragbar: Kassetten, Walkman und Synthpop.</string>
+    <string name="epocas_line_10">Grunge, Eurodance und Pop auf CD.</string>
+    <string name="epocas_line_11">Reggaeton, Pop-Punk und R&amp;B.</string>
+    <string name="epocas_line_12">EDM, Trap und Indie, ohne etwas zu speichern.</string>
+    <string name="epocas_line_13">Deine Lieder dieses Jahres und das, was gerade erschienen ist.</string>
+    <string name="epocas_open">Epochen</string>
+    <string name="epocas_open_cd">Durchstöbere die Epochen der Musik, vom ältesten Lied bis heute</string>
+    <string name="epocas_listen_then">Etwas aus jener Zeit hören</string>
+    <string name="epocas_pager_cd">%1$s, Epoche %2$d von %3$d. Wische zur Seite, um die Epoche zu wechseln.</string>
+</resources>

@@ -3,12 +3,18 @@
 package com.lagradost.cloudstream3.ui.player
 
 import android.annotation.SuppressLint
+import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.DialogInterface
+import android.content.Intent
+import android.content.IntentFilter
 import android.graphics.Bitmap
 import android.net.Uri
+import android.os.BatteryManager
+import android.os.Build
 import android.os.Handler
 import android.os.Looper
+import android.os.PowerManager
 import android.util.Log
 import android.util.Rational
 import android.widget.FrameLayout
@@ -21,6 +27,8 @@ import androidx.media3.common.C.TIME_UNSET
 import androidx.media3.common.C.TRACK_TYPE_AUDIO
 import androidx.media3.common.C.TRACK_TYPE_TEXT
 import androidx.media3.common.C.TRACK_TYPE_VIDEO
+import androidx.media3.common.ColorInfo
+import androidx.media3.common.Effect
 import androidx.media3.common.Format
 import androidx.media3.common.MediaItem
 import androidx.media3.common.MimeTypes
@@ -79,6 +87,7 @@ import com.lagradost.cloudstream3.AudioFile
 import com.lagradost.cloudstream3.CloudStreamApp.Companion.getKey
 import com.lagradost.cloudstream3.CloudStreamApp.Companion.setKey
 import com.lagradost.cloudstream3.CommonActivity.activity
+import com.lagradost.cloudstream3.CommonActivity.showToast
 import com.lagradost.cloudstream3.ErrorLoadingException
 import com.lagradost.cloudstream3.R
 import com.lagradost.cloudstream3.TvType
@@ -172,11 +181,26 @@ class CS3IPlayer : IPlayer {
     var compressor: DynamicRangeCompressor? = null
         private set
 
+    private val enhancerPolicy = VideoEnhancerPolicy()
+    private var hasActiveVideoEffects = false
+    private var enhancerIsDrm = false
+    private var enhancerIsHdr = false
+    private var enhancerShaderFailed = false
+    private var enhancerBatteryPercent = 100
+    private var enhancerIsCharging = true
+    private var enhancerMonitorContext: Context? = null
+    private var enhancerReceiver: BroadcastReceiver? = null
+    private var enhancerThermalListener: Any? = null
+
     private var lastMuteVolume: Float = 1.0f
 
     private var currentLink: ExtractorLink? = null
     private var currentDownloadedFile: ExtractorUri? = null
+    private var activeTorrentHash: String? = null
     private var hasUsedFirstRender = false
+
+    /** Loads the previews of the current link, once it plays */
+    private var pendingPreview: (() -> Unit)? = null
 
     private var currentWindow: Int = 0
     private var playbackPosition: Long = 0
@@ -205,9 +229,12 @@ class CS3IPlayer : IPlayer {
         val keyRequestParameters: HashMap<String, String>,
     )
 
-    override fun getDuration(): Long? = exoPlayer?.duration
-    override fun getPosition(): Long? = exoPlayer?.currentPosition
-    override fun getIsPlaying(): Boolean = isPlaying
+    override fun getDuration(): Long? =
+        if (CloudStreamPlayback.castActive) CloudStreamPlayback.castDuration() else exoPlayer?.duration
+    override fun getPosition(): Long? =
+        if (CloudStreamPlayback.castActive) CloudStreamPlayback.castPosition() else exoPlayer?.currentPosition
+    override fun getIsPlaying(): Boolean =
+        if (CloudStreamPlayback.castActive) CloudStreamPlayback.castIsPlaying() else isPlaying
     override fun getPlaybackSpeed(): Float = playBackSpeed
 
     /**
@@ -291,6 +318,9 @@ class CS3IPlayer : IPlayer {
         preview: Boolean,
     ) {
         Log.i(TAG, "loadPlayer")
+        enhancerShaderFailed = false
+        enhancerIsHdr = false
+        enhancerPolicy.reset()
         if (sameEpisode) {
             saveData()
         } else {
@@ -308,11 +338,17 @@ class CS3IPlayer : IPlayer {
         // release the current exoplayer and cache
         releasePlayer()
 
+        pendingPreview = null
         if (link != null) {
             // only video support atm
             (imageGenerator as? PreviewGenerator)?.let { gen ->
                 if (preview) {
-                    gen.load(link, sameEpisode)
+                    // Load the previews once the link plays. On a host that doesn't answer, the
+                    // preview's MediaMetadataRetriever waits in setDataSource, holding a binder
+                    // thread of the media server and one of the app until they run out.
+                    // Another episode's previews go now, this episode's stay until then.
+                    if (!sameEpisode) gen.clear(false)
+                    pendingPreview = { gen.load(link, sameEpisode) }
                 } else {
                     gen.clear(sameEpisode)
                 }
@@ -394,7 +430,7 @@ class CS3IPlayer : IPlayer {
         id?.let { trackId ->
             val player = exoPlayer ?: return
             for (group in player.currentTracks.groups.filter { it.type == TRACK_TYPE_AUDIO }) {
-                val formats = group.getFormats().filter { (format, _) -> format.id == trackId }
+                val formats = group.getFormats().filter { (format, i) -> trackIdFor(group, format, i) == trackId }
                 val index = formats.firstOrNull { (_, index) -> index == formatIndex }?.second
                     ?: formats.firstOrNull()?.second ?: continue
                 player.trackSelectionParameters = player.trackSelectionParameters.buildUpon()
@@ -430,9 +466,16 @@ class CS3IPlayer : IPlayer {
         }
     }
 
-    private fun Format.toAudioTrack(formatIndex: Int?): AudioTrack {
+    /** Some streams give tracks without an id, so their place stands in for it and each one stays selectable. */
+    private fun trackIdFor(group: Tracks.Group, format: Format, formatIndex: Int, strip: Boolean = false): String {
+        val id = if (strip) format.id?.stripTrackId() else format.id
+        return id?.takeIf { it.isNotBlank() }
+            ?: "cs3:${exoPlayer?.currentTracks?.groups?.indexOf(group) ?: 0}:$formatIndex"
+    }
+
+    private fun Format.toAudioTrack(id: String, formatIndex: Int?): AudioTrack {
         return AudioTrack(
-            this.id,
+            id,
             this.label,
             this.language,
             this.sampleMimeType,
@@ -441,18 +484,18 @@ class CS3IPlayer : IPlayer {
         )
     }
 
-    private fun Format.toSubtitleTrack(): TextTrack {
+    private fun Format.toSubtitleTrack(id: String): TextTrack {
         return TextTrack(
-            this.id?.stripTrackId(),
+            id,
             this.label,
             this.language,
             this.sampleMimeType,
         )
     }
 
-    private fun Format.toVideoTrack(): VideoTrack {
+    private fun Format.toVideoTrack(id: String? = this.id?.stripTrackId()): VideoTrack {
         return VideoTrack(
-            this.id?.stripTrackId(),
+            id,
             this.label,
             this.language,
             this.width,
@@ -463,14 +506,23 @@ class CS3IPlayer : IPlayer {
 
     override fun getVideoTracks(): CurrentTracks {
         val allTrackGroups = exoPlayer?.currentTracks?.groups ?: emptyList()
-        val videoTracks = allTrackGroups.filter { it.type == TRACK_TYPE_VIDEO }
-            .getFormats()
-            .map { it.first.toVideoTrack() }
+        val videoFormats = allTrackGroups.filter { it.type == TRACK_TYPE_VIDEO }.flatMap { group ->
+            group.getFormats().map { (format, index) ->
+                group.isTrackSelected(index) to format.toVideoTrack(trackIdFor(group, format, index, strip = true))
+            }
+        }
+        val videoTracks = videoFormats.map { it.second }
+        val playing = exoPlayer?.videoFormat
+        // An adaptive stream reports every quality as selected, so only a single one can be trusted
+        val currentVideoTrack = videoFormats.singleOrNull { it.first }?.second
+            ?: playing?.id?.stripTrackId()?.let { id -> videoTracks.firstOrNull { it.id == id } }
+            ?: playing?.let { now -> videoTracks.firstOrNull { it.width == now.width && it.height == now.height } }
+            ?: playing?.toVideoTrack()
         var currentAudioTrack: AudioTrack? = null
         val audioTracks = allTrackGroups.filter { it.type == TRACK_TYPE_AUDIO }
             .flatMap { group ->
                 group.getFormats().map { (format, formatIndex) ->
-                    val audioTrack = format.toAudioTrack(formatIndex)
+                    val audioTrack = format.toAudioTrack(trackIdFor(group, format, formatIndex), formatIndex)
                     if (group.isTrackSelected(formatIndex)) {
                         currentAudioTrack = audioTrack
                     }
@@ -478,13 +530,16 @@ class CS3IPlayer : IPlayer {
                 }
             }
         val textTracks = allTrackGroups.filter { it.type == TRACK_TYPE_TEXT }
-            .getFormats()
-            .map { it.first.toSubtitleTrack() }
+            .flatMap { group ->
+                group.getFormats().map { (format, index) ->
+                    format.toSubtitleTrack(trackIdFor(group, format, index, strip = true))
+                }
+            }
         val currentTextTracks = textTracks.filter { track ->
             playerSelectedSubtitleTracks.any { it.second && it.first == track.id }
         }
         return CurrentTracks(
-            exoPlayer?.videoFormat?.toVideoTrack(),
+            currentVideoTrack,
             currentAudioTrack,
             currentTextTracks,
             videoTracks,
@@ -591,6 +646,8 @@ class CS3IPlayer : IPlayer {
 
     private fun releasePlayer(saveTime: Boolean = true) {
         Log.i(TAG, "releasePlayer")
+        unregisterEnhancerMonitors()
+        hasActiveVideoEffects = false
         CloudStreamPlayback.released(exoPlayer)
         eventLooperIndex += 1
         if (saveTime)
@@ -652,8 +709,60 @@ class CS3IPlayer : IPlayer {
     }
 
     override fun release() {
+        pendingPreview = null
         imageGenerator.release()
+        val hashToRelease = activeTorrentHash
+        activeTorrentHash = null
+        Torrent.clearPhoneHash(hashToRelease)
         releasePlayer()
+        if (!CloudStreamPlayback.castActive && !hashToRelease.isNullOrBlank()) {
+            ioSafe { Torrent.releasePhoneIfUnused(hashToRelease) }
+        }
+    }
+
+    /** Dezzy: the film moved to the TV. Keeps the position, frees the local player (silent). */
+    fun enterCast() {
+        val hash = activeTorrentHash
+        activeTorrentHash = null
+        Torrent.clearPhoneHash(hash)
+        saveData()
+        releasePlayer()
+    }
+
+    /** Dezzy: the film is back on the phone. Resumes at [positionMs] (kept as is if negative). */
+    fun leaveCast(context: Context, positionMs: Long, play: Boolean) {
+        if (positionMs >= 0L) playbackPosition = positionMs
+        isPlaying = play
+        if (exoPlayer == null) reloadPlayer(context)
+    }
+
+    /**
+     * Dezzy: while casting the controls drive the TV. Only the on-screen/user toggle and seeks
+     * count: automatic Play/Pause (focus, PiP, dialogs, source change) must never wake the TV.
+     * Returns true when the event was consumed.
+     */
+    private fun castHandleEvent(event: CSPlayerEvent, source: PlayerEventSource): Boolean {
+        if (!CloudStreamPlayback.castActive) return false
+        when (event) {
+            CSPlayerEvent.PlayPauseToggle -> if (source == PlayerEventSource.UI) {
+                val play = !CloudStreamPlayback.castIsPlaying()
+                CloudStreamPlayback.castPlayPause(play)
+                event(
+                    StatusEvent(
+                        wasPlaying = if (play) CSPlayerLoading.IsPaused else CSPlayerLoading.IsPlaying,
+                        isPlaying = if (play) CSPlayerLoading.IsPlaying else CSPlayerLoading.IsPaused
+                    )
+                )
+            }
+
+            CSPlayerEvent.SeekForward -> seekTime(seekActionTime, source)
+            CSPlayerEvent.SeekBack -> seekTime(-seekActionTime, source)
+            CSPlayerEvent.Restart -> seekTo(0, source)
+            CSPlayerEvent.NextEpisode -> event(EpisodeSeekEvent(offset = 1, source = source))
+            CSPlayerEvent.PrevEpisode -> event(EpisodeSeekEvent(offset = -1, source = source))
+            else -> Unit
+        }
+        return true
     }
 
     override fun setPlaybackSpeed(speed: Float) {
@@ -852,10 +961,11 @@ class CS3IPlayer : IPlayer {
         private fun getCache(context: Context, cacheSize: Long): SimpleCache? {
             return try {
                 val databaseProvider = StandaloneDatabaseProvider(context)
+                val folder = File(context.cacheDir, "exoplayer_stream")
+                // Always start fresh: playlists kept from another day point to expired links
+                SimpleCache.delete(folder, databaseProvider)
                 SimpleCache(
-                    File(
-                        context.cacheDir, "exoplayer_stream"
-                    ),
+                    folder,
                     LeastRecentlyUsedCacheEvictor(cacheSize),
                     databaseProvider
                 )
@@ -930,11 +1040,20 @@ class CS3IPlayer : IPlayer {
     }
 
     override fun seekTime(time: Long, source: PlayerEventSource) {
+        if (CloudStreamPlayback.castActive) {
+            // A tiny nudge (-1 ms) is only used to refresh subtitles, never send it to the TV
+            if (source == PlayerEventSource.UI && (time > 500L || time < -500L)) {
+                CloudStreamPlayback.castSeekTo(CloudStreamPlayback.castPosition() + time)
+            }
+            return
+        }
         exoPlayer?.seekTime(time, source)
     }
 
     override fun seekTo(time: Long, source: PlayerEventSource) {
-        if (isMediaSeekable) {
+        if (CloudStreamPlayback.castActive) {
+            if (source == PlayerEventSource.UI) CloudStreamPlayback.castSeekTo(time)
+        } else if (isMediaSeekable) {
             updatedTime(time, source)
             exoPlayer?.seekTo(time)
         } else {
@@ -953,6 +1072,7 @@ class CS3IPlayer : IPlayer {
 
     override fun handleEvent(event: CSPlayerEvent, source: PlayerEventSource) {
         Log.i(TAG, "handleEvent ${event.name}")
+        if (castHandleEvent(event, source)) return
         try {
             exoPlayer?.apply {
                 when (event) {
@@ -1095,7 +1215,8 @@ class CS3IPlayer : IPlayer {
         maxVideoHeight: Int? = null,
         tunnelingEnabled : Boolean,
         /** External audio tracks to merge with the video */
-        audioSources: List<MediaSource> = emptyList()
+        audioSources: List<MediaSource> = emptyList(),
+        videoEffects: List<Effect> = emptyList(),
     ): ExoPlayer {
         val exoPlayerBuilder =
             ExoPlayer.Builder(context)
@@ -1314,11 +1435,12 @@ class CS3IPlayer : IPlayer {
             if (simpleCache == null)
                 simpleCache = getCache(context, simpleCacheSize)
 
-            val cacheFactory = CacheDataSource.Factory().apply {
-                simpleCache?.let { setCache(it) }
-                setUpstreamDataSourceFactory(onlineSource)
-            }
-            cacheFactory
+            // Without a cache CacheDataSource crashes on every video, so play straight from the network
+            simpleCache?.let { cache ->
+                CacheDataSource.Factory()
+                    .setCache(cache)
+                    .setUpstreamDataSourceFactory(onlineSource)
+            } ?: onlineSource
         }
 
         val defaultMediaSourceFactory = if (dataSourceFactory != null) {
@@ -1416,6 +1538,9 @@ class CS3IPlayer : IPlayer {
             }
         }
         return exoPlayerBuilder.build().apply {
+            if (videoEffects.isNotEmpty()) {
+                setVideoEffects(videoEffects)
+            }
             setPlayWhenReady(playWhenReady)
             seekTo(currentWindow, playbackPosition)
             // Merge video, subtitles and external audio tracks
@@ -1438,6 +1563,7 @@ class CS3IPlayer : IPlayer {
         onlineSource: HttpDataSource.Factory? = null,
     ) {
         Log.i(TAG, "loadExo")
+        if (CloudStreamPlayback.castActive) return // Dezzy: the TV has the film, stay silent
         val settingsManager = PreferenceManager.getDefaultSharedPreferences(context)
         val maxVideoHeight = settingsManager.getInt(
             context.getString(if (context.isUsingMobileData()) R.string.quality_pref_mobile_data_key else R.string.quality_pref_key),
@@ -1452,6 +1578,26 @@ class CS3IPlayer : IPlayer {
                 false
             } else {
                 isPlaying // this keep the current state of the player
+            }
+
+            // Only attach VideoFrameProcessor when a non-Off preset is active on supported SDR non-DRM playback.
+            val selectedEnhance = readSelectedEnhancePreset(context)
+            enhancerIsDrm = mediaSlices.any { it.drm != null } || currentLink is DrmExtractorLink
+            val enhanceEval = enhancerPolicy.evaluate(selectedEnhance, currentEnhancerEnvironment(context))
+            val bridge = CloudStreamPlayback.videoEnhancerBridge
+            val videoEffects = if (enhanceEval.effectivePreset != VideoEnhancePreset.OFF && bridge != null) {
+                hasActiveVideoEffects = true
+                bridge.createEffects(enhanceEval.effectivePreset)
+            } else {
+                hasActiveVideoEffects = false
+                emptyList()
+            }
+            if (selectedEnhance != VideoEnhancePreset.OFF &&
+                !enhancerIsDrm &&
+                !enhancerShaderFailed &&
+                bridge?.isSupported(context) == true
+            ) {
+                registerEnhancerMonitors(context)
             }
 
             // ye this has to be a val for whatever reason
@@ -1470,7 +1616,8 @@ class CS3IPlayer : IPlayer {
                 maxVideoHeight = maxVideoHeight,
                 audioSources = audioSources,
                 onlineSource = onlineSource,
-                tunnelingEnabled = tunnelingEnabled
+                tunnelingEnabled = tunnelingEnabled,
+                videoEffects = videoEffects,
             )
 
             event(PlayerAttachedEvent(exoPlayer))
@@ -1651,7 +1798,7 @@ class CS3IPlayer : IPlayer {
                         }
 
                         error.errorCode == PlaybackException.ERROR_CODE_IO_NETWORK_CONNECTION_FAILED
-                                && !retriedNetwork && (exoPlayer?.duration ?: TIME_UNSET) != TIME_UNSET -> {
+                                && !retriedNetwork && hasUsedFirstRender && (exoPlayer?.duration ?: TIME_UNSET) != TIME_UNSET -> {
                             retriedNetwork = true
                             exoPlayer?.prepare()
                         }
@@ -1682,6 +1829,19 @@ class CS3IPlayer : IPlayer {
 
 
                         else -> {
+                            if (hasActiveVideoEffects &&
+                                (error.errorCode == PlaybackException.ERROR_CODE_VIDEO_FRAME_PROCESSING_FAILED ||
+                                    error.errorCode == PlaybackException.ERROR_CODE_VIDEO_FRAME_PROCESSOR_INIT_FAILED)
+                            ) {
+                                enhancerShaderFailed = true
+                                hasActiveVideoEffects = false
+                                updatedTime()
+                                showToast(R.string.video_enhance_failed_toast)
+                                activity?.let { act ->
+                                    runOnMainThread { reloadPlayer(act) }
+                                    return
+                                }
+                            }
                             event(ErrorEvent(error))
                         }
                     }
@@ -1778,6 +1938,8 @@ class CS3IPlayer : IPlayer {
         }
         Log.i(TAG, "Rendered first frame")
         hasUsedFirstRender = true
+        pendingPreview?.invoke()
+        pendingPreview = null
 
         setPreferredSubtitles(currentSubtitles)
         val format = exoPlayer?.videoFormat
@@ -1897,6 +2059,7 @@ class CS3IPlayer : IPlayer {
                 runOnMainThread {
                     if (exoPlayer == null) return@runOnMainThread
                     releasePlayer()
+                    activeTorrentHash = hash
                     if (hash != null) {
                         torrentEventLooper(hash)
                     }
@@ -2001,6 +2164,7 @@ class CS3IPlayer : IPlayer {
             }
 
             currentLink = link
+            if (CloudStreamPlayback.castActive) return // Dezzy: the TV has the film, stay silent
 
             if (ignoreSSL) {
                 // Disables ssl check
@@ -2089,6 +2253,7 @@ class CS3IPlayer : IPlayer {
     }
 
     override fun reloadPlayer(context: Context) {
+        if (CloudStreamPlayback.castActive) return // Dezzy: the TV has the film, stay silent
         Log.i(TAG, "reloadPlayer")
 
         releasePlayer(false)
@@ -2099,6 +2264,121 @@ class CS3IPlayer : IPlayer {
         }
     }
 
+    fun setVideoEnhancePreset(context: Context, preset: VideoEnhancePreset) {
+        if (CloudStreamPlayback.castActive) return
+        enhancerPolicy.reset()
+        enhancerShaderFailed = false
+        val eval = enhancerPolicy.evaluate(preset, currentEnhancerEnvironment(context))
+        val wantPipeline = eval.effectivePreset != VideoEnhancePreset.OFF
+        if (wantPipeline != hasActiveVideoEffects) {
+            updatedTime()
+            reloadPlayer(context)
+        } else {
+            CloudStreamPlayback.videoEnhancerBridge?.updateActivePreset(eval.effectivePreset)
+        }
+    }
+
+    private fun readSelectedEnhancePreset(context: Context): VideoEnhancePreset = runCatching {
+        val raw = PreferenceManager.getDefaultSharedPreferences(context)
+            .getInt(context.getString(R.string.video_enhance_key), VideoEnhancePreset.OFF.id)
+        VideoEnhancePreset.fromId(raw)
+    }.getOrDefault(VideoEnhancePreset.OFF)
+
+    private fun currentEnhancerEnvironment(context: Context): VideoEnhancerEnvironment {
+        val pm = context.getSystemService(Context.POWER_SERVICE) as? PowerManager
+        val isPowerSave = pm?.isPowerSaveMode == true
+        val isThermal = Build.VERSION.SDK_INT >= 29 &&
+            (pm?.currentThermalStatus ?: 0) >= PowerManager.THERMAL_STATUS_SEVERE
+        val supported = CloudStreamPlayback.videoEnhancerBridge?.isSupported(context) == true
+        return VideoEnhancerEnvironment(
+            supported = supported,
+            isDrm = enhancerIsDrm,
+            isHdr = enhancerIsHdr,
+            isPowerSaveMode = isPowerSave,
+            batteryPercent = enhancerBatteryPercent,
+            isCharging = enhancerIsCharging,
+            isThermalThrottling = isThermal,
+            shaderFailed = enhancerShaderFailed,
+        )
+    }
+
+    private fun refreshEnhancerState(context: Context) {
+        val selected = readSelectedEnhancePreset(context)
+        val eval = enhancerPolicy.evaluate(selected, currentEnhancerEnvironment(context))
+        if (hasActiveVideoEffects) {
+            CloudStreamPlayback.videoEnhancerBridge?.updateActivePreset(eval.effectivePreset)
+        } else if (eval.effectivePreset != VideoEnhancePreset.OFF && exoPlayer != null && !CloudStreamPlayback.castActive) {
+            updatedTime()
+            reloadPlayer(context)
+        }
+    }
+
+    private fun registerEnhancerMonitors(context: Context) {
+        unregisterEnhancerMonitors()
+        val appCtx = context.applicationContext
+        enhancerMonitorContext = appCtx
+        val sticky = runCatching {
+            appCtx.registerReceiver(null, IntentFilter(Intent.ACTION_BATTERY_CHANGED))
+        }.getOrNull()
+        updateBatteryFromIntent(sticky)
+
+        val receiver = object : BroadcastReceiver() {
+            override fun onReceive(ctx: Context?, intent: Intent?) {
+                when (intent?.action) {
+                    Intent.ACTION_BATTERY_CHANGED -> updateBatteryFromIntent(intent)
+                }
+                refreshEnhancerState(appCtx)
+            }
+        }
+        enhancerReceiver = receiver
+        val filter = IntentFilter().apply {
+            addAction(Intent.ACTION_BATTERY_CHANGED)
+            addAction(PowerManager.ACTION_POWER_SAVE_MODE_CHANGED)
+        }
+        runCatching { appCtx.registerReceiver(receiver, filter) }
+
+        if (Build.VERSION.SDK_INT >= 29) {
+            val pm = appCtx.getSystemService(Context.POWER_SERVICE) as? PowerManager
+            if (pm != null) {
+                val listener = PowerManager.OnThermalStatusChangedListener {
+                    runOnMainThread {
+                        if (enhancerMonitorContext != null) refreshEnhancerState(appCtx)
+                    }
+                }
+                enhancerThermalListener = listener
+                runCatching { pm.addThermalStatusListener(listener) }
+            }
+        }
+    }
+
+    private fun unregisterEnhancerMonitors() {
+        val appCtx = enhancerMonitorContext ?: return
+        enhancerMonitorContext = null
+        enhancerReceiver?.let { r -> runCatching { appCtx.unregisterReceiver(r) } }
+        enhancerReceiver = null
+        if (Build.VERSION.SDK_INT >= 29) {
+            val listener = enhancerThermalListener as? PowerManager.OnThermalStatusChangedListener
+            enhancerThermalListener = null
+            if (listener != null) {
+                val pm = appCtx.getSystemService(Context.POWER_SERVICE) as? PowerManager
+                runCatching { pm?.removeThermalStatusListener(listener) }
+            }
+        }
+    }
+
+    private fun updateBatteryFromIntent(intent: Intent?) {
+        if (intent == null) return
+        val level = intent.getIntExtra(BatteryManager.EXTRA_LEVEL, -1)
+        val scale = intent.getIntExtra(BatteryManager.EXTRA_SCALE, -1)
+        if (level >= 0 && scale > 0) {
+            enhancerBatteryPercent = (level * 100) / scale
+        }
+        val status = intent.getIntExtra(BatteryManager.EXTRA_STATUS, -1)
+        enhancerIsCharging = status == BatteryManager.BATTERY_STATUS_CHARGING ||
+            status == BatteryManager.BATTERY_STATUS_FULL ||
+            intent.getIntExtra(BatteryManager.EXTRA_PLUGGED, 0) != 0
+    }
+
     private val tracksAnalyticsListener = object : AnalyticsListener {
 
         override fun onVideoInputFormatChanged(
@@ -2106,7 +2386,23 @@ class CS3IPlayer : IPlayer {
             format: Format,
             decoderReuseEvaluation: DecoderReuseEvaluation?
         ) {
+            val hdr = ColorInfo.isTransferHdr(format.colorInfo)
+            if (hdr && !enhancerIsHdr) {
+                enhancerIsHdr = true
+                enhancerMonitorContext?.let(::refreshEnhancerState)
+                    ?: CloudStreamPlayback.videoEnhancerBridge?.updateActivePreset(VideoEnhancePreset.OFF)
+            }
             event(TracksChangedEvent())
+        }
+
+        override fun onDroppedVideoFrames(
+            eventTime: AnalyticsListener.EventTime,
+            droppedFrames: Int,
+            elapsedMs: Long
+        ) {
+            if (hasActiveVideoEffects && enhancerPolicy.recordDroppedFramesWindow(droppedFrames, elapsedMs)) {
+                enhancerMonitorContext?.let(::refreshEnhancerState)
+            }
         }
 
         override fun onAudioInputFormatChanged(

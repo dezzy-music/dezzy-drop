@@ -28,4 +28,9 @@
     <string name="xmix_effect_reverb">混响弥漫</string>
     <string name="xmix_effect_filter">滤波器扫频</string>
     <string name="xmix_test_title">在这首歌上试听</string>
+    <string name="xmix_gapless_desc">彼此无缝衔接的专辑曲目将直接连续播放，不进行混音</string>
+    <string name="xmix_art_transition">封面过渡</string>
+    <string name="xmix_art_transition_desc">歌曲切换混音时封面逐渐淡入</string>
+    <string name="xmix_mini_art_transition">迷你播放器封面过渡</string>
+    <string name="xmix_mini_art_transition_desc">在迷你播放器中使用相同的过渡效果</string>
 </resources>

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="movies_and_series">Filme und Serien</string>
+    <string name="cloudstream_movies_credit">Filme und Serien basierend auf CloudStream</string>
+</resources>

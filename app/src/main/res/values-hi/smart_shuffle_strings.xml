@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="smart_shuffle_off_text">सूची के क्रम में गाने।</string>
+    <string name="smart_shuffle_normal_text">सिर्फ़ आपके गाने मिलाता है।</string>
+    <string name="smart_shuffle_smart">स्मार्ट</string>
+    <string name="smart_shuffle_smart_text">आपके गानों को सूची से मेल खाते नए गानों के साथ मिलाता है।</string>
+    <string name="smart_shuffle_offline">इंटरनेट चाहिए। आप कनेक्ट होते ही यह अपने-आप वापस आ जाता है।</string>
+    <string name="smart_shuffle_amount">नए गाने</string>
+    <string name="smart_shuffle_amount_text">आपके हर %1$d गाने के लिए 1</string>
+    <string name="smart_shuffle_few">कम</string>
+    <string name="smart_shuffle_on_toast">स्मार्ट शफ़ल चालू</string>
+    <string name="smart_shuffle_for_list">इस सूची के लिए</string>
+    <string name="smart_shuffle_mixing">आपकी सूची के साथ मिलाया जा रहा है</string>
+    <string name="smart_shuffle_add">सूची में जोड़ें</string>
+    <string name="smart_shuffle_remove">इस सूची के लिए सुझाव न दें</string>
+    <string name="smart_shuffle_added">%1$s में जोड़ा गया</string>
+    <string name="smart_shuffle_removed">इस सूची के लिए अब दोबारा सुझाव नहीं दिया जाएगा</string>
+</resources>

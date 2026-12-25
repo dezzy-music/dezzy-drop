@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Phone copy on the computer and "Sigue en la PC" -->
+    <string name="copia_toggle_title">Copia de todo mi celular</string>
+    <string name="copia_toggle_sub">Listas, canciones guardadas, álbumes, artistas, historial, radios, podcasts y audiolibros se copian a tu computadora, y después solo los cambios. Nunca contraseñas ni claves.</string>
+    <string name="copia_off">Apagada. No se copia nada.</string>
+    <string name="copia_running">Copiando… %1$d de %2$d</string>
+    <string name="copia_failed">Se cortó. Sigue sola cuando tu computadora vuelva.</string>
+    <string name="copia_never">Esperando la primera copia</string>
+    <string name="copia_last">Última copia: %1$s</string>
+    <string name="copia_counts">%1$d listas, %2$d canciones</string>
+    <string name="copia_now">Copiar ahora</string>
+    <string name="sigue_moved_title">Pasó a tu PC</string>
+    <string name="sigue_moved_sub">Toca para traerla de vuelta</string>
+</resources>

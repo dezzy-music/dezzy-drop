@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="xmix_back">مختبر الصوت</string>
+    <string name="xmix_crossmix">CrossMix</string>
+    <string name="xmix_off_desc">ممل ممل ممل</string>
+    <string name="xmix_auto">التداخل التلقائي</string>
+    <string name="xmix_auto_desc">مزج ناعم لمدة %1$d ثانية من كل أغنية إلى التي تليها</string>
+    <string name="xmix_manual">التداخل اليدوي</string>
+    <string name="xmix_manual_desc">ضبط تداخل مخصص</string>
+    <string name="xmix_crossmix_desc">بأسلوب الدي جي: يقرأ سرعة كل أغنية وإيقاعها ومقامها وطاقتها ومكان صوتها، ثم يختار واحداً من 27 انتقالاً يناسبها، حتى لا يغني صوتان فوق بعضهما أبداً</string>
+    <string name="xmix_crossmix_desc_unavailable">ما زال قيد الضبط، لذلك لا يمكن تفعيله بعد. مزجات بأسلوب الدي جي تقرأ سرعة كل أغنية وإيقاعها ومقامها وصوتها</string>
+    <string name="xmix_gapless">إبقاء الألبومات المتصلة كما هي</string>
+    <string name="xmix_gapless_desc">مقاطع الألبوم التي تتصل ببعضها مباشرة تُشغَّل دون مزج</string>
+    <string name="xmix_art_transition">انتقال الغلاف</string>
+    <string name="xmix_art_transition_desc">يظهر الغلاف تدريجياً أثناء مزج الأغاني</string>
+    <string name="xmix_mini_art_transition">انتقال الغلاف في المشغل المصغر</string>
+    <string name="xmix_mini_art_transition_desc">الشيء نفسه في المشغل المصغر</string>
+    <string name="xmix_transport_title">انتقال الإيقاف المؤقت والتشغيل والتقدم والرجوع</string>
+    <string name="xmix_fade_enable">تفعيل التلاشي</string>
+    <string name="xmix_fade_enable_desc">يخفت الصوت تدريجياً عند الإيقاف المؤقت أو التخطي، ويعود عند التشغيل</string>
+    <string name="xmix_layered_effect">تأثير متراكب</string>
+    <string name="xmix_layered_effect_desc">تأثير CrossMix فوق التلاشي، مثل ذيل صدى أو دوران الأسطوانة إلى الخلف</string>
+    <string name="xmix_choose_effect">اختر تأثيراً</string>
+    <string name="xmix_effect_echo">صدى</string>
+    <string name="xmix_effect_rewind">ترجيع</string>
+    <string name="xmix_effect_tape_stop">توقف الشريط</string>
+    <string name="xmix_effect_far_away">تلاشٍ نحو البعيد</string>
+    <string name="xmix_effect_reverb">موجة الصدى</string>
+    <string name="xmix_effect_filter">اكتساح المرشّح</string>
+    <string name="xmix_test_title">جرّب على هذه الأغنية</string>
+</resources>

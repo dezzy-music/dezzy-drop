@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tv_channels">टीवी चैनल</string>
+    <string name="ext_paste">चिपकाएँ</string>
+    <string name="ext_install_all">पूरा कैटलॉग इंस्टॉल करें (%1$d)</string>
+    <string name="ext_installing">%2$d में से %1$d इंस्टॉल हो रहे हैं</string>
+    <string name="ext_installing_body">पूरा होते ही फ़िल्में और सीरीज़ अपने आप खुल जाएँगी।</string>
+    <string name="ext_install_some">%2$d में से %1$d इंस्टॉल हुए। बाकी के लिए फिर से कोशिश कर सकते हैं।</string>
+    <string name="ext_install_failed">कुछ भी इंस्टॉल नहीं हो सका। अपना कनेक्शन जाँचें और फिर से कोशिश करें।</string>
+    <string name="ext_watch">फ़िल्में और सीरीज़ देखें</string>
+    <string name="ext_catalog_empty">इस कैटलॉग में इंस्टॉल करने के लिए कोई एक्सटेंशन नहीं है।</string>
+    <string name="ext_adult_left_out">वयस्क सामग्री वाले एक्सटेंशन शामिल नहीं हैं।</string>
+    <string name="ext_not_installed">इसका कैटलॉग अभी इंस्टॉल नहीं है</string>
+</resources>

@@ -6,11 +6,16 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.res.stringResource
 import com.mochyy.mochymusic.R
 import com.mochyy.mochymusic.link.phone.PairedDevice
+import com.mochyy.mochymusic.playback.CastConnectionHandler
 import com.mochyy.mochymusic.ui.screens.devices.DevicesLink
 import com.mochyy.mochymusic.ui.screens.devices.icon
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withTimeoutOrNull
 
 // the paired devices around right now that this phone may steer, the ones the change playback sheet can move the song to
 @Composable
@@ -24,7 +29,13 @@ internal fun rememberLinkOutputs(link: DevicesLink): List<PairedDevice> {
 
 // one paired device as a place to play: picking it moves what plays here over there and this phone steers it, the one already steered shows as picked
 @Composable
-internal fun LinkOutputRow(link: DevicesLink, device: PairedDevice, steered: Boolean) {
+internal fun LinkOutputRow(
+    link: DevicesLink,
+    device: PairedDevice,
+    steered: Boolean,
+    cast: CastConnectionHandler? = null,
+) {
+    val scope = rememberCoroutineScope()
     DeviceRow(
         label = device.name,
         detail = stringResource(if (steered) R.string.ps_device_link_playing_there else R.string.ps_device_link_play_there),
@@ -32,8 +43,15 @@ internal fun LinkOutputRow(link: DevicesLink, device: PairedDevice, steered: Boo
         selected = steered,
         onClick = {
             if (!steered) {
-                link.remote.start(device, handOver = false)
-                link.remote.handOver()
+                scope.launch {
+                    // the tv lets go first: that puts its second back on this phone's player, which is the one handed over
+                    if (cast?.isCasting?.value == true) {
+                        cast.disconnect()
+                        withTimeoutOrNull(5_000L) { cast.isCasting.first { !it } }
+                    }
+                    link.remote.start(device, handOver = false)
+                    link.remote.handOver()
+                }
             }
         },
     )

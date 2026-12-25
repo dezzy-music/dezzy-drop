@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dj_card_tagline">Votre DJ · %1$s</string>
+    <string name="dj_card_today">Aujourd\'hui, je lance %1$s.</string>
+    <string name="dj_card_join3">%1$s, %2$s et %3$s</string>
+    <string name="dj_card_today_none">Je prépare votre session à partir de ce que vous écoutez.</string>
+    <string name="dj_card_today_short">Aujourd\'hui : %1$s et %2$d autres</string>
+    <string name="dj_card_today_short_one">Aujourd\'hui : %1$s</string>
+    <string name="dj_card_mood_cd">Choisir une ambiance, actuellement %1$s</string>
+    <string name="dj_card_open_cd">Votre DJ, ouvrir la cabine</string>
+    <string name="dj_card_on_air">À l\'antenne · %1$s</string>
+    <string name="dj_card_open">Ouvrir la cabine</string>
+    <string name="dj_card_follows">À suivre : %1$s.</string>
+    <string name="dj_card_end_title">Terminer la session ?</string>
+    <string name="dj_card_end_body">La musique continue, le DJ arrête simplement de parler.</string>
+    <string name="dj_card_keep">Continuer</string>
+    <string name="dj_card_first_label">Découvrez votre DJ</string>
+    <string name="dj_card_first_title">Salut, je suis\nvotre DJ</string>
+    <string name="dj_card_first_body">Je crée des sessions à partir de vos goûts et je parle entre les titres. Vous utilisez vos propres clés.</string>
+    <string name="dj_card_first_short">Avec vos propres clés</string>
+    <string name="dj_card_meet">Me rencontrer</string>
+    <string name="dj_card_offline_tag">Votre DJ · %1$s · hors ligne</string>
+    <string name="dj_card_offline_title">Pas de connexion</string>
+    <string name="dj_card_offline_body">Je joue votre musique enregistrée et je reprends la parole dès le retour du réseau.</string>
+    <string name="dj_card_offline_start">Démarrer avec la musique enregistrée</string>
+    <string name="dj_card_offline_none">Connectez-vous pour que le DJ prépare votre session</string>
+    <string name="dj_card_offline_short">Votre musique enregistrée continue</string>
+    <plurals name="dj_card_talk_in">
+        <item quantity="one">Je reparle dans %1$d titre.</item>
+        <item quantity="other">Je reparle dans %1$d titres.</item>
+    </plurals>
+</resources>

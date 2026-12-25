@@ -66,6 +66,8 @@ import com.mochyy.mochymusic.module.catalog.AlbumItem
 import com.mochyy.mochymusic.module.catalog.ArtistItem
 import com.mochyy.mochymusic.module.catalog.PlaylistItem
 import com.mochyy.mochymusic.module.catalog.SongItem
+import com.mochyy.mochymusic.i18n.appText
+import com.mochyy.mochymusic.i18n.appPlural
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -228,7 +230,7 @@ fun SectionDetailScreen(
         onShuffleClick = { playAll(shuffled = true) },
         query = query,
         onQueryChange = { query = it },
-        searchPlaceholder = "Search in $title",
+        searchPlaceholder = stringResource(R.string.txt_search_in, title),
         onBackClick = { navController.navigateUp() },
         onBackLongClick = { navController.backToMain() },
         creator = accountName,
@@ -350,13 +352,13 @@ private fun rowText(item: Any): Pair<String, String> = when (item) {
         item.artists.joinToString { it.name }.ifBlank { null },
         item.album.year?.toString(),
     ).joinToString(" • ")
-    is Playlist -> item.playlist.name to "${item.songCount} songs"
-    is Artist -> item.title to "Artist"
+    is Playlist -> item.playlist.name to appPlural(R.plurals.txt_songs_count, item.songCount, item.songCount)
+    is Artist -> item.title to appText(R.string.item_kind_artist)
     is AlbumItem -> item.title to listOfNotNull(
         item.artists?.joinToString { it.name }?.ifBlank { null },
         item.year?.toString(),
     ).joinToString(" • ")
-    is ArtistItem -> item.title to "Artist"
+    is ArtistItem -> item.title to appText(R.string.item_kind_artist)
     is PlaylistItem -> item.title to listOfNotNull(item.author?.name, item.songCountText).joinToString(" • ")
     else -> "" to ""
 }

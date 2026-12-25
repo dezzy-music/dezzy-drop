@@ -17,7 +17,6 @@ import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -33,6 +32,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.mochyy.mochymusic.R
+import com.mochyy.mochymusic.ui.component.SkeletonRows
 import com.mochyy.mochymusic.video.data.model.Comment
 import com.mochyy.mochymusic.video.data.model.distinctByNonBlankKey
 import kotlinx.coroutines.flow.drop
@@ -183,7 +183,7 @@ fun FlowCommentsList(
                         contentAlignment = Alignment.Center,
                     ) {
                         if (isLoadingMore) {
-                            CircularProgressIndicator(modifier = Modifier.size(24.dp))
+                            SkeletonRows()
                         }
                     }
                 }
@@ -201,7 +201,7 @@ private fun CommentsLoadingMoreRow() {
                 .padding(vertical = 16.dp),
         contentAlignment = Alignment.Center,
     ) {
-        CircularProgressIndicator(modifier = Modifier.size(24.dp))
+        SkeletonRows()
     }
 }
 

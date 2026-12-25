@@ -25,8 +25,8 @@
     <string name="dj_card_keep">Keep going</string>
     <string name="dj_card_first_label">Meet your DJ</string>
     <string name="dj_card_first_title">Hi, I\'m\nyour DJ</string>
-    <string name="dj_card_first_body">I build sessions from what you listen to and talk between songs. Free.</string>
-    <string name="dj_card_first_short">Free, no key</string>
+    <string name="dj_card_first_body">I build sessions from what you listen to and talk between songs. You bring your own keys.</string>
+    <string name="dj_card_first_short">With your own keys</string>
     <string name="dj_card_meet">Meet me</string>
     <string name="dj_card_offline_tag">Your DJ · %1$s · offline</string>
     <string name="dj_card_offline_title">No connection</string>

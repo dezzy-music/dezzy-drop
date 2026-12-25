@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="audiopass_hub_title">Audio Pass</string>
+    <string name="audiopass_joined">%1$s · %2$s</string>
+    <string name="audiopass_status_driven">Управляется Dezzy</string>
+    <string name="audiopass_status_bluetooth">Bluetooth</string>
+    <string name="audiopass_info_bitperfect">Bit-perfect</string>
+    <string name="audiopass_info_id">ID</string>
+    <string name="audiopass_value_uac">UAC %1$d</string>
+    <string name="audiopass_value_le_audio">LE Audio</string>
+    <string name="audiopass_bt_permission_hint">Dezzy нужно разрешение «Устройства поблизости», чтобы видеть кодек наушников.</string>
+    <string name="audiopass_resampler">Собственный Hi-Fi ресемплер Dezzy</string>
+    <string name="audiopass_resampler_desc">Только для динамика и разъёма наушников. Треки приводятся к частоте телефона более чистым фильтром, чем у Android.</string>
+    <string name="audiopass_mode_native_desc">Dezzy сам декодирует FLAC через libFLAC и передаёт каждый трек на ЦАП с его родной частотой. Собственный фильтр Dezzy включается только если ЦАП не поддерживает эту частоту.</string>
+    <string name="audiopass_mode_bit_perfect">Bit-perfect</string>
+    <string name="audiopass_mode_direct_usb_desc">Dezzy напрямую управляет ЦАП на любой версии Android и задаёт громкость на самом ЦАП. Запрашивает доступ к USB.</string>
+    <string name="audiopass_mode_exclusive_usb_desc">ЦАП выделяется исключительно для Dezzy на частоте трека. Не каждый телефон это разрешает.</string>
+    <string name="audiopass_mode_exclusive_dac_desc">Для плееров со встроенным ЦАП: разъём наушников выделяется исключительно для Dezzy.</string>
+    <string name="audiopass_now_inexact">Идёт на %1$s без изменений, но сэмплы этого трека уже были округлены до попадания в Dezzy.</string>
+    <string name="audiopass_usb_no_dac">Подключи USB-ЦАП, а Dezzy сделает всё остальное.</string>
+    <string name="audiopass_usb_driver_mochy">Собственный Dezzy</string>
+    <string name="audiopass_usb_driver_libusb">libusb</string>
+    <string name="audiopass_usb_driver_desc">Собственный драйвер Dezzy работает с ЦАП напрямую. libusb — открытая библиотека, используемая многими USB-плеерами; попробуй её, если ЦАП щёлкает, молчит или не запускается.</string>
+    <string name="audiopass_dac_volume_desc">Задаётся на самом ЦАП, поэтому музыка не масштабируется. Кнопки громкости тоже управляют ей.</string>
+    <string name="audiopass_stat_skip_no_access">Dezzy пока не может использовать ЦАП. Нажми «Разрешить доступ к USB» на странице Audio Pass</string>
+    <string name="audiopass_now_converted">Эксклюзивно для %1$s · %2$s → %3$s кГц · %4$s бит. ЦАП не поддерживает частоту трека, поэтому его преобразует фильтр Dezzy.</string>
+    <string name="audiopass_now_scaled">Эксклюзивно для %1$s · %2$s кГц · %3$s бит, но при громкости ниже максимума Android может масштабировать сэмплы. Для bit-perfect убавь усилитель и поставь громкость телефона на максимум.</string>
+</resources>

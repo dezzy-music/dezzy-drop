@@ -289,4 +289,7 @@
     <string name="new_version_available">גירסה חדשה זמינה</string>
     <string name="translation_models">מודלים של תרגום</string>
     <string name="clear_translation_models">ניקוי מודלי תרגום</string>
+
+    <!-- Dezzy Firma (from OpenTune) -->
+    <string name="firma_home">בית</string>
 </resources>

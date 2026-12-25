@@ -20,6 +20,7 @@
             android:layout_margin="10dp" />
 
     <ProgressBar
+            android:indeterminateDrawable="@drawable/skeleton_bar"
             android:layout_margin="20dp"
 
             android:layout_gravity="center"

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="origin_card_queue_empty_hint">Включи что-нибудь в Dezzy</string>
+    <string name="origin_card_liked_empty_hint">Треки, которые тебе понравятся в Dezzy, появятся здесь</string>
+    <string name="origin_card_local_empty_hint">Треки, скачанные в Dezzy, появятся здесь</string>
+</resources>

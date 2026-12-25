@@ -34,6 +34,8 @@ import androidx.savedstate.setViewTreeSavedStateRegistryOwner
 import kotlin.math.abs
 import kotlin.math.hypot
 import kotlin.math.roundToInt
+import com.mochyy.mochymusic.R
+import com.mochyy.mochymusic.i18n.appText
 
 // the cover rests this far from the side of the screen, and keeps this clear of the status and navigation bars
 private val EdgeGap = 8.dp
@@ -150,7 +152,7 @@ internal class PillWindow(
                 blurBehindRadius = (blurDp * density).roundToInt().coerceIn(0, 80)
             }
         }
-        title = "Floating lyrics"
+        title = appText(R.string.settings_floating_lyrics)
         noMoveAnimation()
     }
 

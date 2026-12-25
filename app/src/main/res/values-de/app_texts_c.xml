@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="txt_c_answered">%1$s hat mit %2$d geantwortet</string>
+    <string name="txt_c_asking_for_the_stream">Stream wird angefragt…</string>
+    <string name="txt_c_didn_t_answer">%1$s hat nicht geantwortet</string>
+    <string name="txt_c_find_the_song">Song finden</string>
+    <string name="txt_c_lol_nice_try">lol netter Versuch</string>
+    <string name="txt_c_no_matching_recording_of">Keine passende Aufnahme von „%1$s“</string>
+    <string name="txt_c_no_matching_recording_on">Keine passende Aufnahme auf %1$s</string>
+    <string name="txt_c_not_on">Nicht auf %1$s</string>
+    <string name="txt_c_searching">Suche auf %1$s…</string>
+</resources>

@@ -6,6 +6,7 @@
 package com.mochyy.mochymusic.ui.screens.timemachine
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.FiniteAnimationSpec
@@ -28,7 +29,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -56,7 +56,19 @@ import androidx.navigation.NavController
 import com.mochyy.mochymusic.LocalDatabase
 import com.mochyy.mochymusic.R
 import com.mochyy.mochymusic.songdna.storyPalette
+import com.mochyy.mochymusic.timemachine.TimeMachineEpochs
 import com.mochyy.mochymusic.timemachine.TimeMachineRules
+import com.mochyy.mochymusic.ui.component.SkeletonPage
+import com.mochyy.mochymusic.ui.component.viaje.Viaje3d
+import com.mochyy.mochymusic.ui.component.viaje.Viaje3dState
+import com.mochyy.mochymusic.ui.component.viaje.ViajePhase
+import com.mochyy.mochymusic.ui.component.viaje.ViajePill
+import com.mochyy.mochymusic.ui.component.viaje.ViajeRound
+import com.mochyy.mochymusic.ui.component.viaje.rememberViaje3d
+import com.mochyy.mochymusic.ui.component.viaje.viajeLook
+import com.mochyy.mochymusic.ui.component.viaje.viajeShade
+import com.mochyy.mochymusic.ui.screens.experiences.experiencePageColor
+import com.mochyy.mochymusic.ui.theme.LocalAppPalette
 import com.mochyy.mochymusic.ui.screens.recap.ListeningStats
 import com.mochyy.mochymusic.ui.screens.recap.RecapRepository
 import com.mochyy.mochymusic.ui.screens.recap.StatsRange
@@ -69,8 +81,6 @@ import com.mochyy.mochymusic.ui.screens.songdna.dnaColor
 import com.mochyy.mochymusic.ui.screens.songdna.dnaReduced
 import com.mochyy.mochymusic.ui.screens.songdna.dnaRise
 import com.mochyy.mochymusic.ui.screens.songdna.rememberDnaTone
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.withContext
 import java.text.NumberFormat
 import java.time.LocalDate
 import java.time.Month
@@ -78,11 +88,15 @@ import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
 import java.time.format.TextStyle
 import java.util.Locale
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 private const val StagePick = 0
 private const val StageStory = 1
 private const val StageResult = 2
 private const val StageEmpty = 3
+private const val StageEpochs = 4
+private const val StageEpochList = 5
 
 /** The tone used before a cover has been read (the blue of the sketch). */
 private const val DefaultTone = 0x6FCCF7
@@ -101,6 +115,10 @@ fun TimeMachineScreen(navController: NavController, startYear: Int = 0, startMon
     var month by rememberSaveable { mutableIntStateOf(if (fromCard) startMonth.coerceIn(1, 12) else today.monthValue) }
     var sharing by rememberSaveable { mutableStateOf(false) }
     var traveling by remember { mutableStateOf(false) }
+    var epoch by rememberSaveable { mutableIntStateOf(TimeMachineEpochs.indexOf(today.year)) }
+    // one 3D page (assets/viaje3d/epocas.js) serves the month tunnel, the journey and the eras; it is only alive on those screens
+    val viaje = rememberViaje3d()
+    val show3d = stage == StagePick || stage == StageEpochs
 
     var firstMillis by remember { mutableStateOf<Long?>(null) }
     var timeline by remember { mutableStateOf<TimeMachineRules.Timeline?>(null) }
@@ -141,7 +159,7 @@ fun TimeMachineScreen(navController: NavController, startYear: Int = 0, startMon
     }
 
     BackHandler(enabled = sharing || stage != StagePick) {
-        if (sharing) sharing = false else stage = StagePick
+        if (sharing) sharing = false else if (stage == StageEpochList) stage = StageEpochs else stage = StagePick
     }
 
     fun go(to: Int) {
@@ -151,16 +169,43 @@ fun TimeMachineScreen(navController: NavController, startYear: Int = 0, startMon
     fun travel() {
         if (reduced) go(StageStory) else traveling = true
     }
+    val flat3d = viaje.phase != ViajePhase.Failed
 
     val era = TimeMachineRules.eraFor(year)
     val tint = if (hasMusic) dnaColor(toneRgb) else TmGrey
 
-    Box(Modifier.fillMaxSize().background(Color.Black)) {
-        if (stage == StagePick || stage == StageStory) HideAppChrome()
+    Box(Modifier.fillMaxSize().background(if (show3d || stage == StageEmpty || stage == StageEpochList) experiencePageColor() else Color.Black)) {
+        if (stage == StagePick || stage == StageStory || stage == StageEpochs || stage == StageEpochList) HideAppChrome()
+        if (show3d) Viaje3d("epocas", viaje, viajeLook(), reduced, Modifier.fillMaxSize())
         when (stage) {
+            StageEpochs ->
+                TimeMachineEpochsStage(
+                    viaje = viaje,
+                    startIndex = epoch,
+                    today = today,
+                    reduced = reduced,
+                    onSettled = { epoch = it },
+                    onList = { go(StageEpochList) },
+                    onBack = { go(StagePick) },
+                )
+            StageEpochList -> {
+                val e = TimeMachineEpochs.all[epoch.coerceIn(0, TimeMachineEpochs.all.lastIndex)]
+                val hitsYear = TimeMachineEpochs.hitsYear(e, today.year)
+                TimeMachineEmptyView(
+                    year = hitsYear ?: e.startYear,
+                    message = stringResource(e.lineRes),
+                    goToLabel = null,
+                    onGoTo = {},
+                    onBack = { go(StageEpochs) },
+                    query = TimeMachineEpochs.searchFor(e, today.year),
+                    listTitle = if (hitsYear == null) stringResource(e.titleRes) else null,
+                    headline = epochDate(e),
+                    subtitle = stringResource(e.deviceRes),
+                )
+            }
             StageStory ->
                 if (shown == null || timeline == null) {
-                    Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator(color = Color.White) }
+                    Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { SkeletonPage(color = Color.White) }
                 } else {
                     TimeMachineStory(
                         stats = shown,
@@ -172,9 +217,9 @@ fun TimeMachineScreen(navController: NavController, startYear: Int = 0, startMon
                 }
             StageResult ->
                 if (shown == null) {
-                    Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator(color = Color.White) }
+                    Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { SkeletonPage(color = Color.White) }
                 } else {
-                    TimeMachineResultView(stats = shown, tone = toneRgb, onBack = { go(StagePick) }, onShare = { sharing = true })
+                    TimeMachineResultView(stats = shown, tone = toneRgb, onBack = { go(StagePick) }, onShare = { sharing = true }, timeline = timeline, viaje = viaje, reduced = reduced)
                 }
             StageEmpty -> {
                 val first = remember(firstMillis) { TimeMachineRules.firstMonth(firstMillis) }
@@ -230,8 +275,11 @@ fun TimeMachineScreen(navController: NavController, startYear: Int = 0, startMon
                     stats = shown,
                     toneRgb = toneRgb,
                     tint = tint,
+                    viaje = viaje,
+                    flat3d = flat3d,
                     onTravel = { travel() },
                     onEmpty = { go(StageEmpty) },
+                    onEpochs = { go(StageEpochs) },
                     onBack = { navController.popBackStack() },
                 )
         }
@@ -242,6 +290,7 @@ fun TimeMachineScreen(navController: NavController, startYear: Int = 0, startMon
                 tint = tint,
                 flood = dnaColor(storyPalette(toneRgb).top),
                 year = year,
+                flat = flat3d,
                 monthLabel = if (yearMode) null else monthName(month).cap(),
                 onSkip = {
                     go(StageStory)
@@ -268,33 +317,79 @@ private fun PickStage(
     stats: ListeningStats?,
     toneRgb: Int,
     tint: Color,
+    viaje: Viaje3dState,
+    flat3d: Boolean,
     onTravel: () -> Unit,
     onEmpty: () -> Unit,
+    onEpochs: () -> Unit,
     onBack: () -> Unit,
 ) {
     val reduced = dnaReduced()
+    // over the 3D the texts follow the theme; the old dark screen (3D that did not start) keeps white
+    val ink = if (flat3d) LocalAppPalette.current.primary else Color.White
     val era = TimeMachineRules.eraFor(year)
     val tintNow by animateColorAsState(tint, if (reduced) snap() else tween(500), label = "tmTint")
     val fade: FiniteAnimationSpec<Float> = if (reduced) snap() else tween(300)
     val startYear = remember(firstMillis, today) { TimeMachineRules.rulerStartYear(firstMillis, today) }
     val canTravel = hasMusic && stats != null && !stats.isEmpty
+    val months = remember { (1..12).map { monthName(it).cap() } }
+    val count = if (yearMode) today.year - startYear + 1 else (today.year - startYear + 1) * 12
+    val last = if (yearMode) count - 1 else TimeMachineRules.monthIndex(startYear, today.year, today.monthValue)
+    val selected = if (yearMode) year - startYear else TimeMachineRules.monthIndex(startYear, year, month)
+    val cover = stats?.topSongs?.firstOrNull()
+    val coverIds = stats?.topSongs.orEmpty().filter { it.thumbnailUrl != null }.take(8).map { it.id }
+    val ready = viaje.phase == ViajePhase.Ready
+
+    // the 3D: the tunnel of real months, coloured by the cover of the month's most played song; the finger drives its position
+    LaunchedEffect(ready, yearMode, startYear, last, cover?.id) {
+        if (!ready || !flat3d) return@LaunchedEffect
+        if (cover?.thumbnailUrl != null) {
+            viaje.covers[cover.id] = cover.thumbnailUrl
+            viaje.call("cancion(${org.json.JSONObject.quote(cover.id)})")
+        } else {
+            viaje.call("tinta('${(toneRgb shr 16) and 255},${(toneRgb shr 8) and 255},${toneRgb and 255}')")
+        }
+        stats?.topSongs.orEmpty().forEach { song -> song.thumbnailUrl?.let { viaje.covers[song.id] = it } }
+        viaje.showTunnelFor(months, startYear, yearMode, last, coverIds)
+        viaje.call("p($selected)")
+    }
+    LaunchedEffect(ready, selected) { if (ready) viaje.call("p($selected)") }
 
     Box(Modifier.fillMaxSize()) {
-        DnaBackdrop(if (hasMusic) toneRgb else null)
+        // the texts start under the header and 250 dp of tunnel: the shade is already dense there, so the names of the tunnel do not mix with them
+        if (flat3d) {
+            val clear = tmTopInset() + 215.dp
+            val shade = viajeShade()
+            Box(
+                Modifier.fillMaxSize().padding(top = clear).background(
+                    Brush.verticalGradient(0f to shade.copy(alpha = 0f), 0.17f to shade.copy(alpha = 0.74f), 0.5f to shade.copy(alpha = 0.88f), 1f to shade.copy(alpha = 0.96f)),
+                ),
+            )
+        } else DnaBackdrop(if (hasMusic) toneRgb else null)
         Column(Modifier.fillMaxSize()) {
             Row(
                 verticalAlignment = Alignment.CenterVertically,
                 modifier = Modifier.fillMaxWidth().padding(start = 12.dp, end = 20.dp, top = tmTopInset() + 8.dp, bottom = 8.dp),
             ) {
-                SocialIconButton(R.drawable.arrow_back, stringResource(R.string.timemachine_back), onBack)
+                if (flat3d) {
+                    ViajeRound(R.drawable.arrow_back, stringResource(R.string.timemachine_back), onBack)
+                } else {
+                    SocialIconButton(R.drawable.arrow_back, stringResource(R.string.timemachine_back), onBack)
+                }
                 Spacer(Modifier.width(12.dp))
-                ModeToggle(yearMode, onYearMode, Modifier.weight(1f))
+                ModeToggle(yearMode, onYearMode, Modifier.weight(1f), ink)
+                Spacer(Modifier.width(12.dp))
+                ViajeRound(R.drawable.history, stringResource(R.string.epocas_open_cd), onEpochs, tint = if (flat3d) Color.Unspecified else Color.White)
             }
             Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = 24.dp)) {
-                Box(Modifier.fillMaxWidth().height(220.dp).dnaRise(0), contentAlignment = Alignment.Center) {
-                    TimeMachineRings(tintNow, Modifier.fillMaxSize(), count = 5, first = 70.dp, gap = 26.dp, alpha = 0.5f)
-                    Crossfade(era, animationSpec = fade, label = "tmDevice") {
-                        TimeMachineDevice(it, tintNow, Modifier.size(160.dp), glow = 0.5f)
+                if (flat3d) {
+                    Spacer(Modifier.height(250.dp))
+                } else {
+                    Box(Modifier.fillMaxWidth().height(220.dp).dnaRise(0), contentAlignment = Alignment.Center) {
+                        TimeMachineRings(tintNow, Modifier.fillMaxSize(), count = 5, first = 70.dp, gap = 26.dp, alpha = 0.5f)
+                        Crossfade(era, animationSpec = fade, label = "tmDevice") {
+                            TimeMachineDevice(it, tintNow, Modifier.size(160.dp), glow = 0.5f)
+                        }
                     }
                 }
                 Text(
@@ -303,16 +398,16 @@ private fun PickStage(
                     modifier = Modifier.padding(top = 8.dp).semantics { heading() },
                 )
                 if (yearMode) {
-                    RollingNumber(year.toString(), tmGiantStyle(120), Modifier.padding(top = 2.dp))
+                    RollingNumber(year.toString(), tmGiantStyle(120, ink), Modifier.padding(top = 2.dp))
                     val months = timeline?.yearMonthMs(year)
                     val best = months?.let { TimeMachineRules.busiestMonth(it) }
                     if (months != null && best != null) {
                         Row(Modifier.padding(top = 6.dp), verticalAlignment = Alignment.CenterVertically) {
-                            Icon(painterResource(R.drawable.history), null, tint = Color.White, modifier = Modifier.size(20.dp))
+                            Icon(painterResource(R.drawable.history), null, tint = ink, modifier = Modifier.size(20.dp))
                             Spacer(Modifier.width(8.dp))
                             Text(
                                 stringResource(R.string.timemachine_busiest, monthName(best), durationText(months[best - 1])),
-                                style = socialTextStyle(15, FontWeight.Bold),
+                                style = socialTextStyle(15, FontWeight.Bold, ink),
                             )
                         }
                     }
@@ -320,9 +415,9 @@ private fun PickStage(
                     val name = monthName(month).cap()
                     val size = (300f / (name.length.coerceAtLeast(1) * 0.48f)).coerceIn(56f, 120f).toInt()
                     Crossfade(name, animationSpec = fade, label = "tmMonth") {
-                        Text(it, style = tmGiantStyle(size), maxLines = 1, softWrap = false, modifier = Modifier.padding(top = 2.dp))
+                        Text(it, style = tmGiantStyle(size, ink), maxLines = 1, softWrap = false, modifier = Modifier.padding(top = 2.dp))
                     }
-                    RollingNumber(year.toString(), tmGiantStyle(32, Color.White.copy(alpha = 0.75f)), Modifier.padding(top = 2.dp))
+                    RollingNumber(year.toString(), tmGiantStyle(32, ink.copy(alpha = 0.75f)), Modifier.padding(top = 2.dp))
                 }
                 Spacer(Modifier.size(16.dp))
                 when {
@@ -330,23 +425,46 @@ private fun PickStage(
                     !hasMusic ->
                         Text(
                             stringResource(R.string.timemachine_empty_title),
-                            style = socialTextStyle(16, FontWeight.Bold, Color.White.copy(alpha = 0.85f)),
+                            style = socialTextStyle(16, FontWeight.Bold, ink.copy(alpha = 0.85f)),
                             modifier = Modifier.heightIn(min = 52.dp),
                         )
                     stats == null ->
                         Row(horizontalArrangement = Arrangement.spacedBy(24.dp), modifier = Modifier.heightIn(min = 52.dp)) {
                             repeat(3) { DnaSkeleton(Modifier.size(width = 84.dp, height = 44.dp)) }
                         }
-                    else -> StatsRow(stats)
+                    else -> StatsRow(stats, ink)
                 }
                 Spacer(Modifier.size(12.dp))
                 key(yearMode) {
-                    PickRuler(yearMode, year, month, startYear, today, timeline, onPicked, onEmpty)
+                    PickRuler(yearMode, year, month, startYear, today, timeline, onPicked, onEmpty, ink)
                 }
                 Spacer(Modifier.size(12.dp))
             }
             Column(Modifier.fillMaxWidth().padding(start = 24.dp, end = 24.dp, top = 8.dp, bottom = tmBottomInset() + 16.dp)) {
-                if (hasMusic) {
+                if (hasMusic && flat3d) {
+                    ViajePill(
+                        text = if (yearMode) {
+                            stringResource(R.string.timemachine_travel_year, year)
+                        } else {
+                            stringResource(R.string.timemachine_travel_month, monthName(month), year)
+                        },
+                        onClick = {
+                            viaje.showTunnelFor(months, startYear, yearMode, last, coverIds, selected + 14, selected)
+                            onTravel()
+                        },
+                        modifier = Modifier.fillMaxWidth(),
+                        icon = R.drawable.history,
+                        main = true,
+                        enabled = canTravel,
+                    )
+                } else if (flat3d && timeline != null) {
+                    ViajePill(
+                        text = stringResource(R.string.timemachine_hits_button, year),
+                        onClick = onEmpty,
+                        modifier = Modifier.fillMaxWidth(),
+                        icon = R.drawable.history,
+                    )
+                } else if (hasMusic) {
                     DnaPill(
                         text = if (yearMode) {
                             stringResource(R.string.timemachine_travel_year, year)
@@ -382,6 +500,7 @@ private fun PickRuler(
     timeline: TimeMachineRules.Timeline?,
     onPicked: (Int, Int) -> Unit,
     onEmpty: () -> Unit,
+    ink: Color,
 ) {
     val locale = Locale.getDefault()
     val blocks = remember(timeline, yearMode, startYear) { HashMap<Int, RulerItem>() }
@@ -425,7 +544,8 @@ private fun PickRuler(
         },
         onTap = { i -> if (!block(i).enabled) onEmpty() },
         item = { block(it) },
-        accent = Color.White,
+        accent = ink,
+        ink = ink,
         itemWidth = if (yearMode) 84.dp else 100.dp,
         description = description,
         previousLabel = stringResource(R.string.timemachine_ruler_earlier),
@@ -437,7 +557,7 @@ private fun PickRuler(
 }
 
 @Composable
-private fun StatsRow(stats: ListeningStats) {
+private fun StatsRow(stats: ListeningStats, ink: Color) {
     val (h, m) = TimeMachineRules.hoursAndMinutes(stats.totalMs)
     val time = if (h > 0) "$h${stringResource(R.string.timemachine_unit_h)}" else stringResource(R.string.timemachine_dur_m, m)
     val format = remember { NumberFormat.getIntegerInstance() }
@@ -445,43 +565,48 @@ private fun StatsRow(stats: ListeningStats) {
         horizontalArrangement = Arrangement.spacedBy(28.dp),
         modifier = Modifier.heightIn(min = 52.dp).semantics(mergeDescendants = true) {},
     ) {
-        Stat(format.format(stats.plays), stringResource(R.string.timemachine_stat_plays))
-        Stat(time, stringResource(R.string.timemachine_stat_time))
-        Stat(format.format(stats.artistCount), stringResource(R.string.timemachine_stat_artists))
+        Stat(format.format(stats.plays), stringResource(R.string.timemachine_stat_plays), ink)
+        Stat(time, stringResource(R.string.timemachine_stat_time), ink)
+        Stat(format.format(stats.artistCount), stringResource(R.string.timemachine_stat_artists), ink)
     }
 }
 
 @Composable
-private fun Stat(value: String, caption: String) {
+private fun Stat(value: String, caption: String, ink: Color) {
     Column {
-        RollingNumber(value, tmGiantStyle(30))
-        Text(caption, style = socialTextStyle(12, FontWeight.Medium, Color.White.copy(alpha = 0.8f)))
+        RollingNumber(value, tmGiantStyle(30, ink))
+        Text(caption, style = socialTextStyle(12, FontWeight.Medium, ink.copy(alpha = 0.8f)))
     }
 }
 
 @Composable
-private fun ModeToggle(yearMode: Boolean, onMode: (Boolean) -> Unit, modifier: Modifier = Modifier) {
-    Row(modifier.clip(RoundedCornerShape(50)).background(Color.White.copy(alpha = 0.14f)).padding(4.dp)) {
-        Segment(stringResource(R.string.timemachine_mode_month), !yearMode, { onMode(false) }, Modifier.weight(1f))
-        Segment(stringResource(R.string.timemachine_mode_year), yearMode, { onMode(true) }, Modifier.weight(1f))
+private fun ModeToggle(yearMode: Boolean, onMode: (Boolean) -> Unit, modifier: Modifier = Modifier, ink: Color = Color.White) {
+    Row(modifier.clip(RoundedCornerShape(50)).background(ink.copy(alpha = 0.14f)).padding(4.dp)) {
+        Segment(stringResource(R.string.timemachine_mode_month), !yearMode, { onMode(false) }, Modifier.weight(1f), ink)
+        Segment(stringResource(R.string.timemachine_mode_year), yearMode, { onMode(true) }, Modifier.weight(1f), ink)
     }
 }
 
 @Composable
-private fun Segment(label: String, selected: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier) {
+private fun Segment(label: String, selected: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier, ink: Color = Color.White) {
     Box(
         contentAlignment = Alignment.Center,
         modifier = modifier
             .heightIn(min = 48.dp)
             .clip(RoundedCornerShape(50))
-            .background(if (selected) Color.White else Color.Transparent)
+            .background(if (selected) ink else Color.Transparent)
             .selectable(selected = selected, role = Role.RadioButton, onClick = onClick),
     ) {
         Text(
             label,
-            style = socialTextStyle(15, FontWeight.SemiBold, if (selected) Color.Black else Color.White),
+            style = socialTextStyle(15, FontWeight.SemiBold, if (selected) viajeShade() else ink),
             maxLines = 1,
             textAlign = TextAlign.Center,
         )
     }
+}
+
+/** The month tunnel (or year tunnel) of the real calendar, from [startYear] to now; [p0]..[p1] make it a walk of 1.5 s (the journey). */
+private fun Viaje3dState.showTunnelFor(months: List<String>, startYear: Int, yearMode: Boolean, last: Int, ids: List<String>, p0: Int? = null, p1: Int? = null) {
+    showTunnel(if (p0 == null) "tunel" else "viaje", months, startYear, yearMode, last, ids, p0, p1)
 }

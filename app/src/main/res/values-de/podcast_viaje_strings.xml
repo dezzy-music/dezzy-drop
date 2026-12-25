@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="podcast_viaje_word_detective">Detektiv</string>
+    <string name="podcast_viaje_word_today">Heute</string>
+    <string name="podcast_viaje_word_onair">Auf Sendung</string>
+    <string name="podcast_viaje_word_play">Spielen</string>
+    <string name="podcast_viaje_word_scene">Szene</string>
+    <string name="podcast_viaje_word_take">Take</string>
+    <string name="podcast_viaje_word_roll">Rolle</string>
+    <string name="podcast_viaje_word_tape">Nicht betreten</string>
+    <string name="podcast_viaje_terror">Schrecken um Mitternacht</string>
+    <string name="podcast_viaje_terror_sub">Nur für Mutige</string>
+    <string name="podcast_viaje_terror_query">Horror</string>
+    <string name="podcast_viaje_enter">Öffnen</string>
+    <string name="podcast_viaje_wall">Alle Türen</string>
+    <string name="podcast_viaje_classic">Klassische Liste</string>
+    <string name="podcast_viaje_doors">Zurück zu den Türen</string>
+    <string name="podcast_viaje_hint">Wischen, um die Tür zu wechseln, tippen zum Öffnen</string>
+    <string name="podcast_viaje_wall_hint">Tür antippen zum Auswählen, wischen für mehr</string>
+    <string name="podcast_viaje_menu">Menü</string>
+    <string name="podcast_viaje_door_desc">Tür: %1$s</string>
+    <string name="podcast_viaje_page_desc">Seite %1$d von %2$d</string>
+</resources>

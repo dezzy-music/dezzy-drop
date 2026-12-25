@@ -11,6 +11,7 @@ import kotlinx.coroutines.withContext
 import java.io.File
 import java.io.FileOutputStream
 import java.util.zip.ZipInputStream
+import com.mochyy.mochymusic.i18n.appText
 
 class UpdateDownloadWorker(private val context: Context, workerParams: WorkerParameters) :
     CoroutineWorker(context, workerParams) {
@@ -28,7 +29,7 @@ class UpdateDownloadWorker(private val context: Context, workerParams: WorkerPar
             val fileLength = connection.contentLengthLong
             if (fileLength > ApkVerifier.MaxApkBytes) {
                 connection.disconnect()
-                DownloadNotificationManager.showDownloadFailed(version, "Update file exceeds maximum allowed size")
+                DownloadNotificationManager.showDownloadFailed(version, appText(R.string.txt_update_file_exceeds_maximum_allowed))
                 return@withContext Result.failure()
             }
 
@@ -51,7 +52,7 @@ class UpdateDownloadWorker(private val context: Context, workerParams: WorkerPar
                             totalBytesRead += bytesRead
                             if (totalBytesRead > ApkVerifier.MaxApkBytes) {
                                 downloadFile.delete()
-                                DownloadNotificationManager.showDownloadFailed(version, "Update file exceeded maximum allowed size")
+                                DownloadNotificationManager.showDownloadFailed(version, appText(R.string.txt_update_file_exceeded_maximum_allowed))
                                 return@withContext Result.failure()
                             }
                             outputStream.write(buffer, 0, bytesRead)
@@ -101,7 +102,7 @@ class UpdateDownloadWorker(private val context: Context, workerParams: WorkerPar
                     targetApkFile.delete()
                     DownloadNotificationManager.showDownloadFailed(
                         version,
-                        e.message ?: "Failed to extract zip file"
+                        e.message ?: appText(R.string.txt_failed_to_extract_zip_file)
                     )
                     return@withContext Result.failure()
                 } finally {
@@ -112,7 +113,7 @@ class UpdateDownloadWorker(private val context: Context, workerParams: WorkerPar
                 if (!extracted) {
                     DownloadNotificationManager.showDownloadFailed(
                         version,
-                        "Could not find APK in zip"
+                        appText(R.string.txt_could_not_find_apk_in)
                     )
                     return@withContext Result.failure()
                 }
@@ -125,7 +126,7 @@ class UpdateDownloadWorker(private val context: Context, workerParams: WorkerPar
                 finalFile.delete()
                 DownloadNotificationManager.showDownloadFailed(
                     version,
-                    "Update APK signature verification failed"
+                    appText(R.string.txt_update_apk_signature_verification_failed)
                 )
                 return@withContext Result.failure()
             }

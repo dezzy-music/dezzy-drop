@@ -56,10 +56,11 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.zIndex
 import com.mochyy.mochymusic.R
 import com.mochyy.mochymusic.modules.ModuleEntry
+import com.mochyy.mochymusic.modules.ModuleFlairs
+import com.mochyy.mochymusic.ui.component.SkeletonMark
 import com.mochyy.mochymusic.ui.component.SwipeAction
 import com.mochyy.mochymusic.ui.component.SwipeActionsBox
 import com.mochyy.mochymusic.ui.component.SwipeRemoveColor
-import com.mochyy.mochymusic.modules.ModuleFlairs
 import com.mochyy.mochymusic.ui.theme.InterFontFamily
 import com.mochyy.mochymusic.ui.theme.RoundedCornerShape
 import kotlin.math.roundToInt
@@ -277,7 +278,7 @@ private fun UpdatePill(updating: Boolean, onClick: () -> Unit) {
             .padding(horizontal = 10.dp, vertical = 5.dp),
     ) {
         if (updating) {
-            androidx.compose.material3.CircularProgressIndicator(color = palette.pillActiveText, strokeWidth = 1.5.dp, modifier = Modifier.size(11.dp))
+            SkeletonMark(modifier = Modifier.size(11.dp), color = palette.pillActiveText)
         } else {
             androidx.compose.material3.Icon(
                 androidx.compose.ui.res.painterResource(R.drawable.download), null, tint = palette.pillActiveText, modifier = Modifier.size(12.dp),

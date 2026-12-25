@@ -194,6 +194,7 @@ class PlayerPreferences(preferences: PreferenceStore) {
     val videoSoftwareDecoding = preferences.getEnum("software_decoding_video_key", SoftwareDecoding.Automatic)
     val audioSoftwareDecoding = preferences.getEnum("software_decoding_audio_key", SoftwareDecoding.Automatic)
     val extraBrightnessEnabled = preferences.getBoolean("extra_brightness_key", false)
+    val videoEnhanceMode = preferences.getInt("video_enhance_mode", 0)
     val swipeHorizontalEnabled = preferences.getBoolean("swipe_enabled_key", true)
     val swipeVerticalEnabled = preferences.getBoolean("swipe_vertical_enabled_key", true)
     val doubleTapToSeekEnabled = preferences.getBoolean("double_tap_enabled_key", false)

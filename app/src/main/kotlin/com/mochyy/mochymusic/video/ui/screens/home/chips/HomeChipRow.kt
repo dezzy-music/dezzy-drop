@@ -52,9 +52,17 @@ internal fun HomeChipRow(
         if (onOpenMovies != null) {
             item(key = "movies") {
                 FlowFilterChip(
-                    label = stringResource(R.string.movies_and_series),
+                    label = stringResource(R.string.tv_channels),
                     selected = false,
                     onClick = onOpenMovies,
+                )
+            }
+            item(key = "movie_extensions") {
+                val context = androidx.compose.ui.platform.LocalContext.current
+                FlowFilterChip(
+                    label = stringResource(R.string.movies_and_series),
+                    selected = false,
+                    onClick = { com.mochyy.mochymusic.movies.openStreamExtensions(context) },
                 )
             }
         }

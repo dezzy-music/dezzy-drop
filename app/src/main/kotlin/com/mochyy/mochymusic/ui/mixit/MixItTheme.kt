@@ -6,6 +6,8 @@ import androidx.compose.ui.graphics.Color
 import com.mochyy.mochymusic.constants.CrossmixMode
 import com.mochyy.mochymusic.mixit.MixItFallbackMode
 import kotlin.math.roundToInt
+import com.mochyy.mochymusic.R
+import com.mochyy.mochymusic.i18n.appText
 
 // studio palette and lightweight formatting helpers for mix it, warm dj amber gold accents over deep obsidian surfaces matching mochy's dark glass look
 internal object MixItColors {
@@ -60,12 +62,12 @@ internal fun fallbackDisplayLabel(
     manualCrossfadeSeconds: Int,
 ): String = when (fallback) {
     MixItFallbackMode.CROSSMIX -> "CrossMix"
-    MixItFallbackMode.AUTO_CROSSFADE -> "Auto Crossfade"
-    MixItFallbackMode.OFF -> "No transition"
+    MixItFallbackMode.AUTO_CROSSFADE -> appText(R.string.xmix_auto)
+    MixItFallbackMode.OFF -> appText(R.string.txt_no_transition_2)
     MixItFallbackMode.APP_DEFAULT -> when (appMode) {
         CrossmixMode.CROSSMIX -> "CrossMix"
-        CrossmixMode.AUTO_CROSSFADE -> "Auto Crossfade"
-        CrossmixMode.MANUAL_CROSSFADE -> "Crossfade · ${manualCrossfadeSeconds}s"
-        CrossmixMode.OFF -> "No transition"
+        CrossmixMode.AUTO_CROSSFADE -> appText(R.string.xmix_auto)
+        CrossmixMode.MANUAL_CROSSFADE -> appText(R.string.txt_crossfade_s, manualCrossfadeSeconds)
+        CrossmixMode.OFF -> appText(R.string.txt_no_transition_2)
     }
 }

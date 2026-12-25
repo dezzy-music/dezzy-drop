@@ -153,7 +153,7 @@ fun CachePlaylistScreen(
         onShuffleClick = { play(shuffled = true) },
         query = query,
         onQueryChange = { query = it },
-        searchPlaceholder = "Search cached songs",
+        searchPlaceholder = stringResource(R.string.txt_search_cached_songs),
         onBackClick = { navController.navigateUp() },
         onBackLongClick = { navController.backToMain() },
         creator = "Dezzy",
@@ -210,7 +210,7 @@ fun CachePlaylistScreen(
     ) {
         if (sortedSongs.isEmpty()) {
             item(key = "empty_placeholder") {
-                EmptyPlaceholder(icon = R.drawable.music_note, text = stringResource(R.string.playlist_is_empty))
+                EmptyPlaceholder(icon = R.drawable.music_note, text = stringResource(R.string.playlist_is_empty), modifier = Modifier.padding(top = com.mochyy.mochymusic.ui.screens.songdna.dnaTopPadding() + 160.dp))
             }
         } else if (filteredSongs.isEmpty()) {
             item(key = "no_results") { GeneratedNoResults(query.text) }

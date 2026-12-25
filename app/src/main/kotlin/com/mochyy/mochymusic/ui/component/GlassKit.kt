@@ -65,6 +65,13 @@ class GlassState {
         }
     }
 
+    // how many live 3D pages (web views) are inside this backdrop; android's web viewer crashes when the same frame draws it again
+    // inside a blurred bar, so while there is one the backdrop isn't recorded and the bars wear their plain colour
+    internal val liveScenes = mutableIntStateOf(0)
+
+    // how many of those pages paint their own blurred glass where the bars are, so the bars only need a thin tint over it
+    internal val clearScenes = mutableIntStateOf(0)
+
     // drops the recorded screen display list when the window hides so gpu textures can be reclaimed
     fun discard() {
         val node = renderNode ?: return
@@ -72,6 +79,9 @@ class GlassState {
         drawGeneration++
     }
 }
+
+/** The backdrops a 3D page placed here would be recorded into. */
+val LocalSceneGlass = staticCompositionLocalOf<List<GlassState>> { emptyList() }
 
 @RequiresApi(Build.VERSION_CODES.Q)
 private fun glassNodeDiscard(node: Any) {
@@ -169,6 +179,11 @@ fun Modifier.glassRoot(state: GlassState, isActive: () -> Boolean = { true }): M
         state.renderNode = node
 
         onDrawWithContent {
+            if (state.liveScenes.intValue > 0) {
+                if (node != null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q && glassNodeHasContent(node)) state.discard()
+                drawContent()
+                return@onDrawWithContent
+            }
             val drawContextCanvas = drawContext.canvas
             val recordForApi = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S ||
                 (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q && state.fallbackReaders.intValue > 0)
@@ -498,7 +513,7 @@ fun GlassPillBackground(
         }
         if (!disableBlur) {
             val node = state.renderNode
-            if (node != null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && glassNodeHasContent(node)) {
+            if (state.liveScenes.intValue == 0 && node != null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && glassNodeHasContent(node)) {
                 val relX = position.x - state.rootPosition.x
                 val relY = position.y - state.rootPosition.y
                 translate(left = -relX, top = -relY) {

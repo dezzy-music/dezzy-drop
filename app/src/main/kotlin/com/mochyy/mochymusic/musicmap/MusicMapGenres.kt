@@ -6,6 +6,8 @@
 
 package com.mochyy.mochymusic.musicmap
 
+import com.mochyy.mochymusic.R
+import com.mochyy.mochymusic.i18n.appText
 import android.content.Context
 import android.content.SharedPreferences
 import kotlinx.coroutines.Dispatchers
@@ -40,7 +42,57 @@ object MusicMapGenres {
     private const val SEARCH_URL = "https://itunes.apple.com/search"
 
     /** Grupo para los artistas que no se pudieron clasificar. */
-    const val OTHER = "Otros"
+    const val OTHER_KEY = "other"
+    val OTHER: String get() = displayName(OTHER_KEY)
+
+    private val legacyToKey = mapOf(
+        "Otros" to "other",
+        "Regional mexicano" to "regional_mexican",
+        "Urbano latino" to "urban_latin",
+        "Pop latino" to "latin_pop",
+        "Hip-hop y rap" to "hip_hop_rap",
+        "R&B y soul" to "rnb_soul",
+        "Electrónica" to "electronic",
+        "Rock y alternativa" to "rock_alt",
+        "Música india" to "indian",
+        "Música brasileña" to "brazilian",
+        "Cumbia" to "cumbia",
+        "Tropical" to "tropical",
+        "Latina" to "latin",
+        "Country" to "country",
+        "Cristiana" to "christian",
+        "Árabe" to "arabic",
+        "Pop turco" to "turkish_pop",
+        "K-pop" to "k_pop",
+        "J-pop" to "j_pop",
+        "Afrobeats" to "afrobeats",
+        "Pop" to "pop",
+    )
+
+    fun displayName(rawOrKey: String): String = when (legacyToKey[rawOrKey] ?: rawOrKey) {
+        "other" -> appText(R.string.mm_genre_other)
+        "regional_mexican" -> appText(R.string.mm_genre_regional_mexican)
+        "urban_latin" -> appText(R.string.mm_genre_urban_latin)
+        "latin_pop" -> appText(R.string.mm_genre_latin_pop)
+        "k_pop" -> "K-pop"
+        "j_pop" -> "J-pop"
+        "hip_hop_rap" -> appText(R.string.mm_genre_hip_hop_rap)
+        "rnb_soul" -> appText(R.string.mm_genre_rnb_soul)
+        "electronic" -> appText(R.string.mm_genre_electronic)
+        "rock_alt" -> appText(R.string.mm_genre_rock_alt)
+        "afrobeats" -> "Afrobeats"
+        "indian" -> appText(R.string.mm_genre_indian)
+        "brazilian" -> appText(R.string.mm_genre_brazilian)
+        "cumbia" -> appText(R.string.mm_genre_cumbia)
+        "tropical" -> appText(R.string.mm_genre_tropical)
+        "latin" -> appText(R.string.mm_genre_latin)
+        "country" -> appText(R.string.mm_genre_country)
+        "christian" -> appText(R.string.mm_genre_christian)
+        "arabic" -> appText(R.string.mm_genre_arabic)
+        "turkish_pop" -> appText(R.string.mm_genre_turkish_pop)
+        "pop" -> "Pop"
+        else -> rawOrKey
+    }
 
     private val client = OkHttpClient.Builder()
         .connectTimeout(8, TimeUnit.SECONDS)
@@ -69,12 +121,16 @@ object MusicMapGenres {
     fun cached(context: Context, artist: String): String? {
         val k = key(artist)
         if (k.isEmpty()) return OTHER
-        memory[k]?.let { return it }
+        memory[k]?.let { return displayName(it) }
         val p = prefs(context)
-        p.getString("g_$k", null)?.let { memory[k] = it; return it }
+        p.getString("g_$k", null)?.let {
+            val normalized = legacyToKey[it] ?: it
+            memory[k] = normalized
+            return displayName(normalized)
+        }
         val missAt = p.getLong("miss_$k", 0L)
         if (missAt > 0 && System.currentTimeMillis() - missAt < MISS_TTL_MS) {
-            memory[k] = OTHER
+            memory[k] = OTHER_KEY
             return OTHER
         }
         return null
@@ -119,10 +175,10 @@ object MusicMapGenres {
                         if (genre != null) {
                             p.edit().putString("g_$k", genre).apply()
                             memory[k] = genre
-                            result[k] = genre
+                            result[k] = displayName(genre)
                         } else {
                             p.edit().putLong("miss_$k", System.currentTimeMillis()).apply()
-                            memory[k] = OTHER
+                            memory[k] = OTHER_KEY
                             result[k] = OTHER
                         }
                         onPartial(HashMap(result))
@@ -133,7 +189,7 @@ object MusicMapGenres {
         HashMap(result)
     }
 
-    private class ThrottledException : RuntimeException("iTunes limitó las peticiones")
+    private class ThrottledException : RuntimeException(appText(R.string.mm_err_throttled))
 
     private fun lookup(artist: String): String? {
         for (store in listOf("mx", "us")) {
@@ -162,30 +218,32 @@ object MusicMapGenres {
     }
 
     /** Junta los nombres de iTunes (en español o inglés) en grupos fáciles de leer. */
-    fun group(raw: String): String {
+    fun group(raw: String): String = displayName(groupKey(raw))
+
+    private fun groupKey(raw: String): String {
         val g = key(raw)
         fun has(vararg words: String) = words.any { g.contains(it) }
         return when {
-            has("mexican", "regional", "banda", "norten", "grupera") -> "Regional mexicano"
-            has("urbano", "urban", "reggaeton", "trap latino") -> "Urbano latino"
-            has("pop latino", "latin pop") -> "Pop latino"
-            has("k pop", "kpop", "korean") -> "K-pop"
-            has("j pop", "jpop", "anime", "japanese") -> "J-pop"
-            has("hip hop", "rap") -> "Hip-hop y rap"
-            has("r b", "soul") -> "R&B y soul"
-            has("electr", "dance", "house", "techno") -> "Electrónica"
-            has("rock", "alternativ", "metal", "indie", "punk") -> "Rock y alternativa"
-            has("afro", "african", "amapiano") -> "Afrobeats"
-            has("bollywood", "indian", "india", "punjabi", "tamil") -> "Música india"
-            has("sertanejo", "brasil", "brazil", "mpb", "pagode", "forro") -> "Música brasileña"
-            has("cumbia") -> "Cumbia"
-            has("salsa", "tropical", "bachata", "merengue") -> "Tropical"
-            has("latin", "latina", "latino") -> "Latina"
-            has("country") -> "Country"
-            has("christian", "cristian", "gospel", "worship") -> "Cristiana"
-            has("arab", "khaleeji") -> "Árabe"
-            has("turk") -> "Pop turco"
-            has("pop") -> "Pop"
+            has("mexican", "regional", "banda", "norten", "grupera") -> "regional_mexican"
+            has("urbano", "urban", "reggaeton", "trap latino") -> "urban_latin"
+            has("pop latino", "latin pop") -> "latin_pop"
+            has("k pop", "kpop", "korean") -> "k_pop"
+            has("j pop", "jpop", "anime", "japanese") -> "j_pop"
+            has("hip hop", "rap") -> "hip_hop_rap"
+            has("r b", "soul") -> "rnb_soul"
+            has("electr", "dance", "house", "techno") -> "electronic"
+            has("rock", "alternativ", "metal", "indie", "punk") -> "rock_alt"
+            has("afro", "african", "amapiano") -> "afrobeats"
+            has("bollywood", "indian", "india", "punjabi", "tamil") -> "indian"
+            has("sertanejo", "brasil", "brazil", "mpb", "pagode", "forro") -> "brazilian"
+            has("cumbia") -> "cumbia"
+            has("salsa", "tropical", "bachata", "merengue") -> "tropical"
+            has("latin", "latina", "latino") -> "latin"
+            has("country") -> "country"
+            has("christian", "cristian", "gospel", "worship") -> "christian"
+            has("arab", "khaleeji") -> "arabic"
+            has("turk") -> "turkish_pop"
+            has("pop") -> "pop"
             else -> raw.trim().replaceFirstChar { it.uppercase() }
         }
     }

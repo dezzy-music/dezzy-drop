@@ -22,7 +22,6 @@ import com.mochyy.mochymusic.video.notification.UpcomingReminder
 import com.mochyy.mochymusic.video.player.stream.CaptionTrackResolver
 import com.mochyy.mochymusic.video.ui.components.videoplayer.subtitle.SubtitleEdgeType
 import com.mochyy.mochymusic.video.ui.components.videoplayer.subtitle.SubtitleStyle
-import com.mochyy.mochymusic.video.utils.AppLanguageManager
 import com.mochyy.mochymusic.video.utils.DateContextMode
 import com.mochyy.mochymusic.video.utils.DateDisplayMode
 import com.mochyy.mochymusic.video.utils.DateFormatStyle
@@ -96,6 +95,8 @@ private val ReminderJson = Json { ignoreUnknownKeys = true }
 private fun String?.decodeUnplayableIds(): Set<String> =
     if (isNullOrBlank()) emptySet() else splitToSequence('\n').filter { it.isNotBlank() }.toCollection(LinkedHashSet())
 
+// @Stable: without it the compiler walks this whole object graph again for every lambda (hours in a full build)
+@androidx.compose.runtime.Stable
 class PlayerPreferences(
     context: Context,
 ) {
@@ -107,6 +108,7 @@ class PlayerPreferences(
         val AUTOPLAY_ENABLED = booleanPreferencesKey("autoplay_enabled")
         val QUEUE_AUTOPLAY_ENABLED = booleanPreferencesKey("queue_autoplay_enabled")
         val START_VIDEOS_PAUSED = booleanPreferencesKey("start_videos_paused")
+        val USE_YOUTUBE_ACCOUNT = booleanPreferencesKey("use_youtube_account")
         val OPEN_VIDEOS_FULLSCREEN = booleanPreferencesKey("open_videos_fullscreen")
         val MUSIC_ENDLESS_RADIO_ENABLED = booleanPreferencesKey("music_endless_radio_enabled")
         val AUTOPLAY_COUNTDOWN_SECONDS = intPreferencesKey("autoplay_countdown_seconds")
@@ -170,6 +172,7 @@ class PlayerPreferences(
         val SHORTS_PLAYER_UI_MODE = stringPreferencesKey("shorts_player_ui_mode")
         val GESTURE_OVERLAY_STYLE = stringPreferencesKey("gesture_overlay_style")
         val GROUPED_QUALITY_SELECTOR_ENABLED = booleanPreferencesKey("grouped_quality_selector_enabled")
+        val QUALITY_SIZES_ENABLED = booleanPreferencesKey("quality_sizes_enabled")
         val PAID_PROMOTION_LABEL = booleanPreferencesKey("paid_promotion_label")
         val SHORTS_CONTENT_ENABLED = booleanPreferencesKey("shorts_content_enabled")
         val CHANNEL_SHORTS_TAB_WHEN_HIDDEN = booleanPreferencesKey("channel_shorts_tab_when_hidden")
@@ -629,6 +632,8 @@ class PlayerPreferences(
         // Remember playback speed
         val PAUSE_MUSIC_WHEN_MUTED = device(booleanPreferencesKey("pause_music_when_muted"))
         val PAUSE_VIDEO_WHEN_MUTED = device(booleanPreferencesKey("pause_video_when_muted"))
+        val RESUME_REWIND_SECONDS = device(intPreferencesKey("resume_rewind_seconds"))
+        val RESUME_REWIND_MIN_PAUSE_SECONDS = device(intPreferencesKey("resume_rewind_min_pause_seconds"))
         val MUSIC_SIDE_SWIPES = device(booleanPreferencesKey("music_side_swipes"))
         val MUSIC_SPEED_SWIPE = device(booleanPreferencesKey("music_speed_swipe"))
         val MUSIC_VOLUME_SWIPE = device(booleanPreferencesKey("music_volume_swipe"))
@@ -664,6 +669,9 @@ class PlayerPreferences(
 
         // Newest-first, newline-delimited so the list can be trimmed to a bounded size.
         val UNPLAYABLE_VIDEO_IDS = device(stringPreferencesKey("unplayable_video_ids"))
+
+        // Newest-first "id<TAB>epochMillis" lines; see FailedPlaybackMarks.kt.
+        val FAILED_PLAYBACK_VIDEO_IDS = device(stringPreferencesKey("failed_playback_video_ids"))
 
         // Auto-backup settings
         val AUTO_BACKUP_FREQUENCY = device(stringPreferencesKey("auto_backup_frequency"))
@@ -1476,6 +1484,15 @@ class PlayerPreferences(
         }
     }
 
+    /** Shows about how much data each quality uses in the player's quality menu (#1519). */
+    val qualitySizesEnabled: Flow<Boolean> =
+        context.playerPreferencesDataStore.data
+            .map { preferences -> preferences[Keys.QUALITY_SIZES_ENABLED] ?: false }
+
+    suspend fun setQualitySizesEnabled(enabled: Boolean) {
+        context.playerPreferencesDataStore.edit { preferences -> preferences[Keys.QUALITY_SIZES_ENABLED] = enabled }
+    }
+
     val paidPromotionLabel: Flow<Boolean> =
         context.playerPreferencesDataStore.data
             .map { preferences -> preferences[Keys.PAID_PROMOTION_LABEL] ?: false }
@@ -2238,18 +2255,6 @@ class PlayerPreferences(
         }
     }
 
-    val appLanguage: Flow<String> =
-        context.devicePreferencesDataStore.data
-            .map { preferences ->
-                preferences[DeviceKeys.APP_LANGUAGE] ?: "system"
-            }
-
-    suspend fun setAppLanguage(languageTag: String) {
-        context.devicePreferencesDataStore.edit { preferences ->
-            preferences[DeviceKeys.APP_LANGUAGE] = languageTag
-        }
-    }
-
     val contentLanguage: Flow<String> =
         context.devicePreferencesDataStore.data
             .map { preferences ->
@@ -2533,6 +2538,17 @@ class PlayerPreferences(
     suspend fun setStartVideosPaused(enabled: Boolean) {
         context.playerPreferencesDataStore.edit { preferences ->
             preferences[Keys.START_VIDEOS_PAUSED] = enabled
+        }
+    }
+
+    /** Whether Mochy tries the user's YouTube Music account on videos requiring sign-in or age check. */
+    val useYouTubeAccount: Flow<Boolean> =
+        context.playerPreferencesDataStore.data
+            .map { preferences -> preferences[Keys.USE_YOUTUBE_ACCOUNT] ?: true }
+
+    suspend fun setUseYouTubeAccount(enabled: Boolean) {
+        context.playerPreferencesDataStore.edit { preferences ->
+            preferences[Keys.USE_YOUTUBE_ACCOUNT] = enabled
         }
     }
 
@@ -3516,6 +3532,30 @@ class PlayerPreferences(
     suspend fun setPauseVideoWhenMuted(enabled: Boolean) {
         context.devicePreferencesDataStore.edit { preferences ->
             preferences[DeviceKeys.PAUSE_VIDEO_WHEN_MUTED] = enabled
+        }
+    }
+
+    /** Seconds a video jumps back when it plays again after a pause; 0 turns it off (#2731). */
+    val resumeRewindSeconds: Flow<Int> =
+        context.devicePreferencesDataStore.data
+            .map { preferences -> (preferences[DeviceKeys.RESUME_REWIND_SECONDS] ?: 0).coerceAtLeast(0) }
+            .distinctUntilChanged()
+
+    suspend fun setResumeRewindSeconds(seconds: Int) {
+        context.devicePreferencesDataStore.edit { preferences ->
+            preferences[DeviceKeys.RESUME_REWIND_SECONDS] = seconds.coerceAtLeast(0)
+        }
+    }
+
+    /** How long the pause must have lasted before [resumeRewindSeconds] applies. */
+    val resumeRewindMinPauseSeconds: Flow<Int> =
+        context.devicePreferencesDataStore.data
+            .map { preferences -> (preferences[DeviceKeys.RESUME_REWIND_MIN_PAUSE_SECONDS] ?: 30).coerceAtLeast(0) }
+            .distinctUntilChanged()
+
+    suspend fun setResumeRewindMinPauseSeconds(seconds: Int) {
+        context.devicePreferencesDataStore.edit { preferences ->
+            preferences[DeviceKeys.RESUME_REWIND_MIN_PAUSE_SECONDS] = seconds.coerceAtLeast(0)
         }
     }
 
@@ -4647,20 +4687,38 @@ class PlayerPreferences(
         }
     }
 
+    /** When each recently failed playback gave up, by video id; see [markPlaybackFailed]. */
+    val failedPlaybackMarks: Flow<Map<String, Long>> =
+        context.devicePreferencesDataStore.data
+            .map { preferences -> decodeFailedPlaybackMarks(preferences[DeviceKeys.FAILED_PLAYBACK_VIDEO_IDS]) }
+
     /**
-     * Clears the flag when a video turns out to play fine after all. Reads before writing so the
+     * Records that playback of [videoId] gave up for a reason that may pass, such as a bot wall or a
+     * network drop. It hides the video from Subscriptions only for a day, unlike [markVideoUnplayable].
+     */
+    suspend fun markPlaybackFailed(videoId: String) {
+        if (videoId.isBlank()) return
+        context.devicePreferencesDataStore.edit { preferences ->
+            val current = decodeFailedPlaybackMarks(preferences[DeviceKeys.FAILED_PLAYBACK_VIDEO_IDS])
+            preferences[DeviceKeys.FAILED_PLAYBACK_VIDEO_IDS] =
+                encodeFailedPlaybackMarks(withFailedPlayback(current, videoId, System.currentTimeMillis()))
+        }
+    }
+
+    /**
+     * Clears the flags when a video turns out to play fine after all. Reads before writing so the
      * common case (video was never flagged) costs no disk write — this runs on every playback start.
      */
     suspend fun clearVideoUnplayable(videoId: String) {
         if (videoId.isBlank()) return
-        val current =
-            context.devicePreferencesDataStore.data
-                .first()[DeviceKeys.UNPLAYABLE_VIDEO_IDS]
-                .decodeUnplayableIds()
-        if (videoId !in current) return
+        val stored = context.devicePreferencesDataStore.data.first()
+        val current = stored[DeviceKeys.UNPLAYABLE_VIDEO_IDS].decodeUnplayableIds()
+        val failed = decodeFailedPlaybackMarks(stored[DeviceKeys.FAILED_PLAYBACK_VIDEO_IDS])
+        if (videoId !in current && videoId !in failed) return
         context.devicePreferencesDataStore.edit { preferences ->
             preferences[DeviceKeys.UNPLAYABLE_VIDEO_IDS] =
                 current.asSequence().filter { it != videoId }.joinToString("\n")
+            preferences[DeviceKeys.FAILED_PLAYBACK_VIDEO_IDS] = encodeFailedPlaybackMarks(failed - videoId)
         }
     }
 
@@ -5933,11 +5991,6 @@ class PlayerPreferences(
         val isDevice = { name: String -> name in DeviceKeys.NAMES || name in LocalDataManager.DEVICE_KEY_NAMES }
         context.playerPreferencesDataStore.edit { prefs -> prefs.putAll(restorable.filterNames { !isDevice(it) }) }
         context.devicePreferencesDataStore.edit { prefs -> prefs.putAll(restorable.filterNames(isDevice)) }
-        // The UI language belongs to the language manager; written here alone it would never show,
-        // while YouTube's language follows what is shown (#1277).
-        backup.strings[DeviceKeys.APP_LANGUAGE.name]
-            ?.takeIf { AppLanguageManager.normalizeLanguageTag(it) != AppLanguageManager.appliedLanguage.value }
-            ?.let { tag -> withContext(Dispatchers.Main.immediate) { AppLanguageManager.applyLanguageTag(context, tag) } }
     }
 }
 

@@ -1,0 +1,1389 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vid_app_name">mochy</string>
+    <string name="vid_explicit_badge">صريحة</string>
+    <string name="vid_notif_type_shorts">شورتز</string>
+    <string name="vid_player_settings_seek_indicator_pill">كبسولة</string>
+    <string name="vid_player_appearance_animated_artwork_quality_medium">متوسطة</string>
+    <string name="vid_eq_unit_hz">هرتز</string>
+    <string name="vid_player_zoom_original">الأصلي</string>
+    <string name="vid_download_progress_percent">%1$d%%</string>
+    <string name="vid_file_size_mb">%1$s ميجابايت</string>
+    <string name="vid_file_size_gb">%1$s جيجابايت</string>
+    <string name="vid_player_gesture_level_percent">%1$d%%</string>
+    <string name="vid_settings_quality_tab_shorts">شورتز</string>
+    <string name="vid_settings_section_channels">القنوات</string>
+    <string name="vid_stream_client_automatic">تلقائي</string>
+    <string name="vid_recap_format_shorts">شورتز</string>
+    <string name="vid_channel_auto_download_quality">‌الجودة</string>
+    <string name="vid_channel_auto_download_channels">القنوات</string>
+    <string name="vid_ai_hidden_channels_header">القنوات</string>
+    <string name="vid_player_action_watched">تمت مشاهدته</string>
+    <string-array name="vid_settings_block_suggestions">
+        <item>ASMR</item>
+        <item>فتح الصناديق</item>
+        <item>ردود الأفعال</item>
+        <item>مدونات الفيديو</item>
+        <item>أخبار</item>
+        <item>سياسة</item>
+        <item>ألعاب</item>
+        <item>عناوين مضللة</item>
+        <item>دراما</item>
+        <item>قيل وقال</item>
+        <item>تحديات</item>
+        <item>يوميات عائلية</item>
+    </string-array>
+    <string name="vid_settings_topics_tab_interests">الاهتمامات</string>
+    <string name="vid_player_fullscreen_seekbar_width_value">%1$d dp</string>
+    <string name="vid_notifications_meta">%1$s · %2$s</string>
+    <string name="vid_eq_band_line">%1$s · %2$s</string>
+    <string name="vid_linked_device_name_with_id">%1$s · %2$s</string>
+    <string name="vid_settings_value_pair">%1$s · %2$s</string>
+    <string name="vid_translation_server_value">%1$s · %2$s</string>
+    <string name="vid_recap_format_share">%1$s · %2$s</string>
+    <string name="vid_search_feature_3d">3D</string>
+    <string name="vid_audio_track_number_template">%1$s %2$d</string>
+    <string name="vid_audio_bitrate_kbps_template">%1$d kbps</string>
+    <string name="vid_playback_speed_multiplier">%1$s×</string>
+    <string name="vid_quality_badge_height_template">%1$dp</string>
+    <string name="vid_section_daily_mix_title">مزيج %1$s</string>
+    <string name="vid_eq_preset_rnb">R&amp;B</string>
+    <string name="vid_lyrics_provider_youtube_music">YouTube Music</string>
+    <string name="vid_view_count_million_suffix">ن</string>
+    <string name="vid_equalizer_frequency_label">ج</string>
+    <string name="vid_error_sign_in_button">تسجيل الدخول إلى YouTube</string>
+    <string name="vid_duration_hours_minutes_short">%1$d س %2$d د</string>
+    <string name="vid_widget_short_badge">قصير</string>
+    <string name="vid_channel_post_poll_votes">%1$s</string>
+    <string name="vid_github_label">GitHub</string>
+    <string name="vid_search_feature_4k">4K</string>
+    <string name="vid_filter_4k">4K</string>
+    <string name="vid_local_filter_quality_4k">4K</string>
+    <string name="vid_update_version_change">%1$s ← %2$s</string>
+    <string name="vid_stream_client_web">ويب</string>
+    <string name="vid_device_info_hardware">العتاد</string>
+    <string name="vid_quality_360p">360p</string>
+    <string name="vid_quality_480p">480p</string>
+    <string name="vid_proxy_type_http">HTTP</string>
+    <string name="vid_proxy_type_socks5">SOCKS5</string>
+    <string name="vid_post_title">منشور</string>
+    <string name="vid_channel_post_image_count">%1$d / %2$d</string>
+    <string name="vid_queue_position_template">%1$d / %2$d</string>
+    <string name="vid_sync_progress_fraction">%1$d / %2$d</string>
+    <string name="vid_stats_line">%1$s: %2$s</string>
+    <string name="vid_next_up_template">%1$s: %2$s</string>
+    <string name="vid_loading_animation_pulse">نبض</string>
+    <string name="vid_channel_auto_download_check_now">تحقّق الآن</string>
+    <string name="vid_music_refresh_failed">تعذّر تحديث الموسيقى</string>
+    <string name="vid_lyrics_repeat_count">(×%1$d)</string>
+    <string name="vid_player_appearance_sleep_timer_button_title">زر مؤقت النوم</string>
+    <string name="vid_player_appearance_sleep_timer_button_subtitle">أظهره بجانب زر قائمة الانتظار</string>
+    <string name="vid_lyrics_share_size_square">1:1</string>
+    <string name="vid_lyrics_sync_offset_value">%1$s ث</string>
+    <string name="vid_kbps">kbps</string>
+    <string name="vid_share_link_only_template">https://youtube.com/watch?v=%1$s</string>
+    <string name="vid_itag">iTag</string>
+    <string name="vid_video_metadata_template">%1$s • %2$s • %3$s</string>
+    <string name="vid_video_metadata_short_template">%1$s • %2$s</string>
+    <string name="vid_year_artist_template">%1$s • %2$s</string>
+    <string name="vid_comment_time_edited_template">%1$s (%2$s)</string>
+    <string name="vid_subtitle_auto_generated_template">%1$s (%2$s)</string>
+    <string name="vid_radio_source_template">راديو • %1$s</string>
+    <string name="vid_notification_download_other_quality">%2$s غير متاح. تم الحفظ بدلًا منه: %1$s</string>
+    <string name="vid_app_name_uppercase">DEZZY</string>
+    <string name="vid_notification_badge_9_plus">9+</string>
+    <string name="vid_metadata_separator">·</string>
+    <string name="vid_list_separator_dot">\" · \"</string>
+    <string name="vid_player_time_separator">/</string>
+    <string name="vid_search_watch_empty_watched">لا توجد فيديوهات تمت مشاهدتها هنا</string>
+    <string name="vid_channel_none_watched_title">لا توجد فيديوهات تمت مشاهدتها هنا</string>
+    <string name="vid_search_watch_empty_unwatched">لا توجد فيديوهات لم تُشاهد هنا</string>
+    <string name="vid_search_feature_hd">HD</string>
+    <string name="vid_filter_hd">HD</string>
+    <string name="vid_local_filter_quality_hd">HD</string>
+    <string name="vid_search_feature_hdr">HDR</string>
+    <string name="vid_download_quality_hdr">HDR</string>
+    <string name="vid_device_info_hdr">HDR</string>
+    <string name="vid_search_feature_360">360°</string>
+    <string name="vid_search_feature_vr180">VR180</string>
+    <string name="vid_quality_badge_2k">2K</string>
+    <string name="vid_quality_badge_qhd">QHD</string>
+    <string name="vid_quality_badge_fhd">FHD</string>
+    <string name="vid_quality_badge_sd">SD</string>
+    <string name="vid_local_filter_quality_sd">SD</string>
+    <string name="vid_post_load_failed">تعذّر تحميل هذا المنشور</string>
+    <string name="vid_channel_all_watched_title">شاهدتَ كل شيء هنا</string>
+    <string name="vid_channel_all_watched_body">تظهر الفيديوهات الجديدة هنا حتى تشاهدها.</string>
+    <string name="vid_channel_none_watched_body">تظهر هنا الفيديوهات التي تنهيها.</string>
+    <string name="vid_notifications_channel_open">الفيديوهات المعروضة</string>
+    <string name="vid_notifications_channel_closed">الفيديوهات المخفية</string>
+    <string name="vid_notif_inbox_title">الوارد</string>
+    <string name="vid_notif_inbox_all">كل الاشتراكات</string>
+    <string name="vid_notif_inbox_belled">القنوات التي فعّلت لها الجرس</string>
+    <string name="vid_notif_inbox_dialog_body">إشعارات الهاتف ما زالت تتبع جرس كل قناة.</string>
+    <string name="vid_appearance_variant_amoled">AMOLED</string>
+    <string name="vid_icon_name_expressive_segmented">Segmented F</string>
+    <string name="vid_lyrics_provider_lrclib">LrcLib</string>
+    <string name="vid_lyrics_provider_better_lyrics">Better Lyrics</string>
+    <string name="vid_lyrics_provider_simpmusic">SimpMusic</string>
+    <string name="vid_lyrics_provider_lyrics_plus">LyricsPlus</string>
+    <string name="vid_lyrics_provider_lrc_red">lrc.red</string>
+    <string name="vid_lyrics_provider_kugou">KuGou</string>
+    <string name="vid_lyrics_provider_paxsenix">Apple Music (Paxsenix)</string>
+    <string name="vid_lyrics_provider_unison">Unison</string>
+    <string name="vid_lyrics_provider_netease">NetEase</string>
+    <string name="vid_lyrics_provider_amll">AMLL</string>
+    <string name="vid_theme_name_nordic">Nord</string>
+    <string name="vid_theme_name_yin_yang">يين &amp; يانغ</string>
+    <string name="vid_theme_name_strawberry_daiquiri">دايكيري الفراولة</string>
+    <string name="vid_settings_watch_actions_title">أزرار الإجراءات</string>
+    <string name="vid_settings_watch_actions_summary">اختر ورتّب الأزرار أسفل الفيديو</string>
+    <string name="vid_settings_watch_actions_all_hidden">كل الأزرار مخفية</string>
+    <string name="vid_watch_action_like_dislike">إعجاب وعدم إعجاب</string>
+    <string name="vid_content_settings_search_shorts_title">Shorts في البحث</string>
+    <string name="vid_content_settings_search_shorts_subtitle">أبقِ شريحة Shorts في البحث حتى مع إخفاء Shorts</string>
+    <string name="vid_content_settings_channel_videos_tab_title">افتح القنوات في الفيديوهات</string>
+    <string name="vid_content_settings_channel_videos_tab_subtitle">ابدأ من الفيديوهات بدلًا من الرئيسية</string>
+    <string name="vid_content_settings_subs_search_global_title">ابحث في كل YouTube</string>
+    <string name="vid_content_settings_subs_search_global_subtitle">يفتح زر البحث بحث التطبيق</string>
+    <string name="vid_settings_nav_hide_top_search_title">إخفاء زر البحث في الأشرطة العلوية</string>
+    <string name="vid_settings_nav_hide_top_search_summary">تحلّ محله علامة تبويب البحث</string>
+    <string name="vid_settings_local_media_nav_tab_title">علامة تبويب الوسائط المحلية في التنقل</string>
+    <string name="vid_settings_local_media_nav_tab_subtitle">أضف علامة تبويب الوسائط المحلية إلى شريط التنقل</string>
+    <string name="vid_categories_rate_limited">يحدّ YouTube من الطلبات حاليًا. حاول مرة أخرى بعد دقائق.</string>
+    <string name="vid_playback_speed_multiplier_precise">%1$.2f×</string>
+    <string name="vid_player_settings_stable_volume">مستوى صوت ثابت</string>
+    <string name="vid_player_settings_stable_volume_summary">موازنة الأجزاء العالية والهادئة</string>
+    <string name="vid_player_settings_stable_volume_unavailable">غير متاح لهذا الفيديو</string>
+    <string name="vid_player_settings_sponsorblock">SponsorBlock</string>
+    <string name="vid_player_settings_dearrow">DeArrow</string>
+    <string name="vid_dearrow_badge">DeArrow</string>
+    <string name="vid_sb_settings_title">SponsorBlock وDeArrow وRYD</string>
+    <string name="vid_player_settings_seek_indicator">مؤشر التقديم</string>
+    <string name="vid_player_settings_seek_indicator_summary">كيفية ظهور التقديم بالنقر المزدوج على الفيديو</string>
+    <string name="vid_player_settings_two_finger_speed_swipe">التمرير بإصبعين للسرعة</string>
+    <string name="vid_player_settings_two_finger_speed_swipe_summary">مرّر لأعلى أو لأسفل بإصبعين في ملء الشاشة</string>
+    <string name="vid_player_settings_hold_speed_slide">انزلق أثناء الضغط مع الاستمرار</string>
+    <string name="vid_player_settings_hold_speed_slide_summary">انزلق جانبيًا أثناء الضغط المستمر لتغيير سرعته</string>
+    <string name="vid_player_settings_seek_zone_back">−%1$d ث</string>
+    <string name="vid_player_settings_seek_zone_forward">+%1$d ث</string>
+    <string name="vid_quality_144p">144p</string>
+    <string name="vid_quality_240p">240p</string>
+    <string name="vid_quality_720p_hd">720p HD</string>
+    <string name="vid_quality_1080p_full_hd">1080p Full HD</string>
+    <string name="vid_quality_1440p_qhd">1440p QHD</string>
+    <string name="vid_quality_2160p_4k">2160p 4K</string>
+    <string name="vid_cache_size_500mb_plain">500 ميغابايت</string>
+    <string name="vid_view_count_billion_suffix">B</string>
+    <string name="vid_view_count_thousand_suffix">K</string>
+    <string name="vid_import_from_metrolist">استيراد من Metrolist</string>
+    <string name="vid_import_from_metrolist_desc">استورد قوائم تشغيل الموسيقى من ملف نسخة احتياطية من Metrolist (.zip). تظهر قوائم التشغيل في مكتبة الموسيقى لديك.</string>
+    <string name="vid_import_label_metrolist_playlists">قوائم تشغيل Metrolist الموسيقية</string>
+    <string name="vid_import_label_youtube_takeout">YouTube Takeout</string>
+    <string name="vid_location_downloads_label">التنزيلات / Flow</string>
+    <string name="vid_location_movies_label">الأفلام / Flow</string>
+    <string name="vid_backup_no_file_picker">لا يحتوي هذا التلفاز على أداة اختيار ملفات، لذا لا يمكن حفظ النسخ الاحتياطية أو استعادتها هنا.</string>
+    <string name="vid_location_manual_hint">/storage/emulated/0/…</string>
+    <string name="vid_donation_prompt_methods">Open Collective · Patreon · Bitcoin · Ethereum · Solana · USDT · Monero</string>
+    <string name="vid_about_creator_name">A-EDev</string>
+    <string name="vid_about_website_address">flow-tube.org</string>
+    <string name="vid_about_reddit">Reddit</string>
+    <string name="vid_about_reddit_subtitle">r/Dezzy_Official</string>
+    <string name="vid_about_license_name">GNU GPL v3</string>
+    <string name="vid_v_version_template">v%1$s (%2$s)</string>
+    <string name="vid_android_sdk_label">حزمة Android SDK: %1$s</string>
+    <string name="vid_chart_position_template">#%1$d</string>
+    <string name="vid_equalizer_gain_label">G</string>
+    <string name="vid_equalizer_q_label">Q</string>
+    <string name="vid_eq_q">Q</string>
+    <string name="vid_settings_music_speed_swipe_summary">مرّر لأعلى أو لأسفل على الجانب الأيسر من المشغّل</string>
+    <string name="vid_settings_music_volume_swipe_title">التمرير لتغيير الصوت</string>
+    <string name="vid_settings_music_volume_swipe_summary">مرّر لأعلى أو لأسفل على الجانب الأيمن من المشغّل</string>
+    <string name="vid_player_appearance_animated_artwork_source_title">مصدر الصورة المتحركة للغلاف</string>
+    <string name="vid_player_appearance_animated_artwork_source_subtitle">كلاهما: يجرّب Apple Music أولًا، ثم Spotify Canvas</string>
+    <string name="vid_player_appearance_animated_artwork_quality_title">جودة الصورة المتحركة للغلاف</string>
+    <string name="vid_player_appearance_animated_artwork_quality_subtitle">تلقائي يطابق حجم الغلاف على الشاشة</string>
+    <string name="vid_template_q">%1$.1f</string>
+    <string name="vid_eq_band_q">Q %1$s</string>
+    <string name="vid_eq_unit_khz">kHz</string>
+    <string name="vid_eq_unit_db">dB</string>
+    <string name="vid_shorts_no_captions">لا توجد ترجمات مرئية لهذا Short</string>
+    <string name="vid_player_settings_zoom_to_fill">تكبير للملء</string>
+    <string name="vid_download_size_estimate">~%1$s</string>
+    <string name="vid_download_may_stutter">قد يتقطع هنا</string>
+    <string name="vid_download_status_paused_template">%1$d%% • %2$s</string>
+    <string name="vid_file_size_kb">%1$s كيلوبايت</string>
+    <string name="vid_youtube_page_unavailable">يقول YouTube إن هذه الصفحة غير متاحة</string>
+    <string name="vid_subtitle_fullscreen_position_top">الموضع في ملء الشاشة: أعلى</string>
+    <string name="vid_linked_webdav_url_hint">https://cloud.example.org/remote.php/dav/files/you/flow-sync/</string>
+    <string name="vid_linked_server_url_hint">https://sync.example.org</string>
+    <string name="vid_linked_error_connect_timeout">لم يستجب أي شيء على هذا العنوان. تحقّق من العنوان والمنفذ، ومن أن الخادم يقبل الاتصالات من هذا الجهاز.</string>
+    <string name="vid_linked_error_connection_refused">رفض الخادم الاتصال. تحقّق من المنفذ في العنوان.</string>
+    <string name="vid_linked_error_no_such_host">تعذّر العثور على اسم هذا الخادم أو عنوانه على هذه الشبكة.</string>
+    <string name="vid_linked_error_no_answer">توقّف الخادم عن الاستجابة. حاول مرة أخرى بعد لحظات.</string>
+    <string name="vid_linked_error_not_http">لا يستجيب هذا العنوان كخادم ويب. تحقّق من http أو https والمنفذ.</string>
+    <string name="vid_linked_error_folder_redirected">يُحوّل الخادم هذا العنوان إلى مكان آخر. استخدم عنوان مجلد WebDAV بالضبط.</string>
+    <string name="vid_linked_error_folder_missing">هذا المجلد غير موجود على الخادم. تحقّق من عنوان المجلد.</string>
+    <string name="vid_linked_error_folder_forbidden">لا يسمح الخادم بالكتابة في هذا المجلد.</string>
+    <string name="vid_sync_bullet_item">• %1$s</string>
+    <string name="vid_player_seek_delta_forward">+%1$s</string>
+    <string name="vid_player_seek_delta_back">-%1$s</string>
+    <string name="vid_player_live_time_behind">-%1$s</string>
+    <string name="vid_player_seek_seconds_forward">+%1$d</string>
+    <string name="vid_player_seek_seconds_back">-%1$d</string>
+    <string name="vid_share_start_at">ابدأ عند %1$s</string>
+    <string name="vid_share_more_apps">المزيد من التطبيقات</string>
+    <string name="vid_settings_combine_share_title">زر مشاركة واحد</string>
+    <string name="vid_settings_combine_share_summary">المشاركة تنسخ الرابط أيضًا</string>
+    <string name="vid_settings_icon_only_actions_title">أزرار الأيقونات فقط</string>
+    <string name="vid_settings_icon_only_actions_summary">تظهر التسميات عند الضغط المطوّل</string>
+    <string name="vid_profiles_settings_for">إعدادات الملف الشخصي، %1$s</string>
+    <string name="vid_profiles_delete_running">انتقل إلى ملف شخصي آخر لحذف هذا الملف</string>
+    <string name="vid_profiles_delete_main">لا يمكن حذف الملف الشخصي الرئيسي</string>
+    <string name="vid_subtitle_unavailable_for_video">ترجمات %1$s غير متاحة لهذا الفيديو</string>
+    <string name="vid_notification_download_progress">%1$d%% • %2$s / %3$s</string>
+    <string name="vid_notification_download_yielding">%1$s · في الانتظار أثناء تشغيل شيء ما</string>
+    <string name="vid_update_dont_open_at_launch">لا تفتح عند التشغيل</string>
+    <string name="vid_update_page_launch_off_toast">أعِد تفعيله من الإعدادات ← الإشعارات</string>
+    <string name="vid_update_page_on_launch">أظهر صفحة التحديث عند التشغيل</string>
+    <string name="vid_update_page_on_launch_summary">عند صدور إصدار جديد</string>
+    <string name="vid_local_filter_quality_full_hd">Full HD</string>
+    <string name="vid_local_detail_fps">%1$s إطارًا في الثانية</string>
+    <string name="vid_local_detail_resolution_value">%1$d × %2$d</string>
+    <string name="vid_device_info_resolution_value">%1$d × %2$d</string>
+    <string name="vid_download_waiting_network">في انتظار الشبكة</string>
+    <string name="vid_notification_download_waiting_network">في انتظار الشبكة. ستستأنف تلقائيًا.</string>
+    <string name="vid_download_waiting_storage">في انتظار مساحة التخزين</string>
+    <string name="vid_download_waiting_storage_amount">يحتاج إلى %1$s إضافية من مساحة التخزين</string>
+    <string name="vid_notification_download_waiting_storage">في انتظار مساحة التخزين. أفرغ بعض المساحة للمتابعة.</string>
+    <string name="vid_notification_download_waiting_storage_amount">في انتظار مساحة التخزين. أفرغ %1$s للمتابعة.</string>
+    <string name="vid_storage_size_gb">%1$.1f غيغابايت</string>
+    <string name="vid_duration_hours_decimal">%1$.1f س</string>
+    <string name="vid_font_serif">Serif</string>
+    <string name="vid_font_preview_glyphs">Aa</string>
+    <string name="vid_settings_loading_animation_title">رسوم تحميل متحركة</string>
+    <string name="vid_settings_loading_animation_keywords">شاشة التحميل، هيكل، عنصر نائب، لمعان، نبض</string>
+    <string name="vid_loading_animation_subtle_pulse">نبض خفيف</string>
+    <string name="vid_loading_animation_shimmer">لمعان</string>
+    <string name="vid_translation_server_libretranslate">LibreTranslate</string>
+    <string name="vid_translation_server_lingva">Lingva</string>
+    <string name="vid_translation_server_url_placeholder">https://translate.example.com</string>
+    <string name="vid_settings_keywords_watch_actions">إعادة ترتيب، إخفاء، إعجاب، حفظ، تنزيل، مشاركة، نسخ الرابط</string>
+    <string name="vid_settings_track_gap_title">توقّف بين الأغاني</string>
+    <string name="vid_settings_track_gap_crossfade_on">مُعطّل أثناء تفعيل تداخل الأغاني</string>
+    <string name="vid_settings_track_gap_albums_title">بلا توقّف داخل الألبوم</string>
+    <string name="vid_settings_track_gap_albums_summary">تُشغَّل أغاني الألبوم نفسه متتابعة دون توقف</string>
+    <string name="vid_settings_keywords_track_gap">فجوة، توقف، صمت، بين الأغاني، تأخير، استراحة</string>
+    <string name="vid_settings_pause_fade_title">تلاشٍ عند الإيقاف المؤقت والتشغيل</string>
+    <string name="vid_settings_pause_fade_summary">يتلاشى الصوت عند الإيقاف المؤقت، ويظهر تدريجيًا عند التشغيل</string>
+    <string name="vid_settings_pause_fade_duration_title">مدة تلاشي الإيقاف المؤقت</string>
+    <string name="vid_settings_keywords_pause_fade">تلاشٍ، إيقاف مؤقت، استئناف، تشغيل، سلاسة، مستوى الصوت</string>
+    <string name="vid_settings_quality_lower_when_small">جودة أقل في المشغّل المصغّر وPiP</string>
+    <string name="vid_settings_quality_lower_when_small_summary">تلقائي يستخدم حتى 480p عندما يكون الفيديو صغيرًا</string>
+    <string name="vid_settings_quality_limit_frame_rate">الحد عند 30 إطارًا في الثانية</string>
+    <string name="vid_settings_quality_metered_wifi">الواي فاي المحدود يستخدم جودة بيانات الجوال</string>
+    <string name="vid_settings_quality_metered_wifi_summary">نقاط الاتصال والشبكات المحددة كمحدودة في Android</string>
+    <string name="vid_settings_quality_limit_frame_rate_summary">يوفّر البيانات والبطارية في الهواتف القديمة</string>
+    <string name="vid_quality_high_frame_rate_hidden">جودات 60 إطارًا في الثانية مخفية</string>
+    <string name="vid_quality_stream_online">البث عبر الإنترنت</string>
+    <string name="vid_quality_stream_online_summary">يُشغَّل من YouTube بدلًا من التنزيل، بكل الجودات</string>
+    <string name="vid_content_settings_search_keyboard_title">افتح لوحة المفاتيح عند البحث</string>
+    <string name="vid_content_settings_search_keyboard_subtitle">ركّز حقل البحث فور فتح البحث</string>
+    <string name="vid_content_settings_explore_start_title">فتح الاستكشاف عند التشغيل</string>
+    <string name="vid_content_settings_explore_start_subtitle">تظهر فئة الاستكشاف أولًا</string>
+    <string name="vid_content_settings_explore_start_last">آخر فئة</string>
+    <string name="vid_settings_truncated">%1$s…</string>
+    <string name="vid_settings_backup_source_newpipe">NewPipe</string>
+    <string name="vid_settings_backup_source_libretube">LibreTube</string>
+    <string name="vid_settings_backup_source_freetube">FreeTube</string>
+    <string name="vid_settings_backup_source_metrolist">Metrolist</string>
+    <string name="vid_settings_keywords_stream_client">عميل البث، عميل المشغّل، visionos، web، tv، android vr، التخزين المؤقت، التشغيل</string>
+    <string name="vid_settings_section_stream_client">بث الفيديو</string>
+    <string name="vid_settings_stream_client">عميل البث</string>
+    <string name="vid_settings_stream_client_footer">إذا فشل هذا العميل، يجرّب Dezzy الآخرين بترتيبه المعتاد</string>
+    <string name="vid_settings_stream_client_dialog_body">يطلب Dezzy الفيديوهات من هذا العميل أولًا. تتجاوز Shorts والموسيقى والتنزيلات عملاء الويب، لأنها لا تستطيع تشغيلها.</string>
+    <string name="vid_stream_client_automatic_desc">ترتيب Dezzy الخاص، الأفضل لمعظم الناس</string>
+    <string name="vid_stream_client_visionos">visionOS</string>
+    <string name="vid_stream_client_visionos_desc">العميل الذي يطلبه Dezzy أولًا</string>
+    <string name="vid_stream_client_visionos_experimental">visionOS تجريبي</string>
+    <string name="vid_stream_client_visionos_experimental_desc">إصدار أحدث من visionOS</string>
+    <string name="vid_stream_client_mobile_web">الويب على الجوال</string>
+    <string name="vid_stream_client_mobile_web_desc">كل المسارات الصوتية، أبطأ في البدء</string>
+    <string name="vid_stream_client_web_desc">الويب على الكمبيوتر، أبطأ في البدء</string>
+    <string name="vid_stream_client_tv_desc">يُشغّل أيضًا فيديوهات شركات الموسيقى والأطفال</string>
+    <string name="vid_stream_client_tv_simply">TV Simply</string>
+    <string name="vid_stream_client_tv_simply_desc">عميل تلفاز لأجهزة ألعاب الفيديو</string>
+    <string name="vid_stream_client_android_vr_desc">يتوقف غالبًا بعد دقيقة، ثم يبدّل Dezzy العميل</string>
+    <string name="vid_device_info_android_value">%1$s (SDK %2$d)</string>
+    <string name="vid_device_info_density_value">%1$d dpi</string>
+    <string name="vid_device_info_refresh_rate_value">%1$d Hz</string>
+    <string name="vid_settings_auto_download_playlist_additions_title">تنزيل العناصر الجديدة في قوائم التشغيل المنزّلة</string>
+    <string name="vid_settings_auto_download_playlist_additions_summary">تُحفظ الأغاني والفيديوهات التي تضيفها للاستخدام بلا اتصال أيضًا</string>
+    <string name="vid_channel_auto_download_title">الرفعات الجديدة من القنوات</string>
+    <string name="vid_channel_auto_download_summary">تنزيل الفيديوهات الجديدة من القنوات التي تختارها</string>
+    <string name="vid_channel_auto_download_keywords">تلقائي، تنزيل تلقائي، الاشتراكات، فيديوهات جديدة، قنوات، رفعات</string>
+    <string name="vid_channel_auto_download_enabled">تنزيل الرفعات الجديدة</string>
+    <string name="vid_subscribe_menu_download_new_uploads">تنزيل الرفعات الجديدة</string>
+    <string name="vid_channel_auto_download_enabled_summary">من القنوات أدناه، فور ظهورها</string>
+    <string name="vid_channel_auto_download_quality_same">كجودة التنزيل</string>
+    <string name="vid_channel_auto_download_shorts">تضمين Shorts</string>
+    <string name="vid_channel_auto_download_shorts_summary">تنزيل Shorts الجديدة أيضًا</string>
+    <string name="vid_channel_auto_download_wifi_only_summary">ينتظر الواي فاي قبل التنزيل</string>
+    <string name="vid_channel_auto_download_interval">التحقق كل</string>
+    <string name="vid_channel_auto_download_interval_summary">%1$s، مشترك مع تنبيهات الفيديوهات الجديدة</string>
+    <string name="vid_channel_auto_download_channels_count">القنوات، %1$d من %2$d</string>
+    <string name="vid_channel_auto_download_no_channels">اشترك في قناة لتختارها هنا</string>
+    <string name="vid_scrobbling_lastfm">Last.fm</string>
+    <string name="vid_scrobbling_librefm">Libre.fm</string>
+    <string name="vid_scrobbling_listenbrainz">ListenBrainz</string>
+    <string name="vid_scrobbling_webhooks">خطافات الويب</string>
+    <string name="vid_scrobbling_webhooks_footer">يُرسَل كل استماع بصيغة JSON وفق تنسيق Web Scrobbler لخطافات الويب. تبقى العناوين على هذا الجهاز.</string>
+    <string name="vid_scrobbling_webhook_add">إضافة خطاف ويب</string>
+    <string name="vid_scrobbling_webhook_add_summary">أرسل الاستماعات إلى خادمك أو تطبيقك الخاص</string>
+    <string name="vid_scrobbling_webhook_title">خطاف ويب</string>
+    <string name="vid_scrobbling_webhook_url">URL</string>
+    <string name="vid_scrobbling_webhook_url_note">عنوان http:// أو https://</string>
+    <string name="vid_music_home_lastfm_discover">اكتشف مع Last.fm</string>
+    <string name="vid_music_home_lastfm_discover_subtitle">يختاره مستمعو Last.fm من قائمتك «المعاد تشغيلها»</string>
+    <string name="vid_session_lyric_repeated">%1$s (×%2$d)</string>
+    <string name="vid_ai_list_attribution_summary">CC BY-NC 4.0</string>
+    <string name="vid_ai_music_attribution_blocker_summary">MIT, © CennoxX</string>
+    <string name="vid_ai_list_source_default">Flow</string>
+    <string name="vid_ai_hidden_title">مخفي عنك</string>
+    <string name="vid_ai_hidden_summary">عدد القنوات والفنانين المولّدين بالذكاء الاصطناعي الذين تم إخفاؤهم</string>
+    <string name="vid_ai_hidden_none">لم يُخفَ شيء بعد</string>
+    <string name="vid_ai_hidden_counts_since">%1$s منذ %2$s</string>
+    <string name="vid_ai_hidden_both_since">%1$s و%2$s منذ %3$s</string>
+    <string name="vid_ai_hidden_since">محسوب منذ %1$s</string>
+    <string name="vid_player_action_report_ai">الإبلاغ عن الذكاء الاصطناعي</string>
+    <string name="vid_ai_report_lookup_failed">تعذّر البحث عن هذه القناة. حاول لاحقًا.</string>
+    <string name="vid_search_age_check_music_results">يطلب YouTube تسجيل الدخول لهذا البحث. تُعرض النتائج من YouTube Music.</string>
+    <string name="vid_settings_section_everywhere">في كل مكان</string>
+    <string name="vid_content_settings_hide_members_only_title">إخفاء فيديوهات الأعضاء فقط</string>
+    <string name="vid_content_settings_hide_members_only_subtitle">في البحث والقنوات والرئيسية والاقتراحات</string>
+    <string name="vid_content_settings_subs_refresh_when_opened_title">التحديث عند الفتح</string>
+    <string name="vid_content_settings_subs_refresh_when_opened_subtitle">مُعطّل: لا يُحدَّث إلا بالسحب أو بالنقر على علامة التبويب</string>
+    <string name="vid_settings_hashtags_above_title">الوسوم فوق العنوان</string>
+    <string name="vid_settings_hashtags_above_title_summary">الوسوم أو المكان الذي يظهر فوق عنوان الفيديو</string>
+    <string name="vid_settings_keywords_hashtags_above_title">وسم، وسوم، علامات، موقع، مكان، عنوان</string>
+    <string name="vid_upcoming_live_stream">بث مباشر قادم</string>
+    <string name="vid_notification_new_video_upcoming_stream">بث مباشر قادم: %1$s</string>
+    <string name="vid_dont_show_which_channel">لا تريد إظهار القناة؟</string>
+    <string name="vid_sb_start_off_title">ابدأ الفيديوهات مع إيقافه</string>
+    <string name="vid_sb_start_off_summary">فعّله لفيديو من المشغّل</string>
+    <string name="vid_player_frame_save">حفظ الإطار</string>
+    <string name="vid_player_frame_saved">تم حفظ الإطار في Pictures/Flow</string>
+    <string name="vid_player_frame_save_failed">تعذّر حفظ الإطار</string>
+    <string name="vid_player_frame_not_ready">لا يوجد إطار لالتقاطه بعد</string>
+    <string name="vid_music_download_location_summary">الأغاني والتنزيلات الصوتية فقط</string>
+    <string name="vid_quality_codec_av1_no_hardware">%1$s. لا يوجد دعم AV1 للعتاد هنا، لذا يُشغَّل ترميز آخر</string>
+    <string name="vid_download_batch_your_quality">جودتك</string>
+    <string name="vid_player_action_mark_watched">وضع علامة مشاهَد</string>
+    <string name="vid_error_sign_in_required_video">يتطلب YouTube تسجيل الدخول لهذا الفيديو</string>
+    <string name="vid_error_sign_in_required_video_hint">سجّل الدخول بحساب YouTube الخاص بك للتحقق من العمر أو عضوية القناة أو الوصول.</string>
+    <string name="vid_error_session_expired">انتهت صلاحية جلسة YouTube الخاصة بك</string>
+    <string name="vid_error_session_expired_hint">سجّل الدخول مجددًا لمتابعة تشغيل الفيديوهات التي تتطلب حسابك.</string>
+    <string name="vid_error_account_rejected_note">جُرّب بحساب YouTube المسجّل وما زال YouTube يرفضه. يمكنك فتحه مباشرة في YouTube.</string>
+    <string name="vid_settings_use_youtube_account_title">استخدم حساب YouTube الخاص بي</string>
+    <string name="vid_settings_use_youtube_account_summary">فقط عندما يطلب الفيديو تسجيل الدخول أو التحقق من العمر أو العضوية أو الوصول الخاص. لا يغيّر سجل المشاهدة، ولا يحل كل فيديو مدفوع أو مقيّد.</string>
+    <plurals name="vid_subscriptions_refresh_progress_template">
+        <item quantity="zero">جارٍ تحديث القنوات من %2$d</item>
+        <item quantity="one">جارٍ تحديث قناة واحدة من %2$d</item>
+        <item quantity="two">جارٍ تحديث قناتين من %2$d</item>
+        <item quantity="few">جارٍ تحديث %1$d من %2$d قنوات</item>
+        <item quantity="many">جارٍ تحديث %1$d من %2$d قناةً</item>
+        <item quantity="other">جارٍ تحديث %1$d من %2$d قناة</item>
+    </plurals>
+    <plurals name="vid_subscriptions_refresh_checks_template">
+        <item quantity="zero">جارٍ فحص القنوات من %2$d بحثًا عن Shorts والبث المباشر</item>
+        <item quantity="one">جارٍ فحص قناة واحدة من %2$d بحثًا عن Shorts والبث المباشر</item>
+        <item quantity="two">جارٍ فحص قناتين من %2$d بحثًا عن Shorts والبث المباشر</item>
+        <item quantity="few">جارٍ فحص %1$d من %2$d قنوات بحثًا عن Shorts والبث المباشر</item>
+        <item quantity="many">جارٍ فحص %1$d من %2$d قناةً بحثًا عن Shorts والبث المباشر</item>
+        <item quantity="other">جارٍ فحص %1$d من %2$d قناة بحثًا عن Shorts والبث المباشر</item>
+    </plurals>
+    <plurals name="vid_subscriptions_last_refreshed_template">
+        <item quantity="zero">آخر تحديث %1$s - لم يُفحص أي فيديو</item>
+        <item quantity="one">آخر تحديث %1$s - تم فحص فيديو واحد</item>
+        <item quantity="two">آخر تحديث %1$s - تم فحص فيديوين</item>
+        <item quantity="few">آخر تحديث %1$s - تم فحص %2$d فيديوهات</item>
+        <item quantity="many">آخر تحديث %1$s - تم فحص %2$d فيديوًا</item>
+        <item quantity="other">آخر تحديث %1$s - تم فحص %2$d فيديو</item>
+    </plurals>
+    <plurals name="vid_subscriptions_failed_channels_title">
+        <item quantity="zero">تم تحميل كل القنوات</item>
+        <item quantity="one">تعذّر تحميل قناة واحدة</item>
+        <item quantity="two">تعذّر تحميل قناتين</item>
+        <item quantity="few">تعذّر تحميل %d قنوات</item>
+        <item quantity="many">تعذّر تحميل %d قناةً</item>
+        <item quantity="other">تعذّر تحميل %d قناة</item>
+    </plurals>
+    <plurals name="vid_download_all_confirmation">
+        <item quantity="zero">تنزيل الفيديوهات؟ قد يستهلك مساحة تخزين كبيرة.</item>
+        <item quantity="one">تنزيل فيديو واحد؟ قد يستهلك مساحة تخزين كبيرة.</item>
+        <item quantity="two">تنزيل فيديوين؟ قد يستهلك مساحة تخزين كبيرة.</item>
+        <item quantity="few">تنزيل كل الـ%1$d فيديوهات؟ قد يستهلك مساحة تخزين كبيرة.</item>
+        <item quantity="many">تنزيل كل الـ%1$d فيديو؟ قد يستهلك مساحة تخزين كبيرة.</item>
+        <item quantity="other">تنزيل كل الـ%1$d فيديو؟ قد يستهلك مساحة تخزين كبيرة.</item>
+    </plurals>
+    <plurals name="vid_player_appearance_cover_shapes_count">
+        <item quantity="zero">لا توجد أشكال</item>
+        <item quantity="one">شكل واحد</item>
+        <item quantity="two">شكلان</item>
+        <item quantity="few">%d أشكال</item>
+        <item quantity="many">%d شكلًا</item>
+        <item quantity="other">%d شكل</item>
+    </plurals>
+    <plurals name="vid_queue_track_count">
+        <item quantity="zero">لا توجد مقاطع</item>
+        <item quantity="one">مقطع واحد</item>
+        <item quantity="two">مقطعان</item>
+        <item quantity="few">%1$d مقاطع</item>
+        <item quantity="many">%1$d مقطعًا</item>
+        <item quantity="other">%1$d مقطع</item>
+    </plurals>
+    <plurals name="vid_channels_count">
+        <item quantity="zero">لا توجد قنوات</item>
+        <item quantity="one">قناة واحدة</item>
+        <item quantity="two">قناتان</item>
+        <item quantity="few">%d قنوات</item>
+        <item quantity="many">%d قناةً</item>
+        <item quantity="other">%d قناة</item>
+    </plurals>
+    <plurals name="vid_comments_oldest_capped">
+        <item quantity="zero">الأقدم من آخر التعليقات</item>
+        <item quantity="one">الأقدم من آخر تعليق واحد</item>
+        <item quantity="two">الأقدم من آخر تعليقين</item>
+        <item quantity="few">الأقدم من آخر %1$d تعليقات</item>
+        <item quantity="many">الأقدم من آخر %1$d تعليقًا</item>
+        <item quantity="other">الأقدم من آخر %1$d تعليق</item>
+    </plurals>
+    <plurals name="vid_view_replies_template">
+        <item quantity="zero">عرض الردود</item>
+        <item quantity="one">عرض رد واحد</item>
+        <item quantity="two">عرض ردين</item>
+        <item quantity="few">عرض %1$d ردود</item>
+        <item quantity="many">عرض %1$d ردًا</item>
+        <item quantity="other">عرض %1$d رد</item>
+    </plurals>
+    <plurals name="vid_comment_folded_replies">
+        <item quantity="zero">لا توجد ردود</item>
+        <item quantity="one">رد واحد</item>
+        <item quantity="two">ردان</item>
+        <item quantity="few">%1$d ردود</item>
+        <item quantity="many">%1$d ردًا</item>
+        <item quantity="other">%1$d رد</item>
+    </plurals>
+    <plurals name="vid_videos_curated_template">
+        <item quantity="zero">لا توجد فيديوهات منتقاة لك</item>
+        <item quantity="one">فيديو واحد منتقى خصيصًا لك</item>
+        <item quantity="two">فيديوهان منتقيان خصيصًا لك</item>
+        <item quantity="few">%1$d فيديوهات منتقاة خصيصًا لك</item>
+        <item quantity="many">%1$d فيديوًا منتقًى خصيصًا لك</item>
+        <item quantity="other">%1$d فيديو منتقى خصيصًا لك</item>
+    </plurals>
+    <plurals name="vid_course_lessons_count">
+        <item quantity="zero">دورة · بلا دروس</item>
+        <item quantity="one">دورة · درس واحد</item>
+        <item quantity="two">دورة · درسان</item>
+        <item quantity="few">دورة · %d دروس</item>
+        <item quantity="many">دورة · %d درسًا</item>
+        <item quantity="other">دورة · %d درس</item>
+    </plurals>
+    <plurals name="vid_videos_count_template">
+        <item quantity="zero">لا توجد فيديوهات</item>
+        <item quantity="one">فيديو واحد</item>
+        <item quantity="two">فيديوهان</item>
+        <item quantity="few">%1$d فيديوهات</item>
+        <item quantity="many">%1$d فيديوًا</item>
+        <item quantity="other">%1$d فيديو</item>
+    </plurals>
+    <plurals name="vid_songs_count_template">
+        <item quantity="zero">لا توجد أغانٍ</item>
+        <item quantity="one">أغنية واحدة</item>
+        <item quantity="two">أغنيتان</item>
+        <item quantity="few">%1$d أغانٍ</item>
+        <item quantity="many">%1$d أغنيةً</item>
+        <item quantity="other">%1$d أغنية</item>
+    </plurals>
+    <plurals name="vid_playlists_count_template">
+        <item quantity="zero">لا توجد قوائم تشغيل</item>
+        <item quantity="one">قائمة تشغيل واحدة</item>
+        <item quantity="two">قائمتا تشغيل</item>
+        <item quantity="few">%1$d قوائم تشغيل</item>
+        <item quantity="many">%1$d قائمةَ تشغيل</item>
+        <item quantity="other">%1$d قائمة تشغيل</item>
+    </plurals>
+    <plurals name="vid_shorts_count_template">
+        <item quantity="zero">لا توجد Shorts</item>
+        <item quantity="one">Short واحد</item>
+        <item quantity="two">فيديوان قصيران</item>
+        <item quantity="few">%1$d Shorts</item>
+        <item quantity="many">%1$d Short</item>
+        <item quantity="other">%1$d Short</item>
+    </plurals>
+    <plurals name="vid_library_items_count">
+        <item quantity="zero">لا توجد عناصر</item>
+        <item quantity="one">عنصر واحد</item>
+        <item quantity="two">عنصران</item>
+        <item quantity="few">%1$d عناصر</item>
+        <item quantity="many">%1$d عنصرًا</item>
+        <item quantity="other">%1$d عنصر</item>
+    </plurals>
+    <plurals name="vid_downloads_recovered_count">
+        <item quantity="zero">لم يُعثر على تنزيلات من تثبيت سابق</item>
+        <item quantity="one">وُجد تنزيل واحد من تثبيت سابق</item>
+        <item quantity="two">وُجد تنزيلان من تثبيت سابق</item>
+        <item quantity="few">وُجدت %d تنزيلات من تثبيت سابق</item>
+        <item quantity="many">وُجد %d تنزيلًا من تثبيت سابق</item>
+        <item quantity="other">وُجد %d تنزيل من تثبيت سابق</item>
+    </plurals>
+    <plurals name="vid_notes_count">
+        <item quantity="zero">لا توجد ملاحظات</item>
+        <item quantity="one">ملاحظة واحدة</item>
+        <item quantity="two">ملاحظتان</item>
+        <item quantity="few">%d ملاحظات</item>
+        <item quantity="many">%d ملاحظةً</item>
+        <item quantity="other">%d ملاحظة</item>
+    </plurals>
+    <plurals name="vid_notes_deleted">
+        <item quantity="zero">لم يُحذف أي ملاحظة</item>
+        <item quantity="one">تم حذف ملاحظة واحدة</item>
+        <item quantity="two">تم حذف ملاحظتين</item>
+        <item quantity="few">تم حذف %d ملاحظات</item>
+        <item quantity="many">تم حذف %d ملاحظةً</item>
+        <item quantity="other">تم حذف %d ملاحظة</item>
+    </plurals>
+    <plurals name="vid_notifications_removed_count">
+        <item quantity="zero">لم يُزَل أي إشعار</item>
+        <item quantity="one">أُزيل إشعار واحد</item>
+        <item quantity="two">أُزيل إشعاران</item>
+        <item quantity="few">أُزيلت %d إشعارات</item>
+        <item quantity="many">أُزيل %d إشعارًا</item>
+        <item quantity="other">أُزيل %d إشعار</item>
+    </plurals>
+    <plurals name="vid_notifications_channel_uploads">
+        <item quantity="zero">لم يُرفع أي فيديو</item>
+        <item quantity="one">تم رفع فيديو واحد</item>
+        <item quantity="two">تم رفع فيديوين</item>
+        <item quantity="few">تم رفع %d فيديوهات</item>
+        <item quantity="many">تم رفع %d فيديوًا</item>
+        <item quantity="other">تم رفع %d فيديو</item>
+    </plurals>
+    <plurals name="vid_notifications_clear_body">
+        <item quantity="zero">لن يُزيل هذا أي إشعار. لا يمكن التراجع عن ذلك.</item>
+        <item quantity="one">سيُزيل هذا إشعارًا واحدًا. لا يمكن التراجع عن ذلك.</item>
+        <item quantity="two">سيُزيل هذا إشعارين. لا يمكن التراجع عن ذلك.</item>
+        <item quantity="few">سيُزيل هذا %d إشعارات. لا يمكن التراجع عن ذلك.</item>
+        <item quantity="many">سيُزيل هذا %d إشعارًا. لا يمكن التراجع عن ذلك.</item>
+        <item quantity="other">سيُزيل هذا %d إشعار. لا يمكن التراجع عن ذلك.</item>
+    </plurals>
+    <plurals name="vid_deep_flow_duration_hours">
+        <item quantity="zero">بلا ساعات</item>
+        <item quantity="one">ساعة واحدة</item>
+        <item quantity="two">ساعتان</item>
+        <item quantity="few">%1$d ساعات</item>
+        <item quantity="many">%1$d ساعةً</item>
+        <item quantity="other">%1$d ساعة</item>
+    </plurals>
+    <plurals name="vid_appearance_themes_count_all">
+        <item quantity="zero">لا توجد مظاهر</item>
+        <item quantity="one">مظهر واحد</item>
+        <item quantity="two">مظهران</item>
+        <item quantity="few">%1$d مظاهر</item>
+        <item quantity="many">%1$d مظهرًا</item>
+        <item quantity="other">%1$d مظهر</item>
+    </plurals>
+    <plurals name="vid_lyrics_providers_enabled">
+        <item quantity="zero">لا مزوّد مفعّل من %2$d</item>
+        <item quantity="one">مزوّد واحد مفعّل من %2$d</item>
+        <item quantity="two">مزوّدان مفعّلان من %2$d</item>
+        <item quantity="few">%1$d من %2$d مزوّدين مفعّلين</item>
+        <item quantity="many">%1$d من %2$d مزوّدًا مفعّلًا</item>
+        <item quantity="other">%1$d من %2$d مزوّد مفعّل</item>
+    </plurals>
+    <plurals name="vid_player_settings_shorts_playback_mode_auto_interval_summary">
+        <item quantity="zero">تمرير تلقائي بلا فاصل</item>
+        <item quantity="one">تمرير تلقائي كل ثانية</item>
+        <item quantity="two">تمرير تلقائي كل ثانيتين</item>
+        <item quantity="few">تمرير تلقائي كل %1$d ثوانٍ</item>
+        <item quantity="many">تمرير تلقائي كل %1$d ثانيةً</item>
+        <item quantity="other">تمرير تلقائي كل %1$d ثانية</item>
+    </plurals>
+    <plurals name="vid_player_settings_shorts_auto_scroll_seconds_template">
+        <item quantity="zero">أقل من ثانية</item>
+        <item quantity="one">ثانية واحدة</item>
+        <item quantity="two">ثانيتان</item>
+        <item quantity="few">%1$d ثوانٍ</item>
+        <item quantity="many">%1$d ثانيةً</item>
+        <item quantity="other">%1$d ثانية</item>
+    </plurals>
+    <plurals name="vid_player_settings_autoplay_countdown_seconds_template">
+        <item quantity="zero">أقل من ثانية</item>
+        <item quantity="one">ثانية واحدة</item>
+        <item quantity="two">ثانيتان</item>
+        <item quantity="few">%1$d ثوانٍ</item>
+        <item quantity="many">%1$d ثانيةً</item>
+        <item quantity="other">%1$d ثانية</item>
+    </plurals>
+    <plurals name="vid_player_settings_double_tap_seek_subtitle">
+        <item quantity="zero">بلا قفز لكل جانب بالنقر المزدوج</item>
+        <item quantity="one">ثانية واحدة لكل جانب بالنقر المزدوج</item>
+        <item quantity="two">ثانيتان لكل جانب بالنقر المزدوج</item>
+        <item quantity="few">%1$d ثوانٍ لكل جانب بالنقر المزدوج</item>
+        <item quantity="many">%1$d ثانيةً لكل جانب بالنقر المزدوج</item>
+        <item quantity="other">%1$d ثانية لكل جانب بالنقر المزدوج</item>
+    </plurals>
+    <plurals name="vid_disk_read_ahead_minutes">
+        <item quantity="zero">أقل من دقيقة</item>
+        <item quantity="one">دقيقة واحدة</item>
+        <item quantity="two">دقيقتان</item>
+        <item quantity="few">%1$d دقائق</item>
+        <item quantity="many">%1$d دقيقةً</item>
+        <item quantity="other">%1$d دقيقة</item>
+    </plurals>
+    <plurals name="vid_topics_count_template">
+        <item quantity="zero">لا توجد موضوعات</item>
+        <item quantity="one">موضوع واحد</item>
+        <item quantity="two">موضوعان</item>
+        <item quantity="few">%1$d موضوعات</item>
+        <item quantity="many">%1$d موضوعًا</item>
+        <item quantity="other">%1$d موضوع</item>
+    </plurals>
+    <plurals name="vid_topics_blocked_count_plural">
+        <item quantity="zero">لا توجد موضوعات</item>
+        <item quantity="one">موضوع واحد</item>
+        <item quantity="two">موضوعان</item>
+        <item quantity="few">%1$d موضوعات</item>
+        <item quantity="many">%1$d موضوعًا</item>
+        <item quantity="other">%1$d موضوع</item>
+    </plurals>
+    <plurals name="vid_selected_count_template">
+        <item quantity="zero">لم يُحدَّد شيء</item>
+        <item quantity="one">تم تحديد واحد</item>
+        <item quantity="two">تم تحديد اثنين</item>
+        <item quantity="few">تم تحديد %1$d</item>
+        <item quantity="many">تم تحديد %1$d</item>
+        <item quantity="other">تم تحديد %1$d</item>
+    </plurals>
+    <plurals name="vid_every_min_template">
+        <item quantity="zero">بلا تكرار</item>
+        <item quantity="one">كل دقيقة</item>
+        <item quantity="two">كل دقيقتين</item>
+        <item quantity="few">كل %1$d د</item>
+        <item quantity="many">كل %1$d د</item>
+        <item quantity="other">كل %1$d د</item>
+    </plurals>
+    <plurals name="vid_every_minutes_template">
+        <item quantity="zero">بلا تكرار</item>
+        <item quantity="one">كل دقيقة</item>
+        <item quantity="two">كل دقيقتين</item>
+        <item quantity="few">كل %1$d دقائق</item>
+        <item quantity="many">كل %1$d دقيقةً</item>
+        <item quantity="other">كل %1$d دقيقة</item>
+    </plurals>
+    <plurals name="vid_sleep_timer_minutes">
+        <item quantity="zero">أقل من دقيقة</item>
+        <item quantity="one">دقيقة واحدة</item>
+        <item quantity="two">دقيقتان</item>
+        <item quantity="few">%1$d د</item>
+        <item quantity="many">%1$d د</item>
+        <item quantity="other">%1$d د</item>
+    </plurals>
+    <plurals name="vid_currently_searches_template">
+        <item quantity="zero">حاليًا: لا بحث</item>
+        <item quantity="one">حاليًا: بحث واحد</item>
+        <item quantity="two">حاليًا: بحثان</item>
+        <item quantity="few">حاليًا: %1$d عمليات بحث</item>
+        <item quantity="many">حاليًا: %1$d عمليةَ بحث</item>
+        <item quantity="other">حاليًا: %1$d عملية بحث</item>
+    </plurals>
+    <plurals name="vid_delete_after_days_template">
+        <item quantity="zero">حذف فوري</item>
+        <item quantity="one">حذف بعد يوم</item>
+        <item quantity="two">حذف بعد يومين</item>
+        <item quantity="few">حذف بعد %1$d أيام</item>
+        <item quantity="many">حذف بعد %1$d يومًا</item>
+        <item quantity="other">حذف بعد %1$d يوم</item>
+    </plurals>
+    <plurals name="vid_delete_older_than_template">
+        <item quantity="zero">حذف عمليات البحث الأقدم من اليوم</item>
+        <item quantity="one">حذف عمليات البحث الأقدم من يوم</item>
+        <item quantity="two">حذف عمليات البحث الأقدم من يومين</item>
+        <item quantity="few">حذف عمليات البحث الأقدم من %1$d أيام</item>
+        <item quantity="many">حذف عمليات البحث الأقدم من %1$d يومًا</item>
+        <item quantity="other">حذف عمليات البحث الأقدم من %1$d يوم</item>
+    </plurals>
+    <plurals name="vid_searches_count_template">
+        <item quantity="zero">لا توجد عمليات بحث</item>
+        <item quantity="one">عملية بحث واحدة</item>
+        <item quantity="two">عمليتا بحث</item>
+        <item quantity="few">%1$d عمليات بحث</item>
+        <item quantity="many">%1$d عمليةَ بحث</item>
+        <item quantity="other">%1$d عملية بحث</item>
+    </plurals>
+    <plurals name="vid_days_count_template">
+        <item quantity="zero">لا توجد أيام</item>
+        <item quantity="one">يوم واحد</item>
+        <item quantity="two">يومان</item>
+        <item quantity="few">%1$d أيام</item>
+        <item quantity="many">%1$d يومًا</item>
+        <item quantity="other">%1$d يوم</item>
+    </plurals>
+    <plurals name="vid_import_takeout_part_subscriptions">
+        <item quantity="zero">لا توجد اشتراكات</item>
+        <item quantity="one">اشتراك واحد</item>
+        <item quantity="two">اشتراكان</item>
+        <item quantity="few">%d اشتراكات</item>
+        <item quantity="many">%d اشتراكًا</item>
+        <item quantity="other">%d اشتراك</item>
+    </plurals>
+    <plurals name="vid_import_takeout_part_history">
+        <item quantity="zero">لا توجد إدخالات في السجل</item>
+        <item quantity="one">إدخال واحد في السجل</item>
+        <item quantity="two">إدخالان في السجل</item>
+        <item quantity="few">%d إدخالات في السجل</item>
+        <item quantity="many">%d إدخالًا في السجل</item>
+        <item quantity="other">%d إدخال في السجل</item>
+    </plurals>
+    <plurals name="vid_import_takeout_part_playlists">
+        <item quantity="zero">لا قوائم تشغيل (%2$d فيديو)</item>
+        <item quantity="one">قائمة تشغيل واحدة (%2$d فيديو)</item>
+        <item quantity="two">قائمتا تشغيل (%2$d فيديو)</item>
+        <item quantity="few">%1$d قوائم تشغيل (%2$d فيديو)</item>
+        <item quantity="many">%1$d قائمةَ تشغيل (%2$d فيديو)</item>
+        <item quantity="other">%1$d قائمة تشغيل (%2$d فيديو)</item>
+    </plurals>
+    <plurals name="vid_import_takeout_part_music_playlists">
+        <item quantity="zero">لا قوائم تشغيل في الموسيقى</item>
+        <item quantity="one">قائمة تشغيل واحدة في الموسيقى</item>
+        <item quantity="two">قائمتا تشغيل في الموسيقى</item>
+        <item quantity="few">%d قوائم تشغيل في الموسيقى</item>
+        <item quantity="many">%d قائمةَ تشغيل في الموسيقى</item>
+        <item quantity="other">%d قائمة تشغيل في الموسيقى</item>
+    </plurals>
+    <plurals name="vid_import_takeout_part_music_library">
+        <item quantity="zero">لا أغانٍ من مكتبة YouTube Music</item>
+        <item quantity="one">أغنية واحدة من مكتبة YouTube Music</item>
+        <item quantity="two">أغنيتان من مكتبة YouTube Music</item>
+        <item quantity="few">%d أغانٍ من مكتبة YouTube Music</item>
+        <item quantity="many">%d أغنيةً من مكتبة YouTube Music</item>
+        <item quantity="other">%d أغنية من مكتبة YouTube Music</item>
+    </plurals>
+    <plurals name="vid_import_takeout_part_searches">
+        <item quantity="zero">لا توجد عمليات بحث</item>
+        <item quantity="one">عملية بحث واحدة</item>
+        <item quantity="two">عمليتا بحث</item>
+        <item quantity="few">%d عمليات بحث</item>
+        <item quantity="many">%d عمليةَ بحث</item>
+        <item quantity="other">%d عملية بحث</item>
+    </plurals>
+    <plurals name="vid_import_takeout_part_ads_removed">
+        <item quantity="zero">لم يُزَل أي إعلان من السجل</item>
+        <item quantity="one">أُزيل إعلان واحد من السجل</item>
+        <item quantity="two">أُزيل إعلانان من السجل</item>
+        <item quantity="few">أُزيلت %d إعلانات من السجل</item>
+        <item quantity="many">أُزيل %d إعلانًا من السجل</item>
+        <item quantity="other">أُزيل %d إعلان من السجل</item>
+    </plurals>
+    <plurals name="vid_import_yt_playlist_success_template">
+        <item quantity="zero">تم استيراد قائمة التشغيل “%1$s” دون فيديوهات</item>
+        <item quantity="one">تم استيراد قائمة التشغيل “%1$s” مع فيديو واحد</item>
+        <item quantity="two">تم استيراد قائمة التشغيل “%1$s” مع فيديوين</item>
+        <item quantity="few">تم استيراد قائمة التشغيل “%1$s” مع %2$d فيديوهات</item>
+        <item quantity="many">تم استيراد قائمة التشغيل “%1$s” مع %2$d فيديوًا</item>
+        <item quantity="other">تم استيراد قائمة التشغيل “%1$s” مع %2$d فيديو</item>
+    </plurals>
+    <plurals name="vid_threads_per_download_template">
+        <item quantity="zero">بلا خيوط لكل تنزيل</item>
+        <item quantity="one">خيط واحد لكل تنزيل</item>
+        <item quantity="two">خيطان لكل تنزيل</item>
+        <item quantity="few">%1$d خيوط لكل تنزيل</item>
+        <item quantity="many">%1$d خيطًا لكل تنزيل</item>
+        <item quantity="other">%1$d خيط لكل تنزيل</item>
+    </plurals>
+    <plurals name="vid_threads_count_label">
+        <item quantity="zero">بلا خيوط</item>
+        <item quantity="one">خيط واحد</item>
+        <item quantity="two">خيطان</item>
+        <item quantity="few">%1$d خيوط</item>
+        <item quantity="many">%1$d خيطًا</item>
+        <item quantity="other">%1$d خيط</item>
+    </plurals>
+    <plurals name="vid_remove_selected_videos_title">
+        <item quantity="zero">إزالة الفيديوهات؟</item>
+        <item quantity="one">إزالة فيديو واحد؟</item>
+        <item quantity="two">إزالة فيديوين؟</item>
+        <item quantity="few">إزالة %1$d فيديوهات؟</item>
+        <item quantity="many">إزالة %1$d فيديوًا؟</item>
+        <item quantity="other">إزالة %1$d فيديو؟</item>
+    </plurals>
+    <plurals name="vid_onboarding_channels_added_count">
+        <item quantity="zero">لم تُضَف أي قناة</item>
+        <item quantity="one">أُضيفت قناة واحدة</item>
+        <item quantity="two">أُضيفت قناتان</item>
+        <item quantity="few">أُضيفت %1$d قنوات</item>
+        <item quantity="many">أُضيفت %1$d قناةً</item>
+        <item quantity="other">أُضيفت %1$d قناة</item>
+    </plurals>
+    <plurals name="vid_master_restore_waiting">
+        <item quantity="zero">تمت استعادة النسخة الاحتياطية الرئيسية. لن يُستعاد شيء عند فتحه مرة أخرى.</item>
+        <item quantity="one">تمت استعادة النسخة الاحتياطية الرئيسية. %1$s يُستعاد في المرة القادمة التي تفتحه فيها.</item>
+        <item quantity="two">تمت استعادة النسخة الاحتياطية الرئيسية. %1$s يُستعادان في المرة القادمة التي تفتحهما فيها.</item>
+        <item quantity="few">تمت استعادة النسخة الاحتياطية الرئيسية. %1$s تُستعاد في المرة القادمة التي تفتحها.</item>
+        <item quantity="many">تمت استعادة النسخة الاحتياطية الرئيسية. %1$s تُستعاد في المرة القادمة التي تفتحها.</item>
+        <item quantity="other">تمت استعادة النسخة الاحتياطية الرئيسية. %1$s تُستعاد في المرة القادمة التي تفتحها.</item>
+    </plurals>
+    <plurals name="vid_onboarding_import_count">
+        <item quantity="zero">لا توجد عمليات استيراد</item>
+        <item quantity="one">عملية استيراد واحدة</item>
+        <item quantity="two">عمليتا استيراد</item>
+        <item quantity="few">%d عمليات استيراد</item>
+        <item quantity="many">%d عمليةَ استيراد</item>
+        <item quantity="other">%d عملية استيراد</item>
+    </plurals>
+    <plurals name="vid_onboarding_pick_more">
+        <item quantity="zero">اختر المزيد</item>
+        <item quantity="one">اختر واحدًا إضافيًا</item>
+        <item quantity="two">اختر اثنين إضافيين</item>
+        <item quantity="few">اختر %d آخرين</item>
+        <item quantity="many">اختر %d آخرين</item>
+        <item quantity="other">اختر %d آخرين</item>
+    </plurals>
+    <plurals name="vid_onboarding_ready_interests">
+        <item quantity="zero">لا توجد اهتمامات</item>
+        <item quantity="one">اهتمام واحد</item>
+        <item quantity="two">اهتمامان</item>
+        <item quantity="few">%d اهتمامات</item>
+        <item quantity="many">%d اهتمامًا</item>
+        <item quantity="other">%d اهتمام</item>
+    </plurals>
+    <plurals name="vid_onboarding_ready_channels">
+        <item quantity="zero">لا توجد قنوات</item>
+        <item quantity="one">قناة واحدة</item>
+        <item quantity="two">قناتان</item>
+        <item quantity="few">%d قنوات</item>
+        <item quantity="many">%d قناةً</item>
+        <item quantity="other">%d قناة</item>
+    </plurals>
+    <plurals name="vid_onboarding_ready_imports">
+        <item quantity="zero">لا توجد عمليات استيراد</item>
+        <item quantity="one">عملية استيراد واحدة</item>
+        <item quantity="two">عمليتا استيراد</item>
+        <item quantity="few">%d عمليات استيراد</item>
+        <item quantity="many">%d عمليةَ استيراد</item>
+        <item quantity="other">%d عملية استيراد</item>
+    </plurals>
+    <plurals name="vid_eq_band_total">
+        <item quantity="zero">لا توجد نطاقات</item>
+        <item quantity="one">نطاق واحد</item>
+        <item quantity="two">نطاقان</item>
+        <item quantity="few">%d نطاقات</item>
+        <item quantity="many">%d نطاقًا</item>
+        <item quantity="other">%d نطاق</item>
+    </plurals>
+    <plurals name="vid_favorites_count_template">
+        <item quantity="zero">لا توجد مقاطع مفضّلة</item>
+        <item quantity="one">مقطع مفضّل واحد</item>
+        <item quantity="two">مقطعان مفضّلان</item>
+        <item quantity="few">%1$d مقاطع مفضّلة</item>
+        <item quantity="many">%1$d مقطعًا مفضّلًا</item>
+        <item quantity="other">%1$d مقطع مفضّل</item>
+    </plurals>
+    <plurals name="vid_playlist_loading_all">
+        <item quantity="zero">جارٍ تحميل الفيديوهات</item>
+        <item quantity="one">جارٍ تحميل فيديو واحد</item>
+        <item quantity="two">جارٍ تحميل فيديوين</item>
+        <item quantity="few">جارٍ تحميل كل الـ%1$d فيديوهات</item>
+        <item quantity="many">جارٍ تحميل كل الـ%1$d فيديوًا</item>
+        <item quantity="other">جارٍ تحميل كل الـ%1$d فيديو</item>
+    </plurals>
+    <plurals name="vid_playlist_download_new">
+        <item quantity="zero">لا فيديوهات جديدة للتنزيل</item>
+        <item quantity="one">تنزيل فيديو جديد واحد</item>
+        <item quantity="two">تنزيل فيديوين جديدين</item>
+        <item quantity="few">تنزيل %1$d فيديوهات جديدة</item>
+        <item quantity="many">تنزيل %1$d فيديو جديدًا</item>
+        <item quantity="other">تنزيل %1$d فيديو جديد</item>
+    </plurals>
+    <plurals name="vid_remove_incomplete_downloads_message">
+        <item quantity="zero">إزالة التنزيلات المتوقفة أو الفاشلة أو غير المكتملة؟ لن تُمسّ التنزيلات المكتملة.</item>
+        <item quantity="one">إزالة تنزيل واحد متوقف أو فاشل أو غير مكتمل؟ لن تُمسّ التنزيلات المكتملة.</item>
+        <item quantity="two">إزالة تنزيلين متوقفين أو فاشلين أو غير مكتملين؟ لن تُمسّ التنزيلات المكتملة.</item>
+        <item quantity="few">إزالة %1$d تنزيلات متوقفة أو فاشلة أو غير مكتملة؟ لن تُمسّ التنزيلات المكتملة.</item>
+        <item quantity="many">إزالة %1$d تنزيلًا متوقفًا أو فاشلًا أو غير مكتمل؟ لن تُمسّ التنزيلات المكتملة.</item>
+        <item quantity="other">إزالة %1$d تنزيل متوقف أو فاشل أو غير مكتمل؟ لن تُمسّ التنزيلات المكتملة.</item>
+    </plurals>
+    <plurals name="vid_linked_received">
+        <item quantity="zero">لم يُتلقَّ أي تغيير من %2$s</item>
+        <item quantity="one">تلقّى تغييرًا واحدًا من %2$s</item>
+        <item quantity="two">تلقّى تغييرين من %2$s</item>
+        <item quantity="few">تلقّى %1$d تغييرات من %2$s</item>
+        <item quantity="many">تلقّى %1$d تغييرًا من %2$s</item>
+        <item quantity="other">تلقّى %1$d تغيير من %2$s</item>
+    </plurals>
+    <plurals name="vid_sync_selected_count">
+        <item quantity="zero">لم يُحدَّد أي من %2$d</item>
+        <item quantity="one">تم تحديد واحد من %2$d</item>
+        <item quantity="two">تم تحديد اثنين من %2$d</item>
+        <item quantity="few">تم تحديد %1$d من %2$d</item>
+        <item quantity="many">تم تحديد %1$d من %2$d</item>
+        <item quantity="other">تم تحديد %1$d من %2$d</item>
+    </plurals>
+    <plurals name="vid_export_newpipe_subs_skipped">
+        <item quantity="zero">تم التصدير، ولم يُستبعد أي شيء</item>
+        <item quantity="one">تم التصدير، لكن تم استبعاد قناة واحدة بلا معرّف قناة</item>
+        <item quantity="two">تم التصدير، لكن تم استبعاد قناتين بلا معرّف قناة</item>
+        <item quantity="few">تم التصدير، لكن تم استبعاد %1$d قنوات بلا معرّف قناة</item>
+        <item quantity="many">تم التصدير، لكن تم استبعاد %1$d قناةً بلا معرّف قناة</item>
+        <item quantity="other">تم التصدير، لكن تم استبعاد %1$d قناة بلا معرّف قناة</item>
+    </plurals>
+    <plurals name="vid_merge_playlist_success">
+        <item quantity="zero">لم تُضَف أي أغنية إلى “%2$s”</item>
+        <item quantity="one">أُضيفت أغنية واحدة إلى “%2$s”</item>
+        <item quantity="two">أُضيفت أغنيتان إلى “%2$s”</item>
+        <item quantity="few">أُضيفت %1$d أغانٍ إلى “%2$s”</item>
+        <item quantity="many">أُضيفت %1$d أغنيةً إلى “%2$s”</item>
+        <item quantity="other">أُضيفت %1$d أغنية إلى “%2$s”</item>
+    </plurals>
+    <plurals name="vid_taste_topic_breadth_detail">
+        <item quantity="zero">لا موضوعات في المتجه العام</item>
+        <item quantity="one">موضوع واحد في المتجه العام</item>
+        <item quantity="two">موضوعان في المتجه العام</item>
+        <item quantity="few">%1$d موضوعات في المتجه العام</item>
+        <item quantity="many">%1$d موضوعًا في المتجه العام</item>
+        <item quantity="other">%1$d موضوع في المتجه العام</item>
+    </plurals>
+    <plurals name="vid_widget_minutes_left">
+        <item quantity="zero">لم يتبقَّ وقت</item>
+        <item quantity="one">متبقٍ دقيقة واحدة</item>
+        <item quantity="two">متبقٍ دقيقتان</item>
+        <item quantity="few">متبقٍ %d دقائق</item>
+        <item quantity="many">متبقٍ %d دقيقةً</item>
+        <item quantity="other">متبقٍ %d دقيقة</item>
+    </plurals>
+    <plurals name="vid_widget_downloads_in_progress">
+        <item quantity="zero">لا يوجد تنزيل جارٍ</item>
+        <item quantity="one">جارٍ تنزيل واحد</item>
+        <item quantity="two">يجري تنزيلان</item>
+        <item quantity="few">يجري %d تنزيلات</item>
+        <item quantity="many">يجري %d تنزيلًا</item>
+        <item quantity="other">يجري %d تنزيل</item>
+    </plurals>
+    <plurals name="vid_widget_playlist_songs">
+        <item quantity="zero">لا توجد أغانٍ</item>
+        <item quantity="one">أغنية واحدة</item>
+        <item quantity="two">أغنيتان</item>
+        <item quantity="few">%d أغانٍ</item>
+        <item quantity="many">%d أغنيةً</item>
+        <item quantity="other">%d أغنية</item>
+    </plurals>
+    <plurals name="vid_widget_playlist_videos">
+        <item quantity="zero">لا توجد فيديوهات</item>
+        <item quantity="one">فيديو واحد</item>
+        <item quantity="two">فيديوهان</item>
+        <item quantity="few">%d فيديوهات</item>
+        <item quantity="many">%d فيديوًا</item>
+        <item quantity="other">%d فيديو</item>
+    </plurals>
+    <plurals name="vid_ui_downloading_videos">
+        <item quantity="zero">جارٍ تنزيل الفيديوهات…</item>
+        <item quantity="one">جارٍ تنزيل فيديو واحد…</item>
+        <item quantity="two">جارٍ تنزيل فيديوين…</item>
+        <item quantity="few">جارٍ تنزيل %1$d فيديوهات…</item>
+        <item quantity="many">جارٍ تنزيل %1$d فيديوًا…</item>
+        <item quantity="other">جارٍ تنزيل %1$d فيديو…</item>
+    </plurals>
+    <plurals name="vid_sb_video_segments">
+        <item quantity="zero">لا مقاطع في هذا الفيديو</item>
+        <item quantity="one">مقطع واحد في هذا الفيديو</item>
+        <item quantity="two">مقطعان في هذا الفيديو</item>
+        <item quantity="few">%d مقاطع في هذا الفيديو</item>
+        <item quantity="many">%d مقطعًا في هذا الفيديو</item>
+        <item quantity="other">%d مقطع في هذا الفيديو</item>
+    </plurals>
+    <plurals name="vid_toast_downloaded_tracks_from_playlist">
+        <item quantity="zero">لم يُنزَّل أي مقطع من %2$s</item>
+        <item quantity="one">تم تنزيل مقطع واحد من %2$s</item>
+        <item quantity="two">تم تنزيل مقطعين من %2$s</item>
+        <item quantity="few">تم تنزيل %1$d مقاطع من %2$s</item>
+        <item quantity="many">تم تنزيل %1$d مقطعًا من %2$s</item>
+        <item quantity="other">تم تنزيل %1$d مقطع من %2$s</item>
+    </plurals>
+    <plurals name="vid_toast_downloaded_tracks">
+        <item quantity="zero">لم يُنزَّل أي مقطع</item>
+        <item quantity="one">تم تنزيل مقطع واحد</item>
+        <item quantity="two">تم تنزيل مقطعين</item>
+        <item quantity="few">تم تنزيل %1$d مقاطع</item>
+        <item quantity="many">تم تنزيل %1$d مقطعًا</item>
+        <item quantity="other">تم تنزيل %1$d مقطع</item>
+    </plurals>
+    <plurals name="vid_notification_downloads_active">
+        <item quantity="zero">لا عناصر قيد التنزيل</item>
+        <item quantity="one">جارٍ تنزيل عنصر واحد</item>
+        <item quantity="two">جارٍ تنزيل عنصرين</item>
+        <item quantity="few">جارٍ تنزيل %1$d عناصر</item>
+        <item quantity="many">جارٍ تنزيل %1$d عنصرًا</item>
+        <item quantity="other">جارٍ تنزيل %1$d عنصر</item>
+    </plurals>
+    <plurals name="vid_notification_downloads_paused">
+        <item quantity="zero">لا تنزيلات متوقفة مؤقتًا</item>
+        <item quantity="one">تنزيل واحد متوقف مؤقتًا</item>
+        <item quantity="two">تنزيلان متوقفان مؤقتًا</item>
+        <item quantity="few">%1$d تنزيلات متوقفة مؤقتًا</item>
+        <item quantity="many">%1$d تنزيلًا متوقفًا مؤقتًا</item>
+        <item quantity="other">%1$d تنزيل متوقف مؤقتًا</item>
+    </plurals>
+    <plurals name="vid_notification_new_videos_from_subscriptions">
+        <item quantity="zero">لا فيديوهات جديدة من اشتراكاتك</item>
+        <item quantity="one">فيديو جديد واحد من اشتراكاتك</item>
+        <item quantity="two">فيديوان جديدان من اشتراكاتك</item>
+        <item quantity="few">%1$d فيديوهات جديدة من اشتراكاتك</item>
+        <item quantity="many">%1$d فيديو جديدًا من اشتراكاتك</item>
+        <item quantity="other">%1$d فيديو جديد من اشتراكاتك</item>
+    </plurals>
+    <plurals name="vid_local_hidden_count">
+        <item quantity="zero">لا ملفات مخفية</item>
+        <item quantity="one">ملف مخفي واحد</item>
+        <item quantity="two">ملفان مخفيان</item>
+        <item quantity="few">%1$d ملفات مخفية</item>
+        <item quantity="many">%1$d ملفًا مخفيًا</item>
+        <item quantity="other">%1$d ملف مخفي</item>
+    </plurals>
+    <plurals name="vid_local_videos_count">
+        <item quantity="zero">لا توجد فيديوهات</item>
+        <item quantity="one">فيديو واحد</item>
+        <item quantity="two">فيديوهان</item>
+        <item quantity="few">%1$d فيديوهات</item>
+        <item quantity="many">%1$d فيديوًا</item>
+        <item quantity="other">%1$d فيديو</item>
+    </plurals>
+    <plurals name="vid_local_songs_count">
+        <item quantity="zero">لا توجد أغانٍ</item>
+        <item quantity="one">أغنية واحدة</item>
+        <item quantity="two">أغنيتان</item>
+        <item quantity="few">%1$d أغانٍ</item>
+        <item quantity="many">%1$d أغنيةً</item>
+        <item quantity="other">%1$d أغنية</item>
+    </plurals>
+    <plurals name="vid_local_files_trashed">
+        <item quantity="zero">لم يُنقل أي ملف إلى سلة المهملات</item>
+        <item quantity="one">نُقل ملف واحد إلى سلة المهملات</item>
+        <item quantity="two">نُقل ملفان إلى سلة المهملات</item>
+        <item quantity="few">نُقلت %1$d ملفات إلى سلة المهملات</item>
+        <item quantity="many">نُقل %1$d ملفًا إلى سلة المهملات</item>
+        <item quantity="other">نُقل %1$d ملف إلى سلة المهملات</item>
+    </plurals>
+    <plurals name="vid_local_files_deleted">
+        <item quantity="zero">لم يُحذف أي ملف</item>
+        <item quantity="one">حُذف ملف واحد</item>
+        <item quantity="two">حُذف ملفان</item>
+        <item quantity="few">حُذفت %1$d ملفات</item>
+        <item quantity="many">حُذف %1$d ملفًا</item>
+        <item quantity="other">حُذف %1$d ملف</item>
+    </plurals>
+    <plurals name="vid_local_setting_seconds">
+        <item quantity="zero">أقل من ثانية</item>
+        <item quantity="one">ثانية واحدة</item>
+        <item quantity="two">ثانيتان</item>
+        <item quantity="few">%1$d ثوانٍ</item>
+        <item quantity="many">%1$d ثانيةً</item>
+        <item quantity="other">%1$d ثانية</item>
+    </plurals>
+    <plurals name="vid_delete_downloads_dialog_text">
+        <item quantity="zero">حذف التنزيلات من هذا الجهاز؟</item>
+        <item quantity="one">حذف تنزيل واحد من هذا الجهاز؟</item>
+        <item quantity="two">حذف تنزيلين من هذا الجهاز؟</item>
+        <item quantity="few">حذف %1$d تنزيلات من هذا الجهاز؟</item>
+        <item quantity="many">حذف %1$d تنزيلًا من هذا الجهاز؟</item>
+        <item quantity="other">حذف %1$d تنزيل من هذا الجهاز؟</item>
+    </plurals>
+    <plurals name="vid_downloads_deleted">
+        <item quantity="zero">لم يُحذف أي تنزيل</item>
+        <item quantity="one">تم حذف تنزيل واحد</item>
+        <item quantity="two">تم حذف تنزيلين</item>
+        <item quantity="few">تم حذف %1$d تنزيلات</item>
+        <item quantity="many">تم حذف %1$d تنزيلًا</item>
+        <item quantity="other">تم حذف %1$d تنزيل</item>
+    </plurals>
+    <plurals name="vid_playlist_videos_removed">
+        <item quantity="zero">لم يُزَل أي فيديو</item>
+        <item quantity="one">أُزيل فيديو واحد</item>
+        <item quantity="two">أُزيل فيديوان</item>
+        <item quantity="few">أُزيلت %1$d فيديوهات</item>
+        <item quantity="many">أُزيل %1$d فيديوًا</item>
+        <item quantity="other">أُزيل %1$d فيديو</item>
+    </plurals>
+    <plurals name="vid_duration_minutes">
+        <item quantity="zero">أقل من دقيقة</item>
+        <item quantity="one">دقيقة واحدة</item>
+        <item quantity="two">دقيقتان</item>
+        <item quantity="few">%1$d د</item>
+        <item quantity="many">%1$d د</item>
+        <item quantity="other">%1$d د</item>
+    </plurals>
+    <plurals name="vid_songs_removed_from_queue">
+        <item quantity="zero">لم تُزَل أي أغنية من قائمة الانتظار</item>
+        <item quantity="one">أُزيلت أغنية واحدة من قائمة الانتظار</item>
+        <item quantity="two">أُزيلت أغنيتان من قائمة الانتظار</item>
+        <item quantity="few">أُزيلت %d أغانٍ من قائمة الانتظار</item>
+        <item quantity="many">أُزيلت %d أغنيةً من قائمة الانتظار</item>
+        <item quantity="other">أُزيلت %d أغنية من قائمة الانتظار</item>
+    </plurals>
+    <plurals name="vid_add_songs_to_playlist_title">
+        <item quantity="zero">لا أغانٍ لإضافتها إلى قائمة تشغيل</item>
+        <item quantity="one">أضف أغنية واحدة إلى قائمة تشغيل</item>
+        <item quantity="two">أضف أغنيتين إلى قائمة تشغيل</item>
+        <item quantity="few">أضف %d أغانٍ إلى قائمة تشغيل</item>
+        <item quantity="many">أضف %d أغنيةً إلى قائمة تشغيل</item>
+        <item quantity="other">أضف %d أغنية إلى قائمة تشغيل</item>
+    </plurals>
+    <plurals name="vid_chapters_count_template">
+        <item quantity="zero">لا توجد فصول</item>
+        <item quantity="one">فصل واحد</item>
+        <item quantity="two">فصلان</item>
+        <item quantity="few">%1$d فصول</item>
+        <item quantity="many">%1$d فصلًا</item>
+        <item quantity="other">%1$d فصل</item>
+    </plurals>
+    <plurals name="vid_settings_highlight_new_days">
+        <item quantity="zero">لا توجد أيام</item>
+        <item quantity="one">يوم واحد</item>
+        <item quantity="two">يومان</item>
+        <item quantity="few">%d أيام</item>
+        <item quantity="many">%d يومًا</item>
+        <item quantity="other">%d يوم</item>
+    </plurals>
+    <plurals name="vid_settings_custom_theme_imported">
+        <item quantity="zero">لم يُستورد أي مظهر</item>
+        <item quantity="one">تم استيراد مظهر واحد</item>
+        <item quantity="two">تم استيراد مظهرين</item>
+        <item quantity="few">تم استيراد %1$d مظاهر</item>
+        <item quantity="many">تم استيراد %1$d مظهرًا</item>
+        <item quantity="other">تم استيراد %1$d مظهر</item>
+    </plurals>
+    <plurals name="vid_taste_hidden_count">
+        <item quantity="zero">لم يُخفَ أي عنصر</item>
+        <item quantity="one">أُخفي عنصر واحد</item>
+        <item quantity="two">أُخفي عنصران</item>
+        <item quantity="few">أُخفيت %d عناصر</item>
+        <item quantity="many">أُخفي %d عنصرًا</item>
+        <item quantity="other">أُخفي %d عنصر</item>
+    </plurals>
+    <plurals name="vid_recap_days">
+        <item quantity="zero">لا توجد أيام</item>
+        <item quantity="one">يوم واحد</item>
+        <item quantity="two">يومان</item>
+        <item quantity="few">%d أيام</item>
+        <item quantity="many">%d يومًا</item>
+        <item quantity="other">%d يوم</item>
+    </plurals>
+    <plurals name="vid_recap_views_count">
+        <item quantity="zero">لا مشاهدات</item>
+        <item quantity="one">مشاهدة واحدة</item>
+        <item quantity="two">مشاهدتان</item>
+        <item quantity="few">%d مشاهدات</item>
+        <item quantity="many">%d مشاهدةً</item>
+        <item quantity="other">%d مشاهدة</item>
+    </plurals>
+    <plurals name="vid_recap_plays_count">
+        <item quantity="zero">لا يوجد تشغيل</item>
+        <item quantity="one">تشغيل واحد</item>
+        <item quantity="two">تشغيلان</item>
+        <item quantity="few">%d تشغيلات</item>
+        <item quantity="many">%d تشغيلًا</item>
+        <item quantity="other">%d تشغيل</item>
+    </plurals>
+    <plurals name="vid_recap_times_count">
+        <item quantity="zero">أبدًا</item>
+        <item quantity="one">مرة واحدة</item>
+        <item quantity="two">مرتين</item>
+        <item quantity="few">%d مرات</item>
+        <item quantity="many">%d مرةً</item>
+        <item quantity="other">%d مرة</item>
+    </plurals>
+    <plurals name="vid_recap_new_channels">
+        <item quantity="zero">لا توجد قنوات جديدة</item>
+        <item quantity="one">قناة جديدة واحدة</item>
+        <item quantity="two">قناتان جديدتان</item>
+        <item quantity="few">%d قنوات جديدة</item>
+        <item quantity="many">%d قناةً جديدةً</item>
+        <item quantity="other">%d قناة جديدة</item>
+    </plurals>
+    <plurals name="vid_recap_new_artists">
+        <item quantity="zero">لا يوجد فنانون جدد</item>
+        <item quantity="one">فنان جديد واحد</item>
+        <item quantity="two">فنانان جديدان</item>
+        <item quantity="few">%d فنانين جدد</item>
+        <item quantity="many">%d فنانًا جديدًا</item>
+        <item quantity="other">%d فنان جديد</item>
+    </plurals>
+    <plurals name="vid_recap_videos_count">
+        <item quantity="zero">لا توجد فيديوهات</item>
+        <item quantity="one">فيديو واحد</item>
+        <item quantity="two">فيديوهان</item>
+        <item quantity="few">%d فيديوهات</item>
+        <item quantity="many">%d فيديوًا</item>
+        <item quantity="other">%d فيديو</item>
+    </plurals>
+    <plurals name="vid_recap_story_intro_body">
+        <item quantity="zero">غير موزّعة</item>
+        <item quantity="one">موزّعة على يوم واحد</item>
+        <item quantity="two">موزّعة على يومين</item>
+        <item quantity="few">موزّعة على %d أيام</item>
+        <item quantity="many">موزّعة على %d يومًا</item>
+        <item quantity="other">موزّعة على %d يوم</item>
+    </plurals>
+    <plurals name="vid_playlists_exported">
+        <item quantity="zero">لم تُحفظ أي قائمة تشغيل</item>
+        <item quantity="one">تم حفظ قائمة تشغيل واحدة</item>
+        <item quantity="two">تم حفظ قائمتي تشغيل</item>
+        <item quantity="few">تم حفظ %d قوائم تشغيل</item>
+        <item quantity="many">تم حفظ %d قائمةَ تشغيل</item>
+        <item quantity="other">تم حفظ %d قائمة تشغيل</item>
+    </plurals>
+    <plurals name="vid_playlists_imported">
+        <item quantity="zero">لم تُستورد أي قائمة تشغيل</item>
+        <item quantity="one">تم استيراد قائمة تشغيل واحدة</item>
+        <item quantity="two">تم استيراد قائمتي تشغيل</item>
+        <item quantity="few">تم استيراد %d قوائم تشغيل</item>
+        <item quantity="many">تم استيراد %d قائمةَ تشغيل</item>
+        <item quantity="other">تم استيراد %d قائمة تشغيل</item>
+    </plurals>
+    <plurals name="vid_playlist_imported">
+        <item quantity="zero">تم استيراد %1$s، دون فيديوهات</item>
+        <item quantity="one">تم استيراد %1$s، فيديو واحد</item>
+        <item quantity="two">تم استيراد %1$s، فيديوان</item>
+        <item quantity="few">تم استيراد %1$s، %2$d فيديوهات</item>
+        <item quantity="many">تم استيراد %1$s، %2$d فيديوًا</item>
+        <item quantity="other">تم استيراد %1$s، %2$d فيديو</item>
+    </plurals>
+    <plurals name="vid_watch_later_watched_removed">
+        <item quantity="zero">لم يُزَل أي فيديو تمت مشاهدته</item>
+        <item quantity="one">أُزيل فيديو واحد تمت مشاهدته</item>
+        <item quantity="two">أُزيل فيديوان تمت مشاهدتهما</item>
+        <item quantity="few">أُزيلت %d فيديوهات تمت مشاهدتها</item>
+        <item quantity="many">أُزيل %d فيديوًا تمت مشاهدته</item>
+        <item quantity="other">أُزيل %d فيديو تمت مشاهدته</item>
+    </plurals>
+    <plurals name="vid_liked_videos_removed">
+        <item quantity="zero">لم يُلغَ الإعجاب بأي فيديو</item>
+        <item quantity="one">أُلغي الإعجاب بفيديو واحد</item>
+        <item quantity="two">أُلغي الإعجاب بفيديوين</item>
+        <item quantity="few">أُلغي الإعجاب بـ%d فيديوهات</item>
+        <item quantity="many">أُلغي الإعجاب بـ%d فيديوًا</item>
+        <item quantity="other">أُلغي الإعجاب بـ%d فيديو</item>
+    </plurals>
+    <plurals name="vid_songs_removed_from_playlist">
+        <item quantity="zero">لم تُزَل أي أغنية</item>
+        <item quantity="one">أُزيلت أغنية واحدة</item>
+        <item quantity="two">أُزيلت أغنيتان</item>
+        <item quantity="few">أُزيلت %d أغانٍ</item>
+        <item quantity="many">أُزيلت %d أغنيةً</item>
+        <item quantity="other">أُزيلت %d أغنية</item>
+    </plurals>
+    <plurals name="vid_songs_unliked">
+        <item quantity="zero">لم يُلغَ الإعجاب بأي أغنية</item>
+        <item quantity="one">أُلغي الإعجاب بأغنية واحدة</item>
+        <item quantity="two">أُلغي الإعجاب بأغنيتين</item>
+        <item quantity="few">أُلغي الإعجاب بـ%d أغانٍ</item>
+        <item quantity="many">أُلغي الإعجاب بـ%d أغنيةً</item>
+        <item quantity="other">أُلغي الإعجاب بـ%d أغنية</item>
+    </plurals>
+    <plurals name="vid_music_playlist_imported">
+        <item quantity="zero">تم استيراد %1$s، دون أغانٍ</item>
+        <item quantity="one">تم استيراد %1$s، أغنية واحدة</item>
+        <item quantity="two">تم استيراد %1$s، أغنيتان</item>
+        <item quantity="few">تم استيراد %1$s، %2$d أغانٍ</item>
+        <item quantity="many">تم استيراد %1$s، %2$d أغنيةً</item>
+        <item quantity="other">تم استيراد %1$s، %2$d أغنية</item>
+    </plurals>
+    <plurals name="vid_songs_downloading">
+        <item quantity="zero">لا توجد أغانٍ قيد التنزيل</item>
+        <item quantity="one">جارٍ تنزيل أغنية واحدة</item>
+        <item quantity="two">جارٍ تنزيل أغنيتين</item>
+        <item quantity="few">جارٍ تنزيل %d أغانٍ</item>
+        <item quantity="many">جارٍ تنزيل %d أغنيةً</item>
+        <item quantity="other">جارٍ تنزيل %d أغنية</item>
+    </plurals>
+    <plurals name="vid_songs_download_queued">
+        <item quantity="zero">لا أغانٍ في قائمة انتظار التنزيل</item>
+        <item quantity="one">أغنية واحدة في قائمة انتظار التنزيل</item>
+        <item quantity="two">أغنيتان في قائمة انتظار التنزيل</item>
+        <item quantity="few">%d أغانٍ في قائمة انتظار التنزيل</item>
+        <item quantity="many">%d أغنيةً في قائمة انتظار التنزيل</item>
+        <item quantity="other">%d أغنية في قائمة انتظار التنزيل</item>
+    </plurals>
+    <plurals name="vid_channel_auto_download_channel_count">
+        <item quantity="zero">لا توجد قنوات</item>
+        <item quantity="one">قناة واحدة</item>
+        <item quantity="two">قناتان</item>
+        <item quantity="few">%d قنوات</item>
+        <item quantity="many">%d قناةً</item>
+        <item quantity="other">%d قناة</item>
+    </plurals>
+    <plurals name="vid_onboarding_ready_artists">
+        <item quantity="zero">لا يوجد فنانون</item>
+        <item quantity="one">فنان واحد</item>
+        <item quantity="two">فنانان</item>
+        <item quantity="few">%d فنانين</item>
+        <item quantity="many">%d فنانًا</item>
+        <item quantity="other">%d فنان</item>
+    </plurals>
+    <plurals name="vid_scrobbling_waiting">
+        <item quantity="zero">لا أحد في الانتظار</item>
+        <item quantity="one">واحد في الانتظار</item>
+        <item quantity="two">اثنان في الانتظار</item>
+        <item quantity="few">%d في الانتظار</item>
+        <item quantity="many">%d في الانتظار</item>
+        <item quantity="other">%d في الانتظار</item>
+    </plurals>
+    <plurals name="vid_scrobbling_import_done">
+        <item quantity="zero">لم يُضَف أي فنان إلى مفضلتك</item>
+        <item quantity="one">أُضيف فنان واحد إلى مفضلتك</item>
+        <item quantity="two">أُضيف فنانان إلى مفضلتك</item>
+        <item quantity="few">أُضيف %d فنانين إلى مفضلتك</item>
+        <item quantity="many">أُضيف %d فنانًا إلى مفضلتك</item>
+        <item quantity="other">أُضيف %d فنان إلى مفضلتك</item>
+    </plurals>
+    <plurals name="vid_app_lock_after_minutes">
+        <item quantity="zero">بعد لحظة</item>
+        <item quantity="one">بعد دقيقة واحدة</item>
+        <item quantity="two">بعد دقيقتين</item>
+        <item quantity="few">بعد %1$d دقائق</item>
+        <item quantity="many">بعد %1$d دقيقةً</item>
+        <item quantity="other">بعد %1$d دقيقة</item>
+    </plurals>
+    <plurals name="vid_ai_hidden_channels">
+        <item quantity="zero">بلا قنوات</item>
+        <item quantity="one">قناة واحدة</item>
+        <item quantity="two">قناتان</item>
+        <item quantity="few">%1$s قنوات</item>
+        <item quantity="many">%1$s قناةً</item>
+        <item quantity="other">%1$s قناة</item>
+    </plurals>
+    <plurals name="vid_ai_hidden_artists">
+        <item quantity="zero">بلا فنانين</item>
+        <item quantity="one">فنان واحد</item>
+        <item quantity="two">فنانان</item>
+        <item quantity="few">%1$s فنانين</item>
+        <item quantity="many">%1$s فنانًا</item>
+        <item quantity="other">%1$s فنان</item>
+    </plurals>
+    <plurals name="vid_playlist_download_sheet_title">
+        <item quantity="zero">تنزيل الفيديوهات</item>
+        <item quantity="one">تنزيل فيديو واحد</item>
+        <item quantity="two">تنزيل فيديوين</item>
+        <item quantity="few">تنزيل %1$d فيديوهات</item>
+        <item quantity="many">تنزيل %1$d فيديوًا</item>
+        <item quantity="other">تنزيل %1$d فيديو</item>
+    </plurals>
+    <plurals name="vid_playlist_download_already_downloaded">
+        <item quantity="zero">تم التخطّي: لا شيء مُنزَّل بالفعل</item>
+        <item quantity="one">تم تنزيل عنصر واحد بالفعل، وتم تخطّيه</item>
+        <item quantity="two">تم تنزيل عنصرين بالفعل، وتم تخطّيهما</item>
+        <item quantity="few">تم تنزيل %1$d عناصر بالفعل، وتم تخطّيها</item>
+        <item quantity="many">تم تنزيل %1$d عنصرًا بالفعل، وتم تخطّيه</item>
+        <item quantity="other">تم تنزيل %1$d عنصر بالفعل، وتم تخطّيه</item>
+    </plurals>
+</resources>

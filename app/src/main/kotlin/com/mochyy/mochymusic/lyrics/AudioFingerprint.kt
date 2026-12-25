@@ -24,7 +24,7 @@ internal class AudioPrints(val prints: IntArray, val loud: BooleanArray, val ori
 }
 
 // turns pcm into prints: for each pair of neighbouring pitch bands, whether the lower one gained on the upper since the moment before
-internal class AudioPrinter {
+internal class AudioPrinter(private val minFrames: Int = MinFrames) {
     private var resampler: StereoResampler? = null
     private var originMs: Long? = null
     private val window = FloatArray(AudioPrints.FrameSize)
@@ -48,7 +48,7 @@ internal class AudioPrinter {
     }
 
     fun finish(): AudioPrints? {
-        if (count < MinFrames) return null
+        if (count < minFrames) return null
         val sorted = energies.copyOf(count).sorted()
         // quiet against the song's own loud parts, so a fade or a silent gap never casts a vote
         val floor = sorted[(count * 0.9).toInt()] * QuietFraction

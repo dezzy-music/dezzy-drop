@@ -117,7 +117,7 @@
 
     <!-- Recap story -->
     <string name="rc_story_hey">嘿，%1$s！</string>
-    <string name="rc_story_journey_started">%1$s，你在 Mochy 的旅程始于</string>
+    <string name="rc_story_journey_started">%1$s，你在 Dezzy 的旅程始于</string>
     <string name="rc_story_journey_listening">而你听音乐的总时长为</string>
     <string name="rc_story_journey_bye">后会有期，伙伴们！</string>
     <string name="rc_story_month_is">%1$s 是</string>
@@ -197,7 +197,7 @@
     <string name="rc_new_export_saved">已保存到相册</string>
     <string name="rc_new_export_failed">没能生成，请稍后再试。</string>
     <string name="rc_new_export_cancel">取消</string>
-    <string name="rc_new_share_chooser">分享你的 Mochy 回顾</string>
+    <string name="rc_new_share_chooser">分享你的 Dezzy 回顾</string>
 
     <!-- Yearly Rewrap story -->
     <string name="rw_brand_name">Rewrap</string>
@@ -255,4 +255,17 @@
     <string name="rw_hero_share">分享</string>
     <string name="rw_outro_title">明年见</string>
     <string name="rw_outro_hint">长按分享，\n有惊喜！</string>
+    <string name="rw_card_times_listened">收听次数</string>
+    <string name="rw_card_greeting">嗨，我是 %1$s！</string>
+    <string name="rw_card_greeting_anon">嗨，是我！</string>
+    <string name="rw_card_minutes_sentence">分钟，%1$s 今年
+沉浸在音乐里的时光！</string>
+    <string name="rw_card_minutes_sentence_anon">分钟，今年沉浸在
+音乐里的时光！</string>
+    <string name="rw_card_times_sentence">次，%1$s 今年
+听歌的总次数！</string>
+    <string name="rw_card_times_sentence_anon">次，今年听歌的
+总次数！</string>
+    <string name="rw_card_and_also">还有</string>
+    <string name="rw_rotate_prompt">请横屏查看 Rewrap</string>
 </resources>

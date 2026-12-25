@@ -23,6 +23,8 @@ import com.mochyy.mochymusic.video.ui.screens.player.state.LiveBroadcastTimes
 import com.mochyy.mochymusic.video.ui.screens.player.state.blankVideo
 import com.mochyy.mochymusic.video.utils.OriginalTextPolicy
 import com.mochyy.mochymusic.video.utils.ThumbnailUrlResolver
+import com.mochyy.mochymusic.R
+import com.mochyy.mochymusic.i18n.appText
 
 /**
  * Turns one InnerTube extraction into the values the player screen plays from: the identity the
@@ -121,7 +123,7 @@ internal class PlaybackStreamPreparer(
         result: InnerTubeVideoStreamExtractor.VideoExtractionResult,
     ): LiveStreams =
         LiveStreams(
-            identity = identity(videoId, cached, result, fallbackTitle = "Live", durationSeconds = 0L),
+            identity = identity(videoId, cached, result, fallbackTitle = appText(R.string.tvc_live), durationSeconds = 0L),
             hlsUrl = result.liveHlsUrl,
             dashManifestUrl = result.liveDashUrl,
             subtitles = captionStreams(result, CaptionTrackResolver.NO_PREFERRED_LANGUAGE),

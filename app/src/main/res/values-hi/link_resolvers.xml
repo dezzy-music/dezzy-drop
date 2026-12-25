@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="link_resolvers_testing">जाँच हो रही है…</string>
+    <string name="streaming_share_copied">%1$s लिंक कॉपी हो गया</string>
+    <string name="streaming_share_tile">स्ट्रीमिंग ऐप</string>
+    <string name="streaming_share_tile_hint">Spotify, Apple Music और बहुत कुछ</string>
+    <string name="streaming_share_title">स्ट्रीमिंग ऐप पर शेयर करें</string>
+    <string name="streaming_share_subtitle">यह ट्रैक किसी और म्यूज़िक सेवा पर खोजें</string>
+    <string name="streaming_share_local_file">स्थानीय फ़ाइलों के लिए स्ट्रीमिंग लिंक उपलब्ध नहीं हैं। ऑनलाइन स्रोत वाला ट्रैक चुनें।</string>
+    <string name="streaming_share_finding">यह ट्रैक खोजा जा रहा है…</string>
+    <string name="streaming_share_another">कोई और सेवा चुनें</string>
+    <string name="streaming_share_found_by">%1$s ने खोजा</string>
+    <string name="streaming_share_approximate">अनुमानित: यह %1$s पर खोज खोलता है, सटीक ट्रैक नहीं</string>
+    <string name="streaming_share_no_resolver">कोई लिंक रिज़ॉल्वर चालू नहीं है। सेटिंग्स में स्ट्रीमिंग ऐप पर शेयर के तहत कोई एक चालू करें।</string>
+    <string name="streaming_share_offline">लिंक रिज़ॉल्वर तक नहीं पहुँच सकते। अपना कनेक्शन जाँचें और फिर कोशिश करें।</string>
+    <string name="streaming_share_not_found">%1$s पर यह ट्रैक नहीं मिला।</string>
+    <string name="settings_share_streaming_title">स्ट्रीमिंग ऐप पर शेयर करें</string>
+    <string name="settings_share_streaming_desc">शेयर शीट में एक पंक्ति जोड़ता है। ट्रैक का लिंक नीचे चुने रिज़ॉल्वर को भेजता है।</string>
+    <string name="settings_link_resolvers_title">लिंक रिज़ॉल्वर</string>
+    <string name="link_resolvers_sheet_title">लिंक रिज़ॉल्वर</string>
+    <string name="settings_link_resolvers_desc">%2$d में से %1$d चालू, ऊपर से नीचे आज़माए जाते हैं</string>
+    <string name="link_resolvers_sheet_hint">ऊपर से नीचे तक आज़माए जाते हैं, जब तक कोई ट्रैक ढूँढ न ले। क्रम बदलने के लिए दबाकर खींचें।</string>
+    <string name="link_resolvers_add">रिज़ॉल्वर जोड़ें</string>
+    <string name="link_resolvers_restore">डिफ़ॉल्ट वापस लाएँ</string>
+    <string name="link_resolvers_works">काम करता है</string>
+    <string name="link_resolvers_failed">विफल, फिर जाँचें</string>
+    <string name="link_resolvers_kurl_public">सार्वजनिक Kurl इंस्टेंस</string>
+    <string name="link_resolvers_self_host">अपना Kurl होस्ट करें (GitHub)</string>
+    <string name="link_resolvers_custom_title">Kurl-संगत रिज़ॉल्वर</string>
+    <string name="link_resolvers_custom_endpoint">पता, जैसे https://kurl.example.workers.dev</string>
+</resources>

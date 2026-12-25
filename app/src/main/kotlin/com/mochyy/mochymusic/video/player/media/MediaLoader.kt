@@ -44,6 +44,7 @@ import com.mochyy.mochymusic.video.player.surface.SurfaceManager
 import kotlinx.coroutines.flow.MutableStateFlow
 import java.io.File
 import java.util.Locale
+import com.mochyy.mochymusic.i18n.appText
 
 /**
  * Handles media loading and resolution.
@@ -482,7 +483,7 @@ class MediaLoader(
                 val subtitleUrl = caption.url.takeIf { it.isNotBlank() } ?: return@mapIndexedNotNull null
                 val uri = Uri.parse(subtitleUrl)
                 val language = caption.languageTag.takeIf { it.isNotBlank() }
-                val label = caption.label ?: language ?: "Unknown"
+                val label = caption.label ?: language ?: appText(R.string.fx_state_unknown)
                 val subtitleConfig =
                     MediaItem.SubtitleConfiguration
                         .Builder(uri)

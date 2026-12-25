@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ext_all">Hamısı</string>
+    <string name="ext_chip">Genişlənmələr</string>
+    <string name="ext_title">Film və serial genişlənmələri</string>
+    <string name="ext_included">Daxil edilmiş</string>
+    <string name="ext_added">Sizin əlavə etdikləriniz</string>
+    <string name="ext_on">Aktiv</string>
+    <string name="ext_off">Söndürülüb</string>
+    <string name="ext_responds">Cavab verir</string>
+    <string name="ext_no_response">Cavab vermir</string>
+    <string name="ext_banner_down">%1$s cavab vermir</string>
+    <string name="ext_checking">Yoxlanılır…</string>
+    <string name="ext_add_link">Keçidlə başqasını əlavə et</string>
+    <string name="ext_link_hint">Genişlənmənin keçidini yapışdırın</string>
+    <string name="ext_add">Əlavə et</string>
+    <string name="ext_link_invalid">Bu keçid etibarlı genişlənmə deyil.</string>
+    <string name="ext_added_ok">Əlavə edildi.</string>
+    <string name="ext_view_catalog">Kataloqa bax</string>
+    <string name="ext_test">Yoxla</string>
+    <string name="ext_turn_off">Söndür</string>
+    <string name="ext_turn_on">Yandır</string>
+    <string name="ext_close">Bağla</string>
+    <string name="ext_none_title">Hələ daxil edilmiş yoxdur</string>
+    <string name="ext_none_body">Dezzy məzmun gətirmir. Keçidlə genişlənmə əlavə edin, gördükləriniz ondan asılıdır.</string>
+    <string name="ext_languages">Dillər</string>
+    <string name="ext_author">Müəllif</string>
+    <string name="ext_version">Versiya</string>
+    <string name="ext_quality">Keyfiyyət</string>
+    <string name="ext_catalog_failed">Kataloq yüklənə bilmədi.</string>
+    <string name="ext_card_title">Daxil edilmiş genişlənmələr hazırdır</string>
+    <string name="ext_card_body">Dezzy onları sizin üçün əlavə etdi. İstənilənini söndürə bilərsiniz.</string>
+    <string name="ext_card_ok">Aydın</string>
+    <string name="ext_open_stream">Stream-i aç</string>
+    <string name="ext_reply_ms">%1$d ms-də cavab verdi</string>
+    <string name="ext_open">Aç</string>
+    <plurals name="ext_plugins_count">
+        <item quantity="one">%1$d plagin</item>
+        <item quantity="other">%1$d plagin</item>
+    </plurals>
+</resources>

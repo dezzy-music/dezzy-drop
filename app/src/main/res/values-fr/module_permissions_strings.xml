@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="module_streaming_only">Streaming uniquement</string>
+    <string name="module_lossless_required">Nécessite un casque filaire, USB ou Bluetooth LDAC</string>
+    <string name="module_lossless_codec">Codec Bluetooth actuel (%1$s)</string>
+    <string name="module_lossless_codec_unknown">Codec Bluetooth inconnu</string>
+    <string name="module_nearby_permission">Autoriser l\'accès aux appareils à proximité</string>
+    <string name="module_only_bitchord">Ce module fonctionne uniquement dans BitChord</string>
+    <string name="module_download_source_changed">Le téléchargement doit recommencer car sa source a changé.</string>
+</resources>

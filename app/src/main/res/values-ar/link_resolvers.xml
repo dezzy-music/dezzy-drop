@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="link_resolvers_done">تم</string>
+    <string name="link_resolvers_testing">جارٍ الاختبار…</string>
+    <string name="link_resolvers_test">اختبار</string>
+    <string name="streaming_share_copied">تم نسخ رابط %1$s</string>
+    <string name="streaming_share_tile">تطبيق البث</string>
+    <string name="streaming_share_tile_hint">Spotify وApple Music والمزيد</string>
+    <string name="streaming_share_title">مشاركة إلى تطبيق البث</string>
+    <string name="streaming_share_subtitle">ابحث عن هذا المقطع في خدمة موسيقى أخرى</string>
+    <string name="streaming_share_local_file">روابط البث غير متاحة للملفات المحلية. اختر مقطعاً من مصدر عبر الإنترنت.</string>
+    <string name="streaming_share_finding">جارٍ البحث عن هذا المقطع…</string>
+    <string name="streaming_share_chooser">مشاركة الرابط</string>
+    <string name="streaming_share_another">اختر خدمة أخرى</string>
+    <string name="streaming_share_found_by">وُجد بواسطة %1$s</string>
+    <string name="streaming_share_approximate">تقريبي: يفتح هذا بحثاً على %1$s، وليس المقطع الدقيق</string>
+    <string name="streaming_share_no_resolver">لا يوجد محلل روابط مفعّل. فعّل واحداً في الإعدادات، ضمن مشاركة إلى تطبيقات البث.</string>
+    <string name="streaming_share_offline">تعذّر الوصول إلى محللات الروابط. تحقّق من اتصالك وحاول مرة أخرى.</string>
+    <string name="streaming_share_not_found">تعذّر العثور على هذا المقطع على %1$s.</string>
+    <string name="settings_share_streaming_title">مشاركة إلى تطبيقات البث</string>
+    <string name="settings_share_streaming_desc">يضيف صفاً إلى ورقة المشاركة. يرسل رابط المقطع إلى المحللات التي تختارها أدناه.</string>
+    <string name="settings_link_resolvers_title">محللات الروابط</string>
+    <string name="link_resolvers_sheet_title">محللات الروابط</string>
+    <string name="settings_link_resolvers_desc">%1$d من %2$d مفعّل، يُجرَّب من الأعلى إلى الأسفل</string>
+    <string name="link_resolvers_sheet_hint">يُجرَّب من الأعلى إلى الأسفل حتى يجد أحدها المقطع. اضغط مطولاً واسحب لإعادة الترتيب.</string>
+    <string name="link_resolvers_add">إضافة محلل</string>
+    <string name="link_resolvers_restore">استعادة الإعدادات الافتراضية</string>
+    <string name="link_resolvers_works">يعمل</string>
+    <string name="link_resolvers_failed">فشل، اختبر مرة أخرى</string>
+    <string name="link_resolvers_kurl_public">نسخة Kurl العامة</string>
+    <string name="link_resolvers_self_host">استضف Kurl الخاص بك (GitHub)</string>
+    <string name="link_resolvers_custom_title">محلل متوافق مع Kurl</string>
+    <string name="link_resolvers_custom_endpoint">العنوان، مثل https://kurl.example.workers.dev</string>
+</resources>

@@ -10,7 +10,6 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.mochyy.mochymusic.constants.DjLanguageKey
 import com.mochyy.mochymusic.constants.DjNameKey
-import com.mochyy.mochymusic.constants.DjNoKeyOkKey
 import com.mochyy.mochymusic.constants.DjStyleKey
 import com.mochyy.mochymusic.constants.DjTalkKey
 import com.mochyy.mochymusic.constants.DjVoiceKey
@@ -37,7 +36,6 @@ data class DjPrefs(
     val style: String = "radio",
     val talk: String = "blocks",
     val language: String = "auto",
-    val noKeyOk: Boolean = false,
 )
 
 /** the voice as saved: who speaks, whether a key is kept, and the voices that can be picked */
@@ -87,7 +85,6 @@ class DjViewModel @Inject constructor(
         style = p[DjStyleKey] ?: "radio",
         talk = p[DjTalkKey] ?: "blocks",
         language = p[DjLanguageKey] ?: "auto",
-        noKeyOk = p[DjNoKeyOkKey] ?: false,
     )
 
     /** reads what is saved (keys, provider, voice) once a settings page opens */
@@ -117,7 +114,6 @@ class DjViewModel @Inject constructor(
     fun saveStyle(value: String) = save { it[DjStyleKey] = value }
     fun saveTalk(value: String) = save { it[DjTalkKey] = value }
     fun saveLanguage(value: String) = save { it[DjLanguageKey] = value }
-    fun useWithoutKey() = save { it[DjNoKeyOkKey] = true }
 
     /* ---- Gemini ---- */
 

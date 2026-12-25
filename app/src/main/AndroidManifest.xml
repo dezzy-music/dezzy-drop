@@ -21,6 +21,8 @@
     <uses-permission android:name="android.permission.SET_WALLPAPER" />
     <!-- recognizing music from the quick settings button listens with the microphone while the app is closed -->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" />
+    <!-- recognizing what another app is playing, only after android's own question is answered yes -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION" />
     <!-- the tv link: a quiet background service so a paired tv can reach the phone, and the wi-fi discovery it needs -->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE" />
     <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE" />
@@ -104,6 +106,7 @@
         android:fullBackupContent="@xml/backup_rules"
         android:icon="@mipmap/ic_launcher"
         android:label="@string/dezzy_app_label"
+        android:largeHeap="true"
         android:networkSecurityConfig="@xml/network_security_config"
         android:requestLegacyExternalStorage="true"
         android:roundIcon="@mipmap/ic_launcher_round"
@@ -139,6 +142,34 @@
             android:showWhenLocked="true"
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden"
             android:theme="@style/Theme.mochy" />
+
+        <!-- the list of movie and series extensions, with the ones that come with Dezzy -->
+        <activity
+            android:name=".movies.StreamExtensionsActivity"
+            android:exported="false"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden"
+            android:theme="@style/Theme.mochy" />
+
+        <!-- open tv channels by country and language, and the page that plays one -->
+        <activity
+            android:name=".movies.LiveTvActivity"
+            android:exported="false"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden"
+            android:theme="@style/Theme.mochy" />
+        <activity
+            android:name=".movies.LiveChannelActivity"
+            android:exported="false"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden"
+            android:screenOrientation="fullUser"
+            android:theme="@style/Theme.mochy" />
+
+        <!-- the "Dispositivos" sheet over the film and video players, see-through so they stay visible behind it -->
+        <activity
+            android:name=".movies.FilmDevicesActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden"
+            android:theme="@style/Theme.mochy.FilmSheet" />
 
         <!-- the big-screen app; the tv home screen only lists main + leanback launcher, so this is what a tv opens -->
         <activity
@@ -1432,6 +1463,12 @@
         <service
             android:name=".recognition.RecognitionForegroundService"
             android:exported="false"
+            android:foregroundServiceType="microphone|mediaProjection" />
+
+        <!-- the party mode: writes down every song that plays, always with its notification -->
+        <service
+            android:name=".recognition.PartyService"
+            android:exported="false"
             android:foregroundServiceType="microphone" />
 
         <service
@@ -1482,6 +1519,11 @@
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
         </service>
+
+        <service
+            android:name=".downloader.seal.SealDownloadService"
+            android:exported="false"
+            android:foregroundServiceType="dataSync" />
 
         <service
             android:name="androidx.work.impl.foreground.SystemForegroundService"
@@ -1537,6 +1579,18 @@
                 android:resource="@xml/turntable_widget_info" />
         </receiver>
 
+        <!-- picks a widget's style: opened by the launcher when one is placed or edited, and from Personalizar -->
+        <activity
+            android:name=".widget.estilo.WidgetStyleActivity"
+            android:exported="true"
+            android:excludeFromRecents="true"
+            android:taskAffinity=""
+            android:theme="@style/Theme.mochy.FilmSheet">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_CONFIGURE" />
+            </intent-filter>
+        </activity>
+
         <!-- Now playing widgets: 2x2 card, 4x1 pill, 4x2 card -->
         <receiver
             android:name=".widget.NowPlaying2x2WidgetReceiver"
@@ -1581,6 +1635,30 @@
         <meta-data
             android:name="com.google.android.gms.cast.framework.OPTIONS_PROVIDER_CLASS_NAME"
             android:value="com.mochyy.mochymusic.cast.CastOptionsProvider" />
+
+        <!-- wake-up alarm: set with setAlarmClock, set again after a restart; the service plays and the activity shows over the lock screen -->
+        <receiver
+            android:name=".extras.alarma.AlarmReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+            </intent-filter>
+        </receiver>
+        <service
+            android:name=".extras.alarma.AlarmService"
+            android:exported="false"
+            android:foregroundServiceType="mediaPlayback" />
+        <activity
+            android:name=".extras.alarma.AlarmRingActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:launchMode="singleInstance"
+            android:showWhenLocked="true"
+            android:turnScreenOn="true"
+            android:theme="@style/Theme.mochy" />
     </application>
 
 </manifest>

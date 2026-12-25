@@ -8,6 +8,7 @@
 
 package com.mochyy.mochymusic.ui.screens.social
 
+import com.mochyy.mochymusic.ui.component.SkeletonPullBar
 import androidx.annotation.StringRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -35,7 +36,6 @@ import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ModalBottomSheet
@@ -58,8 +58,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
@@ -89,9 +89,11 @@ import com.mochyy.mochymusic.social.SocialPost
 import com.mochyy.mochymusic.social.SocialRepository
 import com.mochyy.mochymusic.social.SocialUser
 import com.mochyy.mochymusic.social.ThreadItem
+import com.mochyy.mochymusic.ui.component.SkeletonRows
 import com.mochyy.mochymusic.ui.screens.listentogether.ltBottomInset
 import com.mochyy.mochymusic.ui.screens.listentogether.ltTopInset
 import dagger.hilt.android.lifecycle.HiltViewModel
+import javax.inject.Inject
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -99,7 +101,6 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
-import javax.inject.Inject
 
 @StringRes
 private fun noticeFor(result: ActionResult): Int? = when (result) {
@@ -224,8 +225,11 @@ fun SocialFeedScreen(navController: NavController, viewModel: SocialFeedViewMode
                 modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp).semantics { liveRegion = LiveRegionMode.Polite },
             )
         }
+        val pullState = androidx.compose.material3.pulltorefresh.rememberPullToRefreshState()
         androidx.compose.material3.pulltorefresh.PullToRefreshBox(
             isRefreshing = refreshing,
+            state = pullState,
+            indicator = { SkeletonPullBar(pullState, refreshing, Modifier.align(Alignment.TopCenter)) },
             onRefresh = { viewModel.refresh() },
             modifier = Modifier.weight(1f).fillMaxWidth(),
         ) {
@@ -270,7 +274,7 @@ fun SocialFeedScreen(navController: NavController, viewModel: SocialFeedViewMode
                         item(key = "footer") {
                             Box(Modifier.fillMaxWidth().padding(vertical = 8.dp), contentAlignment = Alignment.Center) {
                                 when {
-                                    loadingMore -> CircularProgressIndicator(color = palette.ink, modifier = Modifier.size(28.dp))
+                                    loadingMore -> SkeletonRows(color = palette.ink)
                                     endReached -> Text(stringResource(R.string.social_feed_end), style = socialTextStyle(13, color = SocialColors.Soft))
                                 }
                             }
@@ -348,7 +352,7 @@ private fun FeedLoading() {
         Modifier.fillMaxWidth().heightIn(min = 200.dp).semantics { contentDescription = label; liveRegion = LiveRegionMode.Polite },
         contentAlignment = Alignment.Center,
     ) {
-        CircularProgressIndicator(color = Color.White)
+        SkeletonRows(color = Color.White)
     }
 }
 
@@ -461,7 +465,7 @@ fun SocialPostScreen(navController: NavController, viewModel: SocialPostViewMode
                 if (loaded) {
                     Text(stringResource(R.string.social_post_missing), style = socialTextStyle(16, color = SocialColors.Soft), textAlign = TextAlign.Center)
                 } else {
-                    CircularProgressIndicator(color = Color.White)
+                    SkeletonRows(color = Color.White)
                 }
             }
             return@Column

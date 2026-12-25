@@ -15,12 +15,92 @@ import torrServer.TorrServer
 import java.io.File
 import java.net.ConnectException
 import java.net.URLEncoder
+import java.util.Locale
+import java.util.concurrent.ConcurrentHashMap
 
 object Torrent {
     var hasAcceptedTorrentForThisSession: Boolean? = null
     private const val TORRENT_SERVER_PATH: String = "torrent_tmp"
     private const val TIMEOUT: Long = 3
     private const val TAG: String = "Torrent"
+
+    data class SelectedTorrentFile(val path: String, val index: Int, val length: Long)
+
+    private val indexQueryRegex = Regex("""(?:^|[?&;])index=(\d+)""")
+    private val sampleTokenRegex = Regex("""(^|[^a-z0-9])(sample|trailer|teaser)([^a-z0-9]|$)""")
+    private val videoExtensions = setOf("mkv", "mp4", "m4v", "avi", "webm", "ts", "m2ts", "mov", "wmv", "flv")
+    private val nonVideoExtensions = setOf("srt", "ass", "ssa", "vtt", "sub", "idx", "sup", "txt", "nfo", "md", "jpg", "jpeg", "png", "webp", "gif", "url", "exe", "html")
+
+    private val activeUrls = ConcurrentHashMap<String, String>()
+    private val phoneHashes = ConcurrentHashMap.newKeySet<String>()
+    private val castHashes = ConcurrentHashMap.newKeySet<String>()
+
+    fun hasActiveSessions(): Boolean = phoneHashes.isNotEmpty() || castHashes.isNotEmpty()
+
+    fun markPhoneHash(hash: String?) {
+        if (!hash.isNullOrBlank()) phoneHashes.add(hash)
+    }
+
+    fun clearPhoneHash(hash: String?) {
+        if (!hash.isNullOrBlank()) phoneHashes.remove(hash)
+    }
+
+    suspend fun releasePhoneIfUnused(hash: String?) {
+        if (hash.isNullOrBlank()) return
+        phoneHashes.remove(hash)
+        if (hash in castHashes) return
+        activeUrls.entries.removeAll { it.value == hash }
+        drop(hash)
+        rem(hash)
+    }
+
+    suspend fun releaseCastHash(hash: String?, keepForPhone: Boolean = false) {
+        if (hash.isNullOrBlank()) return
+        castHashes.remove(hash)
+        if (keepForPhone || hash in phoneHashes) return
+        activeUrls.entries.removeAll { it.value == hash }
+        drop(hash)
+        rem(hash)
+    }
+
+    /** Picks the explicit `index=` entry (0- or 1-based) or, when absent, the largest main video file. */
+    fun selectTorrentFile(url: String, fileStats: List<TorrentFileStat>?): SelectedTorrentFile? {
+        val raw = fileStats.orEmpty()
+        val valid = raw.mapIndexedNotNull { pos, stat ->
+            val path = stat.path?.takeIf { it.isNotBlank() } ?: return@mapIndexedNotNull null
+            Triple(pos, stat, path)
+        }
+        if (valid.isEmpty()) return null
+        val explicitIndex = indexQueryRegex.find(url)?.groupValues?.get(1)?.toIntOrNull()
+        if (explicitIndex != null) {
+            val chosen = valid.firstOrNull { (_, stat, _) -> stat.id == explicitIndex }
+                ?: valid.getOrNull(explicitIndex)
+                ?: (if (explicitIndex > 0) valid.getOrNull(explicitIndex - 1) else null)
+                ?: valid.first()
+            val outIndex = chosen.second.id
+                ?: if (valid.all { it.second.id == null }) explicitIndex else chosen.first
+            return SelectedTorrentFile(chosen.third, outIndex, chosen.second.length ?: -1L)
+        }
+        if (valid.size == 1) {
+            val only = valid.first()
+            return SelectedTorrentFile(only.third, only.second.id ?: only.first, only.second.length ?: -1L)
+        }
+        val tier1 = valid.filter { (_, _, path) -> isVideoPath(path) && !isSamplePath(path) }
+        val tier2 = valid.filter { (_, _, path) -> !isIgnoredPath(path) && !isSamplePath(path) }
+        val tier3 = valid.filter { (_, _, path) -> isVideoPath(path) }
+        val tier4 = valid.filter { (_, _, path) -> !isIgnoredPath(path) }
+        val pool = listOf(tier1, tier2, tier3, tier4, valid).first { it.isNotEmpty() }
+        val chosen = pool.maxByOrNull { it.second.length ?: 0L } ?: valid.first()
+        return SelectedTorrentFile(chosen.third, chosen.second.id ?: chosen.first, chosen.second.length ?: -1L)
+    }
+
+    private fun extensionOf(path: String): String =
+        path.substringAfterLast('/').substringAfterLast('\\').substringAfterLast('.', "").lowercase(Locale.ROOT)
+
+    private fun isVideoPath(path: String): Boolean = extensionOf(path) in videoExtensions
+    private fun isIgnoredPath(path: String): Boolean = extensionOf(path) in nonVideoExtensions
+    private fun isSamplePath(path: String): Boolean =
+        sampleTokenRegex.containsMatchIn(path.substringAfterLast('/').substringAfterLast('\\').lowercase(Locale.ROOT))
 
     /** Cleans up both old aria2c files and newer go server, (even if the new is also self cleaning) */
     @Throws
@@ -214,14 +294,27 @@ object Torrent {
 
     /** Transforms a torrent link into a streamable link via the server */
     @Throws
-    suspend fun transformLink(link: ExtractorLink): Pair<ExtractorLink, TorrentStatus> {
+    suspend fun transformLink(link: ExtractorLink): Pair<ExtractorLink, TorrentStatus> =
+        transformLink(link, forCast = false)
+
+    /** Transforms a torrent link, reusing any already active session for the same URL. */
+    @Throws
+    suspend fun transformLink(link: ExtractorLink, forCast: Boolean): Pair<ExtractorLink, TorrentStatus> {
         val act = CommonActivity.activity ?: throw IllegalArgumentException("No activity")
         val defaultDirectory = "${act.cacheDir.path}/$TORRENT_SERVER_PATH"
         File(defaultDirectory).mkdir()
         if (!setup(defaultDirectory)) {
             throw ErrorLoadingException("Unable to setup the torrent server")
         }
-        val status = add(link.url)
+        val reused = activeUrls[link.url]?.let { existingHash ->
+            runCatching { get(existingHash) }.getOrNull()
+                ?.takeIf { !it.hash.isNullOrBlank() && !it.fileStats.isNullOrEmpty() }
+        }
+        val status = reused ?: add(link.url)
+        status.hash?.takeIf { it.isNotBlank() }?.let { h ->
+            activeUrls[link.url] = h
+            if (forCast) castHashes.add(h) else phoneHashes.add(h)
+        }
 
         return newExtractorLink(
             source = link.source,
@@ -329,16 +422,13 @@ object Torrent {
         @JsonProperty("trackers") @SerialName("trackers") var trackers: List<String>?,
     ) {
         fun streamUrl(url: String): String {
-            val fileName =
-                this.fileStats?.first { !it.path.isNullOrBlank() }?.path
-                    ?: throw ErrorLoadingException("Null path")
-
-            val index = url.substringAfter("index=").substringBefore("&").toIntOrNull() ?: 0
+            val selected = selectTorrentFile(url, this.fileStats)
+                ?: throw ErrorLoadingException("Null path")
 
             //  https://github.com/Diegopyl1209/torrentserver-aniyomi/blob/c18f58e51b6738f053261bc863177078aa9c1c98/web/api/stream.go#L18
             return "$TORRENT_SERVER_URL/stream/${
-                URLEncoder.encode(fileName, "utf-8")
-            }?link=${this.hash}&index=$index&play"
+                URLEncoder.encode(selected.path, "utf-8")
+            }?link=${this.hash}&index=${selected.index}&play"
         }
     }
 

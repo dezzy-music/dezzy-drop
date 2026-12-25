@@ -13,6 +13,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.mochyy.mochymusic.R
+import com.mochyy.mochymusic.ui.component.SkeletonMark
 import com.mochyy.mochymusic.video.data.local.PlayerPreferences
 import com.mochyy.mochymusic.video.data.model.SponsorBlockCategories
 import com.mochyy.mochymusic.video.data.repository.SponsorBlockRepository
@@ -205,11 +206,7 @@ internal fun SbSubmitSegmentDialog(
                         enabled = !isSubmitting,
                     ) {
                         if (isSubmitting) {
-                            CircularProgressIndicator(
-                                modifier = Modifier.size(18.dp),
-                                strokeWidth = 2.dp,
-                                color = MaterialTheme.colorScheme.onPrimary,
-                            )
+                            SkeletonMark(modifier = Modifier.size(18.dp), color = MaterialTheme.colorScheme.onPrimary)
                         } else {
                             Text(stringResource(R.string.vid_sb_submit_create))
                         }

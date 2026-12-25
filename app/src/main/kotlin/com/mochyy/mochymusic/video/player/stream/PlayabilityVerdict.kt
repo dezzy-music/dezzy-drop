@@ -44,6 +44,9 @@ enum class PlaybackBlock {
 
     /** The video is for channel members, or has to be bought. */
     MEMBERS_OR_PAID,
+
+    /** The signed-in cookie or session was rejected as expired; prompt to sign in again. */
+    SESSION_EXPIRED,
 }
 
 /** What YouTube's own refusal says about a video, one kind per reason it gives. */
@@ -71,15 +74,27 @@ data class YouTubeRefusal(
 class PlaybackBlockedException(
     val block: PlaybackBlock,
     val refusal: YouTubeRefusal? = null,
+    val attemptedWithAccount: Boolean = false,
 ) : Exception("YouTube refused playback: $block")
 
 /** Every client said the video itself is gone, so retrying it can only fail the same way. */
 class VideoUnavailableException(
     videoId: String,
     val refusal: YouTubeRefusal? = null,
+    val attemptedWithAccount: Boolean = false,
 ) : IOException("$videoId is unavailable on every client")
 
-// Most specific first: when one client says "Video unavailable" and another names a copyright claim, the claim wins.
+private val AccountRetryRefusals =
+    setOf(
+        RefusalKind.AGE_RESTRICTED,
+        RefusalKind.MEMBERS_ONLY,
+        RefusalKind.PRIVATE,
+        RefusalKind.PAID,
+        RefusalKind.MUSIC_PREMIUM,
+    )
+
+private val SessionExpiredReason =
+    Regex("""session.*expired|expired.*session|not logged in|please sign in again|invalid.*cookie""", RegexOption.IGNORE_CASE)
 private val RefusalPatterns: List<Pair<RefusalKind, Regex>> =
     listOf(
         RefusalKind.ACCOUNT_TERMINATED to Regex("""account associated with this video has been terminated""", RegexOption.IGNORE_CASE),
@@ -227,6 +242,39 @@ internal object PlayabilityVerdict {
     }
 
     private fun asksForSignIn(reason: String): Boolean = StatusPattern.find(reason)?.groupValues?.get(1) == "LOGIN_REQUIRED"
+
+    /**
+     * Whether anonymous failure reasons ask for viewer sign-in or age/member/private access,
+     * so an optional single attempt with the user's YouTube account makes sense. Bot walls stay
+     * anonymous so visitor re-roll handles them instead of burning user credentials.
+     */
+    fun requiresAccountAttempt(failureReasons: List<String>): Boolean {
+        if (wallExplains(failureReasons)) return false
+        val detectedBlock = block(failureReasons)
+        if (detectedBlock == PlaybackBlock.LOGIN_REQUIRED) return true
+        if (failureReasons.any(::asksForSignIn)) return true
+        return refusalOf(failureReasons)?.kind in AccountRetryRefusals
+    }
+
+    /**
+     * Whether an authenticated `/player` response indicates the saved cookie/session is no longer
+     * valid (as opposed to an account-level age/private/members refusal).
+     */
+    fun isSessionExpired(
+        httpCode: Int,
+        status: String? = null,
+        reason: String? = null,
+        serviceTrackingParams: List<Pair<String, String>> = emptyList(),
+    ): Boolean {
+        if (httpCode == 401 || httpCode == 403) return true
+        if (status == "LOGIN_REQUIRED" && reason != null && SessionExpiredReason.containsMatchIn(reason)) {
+            return true
+        }
+        val loggedInFlag =
+            serviceTrackingParams.firstOrNull { it.first == "logged_in" }?.second
+        if (status == "LOGIN_REQUIRED" && loggedInFlag == "0") return true
+        return false
+    }
 
     /** Extraction runs in en-US, so the reason is English; "confirm your age" is not a bot wall. */
     fun isBotWall(reason: String?): Boolean = reason != null && BotWallReason.containsMatchIn(reason)

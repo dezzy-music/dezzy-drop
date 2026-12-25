@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="link_download_paste">リンクを貼り付け</string>
+    <string name="link_download_detect">クリップボードのリンクを提案</string>
+    <string name="link_download_link">公開リンク</string>
+    <string name="link_download_inspect">オプションを見る</string>
+    <string name="link_download_private">このリンクは非公開です</string>
+    <string name="link_download_unsupported">このリンクには対応している透かしなしダウンロードがありません</string>
+    <string name="link_download_network">接続がありません。回復次第ダウンロードを再開します。</string>
+    <string name="link_download_waiting">ダウンロード待機中</string>
+    <string name="link_download_no_space">空き容量が不足しています</string>
+    <string name="link_download_storage">ファイルを保存するにはストレージ権限を許可してください</string>
+    <string name="link_download_progress">ダウンロード: %1$d · %2$d %%</string>
+    <string name="link_download_mp3">MP3 320</string>
+    <string name="link_download_m4a">M4A</string>
+    <string name="link_download_opus">Opus</string>
+    <string name="link_download_photos">写真</string>
+    <string name="link_download_remember">選択を記憶する</string>
+    <string name="link_download_save_song">曲として保存</string>
+    <string name="link_download_flow">動画ダウンロード</string>
+    <string name="link_download_wallpaper">壁紙に設定</string>
+    <string name="link_download_wallpaper_ok">壁紙を適用しました</string>
+    <string name="link_download_your_videos">あなたの動画</string>
+    <string name="link_download_import">ファイルをインポート</string>
+    <string name="link_download_scan">再スキャン</string>
+    <string name="link_download_pick_folder">フォルダを選択</string>
+    <string name="link_download_pick_files">ファイルを選択</string>
+    <string name="link_download_import_video">動画をインポート</string>
+    <string name="link_download_import_music">音楽をインポート</string>
+    <string name="link_download_copied">動画をインポートしました</string>
+</resources>

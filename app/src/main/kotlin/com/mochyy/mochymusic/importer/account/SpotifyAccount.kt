@@ -23,6 +23,8 @@ import kotlinx.serialization.json.putJsonObject
 import timber.log.Timber
 import java.net.URLEncoder
 import java.util.UUID
+import com.mochyy.mochymusic.R
+import com.mochyy.mochymusic.i18n.appText
 
 private const val API = "https://api.spotify.com/v1"
 private const val CLIENT_TOKEN_URL = "https://clienttoken.spotify.com/v1/clienttoken"
@@ -89,7 +91,7 @@ private class SpotifyLibrary(
         val likedTotal = runCatching {
             AccountHttp.getJson("$API/me/tracks?limit=1", headers, SERVICE)?.long("total")?.toInt()
         }.getOrNull()
-        result += RemotePlaylist(LIKED_ID, "Liked Songs", likedTotal, isLiked = true)
+        result += RemotePlaylist(LIKED_ID, appText(R.string.ps_ipod_liked_songs), likedTotal, isLiked = true)
 
         var next: String? = "$API/me/playlists?limit=50"
         var pages = 0
@@ -102,7 +104,7 @@ private class SpotifyLibrary(
                 val count = (playlist["tracks"].obj() ?: playlist["items"].obj())?.long("total")?.toInt()
                 result += RemotePlaylist(
                     id = id,
-                    name = playlist.string("name") ?: "Untitled playlist",
+                    name = playlist.string("name") ?: appText(R.string.txt_untitled_playlist),
                     trackCount = count,
                     subtitle = playlist["owner"].obj()?.string("display_name")?.let { "by $it" },
                     coverUrl = largestImage(playlist["images"].array()),
@@ -671,7 +673,7 @@ private class SpotifyWebPlayerLibrary(
             offset += list?.size ?: SpotifyWebPlayer.pageSize(query)
         }
         Timber.tag(LOG_TAG).d("library: %d playlists, %s liked songs", playlists.size, liked.value)
-        return listOf(RemotePlaylist(LIKED_ID, "Liked Songs", liked.value, isLiked = true)) + playlists.values
+        return listOf(RemotePlaylist(LIKED_ID, appText(R.string.ps_ipod_liked_songs), liked.value, isLiked = true)) + playlists.values
     }
 
     override suspend fun tracks(playlist: RemotePlaylist): List<ImportedTrack> {

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="livetv_back">Voltar</string>
+    <string name="livetv_pick_title">O que você quer ver?</string>
+    <string name="livetv_pick_body">Escolhemos pelo seu telefone. Mude se quiser.</string>
+    <string name="livetv_country">País</string>
+    <string name="livetv_language">Idioma do conteúdo</string>
+    <string name="livetv_other">Outro</string>
+    <string name="livetv_continue">Continuar</string>
+    <string name="livetv_see_all">Ver tudo sem filtro</string>
+    <string name="livetv_search">Buscar</string>
+    <string name="livetv_everything">Todos os canais</string>
+    <string name="livetv_change">Mudar</string>
+    <string name="livetv_from_country">Ao vivo do seu país</string>
+    <string name="livetv_same_language">Também em %1$s</string>
+    <string name="livetv_failed">Não foi possível carregar a lista. Verifique sua conexão.</string>
+    <string name="livetv_retry">Tentar de novo</string>
+    <string name="livetv_none">Não há canais com esse filtro.</string>
+    <string name="livetv_channel_failed">Este canal não responde agora ou não pode ser visto no seu país.</string>
+    <string name="livetv_source_title">Precisa de uma fonte? Adicione aqui</string>
+    <string name="livetv_source_body">Cole o link ou procure uma na wiki da comunidade</string>
+    <string name="livetv_about">A lista de canais vem do projeto iptv-org. O Dezzy não hospeda os canais nem pode prometer que todos funcionem.</string>
+    <string name="livetv_wiki_body">Cole o link abaixo. A comunidade do CloudStream mantém uma lista na wiki dela. Ela não é nossa e ninguém verificou se é segura, então você decide o que adicionar.</string>
+    <string name="livetv_wiki_open">Abrir a wiki</string>
+    <string name="livetv_group_movies">Filmes</string>
+    <string name="livetv_group_series">Séries</string>
+    <string name="livetv_group_news">Notícias</string>
+    <string name="livetv_group_music">Música</string>
+    <string name="livetv_group_kids">Infantil</string>
+    <string name="livetv_group_culture">Cultura</string>
+    <string name="livetv_live_title">Canais ao vivo</string>
+    <string name="livetv_live_body">Canais abertos por país e idioma</string>
+    <string name="livetv_cast">Enviar para a TV</string>
+    <string name="livetv_on_tv">Este canal está passando na sua TV</string>
+    <string name="livetv_watch_here">Assistir no celular</string>
+    <string name="livetv_channel_tv_failed">Não dá para enviar este canal para a TV. Ele continua no seu celular.</string>
+</resources>

@@ -66,19 +66,28 @@ object QueueRecommendations {
     }
 
     // the service's own radio seeded by the song playing, matched back to songs mochy can play
-    private suspend fun fromService(context: Context, serviceId: String, seed: MediaMetadata?): List<MediaItem> = withContext(Dispatchers.IO) {
+    private suspend fun fromService(context: Context, serviceId: String, seed: MediaMetadata?): List<MediaItem> =
+        if (seed == null) emptyList() else songsLike(context, serviceId, listOf(seed), needSeed = false)
+
+    /** what a linked service recommends for these songs taken together; [needSeed] gives up when it knows none of them */
+    suspend fun songsLike(context: Context, serviceId: String, seeds: List<MediaMetadata>, needSeed: Boolean = true): List<MediaItem> = withContext(Dispatchers.IO) {
         val module = ServiceIntegrationBackend.module(serviceId) ?: return@withContext emptyList()
-        val song = seed ?: return@withContext emptyList()
-        val link = runCatching {
-            module.matchTrackLink(
-                title = song.title,
-                artists = song.artists.map { it.name },
-                album = song.album?.title,
-                durationMs = song.duration.takeIf { it > 0 }?.times(1000L),
-            )
-        }.getOrNull()
-        val seedId = link?.let(com.mochyy.mochymusic.backend.ServiceLinkResolver::trackIdOf)
-        val tracks = runCatching { module.recommendations(seedTracks = listOfNotNull(seedId), limit = ServiceBatch) }.getOrDefault(emptyList())
+        val seedIds = coroutineScope {
+            seeds.map { song ->
+                async {
+                    runCatching {
+                        module.matchTrackLink(
+                            title = song.title,
+                            artists = song.artists.map { it.name },
+                            album = song.album?.title,
+                            durationMs = song.duration.takeIf { it > 0 }?.times(1000L),
+                        )
+                    }.getOrNull()?.let(com.mochyy.mochymusic.backend.ServiceLinkResolver::trackIdOf)
+                }
+            }.awaitAll()
+        }.filterNotNull()
+        if (needSeed && seedIds.isEmpty()) return@withContext emptyList()
+        val tracks = runCatching { module.recommendations(seedTracks = seedIds, limit = ServiceBatch) }.getOrDefault(emptyList())
         if (tracks.isEmpty()) return@withContext emptyList()
         val matcher = if (CatalogBackend.isAvailable.value) TrackMatcher(ImportMatches.get(context), importSourceOf(serviceId)) else null
         val gate = Semaphore(4)

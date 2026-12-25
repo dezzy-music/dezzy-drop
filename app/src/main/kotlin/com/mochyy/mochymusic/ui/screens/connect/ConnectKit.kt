@@ -146,8 +146,8 @@ internal fun ConnectTitle(text: String, sub: String? = null, modifier: Modifier 
             text,
             size = size.sp,
             weight = FontWeight.ExtraBold,
-            letterSpacing = (-size * 0.045f).sp,
-            lineHeight = (size * 1.04f).sp,
+            letterSpacing = (-size * 0.015f).sp,
+            lineHeight = (size * 1.12f).sp,
         )
         if (sub != null) {
             LtText(sub, size = 16.sp, color = Color.White.copy(alpha = 0.78f), lineHeight = 22.sp, modifier = Modifier.padding(top = 8.dp))

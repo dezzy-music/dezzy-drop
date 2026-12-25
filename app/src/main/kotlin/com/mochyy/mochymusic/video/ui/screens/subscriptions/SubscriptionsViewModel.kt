@@ -13,8 +13,10 @@ import com.mochyy.mochymusic.video.data.local.PlayerPreferences
 import com.mochyy.mochymusic.video.data.local.SubscriptionRepository
 import com.mochyy.mochymusic.video.data.local.dao.SubscriptionGroupDao
 import com.mochyy.mochymusic.video.data.local.dao.WatchHistoryDao
+import com.mochyy.mochymusic.video.data.local.recentPlaybackFailures
 import com.mochyy.mochymusic.video.data.model.toUiModel
 import com.mochyy.mochymusic.video.data.recommendation.FlowNeuroEngine
+import com.mochyy.mochymusic.video.data.subscriptions.ChannelUploadsClient
 import com.mochyy.mochymusic.video.data.subscriptions.SubscriptionFeedRepository
 import com.mochyy.mochymusic.video.data.subscriptions.SubscriptionRefreshPlan
 import com.mochyy.mochymusic.video.data.subscriptions.SubscriptionWatchedVideos
@@ -49,6 +51,8 @@ import kotlinx.coroutines.channels.Channel as EventChannel
 
 @OptIn(ExperimentalCoroutinesApi::class)
 @HiltViewModel
+// @Stable: without it the compiler walks this whole object graph again for every lambda (hours in a full build)
+@androidx.compose.runtime.Stable
 class SubscriptionsViewModel
     @Inject
     constructor(
@@ -60,6 +64,7 @@ class SubscriptionsViewModel
         private val neuroEngine: FlowNeuroEngine,
         private val backupCoordinator: BackupCoordinator,
         private val watchHistoryDao: WatchHistoryDao,
+        channelUploads: ChannelUploadsClient,
     ) : ViewModel() {
         companion object {
             private const val TAG = "SubsViewModel"
@@ -71,6 +76,7 @@ class SubscriptionsViewModel
         val uiState: StateFlow<SubscriptionsUiState> = _uiState.asStateFlow()
 
         private val feed = SubscriptionFeedPresenter(viewModelScope, _uiState) { neuroEngine.feedExclusions() }
+        internal val groupBacklog = SubscriptionGroupBacklog(viewModelScope, channelUploads, feed, uiState)
         private val refreshesRunning = AtomicInteger()
         private var hasStarted = false
 
@@ -246,9 +252,10 @@ class SubscriptionsViewModel
             viewModelScope.launch(PerformanceDispatcher.diskIO) {
                 combine(
                     playerPreferences.unplayableVideoIds,
+                    playerPreferences.failedPlaybackMarks,
                     playerPreferences.hideUnplayableVideosFromSubscriptions,
-                ) { ids, hideUnplayable ->
-                    if (hideUnplayable) ids else emptySet()
+                ) { ids, failed, hideUnplayable ->
+                    if (hideUnplayable) ids + recentPlaybackFailures(failed, System.currentTimeMillis()) else emptySet()
                 }.distinctUntilChanged()
                     .collect { ids ->
                         feed.unplayableVideoIds = ids
@@ -399,6 +406,7 @@ class SubscriptionsViewModel
                 scope = viewModelScope,
                 playerPreferences = playerPreferences,
                 recentVideos = { _uiState.value.recentVideos },
+                startedStreams = { subscriptionFeedRepository.streamsPastTheirStart(MAX_STREAM_WATCH_CANDIDATES) },
             ) { enrichedById ->
                 feed.applyLookups(enrichedById)
                 subscriptionFeedRepository.updateEnrichedMetadata(enrichedById.values)
@@ -407,8 +415,11 @@ class SubscriptionsViewModel
 
         fun updateVisibleVideoIds(videoIds: Set<String>) = durationEnricher.updateVisibleVideoIds(videoIds)
 
+        fun checkStreams() = durationEnricher.checkStreams()
+
         /** Shows [groupName]'s channels and tops up the ones gone stale; nothing is fetched while they are fresh. */
         fun selectGroup(groupName: String?) {
+            groupBacklog.reset()
             _uiState.update { it.copy(selectedGroupName = groupName) }
             viewModelScope.launch(PerformanceDispatcher.diskIO) {
                 playerPreferences.setSelectedSubscriptionGroup(groupName)
@@ -482,6 +493,7 @@ class SubscriptionsViewModel
 
         /** A pull: shows the uploads waiting behind New videos when it is up (#2574), otherwise refreshes. */
         fun pullToRefresh() {
+            groupBacklog.reset()
             if (_uiState.value.hasHeldVideos) feed.showHeld() else refreshFeed()
         }
 

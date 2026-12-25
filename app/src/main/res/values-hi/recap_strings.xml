@@ -1,0 +1,225 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rc_new_export_cancel">रद्द करें</string>
+    <string name="rc_new_your">आपके</string>
+    <string name="recap_song_singular">गाना</string>
+    <string name="rc_story_receipt_end">सूची का अंत</string>
+    <string name="rc_new_genre_label">शैली</string>
+    <string name="recap_song_plural">गाने</string>
+    <string name="rc_stats_year_recap_link">\"%1$d रीकैप &gt;\"</string>
+    <string name="rc_stats_year_recap">%1$d रीकैप</string>
+    <string name="rc_stats_collapse_all">सब समेटें</string>
+    <string name="rc_stats_expand_all">सब खोलें</string>
+    <string name="rc_stats_empty_title">%1$s में अभी कुछ नहीं चला।</string>
+    <string name="rc_stats_empty_hint">कुछ गाने चलाएँ, यह अपने-आप भर जाएगा।</string>
+    <string name="rc_stats_often">देखते हैं आप संगीत कितनी बार सुनना पसंद करते हैं</string>
+    <string name="rc_stats_privacy">यहाँ सब कुछ इस ऐप पर आपके इस्तेमाल से इकट्ठा होता है और किसी अनजान सर्वर पर कभी नहीं भेजा जाएगा! (शैलियाँ केवल कलाकार के नाम से खोजी जाती हैं।)</string>
+    <string name="rc_stats_total_month">इस महीने आपने सुना है</string>
+    <string name="rc_stats_total_year">इस साल आपने सुना है</string>
+    <string name="rc_stats_every_day">%1$s का हर दिन</string>
+    <string name="rc_stats_every_month">%1$d का हर महीना</string>
+    <string name="rc_stats_dominant_genre">प्रमुख शैली</string>
+    <string name="rc_stats_genre_loading">आपकी शैलियाँ छाँटी जा रही हैं…</string>
+    <string name="rc_stats_genre_unavailable">अभी आपकी शैलियों के नाम नहीं निकल सके - पहली बार इसके लिए कनेक्शन चाहिए।</string>
+    <string name="rc_stats_artist_love">आपको इस कलाकार को सुनना सच में बहुत पसंद है</string>
+    <string name="rc_stats_song_number_one">और बिना ध्यान दिए, यह गाना आपका नंबर 1 है</string>
+    <string name="rc_stats_song_from">%2$s से %1$s</string>
+    <string name="rc_stats_weekday_month">इस महीने आप संगीत हर</string>
+    <string name="rc_stats_weekday_year">इस साल आप संगीत हर</string>
+    <string name="rc_stats_totaling_hours">कुल %1$s घंटे</string>
+    <string name="rc_stats_hour_morning">और आपको सुबह ठीक इसी समय के आसपास सुनना पसंद है</string>
+    <string name="rc_stats_hour_afternoon">और आपको दोपहर में ठीक इसी समय के आसपास सुनना पसंद है</string>
+    <string name="rc_stats_hour_evening">और आपको शाम में ठीक इसी समय के आसपास सुनना पसंद है</string>
+    <string name="rc_stats_hour_night">और आपको रात में ठीक इसी समय के आसपास सुनना पसंद है</string>
+    <string name="rc_stats_totaling_hours_time">इस समय कुल %1$s घंटे!</string>
+    <string name="rc_stats_vs_more">↑ %2$s से %1$d%% ज़्यादा</string>
+    <string name="rc_stats_vs_less">↓ %2$s से %1$d%% कम</string>
+    <string name="rc_stats_vs_same">%1$s जितना ही</string>
+    <string name="rc_stats_vs_more_so_far">↑ इस बिंदु पर %2$s से %1$d%% ज़्यादा</string>
+    <string name="rc_stats_vs_less_so_far">↓ इस बिंदु पर %2$s से %1$d%% कम</string>
+    <string name="rc_stats_vs_same_so_far">इस बिंदु पर लगभग %1$s जितना ही</string>
+    <string name="rc_stats_repeat_title">इसे चलाना आप रोक ही नहीं पाए</string>
+    <string name="rc_stats_new_title">रास्ते में आपको नया संगीत मिला</string>
+    <string name="rc_stats_new_share">आपके सुनने का %1$d%% ऐसा संगीत था जो आपने पहले कभी नहीं चलाया था</string>
+    <string name="rc_stats_new_best">सबसे अच्छी नई खोज</string>
+    <string name="rc_stats_habits_title">आपकी सुनने की आदतें</string>
+    <string name="rc_stats_habit_days">जिन दिनों आपने सुना</string>
+    <string name="rc_stats_habit_days_average">लगभग %1$s प्रति दिन</string>
+    <string name="rc_stats_habit_streak_hint">लगातार संगीत वाले दिन</string>
+    <string name="rc_stats_habit_session">सबसे लंबा सत्र</string>
+    <string name="rc_stats_habit_biggest">सबसे बड़ा दिन</string>
+    <string name="rc_stats_date_at_time">%2$s पर %1$s</string>
+    <string name="rc_stats_show_by">इसके अनुसार दिखाएँ</string>
+    <string name="rc_stats_what_year">कौन-सा साल?</string>
+    <string name="rc_stats_what_month">कौन-सा महीना?</string>
+    <string name="rc_stats_this_month_tag">(इस महीने)</string>
+    <string name="rc_story_hey">अरे, %1$s!</string>
+    <string name="rc_story_journey_started">%1$s, आपने Dezzy पर अपना सफ़र इस दिन शुरू किया</string>
+    <string name="rc_story_journey_listening">और आपने कुल इतने समय तक संगीत सुना है</string>
+    <string name="rc_story_journey_bye">फिर मिलेंगे, साथियो!</string>
+    <string name="rc_story_month_is">%1$s है</string>
+    <string name="rc_story_out_of_100">100% में से</string>
+    <string name="rc_story_weekday_at_this_time">और इस समय,</string>
+    <string name="rc_story_weekday_favourite">संगीत सुनने का आपका पसंदीदा दिन है</string>
+    <string name="rc_story_more_than_second">आपके दूसरे नंबर से भी ज़्यादा!</string>
+    <string name="rc_story_nothing_close">कोई और इसके आसपास भी नहीं!</string>
+    <string name="rc_story_receipt_recap">%1$s रीकैप</string>
+    <string name="rc_story_receipt_printed">%1$s/%2$s पर छपा</string>
+    <string name="rc_story_receipt_top_artist">शीर्ष कलाकार</string>
+    <string name="rc_story_receipt_top_music">शीर्ष संगीत</string>
+    <string name="rc_story_receipt_total">कुल : %1$s चलने का समय</string>
+    <string name="rc_story_receipt_counts">%1$d बार चला · %2$d गाने · %3$d कलाकार</string>
+    <string name="rc_story_there_you_go">लीजिए</string>
+    <string name="rc_story_thats_your">यह है आपका\n%1$s रीकैप!</string>
+    <string name="rc_story_tap_finish">खत्म करने के लिए टैप करें</string>
+    <string name="recap_stamp_verified">सत्यापित</string>
+    <string name="recap_stamp_invalid">अमान्य</string>
+    <string name="recap_not_yet_single">एक बार कोई गाना चलाने पर</string>
+    <string name="recap_not_yet_date">%1$s %2$d को, एक बार %3$d गाने चलाने पर</string>
+    <string name="recap_not_yet_missing">जब आप इस महीने %1$d और %2$s चला लें</string>
+    <string name="rc_new_this">यह</string>
+    <string name="rc_new_you_listened_for">आपने इतनी देर सुना</string>
+    <string name="rc_new_minutes_value">%1$s मिनट</string>
+    <string name="rc_new_again_line2">और फिर से।</string>
+    <string name="rc_new_artist_label">कलाकार</string>
+    <string name="rc_new_first_play">पहली बार चला</string>
+    <string name="rc_new_your_fav_from">%1$s से आपका पसंदीदा</string>
+    <string name="rc_new_which_one">कौन-सा…</string>
+    <string name="rc_new_your_top_song">आपका शीर्ष गाना</string>
+    <string name="rc_new_your_top_genre_line1">आपका शीर्ष</string>
+    <string name="rc_new_your_top_genre_line2">शैली</string>
+    <string name="rc_new_receipt_title">आपकी रसीद</string>
+    <string name="rc_new_receipt_subtitle">जाँचने के लिए स्क्रॉल करें · साझा करने के लिए दबाकर रखें</string>
+    <string name="rc_new_receipt_top_genres">शीर्ष शैलियाँ</string>
+    <string name="rc_new_hint_double_tap">2x टैप करके रोकें</string>
+    <string name="rc_new_hint_tap_next">अगले पर ज़बरदस्ती जाने के लिए टैप करें</string>
+    <string name="rc_new_hint_hold_share">साझा करने के लिए दबाकर रखें</string>
+    <string name="rc_new_share_photo_sub">साफ़ स्थिर इमेज</string>
+    <string name="rc_new_share_video_sub">एनिमेटेड 9:16 क्लिप</string>
+    <string name="rc_new_share_receipt">रसीद सेव करें</string>
+    <string name="rc_new_share_receipt_sub">पृष्ठभूमि के साथ पूरी रसीद इमेज</string>
+    <string name="rc_new_exporting_photo">फ़ोटो सेव हो रही है…</string>
+    <string name="rc_new_exporting_video">वीडियो बन रहा है… %1$d%%</string>
+    <string name="rc_new_exporting_receipt">रसीद सेव हो रही है…</string>
+    <string name="rc_new_export_saved">गैलरी में सेव हुआ</string>
+    <string name="rc_new_export_failed">वह नहीं बन सका। थोड़ी देर में फिर कोशिश करें।</string>
+    <string name="rc_new_share_chooser">अपना Dezzy रीकैप साझा करें</string>
+    <string name="rw_brand_name">रीरैप</string>
+    <string name="rw_empty_history">अपना रीरैप खोलने के लिए पहले कुछ गाने चलाएँ।</string>
+    <string name="rw_year_stories">एक साल में\nबहुत सारी कहानियाँ हो सकती हैं</string>
+    <string name="rw_small_part_eyebrow">और यह है</string>
+    <string name="rw_small_part_title">उनमें से एक\nछोटा हिस्सा</string>
+    <string name="rw_minutes_giant">मिनट</string>
+    <string name="rw_my_minutes">मेरे मिनट</string>
+    <string name="rw_biggest_day">मेरा सबसे बड़ा\nसुनने का दिन</string>
+    <string name="rw_again_and_again">बार-बार\n\nआपने सुना\nइस कलाकार को</string>
+    <string name="rw_top_artists">मेरे शीर्ष कलाकार</string>
+    <string name="rw_streak_in_a_row">लगातार %1$d</string>
+    <string name="rw_streak_fav_in">%1$s में आपका पसंदीदा</string>
+    <string name="rw_songs_total_lead">कुल मिलाकर आपने सुना</string>
+    <string name="rw_became_fav">आपका पसंदीदा बन गया</string>
+    <string name="rw_top_song">शीर्ष गाना</string>
+    <string name="rw_album_made_year">इस एल्बम ने\nआपका साल बनाया</string>
+    <string name="rw_top_album">शीर्ष एल्बम</string>
+    <string name="rw_first_play">पहली बार चला: %1$s</string>
+    <string name="rw_fav_genre">आपकी पसंदीदा शैली</string>
+    <string name="rw_card_title">आपका साल वाला कार्ड</string>
+    <string name="rw_card_sub">एक ही तस्वीर में शीर्ष गाने, कलाकार और एल्बम</string>
+    <string name="rw_card_user_yearly">%1$s | सालाना</string>
+    <string name="rw_card_yearly">सालाना</string>
+    <string name="rw_card_minutes_listened">सुने गए मिनट</string>
+    <string name="rw_card_times_listened">बार सुना</string>
+    <string name="rw_card_greeting">नमस्ते, मैं हूँ, %1$s!</string>
+    <string name="rw_card_greeting_anon">नमस्ते, मैं हूँ!</string>
+    <string name="rw_card_minutes_sentence">इस साल %1$s ने\nसंगीत सुनने में इतने मिनट बिताए!</string>
+    <string name="rw_card_minutes_sentence_anon">इस साल संगीत सुनने के\nमिनट!</string>
+    <string name="rw_card_times_sentence">इस साल %1$s ने\nसंगीत कितनी बार सुना!</string>
+    <string name="rw_card_times_sentence_anon">इस साल संगीत कितनी बार\nसुना गया!</string>
+    <string name="rw_card_top_songs">मेरे शीर्ष गाने</string>
+    <string name="rw_card_and_also">और साथ ही</string>
+    <string name="rw_card_top_artists">मुझे ये कलाकार बहुत पसंद हैं</string>
+    <string name="rw_card_top_albums">मेरे शीर्ष एल्बम</string>
+    <string name="rw_card_brand">रीरैप</string>
+    <string name="rw_card_share">निर्यात &amp; साझा करें</string>
+    <string name="rw_card_sharing">निर्यात हो रहा है…</string>
+    <string name="rw_rotate_prompt">रीरैप देखने के लिए अपना फ़ोन घुमाएँ</string>
+    <string name="rw_hero_title">आपका सालाना\nरीरैप तैयार है</string>
+    <string name="rw_outro_title">मिलते हैं\nअगले साल</string>
+    <string name="rw_outro_hint">कुछ\nसरप्राइज़ के लिए साझा करने को दबाकर रखें!</string>
+    <plurals name="rc_stats_fact_songs">
+        <item quantity="one">%1$d गाना</item>
+        <item quantity="other">%1$d गाने</item>
+    </plurals>
+    <plurals name="rc_stats_fact_artists">
+        <item quantity="one">%1$d कलाकार</item>
+        <item quantity="other">%1$d कलाकार</item>
+    </plurals>
+    <plurals name="rc_stats_fact_albums">
+        <item quantity="one">%1$d एल्बम</item>
+        <item quantity="other">%1$d एल्बम</item>
+    </plurals>
+    <plurals name="rc_stats_fact_plays">
+        <item quantity="one">%1$d प्ले</item>
+        <item quantity="other">%1$d प्ले</item>
+    </plurals>
+    <plurals name="rc_stats_artist_row">
+        <item quantity="one">%1$s · %2$d प्ले</item>
+        <item quantity="other">%1$s · %2$d प्ले</item>
+    </plurals>
+    <plurals name="rc_stats_artist_summary">
+        <item quantity="one">%1$s बजाने का समय और %3$s से %2$d प्ले</item>
+        <item quantity="other">%1$s बजाने का समय और %3$s से %2$d प्ले</item>
+    </plurals>
+    <plurals name="rc_stats_song_row">
+        <item quantity="one">%1$s · %2$d प्ले · %3$s</item>
+        <item quantity="other">%1$s · %2$d प्ले · %3$s</item>
+    </plurals>
+    <plurals name="rc_stats_song_summary">
+        <item quantity="one">%1$s बजाने का समय और %2$d प्ले</item>
+        <item quantity="other">%1$s बजाने का समय और %2$d प्ले</item>
+    </plurals>
+    <plurals name="rc_stats_repeat_times">
+        <item quantity="one">%2$s पर %1$d बार</item>
+        <item quantity="other">%2$s पर %1$d बार</item>
+    </plurals>
+    <plurals name="rc_stats_new_songs">
+        <item quantity="one">%1$d नया गाना</item>
+        <item quantity="other">%1$d नए गाने</item>
+    </plurals>
+    <plurals name="rc_stats_habit_streak_value">
+        <item quantity="one">%1$d दिन</item>
+        <item quantity="other">%1$d दिन</item>
+    </plurals>
+    <plurals name="rc_story_hours">
+        <item quantity="one">घंटा</item>
+        <item quantity="other">घंटे</item>
+    </plurals>
+    <plurals name="rc_story_minutes">
+        <item quantity="one">मिनट</item>
+        <item quantity="other">मिनट</item>
+    </plurals>
+    <plurals name="rc_new_plays_word">
+        <item quantity="one">प्ले</item>
+        <item quantity="other">प्ले</item>
+    </plurals>
+    <plurals name="rw_plays_this_year">
+        <item quantity="one">इस साल %1$s बार चला</item>
+        <item quantity="other">इस साल %1$s बार चला</item>
+    </plurals>
+    <plurals name="rw_minutes_count">
+        <item quantity="one">%1$s मिनट</item>
+        <item quantity="other">%1$s मिनट</item>
+    </plurals>
+    <plurals name="rw_songs_this_year">
+        <item quantity="one">इस साल का गाना</item>
+        <item quantity="other">इस साल के गाने</item>
+    </plurals>
+    <plurals name="rw_song_plays">
+        <item quantity="one">%1$s प्ले</item>
+        <item quantity="other">%1$s प्ले</item>
+    </plurals>
+    <plurals name="rw_album_plays">
+        <item quantity="one">%1$s प्ले</item>
+        <item quantity="other">%1$s प्ले</item>
+    </plurals>
+</resources>

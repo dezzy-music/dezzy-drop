@@ -12,4 +12,7 @@
     <cache-path
         name="recap_share"
         path="recap_share/" />
+    <files-path
+        name="seal_private"
+        path="seal/private/" />
 </paths>

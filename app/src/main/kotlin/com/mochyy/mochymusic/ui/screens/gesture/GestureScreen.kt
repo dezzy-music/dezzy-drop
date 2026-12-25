@@ -4,6 +4,7 @@ package com.mochyy.mochymusic.ui.screens.gesture
 
 import android.widget.Toast
 import androidx.compose.animation.Crossfade
+import androidx.compose.animation.togetherWith
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -35,6 +36,7 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import com.mochyy.mochymusic.ui.component.statusBarShade
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
@@ -58,6 +60,8 @@ import androidx.navigation.NavController
 import com.mochyy.mochymusic.LocalPlayerAwareWindowInsets
 import com.mochyy.mochymusic.LocalPlayerConnection
 import com.mochyy.mochymusic.R
+import com.mochyy.mochymusic.cast.TvStyle
+import com.mochyy.mochymusic.constants.CastTvStyleKey
 import com.mochyy.mochymusic.constants.HomeStyle
 import com.mochyy.mochymusic.constants.HomeStyleKey
 import com.mochyy.mochymusic.constants.PlayerStyle
@@ -114,6 +118,9 @@ import kotlinx.coroutines.flow.filter
 
 private val CardPadding = 20.dp
 
+// what a search result or the player's "TV style" row points at to land on the TV section
+const val TvStylesHighlightKey = "TV styles"
+
 // past this the page stops widening, so a tablet reads like a wide phone; landscape spreads into two columns
 private val PageMaxWidth = 680.dp
 private val LandscapePageMaxWidth = 1080.dp
@@ -126,25 +133,74 @@ private val PageTitleStyle: TextStyle get() = PageTitleStyleCache.current()
 @Composable
 fun GestureScreen(navController: NavController) = CustomisationScreen(navController)
 
+// Which app face a customise section belongs to (Encargo 76, Parte D1).
+enum class CustomiseFace { MOCHY, FIRMA, AMBAS }
+
 // the customize page's parts in order, with what a search or a settings result can find each one by
-private enum class CustomiseSection(@StringRes val titleRes: Int, val keys: List<String>, val words: String) {
-    THEME(R.string.customise_theme, listOf("Theme", "Dark mode", "Light mode", "Pure black", "Dezzy", "Custom background", "Fondo propio"), "theme dark light system warm paper pure black oled appearance dezzy background custom wallpaper transparent gallery pinterest clip video vertical"),
-    ICONS(R.string.customise_icons, listOf("Icons", "App icon"), "icon icons app launcher home screen dezzy d star anime svg material you white black dark transparent"),
-    FONT(R.string.customise_font, listOf(FontHighlightKey), "font typeface ttf otf import system heading subheading global bold italic light customizer 폰트 글꼴"),
-    ROUNDING(R.string.customise_cover_rounding, listOf("Cover rounding"), "cover rounding corner radius square rounded art"),
-    PLAYLIST(R.string.customise_playlist_styles, listOf("Playlist styles"), "playlist styles flow classic minimal header"),
-    PLAYER(R.string.customise_player_styles, listOf("Player styles"), "player styles flagship turntable ipod poster timeline lyrics editor customize"),
-    HOME(R.string.customise_home_styles, listOf("Home styles"), "home styles mochyy listen now hop in hero"),
-    BLUR(R.string.appearance_blur, listOf("Blur", "Progressive blur", "Blur quality", "Blur strength"), "blur glass frosted progressive flat quality low high strength px"),
-    ELEMENT_BLUR(R.string.customise_element_blur, listOf("Element blur"), "element blur lyrics lines cover zoom titles menus page swipes"),
-    ANIMATION(R.string.appearance_animation, listOf("Animation", "Animation speed"), "animation speed motion transitions off faster slower"),
-    LYRICS(R.string.appearance_lyrics_animation, listOf("Lyrics animation"), "lyrics animation style 1 2 boring plain shader glow wave"),
-    TOP_BAR(R.string.customise_top_bar, listOf(TopBarHighlightKey), "top bar status bar player clock battery icons hide"),
-    BOTTOM_BAR(R.string.customise_bottom_bar, listOf(BottomBarHighlightKey), "bottom bar navigation bar nav buttons gesture handle back home recents player hide"),
-    GESTURE(R.string.customise_gesture, listOf("Gesture", "Swipe right", "Swipe left", "Swipe down anywhere to close"), "gesture swipe left right slide songs player close down");
+private enum class CustomiseSection(
+    @StringRes val titleRes: Int,
+    val keys: List<String>,
+    val words: String,
+    val face: CustomiseFace,
+) {
+    // Solo Mochy
+    THEME(R.string.customise_theme, listOf("Theme", "Dark mode", "Light mode", "Pure black", "Dezzy", "Custom background", "Fondo propio"), "theme dark light system warm paper pure black oled appearance dezzy background custom wallpaper transparent gallery pinterest clip video vertical", CustomiseFace.MOCHY),
+    HOME(R.string.customise_home_styles, listOf("Home styles"), "home styles mochyy listen now hop in hero", CustomiseFace.MOCHY),
+    PLAYLIST(R.string.customise_playlist_styles, listOf("Playlist styles"), "playlist styles flow classic minimal header", CustomiseFace.MOCHY),
+    ROUNDING(R.string.customise_cover_rounding, listOf("Cover rounding"), "cover rounding corner radius square rounded art", CustomiseFace.MOCHY),
+    BLUR(R.string.appearance_blur, listOf("Blur", "Progressive blur", "Blur quality", "Blur strength"), "blur glass frosted progressive flat quality low high strength px", CustomiseFace.MOCHY),
+    ELEMENT_BLUR(R.string.customise_element_blur, listOf("Element blur"), "element blur lyrics lines cover zoom titles menus page swipes", CustomiseFace.MOCHY),
+
+    // Solo Dezzy Firma (apariencia de OpenTune con vistas animadas)
+    FIRMA_COLOR(R.string.ap_section_color, listOf("Firma color", "Color from cover", "Random palette"), "firma color palette dynamic cover random theme creator", CustomiseFace.FIRMA),
+    FIRMA_DARK(R.string.ap_section_dark, listOf("Firma dark mode", "Firma pure black"), "firma dark light system pure black oled", CustomiseFace.FIRMA),
+    FIRMA_BLUR(R.string.ap_section_blur, listOf("Firma blur", "Disable blur"), "firma blur disable solid bar", CustomiseFace.FIRMA),
+    FIRMA_WALLPAPER(R.string.ap_section_wallpaper, listOf("Firma wallpaper", "Video wallpaper"), "firma wallpaper background image video gallery opacity portrait landscape", CustomiseFace.FIRMA),
+    FIRMA_INACTIVITY(R.string.ap_section_inactivity, listOf("Firma inactivity"), "firma inactivity fade dim idle home", CustomiseFace.FIRMA),
+    FIRMA_NAV(R.string.ap_section_nav, listOf("Firma bottom bar", "Smart dock", "Slim bar"), "firma dock unified slim nav bar bottom", CustomiseFace.FIRMA),
+    FIRMA_MINI(R.string.ap_section_mini, listOf("Firma mini player"), "firma mini player pill card glass compact glow dynamic", CustomiseFace.FIRMA),
+    FIRMA_PLAYER_BG(R.string.ap_section_player_bg, listOf("Firma player background"), "firma player background gradient blur glow custom coloring", CustomiseFace.FIRMA),
+    FIRMA_SLIDER(R.string.ap_section_slider, listOf("Firma progress bar", "Firma slider"), "firma slider progress bar wavy thick circular neon capsule waveform aurora dotted shooting star", CustomiseFace.FIRMA),
+    FIRMA_BUTTONS(R.string.ap_section_buttons, listOf("Firma buttons"), "firma player buttons primary secondary normal", CustomiseFace.FIRMA),
+    FIRMA_ARTWORK(R.string.ap_section_artwork, listOf("Firma artwork"), "firma cover artwork hide rotate square radius swipe sensitivity", CustomiseFace.FIRMA),
+    FIRMA_CANVAS(R.string.ap_section_canvas, listOf("Firma canvas"), "firma canvas apple spotify animated artwork artist", CustomiseFace.FIRMA),
+    FIRMA_PLAYER_EXTRAS(R.string.ap_section_player_extras, listOf("Firma player options"), "firma keep awake comments codec hide status bar", CustomiseFace.FIRMA),
+    FIRMA_VISUALIZER(R.string.ap_section_visualizer, listOf("Firma visualizer"), "firma visualizer bars wave mirror dots swipe", CustomiseFace.FIRMA),
+    FIRMA_HOME_LIB(R.string.ap_section_home_lib, listOf("Firma home library"), "firma default tab chips tags grid size library home", CustomiseFace.FIRMA),
+    FIRMA_AUTO_PL(R.string.ap_section_auto_pl, listOf("Firma auto playlists"), "firma liked downloaded top cached playlist", CustomiseFace.FIRMA),
+    FIRMA_ARTIST(R.string.ap_section_artist, listOf("Firma artist profile"), "firma artist video background profile", CustomiseFace.FIRMA),
+
+    // En las dos caras
+    ICONS(R.string.customise_icons, listOf("Icons", "App icon"), "icon icons app launcher home screen dezzy d star anime svg material you white black dark transparent", CustomiseFace.AMBAS),
+    FONT(R.string.customise_font, listOf(FontHighlightKey), "font typeface ttf otf import system heading subheading global bold italic light customizer 폰트 글꼴", CustomiseFace.AMBAS),
+    PLAYER(R.string.customise_player_styles, listOf("Player styles"), "player styles flagship turntable ipod poster timeline lyrics editor customize", CustomiseFace.AMBAS),
+    ANIMATION(R.string.appearance_animation, listOf("Animation", "Animation speed"), "animation speed motion transitions off faster slower", CustomiseFace.AMBAS),
+    LYRICS(R.string.appearance_lyrics_animation, listOf("Lyrics animation", "Lyrics V2"), "lyrics animation v2 liquid flow spotlight depth 3d chromatic glass geometric typewriter heatmap minimal bounce size spacing blur click scroll", CustomiseFace.AMBAS),
+    TOP_BAR(R.string.customise_top_bar, listOf(TopBarHighlightKey), "top bar status bar player clock battery icons hide", CustomiseFace.AMBAS),
+    BOTTOM_BAR(R.string.customise_bottom_bar, listOf(BottomBarHighlightKey), "bottom bar navigation bar nav buttons gesture handle back home recents player hide", CustomiseFace.AMBAS),
+    GESTURE(R.string.customise_gesture, listOf("Gesture", "Swipe right", "Swipe left", "Swipe down anywhere to close"), "gesture swipe left right slide songs player close down", CustomiseFace.AMBAS),
+    TV(R.string.customise_tv_styles, listOf(TvStylesHighlightKey), "tv television chromecast cast screen style lyrics cover polaroid video subtitles subtitled normal", CustomiseFace.AMBAS),
+    WIDGETS(R.string.customise_widgets, listOf("Widgets"), "widget widgets home screen launcher style vinyl disc cover lyrics polaroid bar controls recent", CustomiseFace.AMBAS);
 
     // launcher icons only switch on android 8+, where launchers draw adaptive icons
     val available: Boolean get() = this != ICONS || android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O
+
+    // Part F rule 6: never expose a setting that has no live reader wired yet.
+    // These 5 Firma sections stay ready in FirmaCustomiseSections.kt until their player/visualizer engines read them.
+    val connected: Boolean
+        get() = this !in setOf(
+            FIRMA_PLAYER_BG,
+            FIRMA_SLIDER,
+            FIRMA_BUTTONS,
+            FIRMA_CANVAS,
+            FIRMA_VISUALIZER,
+        )
+
+    fun visibleFor(isFirma: Boolean): Boolean = when (face) {
+        CustomiseFace.AMBAS -> true
+        CustomiseFace.FIRMA -> isFirma
+        CustomiseFace.MOCHY -> !isFirma
+    }
 
     // every word typed has to show up in the section's english words, its names, or its title in the app's language
     fun matches(query: String, shownTitle: String): Boolean {
@@ -168,7 +224,11 @@ fun CustomisationScreen(navController: NavController) {
     val startInset = sideInsets.calculateStartPadding(direction)
     val endInset = sideInsets.calculateEndPadding(direction)
     val titles = CustomiseSection.entries.associateWith { stringResource(it.titleRes) }
-    val shown = CustomiseSection.entries.filter { it.available && it.matches(query, titles.getValue(it)) }
+    val appFace by rememberEnumPreference(com.mochyy.mochymusic.constants.AppFaceKey, defaultValue = com.mochyy.mochymusic.constants.AppFace.DEZZY)
+    val isFirma = appFace == com.mochyy.mochymusic.constants.AppFace.FIRMA
+    val shown = CustomiseSection.entries.filter {
+        it.available && it.visibleFor(isFirma) && it.connected && it.matches(query, titles.getValue(it))
+    }
     val scroll = rememberScrollState()
     val settingsScroll = remember(scroll, statusTop) { SettingsScroll(scroll, statusTop + 16.dp) }
 
@@ -178,6 +238,7 @@ fun CustomisationScreen(navController: NavController) {
             modifier = Modifier
                 .fillMaxSize()
                 .background(LabColors.Page)
+                .statusBarShade(LabColors.Page, statusTop)
                 .verticalScroll(scroll),
         ) {
             val landscape = maxWidth > maxHeight && maxWidth >= 600.dp
@@ -222,7 +283,24 @@ fun CustomisationScreen(navController: NavController) {
                     Spacer(Modifier.height(18.dp))
                 }
 
-                if (shown.isEmpty()) {
+                // Face selector always sits at the top of Customisation so switching hides/reveals face-specific cards cleanly.
+                com.mochyy.mochymusic.ui.firma.settings.FirmaAppFaceSection(
+                    onOpenPalettePicker = {
+                        navController.navigate(com.mochyy.mochymusic.ui.firma.settings.FirmaPalettePickerRoute)
+                    },
+                    modifier = Modifier.padding(bottom = 12.dp),
+                )
+
+                androidx.compose.animation.AnimatedContent(
+                    targetState = isFirma to shown,
+                    transitionSpec = {
+                        androidx.compose.animation.fadeIn(tween(220)) togetherWith
+                            androidx.compose.animation.fadeOut(tween(160))
+                    },
+                    label = "customiseFaceSections",
+                ) { (_, sectionsForFace) ->
+                Column(Modifier.fillMaxWidth()) {
+                if (sectionsForFace.isEmpty()) {
                     Text(
                         text = stringResource(R.string.customise_nothing_matches, query),
                         fontFamily = InterFontFamily,
@@ -230,10 +308,10 @@ fun CustomisationScreen(navController: NavController) {
                         color = LabColors.Secondary,
                         modifier = Modifier.padding(horizontal = 4.dp, vertical = 12.dp),
                     )
-                } else if (landscape && shown.size > 1) {
+                } else if (landscape && sectionsForFace.size > 1) {
                     // two balanced columns in landscape so cards use the wide screen cleanly without crowding
-                    val left = shown.filterIndexed { index, _ -> index % 2 == 0 }
-                    val right = shown.filterIndexed { index, _ -> index % 2 == 1 }
+                    val left = sectionsForFace.filterIndexed { index, _ -> index % 2 == 0 }
+                    val right = sectionsForFace.filterIndexed { index, _ -> index % 2 == 1 }
                     Row(
                         horizontalArrangement = Arrangement.spacedBy(20.dp),
                         verticalAlignment = Alignment.Top,
@@ -242,27 +320,29 @@ fun CustomisationScreen(navController: NavController) {
                         Column(Modifier.weight(1f)) {
                             left.forEachIndexed { index, section ->
                                 if (index > 0) SectionRule()
-                                Box(Modifier.highlightTarget(section.keys)) {
-                                    CustomiseSectionContent(section, fontSectionState, bleedPager = false)
+                                Column(Modifier.highlightTarget(section.keys)) {
+                                    CustomiseSectionContent(section, fontSectionState, navController, bleedPager = false)
                                 }
                             }
                         }
                         Column(Modifier.weight(1f)) {
                             right.forEachIndexed { index, section ->
                                 if (index > 0) SectionRule()
-                                Box(Modifier.highlightTarget(section.keys)) {
-                                    CustomiseSectionContent(section, fontSectionState, bleedPager = false)
+                                Column(Modifier.highlightTarget(section.keys)) {
+                                    CustomiseSectionContent(section, fontSectionState, navController, bleedPager = false)
                                 }
                             }
                         }
                     }
                 } else {
-                    shown.forEachIndexed { index, section ->
+                    sectionsForFace.forEachIndexed { index, section ->
                         if (index > 0) SectionRule()
-                        Box(Modifier.highlightTarget(section.keys)) {
-                            CustomiseSectionContent(section, fontSectionState, bleedPager = !landscape)
+                        Column(Modifier.highlightTarget(section.keys)) {
+                            CustomiseSectionContent(section, fontSectionState, navController, bleedPager = !landscape)
                         }
                     }
+                }
+                }
                 }
             }
         }
@@ -270,10 +350,19 @@ fun CustomisationScreen(navController: NavController) {
 }
 
 @Composable
-private fun CustomiseSectionContent(section: CustomiseSection, fontSectionState: FontSectionState, bleedPager: Boolean = true) {
+private fun CustomiseSectionContent(
+    section: CustomiseSection,
+    fontSectionState: FontSectionState,
+    navController: NavController,
+    bleedPager: Boolean = true,
+) {
     val pagerBleed = if (bleedPager) Modifier.bleedHorizontally(CustomisePageMargin) else Modifier
     when (section) {
-        CustomiseSection.THEME -> ThemeSection()
+        CustomiseSection.THEME -> ThemeSection(
+            onOpenFirmaPalettes = {
+                navController.navigate(com.mochyy.mochymusic.ui.firma.settings.FirmaPalettePickerRoute)
+            },
+        )
         CustomiseSection.ICONS -> IconsSection()
         CustomiseSection.FONT -> FontSection(fontSectionState)
         CustomiseSection.ROUNDING -> {
@@ -321,13 +410,103 @@ private fun CustomiseSectionContent(section: CustomiseSection, fontSectionState:
                 )
             }
         }
+        CustomiseSection.TV -> TvSection(modifier = pagerBleed)
+        CustomiseSection.WIDGETS -> com.mochyy.mochymusic.widget.estilo.WidgetsSection()
         CustomiseSection.BLUR -> BlurSection()
         CustomiseSection.ELEMENT_BLUR -> ElementBlurSection()
         CustomiseSection.ANIMATION -> AnimationSection()
-        CustomiseSection.LYRICS -> LyricsStyleSection(modifier = pagerBleed)
+        CustomiseSection.LYRICS -> {
+            LyricsStyleSection(modifier = pagerBleed)
+            com.mochyy.mochymusic.ui.firma.settings.FirmaLyricsV2SharedSection()
+        }
+        CustomiseSection.FIRMA_COLOR -> com.mochyy.mochymusic.ui.firma.settings.FirmaColorSection(
+            onOpenPalettes = { navController.navigate(com.mochyy.mochymusic.ui.firma.settings.FirmaPalettePickerRoute) },
+        )
+        CustomiseSection.FIRMA_DARK -> com.mochyy.mochymusic.ui.firma.settings.FirmaDarkModeSection()
+        CustomiseSection.FIRMA_BLUR -> com.mochyy.mochymusic.ui.firma.settings.FirmaBlurSection()
+        CustomiseSection.FIRMA_WALLPAPER -> com.mochyy.mochymusic.ui.firma.settings.FirmaWallpaperSection()
+        CustomiseSection.FIRMA_INACTIVITY -> com.mochyy.mochymusic.ui.firma.settings.FirmaInactivitySection()
+        CustomiseSection.FIRMA_NAV -> com.mochyy.mochymusic.ui.firma.settings.FirmaNavBarSection()
+        CustomiseSection.FIRMA_MINI -> com.mochyy.mochymusic.ui.firma.settings.FirmaMiniPlayerSection()
+        CustomiseSection.FIRMA_PLAYER_BG -> com.mochyy.mochymusic.ui.firma.settings.FirmaPlayerBackgroundSection()
+        CustomiseSection.FIRMA_SLIDER -> com.mochyy.mochymusic.ui.firma.settings.FirmaSliderSection()
+        CustomiseSection.FIRMA_BUTTONS -> com.mochyy.mochymusic.ui.firma.settings.FirmaButtonsSection()
+        CustomiseSection.FIRMA_ARTWORK -> com.mochyy.mochymusic.ui.firma.settings.FirmaArtworkSection()
+        CustomiseSection.FIRMA_CANVAS -> com.mochyy.mochymusic.ui.firma.settings.FirmaCanvasSection()
+        CustomiseSection.FIRMA_PLAYER_EXTRAS -> com.mochyy.mochymusic.ui.firma.settings.FirmaPlayerExtrasSection()
+        CustomiseSection.FIRMA_VISUALIZER -> com.mochyy.mochymusic.ui.firma.settings.FirmaVisualizerSection()
+        CustomiseSection.FIRMA_HOME_LIB -> com.mochyy.mochymusic.ui.firma.settings.FirmaHomeAndLibrarySection()
+        CustomiseSection.FIRMA_AUTO_PL -> com.mochyy.mochymusic.ui.firma.settings.FirmaAutoPlaylistsSection()
+        CustomiseSection.FIRMA_ARTIST -> com.mochyy.mochymusic.ui.firma.settings.FirmaArtistProfileSection()
         CustomiseSection.TOP_BAR -> TopBarSection()
         CustomiseSection.BOTTOM_BAR -> BottomBarSection()
         CustomiseSection.GESTURE -> GestureSection()
+    }
+}
+
+// the screens Dezzy draws on a Chromecast or Roku
+@Composable
+private fun TvSection(modifier: Modifier = Modifier) {
+    val (styleName, setStyleName) = rememberPreference(CastTvStyleKey, TvStyle.COVER.name)
+    val style = TvStyle.of(styleName)
+    val carouselSelected = if (style == TvStyle.LYRICS) TvStyle.COVER else style
+    val names =
+        TvStyle.choices.associateWith {
+            stringResource(
+                when (it) {
+                    TvStyle.LYRICS -> R.string.tvc_style_lyrics
+                    TvStyle.COVER -> R.string.tvc_style_cover
+                    TvStyle.POLAROID -> R.string.tvc_style_polaroid
+                    TvStyle.VIDEO -> R.string.tvc_style_video
+                    TvStyle.RING -> R.string.tv_style_ring
+                    TvStyle.PULSE -> R.string.tv_style_pulse
+                },
+            )
+        }
+    Column(modifier = modifier) {
+        StylePagerSection(
+            category = stringResource(R.string.customise_tv_styles),
+            styles = TvStyle.choices,
+            selected = carouselSelected,
+            nameOf = { names.getValue(it) },
+            onSelect = { picked ->
+                if (picked == TvStyle.COVER && style == TvStyle.LYRICS) {
+                    setStyleName(TvStyle.LYRICS.name)
+                } else {
+                    setStyleName(picked.name)
+                }
+            },
+        ) { cardStyle ->
+            TvStylePreview(
+                style = if (cardStyle == TvStyle.COVER && style == TvStyle.LYRICS) TvStyle.LYRICS else cardStyle,
+            )
+        }
+        if (carouselSelected == TvStyle.COVER) {
+            Spacer(modifier = Modifier.height(10.dp))
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 20.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
+            ) {
+                listOf(
+                    TvStyle.COVER to R.string.tv_style_cover_only,
+                    TvStyle.LYRICS to R.string.tv_style_cover_with_lyrics,
+                ).forEach { (option, labelRes) ->
+                    val isSelected = style == option
+                    androidx.compose.material3.FilterChip(
+                        selected = isSelected,
+                        onClick = { setStyleName(option.name) },
+                        label = {
+                            Text(
+                                text = stringResource(labelRes),
+                                maxLines = 1,
+                            )
+                        },
+                    )
+                }
+            }
+        }
     }
 }
 
@@ -500,7 +679,8 @@ private fun ActionDropdown(action: SongSwipeAction, onClick: () -> Unit) {
                 textAlign = TextAlign.Center,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
-                modifier = Modifier.fillMaxWidth(),
+                autoSize = androidx.compose.foundation.text.TextAutoSize.StepBased(minFontSize = 11.sp, maxFontSize = 15.sp),
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp),
             )
         }
         Icon(

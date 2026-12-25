@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="exp_header_subtitle">%1$s · 今日 %2$d 项</string>
+    <string name="exp_countries_count">%1$d 个国家/地区</string>
+    <string name="exp_more_no1">+%1$d 首冠军</string>
+    <string name="exp_continue_audiobook">继续 · 有声书</string>
+    <string name="exp_min_left">剩余 %1$d 分钟</string>
+    <string name="exp_soon_badge">即将上线</string>
+    <string name="exp_sub_map">世界各地正在听什么</string>
+    <string name="exp_sub_time_machine">穿越你的音乐岁月</string>
+    <string name="exp_title_dna">歌曲 DNA</string>
+    <string name="exp_sub_dna">探寻它的来源</string>
+    <string name="exp_sub_dna_empty">先听一首歌吧</string>
+    <string name="exp_title_audiobooks">有声书</string>
+    <string name="exp_sub_audiobooks">LibriVox 免费资源</string>
+    <string name="exp_sub_podcasts">你的节目</string>
+    <string name="exp_sub_your_week_empty">本周暂无播放</string>
+    <string name="exp_title_roulette">随机转盘</string>
+    <string name="exp_sub_roulette">交给运气决定</string>
+    <string name="exp_sub_dj">放歌给你听并聊聊</string>
+    <string name="map_your_music_plays_in">你的音乐正在这些地方播放</string>
+    <string name="map_countries_plural">个国家/地区</string>
+    <string name="map_country_singular">个国家/地区</string>
+    <string name="map_mode_no1">#1</string>
+    <string name="map_chip_world">全球</string>
+    <string name="map_top50_hours_ago">Top 50 · %1$d 小时前</string>
+    <string name="map_top50_today">Top 50 · 今日</string>
+    <string name="map_source_apple_kworb">Apple Music 榜单 · Spotify 播放量来自 kworb</string>
+    <string name="map_source_apple">Apple Music 榜单</string>
+    <string name="map_source_yt">YouTube Music 热门歌曲</string>
+    <string name="map_source_kworb">Spotify 播放量来自 kworb</string>
+    <string name="map_streams_today_delta">今日播放 %1$s 次 · %2$s</string>
+    <string name="map_streams_today">今日播放 %1$s 次</string>
+    <string name="map_search_hint">搜索国家/地区或歌曲</string>
+    <string name="map_loading">正在加载全球榜单…</string>
+    <string name="where_plays_menu">在哪里热播</string>
+    <string name="where_plays_label">在哪里热播</string>
+    <string name="where_plays_countries_in_top">个国家/地区上榜</string>
+    <string name="where_plays_consecutive_days">连续天数</string>
+    <string name="where_plays_streams_today">今日播放</string>
+    <string name="where_plays_on_map">在地图上查看</string>
+    <string name="where_plays_greener_better">颜色越绿，排名越高</string>
+    <string name="where_plays_rank_today">今日第 #%1$d 名</string>
+    <string name="where_plays_empty">今天它没有进入 Dezzy 检查的 %1$d 个国家/地区榜单</string>
+    <string name="where_plays_disclaimer">Apple Music 排名与 Spotify 播放量（kworb），每日更新一次。</string>
+    <string name="roulette_spin_again">再转一次</string>
+    <string name="roulette_empty">先听几首歌再来转动转盘吧</string>
+    <string name="roulette_empty_liked">你还没有喜欢的歌曲，先给一首歌点爱心吧</string>
+    <string name="roulette_liked">已喜欢</string>
+    <string name="roulette_skip">跳过动画</string>
+    <string name="roulette_needle_title">放下唱针</string>
+    <string name="roulette_needle_body">将唱臂拖到唱片上，看看会选中哪一首。</string>
+    <string name="roulette_groove">你踏进了它的律动</string>
+    <string name="roulette_never_title">全新发现</string>
+    <string name="roulette_never_body">你还没听过这首歌，这将是第一次。</string>
+    <string name="roulette_times_body">最近 30 天内，每一张叠起的唱片代表播放过一次。上次是在 %1$s。</string>
+    <string name="roulette_before_title">上次抽到</string>
+    <string name="roulette_before_body">%1$s - %2$s，滑动盒子查看其他唱片。</string>
+    <plurals name="roulette_count_recent">
+        <item quantity="other">%d 首最近听过</item>
+    </plurals>
+    <plurals name="roulette_count_liked">
+        <item quantity="other">%d 首你喜欢的歌</item>
+    </plurals>
+    <plurals name="roulette_count_all">
+        <item quantity="other">%d 首你的歌</item>
+    </plurals>
+    <plurals name="roulette_times">
+        <item quantity="other">%d 次</item>
+    </plurals>
+</resources>

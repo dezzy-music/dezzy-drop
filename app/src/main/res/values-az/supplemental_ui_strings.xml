@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="supplemental_update_install_target">Quraşdırılacaq -</string>
+    <string name="supplemental_update_downloading">Endirilir… %1$d%%</string>
+    <string name="supplemental_update_no_apk">Bu buraxılışda APK yoxdur</string>
+    <string name="supplemental_install_here">Burada quraşdır</string>
+    <string name="supplemental_update_open_web">Veb səhifəni aç</string>
+    <string name="supplemental_install_permission">Dezzy üçün \"Naməlum tətbiqləri quraşdır\" icazəsini verin, sonra burada yenidən Quraşdır düyməsinə toxunun.</string>
+    <string name="supplemental_count_songs">%1$s mahnı</string>
+    <string name="supplemental_count_albums">%1$s albom</string>
+    <string name="supplemental_count_playlists">%1$s pleylist</string>
+    <string name="supplemental_count_artists">%1$s ifaçı</string>
+    <string name="supplemental_adding">Əlavə edilir…</string>
+    <string name="supplemental_kind_songs">mahnı</string>
+    <string name="supplemental_artist_category">%1$s %2$s</string>
+    <string name="supplemental_support_title">Mochy-nin inkişafına dəstək olun!</string>
+    <string name="supplemental_support_body">sınadığınız üçün təşəkkürlər! yeri gəlmişkən, Mochy Music həmişə pulsuz, həmişə sizin olacaq! &lt;3\n\nNə qədər kiçik olsa da, tərtibatçıya dəstək olsanız, bizə çox kömək edər!! &lt;3\nMochy-nin reposuna ulduz vermək belə kifayətdir. və bir daha təşəkkürlər!</string>
+    <string name="supplemental_support_donate">Bizə ianə edin!</string>
+    <string name="supplemental_support_star">Repoya ulduz ver!</string>
+    <string name="supplemental_support_dismiss">bu dilənçiləri burdan aparın, yox!</string>
+    <string name="supplemental_coming_soon">Tezliklə</string>
+    <string name="supplemental_coming_soon_detail">%1$s hələ hazırlanır.</string>
+    <string name="supplemental_search_all_songs">Bütün mahnılarda axtar</string>
+    <string name="supplemental_playlist_recommended">Bu pleylist üçün tövsiyələr</string>
+    <string name="supplemental_online_search_failed">Onlayn axtarmaq olmadı. Bağlantını yoxlayıb yenidən cəhd edin.</string>
+    <string name="supplemental_search_nothing">“%1$s” üzrə heç nə tapılmadı.</string>
+    <string name="supplemental_playlist_suggestions_empty">Əvvəlcə bir neçə mahnı əlavə edin, uyğun gələnləri təklif edək.</string>
+    <string name="supplemental_playlist_suggestions_failed">Hazırda təklif yoxdur. Bağlantını yoxlayın və ya yuxarıda mahnı axtarın.</string>
+    <string name="supplemental_library_search_empty">Kitabxananız boşdur. İstənilən mahnını tapmaq üçün yuxarıda axtarın.</string>
+    <string name="supplemental_add_songs_failed">Bu mahnıları əlavə etmək olmadı. Yenidən cəhd edin.</string>
+    <string name="supplemental_update_personal">Yeniləmə var, %1$s!</string>
+    <string name="supplemental_update_changes">%1$s versiyasında nə dəyişib</string>
+    <string name="supplemental_update_snooze">yox, sağ olun, 24 saatdan sonra xatırladın</string>
+    <string name="supplemental_featured_playlist">Seçilmiş pleylist</string>
+    <string name="supplemental_featured_songs">Seçilmiş mahnılar</string>
+    <string name="supplemental_artist_new_releases">Onlardan yeniliklər</string>
+    <string name="supplemental_nothing_here">Burada göstərməyə hələ heç nə yoxdur</string>
+    <string name="supplemental_start_of_line">SİYAHININ BAŞI</string>
+    <string name="supplemental_artist_top_songs">%1$s: top mahnılar</string>
+    <string name="supplemental_kind_albums">albom</string>
+    <string name="supplemental_kind_videos">video</string>
+    <string name="supplemental_kind_playlists">pleylist</string>
+    <string name="supplemental_kind_artists">ifaçı</string>
+    <string name="supplemental_count_videos">%1$s videoları</string>
+    <string name="supplemental_items_retry">Bu səhifəni yükləmək olmadı. Yenidən cəhd üçün toxunun</string>
+    <plurals name="supplemental_add_song_count">
+        <item quantity="one">%1$d mahnı əlavə et</item>
+        <item quantity="other">%1$d mahnı əlavə et</item>
+    </plurals>
+    <plurals name="supplemental_song_count">
+        <item quantity="one">%1$d mahnı</item>
+        <item quantity="other">%1$d mahnı</item>
+    </plurals>
+</resources>

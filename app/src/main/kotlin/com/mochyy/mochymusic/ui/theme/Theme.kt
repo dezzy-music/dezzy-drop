@@ -15,6 +15,7 @@ import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.Immutable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -191,13 +192,21 @@ fun MochyTheme(
     cardBorder: Boolean = true,
     content: @Composable () -> Unit,
 ) {
-    val palette = remember(darkTheme, pureBlack, warmPaper, cardBorder) {
-        AppPalette.create(
+    // over the user's wallpaper the small grey texts get lost, so there they come closer to the main text
+    val wallpaper by CustomBackgroundStore.config.collectAsState()
+    val overWallpaper = wallpaper.enabled && !wallpaper.localFilePath.isNullOrBlank()
+    val palette = remember(darkTheme, pureBlack, warmPaper, cardBorder, overWallpaper) {
+        val base = AppPalette.create(
             darkTheme = darkTheme,
             pureBlack = pureBlack,
             warmPaper = warmPaper,
             cardBorder = cardBorder,
         )
+        when {
+            !overWallpaper -> base
+            darkTheme -> base.copy(secondary = Color(0xFFC8C8CE), faint = Color(0xFFA0A0A8))
+            else -> base.copy(secondary = Color(0xFF42454F), faint = Color(0xFF666A76))
+        }
     }
     AppThemeState.palette = palette
 

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dispositivos_btn_desc">Устройства</string>
+    <string name="dispositivos_btn_searching">Ищем устройства</string>
+    <string name="dispositivos_btn_connected">Играет на %1$s</string>
+    <string name="dispositivos_btn_lost">Соединение потеряно. Нажмите, чтобы повторить</string>
+    <string name="dispositivos_retry">Нажмите, чтобы повторить</string>
+    <string name="dispositivos_here">Играет здесь</string>
+    <string name="dispositivos_switching">Переходим на %1$s</string>
+    <string name="dispositivos_switch_note">Песня продолжится с той же секунды.</string>
+    <string name="dispositivos_failed">Не удалось подключиться к %1$s. Вернулись на %2$s.</string>
+    <string name="dispositivos_play_on">Играть на %1$s</string>
+    <string name="dispositivos_notice_title">Играет на %1$s</string>
+    <string name="dispositivos_notice_text">Телефон служит пультом</string>
+    <string name="dispositivos_notice_change">Сменить</string>
+</resources>

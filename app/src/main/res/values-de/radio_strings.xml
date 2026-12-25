@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="radio_title">Radio</string>
+    <string name="radio_experience_detail">Live-Sender aus aller Welt</string>
+    <string name="radio_search">Radio suchen</string>
+    <string name="radio_search_hint">Name, Stadt oder Genre</string>
+    <string name="radio_favorites">Deine Favoriten</string>
+    <string name="radio_favorites_empty">Tippe bei einem Sender auf das Herz, um ihn hier zu speichern.</string>
+    <string name="radio_popular">Beliebt in %1$s</string>
+    <string name="radio_see_all">Alle ansehen ›</string>
+    <string name="radio_recent">Letzte Sender</string>
+    <string name="radio_country">Land wählen</string>
+    <string name="radio_country_label">%1$s %2$s</string>
+    <string name="radio_stations">Sender</string>
+    <string name="radio_stations_for">Sender für %1$s</string>
+    <string name="radio_catalog_credit">Über 50.000 Sender von radio-browser.info</string>
+    <string name="radio_vote_counts">%1$s ♥ · %2$s Aufrufe</string>
+    <string name="radio_bitrate">%1$d kbps</string>
+    <string name="radio_offline">Keine Internetverbindung.</string>
+    <string name="radio_catalog_error">Das Radioverzeichnis konnte nicht geladen werden.</string>
+    <string name="radio_station_down">Dieser Sender ist nicht erreichbar. Probiere einen anderen.</string>
+    <string name="radio_empty">Keine Sender gefunden.</string>
+    <string name="radio_pause">Pause</string>
+    <string name="radio_favorite">Favorit</string>
+    <string name="radio_search_song">Den Song in Dezzy suchen</string>
+    <string name="radio_track_history">Was gelaufen ist</string>
+    <string name="radio_history_empty">Songs erscheinen hier, sobald der Sender ihre Titel übermittelt.</string>
+    <string name="radio_save_song">+ Speichern</string>
+    <string name="radio_song_saved">Bei „Gefällt mir“ gespeichert</string>
+    <string name="radio_song_missing">Kein passender Song in Dezzy.</string>
+    <string name="radio_song_error">Song konnte nicht gespeichert werden. Versuche es erneut.</string>
+    <string name="radio_loading">Sender werden geladen</string>
+    <string name="radio_genre_pop">Pop</string>
+    <string name="radio_genre_rock">Rock</string>
+    <string name="radio_genre_lofi">Lo-Fi</string>
+    <string name="radio_genre_jazz">Jazz</string>
+</resources>

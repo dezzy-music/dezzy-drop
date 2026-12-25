@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="songdna_close">बंद करें</string>
+    <string name="songdna_retry">पुन: प्रयास करें</string>
+    <string name="songdna_dur_h">%1$d घंटे</string>
+    <string name="songdna_other_artist">कोई और कलाकार</string>
+    <string name="songdna_title">गाने का DNA</string>
+    <string name="songdna_card_badge">गाने का DNA</string>
+    <string name="songdna_other_apps">दूसरे ऐप</string>
+    <string name="songdna_unit_h">घं</string>
+    <string name="songdna_menu_subtitle">इसके साथ आपकी कहानी और यह कैसा दिखता है</string>
+    <string name="songdna_unavailable">यह गाना उपलब्ध नहीं है</string>
+    <string name="songdna_local_note">यह गाना आपके फ़ोन से है, इसलिए हम इसके बारे में बस वही दिखा सकते हैं जो हमें पता है।</string>
+    <string name="songdna_story_title">इसके साथ आपकी कहानी</string>
+    <string name="songdna_stat_times">बार</string>
+    <string name="songdna_stat_listened">सुना गया</string>
+    <string name="songdna_stat_month">आपका सबसे अच्छा महीना</string>
+    <string name="songdna_see_story">इसके साथ अपनी कहानी देखें</string>
+    <string name="songdna_never_title">आपने इसे अभी तक नहीं सुना</string>
+    <string name="songdna_never_body">एक-दो बार चलाने के बाद यहाँ दिखेगा कि कितनी बार और कब।</string>
+    <string name="songdna_similar">जैसा दिखता है</string>
+    <string name="songdna_mix_title">जैसा दिखता है</string>
+    <string name="songdna_your_artist">आपका कलाकार</string>
+    <string name="songdna_related_artist">मिलता-जुलता कलाकार</string>
+    <string name="songdna_reason_related">मिलता-जुलता कलाकार</string>
+    <string name="songdna_change_cd">मिलता-जुलता कलाकार बदलें</string>
+    <string name="songdna_change_title">मिलता-जुलता कलाकार बदलें</string>
+    <string name="songdna_change_note">सिर्फ़ वही जो YouTube Music %1$s के लिए लौटाता है।</string>
+    <string name="songdna_affinity_1">YouTube Music पर सबसे मिलते-जुलते</string>
+    <string name="songdna_affinity_2">दूसरा सबसे मिलता-जुलता</string>
+    <string name="songdna_affinity_3">तीसरा सबसे मिलता-जुलता</string>
+    <string name="songdna_affinity_n">YouTube Music पर मिलते-जुलते</string>
+    <string name="songdna_mix_numbers">%1$d मिलते-जुलते कलाकार · मिक्स में %2$d गाने</string>
+    <string name="songdna_saved">\"%1$s\" के नाम से सेव</string>
+    <string name="songdna_reason_artist">वही कलाकार</string>
+    <string name="songdna_reason_genre">वही शैली</string>
+    <string name="songdna_helix_cd">दोनों कलाकारों को जोड़ता डबल हेलिक्स</string>
+    <string name="songdna_searching">देखा जा रहा है कि यह किसके जैसा है…</string>
+    <string name="songdna_no_internet">कोई इंटरनेट नहीं</string>
+    <string name="songdna_offline_body">गाने के साथ आपकी कहानी यहीं है। मिक्स के लिए इंटरनेट चाहिए।</string>
+    <string name="songdna_no_mix">अभी तक मिलते-जुलते गाने नहीं मिले।</string>
+    <string name="songdna_local_label">आपके फ़ोन का गाना</string>
+    <string name="songdna_local_file">आपके फ़ोन की फ़ाइल</string>
+    <string name="songdna_local_body">इस गाने का मिक्स नहीं है क्योंकि YouTube Music इसे नहीं जानता। इसके साथ आपकी कहानी फिर भी सेव है।</string>
+    <string name="songdna_story_seen">आप यह पहले ही सुन चुके हैं</string>
+    <string name="songdna_story_rank_first">यह %1$s का वह गाना है जो आपने सबसे ज़्यादा चलाया है।</string>
+    <string name="songdna_story_rank">%2$s के गानों में यह आपका %1$d नंबर का सबसे ज़्यादा चलाया गया गाना है।</string>
+    <string name="songdna_story_only_this">सिर्फ़ इस गाने पर</string>
+    <string name="songdna_first_label">पहली बार</string>
+    <string name="songdna_last_time">आखिरी बार</string>
+    <string name="songdna_story_tap">जारी रखने के लिए टैप करें</string>
+    <string name="songdna_story_strong">इसके साथ आपका सबसे अच्छा महीना</string>
+    <string name="songdna_story_window">पिछले 12 महीने। आप इसे %1$s %2$d से सुन रहे हैं।</string>
+    <string name="songdna_story_share_title">इसे साझा करें</string>
+    <string name="songdna_open_mix">मिक्स खोलें</string>
+    <string name="songdna_see_in_tm">टाइम मशीन में %1$s देखें</string>
+    <string name="songdna_unit_hm">घं %1$d मि</string>
+    <string name="songdna_card_similar">%1$s जैसा दिखता है</string>
+    <string name="songdna_card_cd">Song DNA कार्ड: %1$s</string>
+    <string name="songdna_show_name">मेरा नाम दिखाएँ</string>
+    <string name="songdna_show_name_desc">आपका नाम कार्ड पर दिखता है</string>
+    <string name="songdna_to_friend">एक दोस्त को</string>
+    <string name="songdna_to_wall">मेरी वॉल पर</string>
+    <string name="songdna_save_image">इमेज सेव करें</string>
+    <string name="songdna_pick_friend">एक दोस्त चुनें</string>
+    <string name="songdna_no_friends">अभी आपका कोई दोस्त नहीं है</string>
+    <string name="songdna_share_failed">साझा नहीं हो सका</string>
+    <string name="songdna_posted">पोस्ट हो गया</string>
+    <string name="songdna_image_saved">इमेज सेव हो गई</string>
+    <string name="songdna_share_text">%1$s, Dezzy पर Song DNA</string>
+    <string name="songdna_family_body">%1$s द्वारा, मिलते-जुलते कलाकारों और उसी शैली से।</string>
+    <string name="songdna_first_body">आपने इसे पहली बार %1$s पर सुना था।</string>
+    <string name="songdna_hear_family">परिवार चलाएँ</string>
+    <string name="songdna_hear_mix">मिक्स चलाएँ</string>
+    <string name="songdna_listened_with_you">आपके साथ</string>
+    <string name="songdna_moment_dawn">यह देर रात का गाना है</string>
+    <string name="songdna_moment_morning">यह सुबह का है</string>
+    <string name="songdna_moment_afternoon">यह दोपहर का है</string>
+    <string name="songdna_moment_night">यह रात का है</string>
+    <string name="songdna_moment_body">%1$s, %2$s पर इसका पसंदीदा समय है।</string>
+    <string name="songdna_month_yours">%1$s पूरी तरह इसी में था</string>
+    <string name="songdna_number">आपका नंबर %1$d</string>
+    <string name="songdna_number_two_body">%1$s के सारे गानों में, सिर्फ़ %2$s इससे आगे है।</string>
+    <string name="songdna_number_body">%1$s के गानों में। पहले स्थान पर %2$s है।</string>
+    <string name="songdna_partner_body">%1$s जैसा सुनाई देता है।</string>
+    <string name="songdna_save_photo">फ़ोटो सेव करें</string>
+    <string name="songdna_week_of">%1$s का हफ़्ता</string>
+    <string name="songdna_week_one_day">सब एक ही दिन: %1$s।</string>
+    <string name="songdna_offline_title">कोई कनेक्शन नहीं</string>
+    <plurals name="songdna_plays">
+        <item quantity="one">%d बार</item>
+        <item quantity="other">%d बार</item>
+    </plurals>
+    <plurals name="songdna_story_times_dot">
+        <item quantity="one">बार।</item>
+        <item quantity="other">बार।</item>
+    </plurals>
+    <plurals name="songdna_story_in_one_month">
+        <item quantity="one">एक महीने में %d बार।</item>
+        <item quantity="other">एक महीने में %d बार।</item>
+    </plurals>
+    <plurals name="songdna_family_count">
+        <item quantity="one">%d संबंधित</item>
+        <item quantity="other">%d संबंधित</item>
+    </plurals>
+    <plurals name="songdna_month_body">
+        <item quantity="one">उस महीने %d बार। डंडा जितना मोटा, उस हफ़्ते उतना ज़्यादा चला।</item>
+        <item quantity="other">उस महीने %d बार। डंडा जितना मोटा, उस हफ़्ते उतना ज़्यादा चला।</item>
+    </plurals>
+    <plurals name="songdna_partner_yours">
+        <item quantity="one">उनका आपके पास पहले से %d गाना है।</item>
+        <item quantity="other">उनके आपके पास पहले से %d गाने हैं।</item>
+    </plurals>
+    <plurals name="songdna_times_word">
+        <item quantity="one">बार</item>
+        <item quantity="other">बार</item>
+    </plurals>
+    <plurals name="songdna_week_best">
+        <item quantity="one">इनमें से %1$d, %2$s पर।</item>
+        <item quantity="other">इनमें से %1$d, %2$s पर।</item>
+    </plurals>
+    <plurals name="songdna_with_you">
+        <item quantity="one">आपके साथ %d बार</item>
+        <item quantity="other">आपके साथ %d बार</item>
+    </plurals>
+</resources>

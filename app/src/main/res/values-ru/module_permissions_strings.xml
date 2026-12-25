@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="module_streaming_only">Только стриминг</string>
+    <string name="module_lossless_required">Нужны проводные, USB или LDAC Bluetooth наушники</string>
+    <string name="module_lossless_codec">Текущий кодек Bluetooth (%1$s)</string>
+    <string name="module_lossless_codec_unknown">Неизвестный кодек Bluetooth</string>
+    <string name="module_nearby_permission">Разреши доступ к устройствам поблизости</string>
+    <string name="module_only_bitchord">Этот модуль работает только в BitChord</string>
+    <string name="module_download_source_changed">Загрузку нужно начать заново, потому что её источник изменился.</string>
+</resources>

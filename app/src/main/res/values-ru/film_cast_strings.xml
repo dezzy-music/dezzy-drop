@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fcast_drm">Этот фильм защищён и не может быть отправлен на ТВ. Он продолжит играть на телефоне.</string>
+    <string name="fcast_torrent">Эта ссылка ведёт на торрент, а Dezzy не умеет отправлять их на ТВ. Она продолжит играть на телефоне.</string>
+    <string name="fcast_torrent_preparing">Подготовка торрента…</string>
+    <string name="fcast_torrent_status">Подготовка торрента · %1$s · пиры: %2$d</string>
+    <string name="fcast_torrent_no_seeds">Сейчас никто не раздаёт этот торрент. Попробуй другой источник или смотри на телефоне.</string>
+    <string name="fcast_torrent_failed">Dezzy не смог загрузить этот торрент для ТВ. Попробуй другой источник или смотри на телефоне.</string>
+    <string name="fcast_no_link">Нет ссылки на видео для отправки на ТВ. Оно продолжит играть на телефоне.</string>
+    <string name="fcast_no_address">Dezzy не может найти ТВ в этой сети Wi-Fi. Видео продолжит играть на телефоне.</string>
+    <string name="fcast_trying_other">Этот источник не сработал на ТВ. Пробуем другой.</string>
+    <string name="fcast_fail_video_format">Dezzy не смог подготовить изображение для ТВ. Попробуй другой источник или смотри на телефоне.</string>
+    <string name="fcast_fail_video_big">Dezzy не смог подготовить это изображение для ТВ. Попробуй версию поменьше или смотри на телефоне.</string>
+    <string name="fcast_fail_audio">Dezzy не смог подготовить звук для ТВ. Попробуй другой источник или смотри на телефоне.</string>
+    <string name="fcast_fail_source">ТВ не смог открыть этот фильм, и другие источники тоже не сработали. Возвращаем на телефон.</string>
+    <string name="fcast_video_local_format">Dezzy не смог подготовить это видео для ТВ. Попробуй открыть его на телефоне или скачать заново.</string>
+    <string name="fcast_video_none">Dezzy не удалось получить версию видео для ТВ. Оно остаётся на телефоне.</string>
+    <string name="fcast_video_ended">Видео завершилось на ТВ.</string>
+    <string name="fcast_video_preparing">Подготовка видео для ТВ…</string>
+    <string name="fcast_video_lower_quality">Dezzy снизил качество, чтобы видео продолжало играть на ТВ.</string>
+    <string name="fcast_video_slow">Телефон медленно готовит видео. Dezzy накопит ещё несколько секунд перед запуском.</string>
+    <string name="fcast_video_missing_start">У скачанного файла отсутствует начало. Скачай видео заново через Dezzy.</string>
+    <string name="fcast_video_prepare_failed">Dezzy не смог подготовить это видео для ТВ. Попробуй открыть его на телефоне или скачать заново.</string>
+    <string name="fcast_video_picture_failed">Dezzy не смог подготовить изображение для ТВ. Попробуй другой источник или смотри на телефоне.</string>
+    <string name="fcast_video_size_failed">Dezzy не смог подготовить изображение для ТВ. Попробуй версию поменьше или смотри на телефоне.</string>
+    <string name="fcast_video_sound_failed">Dezzy не смог подготовить звук для ТВ. Попробуй другой источник или смотри на телефоне.</string>
+</resources>

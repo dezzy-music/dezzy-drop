@@ -7,6 +7,7 @@ import androidx.core.content.edit
 import com.mochyy.mochymusic.modules.security.ModuleNetworkAccess
 import com.mochyy.mochymusic.modules.security.ModuleUrlGuard
 import com.mochyy.mochymusic.modules.web.WebModuleManifest
+import com.mochyy.mochymusic.modules.web.WebModule
 import okhttp3.OkHttpClient
 import org.json.JSONObject
 import java.security.MessageDigest
@@ -64,6 +65,7 @@ internal class ModuleUpdates(
     fun installed(id: String, source: ModuleSource?) {
         prefs.edit {
             if (source == null) remove(SourceKey + id) else putString(SourceKey + id, toJson(source).toString())
+            remove(PermissionsKey + id)
             remove(UpdateKey + id)
             putLong(CheckedKey + id, System.currentTimeMillis())
         }
@@ -74,19 +76,27 @@ internal class ModuleUpdates(
             remove(SourceKey + id)
             remove(UpdateKey + id)
             remove(CheckedKey + id)
+            remove(PermissionsKey + id)
         }
     }
 
     /** asks the module's source whether it changed; [force] skips the wait between checks. blocking, so off the main thread */
-    fun check(id: String, installedVersion: String, force: Boolean, preferDebug: Boolean) {
+    fun savedPermissions(id: String): ModulePermissions? = when (val flags = prefs.getInt(PermissionsKey + id, -1)) {
+        -1 -> null
+        else -> ModulePermissions(flags and 1 != 0, flags and 2 != 0)
+    }
+
+    fun check(id: String, installedVersion: String, force: Boolean, preferDebug: Boolean, web: WebModule?) {
+        if (web?.canRequest() == false) return
         val source = source(id) ?: return
+        if (web != null && !web.canRequest((source as? ModuleSource.Link)?.let { it.file ?: it.base } ?: web.base)) return
         val now = System.currentTimeMillis()
         if (!force && now - (checkedAt(id) ?: 0L) < CheckEveryMs) return
         // written first, so a source that's down or a rate limit isn't asked again on every visit
         prefs.edit { putLong(CheckedKey + id, now) }
         val found = when (source) {
             is ModuleSource.GitHub -> newerRelease(source, preferDebug) ?: return
-            is ModuleSource.Link -> newerManifest(id, source, installedVersion) ?: return
+            is ModuleSource.Link -> newerManifest(id, source, installedVersion, web) ?: return
         }
         prefs.edit {
             val update = found.getOrNull()
@@ -102,13 +112,25 @@ internal class ModuleUpdates(
         return Result.success(if (changed) ModuleUpdate(release.tag) else null)
     }
 
-    private fun newerManifest(id: String, source: ModuleSource.Link, installedVersion: String): Result<ModuleUpdate?>? {
+    private fun newerManifest(id: String, source: ModuleSource.Link, installedVersion: String, web: WebModule?): Result<ModuleUpdate?>? {
         // a module living on the home network, tailscale or this phone is checked through the client allowed to reach it
         val reach = ModuleNetworkAccess.reachOf(id)
         val through = clientFor(reach)
-        val text = runCatching { ModuleUrlGuard.fetchCappedText(through, source.file ?: "${source.base}/manifest.json", 256 * 1024, reach) }.getOrNull() ?: return null
-        if (fingerprint(text) == source.fingerprint) return Result.success(null)
+        val text = runCatching {
+            ModuleUrlGuard.fetchCappedText(
+                through, source.file ?: "${source.base}/manifest.json", 256 * 1024, reach,
+                allow = { web?.canRequest(it) != false }, onResponse = { url, response -> web?.requests?.observe(url, response) },
+            )
+        }.getOrNull() ?: return null
         val manifest = WebModuleManifest.parse(text) ?: return null
+        if (web != null) {
+            if (WebModuleManifest.idFor(web.base, manifest) != id || this.source(id) != source) return null
+            val permissions = ModulePermissions.from(manifest)
+            val flags = (if (permissions.allowDownloads) 1 else 0) + (if (permissions.checkValidLossless) 2 else 0)
+            prefs.edit { putInt(PermissionsKey + id, flags) }
+            web.access.current = permissions
+        }
+        if (fingerprint(text) == source.fingerprint) return Result.success(null)
         return Result.success(ModuleUpdate(manifest.version.takeIf { it.isNotBlank() && it != installedVersion }))
     }
 
@@ -122,6 +144,7 @@ internal class ModuleUpdates(
         private const val SourceKey = "source_"
         private const val UpdateKey = "update_"
         private const val CheckedKey = "update_checked_"
+        private const val PermissionsKey = "web_permissions_"
         // github lets an app without a key ask 60 times an hour, so each module is looked at a few times a day at most
         private const val CheckEveryMs = 6L * 60 * 60 * 1000
 

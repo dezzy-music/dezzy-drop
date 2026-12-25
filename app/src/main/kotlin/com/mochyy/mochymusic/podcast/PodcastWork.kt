@@ -12,6 +12,7 @@ import androidx.work.WorkManager
 import androidx.work.WorkerParameters
 import androidx.work.workDataOf
 import com.mochyy.mochymusic.R
+import com.mochyy.mochymusic.modules.web.sectionRegistry
 import com.mochyy.mochymusic.playback.SpokenDownloadResult
 import com.mochyy.mochymusic.playback.downloadSpokenAudio
 import com.mochyy.mochymusic.playback.spokenAudioOnWifi
@@ -106,6 +107,11 @@ class PodcastDownloadWorker(context: Context, parameters: WorkerParameters) : Co
         val state = PodcastLibrary.load(applicationContext)
         val episode = state.episodes[id] ?: return@withContext Result.failure()
         if (id in state.downloads) return@withContext Result.success()
+        val modules = sectionRegistry(applicationContext)
+        val feed = state.index.shows[episode.showId]?.feed
+        fun permitsSaving() = modules.permitsPodcastAddress(episode.audio, saving = true) &&
+            (feed == null || modules.permitsPodcastAddress(feed, saving = true))
+        if (!permitsSaving()) return@withContext Result.failure()
         if (automatic) {
             val show = state.index.shows[episode.showId]
             val newest = state.byShow[episode.showId].orEmpty().take(state.index.settings.autoLimit)
@@ -126,12 +132,13 @@ class PodcastDownloadWorker(context: Context, parameters: WorkerParameters) : Co
             return@withContext Result.failure()
         }
         try {
-            when (downloadSpokenAudio(episode.audio, temporary) { canDownload(automatic) }) {
-                SpokenDownloadResult.Retry -> return@withContext Result.retry()
+            when (downloadSpokenAudio(episode.audio, temporary) { canDownload(automatic) && permitsSaving() }) {
+                SpokenDownloadResult.Retry -> return@withContext if (permitsSaving()) Result.retry() else Result.failure()
                 SpokenDownloadResult.Unavailable -> return@withContext Result.failure()
                 SpokenDownloadResult.Complete -> Unit
             }
             coroutineContext.ensureActive()
+            if (!permitsSaving()) return@withContext Result.failure()
             if (PodcastLibrary.finishDownload(applicationContext, id, temporary, automatic)) Result.success() else Result.failure()
         } catch (e: CancellationException) {
             throw e

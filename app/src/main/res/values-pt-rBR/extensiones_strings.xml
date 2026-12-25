@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ext_title">Extensões de filmes e séries</string>
+    <string name="ext_included">Incluídas</string>
+    <string name="ext_added">Adicionadas por você</string>
+    <string name="ext_responds">Responde</string>
+    <string name="ext_no_response">Não responde</string>
+    <string name="ext_banner_down">%1$s não responde</string>
+    <string name="ext_add_link">Adicionar outra com link</string>
+    <string name="ext_link_hint">Cole o link da extensão</string>
+    <string name="ext_link_invalid">Esse link não é uma extensão válida.</string>
+    <string name="ext_added_ok">Adicionada.</string>
+    <string name="ext_view_catalog">Ver catálogo</string>
+    <string name="ext_turn_off">Desativar</string>
+    <string name="ext_none_title">Nada incluído ainda</string>
+    <string name="ext_none_body">O Dezzy não vem com conteúdo. Adicione uma extensão pelo link e o que aparece depende dela.</string>
+    <string name="ext_languages">Idiomas</string>
+    <string name="ext_catalog_failed">Não foi possível carregar o catálogo.</string>
+    <string name="ext_card_title">Extensões incluídas estão prontas</string>
+    <string name="ext_card_body">O Dezzy adicionou para você. Você pode desativar qualquer uma delas.</string>
+    <string name="ext_open_stream">Abrir Stream</string>
+    <string name="ext_reply_ms">Resposta em %1$d ms</string>
+    <plurals name="ext_plugins_count">
+        <item quantity="one">%1$d plugin</item>
+        <item quantity="other">%1$d plugins</item>
+    </plurals>
+</resources>

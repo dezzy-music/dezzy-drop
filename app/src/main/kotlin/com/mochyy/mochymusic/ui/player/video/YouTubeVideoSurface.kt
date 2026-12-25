@@ -31,6 +31,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.currentStateAsState
 import androidx.lifecycle.repeatOnLifecycle
+import com.mochyy.mochymusic.ui.component.damageBoundary
 import com.mochyy.mochymusic.LocalPlayerConnection
 import com.mochyy.mochymusic.constants.VideoQuality
 import com.mochyy.mochymusic.constants.VideoQualityKey
@@ -241,7 +242,9 @@ fun YouTubeVideoSurface(
             modifier = modifier
                 .onSizeChanged { viewSize = it }
                 .graphicsLayer { this.alpha = alpha }
-                .then(if (glassState != null) Modifier.glassRoot(glassState, isActive = glassActive) else Modifier),
+                .then(if (glassState != null) Modifier.glassRoot(glassState, isActive = glassActive) else Modifier)
+                // a new video frame repaints only its own box, not the whole window
+                .damageBoundary(),
         )
     }
 }

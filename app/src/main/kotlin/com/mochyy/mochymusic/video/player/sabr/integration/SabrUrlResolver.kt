@@ -3,6 +3,7 @@ package com.mochyy.mochymusic.video.player.sabr.integration
 
 import android.net.Uri
 import android.util.Log
+import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 import com.mochyy.mochymusic.video.innertube.models.response.PlayerResponse
 import com.mochyy.mochymusic.video.player.audio.LoudnessGain
 import com.mochyy.mochymusic.video.player.sabr.core.SabrBase64
@@ -38,6 +39,8 @@ data class SabrStreamInfo(
     val audioLoudnessGainDb: Float? = null,
     /** The video formats a session with no direct formats can switch between, for its quality menu. */
     val videoFormats: List<PlayerResponse.StreamingData.Format> = emptyList(),
+    /** Whether this session was opened with the signed-in YouTube account, for reloads and PO-token minting. */
+    val authenticated: Boolean = false,
 )
 
 object SabrUrlResolver {
@@ -243,7 +246,8 @@ object SabrUrlResolver {
         name: String,
     ): String? =
         try {
-            Uri.parse(url).getQueryParameter(name)
+            url.toHttpUrlOrNull()?.queryParameter(name)
+                ?: Uri.parse(url).getQueryParameter(name)
         } catch (e: Exception) {
             null
         }

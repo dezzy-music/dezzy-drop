@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vault_title">Coffre</string>
+    <string name="vault_unlock_title">Déverrouiller le coffre</string>
+    <string name="vault_unlock_subtitle">Confirmez votre identité pour voir vos vidéos privées.</string>
+    <string name="vault_unlock_failed">Impossible de déverrouiller le coffre.</string>
+    <string name="vault_locked_hint">Le coffre est verrouillé. Seul Dezzy peut l\'ouvrir une fois déverrouillé.</string>
+    <string name="vault_empty_title">Votre coffre est vide</string>
+    <string name="vault_empty_body">Conservez ici des vidéos invisibles aux gestionnaires de fichiers et galeries. Utilisez « Déplacer dans le coffre » depuis le menu d\'une vidéo.</string>
+    <string name="vault_data_warning">Si vous effacez les données de Dezzy ou désinstallez l\'app, les vidéos du coffre sont perdues. Elles ne sont pas incluses dans les sauvegardes.</string>
+    <string name="vault_pin_create_title">Créer un code PIN pour le coffre</string>
+    <string name="vault_pin_create_body">Votre téléphone n\'a pas de verrouillage d\'écran : le coffre utilisera son propre PIN (4 chiffres minimum).</string>
+    <string name="vault_pin_enter_title">PIN du coffre</string>
+    <string name="vault_pin_label">PIN</string>
+    <string name="vault_pin_confirm_label">Répéter le PIN</string>
+    <string name="vault_pin_wrong">PIN incorrect.</string>
+    <string name="vault_pin_mismatch">Les PIN ne correspondent pas ou sont trop courts.</string>
+    <string name="vault_ok">OK</string>
+    <string name="vault_take_out">Sortir du coffre</string>
+    <string name="vault_delete_title">Supprimer cette vidéo ?</string>
+    <string name="vault_delete_body">Elle sera définitivement supprimée du coffre, sans récupération possible.</string>
+    <string name="vault_taken_out">Fait : la vidéo est dans Movies/Dezzy.</string>
+    <string name="vault_take_out_failed">Impossible de sortir la vidéo. Elle reste dans le coffre.</string>
+    <string name="vault_deleted">Vidéo supprimée du coffre.</string>
+    <string name="vault_play_failed">Impossible de lire cette vidéo.</string>
+    <string name="vault_move_to">Déplacer dans le coffre</string>
+    <string name="vault_move_supporting">Chiffrée et retirée de la galerie</string>
+    <string name="vault_moved">Vidéo déplacée dans le coffre.</string>
+    <string name="vault_moved_original_kept">La vidéo est dans le coffre mais l\'original n\'a pas pu être supprimé.</string>
+    <string name="vault_move_failed">Impossible de déplacer dans le coffre. L\'original est intact.</string>
+    <string name="vault_moved_count">Vidéos déplacées dans le coffre : %1$d.</string>
+    <string name="vault_save_downloads_title">Enregistrer les téléchargements dans le coffre</string>
+    <string name="vault_save_downloads_body">Les vidéos téléchargées sont chiffrées et masquées de la galerie.</string>
+</resources>

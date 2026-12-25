@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="audiolibro_viaje_shelf">Rəfin</string>
+    <string name="audiolibro_viaje_pick">Kitab seçmək üçün sürüşdür, açmaq üçün toxun</string>
+    <string name="audiolibro_viaje_resume">%1$d-ci fəsildən davam et</string>
+    <plurals name="audiolibro_viaje_chapters">
+        <item quantity="one">%1$d fəsil</item>
+        <item quantity="other">%1$d fəsil</item>
+    </plurals>
+</resources>

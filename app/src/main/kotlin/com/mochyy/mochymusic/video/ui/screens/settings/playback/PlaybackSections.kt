@@ -31,6 +31,7 @@ import com.mochyy.mochymusic.video.ui.screens.settings.index.PlaybackIndex
 import com.mochyy.mochymusic.video.ui.screens.settings.index.PlaybackShortsIndex
 import java.util.Locale
 import kotlin.math.abs
+import kotlin.math.roundToInt
 
 private const val UNLIMITED_TITLE_LINES = 0
 private const val MS_PER_SECOND = 1000f
@@ -70,6 +71,25 @@ internal fun SettingsListScope.playbackSections(
         switch(PlaybackIndex.skipSilence, viewModel.skipSilence, viewModel::setSkipSilence)
         switch(PlaybackIndex.playDuringCalls, viewModel.playDuringCalls, viewModel::setPlayDuringCalls)
         switch(PlaybackIndex.pauseVideoWhenMuted, viewModel.pauseVideoWhenMuted, viewModel::setPauseVideoWhenMuted)
+        switch(PlaybackIndex.useYouTubeAccount, viewModel.useYouTubeAccount, viewModel::setUseYouTubeAccount)
+        slider(
+            entry = PlaybackIndex.resumeRewind,
+            value = state.resumeRewindSeconds.toFloat(),
+            onValueCommitted = { viewModel.setResumeRewindSeconds(it.roundToInt()) },
+            valueRange = 0f..PlaybackSettingsViewModel.RESUME_REWIND_MAX_SECONDS.toFloat(),
+            steps = PlaybackSettingsViewModel.RESUME_REWIND_MAX_SECONDS / PlaybackSettingsViewModel.RESUME_REWIND_STEP_SECONDS - 1,
+            valueLabel = { doubleTapSeekLabel(it.roundToInt()) },
+        )
+        slider(
+            entry = PlaybackIndex.resumeRewindMinPause,
+            value = state.resumeRewindMinPauseSeconds.toFloat(),
+            onValueCommitted = { viewModel.setResumeRewindMinPauseSeconds(it.roundToInt()) },
+            valueRange = 0f..PlaybackSettingsViewModel.RESUME_REWIND_MAX_PAUSE_SECONDS.toFloat(),
+            steps =
+                PlaybackSettingsViewModel.RESUME_REWIND_MAX_PAUSE_SECONDS / PlaybackSettingsViewModel.RESUME_REWIND_PAUSE_STEP_SECONDS - 1,
+            valueLabel = { resumeRewindPauseLabel(it.roundToInt()) },
+            enabled = state.resumeRewindSeconds > 0,
+        )
     }
     group(key = "playback.sound", header = R.string.vid_eq_settings_section) {
         switch(PlaybackIndex.normalizeVolume, viewModel.normalizeVolume, viewModel::setNormalizeVolume)

@@ -261,20 +261,24 @@ fun SongMenu(
         title = song.song.title,
         subtitle = song.artists.joinToString(", ") { it.name },
         trailing = {
+            val likeTarget = com.mochyy.mochymusic.ui.player.rememberLikeTarget()
             SheetHeaderButton(
                 icon = if (song.song.liked) R.drawable.favorite else R.drawable.favorite_border,
                 tint = if (song.song.liked) MaterialTheme.colorScheme.error else com.mochyy.mochymusic.ui.theme.AppThemeState.palette.primary,
+                modifier = likeTarget.modifier,
                 onClick = {
-                    val s = song.song.toggleLike()
-                    database.query {
-                        update(s)
+                    likeTarget.like(song.song.liked) {
+                        val s = song.song.toggleLike()
+                        database.query {
+                            update(s)
+                        }
+                        syncUtils.likeSong(s)
+                        com.mochyy.mochymusic.video.data.engagement.SharedLikeBridge.syncFromMusic(
+                            context,
+                            s,
+                            song.artists.joinToString(", ") { it.name },
+                        )
                     }
-                    syncUtils.likeSong(s)
-                    com.mochyy.mochymusic.video.data.engagement.SharedLikeBridge.syncFromMusic(
-                        context,
-                        s,
-                        song.artists.joinToString(", ") { it.name },
-                    )
                 },
             )
         },

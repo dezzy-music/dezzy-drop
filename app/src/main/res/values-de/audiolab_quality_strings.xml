@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="aq_title_first">Audio</string>
+    <string name="aq_nothing_on">Nichts ist an</string>
+    <string name="aq_turn_provider_on">Schalte einen Anbieter ein</string>
+    <string name="aq_youtube_tier">YouTube · %1$s</string>
+    <string name="aq_section_streaming">Streaming</string>
+    <string name="aq_youtube_status_on">Spielt, was die anderen nicht haben</string>
+    <string name="aq_youtube_status_off_none">Aus – und sonst ist nichts an, daher laufen keine Songs</string>
+    <string name="aq_youtube_status_off">Aus: Songs, die die anderen nicht haben, werden übersprungen</string>
+    <string name="aq_quality_medium">Mittel</string>
+    <string name="aq_quality_lossless">Verlustfrei</string>
+    <string name="aq_desc_auto">Hoch im WLAN, Mittel bei mobilen Daten</string>
+    <string name="aq_desc_high">Das Beste, was der Dienst liefert: weniger Kompression, mehr Daten</string>
+    <string name="aq_desc_medium">Rund 128 kbps, sparsam bei Daten</string>
+    <string name="aq_desc_low">Die kleinsten Streams, für langsame Verbindungen</string>
+    <string name="aq_fmt_adaptive">Adaptiv</string>
+    <string name="aq_fmt_high">~160 kbps · Opus</string>
+    <string name="aq_fmt_medium">~128 kbps · AAC</string>
+    <string name="aq_fmt_low">~50–70 kbps · Opus</string>
+    <string name="aq_desc_monochrome_lossless">FLAC, wie es bei Monochrome vorliegt: CD-Qualität oder besser</string>
+    <string name="aq_module_settings">%1$s-Einstellungen</string>
+    <string name="aq_dl_desc_high">Das Beste auf YouTube: ~160 kbps Opus</string>
+    <string name="aq_dl_desc_medium">Rund 128 kbps, halber Speicherplatz</string>
+    <string name="aq_dl_desc_low">Die kleinsten Dateien, ~50–70 kbps</string>
+    <string name="aq_status_sign_in">Anmelden, um daraus abzuspielen</string>
+    <string name="aq_status_sign_in_again">Erneut anmelden</string>
+    <string name="aq_status_off_tap">Aus, tippen zum Einschalten</string>
+</resources>

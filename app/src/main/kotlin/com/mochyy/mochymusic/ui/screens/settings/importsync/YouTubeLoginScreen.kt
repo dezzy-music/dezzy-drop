@@ -13,7 +13,6 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
@@ -29,6 +28,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.datastore.preferences.core.edit
 import com.mochyy.mochymusic.R
+import com.mochyy.mochymusic.backend.CatalogBackend
 import com.mochyy.mochymusic.constants.AccountChannelHandleKey
 import com.mochyy.mochymusic.constants.AccountEmailKey
 import com.mochyy.mochymusic.constants.AccountNameKey
@@ -37,12 +37,12 @@ import com.mochyy.mochymusic.constants.DataSyncIdKey
 import com.mochyy.mochymusic.constants.InnerTubeCookieKey
 import com.mochyy.mochymusic.constants.PageIdKey
 import com.mochyy.mochymusic.constants.VisitorDataKey
-import com.mochyy.mochymusic.utils.dataStore
-import com.mochyy.mochymusic.backend.CatalogBackend
 import com.mochyy.mochymusic.module.catalog.AccountInfo
 import com.mochyy.mochymusic.module.catalog.extractBrandPageId
 import com.mochyy.mochymusic.module.catalog.hasYouTubeAuthCookie
 import com.mochyy.mochymusic.module.catalog.normalizeDataSyncId
+import com.mochyy.mochymusic.ui.component.SkeletonPage
+import com.mochyy.mochymusic.utils.dataStore
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -133,6 +133,14 @@ fun YouTubeLoginWebContent(
                     CatalogBackend.dataSyncId = normalizedDataSyncId
                     CatalogBackend.authUser = authUser
                     CatalogBackend.pageId = pageId
+                    com.mochyy.mochymusic.video.innertube.VideoAccountSession.updateCredentials(
+                        cookie = cookie,
+                        visitorData = visitorData,
+                        dataSyncId = normalizedDataSyncId,
+                        pageId = pageId,
+                        authUser = authUser,
+                    )
+                    com.mochyy.mochymusic.video.player.stream.InnerTubeVideoStreamExtractor.clearAccountSession()
                     val info = CatalogBackend.accountInfo().getOrNull()
                         ?: run {
                             delay(600)
@@ -250,7 +258,7 @@ fun YouTubeLoginWebContent(
                         .fillMaxSize()
                         .background(Color.Black.copy(alpha = 0.6f)),
             ) {
-                CircularProgressIndicator()
+                SkeletonPage()
             }
         }
     }

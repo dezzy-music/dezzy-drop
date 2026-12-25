@@ -33,5 +33,4 @@
     <string name="aq_status_sign_in_again">Inicia sesión de nuevo</string>
     <string name="aq_status_on">Activado</string>
     <string name="aq_status_off_tap">Desactivado, toca para activar</string>
-    <string name="aq_status_not_installed">No instalado</string>
 </resources>

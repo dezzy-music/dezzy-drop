@@ -5,6 +5,8 @@ import android.util.Log
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.exoplayer.trackselection.DefaultTrackSelector
 import androidx.media3.exoplayer.upstream.DefaultBandwidthMeter
+import com.mochyy.mochymusic.R
+import com.mochyy.mochymusic.i18n.appText
 import com.mochyy.mochymusic.video.player.config.PlayerConfig
 import com.mochyy.mochymusic.video.player.config.VideoSizeCap
 import com.mochyy.mochymusic.video.player.config.adaptiveTrackSelectorDefaults
@@ -183,7 +185,7 @@ class QualityManager(
      */
     fun buildQualityOptions(): List<QualityOption> {
         return listOf(
-            QualityOption(height = 0, label = "Auto", bitrate = 0L),
+            QualityOption(height = 0, label = appText(R.string.video_quality_auto).ifBlank { "Auto" }, bitrate = 0L),
         ) +
             availableVideoStreams
                 .filter { VideoDecoderSupport.offers(VideoCodecUtils.codecKeyFromStream(it)) }

@@ -530,7 +530,7 @@ private fun OtherUserProfileContent(
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
                     Text(
-                        text = "PERFIL USR#${key.take(6).uppercase()}",
+                        text = stringResource(R.string.txt_profile_usr_tag, key.take(6).uppercase()),
                         color = SocialColors.Soft,
                         fontSize = 12.sp,
                         fontFamily = androidx.compose.ui.text.font.FontFamily.Monospace,

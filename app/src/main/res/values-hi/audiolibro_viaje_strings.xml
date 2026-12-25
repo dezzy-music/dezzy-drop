@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="audiolibro_viaje_shelf">आपकी शेल्फ़</string>
+    <string name="audiolibro_viaje_pick">किताब चुनने के लिए स्वाइप करें, खोलने के लिए टैप करें</string>
+    <string name="audiolibro_viaje_resume">अध्याय %1$d से जारी रखें</string>
+    <plurals name="audiolibro_viaje_chapters">
+        <item quantity="one">%1$d चैप्टर</item>
+        <item quantity="other">%1$d चैप्टर</item>
+    </plurals>
+</resources>

@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Time machine: one device for every era, from the clay tablet to today -->
+    <string name="epocas_date_bc1400">1400 до н. э.</string>
+    <string name="epocas_date_century2">II век</string>
+    <string name="epocas_date_today">Сегодня</string>
+    <string name="epocas_dev_0">Глиняная табличка</string>
+    <string name="epocas_dev_1">Мраморная колонна</string>
+    <string name="epocas_dev_2">Фоноавтограф</string>
+    <string name="epocas_dev_3">Фонограф</string>
+    <string name="epocas_dev_4">Граммофон</string>
+    <string name="epocas_dev_5">Ламповое радио</string>
+    <string name="epocas_dev_6">Музыкальный автомат</string>
+    <string name="epocas_dev_7">Чемоданный проигрыватель</string>
+    <string name="epocas_dev_8">Катушечный магнитофон</string>
+    <string name="epocas_dev_9">Кассета</string>
+    <string name="epocas_dev_10">CD-плеер</string>
+    <string name="epocas_dev_11">MP3-плеер</string>
+    <string name="epocas_dev_12">Телефон и облако</string>
+    <string name="epocas_dev_13">Наушники и телефон</string>
+    <string name="epocas_title_0">Самая древняя песня</string>
+    <string name="epocas_title_1">Первая полная песня</string>
+    <string name="epocas_title_2">Первый записанный голос</string>
+    <string name="epocas_title_3">Первое эхо</string>
+    <string name="epocas_title_4">Теперь это помещается на пластинку</string>
+    <string name="epocas_title_5">Все собираются у радио</string>
+    <string name="epocas_title_6">Монета и песня</string>
+    <string name="epocas_title_7">Праздник с собой</string>
+    <string name="epocas_title_8">Запись на ленту</string>
+    <string name="epocas_title_9">Хиты 1980 года</string>
+    <string name="epocas_title_10">Блестит и не царапается</string>
+    <string name="epocas_title_11">Тысяча песен в кармане</string>
+    <string name="epocas_title_12">Музыка спускается из облака</string>
+    <string name="epocas_title_13">Что играет сегодня</string>
+    <string name="epocas_line_0">Хурритский гимн из Угарита, записанный на глине. Ты слушаешь его в реконструкциях.</string>
+    <string name="epocas_line_1">Эпитафия Сейкила: слова и мелодия на мраморной колонне.</string>
+    <string name="epocas_line_2">«Au clair de la lune», нарисованная звуком на закопчённой бумаге.</string>
+    <string name="epocas_line_3">Цилиндр Эдисона не только записывает, но и воспроизводит.</string>
+    <string name="epocas_line_4">Вальсы, опера и рэгтайм на 78 оборотах.</string>
+    <string name="epocas_line_5">Свинг, танго и болеро по радио.</string>
+    <string name="epocas_line_6">Рок-н-ролл, ду-уоп и мамбо.</string>
+    <string name="epocas_line_7">Пластинки на 45 оборотов в чемодане: соул, сёрф и йе-йе.</string>
+    <string name="epocas_line_8">Диско, фанк и прогрессивный рок.</string>
+    <string name="epocas_line_9">Музыка становится портативной: кассеты, плеер Walkman и синти-поп.</string>
+    <string name="epocas_line_10">Гранж, евродэнс и поп на CD.</string>
+    <string name="epocas_line_11">Реггетон, поп-панк и R&amp;B.</string>
+    <string name="epocas_line_12">EDM, трэп и инди без сохранения на устройстве.</string>
+    <string name="epocas_line_13">Твои песни этого года и то, что только что вышло.</string>
+    <string name="epocas_open">Эпохи</string>
+    <string name="epocas_open_cd">Пройди по эпохам музыки: от самой древней песни до сегодняшнего дня</string>
+    <string name="epocas_listen_then">Послушать что-нибудь из того времени</string>
+    <string name="epocas_pager_cd">%1$s, эпоха %2$d из %3$d. Проведи вбок, чтобы сменить эпоху.</string>
+</resources>

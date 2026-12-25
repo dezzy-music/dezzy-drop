@@ -13,7 +13,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.systemBars
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -37,12 +36,12 @@ import androidx.core.net.toUri
 import androidx.media3.exoplayer.offline.Download
 import androidx.media3.exoplayer.offline.DownloadRequest
 import androidx.media3.exoplayer.offline.DownloadService
-import com.mochyy.mochymusic.backend.CatalogBackend
 import com.mochyy.mochymusic.LocalDatabase
 import com.mochyy.mochymusic.LocalDownloadUtil
 import com.mochyy.mochymusic.LocalPlayerConnection
 import com.mochyy.mochymusic.LocalSyncUtils
 import com.mochyy.mochymusic.R
+import com.mochyy.mochymusic.backend.CatalogBackend
 import com.mochyy.mochymusic.db.entities.PlaylistSongMap
 import com.mochyy.mochymusic.db.entities.Song
 import com.mochyy.mochymusic.extensions.toMediaItem
@@ -54,9 +53,10 @@ import com.mochyy.mochymusic.ui.component.Material3MenuGroup
 import com.mochyy.mochymusic.ui.component.Material3MenuItemData
 import com.mochyy.mochymusic.ui.component.NewAction
 import com.mochyy.mochymusic.ui.component.NewActionGrid
+import com.mochyy.mochymusic.ui.component.SkeletonMark
+import java.time.LocalDateTime
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
-import java.time.LocalDateTime
 
 @SuppressLint("MutableCollectionMutableState")
 @Composable
@@ -88,6 +88,7 @@ fun SelectionSongMenu(
             },
         )
     }
+    val selectionLikeTarget = com.mochyy.mochymusic.ui.player.rememberLikeTarget()
 
     var downloadState by remember {
         mutableIntStateOf(Download.STATE_STOPPED)
@@ -365,10 +366,7 @@ fun SelectionSongMenu(
                                 Material3MenuItemData(
                                     title = { Text(text = stringResource(R.string.downloading)) },
                                     icon = {
-                                        CircularProgressIndicator(
-                                            modifier = Modifier.size(24.dp),
-                                            strokeWidth = 2.dp
-                                        )
+                                        SkeletonMark(modifier = Modifier.size(24.dp))
                                     },
                                     onClick = {
                                         showRemoveDownloadDialog = true
@@ -420,10 +418,17 @@ fun SelectionSongMenu(
                                         if (allLiked) R.drawable.favorite else R.drawable.favorite_border
                                     ),
                                     contentDescription = null,
+                                    modifier = selectionLikeTarget.modifier,
                                 )
                             },
                             onClick = {
                                 val allLiked = songSelection.all { it.song.liked }
+                                if (!allLiked) {
+                                    selectionLikeTarget.burstFromHere(
+                                        shape = com.mochyy.mochymusic.ui.player.LikeBurstShape.HEART,
+                                        fadeUp = true,
+                                    )
+                                }
                                 onDismiss()
                                 database.query {
                                     songSelection.forEach { song ->

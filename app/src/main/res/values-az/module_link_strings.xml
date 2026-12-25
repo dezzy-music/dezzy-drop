@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="modules_link_json_no_purpose">Bu link JSON faylıdır, amma nə etdiyini bildirmir. Modula resurslar (mahnı mətni, axtarış və ya yayım kimi), görünüş və ya audio effektlər lazımdır.</string>
+    <string name="modules_link_json_list">Bu link linklər siyahısıdır. Hamısını birdən əlavə etmək üçün onu ayrıca açın.</string>
+</resources>

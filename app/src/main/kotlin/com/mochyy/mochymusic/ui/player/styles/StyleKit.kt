@@ -81,6 +81,9 @@ import kotlin.math.abs
 // whether a style takes touches, only on the open player since collapsed into the mini pill its gestures would swallow the swipe and tap that open it, asked when a touch lands and never in composition or it rebuilt the style as a close began
 val LocalStyleInteractive = androidx.compose.runtime.compositionLocalOf<() -> Boolean> { { true } }
 
+/** Opens the player selector on long-press from any style's cover, even when a child consumes taps. */
+val LocalOpenPlayerSelector = androidx.compose.runtime.staticCompositionLocalOf<(() -> Unit)?> { null }
+
 // runs detect only while the style takes touches and nothing listens the rest of the time so a touch goes on to the player, a flow starts and stops it so opening or closing recomposes nothing
 internal suspend fun PointerInputScope.whileStyleInteractive(
     interactive: () -> Boolean,
@@ -592,7 +595,7 @@ fun BoxScope.StyleMenu(
         val transport = connection?.uiState?.transportState?.collectAsState()?.value
         // the styles have no shuffle or repeat buttons of their own, so each is a row of the list here, staying open when tapped so the change shows
         val shuffleAndRepeat = if (connection != null && transport != null) listOf(
-            MenuItem(androidx.compose.ui.res.stringResource(R.string.shuffle), R.drawable.shuffle, active = transport.shuffleModeEnabled) { connection.toggleShuffle() },
+            MenuItem(androidx.compose.ui.res.stringResource(R.string.shuffle), com.mochyy.mochymusic.ui.component.shuffleIcon(transport.smartShuffle), active = transport.shuffleModeEnabled) { connection.toggleShuffle() },
             MenuItem(
                 label = androidx.compose.ui.res.stringResource(if (transport.repeatMode == Player.REPEAT_MODE_ONE) R.string.ps_style_repeat_one else R.string.repeat),
                 icon = if (transport.repeatMode == Player.REPEAT_MODE_ONE) R.drawable.repeat_one else R.drawable.repeat,

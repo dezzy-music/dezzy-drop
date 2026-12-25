@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="origin_card_queue_empty">Növbə boşdur</string>
+    <string name="origin_card_queue_empty_hint">Dezzy-də nəsə oxudun</string>
+    <string name="origin_card_liked_empty_hint">Dezzy-də bəyəndiyiniz mahnılar burada görünür</string>
+    <string name="origin_card_local_empty_hint">Dezzy-də endirdiyiniz mahnılar burada görünür</string>
+</resources>

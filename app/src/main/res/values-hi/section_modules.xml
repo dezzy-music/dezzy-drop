@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="module_section_books">ऑडियोबुक</string>
+    <string name="module_section_sources">स्रोत</string>
+    <string name="module_section_movies">फ़िल्में और टीवी</string>
+    <string name="module_movie_repo_error">फ़िल्म रिपॉज़िटरी नहीं खुल सकी।</string>
+    <string name="module_movie_repo_added">रिपॉज़िटरी फ़िल्में और टीवी में जोड़ी गई।</string>
+</resources>

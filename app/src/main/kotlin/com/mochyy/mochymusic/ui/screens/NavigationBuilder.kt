@@ -342,7 +342,15 @@ fun NavGraphBuilder.navigationBuilder(
     ) {
 
         CompositionLocalProvider(LocalNavAnimatedContentScope provides this) {
-            HomeScreen(navController = navController, snackbarHostState = snackbarHostState)
+            val appFace by rememberEnumPreference(
+                com.mochyy.mochymusic.constants.AppFaceKey,
+                com.mochyy.mochymusic.constants.AppFace.DEZZY,
+            )
+            if (appFace == com.mochyy.mochymusic.constants.AppFace.FIRMA) {
+                com.mochyy.mochymusic.ui.firma.home.FirmaHomeScreen(navController = navController)
+            } else {
+                HomeScreen(navController = navController, snackbarHostState = snackbarHostState)
+            }
         }
     }
 
@@ -400,11 +408,19 @@ fun NavGraphBuilder.navigationBuilder(
     ) {
         val pureBlackEnabled by rememberPreference(PureBlackKey, defaultValue = false)
         val useDarkTheme = com.mochyy.mochymusic.ui.theme.rememberUseDarkTheme()
+        val appFace by rememberEnumPreference(
+            com.mochyy.mochymusic.constants.AppFaceKey,
+            com.mochyy.mochymusic.constants.AppFace.DEZZY,
+        )
         CompositionLocalProvider(LocalNavAnimatedContentScope provides this) {
-            com.mochyy.mochymusic.ui.screens.library.LibraryHomeScreen(
-                navController = navController,
-                pureBlack = remember(pureBlackEnabled, useDarkTheme) { pureBlackEnabled && useDarkTheme },
-            )
+            if (appFace == com.mochyy.mochymusic.constants.AppFace.FIRMA) {
+                com.mochyy.mochymusic.ui.firma.library.FirmaLibraryScreen(navController = navController)
+            } else {
+                com.mochyy.mochymusic.ui.screens.library.LibraryHomeScreen(
+                    navController = navController,
+                    pureBlack = remember(pureBlackEnabled, useDarkTheme) { pureBlackEnabled && useDarkTheme },
+                )
+            }
         }
     }
 
@@ -562,6 +578,20 @@ fun NavGraphBuilder.navigationBuilder(
     composable("roulette") {
         com.mochyy.mochymusic.ui.screens.experiences.ExperiencesRouletteScreen(navController = navController)
     }
+
+    composable("extras_loop") { com.mochyy.mochymusic.ui.screens.extras.LoopScreen(navController) }
+    composable("extras_radio_edit") { com.mochyy.mochymusic.ui.screens.extras.RadioEditScreen(navController) }
+    composable("extras_practice") { com.mochyy.mochymusic.ui.screens.extras.PracticeScreen(navController) }
+    composable("extras_blind") { com.mochyy.mochymusic.ui.screens.extras.BlindTastingScreen(navController) }
+    composable("extras_diary") { com.mochyy.mochymusic.ui.screens.extras.DiaryScreen(navController) }
+    composable("extras_day_capsule") { com.mochyy.mochymusic.ui.screens.extras.CapsuleScreen(navController) }
+    composable("extras_archaeology") { com.mochyy.mochymusic.ui.screens.extras.ArchaeologyScreen(navController) }
+
+    composable("clima") { com.mochyy.mochymusic.ui.screens.extras.ClimaScreen(navController) }
+    composable("linternas") { com.mochyy.mochymusic.ui.screens.extras.LinternasScreen(navController) }
+    composable("alarma") { com.mochyy.mochymusic.ui.screens.extras.AlarmaScreen(navController) }
+    composable("capsula") { com.mochyy.mochymusic.ui.screens.extras.CapsulaScreen(navController) }
+    composable("dedicatoria") { com.mochyy.mochymusic.ui.screens.extras.DedicatoriaScreen(navController) }
 
     composable(
         route = "where_plays/{songId}?title={title}&artist={artist}&thumb={thumb}",
@@ -734,6 +764,10 @@ fun NavGraphBuilder.navigationBuilder(
         com.mochyy.mochymusic.ui.screens.settings.ProxySettingsScreen(navController = navController)
     }
 
+    composable(com.mochyy.mochymusic.ui.screens.settings.AppUpdatesRoute) {
+        com.mochyy.mochymusic.ui.screens.settings.AppUpdatesScreen(navController = navController)
+    }
+
     composable("crossmix_settings") {
         com.mochyy.mochymusic.ui.screens.settings.CrossmixSettingsScreen(navController = navController)
     }
@@ -819,11 +853,15 @@ fun NavGraphBuilder.navigationBuilder(
     }
 
     composable("dj") {
-        com.mochyy.mochymusic.ui.screens.dj.DjScreen(navController = navController)
+        com.mochyy.mochymusic.ui.screens.dj.Dj3dScreen(navController = navController)
     }
 
     composable("dj_settings") {
         com.mochyy.mochymusic.ui.screens.dj.DjSettingsScreen(navController = navController)
+    }
+
+    composable("dj_models") {
+        com.mochyy.mochymusic.ui.screens.dj.DjModelsScreen(navController = navController)
     }
 
     composable("listen_together") {
@@ -848,6 +886,18 @@ fun NavGraphBuilder.navigationBuilder(
 
     composable("listen_together/proposals") {
         com.mochyy.mochymusic.ui.screens.listentogether.ListenTogetherProposalsScreen(navController = navController)
+    }
+
+    composable(com.mochyy.mochymusic.ui.firma.settings.FirmaPalettePickerRoute) {
+        val sheetState = com.mochyy.mochymusic.ui.component.LocalPlayerBottomSheetState.current
+        com.mochyy.mochymusic.ui.firma.settings.FirmaPalettePickerScreen(
+            navController = navController,
+            onOpenPlayer = { sheetState?.expandSoft() },
+        )
+    }
+
+    composable(com.mochyy.mochymusic.ui.firma.settings.FirmaThemeCreatorRoute) {
+        com.mochyy.mochymusic.ui.firma.settings.FirmaThemeCreatorScreen(navController = navController)
     }
 
     // Clips: short music videos from Loops ("Para ti"); create and Loops sign-in are their own pages
@@ -1038,6 +1088,14 @@ fun NavGraphBuilder.navigationBuilder(
             navController = navController,
             id = entry.arguments?.getString("id")?.toLongOrNull() ?: -1L,
         )
+    }
+
+    composable("recognize/party") {
+        com.mochyy.mochymusic.ui.screens.recognize.RecognizePartyScreen(navController = navController)
+    }
+
+    composable("recognize/words") {
+        com.mochyy.mochymusic.ui.screens.recognize.RecognizeWordsScreen(navController = navController)
     }
 
     composable("recognize/history") {

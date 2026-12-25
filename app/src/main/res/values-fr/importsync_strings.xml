@@ -18,7 +18,7 @@
     <string name="import_sync_sync_desc_connected">Compte YouTube connecté : playlists, J\'aime et historique</string>
     <string name="import_sync_tunemymusic_title">CSV TuneMyMusic</string>
     <string name="import_sync_backup_title">Sauvegarde</string>
-    <string name="import_sync_export_csv_title">Exporter en CSV Mochy</string>
+    <string name="import_sync_export_csv_title">Exporter en CSV Dezzy</string>
     <string name="import_sync_exporting">Exportation…</string>
     <string name="import_sync_btn_ok">OK</string>
 
@@ -42,7 +42,7 @@
     <string name="yt_sync_dialog_sign_out_body">Tout ce qui se trouve déjà dans votre bibliothèque est conservé. La synchronisation s\'arrête jusqu\'à votre prochaine connexion.</string>
     <string name="yt_sync_dialog_upload_title">Envoyer les playlists locales sur YouTube ?</string>
     <string name="yt_sync_dialog_upload_create">Créer</string>
-    <string name="yt_sync_dialog_upload_body">Chaque playlist qui n\'existe que dans Mochy reçoit une copie privée sur votre compte YouTube. Ensuite, les modifications sont synchronisées des deux côtés.</string>
+    <string name="yt_sync_dialog_upload_body">Chaque playlist qui n\'existe que dans Dezzy reçoit une copie privée sur votre compte YouTube. Ensuite, les modifications sont synchronisées des deux côtés.</string>
     <string name="yt_sync_cancel">Annuler</string>
 
     <!-- Écran Connexion YouTube -->
@@ -65,7 +65,7 @@
     <string name="import_providers_signin_header">Se connecter et choisir</string>
     <string name="import_providers_link_header">Ou coller un lien public</string>
     <string name="import_providers_file_header">Depuis un fichier</string>
-    <string name="import_mochy_backup_title">Sauvegarde Mochy</string>
+    <string name="import_mochy_backup_title">Sauvegarde Dezzy</string>
     <string name="import_providers_other_header">Autres services</string>
     <string name="import_other_services_title">Amazon Music, SoundCloud, Pandora…</string>
 
@@ -73,8 +73,8 @@
     <string name="account_resync_looking">Recherche de nouveaux titres sur %1$s…</string>
     <string name="account_resync_missing"> Impossible d\'y trouver %1$s.</string>
     <string name="account_import_signin_title">Se connecter à %1$s</string>
-    <string name="account_import_resync_subtitle">Sur la page officielle de %1$s. Mochy lit uniquement la playlist que vous resynchronisez</string>
-    <string name="account_import_signin_subtitle">Sur la page officielle de %1$s. Mochy lit uniquement vos playlists</string>
+    <string name="account_import_resync_subtitle">Sur la page officielle de %1$s. Dezzy lit uniquement la playlist que vous resynchronisez</string>
+    <string name="account_import_signin_subtitle">Sur la page officielle de %1$s. Dezzy lit uniquement vos playlists</string>
     <string name="account_import_ytm_needs_signin">L\'importation YouTube Music utilise le compte YouTube de l\'application. Connectez-vous, puis choisissez vos playlists.</string>
     <string name="account_import_reading_count">(%1$d sur %2$d)</string>
     <string name="account_import_stop">Arrêter</string>
@@ -133,4 +133,10 @@
     <string name="import_component_mirror_yt_title">Créer aussi sur YouTube</string>
     <string name="import_component_mirror_yt_desc">Les playlists et les J\'aime sont aussi ajoutés à votre compte YouTube.</string>
     <string name="import_component_mirror_yt_sync_likes">La synchronisation YouTube garde vos J\'aime identiques des deux côtés ; ces titres seront donc tout de même ajoutés à YouTube lors de la prochaine synchronisation.</string>
+    <string name="import_sync_export_csv_desc">Titres aimés et playlists</string>
+    <string name="import_sync_export_csv_detail">Titres aimés et playlists ; réimportez depuis Importer → Sauvegarde Dezzy</string>
+    <string name="yt_sync_pull_history_desc">Les écoutes de vos autres appareils rejoignent l\'historique Dezzy à chaque synchronisation</string>
+    <string name="yt_sync_pull_history_now_desc">Ajoute uniquement les écoutes absentes de Dezzy</string>
+    <string name="import_mochy_backup_desc">Un CSV issu de Exporter vers CSV Dezzy. Restaure les titres exacts</string>
+    <string name="import_tunemymusic_csv_desc">Playlists privées, titres aimés et tous les autres services</string>
 </resources>

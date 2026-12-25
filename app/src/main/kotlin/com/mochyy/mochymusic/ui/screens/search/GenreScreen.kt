@@ -323,7 +323,16 @@ private fun GenreHeader(
             Modifier
                 .fillMaxWidth()
                 .height(height)
-                .clipToBounds(),
+                .clipToBounds()
+                // the foot dissolves, so over a wallpaper the cover does not end in a hard line
+                .graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.Offscreen }
+                .drawWithCache {
+                    val fade = Brush.verticalGradient(0.86f to Color.Black, 1f to Color.Transparent)
+                    onDrawWithContent {
+                        drawContent()
+                        drawRect(fade, blendMode = androidx.compose.ui.graphics.BlendMode.DstIn)
+                    }
+                },
     ) {
         if (art != null) {
             Box(

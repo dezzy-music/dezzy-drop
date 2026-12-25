@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="flagship_output_speaker">Interner Lautsprecher</string>
+    <string name="flagship_output_usb">USB-Audio</string>
+    <string name="flagship_output_bluetooth">Bluetooth</string>
+    <string name="flagship_output_hdmi">HDMI</string>
+    <string name="flagship_output_change">Wiedergabeziel ändern</string>
+    <string name="flagship_pause">Pause</string>
+    <string name="flagship_next">Nächster Song</string>
+    <string name="flagship_previous">Vorheriger Song</string>
+    <string name="flagship_back_ten">10 Sekunden zurück</string>
+    <string name="flagship_layout_three">Zurück, Abspielen, Weiter</string>
+    <string name="flagship_layout_three_caption">Drei große Tasten, sonst nichts drumherum</string>
+    <string name="flagship_layout_ten">Mit 10-Sekunden-Sprüngen</string>
+    <string name="flagship_layout_ten_caption">10 Sekunden vor oder zurück, Abspielen im Kreis</string>
+    <string name="flagship_layout_queue_repeat">Mit Warteschlange und Wiederholen</string>
+    <string name="flagship_layout_queue_repeat_caption">Warteschlange und Wiederholen außen, Abspielen im Kreis</string>
+</resources>

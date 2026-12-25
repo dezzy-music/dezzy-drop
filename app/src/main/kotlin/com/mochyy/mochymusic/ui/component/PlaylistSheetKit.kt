@@ -3,8 +3,6 @@
 package com.mochyy.mochymusic.ui.component
 
 import androidx.annotation.DrawableRes
-import androidx.compose.ui.unit.em
-import com.mochyy.mochymusic.ui.theme.InterFontFamily
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -26,7 +24,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -51,15 +48,17 @@ import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.offset
 import androidx.compose.ui.unit.sp
 import androidx.media3.exoplayer.offline.Download
 import coil3.compose.AsyncImage
 import com.mochyy.mochymusic.R
+import com.mochyy.mochymusic.ui.player.menu.MenuRowSurface
+import com.mochyy.mochymusic.ui.theme.InterFontFamily
 import com.mochyy.mochymusic.ui.theme.RoundedCornerShape
 import com.mochyy.mochymusic.ui.theme.squarable
 import com.mochyy.mochymusic.ui.utils.resize
-import com.mochyy.mochymusic.ui.player.menu.MenuRowSurface
 
 // the small pieces the sheets are built from, taken from the reference mocks, no lines and no discs behind icons on purpose, all on the sheet's own greys and sized in dp with sp text so a large font scale pushes the layout out instead of clipping it
 
@@ -523,11 +522,7 @@ internal fun SheetDownloadCard(
         )
         Download.STATE_QUEUED, Download.STATE_DOWNLOADING -> SheetActionCard(
             icon = {
-                CircularProgressIndicator(
-                    color = com.mochyy.mochymusic.ui.theme.AppThemeState.palette.primary,
-                    strokeWidth = 2.dp,
-                    modifier = Modifier.size(24.dp),
-                )
+                SkeletonMark(modifier = Modifier.size(24.dp), color = com.mochyy.mochymusic.ui.theme.AppThemeState.palette.primary)
             },
             title = stringResource(R.string.downloading),
             onClick = onRemove,

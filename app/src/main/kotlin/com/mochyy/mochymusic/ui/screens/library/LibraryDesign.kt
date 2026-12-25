@@ -235,6 +235,7 @@ private fun LibraryCardLabel(text: String, modifier: Modifier = Modifier) {
         fontWeight = FontWeight.Bold,
         maxLines = 1,
         overflow = TextOverflow.Ellipsis,
+        autoSize = androidx.compose.foundation.text.TextAutoSize.StepBased(minFontSize = 11.sp, maxFontSize = 15.sp),
         modifier = modifier,
     )
 }
@@ -354,6 +355,26 @@ fun LibraryWideCard(
             LibraryCardLabel(title)
             if (count != null) LibraryCount(count)
         }
+    }
+}
+
+/** A card that only leads somewhere else: an icon and a name, no count and no covers. */
+@Composable
+internal fun LibraryLinkCard(title: String, icon: Int, onClick: () -> Unit, modifier: Modifier = Modifier) {
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        modifier = modifier
+            .fillMaxWidth()
+            .padding(top = 10.dp)
+            .height(56.dp)
+            .clip(RoundedCornerShape(18.dp))
+            .background(SearchColors.Tile)
+            .clickable(onClick = onClick)
+            .padding(horizontal = 14.dp),
+    ) {
+        Icon(painterResource(icon), null, tint = SearchColors.Secondary, modifier = Modifier.size(22.dp))
+        LibraryCardLabel(title, Modifier.padding(start = 12.dp).weight(1f))
+        Icon(painterResource(R.drawable.navigate_next), null, tint = SearchColors.Secondary, modifier = Modifier.size(20.dp))
     }
 }
 

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="txt_b_flac_lossless">FLAC · लॉसलेस</string>
+    <string name="txt_b_original_lossless">मूल · लॉसलेस</string>
+    <string name="txt_b_kbps">%1$d Kbps</string>
+    <string name="txt_b_not_available">N/A</string>
+    <string name="txt_b_starting">शुरू हो रहा है…</string>
+    <string name="txt_b_resample_failed">ऑडियो रीसैंपल विफल: %1$s</string>
+    <string name="txt_b_fingerprint_failed">फ़िंगरप्रिंट बनाना विफल: %1$s</string>
+    <string name="txt_b_shader_missing">%1$s मॉड्यूल में नहीं है</string>
+    <string name="txt_b_shader_too_big">%1$s, %2$d KB से बड़ा है</string>
+    <string name="txt_b_shader_convert_failed">%1$s: इस Android वर्शन पर शेडर नहीं बदला जा सका</string>
+    <string name="txt_b_shader_nested">%1$s: नेस्टेड शेडर इनपुट के लिए Android 13 चाहिए</string>
+    <string name="txt_b_engine_error">इंजन त्रुटि</string>
+    <string name="txt_b_listenbrainz_answered">ListenBrainz ने %1$d जवाब दिया</string>
+    <string name="txt_b_navidrome_not_installed">Navidrome पैक इंस्टॉल नहीं है।</string>
+    <string name="txt_b_navidrome_unreachable">Navidrome सर्वर तक नहीं पहुँच सके।</string>
+    <string name="txt_b_asking_license">इस फ़ोन पर लाइसेंस माँगा जा रहा है…</string>
+    <string name="txt_b_decoding_start">गाने की शुरुआत म्यूट में डिकोड हो रही है…</string>
+    <string name="txt_b_asking_lyrics">%1$s से बोल माँगे जा रहे हैं…</string>
+    <string name="txt_b_no_lyrics_for">“%1$s” के लिए बोल नहीं हैं</string>
+    <string name="txt_b_asking_about_song">%1$s से गाने के बारे में पूछा जा रहा है…</string>
+    <string name="txt_b_nothing_about">“%1$s” के बारे में कुछ नहीं</string>
+    <string name="txt_b_written_by">%1$s ने लिखा</string>
+    <string name="txt_b_says_about">बताता है कि यह किस बारे में है</string>
+    <string name="txt_b_empty_answer">ऐसा जवाब जिसमें कुछ नहीं है</string>
+    <plurals name="txt_b_timed_lines">
+        <item quantity="one">%1$d समय वाली लाइन · “%2$s”</item>
+        <item quantity="other">%1$d समय वाली लाइनें · “%2$s”</item>
+    </plurals>
+    <plurals name="txt_b_plain_lines">
+        <item quantity="one">%1$d सादी लाइन · “%2$s”</item>
+        <item quantity="other">%1$d सादी लाइनें · “%2$s”</item>
+    </plurals>
+    <plurals name="txt_b_licensed">
+        <item quantity="one">इस फ़ोन पर लाइसेंस प्राप्त (Widevine %1$s, %2$d कुंजी)</item>
+        <item quantity="other">इस फ़ोन पर लाइसेंस प्राप्त (Widevine %1$s, %2$d कुंजियाँ)</item>
+    </plurals>
+</resources>

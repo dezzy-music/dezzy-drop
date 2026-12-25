@@ -117,6 +117,7 @@ internal object UpcomingPremierePolicy {
             error = null,
             errorHint = null,
             errorOffersSessionReset = false,
+            errorOffersSignIn = false,
             videoStream = null,
             audioStream = null,
             relatedVideos = relatedVideos.ifEmpty { state.relatedVideos },

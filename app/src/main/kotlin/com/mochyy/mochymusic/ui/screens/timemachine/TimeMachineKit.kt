@@ -74,9 +74,9 @@ internal fun TimeMachineTopBar(title: String, onBack: () -> Unit, trailing: @Com
 @Composable
 internal fun tmTopInset(): Dp = WindowInsets.stableStatusBars.asPaddingValues().calculateTopPadding()
 
-/** The bottom edge of the screen: with the nav bar hidden, only the system's own bar is left. */
+/** The bottom edge of the screen: with the nav bar hidden, only the system's own bar is left; if not, over the mini player and the tabs. */
 @Composable
-internal fun tmBottomInset(): Dp = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
+internal fun tmBottomInset(): Dp = com.mochyy.mochymusic.ui.component.barsBottomPadding()
 
 /** Inter 800 with the tight tracking of the posters (-0.07 em). */
 internal fun tmGiantStyle(size: Int, color: Color = Color.White): TextStyle =

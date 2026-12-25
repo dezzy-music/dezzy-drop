@@ -121,6 +121,7 @@ import kotlinx.coroutines.launch
 import com.mochyy.mochymusic.ui.component.navigateToTab
 import com.mochyy.mochymusic.ui.component.RemoteFocus
 import com.mochyy.mochymusic.ui.screens.social.playSong
+import com.mochyy.mochymusic.i18n.appText
 
 private data class SearchCategory(
     val titleRes: Int,
@@ -293,11 +294,16 @@ fun OnlineSearchResult(
     val top = remember(summary, viewModel.query) {
         summary?.let { pickTopResult(it.summaries.flatMap { section -> section.items }, viewModel.query) }
     }
+    val appFace by com.mochyy.mochymusic.utils.rememberEnumPreference(
+        com.mochyy.mochymusic.constants.AppFaceKey,
+        com.mochyy.mochymusic.constants.AppFace.DEZZY,
+    )
+    val isFirma = appFace == com.mochyy.mochymusic.constants.AppFace.FIRMA
 
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(SearchColors.page(pureBlack))
+            .background(if (isFirma) MaterialTheme.colorScheme.background else SearchColors.page(pureBlack))
     ) {
         BoxWithConstraints(
             modifier = Modifier
@@ -311,7 +317,16 @@ fun OnlineSearchResult(
                 state = listState,
                 modifier = Modifier.fillMaxSize(),
                 contentPadding = PaddingValues(
-                    top = if (landscape) statusTop + SearchTopClearance + 34.dp + 18.dp else searchTopBarHeight(withTitle = true, extra = 46.dp),
+                    // with more than one source the header has a second 34dp chip row over the result kinds, plus the 8dp between them
+                    top = if (landscape) {
+                        statusTop + SearchTopClearance + 34.dp + 18.dp +
+                            if (viewModel.sources.size > 1) 42.dp else 0.dp
+                    } else {
+                        searchTopBarHeight(
+                            withTitle = true,
+                            extra = if (viewModel.sources.size > 1) 88.dp else 46.dp,
+                        )
+                    },
                     bottom = bottomInset + 24.dp,
                 ),
             ) {
@@ -401,7 +416,7 @@ fun OnlineSearchResult(
                                 item(key = "svc_top_card") {
                                     ServiceTopResultCard(
                                         title = topArtist.name,
-                                        subtitle = listOfNotNull("Artist", topArtist.genres.firstOrNull(), activeServiceName).joinToString(" · "),
+                                        subtitle = listOfNotNull(appText(R.string.item_kind_artist), topArtist.genres.firstOrNull(), activeServiceName).joinToString(" · "),
                                         artworkUrl = topArtist.artworkUrl,
                                         circle = true,
                                         onClick = { viewModel.startArtistRadio(topArtist, playerConnection) },
@@ -636,17 +651,33 @@ fun OnlineSearchResult(
                     } else {
                         if (top != null) {
                             item(key = "top_header") {
-                                SearchSectionHeader(title = stringResource(R.string.search_top_results), ruleAbove = false)
+                                if (isFirma) {
+                                    com.mochyy.mochymusic.ui.firma.search.FirmaSearchResultSectionHeader(
+                                        title = stringResource(R.string.search_top_results),
+                                    )
+                                } else {
+                                    SearchSectionHeader(title = stringResource(R.string.search_top_results), ruleAbove = false)
+                                }
                             }
                             item(key = "top_card") {
                                 val active = mediaMetadata?.id == top.id
-                                TopResultCard(
-                                    item = top,
-                                    isActive = active,
-                                    isPlaying = active && isPlaying,
-                                    onClick = { onItemClick(top) },
-                                    onLongClick = { onItemLongClick(top) },
-                                )
+                                if (isFirma) {
+                                    com.mochyy.mochymusic.ui.firma.search.FirmaSearchTopResultCard(
+                                        item = top,
+                                        onOpen = { onItemClick(top) },
+                                        onPlay = if (top is SongItem) ({ onItemClick(top) }) else null,
+                                        onShuffle = null,
+                                        onMenu = { onItemLongClick(top) },
+                                    )
+                                } else {
+                                    TopResultCard(
+                                        item = top,
+                                        isActive = active,
+                                        isPlaying = active && isPlaying,
+                                        onClick = { onItemClick(top) },
+                                        onLongClick = { onItemLongClick(top) },
+                                    )
+                                }
                                 Spacer(modifier = Modifier.height(22.dp))
                             }
                         }
@@ -659,10 +690,15 @@ fun OnlineSearchResult(
                                 val ruleAbove = !renderedSection
                                 renderedSection = true
                                 item(key = "summary_header_${index}_${section.title}") {
-                                    SearchSectionHeader(
-                                        title = if (index == 0) stringResource(R.string.search_exact_matches) else section.title,
-                                        ruleAbove = ruleAbove,
-                                    )
+                                    val sectionTitle = if (index == 0) stringResource(R.string.search_exact_matches) else section.title
+                                    if (isFirma) {
+                                        com.mochyy.mochymusic.ui.firma.search.FirmaSearchResultSectionHeader(title = sectionTitle)
+                                    } else {
+                                        SearchSectionHeader(
+                                            title = sectionTitle,
+                                            ruleAbove = ruleAbove,
+                                        )
+                                    }
                                 }
                                 val chunked = rows.chunked(columns)
                                 items(

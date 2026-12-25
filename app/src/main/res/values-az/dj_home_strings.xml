@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dj_card_of">%1$d / %2$d</string>
+    <string name="dj_card_offline_title">Bağlantı yoxdur</string>
+    <string name="dj_card_tagline">DJ-iniz · %1$s</string>
+    <string name="dj_card_today">Bu gün %1$s qoyuram.</string>
+    <string name="dj_card_join3">%1$s, %2$s və %3$s</string>
+    <string name="dj_card_today_none">Seansınızı dinlədiklərinizdən qururam.</string>
+    <string name="dj_card_today_short">Bu gün: %1$s və daha %2$d</string>
+    <string name="dj_card_today_short_one">Bu gün: %1$s</string>
+    <string name="dj_card_mood_cd">Əhval seçin, indi: %1$s</string>
+    <string name="dj_card_open_cd">DJ-iniz, DJ guşəsini aç</string>
+    <string name="dj_card_on_air">Efirdə · %1$s</string>
+    <string name="dj_card_open">Guşəni aç</string>
+    <string name="dj_card_follows">Növbədə: %1$s.</string>
+    <string name="dj_card_end_title">Seans bitirilsin?</string>
+    <string name="dj_card_end_body">Musiqi davam edir, sadəcə DJ danışmağı dayandırır.</string>
+    <string name="dj_card_keep">Davam et</string>
+    <string name="dj_card_first_label">DJ-inizlə tanış olun</string>
+    <string name="dj_card_first_title">Salam, mən\nsizin DJ-inizəm</string>
+    <string name="dj_card_first_body">Dinlədiklərinizdən seanslar qururam və mahnılar arasında danışıram. Açarlar sizdən.</string>
+    <string name="dj_card_first_short">Öz açarlarınızla</string>
+    <string name="dj_card_meet">Tanış ol</string>
+    <string name="dj_card_offline_tag">DJ-iniz · %1$s · oflayn</string>
+    <string name="dj_card_offline_body">Saxlanmış musiqinizi oxuduram, şəbəkə olanda səsimlə qayıdıram.</string>
+    <string name="dj_card_offline_start">Saxlanmış musiqi ilə başla</string>
+    <string name="dj_card_offline_none">DJ seansınızı qursun deyə internetə qoşulun</string>
+    <string name="dj_card_offline_short">Saxlanmış musiqiniz oxunmağa davam edir</string>
+    <plurals name="dj_card_talk_in">
+        <item quantity="one">%1$d mahnıdan sonra yenə danışacağam.</item>
+        <item quantity="other">%1$d mahnıdan sonra yenə danışacağam.</item>
+    </plurals>
+</resources>

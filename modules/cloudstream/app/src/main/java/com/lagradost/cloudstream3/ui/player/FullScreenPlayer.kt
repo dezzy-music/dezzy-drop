@@ -58,6 +58,7 @@ import com.lagradost.cloudstream3.utils.AppContextUtils.shouldShowPlayerMetadata
 import com.lagradost.cloudstream3.utils.BackPressedCallbackHelper.attachBackPressedCallback
 import com.lagradost.cloudstream3.utils.BackPressedCallbackHelper.detachBackPressedCallback
 import com.lagradost.cloudstream3.utils.DataStoreHelper
+import com.lagradost.cloudstream3.utils.SingleSelectionHelper.showDialog
 import com.lagradost.cloudstream3.utils.UIHelper.colorFromAttribute
 import com.lagradost.cloudstream3.utils.UIHelper.dismissSafe
 import com.lagradost.cloudstream3.utils.UIHelper.fixSystemBarsPadding
@@ -977,6 +978,39 @@ open class FullScreenPlayer : AbstractPlayerFragment<FragmentPlayerBinding>(
         c.restoreSavedSettings()
     }
 
+    private fun showEnhanceDialog() {
+        onPlayerInteraction()
+        val act = activity ?: return
+        val cs = player as? CS3IPlayer ?: return
+        val settingsManager = PreferenceManager.getDefaultSharedPreferences(act)
+        val key = getString(R.string.video_enhance_key)
+        val currentId = settingsManager.getInt(key, VideoEnhancePreset.OFF.id)
+        val options = listOf(
+            VideoEnhancePreset.OFF to getString(R.string.video_enhance_off),
+            VideoEnhancePreset.SOFT to getString(R.string.video_enhance_soft),
+            VideoEnhancePreset.CINEMA to getString(R.string.video_enhance_cinema),
+            VideoEnhancePreset.STRONG to getString(R.string.video_enhance_strong),
+        )
+        val selectedIndex = options.indexOfFirst { it.first.id == currentId }.coerceAtLeast(0)
+        act.showDialog(
+            options.map { it.second },
+            selectedIndex,
+            getString(R.string.video_enhance_title),
+            true,
+            { activity?.hideSystemUI() },
+        ) { chosen ->
+            val preset = options[chosen].first
+            settingsManager.edit().putInt(key, preset.id).apply()
+            playerBinding?.playerEnhanceBtt?.text = if (preset == VideoEnhancePreset.OFF) {
+                getString(R.string.video_enhance_title)
+            } else {
+                "${getString(R.string.video_enhance_title)}: ${options[chosen].second}"
+            }
+            cs.setVideoEnhancePreset(act, preset)
+            activity?.hideSystemUI()
+        }
+    }
+
     private fun onClickChange() {
         isShowing = !isShowing
         if (isShowing) autoHide()
@@ -1462,6 +1496,21 @@ open class FullScreenPlayer : AbstractPlayerFragment<FragmentPlayerBinding>(
             }
             playerBinding?.apply {
                 playerSpeedBtt.isVisible = playBackSpeedEnabled
+                val enhanceSupported = context?.let { CloudStreamPlayback.videoEnhancerBridge?.isSupported(it) } == true
+                playerEnhanceBtt.isVisible = enhanceSupported
+                if (enhanceSupported) {
+                    val ctx = playerEnhanceBtt.context
+                    val currentPreset = VideoEnhancePreset.fromId(
+                        PreferenceManager.getDefaultSharedPreferences(ctx)
+                            .getInt(ctx.getString(R.string.video_enhance_key), VideoEnhancePreset.OFF.id)
+                    )
+                    playerEnhanceBtt.text = when (currentPreset) {
+                        VideoEnhancePreset.OFF -> ctx.getString(R.string.video_enhance_title)
+                        VideoEnhancePreset.SOFT -> "${ctx.getString(R.string.video_enhance_title)}: ${ctx.getString(R.string.video_enhance_soft)}"
+                        VideoEnhancePreset.CINEMA -> "${ctx.getString(R.string.video_enhance_title)}: ${ctx.getString(R.string.video_enhance_cinema)}"
+                        VideoEnhancePreset.STRONG -> "${ctx.getString(R.string.video_enhance_title)}: ${ctx.getString(R.string.video_enhance_strong)}"
+                    }
+                }
                 playerCompressorBtt.isVisible = playBackCompressorEnabled
                 if (playBackCompressorEnabled) {
                     restoreCompressorSettings()
@@ -1536,6 +1585,12 @@ open class FullScreenPlayer : AbstractPlayerFragment<FragmentPlayerBinding>(
                 showCompressorDialog()
             }
 
+            playerEnhanceBtt.setOnClickListener {
+                onPlayerInteraction()
+                autoHide()
+                showEnhanceDialog()
+            }
+
             playerSkipOp.setOnClickListener {
                 onPlayerInteraction()
                 autoHide()
@@ -1569,6 +1624,21 @@ open class FullScreenPlayer : AbstractPlayerFragment<FragmentPlayerBinding>(
             playerSubtitleOffsetBtt.setOnClickListener {
                 onPlayerInteraction()
                 showSubtitleOffsetDialog()
+            }
+
+            // Dezzy: cast button, only visible when the host app set a CastBridge (see GeneratorPlayer.loadLink)
+            playerCastBtt?.isVisible = false
+            playerCastBtt?.setOnClickListener {
+                onPlayerInteraction()
+                val bridge = CloudStreamPlayback.castBridge
+                val host = activity
+                if (bridge != null && host != null) {
+                    try {
+                        bridge.openDevices(host)
+                    } catch (t: Throwable) {
+                        logError(t)
+                    }
+                }
             }
 
             playerGoBack.setOnClickListener {

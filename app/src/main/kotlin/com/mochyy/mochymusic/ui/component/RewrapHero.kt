@@ -60,6 +60,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.isActive
 import java.time.LocalDate
 import kotlin.math.sin
+import com.mochyy.mochymusic.i18n.appText
 
 // the year that's out, for the hero card and the year card it shares
 class RewrapHeroCard internal constructor(internal val bundle: RewarpBundle) {
@@ -71,7 +72,7 @@ class RewrapHeroCard internal constructor(internal val bundle: RewarpBundle) {
 @Immutable
 data class RewrapHeroItem(val card: RewrapHeroCard) : HeroCarouselItem {
     override fun label(isPlaying: Boolean): HeroLabel = HeroLabel("Rewrap", textRes = R.string.rw_brand_name)
-    override val mainText: String = "Your yearly rewrap is here"
+    override val mainText: String get() = appText(R.string.txt_your_yearly_rewrap_is_here)
     override val subText: String = ""
     override val thumbnailUrl: String? = null
     override val mediaId: String? = null

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="intro_lang_title">Quelle langue souhaitez-vous ?</string>
+    <string name="intro_lang_sub">Vous pourrez la changer à tout moment.</string>
+    <string name="intro_lang_phone">Langue de votre téléphone</string>
+    <string name="intro_face_title">Comment voulez-vous voir l\'app ?</string>
+    <string name="intro_face_sub">Même app, même musique. Seul le style change. Les deux interfaces acceptent une image en arrière-plan.</string>
+    <string name="intro_face_mochy_desc">Noir, effet verre et barre flottante</string>
+    <string name="intro_face_dezzy_desc">Chaleureux, aux couleurs de votre musique</string>
+    <string name="intro_face_use_mochy">Utiliser Mochy</string>
+    <string name="intro_face_use_dezzy">Utiliser Dezzy</string>
+    <string name="intro_face_full_hint">Touchez pour voir en plein écran</string>
+    <string name="intro_face_swipe">Balayez pour voir l\'autre.</string>
+    <string name="intro_look_title">Personnalisez-la</string>
+    <string name="intro_look_sub">Arrière-plan et couleur. Ou passez cette étape.</string>
+    <string name="intro_look_image">Votre photo</string>
+    <string name="intro_look_image_failed">Impossible d\'utiliser cette photo. Essayez-en une autre.</string>
+</resources>

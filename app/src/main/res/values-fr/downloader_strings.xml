@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="link_download_detect">Suggérer les liens du presse-papiers</string>
+    <string name="link_download_link">Lien public</string>
+    <string name="link_download_inspect">Voir les options</string>
+    <string name="link_download_private">Ce lien est privé</string>
+    <string name="link_download_unsupported">Aucun téléchargement sans filigrane pris en charge pour ce lien</string>
+    <string name="link_download_network">Pas de connexion. Le téléchargement reprendra au retour du réseau.</string>
+    <string name="link_download_waiting">En attente de téléchargement</string>
+    <string name="link_download_no_space">Espace insuffisant</string>
+    <string name="link_download_storage">Autorisez l\'accès au stockage pour enregistrer le fichier</string>
+    <string name="link_download_progress">Téléchargements : %1$d · %2$d %%</string>
+    <string name="link_download_audio">Audio</string>
+    <string name="link_download_mp3">MP3 320</string>
+    <string name="link_download_m4a">M4A</string>
+    <string name="link_download_opus">Opus</string>
+    <string name="link_download_photos">Photos</string>
+    <string name="link_download_remember">Mémoriser mon choix</string>
+    <string name="link_download_save_song">Enregistrer comme titre</string>
+    <string name="link_download_flow">Téléchargements vidéo</string>
+    <string name="link_download_wallpaper">Définir en fond d\'écran</string>
+    <string name="link_download_wallpaper_ok">Fond d\'écran appliqué</string>
+    <string name="link_download_your_videos">Vos vidéos</string>
+    <string name="link_download_import">Importer des fichiers</string>
+    <string name="link_download_scan">Scanner à nouveau</string>
+    <string name="link_download_pick_files">Choisir des fichiers</string>
+    <string name="link_download_import_video">Importer des vidéos</string>
+    <string name="link_download_import_music">Importer de la musique</string>
+    <string name="link_download_copied">Vidéos importées</string>
+</resources>

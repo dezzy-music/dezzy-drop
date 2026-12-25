@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- update card: new version, previews, download -->
+<resources>
+    <string name="upc_new_version">Versión nueva</string>
+    <string name="upc_you_have">Tienes la %1$s</string>
+    <string name="upc_you_now_have">Ya tienes</string>
+    <string name="upc_update">Actualizar</string>
+    <string name="upc_update_size">Actualizar · %1$s</string>
+    <string name="upc_use_data_size">Usar mis datos · %1$s</string>
+    <string name="upc_metered_note">Estás con datos móviles. Las actualizaciones sólo se descargan con Wi-Fi, salvo que lo permitas.</string>
+    <string name="upc_later">Más tarde</string>
+    <string name="upc_install">Instalar</string>
+    <string name="upc_section_new">Nuevo</string>
+    <string name="upc_section_improved">Mejorado</string>
+    <string name="upc_section_fixed">Corregido</string>
+    <string name="upc_expand">Ver todo lo nuevo</string>
+    <string name="upc_collapse">Volver a la tarjeta</string>
+    <string name="upc_downloading">Descargando %1$s</string>
+    <string name="upc_progress_of">%1$d de %2$d MB</string>
+    <string name="upc_ready_title">%1$s está lista</string>
+    <string name="upc_ready_text">Tu música y tus listas se quedan</string>
+    <string name="upc_failed_title">No se pudo descargar</string>
+    <string name="upc_failed_text">Revisa tu conexión e inténtalo de nuevo.</string>
+    <string name="upc_retry">Reintentar</string>
+    <string name="upc_cancel_download">Cancelar la descarga</string>
+    <string name="upc_close">Cerrar</string>
+    <string name="upc_perm_title">Deja que Dezzy se actualice</string>
+    <string name="upc_perm_text">Android pide este permiso una sola vez. Actívalo y vuelves aquí para instalar.</string>
+    <string name="upc_perm_grant">Dar permiso</string>
+    <string name="upc_perm_not_now">Ahora no</string>
+    <string name="upc_try_now">Pruébalo ahora</string>
+    <string name="upc_settings_title">Actualizaciones</string>
+    <string name="upc_status_latest">Tienes la última versión</string>
+    <string name="upc_status_available">Hay una versión nueva: %1$s</string>
+    <string name="upc_status_offline">Sin conexión</string>
+    <string name="upc_check_now">Buscar ahora</string>
+    <string name="upc_see_news">Ver novedades</string>
+    <string name="upc_notify_open">Avisarme al abrir la app</string>
+    <string name="upc_notify_open_desc">Una vez por versión</string>
+    <string name="upc_wifi_only">Descargar sólo con Wi-Fi</string>
+    <string name="upc_wifi_only_desc">No gasta tus datos</string>
+    <string name="upc_this_version">Novedades de esta versión</string>
+    <string name="upc_past_versions">Versiones anteriores</string>
+    <string name="upc_past_versions_desc">Lo que trajo cada una</string>
+    <string name="upc_no_past">No se encontraron versiones anteriores</string>
+    <string name="upc_mark_desc">Marca de la app</string>
+</resources>

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ext_title">Extensions films et séries</string>
+    <string name="ext_included">Incluses</string>
+    <string name="ext_added">Ajoutées par vous</string>
+    <string name="ext_off">Désactivée</string>
+    <string name="ext_responds">Répond</string>
+    <string name="ext_no_response">Ne répond pas</string>
+    <string name="ext_banner_down">%1$s ne répond pas</string>
+    <string name="ext_add_link">Ajouter via un lien</string>
+    <string name="ext_link_hint">Collez le lien de l\'extension</string>
+    <string name="ext_link_invalid">Ce lien n\'est pas une extension valide.</string>
+    <string name="ext_added_ok">Ajoutée.</string>
+    <string name="ext_view_catalog">Voir le catalogue</string>
+    <string name="ext_turn_off">Désactiver</string>
+    <string name="ext_none_title">Rien d\'inclus pour l\'instant</string>
+    <string name="ext_none_body">Dezzy ne contient aucun média. Ajoutez une extension via son lien ; le contenu affiché dépend d\'elle.</string>
+    <string name="ext_languages">Langues</string>
+    <string name="ext_version">Version</string>
+    <string name="ext_catalog_failed">Impossible de charger le catalogue.</string>
+    <string name="ext_card_title">Les extensions incluses sont prêtes</string>
+    <string name="ext_card_body">Dezzy les a ajoutées pour vous. Vous pouvez désactiver chacune d\'elles.</string>
+    <string name="ext_open_stream">Ouvrir Stream</string>
+    <string name="ext_reply_ms">Réponse en %1$d ms</string>
+    <plurals name="ext_plugins_count">
+        <item quantity="one">%1$d extension</item>
+        <item quantity="other">%1$d extensions</item>
+    </plurals>
+</resources>

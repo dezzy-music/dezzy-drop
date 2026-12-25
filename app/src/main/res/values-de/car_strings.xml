@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="car_home_empty">Spiel ein paar Songs auf deinem Handy ab, dann erscheinen deine Empfehlungen hier!</string>
+    <string name="car_recent_lists">Alben und Playlists</string>
+    <string name="car_recent_empty">Songs, die du abspielst, erscheinen hier.</string>
+    <string name="car_list_empty">Hier ist noch nichts drin.</string>
+    <string name="car_couldnt_load">Konnte nicht geladen werden. Prüfe deine Verbindung und versuche es erneut.</string>
+    <string name="car_shuffle">Zufallswiedergabe</string>
+    <string name="car_lyrics_on_player">Im Player</string>
+    <string name="car_lyrics_none">Kein Songtext für diesen Song.</string>
+    <string name="car_lyrics_player_on">Songtexte können jetzt während der Fahrt im Player erscheinen – hey, noch Beta!</string>
+    <string name="car_lyrics_player_off">Songtexte im Player sind aus.</string>
+    <string name="car_pair_code">Kopplungscode</string>
+    <string name="car_pair_status">Status</string>
+    <string name="car_pair_how">So koppelst du</string>
+    <string name="car_pair_steps">Öffne Dezzy auf dem anderen Handy, geh zu Einstellungen › Geräteintegration › Gerät hinzufügen und gib diesen Code ein. Beide Handys brauchen dasselbe WLAN.</string>
+    <string name="car_pair_waiting">Nicht verbunden. Warte auf ein Handy zum Koppeln.</string>
+    <string name="car_pair_connected">Verbunden mit %1$s</string>
+    <plurals name="car_pair_connected_more">
+        <item quantity="one">Verbunden mit %1$s und %2$d weiterem Handy</item>
+        <item quantity="other">Verbunden mit %1$s und %2$d weiteren Handys</item>
+    </plurals>
+    <string name="car_pair_getting_code">Code wird vorbereitet…</string>
+</resources>

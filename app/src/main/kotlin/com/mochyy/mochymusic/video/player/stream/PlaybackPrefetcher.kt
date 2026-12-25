@@ -22,8 +22,8 @@ object PlaybackPrefetcher {
         TapPrefetch(
             scope = CoroutineScope(SupervisorJob() + Dispatchers.IO),
             extract = { videoId -> InnerTubeVideoStreamExtractor.extractForPage(videoId) },
-            identity = { WebPoTokenSession.identityGeneration },
-            nowMs = SystemClock::elapsedRealtime,
+            identity = InnerTubeVideoStreamExtractor::combinedIdentityGeneration,
+            nowMs = { runCatching { SystemClock.elapsedRealtime() }.getOrElse { System.nanoTime() / 1_000_000L } },
         )
 
     /**

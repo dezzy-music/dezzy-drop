@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="customise_widgets">Widgets</string>
+    <string name="wst_open">Choose a widget</string>
+    <string name="wst_open_desc">Put your music on the home screen in the style you like</string>
+    <string name="wst_title">Widget style</string>
+    <string name="wst_subtitle">Shows what\'s playing</string>
+    <string name="wst_preview_hint">This is how it will look on your screen</string>
+    <string name="wst_size_large">Large</string>
+    <string name="wst_size_square">Square</string>
+    <string name="wst_size_bar">Bar</string>
+    <string name="wst_lyrics">Lyrics</string>
+    <string name="wst_disc">Disc</string>
+    <string name="wst_full_cover">Full cover</string>
+    <string name="wst_controls">Controls</string>
+    <string name="wst_polaroid">Polaroid</string>
+    <string name="wst_recent">Recent</string>
+    <string name="wst_vinyl">Vinyl</string>
+    <string name="wst_cover">Cover</string>
+    <string name="wst_mini">Mini</string>
+    <string name="wst_background">Background</string>
+    <string name="wst_bg_cover">Cover</string>
+    <string name="wst_bg_light">Light</string>
+    <string name="wst_bg_dark">Dark</string>
+    <string name="wst_bg_clear">Clear</string>
+    <string name="wst_like_button">Like button</string>
+    <string name="wst_progress_bar">Progress bar</string>
+    <string name="wst_continue">Continue</string>
+    <string name="wst_add">Put on my home screen</string>
+    <string name="wst_save">Save</string>
+    <string name="wst_back">Back</string>
+    <string name="wst_pin_unsupported">Your phone doesn\'t let apps add widgets. Press and hold the home screen, open Widgets and pick Dezzy.</string>
+    <string name="wst_play">Play</string>
+    <string name="wst_pause">Pause</string>
+    <string name="wst_like">Like</string>
+    <string name="wst_shuffle">Shuffle</string>
+    <string name="wst_recent_title">Keep listening</string>
+    <string name="wst_recent_hint">Tap one to play it</string>
+    <string name="wst_idle_title">Nothing playing</string>
+    <string name="wst_idle_hint">Tap to continue with %1$s</string>
+</resources>

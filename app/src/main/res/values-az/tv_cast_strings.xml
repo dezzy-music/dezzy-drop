@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cast_tv_no_video">Bu mahnının rəsmi videosu yoxdur</string>
+    <string name="cast_tv_no_sync">Mətni bu video ilə sinxronlaşdırmaq olmadı</string>
+    <string name="cast_tv_unsupported">Televizor bu faylı oxuda bilmir, ona görə keçildi</string>
+    <string name="cast_tv_radio_codec">Televizor bu stansiyanı oxuda bilmir, burada oxunmağa davam edir</string>
+    <string name="cast_tv_radio_dropped">Stansiya televizorda dayandı, burada oxunmağa davam edir</string>
+    <string name="cast_tv_external_failed">%1$s bunu oxuda bilmədi</string>
+    <string name="cast_roku_open_channel">Roku-nuz məhdud rejimdədir. Qoşulmaq üçün televizorda Dezzy kanalını açın.</string>
+    <string name="cast_roku_not_installed">Bu Roku-da Dezzy kanalı quraşdırılmayıb.</string>
+</resources>

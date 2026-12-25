@@ -8,6 +8,8 @@ import com.mochyy.mochymusic.db.entities.Song
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withContext
+import com.mochyy.mochymusic.R
+import com.mochyy.mochymusic.i18n.appText
 
 /** liked songs and library playlists as a csv mochy imports back exactly (rows carry the youtube id) and other tools can read (tunemymusic column names) */
 object MochyCsvExporter {
@@ -27,7 +29,7 @@ object MochyCsvExporter {
         var playlistSongs = 0
         playlists.forEach { playlist ->
             // two playlists with one name would merge on import; keep them apart
-            var name = playlist.playlist.name.ifBlank { "Untitled playlist" }
+            var name = playlist.playlist.name.ifBlank { appText(R.string.txt_untitled_playlist) }
             var suffix = 2
             while (!usedNames.add(name)) name = "${playlist.playlist.name} ($suffix)".also { suffix++ }
 

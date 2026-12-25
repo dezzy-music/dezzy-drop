@@ -1,0 +1,762 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vid_app_name">Dezzy</string>
+    <string name="vid_music_refresh_failed">无法刷新音乐</string>
+    <plurals name="vid_subscriptions_refresh_progress_template">
+        <item quantity="other">正在刷新第 %1$d / %2$d 个频道</item>
+    </plurals>
+    <plurals name="vid_subscriptions_refresh_checks_template">
+        <item quantity="other">正在检查第 %1$d / %2$d 个频道的 Shorts 与直播</item>
+    </plurals>
+    <plurals name="vid_subscriptions_last_refreshed_template">
+        <item quantity="other">上次刷新 %1$s - 已检查 %2$d 个视频</item>
+    </plurals>
+    <plurals name="vid_subscriptions_failed_channels_title">
+        <item quantity="other">%d 个频道无法加载</item>
+    </plurals>
+    <string name="vid_shorts">Shorts</string>
+    <string name="vid_history_tab_shorts">Shorts</string>
+    <plurals name="vid_download_all_confirmation">
+        <item quantity="other">要下载全部 %1$d 个视频吗？这可能会占用大量存储空间。</item>
+    </plurals>
+    <string name="vid_lyrics_repeat_count">(×%1$d)</string>
+    <string name="vid_player_appearance_sleep_timer_button_title">睡眠定时器按钮</string>
+    <string name="vid_player_appearance_sleep_timer_button_subtitle">显示在队列按钮旁边</string>
+    <string name="vid_cover_shape_sunny">阳光</string>
+    <string name="vid_cover_shape_very_sunny">烈日</string>
+    <string name="vid_cover_shape_cookie_4">饼干 4</string>
+    <string name="vid_cover_shape_cookie_6">饼干 6</string>
+    <string name="vid_cover_shape_cookie_7">饼干 7</string>
+    <string name="vid_cover_shape_cookie_9">饼干 9</string>
+    <string name="vid_cover_shape_cookie_12">饼干 12</string>
+    <string name="vid_cover_shape_clover_4">四叶草</string>
+    <string name="vid_cover_shape_clover_8">八叶草</string>
+    <string name="vid_cover_shape_burst">爆裂</string>
+    <string name="vid_cover_shape_soft_burst">柔和爆裂</string>
+    <string name="vid_cover_shape_boom">砰然</string>
+    <string name="vid_cover_shape_soft_boom">柔和砰然</string>
+    <string name="vid_cover_shape_puffy">蓬松</string>
+    <string name="vid_cover_shape_puffy_diamond">蓬松菱形</string>
+    <string name="vid_cover_shape_bun">圆包</string>
+    <plurals name="vid_player_appearance_cover_shapes_count">
+        <item quantity="other">%d 种形状</item>
+    </plurals>
+    <plurals name="vid_queue_track_count">
+        <item quantity="other">%1$d 首音轨</item>
+    </plurals>
+    <string name="vid_lyrics_share_size_square">1:1</string>
+    <string name="vid_audio_bitrate_kbps_template">%1$d kbps</string>
+    <string name="vid_explicit_badge">E</string>
+    <string name="vid_share_link_only_template">https://youtube.com/watch?v=%1$s</string>
+    <plurals name="vid_channels_count">
+        <item quantity="other">%d 个频道</item>
+    </plurals>
+    <string name="vid_itag">iTag</string>
+    <string name="vid_video_metadata_template">%1$s • %2$s • %3$s</string>
+    <string name="vid_video_metadata_short_template">%1$s • %2$s</string>
+    <plurals name="vid_comments_oldest_capped">
+        <item quantity="other">最近 %1$d 条评论中最旧的一条</item>
+    </plurals>
+    <string name="vid_comment_time_edited_template">%1$s（%2$s）</string>
+    <plurals name="vid_view_replies_template">
+        <item quantity="other">查看 %1$d 条回复</item>
+    </plurals>
+    <plurals name="vid_comment_folded_replies">
+        <item quantity="other">%1$d 条回复</item>
+    </plurals>
+    <string name="vid_nav_shorts">Shorts</string>
+    <string name="vid_app_name_uppercase">DEZZY</string>
+    <string name="vid_notification_badge_9_plus">9+</string>
+    <plurals name="vid_videos_curated_template">
+        <item quantity="other">为你精选 %1$d 个视频</item>
+    </plurals>
+    <plurals name="vid_course_lessons_count">
+        <item quantity="other">课程 · %d 节</item>
+    </plurals>
+    <plurals name="vid_videos_count_template">
+        <item quantity="other">%1$d 个视频</item>
+    </plurals>
+    <plurals name="vid_songs_count_template">
+        <item quantity="other">%1$d 首歌曲</item>
+    </plurals>
+    <plurals name="vid_playlists_count_template">
+        <item quantity="other">%1$d 个播放列表</item>
+    </plurals>
+    <plurals name="vid_shorts_count_template">
+        <item quantity="other">%1$d 个 Short</item>
+    </plurals>
+    <plurals name="vid_library_items_count">
+        <item quantity="other">%1$d 项</item>
+    </plurals>
+    <string name="vid_metadata_separator">·</string>
+    <string name="vid_list_separator_dot">" · "</string>
+    <string name="vid_player_time_separator"> / </string>
+    <plurals name="vid_downloads_recovered_count">
+        <item quantity="other">发现来自先前安装的 %d 个下载</item>
+    </plurals>
+    <string name="vid_explicit">E</string>
+    <string name="vid_search_feature_4k">4K</string>
+    <string name="vid_search_feature_hdr">HDR</string>
+    <string name="vid_search_feature_360">360°</string>
+    <string name="vid_search_feature_vr180">VR180</string>
+    <string name="vid_search_feature_3d">3D</string>
+    <string name="vid_filter_4k">4K</string>
+    <string name="vid_quality_badge_2k">2K</string>
+    <string name="vid_quality_badge_qhd">QHD</string>
+    <string name="vid_quality_badge_fhd">FHD</string>
+    <string name="vid_quality_badge_sd">SD</string>
+    <string name="vid_quality_badge_height_template">%1$dp</string>
+    <plurals name="vid_notes_count">
+        <item quantity="other">%d 条笔记</item>
+    </plurals>
+    <plurals name="vid_notes_deleted">
+        <item quantity="other">已删除 %d 条笔记</item>
+    </plurals>
+    <string name="vid_channel_post_image_count">%1$d / %2$d</string>
+    <string name="vid_channel_post_poll_votes">%1$s</string>
+    <string name="vid_tab_shorts">Shorts</string>
+    <string name="vid_post_load_failed">无法加载此动态</string>
+    <string name="vid_channel_all_watched_title">这里的内容你都看完了</string>
+    <string name="vid_channel_all_watched_body">新视频会显示在这里，直到你观看为止。</string>
+    <string name="vid_channel_none_watched_body">你看完的视频会显示在这里。</string>
+    <string name="vid_notifications_meta">%1$s · %2$s</string>
+    <plurals name="vid_notifications_removed_count">
+        <item quantity="other">已移除 %d 条通知</item>
+    </plurals>
+    <plurals name="vid_notifications_channel_uploads">
+        <item quantity="other">上传了 %d 个视频</item>
+    </plurals>
+    <string name="vid_notifications_channel_open">显示视频</string>
+    <string name="vid_notifications_channel_closed">隐藏视频</string>
+    <plurals name="vid_notifications_clear_body">
+        <item quantity="other">这将移除 %d 条通知，此操作无法撤销。</item>
+    </plurals>
+    <plurals name="vid_deep_flow_duration_hours">
+        <item quantity="other">%1$d 小时</item>
+    </plurals>
+    <string name="vid_notif_inbox_title">收件箱</string>
+    <string name="vid_notif_inbox_all">全部订阅</string>
+    <string name="vid_notif_inbox_belled">已开启小铃铛的频道</string>
+    <string name="vid_notif_inbox_dialog_body">手机通知仍遵循各个频道的小铃铛设置。</string>
+    <string name="vid_notif_type_shorts">Shorts</string>
+    <plurals name="vid_appearance_themes_count_all">
+        <item quantity="other">%1$d 套主题</item>
+    </plurals>
+    <string name="vid_appearance_variant_amoled">AMOLED</string>
+    <string name="vid_icon_name_flow_light">Flow 浅色</string>
+    <string name="vid_icon_name_flow_play">Flow 播放</string>
+    <string name="vid_icon_name_dynamic">Material You</string>
+    <string name="vid_icon_name_material_sky">Material 天空</string>
+    <string name="vid_icon_name_material_mint">Material 薄荷</string>
+    <string name="vid_icon_name_expressive_scallop">扇贝</string>
+    <string name="vid_icon_name_expressive_segmented">分段 F</string>
+    <string name="vid_icon_name_expressive_play">暖阳播放</string>
+    <string name="vid_icon_name_expressive_sky">晴空四叶草</string>
+    <string name="vid_icon_name_expressive_mint">薄荷之花</string>
+    <string name="vid_icon_name_expressive_cookie">夜色饼干</string>
+    <string name="vid_stats_line">%1$s：%2$s</string>
+    <string name="vid_player_fullscreen_seekbar_width_value">%1$d dp</string>
+    <plurals name="vid_lyrics_providers_enabled">
+        <item quantity="other">已启用 %1$d / %2$d 个来源</item>
+    </plurals>
+    <string name="vid_lyrics_provider_lrclib">LrcLib</string>
+    <string name="vid_lyrics_provider_better_lyrics">Better Lyrics</string>
+    <string name="vid_lyrics_provider_simpmusic">SimpMusic</string>
+    <string name="vid_lyrics_provider_lyrics_plus">LyricsPlus</string>
+    <string name="vid_lyrics_provider_lrc_red">lrc.red</string>
+    <string name="vid_lyrics_provider_paxsenix">Apple Music (Paxsenix)</string>
+    <string name="vid_lyrics_provider_unison">Unison</string>
+    <string name="vid_lyrics_provider_amll">AMLL</string>
+    <string name="vid_lyrics_provider_youtube_music">YouTube Music</string>
+    <string name="vid_theme_name_material_you">Material You</string>
+    <string name="vid_theme_name_green_apple">青苹果</string>
+    <string name="vid_theme_name_yin_yang">阴阳</string>
+    <string name="vid_theme_name_strawberry_daiquiri">草莓代基里</string>
+    <string name="vid_theme_name_tide">潮汐</string>
+    <string name="vid_theme_name_caffeine">咖啡因</string>
+    <string name="vid_settings_watch_actions_title">操作按钮</string>
+    <string name="vid_settings_watch_actions_summary">选择并排列视频下方的按钮</string>
+    <string name="vid_settings_watch_actions_all_hidden">已隐藏所有按钮</string>
+    <string name="vid_watch_action_like_dislike">赞与踩</string>
+    <string name="vid_content_settings_header_shorts">Shorts</string>
+    <string name="vid_content_settings_search_shorts_title">搜索中的 Shorts</string>
+    <string name="vid_content_settings_search_shorts_subtitle">隐藏 Shorts 时仍在搜索中保留 Shorts 标签</string>
+    <string name="vid_content_settings_channel_videos_tab_title">打开频道时默认进入视频页</string>
+    <string name="vid_content_settings_channel_videos_tab_subtitle">默认显示「视频」而非「首页」</string>
+    <string name="vid_content_settings_subs_search_global_title">搜索整个 YouTube</string>
+    <string name="vid_content_settings_subs_search_global_subtitle">搜索按钮会打开应用全局搜索</string>
+    <string name="vid_settings_nav_hide_top_search_title">隐藏顶栏搜索按钮</string>
+    <string name="vid_settings_nav_hide_top_search_summary">改用搜索标签页</string>
+    <string name="vid_settings_local_media_nav_tab_title">在导航栏显示本地媒体</string>
+    <string name="vid_settings_local_media_nav_tab_subtitle">在底部导航栏添加「本地媒体」标签页</string>
+    <string name="vid_proxy_type_http">HTTP</string>
+    <string name="vid_proxy_type_socks5">SOCKS5</string>
+    <plurals name="vid_player_settings_shorts_playback_mode_auto_interval_summary">
+        <item quantity="other">每 %1$d 秒自动滑动</item>
+    </plurals>
+    <plurals name="vid_player_settings_shorts_auto_scroll_seconds_template">
+        <item quantity="other">%1$d 秒</item>
+    </plurals>
+    <plurals name="vid_player_settings_autoplay_countdown_seconds_template">
+        <item quantity="other">%1$d 秒</item>
+    </plurals>
+    <string name="vid_playback_speed_multiplier">%1$s×</string>
+    <string name="vid_playback_speed_multiplier_precise">%1$.2f×</string>
+    <string name="vid_player_settings_stable_volume">稳定音量</string>
+    <string name="vid_player_settings_stable_volume_summary">平衡较响与较轻的片段</string>
+    <string name="vid_player_settings_stable_volume_unavailable">此视频不支持</string>
+    <string name="vid_player_settings_sponsorblock">SponsorBlock</string>
+    <string name="vid_player_settings_dearrow">DeArrow</string>
+    <string name="vid_dearrow_badge">DeArrow</string>
+    <plurals name="vid_player_settings_double_tap_seek_subtitle">
+        <item quantity="other">双击两侧每次快进/快退 %1$d 秒</item>
+    </plurals>
+    <string name="vid_player_settings_seek_indicator">快进/快退指示器</string>
+    <string name="vid_player_settings_seek_indicator_summary">双击跳转时在视频上的显示方式</string>
+    <string name="vid_player_settings_two_finger_speed_swipe">双指滑动调速</string>
+    <string name="vid_player_settings_two_finger_speed_swipe_summary">全屏时双指上下滑动</string>
+    <string name="vid_player_settings_hold_speed_slide">长按时滑动调速</string>
+    <string name="vid_player_settings_hold_speed_slide_summary">长按期间左右滑动以调整倍速</string>
+    <string name="vid_quality_144p">144p</string>
+    <string name="vid_quality_240p">240p</string>
+    <string name="vid_quality_360p">360p</string>
+    <string name="vid_quality_480p">480p</string>
+    <string name="vid_quality_2160p_4k">2160p 4K</string>
+    <plurals name="vid_disk_read_ahead_minutes">
+        <item quantity="other">%1$d 分钟</item>
+    </plurals>
+    <string name="vid_cache_size_1gb">1 GB</string>
+    <string name="vid_cache_size_2gb">2 GB</string>
+    <string name="vid_cache_size_5gb">5 GB</string>
+    <string name="vid_cache_size_500mb_plain">500 MB</string>
+    <string name="vid_cache_size_unit_mb">MB</string>
+    <string name="vid_cache_size_unit_gb">GB</string>
+    <string name="vid_cache_size_mb_value">%1$s MB</string>
+    <string name="vid_cache_size_gb_value">%1$s GB</string>
+    <string name="vid_view_count_billion_suffix">B</string>
+    <string name="vid_view_count_million_suffix">M</string>
+    <string name="vid_view_count_thousand_suffix">K</string>
+    <plurals name="vid_topics_count_template">
+        <item quantity="other">%1$d 个话题</item>
+    </plurals>
+    <string name="vid_your_interests_desc">选择话题来塑造你的推荐内容。</string>
+    <plurals name="vid_topics_blocked_count_plural">
+        <item quantity="other">%1$d 个话题</item>
+    </plurals>
+    <plurals name="vid_selected_count_template">
+        <item quantity="other">已选 %1$d 项</item>
+    </plurals>
+    <plurals name="vid_every_min_template">
+        <item quantity="other">每 %1$d 分钟</item>
+    </plurals>
+    <plurals name="vid_every_minutes_template">
+        <item quantity="other">每 %1$d 分钟</item>
+    </plurals>
+    <plurals name="vid_sleep_timer_minutes">
+        <item quantity="other">%1$d 分钟</item>
+    </plurals>
+    <plurals name="vid_currently_searches_template">
+        <item quantity="other">当前：%1$d 条搜索记录</item>
+    </plurals>
+    <plurals name="vid_delete_after_days_template">
+        <item quantity="other">%1$d 天后删除</item>
+    </plurals>
+    <plurals name="vid_delete_older_than_template">
+        <item quantity="other">删除早于 %1$d 天的搜索记录</item>
+    </plurals>
+    <plurals name="vid_searches_count_template">
+        <item quantity="other">%1$d 条搜索</item>
+    </plurals>
+    <plurals name="vid_days_count_template">
+        <item quantity="other">%1$d 天</item>
+    </plurals>
+    <string name="vid_import_from_metrolist">从 Metrolist 导入</string>
+    <string name="vid_import_from_metrolist_desc">从 Metrolist 备份文件（.zip）导入音乐播放列表。导入后会出现在你的音乐媒体库中。</string>
+    <string name="vid_import_label_metrolist_playlists">Metrolist 音乐播放列表</string>
+    <string name="vid_import_label_youtube_takeout">YouTube Takeout</string>
+    <plurals name="vid_import_takeout_part_subscriptions">
+        <item quantity="other">%d 个订阅</item>
+    </plurals>
+    <plurals name="vid_import_takeout_part_history">
+        <item quantity="other">%d 条历史记录</item>
+    </plurals>
+    <plurals name="vid_import_takeout_part_playlists">
+        <item quantity="other">%1$d 个播放列表（%2$d 个视频）</item>
+    </plurals>
+    <plurals name="vid_import_takeout_part_music_playlists">
+        <item quantity="other">音乐中的 %d 个播放列表</item>
+    </plurals>
+    <plurals name="vid_import_takeout_part_music_library">
+        <item quantity="other">%d 首 YouTube Music 媒体库歌曲</item>
+    </plurals>
+    <plurals name="vid_import_takeout_part_searches">
+        <item quantity="other">%d 条搜索记录</item>
+    </plurals>
+    <plurals name="vid_import_takeout_part_ads_removed">
+        <item quantity="other">已从历史中移除 %d 条广告</item>
+    </plurals>
+    <plurals name="vid_import_yt_playlist_success_template">
+        <item quantity="other">已导入播放列表“%1$s”，共 %2$d 个视频</item>
+    </plurals>
+    <plurals name="vid_threads_per_download_template">
+        <item quantity="other">每个下载 %1$d 个线程</item>
+    </plurals>
+    <string name="vid_backup_no_file_picker">此电视没有文件选择器，因此无法在此保存或恢复备份。</string>
+    <string name="vid_location_manual_hint">/storage/emulated/0/…</string>
+    <plurals name="vid_threads_count_label">
+        <item quantity="other">%1$d 个线程</item>
+    </plurals>
+    <string name="vid_donation_prompt_methods">Open Collective · Patreon · Bitcoin · Ethereum · Solana · USDT · Monero</string>
+    <string name="vid_about_creator_name">A-EDev</string>
+    <string name="vid_about_website_address">flow-tube.org</string>
+    <string name="vid_about_reddit">Reddit</string>
+    <string name="vid_about_reddit_subtitle">r/Dezzy_Official</string>
+    <string name="vid_about_license_name">GNU GPL v3</string>
+    <string name="vid_v_version_template">v%1$s (%2$s)</string>
+    <string name="vid_github_label">GitHub</string>
+    <plurals name="vid_remove_selected_videos_title">
+        <item quantity="other">移除 %1$d 个视频？</item>
+    </plurals>
+    <plurals name="vid_onboarding_channels_added_count">
+        <item quantity="other">已添加 %1$d 个频道</item>
+    </plurals>
+    <plurals name="vid_master_restore_waiting">
+        <item quantity="other">主备份已恢复。下次打开 %1$s 时将完成恢复。</item>
+    </plurals>
+    <plurals name="vid_onboarding_import_count">
+        <item quantity="other">%d 个导入项</item>
+    </plurals>
+    <plurals name="vid_onboarding_pick_more">
+        <item quantity="other">再选 %d 个</item>
+    </plurals>
+    <plurals name="vid_onboarding_ready_interests">
+        <item quantity="other">%d 个兴趣</item>
+    </plurals>
+    <plurals name="vid_onboarding_ready_channels">
+        <item quantity="other">%d 个频道</item>
+    </plurals>
+    <plurals name="vid_onboarding_ready_imports">
+        <item quantity="other">%d 个导入项</item>
+    </plurals>
+    <string name="vid_year_artist_template">%1$s • %2$s</string>
+    <string name="vid_queue_position_template">%1$d / %2$d</string>
+    <string name="vid_chart_position_template">#%1$d</string>
+    <string name="vid_next_up_template">%1$s：%2$s</string>
+    <string name="vid_equalizer_frequency_label">F</string>
+    <string name="vid_equalizer_gain_label">G</string>
+    <string name="vid_equalizer_q_label">Q</string>
+    <string name="vid_settings_music_speed_swipe_summary">在播放器左侧上下滑动</string>
+    <string name="vid_settings_music_volume_swipe_title">滑动调音量</string>
+    <string name="vid_settings_music_volume_swipe_summary">在播放器右侧上下滑动</string>
+    <string name="vid_player_appearance_animated_artwork_source_title">动态封面来源</string>
+    <string name="vid_player_appearance_animated_artwork_source_subtitle">选择「两者」时先尝试 Apple Music，再尝试 Spotify Canvas</string>
+    <string name="vid_player_appearance_animated_artwork_source_apple">Apple Music</string>
+    <string name="vid_player_appearance_animated_artwork_source_canvas">Spotify</string>
+    <string name="vid_player_appearance_animated_artwork_quality_title">动态封面画质</string>
+    <string name="vid_player_appearance_animated_artwork_quality_subtitle">「自动」会匹配封面在屏幕上的尺寸</string>
+    <string name="vid_player_appearance_animated_artwork_quality_medium">中等</string>
+    <string name="vid_music_persona_empty">先听点音乐，引擎就会开始学习</string>
+    <string name="vid_template_freq">%1$dHz</string>
+    <string name="vid_template_gain">%1$.1fdB</string>
+    <string name="vid_template_q">%1$.1f</string>
+    <string name="vid_eq_preset_rnb">R&amp;B</string>
+    <string name="vid_eq_band_line">%1$s · %2$s</string>
+    <string name="vid_eq_band_q">Q %1$s</string>
+    <string name="vid_eq_q">Q</string>
+    <string name="vid_eq_unit_hz">Hz</string>
+    <string name="vid_eq_unit_khz">kHz</string>
+    <string name="vid_eq_unit_db">dB</string>
+    <plurals name="vid_eq_band_total">
+        <item quantity="other">%d 个频段</item>
+    </plurals>
+    <plurals name="vid_favorites_count_template">
+        <item quantity="other">%1$d 首收藏音轨</item>
+    </plurals>
+    <string name="vid_shorts_no_captions">此 Short 没有字幕</string>
+    <string name="vid_player_settings_zoom_to_fill">缩放填满</string>
+    <string name="vid_download_quality_hdr">HDR</string>
+    <string name="vid_download_progress_percent">%1$d%%</string>
+    <string name="vid_download_status_paused_template">%1$d%% • %2$s</string>
+    <string name="vid_file_size_kb">%1$s KB</string>
+    <string name="vid_file_size_mb">%1$s MB</string>
+    <string name="vid_file_size_gb">%1$s GB</string>
+    <string name="vid_youtube_page_unavailable">YouTube 表示此页面不可用</string>
+    <plurals name="vid_playlist_loading_all">
+        <item quantity="other">正在加载全部 %1$d 个视频</item>
+    </plurals>
+    <plurals name="vid_playlist_download_new">
+        <item quantity="other">下载 %1$d 个新视频</item>
+    </plurals>
+    <plurals name="vid_remove_incomplete_downloads_message">
+        <item quantity="other">移除 %1$d 个已暂停、失败或未完成的下载吗？已完成的下载不会受影响。</item>
+    </plurals>
+    <string name="vid_audio_track_number_template">%1$s %2$d</string>
+    <string name="vid_subtitle_auto_generated_template">%1$s（%2$s）</string>
+    <string name="vid_subtitle_fullscreen_position_top">全屏位置：顶部</string>
+    <string name="vid_linked_webdav_url_hint">https://cloud.example.org/remote.php/dav/files/you/flow-sync/</string>
+    <string name="vid_linked_server_url_hint">https://sync.example.org</string>
+    <plurals name="vid_linked_received">
+        <item quantity="other">从 %2$s 收到 %1$d 项更改</item>
+    </plurals>
+    <string name="vid_linked_device_name_with_id">%1$s · %2$s</string>
+    <string name="vid_sync_qr_network_note">两台设备必须连接同一 Wi-Fi 或热点。</string>
+    <string name="vid_sync_bullet_item">• %1$s</string>
+    <string name="vid_sync_progress_fraction">%1$d / %2$d</string>
+    <plurals name="vid_sync_selected_count">
+        <item quantity="other">已选 %1$d / %2$d</item>
+    </plurals>
+    <plurals name="vid_export_newpipe_subs_skipped">
+        <item quantity="other">已导出，但跳过了 %1$d 个没有频道 ID 的频道</item>
+    </plurals>
+    <string name="vid_player_gesture_level_percent">%1$d%%</string>
+    <string name="vid_player_seek_delta_forward">+%1$s</string>
+    <string name="vid_player_seek_delta_back">-%1$s</string>
+    <string name="vid_player_seek_seconds_forward">+%1$d</string>
+    <string name="vid_player_seek_seconds_back">-%1$d</string>
+    <string name="vid_share_start_at">从 %1$s 开始</string>
+    <string name="vid_share_more_apps">更多应用</string>
+    <string name="vid_settings_combine_share_title">单个分享按钮</string>
+    <string name="vid_settings_combine_share_summary">分享时同时复制链接</string>
+    <string name="vid_settings_icon_only_actions_title">仅图标按钮</string>
+    <string name="vid_settings_icon_only_actions_summary">长按时显示文字标签</string>
+    <string name="vid_player_live_time_behind">-%1$s</string>
+    <string name="vid_profiles_settings_for">资料设置，%1$s</string>
+    <string name="vid_profiles_delete_running">请先切换到其他资料再删除此资料</string>
+    <string name="vid_profiles_delete_main">无法删除主资料</string>
+    <string name="vid_reminder_bedtime_title">该睡觉啦！😴</string>
+    <plurals name="vid_merge_playlist_success">
+        <item quantity="other">已将 %1$d 首歌曲添加到“%2$s”</item>
+    </plurals>
+    <plurals name="vid_taste_topic_breadth_detail">
+        <item quantity="other">全局向量中包含 %1$d 个话题</item>
+    </plurals>
+    <string name="vid_datetime_format_iso_hint">ISO 8601</string>
+    <string name="vid_discord_presence_connected_account">Discord 账号：%1$s</string>
+    <plurals name="vid_widget_minutes_left">
+        <item quantity="other">剩余 %d 分钟</item>
+    </plurals>
+    <plurals name="vid_widget_downloads_in_progress">
+        <item quantity="other">%d 个正在下载</item>
+    </plurals>
+    <plurals name="vid_widget_playlist_songs">
+        <item quantity="other">%d 首歌曲</item>
+    </plurals>
+    <plurals name="vid_widget_playlist_videos">
+        <item quantity="other">%d 个视频</item>
+    </plurals>
+    <plurals name="vid_ui_downloading_videos">
+        <item quantity="other">正在下载 %1$d 个视频…</item>
+    </plurals>
+    <string name="vid_subtitle_unavailable_for_video">此视频没有 %1$s 字幕</string>
+    <plurals name="vid_sb_video_segments">
+        <item quantity="other">此视频中有 %d 个片段</item>
+    </plurals>
+    <plurals name="vid_toast_downloaded_tracks_from_playlist">
+        <item quantity="other">已从 %2$s 下载 %1$d 首音轨</item>
+    </plurals>
+    <plurals name="vid_toast_downloaded_tracks">
+        <item quantity="other">已下载 %1$d 首音轨</item>
+    </plurals>
+    <string name="vid_notification_download_progress">%1$d%% • %2$s / %3$s</string>
+    <plurals name="vid_notification_downloads_active">
+        <item quantity="other">正在下载 %1$d 项</item>
+    </plurals>
+    <plurals name="vid_notification_downloads_paused">
+        <item quantity="other">%1$d 个下载已暂停</item>
+    </plurals>
+    <plurals name="vid_notification_new_videos_from_subscriptions">
+        <item quantity="other">订阅频道有 %1$d 个新视频</item>
+    </plurals>
+    <string name="vid_update_version_change">%1$s → %2$s</string>
+    <string name="vid_update_dont_open_at_launch">启动时不打开</string>
+    <string name="vid_update_page_launch_off_toast">可在 设置 › 通知 中重新开启</string>
+    <string name="vid_update_page_on_launch">启动时显示更新页面</string>
+    <string name="vid_update_page_on_launch_summary">当有新版本发布时</string>
+    <string name="vid_local_filter_quality_4k">4K</string>
+    <plurals name="vid_local_hidden_count">
+        <item quantity="other">已隐藏 %1$d 个文件</item>
+    </plurals>
+    <plurals name="vid_local_videos_count">
+        <item quantity="other">%1$d 个视频</item>
+    </plurals>
+    <plurals name="vid_local_songs_count">
+        <item quantity="other">%1$d 首歌曲</item>
+    </plurals>
+    <plurals name="vid_local_files_trashed">
+        <item quantity="other">已将 %1$d 个文件移至回收站</item>
+    </plurals>
+    <plurals name="vid_local_files_deleted">
+        <item quantity="other">已删除 %1$d 个文件</item>
+    </plurals>
+    <string name="vid_local_detail_fps">%1$s fps</string>
+    <string name="vid_local_detail_resolution_value">%1$d × %2$d</string>
+    <plurals name="vid_local_setting_seconds">
+        <item quantity="other">%1$d 秒</item>
+    </plurals>
+    <plurals name="vid_delete_downloads_dialog_text">
+        <item quantity="other">从此设备删除 %1$d 个下载吗？</item>
+    </plurals>
+    <plurals name="vid_downloads_deleted">
+        <item quantity="other">已删除 %1$d 个下载</item>
+    </plurals>
+    <plurals name="vid_playlist_videos_removed">
+        <item quantity="other">已移除 %1$d 个视频</item>
+    </plurals>
+    <plurals name="vid_duration_minutes">
+        <item quantity="other">%1$d 分钟</item>
+    </plurals>
+    <string name="vid_storage_size_gb">%1$.1f GB</string>
+    <plurals name="vid_songs_removed_from_queue">
+        <item quantity="other">已从队列移除 %d 首歌曲</item>
+    </plurals>
+    <plurals name="vid_add_songs_to_playlist_title">
+        <item quantity="other">将 %d 首歌曲添加到播放列表</item>
+    </plurals>
+    <plurals name="vid_chapters_count_template">
+        <item quantity="other">%1$d 个章节</item>
+    </plurals>
+    <string name="vid_font_preview_glyphs">Aa</string>
+    <string name="vid_settings_loading_animation_title">加载动画</string>
+    <string name="vid_settings_loading_animation_keywords">加载界面, 骨架屏, 占位, 微光, 脉冲</string>
+    <string name="vid_loading_animation_pulse">脉冲</string>
+    <string name="vid_loading_animation_subtle_pulse">轻柔脉冲</string>
+    <string name="vid_loading_animation_shimmer">微光</string>
+    <plurals name="vid_settings_highlight_new_days">
+        <item quantity="other">%d 天</item>
+    </plurals>
+    <string name="vid_settings_value_pair">%1$s · %2$s</string>
+    <string name="vid_translation_server_value">%1$s · %2$s</string>
+    <string name="vid_translation_server_libretranslate">LibreTranslate</string>
+    <string name="vid_translation_server_lingva">Lingva</string>
+    <string name="vid_translation_server_url_placeholder">https://translate.example.com</string>
+    <string name="vid_settings_keywords_watch_actions">排序, 隐藏, 点赞, 保存, 下载, 分享, 复制链接</string>
+    <string name="vid_settings_track_gap_title">歌曲间停顿</string>
+    <string name="vid_settings_track_gap_crossfade_on">开启交叉淡入淡出时关闭</string>
+    <string name="vid_settings_track_gap_albums_title">专辑内无停顿</string>
+    <string name="vid_settings_track_gap_albums_summary">同一专辑的歌曲连续播放</string>
+    <string name="vid_settings_keywords_track_gap">间隔, 停顿, 静音, 歌曲间, 延迟, 中断</string>
+    <string name="vid_settings_pause_fade_title">暂停与播放渐变</string>
+    <string name="vid_settings_pause_fade_summary">暂停时淡出，播放时淡入</string>
+    <string name="vid_settings_pause_fade_duration_title">暂停渐变时长</string>
+    <string name="vid_settings_keywords_pause_fade">渐变, 暂停, 继续, 播放, 平滑, 音量</string>
+    <string name="vid_settings_quality_tab_shorts">Shorts</string>
+    <string name="vid_settings_quality_limit_frame_rate">限制为 30 fps</string>
+    <string name="vid_settings_quality_metered_wifi">按流量计费的 Wi-Fi 使用移动数据画质</string>
+    <string name="vid_settings_quality_metered_wifi_summary">热点以及在 Android 中标记为按流量计费的网络</string>
+    <string name="vid_settings_quality_limit_frame_rate_summary">在老旧手机上节省流量与电量</string>
+    <string name="vid_quality_high_frame_rate_hidden">已隐藏 60 fps 画质</string>
+    <string name="vid_quality_stream_online">在线串流</string>
+    <string name="vid_quality_stream_online_summary">从 YouTube 而非本地下载播放，可选全部画质</string>
+    <string name="vid_content_settings_search_keyboard_title">搜索时弹出键盘</string>
+    <string name="vid_content_settings_search_keyboard_subtitle">打开搜索时立即聚焦输入框</string>
+    <string name="vid_content_settings_explore_start_title">探索默认打开</string>
+    <string name="vid_content_settings_explore_start_subtitle">探索页首先展示的分类</string>
+    <string name="vid_content_settings_explore_start_last">上次分类</string>
+    <string-array name="vid_settings_block_suggestions">
+        <item>ASMR</item>
+        <item>开箱</item>
+        <item>Reaction</item>
+        <item>Vlog</item>
+        <item>新闻</item>
+        <item>政治</item>
+        <item>游戏</item>
+        <item>标题党</item>
+        <item>抓马</item>
+        <item>八卦</item>
+        <item>挑战</item>
+        <item>家庭 Vlog</item>
+    </string-array>
+    <string name="vid_settings_topics_tab_interests">兴趣</string>
+    <string name="vid_settings_truncated">%1$s…</string>
+    <string name="vid_settings_backup_source_newpipe">NewPipe</string>
+    <string name="vid_settings_backup_source_libretube">LibreTube</string>
+    <string name="vid_settings_backup_source_freetube">FreeTube</string>
+    <string name="vid_settings_backup_source_metrolist">Metrolist</string>
+    <string name="vid_settings_music_folder_label">Music / Flow</string>
+    <string name="vid_settings_keywords_stream_client">串流客户端, 播放器客户端, visionos, 网页, tv, android vr, 缓冲, 播放</string>
+    <string name="vid_settings_section_stream_client">视频串流</string>
+    <string name="vid_settings_stream_client">串流客户端</string>
+    <string name="vid_settings_stream_client_footer">若此客户端失败，Dezzy 会按常规顺序尝试其他客户端</string>
+    <string name="vid_settings_stream_client_dialog_body">Dezzy 会优先向此客户端请求视频。Shorts、音乐和下载会跳过无法播放它们的网页客户端。</string>
+    <string name="vid_stream_client_automatic_desc">Dezzy 默认顺序，适合大多数人</string>
+    <string name="vid_stream_client_visionos">visionOS</string>
+    <string name="vid_stream_client_visionos_desc">Dezzy 已默认优先请求的客户端</string>
+    <string name="vid_stream_client_visionos_experimental">visionOS 实验版</string>
+    <string name="vid_stream_client_visionos_experimental_desc">更新的 visionOS 构建版本</string>
+    <string name="vid_stream_client_mobile_web">移动网页版</string>
+    <string name="vid_stream_client_mobile_web_desc">包含全部音轨，启动较慢</string>
+    <string name="vid_stream_client_web_desc">桌面网页版，启动较慢</string>
+    <string name="vid_stream_client_tv_desc">也可播放唱片公司音乐和儿童视频</string>
+    <string name="vid_stream_client_tv_simply">TV Simply</string>
+    <string name="vid_stream_client_tv_simply_desc">游戏主机电视客户端</string>
+    <string name="vid_stream_client_android_vr">Android VR</string>
+    <string name="vid_stream_client_android_vr_desc">常在一分钟左右中断，随后 Dezzy 会切换客户端</string>
+    <string name="vid_device_info_android">Android</string>
+    <string name="vid_device_info_resolution_value">%1$d × %2$d</string>
+    <string name="vid_device_info_density_value">%1$d dpi</string>
+    <string name="vid_device_info_refresh_rate_value">%1$d Hz</string>
+    <string name="vid_device_info_hdr">HDR</string>
+    <plurals name="vid_settings_custom_theme_imported">
+        <item quantity="other">已导入 %1$d 套主题</item>
+    </plurals>
+    <plurals name="vid_taste_hidden_count">
+        <item quantity="other">已隐藏 %d 项</item>
+    </plurals>
+    <plurals name="vid_recap_days">
+        <item quantity="other">%d 天</item>
+    </plurals>
+    <plurals name="vid_recap_views_count">
+        <item quantity="other">%d 次观看</item>
+    </plurals>
+    <plurals name="vid_recap_plays_count">
+        <item quantity="other">%d 次播放</item>
+    </plurals>
+    <plurals name="vid_recap_times_count">
+        <item quantity="other">%d 次</item>
+    </plurals>
+    <string name="vid_recap_format_shorts">Shorts</string>
+    <string name="vid_recap_format_share">%1$s · %2$s</string>
+    <plurals name="vid_recap_new_channels">
+        <item quantity="other">%d 个新频道</item>
+    </plurals>
+    <plurals name="vid_recap_new_artists">
+        <item quantity="other">%d 位新歌手</item>
+    </plurals>
+    <plurals name="vid_recap_videos_count">
+        <item quantity="other">%d 个视频</item>
+    </plurals>
+    <string name="vid_recap_insight_night_owl_body">你的很大一部分时间都在深夜度过</string>
+    <string name="vid_recap_insight_early_bird_body">你喜欢在清晨开启一天</string>
+    <string name="vid_recap_insight_weekend_body">周末才是你真正沉浸下来的时候</string>
+    <plurals name="vid_recap_story_intro_body">
+        <item quantity="other">跨越 %d 天</item>
+    </plurals>
+    <plurals name="vid_playlists_exported">
+        <item quantity="other">已保存 %d 个播放列表</item>
+    </plurals>
+    <plurals name="vid_playlists_imported">
+        <item quantity="other">已导入 %d 个播放列表</item>
+    </plurals>
+    <plurals name="vid_playlist_imported">
+        <item quantity="other">已导入 %1$s，共 %2$d 个视频</item>
+    </plurals>
+    <plurals name="vid_watch_later_watched_removed">
+        <item quantity="other">已移除 %d 个已观看视频</item>
+    </plurals>
+    <plurals name="vid_liked_videos_removed">
+        <item quantity="other">已取消点赞 %d 个视频</item>
+    </plurals>
+    <plurals name="vid_songs_removed_from_playlist">
+        <item quantity="other">已移除 %d 首歌曲</item>
+    </plurals>
+    <plurals name="vid_songs_unliked">
+        <item quantity="other">已取消喜欢 %d 首歌曲</item>
+    </plurals>
+    <plurals name="vid_music_playlist_imported">
+        <item quantity="other">已导入 %1$s，共 %2$d 首歌曲</item>
+    </plurals>
+    <plurals name="vid_songs_downloading">
+        <item quantity="other">正在下载 %d 首歌曲</item>
+    </plurals>
+    <plurals name="vid_songs_download_queued">
+        <item quantity="other">%d 首歌曲已加入下载队列</item>
+    </plurals>
+    <string name="vid_settings_auto_download_playlist_additions_title">下载已下载歌单中的新增项目</string>
+    <string name="vid_settings_auto_download_playlist_additions_summary">新添加的歌曲和视频也会自动离线保存</string>
+    <string name="vid_channel_auto_download_title">频道新上传</string>
+    <string name="vid_channel_auto_download_summary">自动下载所选频道的新视频</string>
+    <string name="vid_channel_auto_download_keywords">自动, 自动下载, 订阅, 新视频, 频道, 上传</string>
+    <string name="vid_channel_auto_download_enabled">下载新上传</string>
+    <string name="vid_channel_auto_download_enabled_summary">从下方频道在发布时自动下载</string>
+    <string name="vid_channel_auto_download_quality_same">与下载画质相同</string>
+    <string name="vid_channel_auto_download_shorts">包含 Shorts</string>
+    <string name="vid_channel_auto_download_shorts_summary">同时下载新的 Shorts</string>
+    <string name="vid_channel_auto_download_wifi_only_summary">等待 Wi-Fi 后再下载</string>
+    <string name="vid_channel_auto_download_interval">检查间隔</string>
+    <string name="vid_channel_auto_download_interval_summary">%1$s，与新视频提醒共用</string>
+    <string name="vid_channel_auto_download_check_now">立即检查</string>
+    <string name="vid_channel_auto_download_channels_count">频道，%1$d / %2$d</string>
+    <string name="vid_channel_auto_download_no_channels">订阅频道后即可在此选择</string>
+    <plurals name="vid_channel_auto_download_channel_count">
+        <item quantity="other">%d 个频道</item>
+    </plurals>
+    <string name="vid_subscribe_menu_download_new_uploads">下载新上传</string>
+    <plurals name="vid_onboarding_ready_artists">
+        <item quantity="other">%d 位歌手</item>
+    </plurals>
+    <string name="vid_scrobbling_lastfm">Last.fm</string>
+    <string name="vid_scrobbling_librefm">Libre.fm</string>
+    <string name="vid_scrobbling_listenbrainz">ListenBrainz</string>
+    <plurals name="vid_scrobbling_waiting">
+        <item quantity="other">%d 条待同步</item>
+    </plurals>
+    <plurals name="vid_scrobbling_import_done">
+        <item quantity="other">已将 %d 位歌手添加到收藏</item>
+    </plurals>
+    <string name="vid_scrobbling_webhooks">Webhooks</string>
+    <string name="vid_scrobbling_webhooks_footer">每次播放都会以 Web Scrobbler 的 Webhook JSON 格式发送。地址仅保存在此设备上。</string>
+    <string name="vid_scrobbling_webhook_add">添加 Webhook</string>
+    <string name="vid_scrobbling_webhook_add_summary">将播放记录发送到你自己的服务器或应用</string>
+    <string name="vid_scrobbling_webhook_title">Webhook</string>
+    <string name="vid_scrobbling_webhook_url">URL</string>
+    <string name="vid_scrobbling_webhook_url_note">http:// 或 https:// 地址</string>
+    <string name="vid_music_home_lastfm_discover">通过 Last.fm 发现</string>
+    <string name="vid_music_home_lastfm_discover_subtitle">由 Last.fm 听众根据你的循环播放挑选</string>
+    <string name="vid_session_lyric_repeated">%1$s (x%2$d)</string>
+    <plurals name="vid_app_lock_after_minutes">
+        <item quantity="other">%1$d 分钟后</item>
+    </plurals>
+    <string name="vid_ai_list_attribution_summary">CC BY-NC 4.0</string>
+    <string name="vid_ai_music_attribution_blocker_summary">MIT, © CennoxX</string>
+    <string name="vid_ai_list_source_default">Flow</string>
+    <string name="vid_ai_hidden_title">已为你隐藏</string>
+    <string name="vid_ai_hidden_summary">已隐藏多少 AI 频道和歌手</string>
+    <string name="vid_ai_hidden_none">尚未隐藏任何内容</string>
+    <plurals name="vid_ai_hidden_channels">
+        <item quantity="other">%1$s 个频道</item>
+    </plurals>
+    <plurals name="vid_ai_hidden_artists">
+        <item quantity="other">%1$s 位歌手</item>
+    </plurals>
+    <string name="vid_ai_hidden_counts_since">自 %2$s 起 %1$s</string>
+    <string name="vid_ai_hidden_both_since">自 %3$s 起 %1$s 与 %2$s</string>
+    <string name="vid_ai_hidden_since">自 %1$s 起统计</string>
+    <string name="vid_player_action_report_ai">举报 AI</string>
+    <string name="vid_ai_report_lookup_failed">无法查询此频道，请稍后再试</string>
+    <string name="vid_search_age_check_music_results">YouTube 要求登录后再进行此搜索。正在显示来自 YouTube Music 的结果。</string>
+    <string name="vid_settings_section_everywhere">全局</string>
+    <string name="vid_content_settings_hide_members_only_title">隐藏会员专享视频</string>
+    <string name="vid_content_settings_hide_members_only_subtitle">在搜索、频道、首页和推荐中隐藏</string>
+    <string name="vid_content_settings_subs_refresh_when_opened_title">打开时刷新</string>
+    <string name="vid_content_settings_subs_refresh_when_opened_subtitle">关闭时：仅下拉或点击标签页才刷新</string>
+    <string name="vid_settings_hashtags_above_title">标题上方显示话题标签</string>
+    <string name="vid_settings_hashtags_above_title_summary">显示在视频标题上方的标签或地点</string>
+    <string name="vid_settings_keywords_hashtags_above_title">话题标签, 标签, 地点, 位置, 标题</string>
+    <string name="vid_upcoming_live_stream">即将开始的直播</string>
+    <string name="vid_notification_new_video_upcoming_stream">即将开始的直播：%1$s</string>
+    <string name="vid_dont_show_which_channel">不显示哪个频道？</string>
+    <string name="vid_sb_start_off_title">视频默认关闭</string>
+    <string name="vid_sb_start_off_summary">可在播放器内针对单个视频开启</string>
+    <string name="vid_player_frame_save">保存当前帧</string>
+    <string name="vid_player_frame_saved">已保存画面到 Pictures/Flow</string>
+    <string name="vid_player_frame_save_failed">无法保存画面</string>
+    <string name="vid_player_frame_not_ready">暂无可截取的画面</string>
+    <string name="vid_music_download_location_summary">歌曲及仅音频下载</string>
+    <string name="vid_quality_codec_av1_no_hardware">%1$s。此设备无 AV1 硬件解码，将改用其他编码播放</string>
+    <string name="vid_download_batch_your_quality">你的画质</string>
+    <string name="vid_player_action_mark_watched">标为已看</string>
+    <string name="vid_player_action_watched">已观看</string>
+    <plurals name="vid_playlist_download_sheet_title">
+        <item quantity="other">下载 %1$d 个视频</item>
+    </plurals>
+    <plurals name="vid_playlist_download_already_downloaded">
+        <item quantity="other">%1$d 个已下载，已跳过</item>
+    </plurals>
+    <string name="vid_error_sign_in_required_video">YouTube 要求登录后才能观看此视频</string>
+    <string name="vid_error_sign_in_required_video_hint">登录你的 YouTube 账号以验证年龄、频道会员资格或访问权限。</string>
+    <string name="vid_error_session_expired">你的 YouTube 会话已过期</string>
+    <string name="vid_error_session_expired_hint">请重新登录以继续播放需要账号的视频。</string>
+    <string name="vid_error_account_rejected_note">已尝试使用你登录的 YouTube 账号，但 YouTube 仍拒绝访问。你可以直接在 YouTube 中打开。</string>
+    <string name="vid_settings_use_youtube_account_title">使用我的 YouTube 账号</string>
+    <string name="vid_settings_use_youtube_account_summary">仅在视频要求登录、年龄验证、会员或私密访问时使用。不会更改观看历史，也无法解决所有付费或受限视频。</string>
+</resources>

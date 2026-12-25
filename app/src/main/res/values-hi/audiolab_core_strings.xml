@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lab_effect_mono">मोनो</string>
+    <string name="lab_audio_effect">ऑडियो इफ़ेक्ट</string>
+    <string name="lab_audio_quality">ऑडियो क्वालिटी</string>
+    <string name="lab_transition">ट्रांज़िशन</string>
+    <string name="lab_status_off">बंद</string>
+    <string name="lab_status_all_off">सब बंद</string>
+    <string name="lab_transition_crossmix">क्रॉसमिक</string>
+    <string name="lab_quality_monochrome">Monochrome · लॉसलेस</string>
+    <string name="lab_quality_apple_music">Apple Music · AAC</string>
+    <string name="lab_quality_youtube">YouTube · %1$s</string>
+    <string name="lab_effect_reverb">रिवर्ब</string>
+    <string name="lab_effect_spatial">स्थानिक</string>
+    <string name="lab_effect_surround">सराउंड</string>
+    <string name="lab_effect_stage">3D सिम्स</string>
+    <string name="lab_fx_on">चालू</string>
+    <string name="lab_fx_and_other">और %1$d अन्य</string>
+    <string name="preset_sheet_new">नया प्रीसेट</string>
+    <string name="preset_sheet_edit">प्रीसेट बदलें</string>
+    <string name="preset_sheet_taken">इस नाम का प्रीसेट पहले से है</string>
+    <string name="preset_sheet_delete">प्रीसेट हटाएँ</string>
+    <string name="preset_delete_body">यह हमेशा के लिए चला गया, लेकिन अभी जो आवाज़ है वह वैसी ही रहती है।</string>
+</resources>

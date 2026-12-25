@@ -479,7 +479,11 @@ private fun Density.placementAt(state: LaunchIntroState, size: IntSize): MarkPla
 /** the active brand mark (D, Star, or imported SVG), in the splash drawable's units, ready to draw at any scale */
 private class LaunchMarkArt(context: Context) {
     private val kind = AppIcons.activeMarkKind(context)
-    private val svgBitmap: Bitmap? = if (kind == AppMarkKind.CustomSvg) AppIcons.customSvgMonoBitmap(context, sizePx = 256) else null
+    private val svgBitmap: Bitmap? = when (kind) {
+        AppMarkKind.CustomSvg -> AppIcons.customSvgMonoBitmap(context, sizePx = 256)
+        AppMarkKind.Anime -> AppIcons.activeMarkBitmap(context, sizePx = 256)
+        AppMarkKind.Star, AppMarkKind.DPlay -> null
+    }
     private val bitmapPaint = Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG)
     private val svgRect = RectF(MarkOffset.x, MarkOffset.y, MarkOffset.x + MarkViewportWidth, MarkOffset.y + MarkViewportHeight)
 
@@ -537,7 +541,7 @@ private class LaunchMarkArt(context: Context) {
             android.graphics.PorterDuffColorFilter(colorInt, android.graphics.PorterDuff.Mode.SRC_IN)
         }
         when {
-            kind == AppMarkKind.CustomSvg && svgBitmap != null -> {
+            (kind == AppMarkKind.CustomSvg || kind == AppMarkKind.Anime) && svgBitmap != null -> {
                 canvas.drawBitmap(svgBitmap, null, svgRect, bitmapPaint)
             }
             kind == AppMarkKind.Star -> {

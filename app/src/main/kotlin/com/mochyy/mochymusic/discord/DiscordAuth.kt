@@ -41,6 +41,8 @@ import timber.log.Timber
 import java.security.MessageDigest
 import javax.inject.Inject
 import javax.inject.Singleton
+import com.mochyy.mochymusic.R
+import com.mochyy.mochymusic.i18n.appText
 
 /** Where a Discord sign-in is, for the Discord page. */
 sealed interface DiscordLogin {
@@ -118,7 +120,7 @@ class DiscordAuth @Inject constructor(
                     it.remove(DiscordLoginVerifierKey)
                 }
             }
-            _login.value = DiscordLogin.Failed("That sign-in link had expired. Try logging in again.")
+            _login.value = DiscordLogin.Failed(appText(R.string.txt_that_sign_in_link_had))
             return
         }
         context.dataStore.edit {
@@ -129,9 +131,9 @@ class DiscordAuth @Inject constructor(
         if (code == null) {
             _login.value = DiscordLogin.Failed(
                 if (redirect.getQueryParameter("error") == "access_denied") {
-                    "You said no on Discord's page, so Dezzy isn't connected."
+                    appText(R.string.txt_you_said_no_on_discord)
                 } else {
-                    "Discord didn't let the sign-in through. Try again."
+                    appText(R.string.txt_discord_didn_t_let_the)
                 },
             )
             return

@@ -11,6 +11,9 @@ import kotlinx.coroutines.withContext
 // where on a separately found music video the playing song is, from lining the song's lyrics up with the video's captions
 class LyricVideoTimeline internal constructor(private val alignment: CaptionAligner.Alignment) {
     fun videoMsAt(songLyricMs: Long): Long = alignment.map.videoMsAt(songLyricMs)
+
+    // the same shifts as a map, for casting, which also needs them the other way round
+    val map: com.mochyy.mochymusic.lyrics.SongVideoMap get() = alignment.map
 }
 
 // null when the video has no captions, or too few of the lyrics could be found in them to trust

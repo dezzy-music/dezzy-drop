@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="profiles_sheet_title">الملف الشخصي</string>
+    <string name="profiles_or">أو</string>
+    <string name="edit_home_reorder_cd">اسحب لإعادة الترتيب</string>
+    <string name="profiles_whos_listening">من يستمع؟</string>
+    <string name="profiles_create_new">إنشاء ملف جديد</string>
+    <string name="profiles_unnamed">لا يوجد اسم بعد</string>
+    <string name="profiles_locked_cd">لديه رمز سري</string>
+    <string name="profiles_enter_passcode">أدخل الرمز السري</string>
+    <string name="profiles_wait">محاولات كثيرة. حاول مجددًا خلال %1$s.</string>
+    <string name="profiles_forgot">نسيت الرمز السري؟</string>
+    <string name="profiles_answer_hint">إجابتك</string>
+    <string name="profiles_answer_wrong">هذه الإجابة غير مطابقة.</string>
+    <string name="profiles_answer_wait">محاولات كثيرة. انتظر قليلًا ثم حاول مجددًا.</string>
+    <string name="profiles_passcode_removed">تمت إزالة الرمز السري. يمكنك تعيين رمز جديد من تعديل الملف الشخصي.</string>
+    <string name="profiles_create_title">أنشئ ملفًا شخصيًا جديدًا</string>
+    <string name="profiles_username_hint">بماذا نناديك؟</string>
+    <string name="profiles_passcode">الرمز السري</string>
+    <string name="profiles_passcode_optional">اختياري، 6 أرقام. اتركه فارغًا إن لم ترده.</string>
+    <string name="profiles_mochy_page">صفحة Dezzy</string>
+    <string name="profiles_edit_home">تعديل الشاشة الرئيسية</string>
+    <string name="profiles_switch_to">التبديل إلى</string>
+    <string name="edit_home_subtitle">اسحب لإعادة الترتيب، ومرّر يسارًا للإزالة</string>
+    <string name="edit_home_hidden">إعادة الإضافة</string>
+    <string name="edit_home_remove_cd">إزالة الفئة</string>
+    <string name="edit_home_add_cd">إعادة إضافة الفئة</string>
+    <string name="home_section_recommendations">مختارة لك</string>
+    <string name="home_section_discover_feed">موجز الاكتشاف</string>
+    <string name="profiles_exported">تم تصدير الملف الشخصي</string>
+    <string name="profiles_delete_body">تُحذف مكتبتهم وسجلهم وإعداداتهم وتسجيلات دخولهم وتنزيلاتهم من هذا الهاتف. لا يمكن التراجع عن ذلك.</string>
+    <string name="profiles_delete_last_body">هذا هو الملف الأخير. سيُحذف كل شيء وسيبدأ Dezzy من جديد بالإعداد. لا يمكن التراجع عن ذلك.</string>
+    <string name="profiles_delete_passcode">أدخل رمزهم السري للحذف</string>
+    <string name="profiles_set_passcode">تعيين رمز سري</string>
+    <string name="profiles_change_passcode">تغيير الرمز السري</string>
+    <string name="profiles_remove_passcode">إزالة الرمز السري</string>
+    <string name="profiles_add_backup_question">أضف سؤال استعادة</string>
+    <string name="profiles_change_backup_question">تغيير سؤال الاستعادة</string>
+    <string name="profiles_passcode_current">أدخل رمزك السري الحالي</string>
+    <string name="profiles_passcode_new">اختر رمزًا سريًا من 6 أرقام</string>
+    <string name="profiles_passcode_repeat">أعد كتابته</string>
+    <string name="profiles_passcode_mismatch">لم تتطابق. حاول مجددًا.</string>
+    <string name="profiles_passcode_saved">تم حفظ الرمز السري</string>
+    <string name="profiles_passcode_removed_plain">تمت إزالة الرمز السري</string>
+    <string name="profiles_backup_title">سؤال الاستعادة</string>
+    <string name="profiles_backup_body">إن نسيت رمزك السري، تتيح لك الإجابة الصحيحة الدخول مجددًا.</string>
+    <string name="profiles_backup_question_hint">سؤال لا يجيب عنه غيرك</string>
+    <string name="profiles_backup_saved">تم حفظ سؤال الاستعادة</string>
+    <plurals name="profiles_wrong_passcode">
+        <item quantity="zero">ليس هذا. لا محاولات أخرى قبل انتظار قصير.</item>
+        <item quantity="one">ليس هذا. محاولة واحدة أخرى قبل انتظار قصير.</item>
+        <item quantity="two">ليس هذا. محاولتان أخريان قبل انتظار قصير.</item>
+        <item quantity="few">ليس هذا. %1$d محاولات أخرى قبل انتظار قصير.</item>
+        <item quantity="many">ليس هذا. %1$d محاولةً أخرى قبل انتظار قصير.</item>
+        <item quantity="other">ليس هذا. %1$d محاولة أخرى قبل انتظار قصير.</item>
+    </plurals>
+    <plurals name="profiles_seconds">
+        <item quantity="zero">أقل من ثانية</item>
+        <item quantity="one">ثانية واحدة</item>
+        <item quantity="two">ثانيتان</item>
+        <item quantity="few">%1$d ثوانٍ</item>
+        <item quantity="many">%1$d ثانيةً</item>
+        <item quantity="other">%1$d ثانية</item>
+    </plurals>
+</resources>

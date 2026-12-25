@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="customise_widgets">Vidcetlər</string>
+    <string name="wst_open">Vidcet seç</string>
+    <string name="wst_open_desc">Musiqini bəyəndiyin üslubda əsas ekrana qoy</string>
+    <string name="wst_title">Vidcet üslubu</string>
+    <string name="wst_subtitle">Nə səsləndiyini göstərir</string>
+    <string name="wst_preview_hint">Ekranında belə görünəcək</string>
+    <string name="wst_size_large">Böyük</string>
+    <string name="wst_size_square">Kvadrat</string>
+    <string name="wst_size_bar">Zolaq</string>
+    <string name="wst_lyrics">Sözlər</string>
+    <string name="wst_disc">Disk</string>
+    <string name="wst_full_cover">Tam üz qabığı</string>
+    <string name="wst_controls">İdarəetmə</string>
+    <string name="wst_polaroid">Polaroid</string>
+    <string name="wst_recent">Son dinlənənlər</string>
+    <string name="wst_vinyl">Vinil</string>
+    <string name="wst_cover">Üz qabığı</string>
+    <string name="wst_mini">Mini</string>
+    <string name="wst_background">Fon</string>
+    <string name="wst_bg_cover">Üz qabığı</string>
+    <string name="wst_bg_light">Açıq</string>
+    <string name="wst_bg_dark">Tünd</string>
+    <string name="wst_bg_clear">Şəffaf</string>
+    <string name="wst_like_button">Bəyənmə düyməsi</string>
+    <string name="wst_progress_bar">İrəliləyiş zolağı</string>
+    <string name="wst_continue">Davam et</string>
+    <string name="wst_add">Əsas ekrana qoy</string>
+    <string name="wst_save">Yadda saxla</string>
+    <string name="wst_back">Geri</string>
+    <string name="wst_pin_unsupported">Telefonun tətbiqlərə vidcet əlavə etməyə icazə vermir. Əsas ekranı basıb saxla, Vidcetləri aç və Dezzy seç.</string>
+    <string name="wst_play">Oxut</string>
+    <string name="wst_pause">Fasilə</string>
+    <string name="wst_like">Bəyən</string>
+    <string name="wst_shuffle">Qarışdır</string>
+    <string name="wst_recent_title">Dinləməyə davam et</string>
+    <string name="wst_recent_hint">Oxutmaq üçün birinə toxun</string>
+    <string name="wst_idle_title">Heç nə səslənmir</string>
+    <string name="wst_idle_hint">%1$s ilə davam etmək üçün toxun</string>
+</resources>

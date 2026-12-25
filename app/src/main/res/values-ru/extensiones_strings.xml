@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ext_all">Все</string>
+    <string name="ext_chip">Расширения</string>
+    <string name="ext_title">Расширения для фильмов и сериалов</string>
+    <string name="ext_included">Встроенные</string>
+    <string name="ext_added">Добавлены вами</string>
+    <string name="ext_on">Включено</string>
+    <string name="ext_off">Выключено</string>
+    <string name="ext_responds">Отвечает</string>
+    <string name="ext_no_response">Не отвечает</string>
+    <string name="ext_banner_down">%1$s не отвечает</string>
+    <string name="ext_checking">Проверка…</string>
+    <string name="ext_add_link">Добавить другое по ссылке</string>
+    <string name="ext_link_hint">Вставьте ссылку на расширение</string>
+    <string name="ext_add">Добавить</string>
+    <string name="ext_link_invalid">Эта ссылка не является допустимым расширением.</string>
+    <string name="ext_added_ok">Добавлено.</string>
+    <string name="ext_view_catalog">Смотреть каталог</string>
+    <string name="ext_test">Проверить</string>
+    <string name="ext_turn_off">Выключить</string>
+    <string name="ext_turn_on">Включить</string>
+    <string name="ext_close">Закрыть</string>
+    <string name="ext_none_title">Встроенных пока нет</string>
+    <string name="ext_none_body">Dezzy не содержит контента. Добавьте расширение по ссылке, и то, что вы увидите, зависит от него.</string>
+    <string name="ext_languages">Языки</string>
+    <string name="ext_author">Автор</string>
+    <string name="ext_version">Версия</string>
+    <string name="ext_quality">Качество</string>
+    <string name="ext_catalog_failed">Не удалось загрузить каталог.</string>
+    <string name="ext_card_title">Встроенные расширения готовы</string>
+    <string name="ext_card_body">Dezzy добавил их для вас. Любое можно выключить.</string>
+    <string name="ext_card_ok">Понятно</string>
+    <string name="ext_open_stream">Открыть Stream</string>
+    <string name="ext_reply_ms">Ответ за %1$d мс</string>
+    <string name="ext_open">Открыть</string>
+    <plurals name="ext_plugins_count">
+        <item quantity="few">Плагинов: %1$d</item>
+        <item quantity="many">Плагинов: %1$d</item>
+        <item quantity="one">Плагинов: %1$d</item>
+        <item quantity="other">Плагинов: %1$d</item>
+    </plurals>
+</resources>

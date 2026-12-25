@@ -53,6 +53,7 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.mochyy.mochymusic.R
@@ -169,16 +170,30 @@ private fun ColumnScope.AddDeviceContent(link: DevicesLink, sheets: PopupSheetSt
 @Composable
 private fun PairingCodeBlock(code: PairingCode?) {
     val digits = code?.code ?: "––––––"
+    CodeWithBars(text = digits.take(3) + "  " + digits.drop(3), seed = digits + Build.MODEL.orEmpty())
+    Spacer(Modifier.height(4.dp))
+    val caption = listOfNotNull(
+        digits.take(3) + " " + digits.drop(3),
+        "ANDROID ${Build.VERSION.RELEASE}",
+        code?.deviceName?.uppercase(),
+        code?.address,
+    ).joinToString("  ·  ")
+    Text(caption, fontFamily = FontFamily.Monospace, fontSize = 9.sp, color = Muted, maxLines = 1, overflow = TextOverflow.Ellipsis)
+}
+
+// a code in big type over a barcode strip made from [seed]; the screen that links a computer shows its code the same way
+@Composable
+internal fun CodeWithBars(text: String, seed: String, letterSpacing: TextUnit = 10.sp) {
     Text(
-        digits.take(3) + "  " + digits.drop(3),
+        text,
         fontFamily = FontFamily.Monospace,
         fontSize = 40.sp,
-        letterSpacing = 10.sp,
+        letterSpacing = letterSpacing,
         color = DevicePrimary,
         maxLines = 1,
     )
     Spacer(Modifier.height(8.dp))
-    val bars = remember(code?.code) { barsFor(digits + Build.MODEL.orEmpty()) }
+    val bars = remember(seed) { barsFor(seed) }
     val barColor = DevicePrimary.copy(alpha = 0.85f)
     Canvas(Modifier.width(220.dp).height(20.dp)) {
         val unit = size.width / bars.sum()
@@ -188,14 +203,6 @@ private fun PairingCodeBlock(code: PairingCode?) {
             x += width * unit
         }
     }
-    Spacer(Modifier.height(4.dp))
-    val caption = listOfNotNull(
-        digits.take(3) + " " + digits.drop(3),
-        "ANDROID ${Build.VERSION.RELEASE}",
-        code?.deviceName?.uppercase(),
-        code?.address,
-    ).joinToString("  ·  ")
-    Text(caption, fontFamily = FontFamily.Monospace, fontSize = 9.sp, color = Muted, maxLines = 1, overflow = TextOverflow.Ellipsis)
 }
 
 // bar and gap widths, one to three units each, worked out from the characters so every code draws its own strip
@@ -211,12 +218,6 @@ private fun barsFor(seed: String): List<Int> = buildList {
 // nothing in pairing mode yet: three dots taking turns while the phone listens
 @Composable
 private fun LookingRow() {
-    val phase by rememberInfiniteTransition(label = "devicesLooking").animateFloat(
-        initialValue = 0f,
-        targetValue = 3f,
-        animationSpec = infiniteRepeatable(tween(1200), RepeatMode.Restart),
-        label = "devicesLookingPhase",
-    )
     Row(
         Modifier
             .fillMaxWidth()
@@ -230,17 +231,29 @@ private fun LookingRow() {
             Text(stringResource(R.string.devices_looking_detail), fontFamily = InterFontFamily, fontSize = 12.sp, lineHeight = 16.sp, color = Muted)
         }
         Spacer(Modifier.width(10.dp))
-        Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-            repeat(3) { index ->
-                // read in the layer, so the dots move without recomposing the row
-                Box(
-                    Modifier
-                        .size(6.dp)
-                        .graphicsLayer { alpha = if (phase.toInt() == index) 0.9f else 0.25f }
-                        .clip(CircleShape)
-                        .background(DevicePrimary),
-                )
-            }
+        LookingDots()
+    }
+}
+
+// three dots taking turns while something is being looked for
+@Composable
+internal fun LookingDots() {
+    val phase by rememberInfiniteTransition(label = "devicesLooking").animateFloat(
+        initialValue = 0f,
+        targetValue = 3f,
+        animationSpec = infiniteRepeatable(tween(1200), RepeatMode.Restart),
+        label = "devicesLookingPhase",
+    )
+    Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+        repeat(3) { index ->
+            // read in the layer, so the dots move without recomposing the row
+            Box(
+                Modifier
+                    .size(6.dp)
+                    .graphicsLayer { alpha = if (phase.toInt() == index) 0.9f else 0.25f }
+                    .clip(CircleShape)
+                    .background(DevicePrimary),
+            )
         }
     }
 }

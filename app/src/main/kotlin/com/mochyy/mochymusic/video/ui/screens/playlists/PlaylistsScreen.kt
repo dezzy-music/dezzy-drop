@@ -16,7 +16,6 @@ import androidx.compose.material.icons.filled.VideoLibrary
 import androidx.compose.material.icons.rounded.GridView
 import androidx.compose.material.icons.rounded.SwapVert
 import androidx.compose.material.icons.rounded.ViewAgenda
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -39,6 +38,7 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.mochyy.mochymusic.R
+import com.mochyy.mochymusic.ui.component.SkeletonRows
 import com.mochyy.mochymusic.video.data.backup.ExportKind
 import com.mochyy.mochymusic.video.data.model.PlaylistInfo
 import com.mochyy.mochymusic.video.data.playlist.PlaylistImport
@@ -197,7 +197,7 @@ fun PlaylistsScreen(
                 Box(modifier = Modifier.fillMaxSize()) {
                     when {
                         isLoading || contentKind == null -> {
-                            CircularProgressIndicator(modifier = Modifier.align(Alignment.Center))
+                            SkeletonRows(modifier = Modifier.align(Alignment.Center))
                         }
 
                         isReordering -> {

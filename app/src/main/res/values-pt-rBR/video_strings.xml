@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="videos_coming_soon">Em breve</string>
+    <string name="videos_credit_flow">Videos based on Flow by A-EDev</string>
+    <string name="videos_drawer_shorts">Shorts</string>
+    <string name="videos_drawer_channels">Seus canais</string>
+    <string name="videos_drawer_settings">Configurações de vídeo</string>
+    <string name="watch_in_videos">Assistir em Vídeos</string>
+    <string name="watch_in_videos_not_found">Nenhum vídeo encontrado para esta música</string>
+    <string name="artist_view_channel">Ver canal</string>
+    <string name="channel_open_in_music">Abrir em Música</string>
+    <string name="search_see_more_in_videos">Ver mais em Vídeos</string>
+    <string name="library_downloaded_videos">Vídeos baixados</string>
+    <string name="library_downloaded_videos_search">Buscar vídeos baixados</string>
+    <string name="vid_import_youtube_account_header">Conta do YouTube</string>
+    <string name="vid_import_youtube_account_title">Trazer da minha conta do YouTube</string>
+    <string name="vid_import_youtube_account_summary">Copiar inscrições, playlists, curtidas, assistir mais tarde e histórico opcional</string>
+    <string name="vid_import_youtube_account_not_signed_in">Entre na sua conta do YouTube em Configurações → Conta primeiro.</string>
+    <string name="vid_import_youtube_account_playlists">Playlists de vídeo</string>
+    <string name="vid_import_youtube_account_history">Histórico do YouTube</string>
+    <string name="vid_import_youtube_account_importing">Importando do YouTube…</string>
+    <string name="vid_import_youtube_account_done">Importado: %1$s</string>
+</resources>

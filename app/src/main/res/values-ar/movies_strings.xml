@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="movies_and_series">الأفلام والمسلسلات</string>
+    <string name="cloudstream_movies_credit">أفلام ومسلسلات مبنية على CloudStream</string>
+</resources>

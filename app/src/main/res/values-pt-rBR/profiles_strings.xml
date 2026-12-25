@@ -29,7 +29,7 @@
     <string name="profiles_cancel">Cancelar</string>
     <string name="profiles_delete_title">Excluir %1$s?</string>
     <string name="profiles_delete_body">A biblioteca, o histórico, as configurações, os logins e os downloads desse perfil serão excluídos deste celular. Não é possível desfazer.</string>
-    <string name="profiles_delete_last_body">Este é o último perfil. Tudo será excluído e o Mochy será iniciado como se fosse novo. Não é possível desfazer.</string>
+    <string name="profiles_delete_last_body">Este é o último perfil. Tudo será excluído e o Dezzy será iniciado como se fosse novo. Não é possível desfazer.</string>
     <string name="profiles_delete_passcode">Digite o código de acesso do perfil para excluí-lo</string>
     <string name="profiles_delete_confirm">Excluir</string>
     <string name="profiles_set_passcode">Criar código de acesso</string>
@@ -48,4 +48,14 @@
     <string name="profiles_backup_question_hint">Uma pergunta que só você pode responder</string>
     <string name="profiles_backup_saved">Pergunta de recuperação salva</string>
     <string name="profiles_save">Salvar</string>
+    <string name="profiles_mochy_page">Página do Dezzy</string>
+    <string name="profiles_edit_home">Editar início</string>
+    <string name="profiles_switch_to">trocar para</string>
+    <string name="edit_home_subtitle">Arraste para reordenar, deslize para a esquerda para remover</string>
+    <string name="edit_home_hidden">Adicionar de volta</string>
+    <string name="edit_home_remove_cd">Remover categoria</string>
+    <string name="edit_home_add_cd">Adicionar categoria de volta</string>
+    <string name="edit_home_reorder_cd">Arrastar para reordenar</string>
+    <string name="home_section_recommendations">Escolhido para você</string>
+    <string name="home_section_discover_feed">Feed Descobertas</string>
 </resources>

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="locutor_aire">%1$s ऑन एयर</string>
+    <string name="locutor_siguiente">अगला गाना</string>
+</resources>

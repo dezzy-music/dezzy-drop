@@ -25,31 +25,37 @@ import com.mochyy.mochymusic.constants.DiscordSpinFpsKey
 import com.mochyy.mochymusic.constants.DiscordSpinSecondsKey
 import com.mochyy.mochymusic.constants.DiscordStateKey
 import com.mochyy.mochymusic.constants.EnableDiscordRPCKey
+import com.mochyy.mochymusic.i18n.appText
+import androidx.annotation.StringRes
 
 /** The line Discord writes above the status: "Listening to ..." or "Playing ...". */
-enum class PresenceKind(val prefValue: String, val label: String, val discordType: Int) {
-    LISTENING("listening", "Listening", 2),
-    PLAYING("playing", "Playing", 0),
+enum class PresenceKind(val prefValue: String, @StringRes private val labelRes: Int, val discordType: Int) {
+    LISTENING("listening", R.string.lt_role_listening, 2),
+    PLAYING("playing", R.string.audiopass_info_playing, 0);
+
+    val label: String get() = appText(labelRes)
 }
 
 /** What a status picture shows. Discord shows the big one as a square and the small one as a circle. */
-enum class PresenceImage(val label: String, val forLargeImage: Boolean) {
-    OFF("Turn it off", false),
-    ARTWORK("Music artwork", true),
-    ARTIST("Artist artwork", true),
-    PLAYBACK_STATUS("Playback status", false),
-    APP_LOGO("Dezzy logo", true),
-    SPINNING_ARTIST("Rotating artist artwork", false),
-    SPINNING_ARTWORK("Rotating music artwork", false),
+enum class PresenceImage(@StringRes private val labelRes: Int, val forLargeImage: Boolean) {
+    OFF(R.string.discord_image_turn_off, false),
+    ARTWORK(R.string.discord_image_artwork, true),
+    ARTIST(R.string.discord_image_artist, true),
+    PLAYBACK_STATUS(R.string.discord_image_playback_status, false),
+    APP_LOGO(R.string.discord_image_app_logo, true),
+    SPINNING_ARTIST(R.string.discord_image_spinning_artist, false),
+    SPINNING_ARTWORK(R.string.discord_image_spinning_artwork, false),
     // a picture from the phone, put on a free host for discord like the rotating ones
-    CUSTOM("Your own picture", true),
+    CUSTOM(R.string.discord_image_custom, true),
     // the song spotify canvas as a looping gif, needs the token from the spotify canvas page
-    SPOTIFY_CANVAS("Spotify Canvas", true),
+    SPOTIFY_CANVAS(R.string.txt_brand_spotifycanvas, true),
     // the animated cover from apple music, a stream that gets converted first
-    APPLE_COVER("Apple Music Animated Cover", true),
+    APPLE_COVER(R.string.txt_brand_applemusicanimatedcover, true),
     // spotify canvas when the song has one, otherwise the apple music animated cover
-    CANVAS_OR_APPLE("Spotify Canvas or Apple Music Animated Cover", true),
+    CANVAS_OR_APPLE(R.string.discord_image_canvas_or_apple, true),
     ;
+
+    val label: String get() = appText(labelRes)
 
     /** a looping GIF of the artwork turning, made and uploaded by SpinningArtwork */
     val isRotating: Boolean get() = this == SPINNING_ARTIST || this == SPINNING_ARTWORK

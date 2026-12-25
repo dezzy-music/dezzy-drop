@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="audiolibro_viaje_shelf">Your shelf</string>
+    <string name="audiolibro_viaje_pick">Swipe to choose a book, tap to open it</string>
+    <string name="audiolibro_viaje_resume">Continue at chapter %1$d</string>
+    <plurals name="audiolibro_viaje_chapters">
+        <item quantity="one">%1$d chapter</item>
+        <item quantity="other">%1$d chapters</item>
+    </plurals>
+</resources>

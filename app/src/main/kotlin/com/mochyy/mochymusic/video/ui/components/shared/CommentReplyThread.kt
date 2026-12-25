@@ -16,7 +16,6 @@ import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
 import androidx.compose.material.icons.rounded.ExpandLess
 import androidx.compose.material.icons.rounded.ExpandMore
 import androidx.compose.material.icons.rounded.KeyboardArrowDown
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -34,6 +33,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.mochyy.mochymusic.R
+import com.mochyy.mochymusic.ui.component.SkeletonRows
 import com.mochyy.mochymusic.video.data.model.Comment
 
 /** How far a label row's button reaches back so its text, not its edge, lines up with the column. */
@@ -137,11 +137,7 @@ private fun ThreadLabelRow(
             Icon(imageVector = icon, contentDescription = null, modifier = Modifier.size(18.dp))
         }
         if (loading) {
-            CircularProgressIndicator(
-                modifier = Modifier.size(16.dp),
-                strokeWidth = 2.dp,
-                color = MaterialTheme.colorScheme.primary,
-            )
+            SkeletonRows(color = MaterialTheme.colorScheme.primary)
         }
     }
 }
@@ -198,11 +194,7 @@ internal fun RepliesToggle(
         )
         if (loading) {
             Spacer(modifier = Modifier.width(8.dp))
-            CircularProgressIndicator(
-                modifier = Modifier.size(12.dp),
-                strokeWidth = 2.dp,
-                color = MaterialTheme.colorScheme.primary,
-            )
+            SkeletonRows(color = MaterialTheme.colorScheme.primary)
         }
     }
 }

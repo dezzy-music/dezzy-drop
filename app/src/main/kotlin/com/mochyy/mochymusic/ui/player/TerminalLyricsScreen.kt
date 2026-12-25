@@ -54,6 +54,8 @@ import com.mochyy.mochymusic.ui.utils.stableStatusBarsPadding
 import com.mochyy.mochymusic.utils.makeTimeString
 import com.mochyy.mochymusic.viewmodels.LyricsScreenViewModel
 import kotlinx.coroutines.delay
+import com.mochyy.mochymusic.R
+import androidx.compose.ui.res.stringResource
 
 @Composable
 internal fun TerminalLyricsScreen(
@@ -166,7 +168,7 @@ internal fun TerminalLyricsScreen(
             }
             Spacer(Modifier.height(4.dp))
             Text(
-                text = "> ${mediaMetadata?.title.orEmpty().ifBlank { "UNKNOWN_TRACK" }}",
+                text = "> ${mediaMetadata?.title.orEmpty().ifBlank { stringResource(R.string.term_unknown_track) }}",
                 color = ink,
                 fontFamily = mono,
                 fontWeight = FontWeight.Bold,
@@ -201,7 +203,7 @@ internal fun TerminalLyricsScreen(
                     Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                         OwnScope {
                             Text(
-                                text = "> FETCHING LYRICS STREAM${if (cursorOnState.value) " █" else ""}",
+                                text = "> ${stringResource(R.string.term_fetching_lyrics)}${if (cursorOnState.value) " █" else ""}",
                                 color = ink,
                                 fontFamily = mono,
                                 fontSize = 15.sp,
@@ -209,7 +211,7 @@ internal fun TerminalLyricsScreen(
                             )
                         }
                         Text(
-                            text = "  WAITING FOR PROVIDER...",
+                            text = "  " + stringResource(R.string.txt_waiting_for_provider),
                             color = muted,
                             fontFamily = mono,
                             fontSize = 13.sp,
@@ -220,7 +222,7 @@ internal fun TerminalLyricsScreen(
                     Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         OwnScope {
                             Text(
-                                text = "> ERR 404: NO LYRICS FOUND${if (cursorOnState.value) " █" else ""}",
+                                text = "> ${stringResource(R.string.term_no_lyrics_found)}${if (cursorOnState.value) " █" else ""}",
                                 color = accent,
                                 fontFamily = mono,
                                 fontWeight = FontWeight.Bold,
@@ -229,7 +231,7 @@ internal fun TerminalLyricsScreen(
                             )
                         }
                         if (onSwitchSource != null) {
-                            TerminalActionChip("[SWITCH PROVIDER]", accent, line, outlineWidth, mono, onSwitchSource)
+                            TerminalActionChip(stringResource(R.string.txt_switch_provider), accent, line, outlineWidth, mono, onSwitchSource)
                         }
                     }
                 }

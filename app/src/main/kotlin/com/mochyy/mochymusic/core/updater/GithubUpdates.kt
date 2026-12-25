@@ -5,12 +5,19 @@ import android.content.Intent
 import androidx.core.content.FileProvider
 import com.mochyy.mochymusic.BuildConfig
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.async
+import kotlinx.coroutines.awaitCancellation
+import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.json.JSONArray
 import java.io.File
 import java.net.HttpURLConnection
 import java.net.URL
+import com.mochyy.mochymusic.R
+import com.mochyy.mochymusic.i18n.appText
 
 const val GithubOwner = "realidkroo"
 const val GithubRepo = "Mochy-Music"
@@ -23,8 +30,13 @@ const val ThreadsUrl = "https://www.threads.net/@furfurrfoxx"
 // dev spaces hides the discord row while this is blank
 const val DiscordUrl = "https://discord.gg/NTmqVphbRY"
 
+// where this app's own updates are published, apart from the credit above to Mochy
+internal const val UpdatesOwner = "dezzy-music"
+internal const val UpdatesRepo = "dezzy-drop"
+internal const val UpdatesRepoUrl = "https://github.com/$UpdatesOwner/$UpdatesRepo"
+
 private const val ReleasesApi =
-    "https://api.github.com/repos/$GithubOwner/$GithubRepo/releases?per_page=20"
+    "https://api.github.com/repos/$UpdatesOwner/$UpdatesRepo/releases?per_page=30"
 
 data class GithubRelease(
     val title: String,
@@ -38,6 +50,9 @@ data class GithubRelease(
     val publishedAt: String,
     // marked as a prerelease on github, which is what makes it a nightly
     val isNightly: Boolean = false,
+    // the novedades.zip asset, the previews and notes this version brings (see ReleaseNews)
+    val newsUrl: String? = null,
+    val newsSize: Long = 0L,
 )
 
 sealed interface UpdateState {
@@ -84,14 +99,11 @@ fun parseFullVersion(text: String): FullVersion {
 
 private const val CacheTtlMillis = 15L * 60L * 1000L
 
-// older releases in this repo are the app under its old ids (musicfy, then com.mochyy.mochymusic), so updating or "downgrading" to one would add a second app instead
-private val FirstReleaseWithThisId = FullVersion(major = 10, minor = 0, patch = 0)
+// older releases are the app under its old ids, so updating or "downgrading" to one would add a second app instead
+private val FirstReleaseWithThisId = FullVersion(major = 9, minor = 0, patch = 0)
 
 /** A release with the version it was parsed to, so it can be compared without parsing again. */
 private class ParsedRelease(val version: FullVersion, val release: GithubRelease)
-
-// off in this fork: Mochy's releases are signed by Mochy and can't install over it. Turn on once the updater points at this fork's own repo
-private val AsksForReleases = false
 
 private val cacheLock = Any()
 private var cachedAt = 0L
@@ -104,7 +116,6 @@ private val updateScope = kotlinx.coroutines.CoroutineScope(
 
 /** Every published release, asked for once and shared for [CacheTtlMillis] unless [force]d. */
 private suspend fun getReleases(force: Boolean): Result<List<ParsedRelease>> {
-    if (!AsksForReleases) return Result.success(emptyList())
     val deferred = synchronized(cacheLock) {
         if (!force) {
             val cached = cachedResult
@@ -133,6 +144,12 @@ private fun ParsedRelease.inChannel(channel: UpdateChannel) = channel == UpdateC
 suspend fun getLatestRelease(channel: UpdateChannel, force: Boolean = false): Result<GithubRelease?> =
     getReleases(force).map { list ->
         list.filter { it.inChannel(channel) && it.version.copy(buildNumber = 0) >= FirstReleaseWithThisId }.maxByOrNull { it.version }?.release
+    }
+
+/** Every Android release on [channel], newest first, for the list of earlier versions. */
+suspend fun getAllReleases(channel: UpdateChannel, force: Boolean = false): Result<List<GithubRelease>> =
+    getReleases(force).map { list ->
+        list.filter { it.inChannel(channel) }.sortedByDescending { it.version }.map { it.release }
     }
 
 // what downgrade to offers or null when there's none, on release the newest release before the installed version where an older build of the same version doesn't count, on nightly the nightly before this one, and a nightly never steps down to a release since that can break the library
@@ -186,11 +203,18 @@ private suspend fun fetchReleases(): Result<List<ParsedRelease>> = withContext(D
                 var fallbackUrl: String? = null
                 var fallbackName: String? = null
                 var fallbackSize = 0L
+                var newsUrl: String? = null
+                var newsSize = 0L
 
                 if (assets != null) {
                     for (a in 0 until assets.length()) {
                         val asset = assets.getJSONObject(a)
                         val name = asset.optString("name").orEmpty()
+                        if (name == "novedades.zip") {
+                            newsUrl = asset.optString("browser_download_url").orEmpty().ifBlank { null }
+                            newsSize = asset.optLong("size", 0L)
+                            continue
+                        }
                         if (!name.endsWith(".apk", ignoreCase = true)) continue
                         val url = asset.optString("browser_download_url").orEmpty()
                         val size = asset.optLong("size", 0L)
@@ -213,6 +237,8 @@ private suspend fun fetchReleases(): Result<List<ParsedRelease>> = withContext(D
 
                 val apkUrl = selectedUrl ?: universalUrl ?: fallbackUrl
                 val apkName = selectedName ?: universalName ?: fallbackName
+                // the repo also holds desktop versions, which have no APK
+                if (apkUrl == null) continue
                 val apkSize = when {
                     selectedUrl != null -> selectedSize
                     universalUrl != null -> universalSize
@@ -227,12 +253,14 @@ private suspend fun fetchReleases(): Result<List<ParsedRelease>> = withContext(D
                             tag = tag,
                             version = displayVersion,
                             body = release.optString("body").orEmpty(),
-                            htmlUrl = release.optString("html_url").orEmpty().ifBlank { "$GithubRepoUrl/releases" },
+                            htmlUrl = release.optString("html_url").orEmpty().ifBlank { "$UpdatesRepoUrl/releases" },
                             apkUrl = apkUrl,
                             apkName = apkName,
                             apkSizeBytes = apkSize,
                             publishedAt = release.optString("published_at").orEmpty(),
                             isNightly = release.optBoolean("prerelease", false),
+                            newsUrl = newsUrl,
+                            newsSize = newsSize,
                         ),
                     ),
                 )
@@ -247,51 +275,79 @@ fun isNewerThanInstalled(candidateVersionText: String): Boolean {
     return candidate > installed
 }
 
+/** Downloads the release's APK into the private updates folder, picking up a `.part` left by an earlier try. Cancelling the coroutine stops the read and keeps the `.part`. */
 suspend fun downloadApk(
     context: Context,
     release: GithubRelease,
+    onBytes: ((done: Long, total: Long) -> Unit)? = null,
     onProgress: (Float) -> Unit,
 ): Result<File> = withContext(Dispatchers.IO) {
     runCatching {
         val url = release.apkUrl ?: error("This release has no APK attached")
         val target = apkFileFor(context, release)
+        val dir = target.parentFile!!
+        // only this version's files stay, an old APK is 195 MB of nothing
+        dir.listFiles()?.forEach { f ->
+            if (f.isFile && f.name != target.name && f.name != "${target.name}.part" &&
+                (f.name.endsWith(".apk", true) || f.name.endsWith(".apk.part", true))
+            ) f.delete()
+        }
 
-        if (isDownloaded(context, release) && ApkVerifier.verifyUpdateApk(context, target)) {
+        if (isDownloaded(context, release)) {
             onProgress(1f)
+            onBytes?.invoke(target.length(), target.length())
             return@runCatching target
         }
         if (target.exists()) target.delete()
 
-        val temp = File(target.parentFile, "${target.name}.part")
-        if (temp.exists()) temp.delete()
+        val temp = File(dir, "${target.name}.part")
+        val declaredTotal = release.apkSizeBytes.takeIf { it > 0 } ?: -1L
+        if (declaredTotal > ApkVerifier.MaxApkBytes) error("Update APK exceeds maximum allowed size")
+        var have = if (temp.isFile) temp.length() else 0L
+        if (have > ApkVerifier.MaxApkBytes || (declaredTotal > 0 && have > declaredTotal)) {
+            temp.delete()
+            have = 0L
+        }
 
-        val connection = ApkVerifier.openVerifiedConnection(url, allowNightlyLink = false)
-        try {
-            val declaredTotal = release.apkSizeBytes.takeIf { it > 0 }
-                ?: connection.contentLengthLong.takeIf { it > 0 }
-                ?: -1L
-            if (declaredTotal > ApkVerifier.MaxApkBytes) {
-                error("Update APK exceeds maximum allowed size")
-            }
+        if (declaredTotal < 0 || have < declaredTotal) {
+            val connection = ApkVerifier.openVerifiedConnection(url, allowNightlyLink = false, rangeFrom = have)
+            try {
+                // a plain 200 means the server ignored the range, so it starts over
+                val resumed = have > 0 && connection.responseCode == 206
+                if (!resumed) have = 0L
+                val total = declaredTotal.takeIf { it > 0 }
+                    ?: connection.contentLengthLong.takeIf { it > 0 }?.let { it + have }
+                    ?: -1L
+                if (total > ApkVerifier.MaxApkBytes) error("Update APK exceeds maximum allowed size")
 
-            connection.inputStream.use { input ->
-                temp.outputStream().use { output ->
-                    val buffer = ByteArray(64 * 1024)
-                    var written = 0L
-                    while (true) {
-                        val read = input.read(buffer)
-                        if (read == -1) break
-                        written += read
-                        if (written > ApkVerifier.MaxApkBytes) {
-                            error("Update APK exceeded maximum allowed size")
-                        }
-                        output.write(buffer, 0, read)
-                        if (declaredTotal > 0) onProgress((written.toFloat() / declaredTotal).coerceIn(0f, 1f))
+                coroutineScope {
+                    // closing the connection is the only thing that wakes a blocked read when this is cancelled
+                    val watcher = launch {
+                        try { awaitCancellation() } finally { connection.disconnect() }
                     }
+                    var written = have
+                    connection.inputStream.use { input ->
+                        java.io.FileOutputStream(temp, resumed).use { output ->
+                            val buffer = ByteArray(64 * 1024)
+                            while (true) {
+                                ensureActive()
+                                val read = input.read(buffer)
+                                if (read == -1) break
+                                written += read
+                                if (written > ApkVerifier.MaxApkBytes) error("Update APK exceeded maximum allowed size")
+                                output.write(buffer, 0, read)
+                                if (total > 0) onProgress((written.toFloat() / total).coerceIn(0f, 1f))
+                                onBytes?.invoke(written, total)
+                            }
+                        }
+                    }
+                    watcher.cancel()
+                    // cut short: the part stays, so the retry carries on from there
+                    if (total > 0 && written < total) error("Download ended early")
                 }
+            } finally {
+                connection.disconnect()
             }
-        } finally {
-            connection.disconnect()
         }
 
         if (!temp.renameTo(target)) {
@@ -303,13 +359,19 @@ suspend fun downloadApk(
             error("Update APK signature verification failed")
         }
         onProgress(1f)
+        onBytes?.invoke(target.length(), target.length())
         target
+    }.also { result ->
+        // a cancel is not a failure to report
+        result.exceptionOrNull()?.let { if (it is CancellationException) throw it }
     }
 }
 
+// the version goes first: every release names its APK the same, and a part of one must never continue as another
 fun apkFileFor(context: Context, release: GithubRelease): File =
-    ApkVerifier.safeApkFile(context, release.apkName)
+    ApkVerifier.safeApkFile(context, "${release.version}-${release.apkName ?: "update.apk"}")
 
+/** Reads the whole APK to check its signature (195 MB), so never call this on the main thread. */
 fun isDownloaded(context: Context, release: GithubRelease): Boolean {
     val f = apkFileFor(context, release)
     if (!f.exists() || f.length() <= 0L) return false
@@ -353,7 +415,7 @@ fun installApk(context: Context, apk: File): Boolean {
 }
 
 fun formatBytes(bytes: Long): String = when {
-    bytes <= 0 -> "unknown size"
+    bytes <= 0 -> appText(R.string.txt_unknown_size)
     bytes >= 1_000_000 -> String.format("%.1f MB", bytes / 1_000_000f)
     else -> String.format("%.0f KB", bytes / 1000f)
 }

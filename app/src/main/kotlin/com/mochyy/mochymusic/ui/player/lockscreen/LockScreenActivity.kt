@@ -16,6 +16,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -195,16 +196,20 @@ class LockScreenActivity : ComponentActivity() {
                         LockScreenController.dismissedWhileLocked = true
                         requestUnlockOrDismiss()
                     }
-                    LockScreenSafeguardHost(
-                        isCustomModule = style == LockScreenStyle.MODULE,
-                        onDismiss = onDismiss,
-                        onUnlock = onUnlock,
+                    com.mochyy.mochymusic.ui.player.LikeBurstHost(
+                        modifier = androidx.compose.ui.Modifier.fillMaxSize(),
                     ) {
-                        when (style) {
-                            LockScreenStyle.FLAGSHIP -> FlagshipLockScreen(preview = false)
-                            LockScreenStyle.TURNTABLE -> TurntableLockScreen(preview = false)
-                            LockScreenStyle.MODULE -> ModuleLockScreenContent(preview = false, onExit = onDismiss)
-                            LockScreenStyle.OFF -> Unit
+                        LockScreenSafeguardHost(
+                            isCustomModule = style == LockScreenStyle.MODULE,
+                            onDismiss = onDismiss,
+                            onUnlock = onUnlock,
+                        ) {
+                            when (style) {
+                                LockScreenStyle.FLAGSHIP -> FlagshipLockScreen(preview = false)
+                                LockScreenStyle.TURNTABLE -> TurntableLockScreen(preview = false)
+                                LockScreenStyle.MODULE -> ModuleLockScreenContent(preview = false, onExit = onDismiss)
+                                LockScreenStyle.OFF -> Unit
+                            }
                         }
                     }
                 }

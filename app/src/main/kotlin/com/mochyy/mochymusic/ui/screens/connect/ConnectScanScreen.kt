@@ -23,16 +23,15 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.requiredWidth
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -67,6 +66,8 @@ import androidx.navigation.NavController
 import com.mochyy.mochymusic.R
 import com.mochyy.mochymusic.ui.screens.listentogether.DezzyGirl
 import com.mochyy.mochymusic.ui.screens.listentogether.ltBottomInset
+import com.mochyy.mochymusic.ui.screens.listentogether.ltTopInset
+import com.mochyy.mochymusic.ui.theme.RoundedCornerShape
 import kotlinx.coroutines.delay
 import java.util.concurrent.Executors
 import timber.log.Timber
@@ -237,56 +238,59 @@ private fun ScannerView(
 
     Box(Modifier.fillMaxSize().background(Color.Black)) {
         AndroidView(factory = { previewView }, modifier = Modifier.fillMaxSize())
-        Box(Modifier.fillMaxSize().background(Brush.verticalGradient(0f to Color.Black.copy(alpha = 0.55f), 0.3f to Color.Transparent, 0.6f to Color.Transparent, 1f to Color.Black.copy(alpha = 0.9f))))
-        // the frame, and a line sweeping through it
-        BoxWithConstraints(Modifier.fillMaxSize()) {
-            val box = minOf(maxWidth * 0.6f, 260.dp)
-            Box(
+        Box(Modifier.fillMaxSize().background(Brush.verticalGradient(0f to Color.Black.copy(alpha = 0.55f), 0.3f to Color.Transparent, 1f to Color.Transparent)))
+        // the frame keeps the space above the text for itself: they are stacked, so they can never sit on each other
+        Column(Modifier.fillMaxSize()) {
+            BoxWithConstraints(
+                Modifier.weight(1f).fillMaxWidth().padding(top = ltTopInset() + 64.dp, bottom = 24.dp),
+                contentAlignment = Alignment.Center,
+            ) {
+                val box = minOf(maxWidth * 0.68f, maxHeight * 0.9f, 260.dp)
+                Box(
+                    Modifier
+                        .size(box)
+                        .drawBehind {
+                            val l = 28.dp.toPx()
+                            val s = Stroke(width = 4.dp.toPx(), cap = StrokeCap.Round)
+                            val w = size.width
+                            val h = size.height
+                            val c = Color.White
+                            listOf(
+                                Triple(Offset(0f, l), Offset(0f, 0f), Offset(l, 0f)),
+                                Triple(Offset(w - l, 0f), Offset(w, 0f), Offset(w, l)),
+                                Triple(Offset(w, h - l), Offset(w, h), Offset(w - l, h)),
+                                Triple(Offset(l, h), Offset(0f, h), Offset(0f, h - l)),
+                            ).forEach { (a, b, d) ->
+                                drawLine(c, a, b, s.width, StrokeCap.Round)
+                                drawLine(c, b, d, s.width, StrokeCap.Round)
+                            }
+                            val y = h * (0.1f + 0.8f * laser)
+                            drawLine(Color(0xFFFFC2A3), Offset(12.dp.toPx(), y), Offset(w - 12.dp.toPx(), y), 3.dp.toPx(), StrokeCap.Round)
+                        },
+                )
+            }
+            // a solid panel: the words never have the camera's picture moving behind them
+            Column(
                 Modifier
-                    .align(Alignment.Center)
-                    .offset(y = -(maxHeight * 0.08f))
-                    .size(box)
-                    .drawBehind {
-                        val l = 28.dp.toPx()
-                        val s = Stroke(width = 4.dp.toPx(), cap = StrokeCap.Round)
-                        val w = size.width
-                        val h = size.height
-                        val c = Color.White
-                        listOf(
-                            Triple(Offset(0f, l), Offset(0f, 0f), Offset(l, 0f)),
-                            Triple(Offset(w - l, 0f), Offset(w, 0f), Offset(w, l)),
-                            Triple(Offset(w, h - l), Offset(w, h), Offset(w - l, h)),
-                            Triple(Offset(l, h), Offset(0f, h), Offset(0f, h - l)),
-                        ).forEach { (a, b, d) ->
-                            drawLine(c, a, b, s.width, StrokeCap.Round)
-                            drawLine(c, b, d, s.width, StrokeCap.Round)
-                        }
-                        val y = h * (0.1f + 0.8f * laser)
-                        drawLine(Color(0xFFFFC2A3), Offset(12.dp.toPx(), y), Offset(w - 12.dp.toPx(), y), 3.dp.toPx(), StrokeCap.Round)
-                    },
-            )
+                    .fillMaxWidth()
+                    .clip(RoundedCornerShape(topStart = 32.dp, topEnd = 32.dp))
+                    .background(Color(0xFF121214))
+                    .padding(start = 24.dp, end = 24.dp, top = 26.dp, bottom = ltBottomInset() + 22.dp),
+            ) {
+                ConnectTitle(
+                    if (foreign.value) stringResource(R.string.connect_scan_foreign) else prompt ?: stringResource(R.string.connect_scan_title),
+                    // the line stays while the title changes, so the frame does not jump
+                    if (prompt != null) hint else stringResource(R.string.connect_scan_body),
+                    size = 26,
+                )
+                Spacer(Modifier.height(22.dp))
+                ConnectButton(stringResource(R.string.connect_write_code), onWrite, Modifier.fillMaxWidth())
+            }
         }
         ConnectTopBar(
             start = { ConnectBack(onBack) },
             center = { ConnectText(title, size = 16.sp, weight = FontWeight.SemiBold) },
         )
-        Column(
-            Modifier
-                .align(Alignment.BottomCenter)
-                .fillMaxWidth()
-                .padding(horizontal = 16.dp)
-                .padding(bottom = ltBottomInset() + 22.dp)
-                .imePadding(),
-            verticalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
-            ConnectTitle(
-                if (foreign.value) stringResource(R.string.connect_scan_foreign) else prompt ?: stringResource(R.string.connect_scan_title),
-                if (foreign.value) null else if (prompt != null) hint else stringResource(R.string.connect_scan_body),
-                Modifier.padding(bottom = 10.dp),
-                size = 34,
-            )
-            ConnectButton(stringResource(R.string.connect_write_code), onWrite, Modifier.fillMaxWidth())
-        }
     }
 }
 

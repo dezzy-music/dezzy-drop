@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="audio_engine_dezzy_sound">Dezzy サウンド</string>
+    <string name="audio_engine_dezzy_description">重低音、ヘッドホン向けステレオ幅、トゥルーピーク保護。</string>
+</resources>

@@ -23,7 +23,6 @@ import androidx.compose.foundation.layout.systemBars
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
-import androidx.compose.material3.LoadingIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -45,14 +44,15 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil3.compose.AsyncImage
-import com.mochyy.mochymusic.backend.CatalogBackend
-import com.mochyy.mochymusic.module.catalog.MediaInfo
 import com.mochyy.mochymusic.LocalDatabase
 import com.mochyy.mochymusic.LocalPlayerConnection
 import com.mochyy.mochymusic.R
+import com.mochyy.mochymusic.backend.CatalogBackend
 import com.mochyy.mochymusic.db.entities.FormatEntity
 import com.mochyy.mochymusic.db.entities.Song
+import com.mochyy.mochymusic.module.catalog.MediaInfo
 import com.mochyy.mochymusic.ui.component.LocalBottomSheetPageState
+import com.mochyy.mochymusic.ui.component.SkeletonLines
 import com.mochyy.mochymusic.ui.component.shimmer.ShimmerHost
 import com.mochyy.mochymusic.ui.component.shimmer.TextPlaceholder
 import com.mochyy.mochymusic.ui.theme.RoundedCornerShape
@@ -238,7 +238,7 @@ fun ShowMediaInfo(videoId: String) {
                         )
                         InfoItem(
                             label = stringResource(R.string.bitrate),
-                            value = currentFormat?.bitrate?.let { "${it / 1000} Kbps" } ?: "N/A",
+                            value = currentFormat?.bitrate?.let { stringResource(R.string.txt_b_kbps, it / 1000) } ?: stringResource(R.string.txt_b_not_available),
                             modifier = Modifier.weight(1f)
                         )
                     }
@@ -298,7 +298,7 @@ fun ShowMediaInfo(videoId: String) {
                                 .height(100.dp),
                             contentAlignment = Alignment.Center
                         ) {
-                            LoadingIndicator()
+                            SkeletonLines()
                         }
                     } else {
                         Text(

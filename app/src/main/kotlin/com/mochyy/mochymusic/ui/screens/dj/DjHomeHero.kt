@@ -1,32 +1,25 @@
-// DjHomeHero.kt: the DJ on Home, her aura. The big card of the hero carousel and the small card of the compact styles, both drawn from the colour of the hour and never from the song that plays
+// DjHomeHero.kt: the DJ on Home, as she looks in her cabin. The big card of the hero carousel and the small card of the compact styles, both lit by the song that plays or by the colour of the hour
 
 package com.mochyy.mochymusic.ui.screens.dj
 
 import android.content.Context
 import androidx.annotation.DrawableRes
 import androidx.compose.animation.AnimatedContent
-import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.Animatable
-import androidx.compose.animation.core.animateFloat
-import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.infiniteRepeatable
-import androidx.compose.animation.core.rememberInfiniteTransition
-import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.togetherWith
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -39,11 +32,15 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -63,21 +60,12 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.ColorMatrix
-import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.Paint
-import androidx.compose.ui.graphics.StrokeCap
-import androidx.compose.ui.graphics.asImageBitmap
-import androidx.compose.ui.graphics.drawscope.DrawScope
-import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
-import androidx.compose.ui.graphics.drawscope.translate
-import androidx.compose.ui.graphics.drawscope.withTransform
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -88,9 +76,6 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.IntOffset
-import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
@@ -104,7 +89,7 @@ import androidx.navigation.NavController
 import com.mochyy.mochymusic.LocalPlayerConnection
 import com.mochyy.mochymusic.R
 import com.mochyy.mochymusic.constants.DjIntroNotNowKey
-import com.mochyy.mochymusic.constants.DjNoKeyOkKey
+import com.mochyy.mochymusic.dj.DjVoice
 import com.mochyy.mochymusic.db.MusicDatabase
 import com.mochyy.mochymusic.dj.DjPhase
 import com.mochyy.mochymusic.dj.DjSession
@@ -118,11 +103,11 @@ import com.mochyy.mochymusic.ui.component.pageTextDrift
 import com.mochyy.mochymusic.ui.component.pressBounce
 import com.mochyy.mochymusic.ui.screens.recap.OdometerText
 import com.mochyy.mochymusic.ui.theme.InterFontFamily
+import com.mochyy.mochymusic.ui.theme.rememberCoverThemeColor
 import com.mochyy.mochymusic.utils.dataStore
 import com.mochyy.mochymusic.utils.isInternetAvailable
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -133,19 +118,15 @@ import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
 import java.time.LocalTime
 import javax.inject.Inject
 import kotlin.math.PI
-import kotlin.math.abs
 import kotlin.math.cos
-import kotlin.math.hypot
 import kotlin.math.min
-import kotlin.math.sin
 
 /* ---------------- what the card reads ---------------- */
 
-data class DjHomePrefs(val noKeyOk: Boolean = false, val notNowAt: Long = 0L)
+data class DjHomePrefs(val notNowAt: Long = 0L)
 
 /** Everything the DJ card needs that the DJ session itself doesn't hold. Lives as long as Home does. */
 @HiltViewModel
@@ -156,7 +137,7 @@ class DjHomeViewModel @Inject constructor(
 ) : ViewModel() {
 
     val prefs: StateFlow<DjHomePrefs> = context.dataStore.data
-        .map { DjHomePrefs(noKeyOk = it[DjNoKeyOkKey] ?: false, notNowAt = it[DjIntroNotNowKey] ?: 0L) }
+        .map { DjHomePrefs(notNowAt = it[DjIntroNotNowKey] ?: 0L) }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), DjHomePrefs())
 
     /** only looked at while the card is on screen: five seconds apart, and not at all once nothing collects it */
@@ -186,6 +167,11 @@ class DjHomeViewModel @Inject constructor(
             val profile = runCatching { TasteProfile.build(database, context) }.getOrNull() ?: return@launch
             _artists.value = DjHomeRules.topArtistsAtHour(profile.hourScore, artistOf = { id: String -> profile.songs[id]?.artists?.firstOrNull()?.name })
         }
+    }
+
+    /** the card can start a session by itself, so it asks for the keys just like the DJ's own page */
+    fun ifKeysReady(ready: () -> Unit, missing: () -> Unit) {
+        viewModelScope.launch { if (DjVoice.hasAllKeys(context)) ready() else missing() }
     }
 
     fun dismissIntro() {
@@ -231,7 +217,6 @@ private fun rememberDjHomeUi(vm: DjHomeViewModel): DjHomeUi {
     val screen = DjHomeRules.screenFor(
         phase = state.phase,
         hasBrain = state.hasBrain,
-        noKeyOk = prefs.noKeyOk,
         introHidden = DjHomeRules.introHidden(System.currentTimeMillis(), prefs.notNowAt),
         offline = !online,
     )
@@ -261,12 +246,22 @@ private fun rememberDjHomeActions(vm: DjHomeViewModel, navController: NavControl
         DjHomeActions(
             open = { navController.navigate("dj") },
             start = { mood ->
-                connection.value?.let { pc ->
-                    val request = mood.toMood().request
-                    if (request == null) vm.session.start(pc) else vm.session.request(context.getString(request), pc)
-                }
+                vm.ifKeysReady(
+                    ready = {
+                        connection.value?.let { pc ->
+                            val request = mood.toMood().request
+                            if (request == null) vm.session.start(pc) else vm.session.request(context.getString(request), pc)
+                        }
+                    },
+                    missing = { navController.navigate("dj") },
+                )
             },
-            startSaved = { connection.value?.let { vm.session.start(it) } },
+            startSaved = {
+                vm.ifKeysReady(
+                    ready = { connection.value?.let { vm.session.start(it) } },
+                    missing = { navController.navigate("dj") },
+                )
+            },
             skipVoice = vm.session::skipVoice,
             end = vm.session::stop,
             notNow = vm::dismissIntro,
@@ -288,73 +283,53 @@ internal fun DjHeroPage(
     val actions = rememberDjHomeActions(vm, navController)
     val peek = LocalHeroPeek.current
     PageWipe(pageOffset = pageOffset, curve = wipeCurve, blur = transitionBlur, peek = peek) {
-        ProvideDjArt {
-            val ui = rememberDjHomeUi(vm)
-            DjHeroBody(ui, vm, actions, pageOffset, peek)
-        }
+        DjHeroBody(rememberDjHomeUi(vm), vm, actions, pageOffset, peek)
     }
 }
 
-private const val DesignW = 390f
-private const val DesignH = 500f
-private const val AuraCenterY = 160f
+/** the light of her room: the cover of the song that plays, as in her cabin, or the colour of the hour */
+@Composable
+private fun rememberRoomLight(ui: DjHomeUi): State<Color> {
+    val song = LocalPlayerConnection.current?.mediaMetadata?.collectAsStateWithLifecycle()?.value
+    val cover by rememberCoverThemeColor(song?.thumbnailUrl)
+    val base = cover?.takeIf { ui.screen != DjHomeScreen.FIRST_USE && ui.screen != DjHomeScreen.OFFLINE }
+    return animateColorAsState(roomLight(base ?: Color(ui.palette.glow)), tween(600), label = "djHomeLight")
+}
+
+/** colour of the words over the fade: white on dark, dark on light */
+private val LocalHeroInk = compositionLocalOf { Color.White }
 
 @Composable
 private fun DjHeroBody(ui: DjHomeUi, vm: DjHomeViewModel, actions: DjHomeActions, pageOffset: () -> Float, peek: Boolean) {
-    val art = LocalDjArt.current
-    val palette = ui.palette
-    val glow = animateColorAsState(Color(palette.glow), tween(600), label = "djHomeGlow")
-    val deep = animateColorAsState(Color(palette.deep), tween(600), label = "djHomeDeep")
-    val bar = animateColorAsState(Color(palette.bar), tween(600), label = "djHomeBar")
+    val light = rememberRoomLight(ui)
     val speaking = ui.screen == DjHomeScreen.SPEAKING
     val offline = ui.screen == DjHomeScreen.OFFLINE
-    val special = ui.screen == DjHomeScreen.FIRST_USE || offline
-    val lit = animateFloatAsState(
-        if (ui.state.total > 0) ui.state.position.toFloat() / ui.state.total else 0f,
-        spring(dampingRatio = 0.82f, stiffness = 250f),
-        label = "djHomeLit",
-    )
-    val micShare = if (ui.screen == DjHomeScreen.SESSION) {
-        DjHomeRules.nextTalkShare(ui.state.position, ui.state.total, DjHomeRules.songsUntilNextTalk(ui.state.upcoming.map { it.talksBefore }))
-    } else null
     val openCd = stringResource(R.string.dj_card_open_cd)
+    // the fade goes to the real page colour (light, dark or the see-through one) and the words follow it
+    val fade = MaterialTheme.colorScheme.background
+    val ink = MaterialTheme.colorScheme.onBackground
 
-    BoxWithConstraints(Modifier.fillMaxSize().clipToBounds()) {
-        // one design pixel in dp; on a wide window the card is sized by whichever side runs out first
-        val unit = minOf(maxWidth.value / DesignW, maxHeight.value / DesignH).dp
+    Box(Modifier.fillMaxSize().clipToBounds()) {
         // the whole card opens the cabin; the buttons above it take their own taps
         Box(
             Modifier
                 .fillMaxSize()
                 .clickable(interactionSource = null, indication = null, role = Role.Button, onClick = actions.open)
                 .semantics { contentDescription = openCd }
-                .pageMediaDrift(pageOffset, peek)
-                .drawBehind { drawBackdrop(ui.part, special, glow.value, deep.value, unit.toPx()) },
+                .pageMediaDrift(pageOffset, peek),
         ) {
-            DjAura(
-                mode = ui.screen.auraMode(),
-                compact = false,
-                unit = unit,
-                bar = { bar.value },
-                glow = { glow.value },
-                clock = { art?.clock?.floatValue ?: 0f },
-                level = vm.session::voiceLevel,
-                lit = { lit.value },
-                micShare = micShare,
-                modifier = Modifier.fillMaxSize(),
+            DjPortrait(
+                pose = DjPortraitPose.DECKS,
+                light = { light.value },
+                level = { if (speaking) vm.session.voiceLevel() else 0f },
+                modifier = Modifier.fillMaxSize().greyed(offline),
+                moving = !offline,
             )
-            Box(Modifier.align(Alignment.TopCenter).padding(top = unit * 59f).width(unit * 340f).greyed(offline)) {
-                DjGirl(
-                    pose = if (speaking) DjPose.TALK else DjPose.IDLE,
-                    mouthLevel = { if (speaking) vm.session.voiceLevel() else 0f },
-                    modifier = Modifier.fillMaxWidth(),
-                )
-            }
             Spacer(
                 Modifier.fillMaxSize().drawBehind {
                     val top = size.height * 0.5f
                     drawRect(
-                        Brush.verticalGradient(0f to Color.Transparent, 0.62f to Color.Black.copy(alpha = 0.82f), 1f to Color.Black, startY = top, endY = size.height),
+                        Brush.verticalGradient(0f to Color.Transparent, 0.62f to fade.copy(alpha = fade.alpha * 0.82f), 1f to fade, startY = top, endY = size.height),
                         topLeft = Offset(0f, top),
                         size = androidx.compose.ui.geometry.Size(size.width, size.height - top),
                     )
@@ -374,7 +349,9 @@ private fun DjHeroBody(ui: DjHomeUi, vm: DjHomeViewModel, actions: DjHomeActions
                         .fillMaxWidth()
                         .padding(start = HomeContentInset, end = HomeContentInset, bottom = 44.dp),
                 ) {
-                    DjHeroTexts(screen, ui, vm.session, actions)
+                    CompositionLocalProvider(LocalHeroInk provides ink) {
+                        DjHeroTexts(screen, ui, vm.session, actions)
+                    }
                 }
             }
         }
@@ -431,10 +408,7 @@ private fun DjHeroTexts(screen: DjHomeScreen, ui: DjHomeUi, session: DjSession, 
                 SessionCount(stringResource(R.string.dj_card_of, state.position, state.total))
             }
             HeroTitle(stringResource(ui.part.sessionName()))
-            val follows = state.upcoming.firstOrNull()?.title?.takeIf { it.isNotBlank() }?.let { stringResource(R.string.dj_card_follows, it) }
-            val talkIn = DjHomeRules.songsUntilNextTalk(state.upcoming.map { it.talksBefore })
-                ?.let { pluralStringResource(R.plurals.dj_card_talk_in, it, it) }
-            HeroSub(AnnotatedString(listOfNotNull(follows, talkIn).joinToString(" ")))
+            // no name of what comes next: the person is here for the DJ, not for the list
             HeroButtons {
                 DjHomePill(stringResource(R.string.dj_card_open), R.drawable.radio, onClick = actions.open)
                 DjHomeChip(text = null, icon = R.drawable.close, description = stringResource(R.string.dj_end), onClick = { confirmEnd = true })
@@ -500,18 +474,19 @@ private fun todayText(artists: List<String>): AnnotatedString {
         else -> stringResource(R.string.dj_card_join3, artists[0], artists[1], artists[2])
     }
     val full = stringResource(R.string.dj_card_today, list)
-    return remember(full, artists) {
+    val ink = LocalHeroInk.current
+    return remember(full, artists, ink) {
         buildAnnotatedString {
             append(full)
             val at = full.indexOf(artists[0])
-            if (at >= 0) addStyle(SpanStyle(fontWeight = FontWeight.Bold, color = Color.White), at, at + artists[0].length)
+            if (at >= 0) addStyle(SpanStyle(fontWeight = FontWeight.Bold, color = ink), at, at + artists[0].length)
         }
     }
 }
 
 @Composable
 private fun HeroLabel(text: String) {
-    Text(text, fontFamily = InterFontFamily, fontWeight = FontWeight.SemiBold, fontSize = 12.5.sp, color = Color.White.copy(alpha = 0.78f), maxLines = 1, overflow = TextOverflow.Ellipsis)
+    Text(text, fontFamily = InterFontFamily, fontWeight = FontWeight.SemiBold, fontSize = 12.5.sp, color = LocalHeroInk.current.copy(alpha = 0.78f), maxLines = 1, overflow = TextOverflow.Ellipsis)
 }
 
 @Composable
@@ -523,7 +498,7 @@ private fun HeroTitle(text: String, size: TextUnit = 46.sp) {
         fontSize = size,
         lineHeight = (size.value * 0.98f).sp,
         letterSpacing = (-0.07).em,
-        color = Color.White,
+        color = LocalHeroInk.current,
         maxLines = 2,
         overflow = TextOverflow.Ellipsis,
     )
@@ -537,7 +512,7 @@ private fun HeroSub(text: AnnotatedString) {
         fontFamily = InterFontFamily,
         fontSize = 14.5.sp,
         lineHeight = 20.sp,
-        color = Color.White.copy(alpha = 0.82f),
+        color = LocalHeroInk.current.copy(alpha = 0.82f),
         maxLines = 3,
         overflow = TextOverflow.Ellipsis,
         modifier = Modifier.padding(top = 6.dp).widthIn(max = 340.dp),
@@ -558,22 +533,17 @@ private fun SessionCount(text: String) {
     LaunchedEffect(progress) { progress.animateTo(1f, tween(400)) }
     OdometerText(
         text = text,
-        style = TextStyle(fontFamily = InterFontFamily, fontWeight = FontWeight.SemiBold, fontSize = 12.5.sp, color = Color.White.copy(alpha = 0.78f)),
+        style = TextStyle(fontFamily = InterFontFamily, fontWeight = FontWeight.SemiBold, fontSize = 12.5.sp, color = LocalHeroInk.current.copy(alpha = 0.78f)),
         progress = { progress.value },
     )
 }
 
 @Composable
-private fun LivePill(text: String) {
+internal fun LivePill(text: String) {
     val animate = rememberDjAnimate()
-    val beat = if (animate) {
-        rememberInfiniteTransition(label = "djHomeBeat").animateFloat(
-            initialValue = 0.45f,
-            targetValue = 1f,
-            animationSpec = infiniteRepeatable(tween(700), RepeatMode.Reverse),
-            label = "djHomeBeatValue",
-        )
-    } else null
+    // an 8 dp dot: 20 steps a second are plenty, and it stops under the player or with the app away (it ran at full speed forever)
+    val clock = remember { mutableFloatStateOf(0f) }
+    DjFrames(enabled = animate, minStepNanos = 50_000_000L) { dt -> clock.floatValue = (clock.floatValue + dt) % 1.4f }
     Row(
         Modifier.height(30.dp).clip(CircleShape).background(Color.Black.copy(alpha = 0.4f)).padding(horizontal = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -582,7 +552,7 @@ private fun LivePill(text: String) {
             Modifier
                 .size(8.dp)
                 .graphicsLayer {
-                    val v = beat?.value ?: 1f
+                    val v = if (animate) 0.725f - 0.275f * cos(clock.floatValue / 0.7f * PI.toFloat()) else 1f
                     alpha = v
                     scaleX = 0.8f + 0.2f * v
                     scaleY = 0.8f + 0.2f * v
@@ -619,45 +589,37 @@ private fun DjHomePill(text: String, @DrawableRes icon: Int, onClick: () -> Unit
 @Composable
 private fun DjHomeChip(text: String?, @DrawableRes icon: Int?, description: String?, onClick: () -> Unit) {
     val interaction = remember { MutableInteractionSource() }
+    val ink = LocalHeroInk.current
     Row(
         Modifier
             .pressBounce(interaction)
             .heightIn(min = 52.dp)
             .widthIn(min = 52.dp)
             .clip(CircleShape)
-            .background(Color.White.copy(alpha = 0.16f))
+            .background(ink.copy(alpha = 0.16f))
             .clickable(interactionSource = interaction, indication = null, role = Role.Button, onClick = onClick)
             .semantics { if (description != null) contentDescription = description }
             .padding(horizontal = if (text == null) 0.dp else 16.dp),
         horizontalArrangement = Arrangement.Center,
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        if (icon != null) Icon(painterResource(icon), null, tint = Color.White, modifier = Modifier.size(if (text == null) 24.dp else 20.dp))
+        if (icon != null) Icon(painterResource(icon), null, tint = ink, modifier = Modifier.size(if (text == null) 24.dp else 20.dp))
         if (icon != null && text != null) Spacer(Modifier.width(7.dp))
-        if (text != null) Text(text, fontFamily = InterFontFamily, fontWeight = FontWeight.SemiBold, fontSize = 14.sp, color = Color.White, maxLines = 1)
+        if (text != null) Text(text, fontFamily = InterFontFamily, fontWeight = FontWeight.SemiBold, fontSize = 14.sp, color = ink, maxLines = 1)
     }
 }
 
 /* ---------------- the small card, for the compact home styles ---------------- */
 
-/** The DJ card the compact home styles carry: her face inside the ring, a line about her, and a button. The whole card opens the cabin. */
+/** The DJ card the compact home styles carry: her at the decks, a line about her, and a button. The whole card opens the cabin. */
 @Composable
 fun DjHomeCard(onClick: () -> Unit, modifier: Modifier = Modifier) {
     val vm: DjHomeViewModel = hiltViewModel()
     val ui = rememberDjHomeUi(vm)
     val state = ui.state
-    val palette = ui.palette
-    val animate = rememberDjAnimate()
-    val clock = remember { mutableFloatStateOf(0f) }
-    DjFrames(enabled = animate && ui.screen != DjHomeScreen.FIRST_USE && ui.screen != DjHomeScreen.OFFLINE) { clock.floatValue += it }
-    val glow = animateColorAsState(Color(palette.glow), tween(600), label = "djCardGlow")
-    val deep = animateColorAsState(Color(palette.deep), tween(600), label = "djCardDeep")
-    val bar = animateColorAsState(Color(palette.bar), tween(600), label = "djCardBar")
-    val lit = animateFloatAsState(
-        if (state.total > 0) state.position.toFloat() / state.total else 0f,
-        spring(dampingRatio = 0.82f, stiffness = 250f),
-        label = "djCardLit",
-    )
+    val light = rememberRoomLight(ui)
+    val speaking = ui.screen == DjHomeScreen.SPEAKING
+    val offline = ui.screen == DjHomeScreen.OFFLINE
     val openCd = stringResource(R.string.dj_card_open_cd)
     val title = when (ui.screen) {
         DjHomeScreen.REST -> stringResource(ui.part.greeting())
@@ -689,42 +651,26 @@ fun DjHomeCard(onClick: () -> Unit, modifier: Modifier = Modifier) {
             .heightIn(min = 190.dp)
             .clip(RoundedCornerShape(26.dp))
             .drawBehind {
-                drawRect(
-                    Brush.radialGradient(
-                        0f to glow.value,
-                        0.58f to deep.value,
-                        1f to Color.Black,
-                        center = Offset(size.width * 0.24f, size.height * 0.5f),
-                        radius = hypot(size.width * 0.76f, size.height * 0.5f),
-                    ),
-                )
+                drawRect(Color(0xFF101012))
+                drawRect(light.value, alpha = 0.22f)
             }
             .semantics(mergeDescendants = true) { contentDescription = openCd }
             .clickable(role = Role.Button, onClick = onClick),
     ) {
-        Box(Modifier.align(Alignment.CenterStart).padding(start = 8.dp).size(140.dp)) {
-            DjAura(
-                mode = ui.screen.auraMode(),
-                compact = true,
-                unit = 1.dp,
-                bar = { bar.value },
-                glow = { glow.value },
-                clock = { clock.floatValue },
-                level = vm.session::voiceLevel,
-                lit = { lit.value },
-                micShare = null,
-                modifier = Modifier.fillMaxSize(),
-            )
-            DjStillFace(
-                Modifier
-                    .align(Alignment.Center)
-                    .size(88.dp)
-                    .clip(CircleShape)
-                    .border(3.dp, glow.value, CircleShape)
-                    .greyed(ui.screen == DjHomeScreen.OFFLINE),
+        Box(Modifier.matchParentSize()) {
+            DjPortrait(
+                pose = DjPortraitPose.DECKS,
+                light = { light.value },
+                level = { if (speaking) vm.session.voiceLevel() else 0f },
+                modifier = Modifier
+                    .fillMaxHeight()
+                    .width(148.dp)
+                    .clip(RoundedCornerShape(topEnd = 26.dp, bottomEnd = 26.dp))
+                    .greyed(offline),
+                moving = !offline,
             )
         }
-        Column(Modifier.align(Alignment.CenterStart).padding(start = 156.dp, end = 16.dp, top = 16.dp, bottom = 16.dp)) {
+        Column(Modifier.align(Alignment.CenterStart).padding(start = 162.dp, end = 14.dp, top = 16.dp, bottom = 16.dp)) {
             if (ui.screen == DjHomeScreen.SPEAKING) LivePill(stringResource(R.string.dj_status_on_air))
             else HeroLabel(stringResource(R.string.dj_hero_label))
             Text(
@@ -765,230 +711,6 @@ fun DjHomeCard(onClick: () -> Unit, modifier: Modifier = Modifier) {
         }
     }
 }
-
-/** her face from the still picture, at half size: the small card doesn't need her whole set of poses */
-@Composable
-private fun DjStillFace(modifier: Modifier = Modifier) {
-    val resources = LocalContext.current.resources
-    val image by produceState<ImageBitmap?>(null) {
-        value = withContext(Dispatchers.IO) {
-            runCatching { decode(resources, R.drawable.dj_talk_base, sample = 2).asImageBitmap() }.getOrNull()
-        }
-    }
-    Spacer(
-        modifier.drawBehind {
-            // her face inside dj_talk_base is (193, 57) to (608, 472); the half-size copy has it at (96, 28), 207 wide
-            image?.let {
-                drawImage(
-                    it,
-                    srcOffset = IntOffset(96, 28),
-                    srcSize = IntSize(207, 207),
-                    dstSize = IntSize(size.width.toInt(), size.height.toInt()),
-                )
-            }
-        },
-    )
-}
-
-/* ---------------- the aura ---------------- */
-
-internal enum class DjAuraMode { DOTS, BREATH, VOICE, SESSION, FLAT }
-
-private fun DjHomeScreen.auraMode(): DjAuraMode = when (this) {
-    DjHomeScreen.FIRST_USE -> DjAuraMode.DOTS
-    DjHomeScreen.REST -> DjAuraMode.BREATH
-    DjHomeScreen.SPEAKING -> DjAuraMode.VOICE
-    DjHomeScreen.SESSION -> DjAuraMode.SESSION
-    DjHomeScreen.OFFLINE -> DjAuraMode.FLAT
-}
-
-private const val Breath = 4.2f
-private const val TurnSeconds = 60f
-
-/**
- * The bars and the ring of marks, all on one canvas. Everything moving is read while drawing
- * ([clock], [level], [lit]), so a frame redraws and never recomposes. With reduced motion the clock
- * doesn't tick and the ring stands still.
- */
-@Composable
-private fun DjAura(
-    mode: DjAuraMode,
-    compact: Boolean,
-    unit: Dp,
-    bar: () -> Color,
-    glow: () -> Color,
-    clock: () -> Float,
-    level: () -> Float,
-    lit: () -> Float,
-    micShare: Float?,
-    modifier: Modifier,
-) {
-    val mic = painterResource(R.drawable.mic)
-    val smooth = remember { FloatArray(1) }
-    Spacer(
-        modifier.drawBehind {
-            drawAura(compact, mode, unit.toPx(), bar(), glow(), clock(), level, lit(), micShare, mic, smooth)
-        },
-    )
-}
-
-private fun DrawScope.drawAura(
-    compact: Boolean,
-    mode: DjAuraMode,
-    u: Float,
-    bar: Color,
-    glow: Color,
-    t: Float,
-    level: () -> Float,
-    lit: Float,
-    micShare: Float?,
-    mic: Painter,
-    smooth: FloatArray,
-) {
-    val c = if (compact) center else Offset(size.width / 2f, AuraCenterY * u)
-    val count = if (compact) 40 else 72
-    val r0 = (if (compact) 44f else 98f) * u
-    val len = (if (compact) 22f else 44f) * u
-    val strokeW = (if (compact) 2.6f else 3.2f) * u
-
-    // the voice rises fast and falls slowly, so the bars don't flicker
-    if (mode == DjAuraMode.VOICE) {
-        val target = level().coerceIn(0f, 1f)
-        smooth[0] += (target - smooth[0]) * (if (target > smooth[0]) 0.6f else 0.25f)
-    } else {
-        smooth[0] *= 0.8f
-    }
-    val inhale = 0.5f * (1f - cos(2f * PI.toFloat() * t / Breath))
-    val breathScale = 1f + 0.06f * (if (mode == DjAuraMode.VOICE) smooth[0] else if (mode == DjAuraMode.BREATH || mode == DjAuraMode.SESSION) inhale else 0f)
-    val amp = when (mode) {
-        DjAuraMode.DOTS -> 0f
-        DjAuraMode.FLAT -> 0.05f
-        DjAuraMode.BREATH -> 0.12f + 0.08f * inhale
-        DjAuraMode.VOICE -> 0.12f + 0.88f * smooth[0]
-        DjAuraMode.SESSION -> 0.3f
-    }
-    val phase = if (mode == DjAuraMode.VOICE) t * 2.2f else t * 0.5f
-
-    withTransform({ scale(breathScale, breathScale, pivot = c) }) {
-        if (!compact) {
-            val radius = 120f * u
-            drawCircle(
-                Brush.radialGradient(0f to glow, 0.68f to glow.copy(alpha = 0f), 1f to glow.copy(alpha = 0f), center = c, radius = radius),
-                radius = radius,
-                center = c,
-                alpha = 0.75f,
-            )
-        }
-        for (k in 0 until count) {
-            val a = 2f * PI.toFloat() * k / count - PI.toFloat() / 2f
-            val ca = cos(a)
-            val sa = sin(a)
-            if (mode == DjAuraMode.DOTS) {
-                val strong = k % 6 == 0
-                drawCircle(
-                    bar.copy(alpha = if (strong) 0.9f else 0.42f),
-                    radius = (if (strong) 2.6f else 1.8f) * u,
-                    center = Offset(c.x + (r0 + 8f * u) * ca, c.y + (r0 + 8f * u) * sa),
-                )
-                continue
-            }
-            val kk = min(k, count - k)
-            val ak = 0.3f + 0.7f * abs(sin(kk * 0.62f + phase) * cos(kk * 0.23f + phase * 0.5f))
-            val h = 4f * u + amp * ak * len
-            val alpha = when (mode) {
-                DjAuraMode.FLAT -> 0.4f
-                DjAuraMode.SESSION -> if (k.toFloat() / count < lit) 0.95f else 0.22f
-                else -> 0.95f
-            }
-            drawLine(
-                bar.copy(alpha = alpha),
-                Offset(c.x + r0 * ca, c.y + r0 * sa),
-                Offset(c.x + (r0 + h) * ca, c.y + (r0 + h) * sa),
-                strokeWidth = strokeW,
-                cap = StrokeCap.Round,
-            )
-        }
-        if (!compact) {
-            // the ring of marks, one turn a minute
-            val turn = 2f * PI.toFloat() * t / TurnSeconds
-            for (k in 0 until 120) {
-                val a = 2f * PI.toFloat() * k / 120 + turn
-                val big = k % 10 == 0
-                val r1 = 164f * u
-                val r2 = r1 + (if (big) 10f else 5f) * u
-                drawLine(
-                    Color.White.copy(alpha = if (big) 0.4f else 0.16f),
-                    Offset(c.x + r1 * cos(a), c.y + r1 * sin(a)),
-                    Offset(c.x + r2 * cos(a), c.y + r2 * sin(a)),
-                    strokeWidth = (if (big) 1.8f else 1.2f) * u,
-                    cap = StrokeCap.Round,
-                )
-            }
-        }
-    }
-
-    // where she talks next: a small microphone sitting on the ring of the session
-    if (micShare != null && mode == DjAuraMode.SESSION && !compact) {
-        val a = 2f * PI.toFloat() * micShare - PI.toFloat() / 2f
-        val m = Offset(c.x + 150f * u * cos(a), c.y + 150f * u * sin(a))
-        val r = 15.dp.toPx()
-        drawCircle(Color.Black, radius = r, center = m)
-        drawCircle(bar, radius = r, center = m, style = Stroke(2.dp.toPx()))
-        val icon = 16.dp.toPx()
-        translate(m.x - icon / 2f, m.y - icon / 2f) {
-            with(mic) { draw(androidx.compose.ui.geometry.Size(icon, icon), colorFilter = ColorFilter.tint(bar)) }
-        }
-    }
-}
-
-/** the colour of the hour behind her, plus a little sky for the morning, the afternoon and the night */
-private fun DrawScope.drawBackdrop(part: DjDayPart, special: Boolean, glow: Color, deep: Color, u: Float) {
-    val w = size.width
-    drawRect(
-        Brush.radialGradient(
-            0f to glow,
-            0.46f to deep,
-            0.8f to Color.Black,
-            1f to Color.Black,
-            center = Offset(w / 2f, AuraCenterY * u),
-            radius = hypot(w / 2f, size.height - AuraCenterY * u),
-        ),
-    )
-    if (special) return
-    when (part) {
-        DjDayPart.MORNING -> drawRect(
-            Brush.radialGradient(
-                0f to Color(0xFFFFC878).copy(alpha = 0.55f),
-                0.7f to Color.Transparent,
-                center = Offset(w * 0.25f, size.height),
-                radius = w * 0.75f,
-            ),
-        )
-        DjDayPart.AFTERNOON -> drawRect(
-            Brush.radialGradient(
-                0f to Color(0xFFFFC2A8).copy(alpha = 0.35f),
-                0.72f to Color.Transparent,
-                center = Offset(w / 2f, 0f),
-                radius = w * 0.65f,
-            ),
-        )
-        DjDayPart.NIGHT -> {
-            val left = (w - DesignW * u) / 2f
-            for (s in Stars) drawCircle(Color.White.copy(alpha = s[3]), radius = s[2] * u / 2f, center = Offset(left + s[0] * u, s[1] * u))
-        }
-    }
-}
-
-// x, y, size and brightness of the night's stars, in design pixels
-private val Stars = arrayOf(
-    floatArrayOf(40f, 96f, 2f, 0.7f),
-    floatArrayOf(322f, 70f, 3f, 0.55f),
-    floatArrayOf(352f, 210f, 2f, 0.5f),
-    floatArrayOf(24f, 236f, 3f, 0.4f),
-    floatArrayOf(300f, 300f, 2f, 0.5f),
-    floatArrayOf(78f, 48f, 2f, 0.4f),
-    floatArrayOf(250f, 30f, 2f, 0.6f),
-)
 
 /** with no network she loses almost all her colour, the same grey the DJ pages use */
 private fun Modifier.greyed(on: Boolean): Modifier = if (!on) this else drawWithCache {

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="livetv_back">Geri</string>
+    <string name="livetv_pick_title">Nəyə baxmaq istəyirsiniz?</string>
+    <string name="livetv_pick_body">Bunu telefonunuza görə seçdik. İstəsəniz dəyişin.</string>
+    <string name="livetv_country">Ölkə</string>
+    <string name="livetv_language">Məzmunun dili</string>
+    <string name="livetv_other">Digər</string>
+    <string name="livetv_continue">Davam et</string>
+    <string name="livetv_see_all">Hamısına filtrsiz bax</string>
+    <string name="livetv_search">Axtar</string>
+    <string name="livetv_everything">Bütün kanallar</string>
+    <string name="livetv_change">Dəyiş</string>
+    <string name="livetv_from_country">Ölkənizdən canlı</string>
+    <string name="livetv_same_language">Həmçinin bu dildə: %1$s</string>
+    <string name="livetv_failed">Siyahı yüklənmədi. Bağlantınızı yoxlayın.</string>
+    <string name="livetv_retry">Yenidən cəhd et</string>
+    <string name="livetv_none">Bu filtrlə kanal yoxdur.</string>
+    <string name="livetv_channel_failed">Bu kanal hazırda cavab vermir və ya ölkənizdən baxmaq mümkün deyil.</string>
+    <string name="livetv_source_title">Mənbə lazımdır? Buradan əlavə edin</string>
+    <string name="livetv_source_body">Linkini yapışdırın və ya icma vikisində tapın</string>
+    <string name="livetv_about">Kanal siyahısı iptv-org layihəsindəndir. Dezzy kanalları yerləşdirmir və hamısının işləyəcəyinə söz verə bilməz.</string>
+    <string name="livetv_wiki_body">Linkini aşağıya yapışdırın. CloudStream icması öz vikisində siyahı saxlayır. O bizim deyil və təhlükəsizliyini heç kim yoxlamayıb, ona görə nə əlavə edəcəyinizə siz qərar verirsiniz.</string>
+    <string name="livetv_wiki_open">Vikini aç</string>
+    <string name="livetv_group_movies">Filmlər</string>
+    <string name="livetv_group_series">Seriallar</string>
+    <string name="livetv_group_news">Xəbərlər</string>
+    <string name="livetv_group_music">Musiqi</string>
+    <string name="livetv_group_kids">Uşaqlar</string>
+    <string name="livetv_group_culture">Mədəniyyət</string>
+    <string name="livetv_live_title">Canlı kanallar</string>
+    <string name="livetv_live_body">Ölkə və dilə görə açıq kanallar</string>
+    <string name="livetv_cast">TV-yə göndər</string>
+    <string name="livetv_on_tv">Bu kanal televizorunuzda göstərilir</string>
+    <string name="livetv_watch_here">Telefonda bax</string>
+    <string name="livetv_channel_tv_failed">Bu kanalı TV-yə göndərmək olmur. Telefonunuzda qalır.</string>
+</resources>

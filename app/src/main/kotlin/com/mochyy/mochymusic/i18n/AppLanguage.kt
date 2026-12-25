@@ -15,9 +15,15 @@ import com.mochyy.mochymusic.constants.AppLanguageKey
 import com.mochyy.mochymusic.constants.SYSTEM_DEFAULT
 import com.mochyy.mochymusic.utils.dataStore
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import java.util.Locale
+
+/** What the app speaks until someone picks a language; "same as the phone" is a choice like any other. */
+private const val DEFAULT_LANGUAGE = "en"
 
 private val migratedToPlatformKey = booleanPreferencesKey("appLanguageMigratedToPlatform")
 
@@ -34,7 +40,35 @@ internal fun resolveUiLocale(selection: String?, system: Locale): Locale {
 internal fun uiLocaleFallbacks(locale: Locale): List<Locale> =
     if (locale == Locale.ENGLISH) listOf(Locale.ENGLISH) else listOf(locale, Locale.ENGLISH)
 
+/**
+ * The code YouTube Music expects for a UI language, picked from [supported]. "pt" is Brazil's there and
+ * "pt-PT" Portugal's, the other way round from the app's own tags.
+ */
+internal fun contentLanguageFor(locale: Locale, supported: Set<String>): String {
+    val language = when (locale.language) {
+        "he" -> "iw"
+        "in" -> "id"
+        "nb", "nn" -> "no"
+        else -> locale.language
+    }
+    val exact = when {
+        language == "pt" -> if (locale.country.equals("BR", ignoreCase = true)) "pt" else "pt-PT"
+        language == "zh" -> when {
+            locale.country == "HK" -> "zh-HK"
+            locale.country == "TW" || locale.country == "MO" || locale.script == "Hant" -> "zh-TW"
+            else -> "zh-CN"
+        }
+        else -> "$language-${locale.country}"
+    }
+    return exact.takeIf { it in supported } ?: language.takeIf { it in supported } ?: "en"
+}
+
 object AppLanguage {
+    private val shown = MutableStateFlow("")
+
+    /** The tag of the language on screen. It changes as soon as another one is picked, here or in Android's settings. */
+    val current: StateFlow<String> = shown.asStateFlow()
+
     /** The device language, not the app's override. */
     fun systemLocale(context: Context): Locale {
         val locales = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
@@ -53,7 +87,7 @@ object AppLanguage {
         }
         // read the store itself and not the asynchronous ui cache since activity recreation may follow right after a completed edit before the cache's collector has caught up
         return runBlocking(Dispatchers.IO) {
-            context.applicationContext.dataStore.data.first()[AppLanguageKey] ?: SYSTEM_DEFAULT
+            context.applicationContext.dataStore.data.first()[AppLanguageKey] ?: DEFAULT_LANGUAGE
         }
     }
 
@@ -69,8 +103,9 @@ object AppLanguage {
     fun wrapActivityContext(base: Context): Context =
         base.createConfigurationContext(Configuration().apply { setLocales(uiLocales(base)) })
 
-    // migrate a legacy choice from befor android 13 once unless the platform already has an override, android's per app setting is then the only authority on 13 and up including system settings
+    // a new install starts in english; migrate a legacy choice from befor android 13 once unless the platform already has an override, android's per app setting is then the only authority on 13 and up including system settings
     fun initialize(application: Application) {
+        AppTextHolder.context = application.applicationContext
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             val prefs = runBlocking(Dispatchers.IO) { application.dataStore.data.first() }
             if (prefs[migratedToPlatformKey] != true) {
@@ -80,8 +115,9 @@ object AppLanguage {
                     application.dataStore.edit { it[migratedToPlatformKey] = true }
                 }
                 val manager = application.getSystemService(LocaleManager::class.java)
-                if (manager.applicationLocales.isEmpty && !previous.isNullOrBlank() && previous != SYSTEM_DEFAULT) {
-                    manager.applicationLocales = LocaleList.forLanguageTags(previous)
+                val first = previous?.takeIf { it.isNotBlank() } ?: DEFAULT_LANGUAGE
+                if (manager.applicationLocales.isEmpty && first != SYSTEM_DEFAULT) {
+                    manager.applicationLocales = LocaleList.forLanguageTags(first)
                 }
             }
         }
@@ -92,7 +128,11 @@ object AppLanguage {
     @Suppress("DEPRECATION")
     fun refreshApplicationResources(context: Context) {
         val app = context.applicationContext
-        app.resources.updateConfiguration(configuration(app), app.resources.displayMetrics)
+        val target = configuration(app)
+        app.resources.updateConfiguration(target, app.resources.displayMetrics)
+        // dates, numbers and country names are written with the default locale, so it follows too
+        LocaleList.setDefault(target.locales)
+        shown.value = target.locales[0].toLanguageTag()
     }
 
     /** Persist before recreating, so the first frame and a process restart use the same choice. */

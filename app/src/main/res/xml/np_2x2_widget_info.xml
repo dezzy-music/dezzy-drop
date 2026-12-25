@@ -2,6 +2,7 @@
 <appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
     android:minWidth="110dp"
     android:minHeight="110dp"
+    android:configure="com.mochyy.mochymusic.widget.estilo.WidgetStyleActivity"
     android:updatePeriodMillis="1800000"
     android:previewLayout="@layout/widget_np_2x2"
     android:initialLayout="@layout/widget_np_2x2"

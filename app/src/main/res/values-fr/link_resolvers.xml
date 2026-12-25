@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="streaming_share_tile">App de streaming</string>
+    <string name="streaming_share_tile_hint">Spotify, Apple Music et autres</string>
+    <string name="streaming_share_title">Partager vers une app de streaming</string>
+    <string name="streaming_share_subtitle">Trouver ce titre sur un autre service musical</string>
+    <string name="streaming_share_local_file">Les liens streaming ne sont pas disponibles pour les fichiers locaux. Choisissez un titre en ligne.</string>
+    <string name="streaming_share_finding">Recherche de ce titre…</string>
+    <string name="streaming_share_another">Choisir un autre service</string>
+    <string name="streaming_share_copied">Lien %1$s copié</string>
+    <string name="streaming_share_found_by">Trouvé par %1$s</string>
+    <string name="streaming_share_approximate">Approximatif : ouvre une recherche sur %1$s, pas le titre exact</string>
+    <string name="streaming_share_no_resolver">Aucun résolveur de liens actif. Activez-en un dans Paramètres → Partager vers les apps de streaming.</string>
+    <string name="streaming_share_offline">Impossible de joindre les résolveurs. Vérifiez votre connexion et réessayez.</string>
+    <string name="streaming_share_not_found">Titre introuvable sur %1$s.</string>
+    <string name="settings_share_streaming_title">Partager vers les apps de streaming</string>
+    <string name="settings_share_streaming_desc">Ajoute une ligne à la feuille de partage. Envoie le lien du titre aux résolveurs choisis.</string>
+    <string name="settings_link_resolvers_title">Résolveurs de liens</string>
+    <string name="settings_link_resolvers_desc">%1$d sur %2$d actifs, essayés de haut en bas</string>
+    <string name="link_resolvers_sheet_title">Résolveurs de liens</string>
+    <string name="link_resolvers_sheet_hint">Essayés de haut en bas jusqu\'à trouver le titre. Maintenez et glissez pour réorganiser.</string>
+    <string name="link_resolvers_add">Ajouter un résolveur</string>
+    <string name="link_resolvers_restore">Restaurer par défaut</string>
+    <string name="link_resolvers_testing">Test…</string>
+    <string name="link_resolvers_works">Fonctionne</string>
+    <string name="link_resolvers_failed">Échec, retester</string>
+    <string name="link_resolvers_kurl_public">Instance Kurl publique</string>
+    <string name="link_resolvers_self_host">Héberger son propre Kurl (GitHub)</string>
+    <string name="link_resolvers_custom_title">Résolveur compatible Kurl</string>
+    <string name="link_resolvers_custom_endpoint">Adresse, ex. https://kurl.example.workers.dev</string>
+</resources>

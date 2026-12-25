@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dispositivos_btn_searching">جارٍ البحث عن أجهزة</string>
+    <string name="dispositivos_btn_lost">انقطع الاتصال. اضغط لإعادة المحاولة</string>
+    <string name="dispositivos_retry">اضغط لإعادة المحاولة</string>
+    <string name="dispositivos_switch_note">تستمر الأغنية من الثانية نفسها.</string>
+    <string name="dispositivos_failed">تعذّر الاتصال بـ %1$s. عدنا إلى %2$s.</string>
+    <string name="dispositivos_play_on">شغّل على %1$s</string>
+    <string name="dispositivos_notice_text">هاتفك هو جهاز التحكم</string>
+</resources>

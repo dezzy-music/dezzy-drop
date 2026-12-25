@@ -1,5 +1,7 @@
 package com.mochyy.mochymusic.radio
 
+import androidx.media3.common.util.UnstableApi
+import androidx.media3.datasource.okhttp.OkHttpDataSource
 import com.mochyy.mochymusic.BuildConfig
 import com.mochyy.mochymusic.utils.OfflineMode
 import com.mochyy.mochymusic.utils.await
@@ -14,12 +16,12 @@ import kotlinx.serialization.json.Json
 import okhttp3.HttpUrl
 import okhttp3.HttpUrl.Companion.toHttpUrl
 import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
-import androidx.media3.common.util.UnstableApi
-import androidx.media3.datasource.okhttp.OkHttpDataSource
 import okhttp3.OkHttpClient
 import okhttp3.Request
 import java.io.IOException
 import java.util.concurrent.TimeUnit
+
+internal const val RadioPageSize = 60
 
 @Serializable
 internal data class RadioStation(
@@ -37,6 +39,8 @@ internal data class RadioStation(
     val votes: Int = 0,
     @SerialName("clickcount") val clicks: Int = 0,
     val sourceName: String = "",
+    @SerialName("geo_lat") val lat: Double? = null,
+    @SerialName("geo_long") val lon: Double? = null,
 ) {
     val logo: String? get() = if (id.startsWith("module:")) com.mochyy.mochymusic.modules.web.sectionArtwork(favicon)
         else favicon.toHttpUrlOrNull()?.takeIf { it.isHttps }?.toString()
@@ -48,9 +52,75 @@ internal data class RadioStation(
 internal data class RadioCountry(
     val name: String,
     @SerialName("iso_3166_1") val code: String,
+    @SerialName("stationcount") val stationCount: Int = 0,
+)
+
+@Serializable
+internal data class RadioLanguage(
+    val name: String,
+    @SerialName("stationcount") val stationCount: Int = 0,
 )
 
 internal data class RadioStream(val url: String, val hls: Boolean)
+
+internal data class RadioCatalogCursor(
+    val browseOffset: Int = 0,
+    val nameOffset: Int = 0,
+    val nameDone: Boolean = false,
+    val stateOffset: Int = 0,
+    val stateDone: Boolean = false,
+    val tagOffset: Int = 0,
+    val tagDone: Boolean = false,
+) {
+    val isInitial: Boolean
+        get() = browseOffset == 0 && nameOffset == 0 && stateOffset == 0 && tagOffset == 0 &&
+            !nameDone && !stateDone && !tagDone
+
+    val searchDone: Boolean
+        get() = nameDone && stateDone && tagDone
+}
+
+internal data class RadioCatalogPage(
+    val stations: List<RadioStation>,
+    val nextCursor: RadioCatalogCursor?,
+)
+
+internal data class RadioSearchBranch(
+    val stations: List<RadioStation>,
+    val rawCount: Int,
+)
+
+internal fun mergeRadioSearchBranches(
+    name: RadioSearchBranch?,
+    state: RadioSearchBranch?,
+    tag: RadioSearchBranch?,
+    prevCursor: RadioCatalogCursor,
+    pageSize: Int = RadioPageSize,
+): RadioCatalogPage {
+    val nextNameDone = prevCursor.nameDone || (name != null && name.rawCount < pageSize)
+    val nextStateDone = prevCursor.stateDone || (state != null && state.rawCount < pageSize)
+    val nextTagDone = prevCursor.tagDone || (tag != null && tag.rawCount < pageSize)
+    val nextCursor = prevCursor.copy(
+        nameOffset = prevCursor.nameOffset + (name?.rawCount ?: 0),
+        nameDone = nextNameDone,
+        stateOffset = prevCursor.stateOffset + (state?.rawCount ?: 0),
+        stateDone = nextStateDone,
+        tagOffset = prevCursor.tagOffset + (tag?.rawCount ?: 0),
+        tagDone = nextTagDone,
+    )
+    val merged = buildList {
+        if (name != null) addAll(name.stations)
+        if (state != null) addAll(state.stations)
+        if (tag != null) addAll(tag.stations)
+    }
+        .sortedWith(compareByDescending<RadioStation> { it.clicks }.thenBy { it.id })
+        .distinctBy { it.id }
+
+    return RadioCatalogPage(
+        stations = merged,
+        nextCursor = if (nextCursor.searchDone) null else nextCursor,
+    )
+}
 
 internal object RadioBrowser {
     val userAgent = "Dezzy/${BuildConfig.VERSION_NAME}"
@@ -69,32 +139,71 @@ internal object RadioBrowser {
     @Serializable
     private data class Click(val ok: Boolean = false, val url: String = "")
 
-    suspend fun stations(country: String, query: String, tag: String?): List<RadioStation> =
-        fromMirror { host ->
-            suspend fun search(field: String? = null): List<RadioStation> {
-                val url = endpoint(host, "json/stations/search").newBuilder()
-                    .addQueryParameter("countrycode", country)
-                    .addQueryParameter("order", "clickcount")
-                    .addQueryParameter("reverse", "true")
-                    .addQueryParameter("hidebroken", "true")
-                    .addQueryParameter("limit", "60")
-                    .apply {
-                        tag?.let { addQueryParameter("tag", it) }
-                        field?.let { addQueryParameter(it, query) }
-                    }
-                    .build()
-                return json.decodeFromString<List<RadioStation>>(body(url))
-                    .filter { it.lastCheckOk == 1 && it.id.isNotBlank() && it.name.isNotBlank() }
+    suspend fun stationsPage(
+        country: String?,
+        query: String,
+        tag: String?,
+        language: String?,
+        cursor: RadioCatalogCursor,
+    ): RadioCatalogPage = fromMirror { host ->
+        suspend fun fetch(field: String?, offset: Int): RadioSearchBranch {
+            val url = endpoint(host, "json/stations/search").newBuilder()
+                .addQueryParameter("order", "clickcount")
+                .addQueryParameter("reverse", "true")
+                .addQueryParameter("hidebroken", "true")
+                .addQueryParameter("limit", RadioPageSize.toString())
+                .addQueryParameter("offset", offset.toString())
+                .apply {
+                    country?.takeIf(String::isNotBlank)?.let { addQueryParameter("countrycode", it) }
+                    tag?.takeIf(String::isNotBlank)?.let { addQueryParameter("tag", it) }
+                    language?.takeIf(String::isNotBlank)?.let { addQueryParameter("language", it) }
+                    field?.let { addQueryParameter(it, query) }
+                }
+                .build()
+            val raw = json.decodeFromString<List<RadioStation>>(body(url))
+            val valid = raw.filter { it.lastCheckOk == 1 && it.id.isNotBlank() && it.name.isNotBlank() }
+                .distinctBy { it.id }
+            return RadioSearchBranch(valid, raw.size)
+        }
+
+        if (query.isBlank()) {
+            val branch = fetch(field = null, offset = cursor.browseOffset)
+            val next = if (branch.rawCount >= RadioPageSize) {
+                cursor.copy(browseOffset = cursor.browseOffset + branch.rawCount)
+            } else {
+                null
             }
-            if (query.isBlank()) search() else coroutineScope {
-                listOf("name", "state", "tag").map { field -> async { search(field) } }
-                    .flatMap { it.await() }.distinctBy { it.id }.sortedByDescending { it.clicks }.take(60)
+            RadioCatalogPage(branch.stations, next)
+        } else {
+            coroutineScope {
+                val nameJob = if (!cursor.nameDone) async { fetch("name", cursor.nameOffset) } else null
+                val stateJob = if (!cursor.stateDone) async { fetch("state", cursor.stateOffset) } else null
+                val tagJob = if (!cursor.tagDone) async { fetch("tag", cursor.tagOffset) } else null
+                mergeRadioSearchBranches(
+                    name = nameJob?.await(),
+                    state = stateJob?.await(),
+                    tag = tagJob?.await(),
+                    prevCursor = cursor,
+                    pageSize = RadioPageSize,
+                )
             }
         }
+    }
 
     suspend fun countries(): List<RadioCountry> = fromMirror { host ->
         json.decodeFromString<List<RadioCountry>>(body(endpoint(host, "json/countries")))
             .filter { it.code.length == 2 }.sortedBy { it.name }
+    }
+
+    suspend fun languages(): List<RadioLanguage> = fromMirror { host ->
+        val url = endpoint(host, "json/languages").newBuilder()
+            .addQueryParameter("order", "stationcount")
+            .addQueryParameter("reverse", "true")
+            .addQueryParameter("hidebroken", "true")
+            .addQueryParameter("limit", "25")
+            .build()
+        json.decodeFromString<List<RadioLanguage>>(body(url))
+            .filter { it.name.isNotBlank() && it.stationCount > 0 }
     }
 
     @androidx.annotation.OptIn(UnstableApi::class)
@@ -167,19 +276,22 @@ internal object RadioBrowser {
         return if (works) secure else plain
     }
 
+    private suspend fun discoverServers(): List<String> {
+        val discovered = try {
+            json.decodeFromString<List<Mirror>>(body(discovery))
+                .map { it.name }.filter { it.endsWith(".api.radio-browser.info") }.distinct().shuffled()
+        } catch (e: CancellationException) {
+            throw e
+        } catch (_: Exception) {
+            emptyList()
+        }
+        return discovered.ifEmpty { listOf("de1.api.radio-browser.info", "nl1.api.radio-browser.info").shuffled() }
+    }
+
     private suspend fun <T> fromMirror(request: suspend (String) -> T): T {
         if (OfflineMode.isOn) throw IOException("Offline mode")
-        val servers = mirrors.ifEmpty {
-            val discovered = try {
-                json.decodeFromString<List<Mirror>>(body(discovery))
-                    .map { it.name }.filter { it.endsWith(".api.radio-browser.info") }.distinct().shuffled()
-            } catch (e: CancellationException) {
-                throw e
-            } catch (_: Exception) {
-                emptyList()
-            }
-            discovered.ifEmpty { listOf("de1.api.radio-browser.info", "nl1.api.radio-browser.info").shuffled() }
-        }
+        val initial = mirrors
+        val servers = initial.ifEmpty { discoverServers() }
         var failure: Exception? = null
         for (server in servers) {
             try {
@@ -188,6 +300,18 @@ internal object RadioBrowser {
                 throw e
             } catch (e: Exception) {
                 failure = e
+            }
+        }
+        if (initial.isNotEmpty()) {
+            val fresh = discoverServers().filterNot { it in initial }
+            for (server in fresh) {
+                try {
+                    return request(server).also { mirrors = listOf(server) + fresh.filterNot { it == server } }
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (e: Exception) {
+                    failure = e
+                }
             }
         }
         mirrors = emptyList()

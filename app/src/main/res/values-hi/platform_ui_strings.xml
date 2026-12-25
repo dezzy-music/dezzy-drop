@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="platform_artist_subscribers">%1$s सदस्य</string>
+    <string name="platform_stats_pair">%1$s · %2$s</string>
+    <string name="platform_generated_empty">\"%1$s\" से यहाँ कुछ मेल नहीं खाता</string>
+    <string name="platform_artist_monthly_listeners">%1$s मासिक श्रोता</string>
+    <string name="platform_stats_ruler_description">%1$s दिखाया जा रहा है। कोई और चुनने के लिए खींचें।</string>
+    <string name="platform_volume_level">वॉल्यूम स्तर</string>
+    <string name="platform_audio_available">उपलब्ध</string>
+    <string name="platform_external_speaker">बाहरी स्पीकर</string>
+    <string name="platform_audio_load_failed">डिवाइस लोड नहीं हो सके: %1$s</string>
+    <string name="platform_cast_play_first">कास्ट करने के लिए पहले कोई गाना चलाएँ</string>
+    <string name="platform_cast_target">कास्ट करें</string>
+    <string name="platform_cast_none">कोई कास्ट डिवाइस नहीं मिला</string>
+    <string name="platform_cast_same_wifi">सुनिश्चित करें कि आपका डिवाइस उसी Wi-Fi नेटवर्क पर है</string>
+</resources>

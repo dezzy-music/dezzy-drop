@@ -38,7 +38,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -71,6 +70,7 @@ import com.mochyy.mochymusic.profiles.Profiles
 import com.mochyy.mochymusic.ui.component.PopupSheetHandle
 import com.mochyy.mochymusic.ui.component.PopupSheetState
 import com.mochyy.mochymusic.ui.component.RemoteFocus
+import com.mochyy.mochymusic.ui.component.SkeletonMark
 import com.mochyy.mochymusic.ui.component.TopToaster
 import com.mochyy.mochymusic.ui.component.sheetHandleRoom
 import com.mochyy.mochymusic.ui.screens.profile.showEditProfileSheet
@@ -81,8 +81,8 @@ import com.mochyy.mochymusic.ui.theme.CircleShape
 import com.mochyy.mochymusic.ui.theme.RoundedCornerShape
 import com.mochyy.mochymusic.viewmodels.TransferStep
 import com.mochyy.mochymusic.viewmodels.TransferViewModel
-import kotlinx.coroutines.launch
 import java.time.LocalDate
+import kotlinx.coroutines.launch
 
 private enum class AfterUnlock { Switch, Edit }
 
@@ -321,7 +321,7 @@ internal fun ProfileRowFace(profile: MochyProfile, modifier: Modifier = Modifier
         Spacer(Modifier.width(16.dp))
         Box(contentAlignment = Alignment.Center) {
             ProfileCircle(profile, size = 50.dp, photo = photo)
-            if (busy) CircularProgressIndicator(color = ProfileRowInk, strokeWidth = 2.5.dp, modifier = Modifier.size(22.dp))
+            if (busy) SkeletonMark(modifier = Modifier.size(22.dp), color = ProfileRowInk)
         }
         Spacer(Modifier.width(20.dp))
         Column(Modifier.weight(1f)) {
@@ -440,7 +440,7 @@ private fun ExportPill(profile: MochyProfile, enabled: Boolean) {
     val working = step is TransferStep.Working
     if (working) {
         Box(contentAlignment = Alignment.Center, modifier = Modifier.size(width = 42.dp, height = 30.dp).clip(CircleShape).background(ProfileLook.Pill)) {
-            CircularProgressIndicator(color = Color.White, strokeWidth = 2.dp, modifier = Modifier.size(14.dp))
+            SkeletonMark(modifier = Modifier.size(14.dp), color = Color.White)
         }
     } else {
         IconPill(R.drawable.ios_share, stringResource(R.string.profiles_export_cd), enabled = enabled) {

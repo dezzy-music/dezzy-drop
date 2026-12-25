@@ -30,7 +30,7 @@ private val TitleBodySpacing = 8.dp
 @Composable
 internal fun SubscriptionsEmptyState(modifier: Modifier = Modifier) {
     Column(
-        modifier = modifier,
+        modifier = modifier.padding(horizontal = 32.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center,
     ) {

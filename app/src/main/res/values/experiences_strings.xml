@@ -65,8 +65,38 @@
     <string name="where_plays_disclaimer">Apple Music ranks and Spotify streams (kworb). Updated once a day.</string>
 
     <string name="roulette_you_got">You got</string>
-    <string name="roulette_from_pool">From your %1$d songs</string>
     <string name="roulette_play">Play</string>
     <string name="roulette_spin_again">Spin again</string>
     <string name="roulette_empty">Listen to a few songs first to spin the roulette</string>
+    <string name="roulette_empty_liked">You have no liked songs yet. Tap the heart on one to spin them here</string>
+    <string name="roulette_recent">Recent</string>
+    <string name="roulette_liked">Liked</string>
+    <string name="roulette_all">All</string>
+    <string name="roulette_spin">Spin</string>
+    <string name="roulette_skip">Skip the animation</string>
+    <string name="roulette_needle_title">Drop the needle</string>
+    <string name="roulette_needle_body">Drag the arm onto the record to find out which one it is.</string>
+    <string name="roulette_groove">You step into its groove</string>
+    <string name="roulette_never_title">Brand new</string>
+    <string name="roulette_never_body">You have not played this one yet. This would be the first time.</string>
+    <string name="roulette_times_body">In 30 days. Every stacked record is one time it played. The last one was %1$s.</string>
+    <string name="roulette_before_title">You got before</string>
+    <string name="roulette_before_body">%1$s, by %2$s. Swipe the box to see the others.</string>
+    <string name="roulette_like">Like</string>
+    <plurals name="roulette_count_recent">
+        <item quantity="one">%d recent song</item>
+        <item quantity="other">%d recent songs</item>
+    </plurals>
+    <plurals name="roulette_count_liked">
+        <item quantity="one">%d song you like</item>
+        <item quantity="other">%d songs you like</item>
+    </plurals>
+    <plurals name="roulette_count_all">
+        <item quantity="one">%d song of yours</item>
+        <item quantity="other">%d songs of yours</item>
+    </plurals>
+    <plurals name="roulette_times">
+        <item quantity="one">%d time</item>
+        <item quantity="other">%d times</item>
+    </plurals>
 </resources>

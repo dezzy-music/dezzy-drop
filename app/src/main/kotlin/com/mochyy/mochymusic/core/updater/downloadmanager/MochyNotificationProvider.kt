@@ -126,6 +126,31 @@ class MochyNotificationProvider(
             return MediaNotification(mediaNotification.notificationId, updatedNotification)
         }
 
+        // On Android < 16, also swap in the active custom SVG bitmap (when present) so the
+        // notification never reverts to the preset D/Star/Anime drawable.
+        val mark = AppIcons.brandMark(context)
+        if (mark.bitmap != null) {
+            val builder = Notification.Builder.recoverBuilder(context, mediaNotification.notification)
+            AppIcons.applySmallIcon(builder, context)
+            val updated = builder.build()
+            if (Build.VERSION.SDK_INT >= 33) {
+                mediaNotification.notification.extras.getParcelable(
+                    Notification.EXTRA_MEDIA_SESSION,
+                    android.media.session.MediaSession.Token::class.java
+                )?.let {
+                    updated.extras.putParcelable(Notification.EXTRA_MEDIA_SESSION, it)
+                }
+            } else {
+                @Suppress("DEPRECATION")
+                mediaNotification.notification.extras.getParcelable<android.media.session.MediaSession.Token>(
+                    Notification.EXTRA_MEDIA_SESSION
+                )?.let {
+                    updated.extras.putParcelable(Notification.EXTRA_MEDIA_SESSION, it)
+                }
+            }
+            return MediaNotification(mediaNotification.notificationId, updated)
+        }
+
         return mediaNotification
     }
 

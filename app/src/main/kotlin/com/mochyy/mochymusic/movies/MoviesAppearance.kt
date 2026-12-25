@@ -105,14 +105,22 @@ private fun streamAppearance(context: Context): StreamSkin.Appearance {
         glass = p.chromeGlass.copy(alpha = 0.82f).toArgb(),
         pillBg = p.pillActiveBg.toArgb(),
         pillText = p.pillActiveText.toArgb(),
-        mark = AppIcons.markChangeFlow(context).map { AppIcons.videoMarkRes(context) }
+        mark = AppIcons.markChangeFlow(context)
             .distinctUntilChanged()
-            .map { ContextCompat.getDrawable(context, it) },
+            .map {
+                val brand = AppIcons.brandMark(context, sizePx = 192)
+                val bmp = brand.bitmap
+                if (bmp != null) {
+                    android.graphics.drawable.BitmapDrawable(context.resources, bmp)
+                } else {
+                    ContextCompat.getDrawable(context, brand.resId)
+                }
+            },
     )
 }
 
 @Composable
-private fun StreamBackground(artwork: String?) {
+internal fun StreamBackground(artwork: String?) {
     val context = LocalContext.current
     val palette = remember { streamPalette(context) }
     val background by CustomBackgroundStore.config.collectAsState()
@@ -133,7 +141,7 @@ private fun StreamBackground(artwork: String?) {
                 // exactly what Dezzy draws behind its own screens: the user's blur, focus, scrim and
                 // breathing settings all live inside these two, so no extra veil on top
                 ModuleAppBackground(currentRoute = route)
-                CustomBackgroundOverlay(isMusicPlaying = false, playerExpandProgress = { 0f })
+                CustomBackgroundOverlay(isMusicPlaying = { false })
             } else if (artwork != null && !palette.pureBlack) {
                 // no wallpaper: the first cover, blurred, melting into the page color like Home's hero
                 StreamArtwork(artwork)

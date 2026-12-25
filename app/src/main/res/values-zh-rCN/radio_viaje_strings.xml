@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="radio_viaje_enter">进入 %1$s</string>
+    <string name="radio_viaje_tap_country">转动地球，点按一个国家或地区</string>
+    <string name="radio_viaje_spin_hint">拖动旋转地球，松手后选中位于中心的国家或地区。</string>
+    <string name="radio_viaje_antenna_hint">滑动切换天线，点击即可收听</string>
+    <string name="radio_viaje_all">完整列表</string>
+    <string name="radio_viaje_player">打开播放器</string>
+    <plurals name="radio_viaje_stations">
+        <item quantity="other">%1$s 个电台</item>
+    </plurals>
+</resources>

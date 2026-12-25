@@ -57,6 +57,7 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavController
 import com.mochyy.mochymusic.R
+import com.mochyy.mochymusic.connect.DezzyBackup
 import com.mochyy.mochymusic.connect.DezzyConnect
 import com.mochyy.mochymusic.connect.DezzyConnectSession
 import com.mochyy.mochymusic.ui.screens.listentogether.LtAccent
@@ -184,6 +185,10 @@ fun ConnectDeviceScreen(navController: NavController, deviceId: String) {
                         enabled = canRemote, modifier = Modifier.weight(1f).fillMaxHeight(),
                     ) { DezzyConnectSession.joinRemote(device.id) }
                 }
+                if (device.kind == "pc") {
+                    Spacer(Modifier.height(16.dp))
+                    BackupPanel()
+                }
                 if (syncing) {
                     Spacer(Modifier.height(16.dp))
                     SyncPanel(device.id, members.firstOrNull { it.id == device.id }?.offset ?: 0)
@@ -277,5 +282,55 @@ private fun SyncPanel(id: String, current: Int) {
             modifier = Modifier.heightIn(min = 48.dp),
         )
         ConnectText(stringResource(R.string.connect_ms, value.toInt()), size = 13.sp, color = Color.White.copy(alpha = 0.72f))
+    }
+}
+
+/** the real state of the automatic copy of this phone on the computer: switch, last copy, copy now */
+@Composable
+private fun BackupPanel() {
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val status by DezzyBackup.status.collectAsStateWithLifecycle()
+    Column(
+        Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(LtGlass).padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.weight(1f)) {
+                ConnectText(stringResource(R.string.copia_toggle_title), size = 16.sp, weight = FontWeight.Bold)
+                val line = when {
+                    !status.enabled -> stringResource(R.string.copia_off)
+                    status.running -> stringResource(R.string.copia_running, status.sent, status.total)
+                    status.failed -> stringResource(R.string.copia_failed)
+                    status.lastAt == 0L -> stringResource(R.string.copia_never)
+                    else -> stringResource(
+                        R.string.copia_last,
+                        android.text.format.DateUtils.getRelativeDateTimeString(
+                            context, status.lastAt, android.text.format.DateUtils.MINUTE_IN_MILLIS,
+                            android.text.format.DateUtils.WEEK_IN_MILLIS, 0,
+                        ).toString(),
+                    )
+                }
+                ConnectText(line, size = 13.sp, color = Color.White.copy(alpha = 0.78f), lineHeight = 18.sp)
+                if (status.enabled && status.lastAt != 0L) {
+                    ConnectText(
+                        stringResource(R.string.copia_counts, status.playlists, status.songs),
+                        size = 13.sp,
+                        color = Color.White.copy(alpha = 0.6f),
+                    )
+                }
+            }
+            androidx.compose.material3.Switch(
+                checked = status.enabled,
+                onCheckedChange = { DezzyBackup.setEnabled(context, it) },
+            )
+        }
+        if (status.enabled) {
+            ConnectButton(
+                text = stringResource(R.string.copia_now),
+                onClick = { DezzyBackup.syncAll() },
+                enabled = !status.running,
+                modifier = Modifier.fillMaxWidth(),
+            )
+        }
     }
 }

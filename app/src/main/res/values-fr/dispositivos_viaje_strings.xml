@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dispositivos_btn_searching">Recherche d\'appareils</string>
+    <string name="dispositivos_btn_lost">Connexion perdue. Touchez pour réessayer</string>
+    <string name="dispositivos_retry">Touchez pour réessayer</string>
+    <string name="dispositivos_switch_note">La musique continue à la même seconde.</string>
+    <string name="dispositivos_failed">Impossible de se connecter à %1$s. Retour sur %2$s.</string>
+    <string name="dispositivos_notice_text">Votre téléphone sert de télécommande</string>
+</resources>

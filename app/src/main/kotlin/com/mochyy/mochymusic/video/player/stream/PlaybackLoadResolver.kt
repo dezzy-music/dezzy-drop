@@ -241,9 +241,11 @@ class PlaybackLoadResolver
         private fun extractionFailureCause(videoId: String): Throwable? {
             val block = InnerTubeVideoStreamExtractor.blockOf(videoId)
             val refusal = InnerTubeVideoStreamExtractor.refusalOf(videoId)
+            val attemptedWithAccount = InnerTubeVideoStreamExtractor.attemptedWithAccount(videoId)
             return when {
-                block != null -> PlaybackBlockedException(block, refusal)
-                InnerTubeVideoStreamExtractor.isGone(videoId) || refusal != null -> VideoUnavailableException(videoId, refusal)
+                block != null -> PlaybackBlockedException(block, refusal, attemptedWithAccount)
+                InnerTubeVideoStreamExtractor.isGone(videoId) || refusal != null ->
+                    VideoUnavailableException(videoId, refusal, attemptedWithAccount)
                 else -> null
             }
         }

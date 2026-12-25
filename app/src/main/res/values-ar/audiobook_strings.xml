@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ab_downloaded">التحميلات</string>
+    <string name="ab_reading_light_always">دائمًا</string>
+    <string name="ab_chapter_remaining">متبقٍّ %1$s</string>
+    <string name="ab_footer_sleep_chapter">النوم عند نهاية الفصل</string>
+    <string name="ab_tab_audiobooks">الكتب الصوتية</string>
+    <string name="ab_search_podcasts">ابحث في البودكاست</string>
+    <string name="ab_search_audiobooks">ابحث في الكتب الصوتية</string>
+    <string name="ab_podcasts_coming_soon">قريباً</string>
+    <string name="ab_continue_reading">متابعة القراءة</string>
+    <string name="ab_chapter_of">الفصل %1$d من %2$d · متبقٍّ %3$s</string>
+    <string name="ab_your_shelf">رفّك</string>
+    <string name="ab_free_librivox">مجاني على LibriVox</string>
+    <string name="ab_in_english">بالإنجليزية</string>
+    <string name="ab_add_from_files">أضف من ملفاتك</string>
+    <string name="ab_import_file">استيراد EPUB / صوت</string>
+    <string name="ab_shelf_empty">استورد ملف EPUB 3 مع الصوت أو ملف .m4b/.mp3</string>
+    <string name="ab_offline_empty">تعذّر تحميل LibriVox. تحقق من اتصالك.</string>
+    <string name="ab_narrated_by">%1$s · بصوت %2$s</string>
+    <string name="ab_stat_chapters">فصول</string>
+    <string name="ab_stat_hours">الإجمالي</string>
+    <string name="ab_stat_pages">صفحات</string>
+    <string name="ab_listen_and_read">استمع واقرأ</string>
+    <string name="ab_listen_only">استمع</string>
+    <string name="ab_downloading">جارٍ التنزيل…</string>
+    <string name="ab_chapter_short">ف. %1$d</string>
+    <string name="ab_footer_page_cap_speed">ص. %1$d · ف. %2$d · %3$s</string>
+    <string name="ab_footer_sleep_in">نوم خلال %1$d دقيقة</string>
+    <string name="ab_index">الفهرس</string>
+    <string name="ab_sleep">النوم</string>
+    <string name="ab_sleep_minutes">%1$d دقيقة</string>
+    <string name="ab_minutes_fmt">%1$d دقيقة</string>
+    <string name="ab_sleep_end_chapter">نهاية الفصل</string>
+    <string name="ab_approx_sync_notice">مزامنة تقريبية</string>
+    <string name="ab_voice_is_here">الصوت هنا</string>
+    <string name="ab_voice_is_here_hint">انقر على الجملة التي تسمعها الآن</string>
+    <string name="ab_reading_light">ضوء القراءة</string>
+    <string name="ab_hours_fmt">%1$d س</string>
+    <string name="ab_mini_remaining">ف. %1$d · متبقٍّ %2$s</string>
+    <string name="ab_import_success">أُضيف إلى رفّك</string>
+    <string name="ab_import_error">تعذّر فتح الملف</string>
+</resources>

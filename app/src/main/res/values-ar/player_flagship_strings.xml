@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="flagship_pause">إيقاف</string>
+    <string name="flagship_output_wired">سماعات سلكية</string>
+    <string name="flagship_output_usb">صوت USB</string>
+    <string name="flagship_output_bluetooth">Bluetooth</string>
+    <string name="flagship_output_speaker">مكبر الصوت الداخلي</string>
+    <string name="flagship_output_hdmi">HDMI</string>
+    <string name="flagship_output_change">تغيير مكان تشغيل الموسيقى</string>
+    <string name="flagship_previous">الأغنية السابقة</string>
+    <string name="flagship_layout_three">رجوع، تشغيل، التالي</string>
+    <string name="flagship_layout_three_caption">ثلاثة أزرار كبيرة، ولا شيء حولها</string>
+    <string name="flagship_layout_ten">مع تخطٍّ 10 ثوانٍ</string>
+    <string name="flagship_layout_ten_caption">قفز 10 ثوانٍ في أي اتجاه، والتشغيل في دائرة</string>
+    <string name="flagship_layout_queue_repeat">مع قائمة الانتظار والتكرار</string>
+    <string name="flagship_layout_queue_repeat_caption">قائمة الانتظار والتكرار في الخارج، والتشغيل في دائرة</string>
+</resources>

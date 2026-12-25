@@ -38,6 +38,8 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.LayoutCoordinates
+import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
@@ -255,11 +257,14 @@ internal fun ShortsReelPage(
             )
         }
 
+        val reelLikeBurst = com.mochyy.mochymusic.ui.player.LocalLikeBurst.current
+        var reelCoords by remember { mutableStateOf<LayoutCoordinates?>(null) }
         Box(
             modifier =
                 Modifier
                     .fillMaxSize()
-                    .pointerInput(style, isLiked, sessionState.showOnDemandControls) {
+                    .onGloballyPositioned { reelCoords = it }
+                    .pointerInput(style, isLiked, sessionState.showOnDemandControls, reelLikeBurst) {
                         detectTapGestures(
                             onTap = { offset ->
                                 if (style.controlsOnDemand && isCentreTap(offset, size) && !sessionState.showOnDemandControls) {
@@ -269,12 +274,21 @@ internal fun ShortsReelPage(
                                     togglePlaybackWithFeedback()
                                 }
                             },
-                            onDoubleTap = {
-                                if (!isLiked) {
+                            onDoubleTap = { offset ->
+                                val windowPos = reelCoords?.takeIf { it.isAttached }?.localToWindow(offset) ?: offset
+                                if (reelLikeBurst != null) {
+                                    reelLikeBurst.likeFromDoubleTap(
+                                        windowPosition = windowPos,
+                                        liked = isLiked,
+                                        shape = com.mochyy.mochymusic.ui.player.LikeBurstShape.THUMB,
+                                        targetKey = null,
+                                        toggleLike = { scope.launch { viewModel.toggleLike(short) } },
+                                    )
+                                } else if (!isLiked) {
                                     scope.launch { viewModel.toggleLike(short) }
                                     pageState.showLikeAnimation = true
-                                    haptic.performHapticFeedback(HapticFeedbackType.LongPress)
                                 }
+                                haptic.performHapticFeedback(HapticFeedbackType.LongPress)
                             },
                             onPress = {
                                 try {
@@ -329,11 +343,14 @@ internal fun ShortsReelPage(
             modifier = Modifier.align(Alignment.Center),
         )
 
-        ShortsLikeBurst(
-            visible = pageState.showLikeAnimation,
-            onFinished = { pageState.showLikeAnimation = false },
-            modifier = Modifier.align(Alignment.Center),
-        )
+        // Unified thumb burst runs via LocalLikeBurst so two animations never overlap.
+        if (reelLikeBurst == null) {
+            ShortsLikeBurst(
+                visible = pageState.showLikeAnimation,
+                onFinished = { pageState.showLikeAnimation = false },
+                modifier = Modifier.align(Alignment.Center),
+            )
+        }
 
         AnimatedVisibility(
             visible = controlsVisible,

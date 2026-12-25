@@ -59,6 +59,7 @@ val SettingsPaneRoutes = setOf(
     ScrobbleServiceRoute,
     BackupRoute,
     ProxySettingsRoute,
+    AppUpdatesRoute,
     ModulesRoute,
     "module/{id}",
     com.mochyy.mochymusic.ui.screens.settings.modules.ModuleCategoryRoutePattern,

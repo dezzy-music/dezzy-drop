@@ -5,6 +5,8 @@
     android:minResizeWidth="180dp"
     android:targetCellWidth="3"
     android:targetCellHeight="1"
+    android:configure="com.mochyy.mochymusic.widget.estilo.WidgetStyleActivity"
+    android:widgetFeatures="reconfigurable"
     android:updatePeriodMillis="1800000"
     android:previewLayout="@layout/widget_np_4x1"
     android:initialLayout="@layout/widget_np_4x1"

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="catalog_kind_source">स्रोत</string>
+    <string name="catalog_kind_theme">थीम</string>
+    <string name="catalog_unavailable">अभी उपलब्ध नहीं</string>
+    <string name="catalog_unavailable_short">उपलब्ध नहीं</string>
+    <string name="catalog_from">कैटलॉग: %1$s</string>
+    <string name="catalog_sources_title">कैटलॉग के स्रोत</string>
+    <string name="catalog_sources_body">स्टोर इन GitHub कैटलॉग के मॉड्यूल एक जगह लाता है, बिना किसी को दोहराए। अंतर्निहित कैटलॉग बंद किया जा सकता है, मिटाया नहीं जा सकता।</string>
+    <string name="catalog_factory">अंतर्निहित कैटलॉग</string>
+    <string name="catalog_add_hint">किसी और catalog.json का पता</string>
+    <string name="catalog_add_rejected">वह पता काम नहीं करता, पहले से सूची में है, या आप अनुमत अधिकतम कैटलॉग तक पहुँच चुके हैं।</string>
+    <string name="catalog_add">कैटलॉग जोड़ें</string>
+</resources>

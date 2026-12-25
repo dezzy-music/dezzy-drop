@@ -253,7 +253,7 @@ internal fun IdCardBack(
                 }
             }
             MarqueeStrip(
-                text = "${name}`s CARD",
+                text = stringResource(R.string.recap_id_card_marquee, name),
                 color = if (light) palette.secondary else Color(0xFF4B4B4B),
                 background = if (light) palette.stageLine else Color(0xFF131313),
                 modifier = Modifier

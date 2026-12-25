@@ -47,6 +47,7 @@ import com.mochyy.mochymusic.ui.player.menu.MenuRowSurface
 import com.mochyy.mochymusic.ui.theme.RoundedCornerShape
 import com.mochyy.mochymusic.ui.utils.resize
 import com.mochyy.mochymusic.ui.component.RemoteFocus
+import androidx.compose.ui.res.stringResource
 
 // the pieces the add music sheet is drawn from, a song row with its tick box, the two chips under the search, and the loading bones and notes that stand in for an empty list
 
@@ -100,7 +101,7 @@ internal fun PickRow(
                 overflow = TextOverflow.Ellipsis,
             )
             Text(
-                text = if (inPlaylist) "In this playlist · $artists" else artists,
+                text = if (inPlaylist) stringResource(R.string.txt_in_this_playlist, artists) else artists,
                 color = com.mochyy.mochymusic.ui.theme.AppThemeState.palette.secondary,
                 fontSize = 12.5.sp,
                 maxLines = 1,

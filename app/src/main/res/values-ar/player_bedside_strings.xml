@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bedside_now_playing">يُعرض الآن</string>
+    <string name="bedside_unlock_to_close">افتح القفل لإغلاق المشغّل</string>
+    <string name="bedside_lock_ask_title">إبقاء الساعة على شاشة القفل؟</string>
+    <string name="bedside_lock_ask_body">يمنع هاتفك التطبيقات من شاشة القفل حتى تسمح بذلك. في الشاشة التالية، فعّل \"عرض على شاشة القفل\".</string>
+    <string name="bedside_lock_ask_allow">سماح</string>
+    <string name="bedside_sheet_title">جانب السرير</string>
+    <string name="bedside_rest_caption">عندما تتركه وحده</string>
+    <string name="bedside_tint_off">يبقى أبيض</string>
+    <string name="bedside_tint_off_caption">الألوان لا تتغير</string>
+    <string name="bedside_tint_orange">برتقالي دافئ</string>
+    <string name="bedside_tint_orange_caption">كل شيء يتحول إلى برتقالي هادئ، مريح للعين النعسانة</string>
+    <string name="bedside_tint_cover">لون الغلاف</string>
+    <string name="bedside_tint_cover_caption">كل شيء يأخذ لون غلاف الأغنية</string>
+    <string name="bedside_saver">شاشة التوقف</string>
+    <string name="bedside_saver_caption">يخفت ويتحرك قليلًا بين حين وآخر، حتى لا تحترق الشاشة</string>
+    <string name="bedside_keep_awake">إبقاء الشاشة مضاءة</string>
+    <string name="bedside_keep_awake_caption">لن ينام الهاتف طالما هذا مفتوح</string>
+    <string name="bedside_lock_screen">العرض على شاشة القفل</string>
+    <string name="bedside_lock_screen_caption">اقفل الهاتف والمشغّل مفتوح، وسيبقى موجودًا عند إضاءة الشاشة</string>
+    <string name="bedside_lock_blocked">هاتفك يحظر هذا</string>
+    <string name="bedside_lock_blocked_caption">اضغط لتفعيل \"عرض على شاشة القفل\" لـ Dezzy</string>
+    <string name="bedside_lock_blocked_tag">إصلاح</string>
+</resources>

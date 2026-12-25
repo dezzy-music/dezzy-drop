@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="flagship_output_usb">USB ऑडियो</string>
+    <string name="flagship_output_bluetooth">Bluetooth</string>
+    <string name="flagship_next">अगला गाना</string>
+    <string name="flagship_output_speaker">अंदर का स्पीकर</string>
+    <string name="flagship_output_hdmi">HDMI</string>
+    <string name="flagship_output_change">संगीत कहाँ चले, यह बदलें</string>
+    <string name="flagship_previous">पिछला गाना</string>
+    <string name="flagship_back_ten">10 सेकंड पीछे</string>
+    <string name="flagship_layout_three">पीछे, चलाएँ, अगला</string>
+    <string name="flagship_layout_three_caption">तीन बड़े बटन, उनके आसपास कुछ नहीं</string>
+    <string name="flagship_layout_ten">10 सेकंड छोड़ने वाले बटन के साथ</string>
+    <string name="flagship_layout_ten_caption">दोनों तरफ़ 10 सेकंड कूदें, चलाएँ एक घेरे में</string>
+    <string name="flagship_layout_queue_repeat">कतार और दोहराने के साथ</string>
+    <string name="flagship_layout_queue_repeat_caption">कतार और दोहराना बाहर, चलाएँ एक घेरे में</string>
+</resources>

@@ -3,8 +3,12 @@
 
 package com.mochyy.mochymusic.songdna
 
+import java.time.DayOfWeek
+import java.time.LocalDate
 import java.time.LocalDateTime
 import java.time.YearMonth
+import java.time.temporal.ChronoUnit
+import java.time.temporal.TemporalAdjusters
 
 /** One play of the song: when it started and how long it was heard. */
 data class DnaPlay(val at: LocalDateTime, val playMs: Long)
@@ -78,6 +82,73 @@ fun monthWindow(plays: List<DnaPlay>, now: YearMonth): MonthWindow {
     if (window.bestIndex != null || plays.isEmpty()) return window
     val last = plays.maxOf { it.at }
     return build(YearMonth.of(last.year, last.monthValue).let { if (it.isAfter(now)) now else it })
+}
+
+/** How strong each of the 52 weeks of [window] was, 0.12 (silent) to 1 (the busiest); the first one is the oldest. */
+fun weeklyWeights(plays: List<DnaPlay>, window: MonthWindow): FloatArray {
+    val from = window.end.minusMonths(11).atDay(1)
+    val until = window.end.atEndOfMonth()
+    val counts = IntArray(52)
+    plays.forEach {
+        val day = it.at.toLocalDate()
+        if (!day.isBefore(from) && !day.isAfter(until)) counts[(ChronoUnit.DAYS.between(from, day) / 7).toInt().coerceIn(0, 51)]++
+    }
+    val max = counts.maxOrNull() ?: 0
+    return FloatArray(52) { if (max == 0) 0.12f else 0.12f + 0.88f * counts[it] / max }
+}
+
+/** One week (Monday first) and the plays of each of its days. */
+data class DnaWeek(val monday: LocalDate, val days: IntArray) {
+    val total: Int get() = days.sum()
+
+    /** 0 = Monday; the earliest one on a tie. */
+    val bestDay: Int get() = days.indices.maxByOrNull { days[it] } ?: 0
+}
+
+/** The week with most plays, the most recent one on a tie; null when it was never played. */
+fun bestWeek(plays: List<DnaPlay>): DnaWeek? =
+    plays.groupBy { it.at.toLocalDate().with(TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY)) }
+        .map { (monday, list) -> DnaWeek(monday, IntArray(7).also { d -> list.forEach { d[it.at.dayOfWeek.value - 1]++ } }) }
+        .maxWithOrNull(compareBy({ it.total }, { it.monday }))
+
+/** Plays per day of the week (0 = Monday) and hour of the day. */
+fun dayHourGrid(plays: List<DnaPlay>): Array<IntArray> =
+    Array(7) { IntArray(24) }.also { grid -> plays.forEach { grid[it.at.dayOfWeek.value - 1][it.at.hour]++ } }
+
+/** The busiest day (0 = Monday) and hour of [grid]; null when it is empty. */
+fun bestDayHour(grid: Array<IntArray>): Pair<Int, Int>? {
+    val max = grid.maxOfOrNull { it.maxOrNull() ?: 0 } ?: 0
+    if (max == 0) return null
+    val day = grid.indexOfFirst { row -> row.any { it == max } }
+    return day to grid[day].indexOfFirst { it == max }
+}
+
+enum class DnaMoment { Dawn, Morning, Afternoon, Night }
+
+/** Part of the day an hour belongs to. */
+fun dnaMoment(hour: Int): DnaMoment = when (hour) {
+    in 0..5 -> DnaMoment.Dawn
+    in 6..11 -> DnaMoment.Morning
+    in 12..18 -> DnaMoment.Afternoon
+    else -> DnaMoment.Night
+}
+
+/** Plays of each of the last [days] days, today last. */
+fun dailyCounts(plays: List<DnaPlay>, today: LocalDate, days: Int = 30): IntArray {
+    val out = IntArray(days)
+    plays.forEach {
+        val back = ChronoUnit.DAYS.between(it.at.toLocalDate(), today).toInt()
+        if (back in 0 until days) out[days - 1 - back]++
+    }
+    return out
+}
+
+/** The artist's most played songs with this one always among them, busiest first. */
+fun topOfArtist(songId: String, counts: List<SongPlayCount>, limit: Int = 5): List<SongPlayCount> {
+    val sorted = counts.sortedWith(compareByDescending<SongPlayCount> { it.plays }.thenByDescending { it.songId == songId })
+    val top = sorted.take(limit)
+    val mine = sorted.firstOrNull { it.songId == songId } ?: return emptyList()
+    return if (mine in top) top else top.dropLast(1) + mine
 }
 
 // ---- the mix ----

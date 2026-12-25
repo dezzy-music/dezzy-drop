@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vault_title">Cofre</string>
+    <string name="vault_unlock_title">Desbloquear o cofre</string>
+    <string name="vault_unlock_subtitle">Confirme que é você para ver seus vídeos privados.</string>
+    <string name="vault_unlock_failed">Não foi possível desbloquear o cofre.</string>
+    <string name="vault_locked_hint">O cofre está bloqueado. Só o Dezzy pode abri-lo depois que você desbloquear.</string>
+    <string name="vault_empty_title">Seu cofre está vazio</string>
+    <string name="vault_empty_body">Guarde aqui vídeos que nenhum gerenciador de arquivos, galeria ou outro app vê. Use \"Mover para o cofre\" no menu do vídeo.</string>
+    <string name="vault_data_warning">Se você limpar os dados do Dezzy ou desinstalar o app, os vídeos do cofre serão perdidos. Eles não entram em backups.</string>
+    <string name="vault_pin_create_title">Criar um PIN para o cofre</string>
+    <string name="vault_pin_create_body">Seu celular não tem bloqueio de tela, então o cofre usará um PIN próprio (pelo menos 4 dígitos).</string>
+    <string name="vault_pin_enter_title">PIN do cofre</string>
+    <string name="vault_pin_label">PIN</string>
+    <string name="vault_pin_confirm_label">Repetir PIN</string>
+    <string name="vault_pin_wrong">PIN incorreto.</string>
+    <string name="vault_pin_mismatch">Os PINs não coincidem ou são curtos demais.</string>
+    <string name="vault_ok">OK</string>
+    <string name="vault_take_out">Tirar do cofre</string>
+    <string name="vault_delete_title">Excluir este vídeo?</string>
+    <string name="vault_delete_body">Ele será excluído do cofre definitivamente. Não há como recuperar.</string>
+    <string name="vault_taken_out">Pronto: o vídeo está em Movies/Dezzy.</string>
+    <string name="vault_take_out_failed">Não foi possível tirar o vídeo. Ele continua no cofre.</string>
+    <string name="vault_deleted">Vídeo excluído do cofre.</string>
+    <string name="vault_play_failed">Não foi possível reproduzir este vídeo.</string>
+    <string name="vault_move_to">Mover para o cofre</string>
+    <string name="vault_move_supporting">É criptografado e removido da galeria</string>
+    <string name="vault_moved">Vídeo movido para o cofre.</string>
+    <string name="vault_moved_original_kept">O vídeo está no cofre, mas o original não pôde ser excluído.</string>
+    <string name="vault_move_failed">Não foi possível mover para o cofre. O original ficou onde estava.</string>
+    <string name="vault_moved_count">Vídeos movidos para o cofre: %1$d.</string>
+    <string name="vault_save_downloads_title">Salvar downloads direto no cofre</string>
+    <string name="vault_save_downloads_body">Vídeos baixados são criptografados e não aparecem na galeria.</string>
+</resources>

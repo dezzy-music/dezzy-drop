@@ -4,7 +4,6 @@ package com.mochyy.mochymusic.viewmodels
 
 import com.mochyy.mochymusic.modules.graph.AppRoutes
 
-import android.content.Context
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -14,13 +13,12 @@ import com.mochyy.mochymusic.db.MusicDatabase
 import com.mochyy.mochymusic.db.entities.Artist
 import com.mochyy.mochymusic.db.entities.Song
 import com.mochyy.mochymusic.module.catalog.BrowseResult
-import com.mochyy.mochymusic.ui.screens.search.GenreCutout
 import com.mochyy.mochymusic.module.catalog.BrowseEndpoint
 import com.mochyy.mochymusic.module.catalog.CatalogItem
 import com.mochyy.mochymusic.module.catalog.MoodAndGenres
+import com.mochyy.mochymusic.module.catalog.PlaylistItem
 import com.mochyy.mochymusic.utils.reportException
 import dagger.hilt.android.lifecycle.HiltViewModel
-import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.collectLatest
@@ -33,9 +31,13 @@ import kotlinx.coroutines.sync.Semaphore
 import kotlinx.coroutines.sync.withPermit
 import kotlinx.coroutines.launch
 import javax.inject.Inject
+import com.mochyy.mochymusic.R
+import com.mochyy.mochymusic.i18n.appText
 
 private object MoodCoverCache {
+    @Volatile var language: String? = null
     val covers = mutableStateMapOf<String, List<String>>()
+    val playlists = java.util.concurrent.ConcurrentHashMap<String, List<PlaylistItem>>()
     val requested = java.util.Collections.synchronizedSet(mutableSetOf<String>())
 }
 
@@ -58,13 +60,14 @@ private val DefaultCategoryPalette = longArrayOf(
 class MoodAndGenresViewModel
 @Inject
 constructor(
-    @ApplicationContext private val context: Context,
     private val database: MusicDatabase,
 ) : ViewModel() {
     val moodAndGenres = MutableStateFlow<List<MoodAndGenres>?>(null)
     val genreCovers = MutableStateFlow<Map<String, String>>(emptyMap())
-    /** the person cut out of each genre photo (file path), by the same key as genreCovers */
-    val genreCutouts = MutableStateFlow<Map<String, String>>(emptyMap())
+    /** up to three covers of each one, for the fanned cards */
+    val genreCoverLists = MutableStateFlow<Map<String, List<String>>>(emptyMap())
+    /** the playlists found while looking for those covers */
+    val genrePlaylists = MutableStateFlow<Map<String, List<PlaylistItem>>>(emptyMap())
 
     /** the personalised mixes ("Mixed for you"); stays empty when signed out */
     val mixes = MutableStateFlow<List<BrowseResult.Item>>(emptyList())
@@ -81,15 +84,24 @@ constructor(
                 providerPrefFlow,
                 ServiceIntegrationBackend.stateVersion,
                 CatalogBackend.isAvailable,
-            ) { pref, ver, avail -> Triple(pref, ver, avail) }
-                .collectLatest { (_, _, catalogAvailable) ->
+                CatalogBackend.contentLanguage,
+            ) { _, _, avail, language -> avail to language }
+                .collectLatest { (catalogAvailable, language) ->
+                    if (MoodCoverCache.language != language) {
+                        // the playlists kept with the covers are titled in the language before
+                        MoodCoverCache.language = language
+                        MoodCoverCache.playlists.clear()
+                        MoodCoverCache.covers.clear()
+                        MoodCoverCache.requested.clear()
+                        genrePlaylists.value = emptyMap()
+                    }
                     val activeMod = ServiceHomeProvider.activeSearchModule()
                     if (activeMod != null) {
                         val rawCategories = runCatching { activeMod.categories() }.getOrDefault(emptyList())
                         if (rawCategories.isNotEmpty()) {
                             val grouped = LinkedHashMap<String, MutableList<MoodAndGenres.Item>>()
                             rawCategories.forEachIndexed { idx, cat ->
-                                val sectionTitle = cat.subtitle?.takeIf { it.isNotBlank() } ?: "${activeMod.info.name} Categories"
+                                val sectionTitle = cat.subtitle?.takeIf { it.isNotBlank() } ?: appText(R.string.txt_categories, activeMod.info.name)
                                 val query = cat.query?.takeIf { it.isNotBlank() } ?: cat.title
                                 val browseId = "$SERVICE_CATEGORY_PREFIX${activeMod.serviceId}:$query"
                                 val color = cat.colorHex ?: DefaultCategoryPalette[idx % DefaultCategoryPalette.size]
@@ -130,7 +142,7 @@ constructor(
 
     init {
         viewModelScope.launch(Dispatchers.IO) {
-            CatalogBackend.isAvailable.collectLatest { available ->
+            combine(CatalogBackend.isAvailable, CatalogBackend.contentLanguage) { available, _ -> available }.collectLatest { available ->
                 if (available) CatalogBackend.browse("FEmusic_mixed_for_you").onSuccess { mixes.value = it.items }
             }
         }
@@ -173,7 +185,7 @@ constructor(
                         result?.playlists.orEmpty().mapNotNullTo(this) { it.artworkUrl }
                         result?.albums.orEmpty().mapNotNullTo(this) { it.artworkUrl }
                         result?.tracks.orEmpty().mapNotNullTo(this) { it.artworkUrl }
-                    }.filter { it.isNotBlank() }.distinct().take(2)
+                    }.filter { it.isNotBlank() }.distinct().take(3)
                     if (urls.isNotEmpty()) {
                         cacheCovers(key, urls)
                     } else {
@@ -193,8 +205,12 @@ constructor(
                             .flatMap { it.items.asSequence() }
                             .mapNotNull(CatalogItem::thumbnail)
                             .distinct()
-                            .take(2)
+                            .take(3)
                             .toList()
+                        MoodCoverCache.playlists[key] = result.items
+                            .flatMap { it.items }
+                            .filterIsInstance<PlaylistItem>()
+                            .distinctBy { it.id }
                         if (urls.isNotEmpty()) {
                             cacheCovers(key, urls)
                         }
@@ -206,11 +222,12 @@ constructor(
         }
     }
 
-    private suspend fun cacheCovers(key: String, urls: List<String>) {
+    private fun cacheCovers(key: String, urls: List<String>) {
         MoodCoverCache.covers[key] = urls
         val cover = urls.first()
         genreCovers.update { it + (key to cover) }
-        GenreCutout.cut(context, cover)?.let { path -> genreCutouts.update { it + (key to path) } }
+        genreCoverLists.update { it + (key to urls) }
+        MoodCoverCache.playlists[key]?.let { found -> genrePlaylists.update { it + (key to found) } }
     }
 
 }

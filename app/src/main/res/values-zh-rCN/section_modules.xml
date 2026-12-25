@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="module_section_books">有声书</string>
+    <string name="module_section_movies">电影与电视</string>
+    <string name="module_movie_repo_error">无法打开影视仓库。</string>
+    <string name="module_movie_repo_added">已将仓库添加到电影与电视。</string>
+</resources>

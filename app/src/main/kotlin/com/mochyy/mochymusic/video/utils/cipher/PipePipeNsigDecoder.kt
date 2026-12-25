@@ -98,13 +98,21 @@ object PipePipeNsigDecoder {
         appContext = context.applicationContext
     }
 
+    private fun logD(msg: String) {
+        runCatching { Log.d(TAG, msg) }
+    }
+
+    private fun logW(msg: String) {
+        runCatching { Log.w(TAG, msg) }
+    }
+
     /**
      * Resolves the player id ahead of playback. Call from a background scope at startup so the
      * first video of a session does not pay this round trip on its critical path.
      */
     suspend fun warmUp() {
         runCatching { ensurePlayerId() }
-            .onFailure { Log.w(TAG, "warm-up failed: ${it.javaClass.simpleName}: ${it.message}") }
+            .onFailure { logW("warm-up failed: ${it.javaClass.simpleName}: ${it.message}") }
     }
 
     private suspend fun Call.await(): Response =
@@ -176,7 +184,7 @@ object PipePipeNsigDecoder {
         playerId = id
         playerIdExpiryMs = expiry
         cachedSignatureTimestamp = prefs.getInt(KEY_PLAYER_STS, 0).takeIf { it != 0 }
-        Log.d(TAG, "restored player id from disk: id=$id sts=$cachedSignatureTimestamp")
+        logD("restored player id from disk: id=$id sts=$cachedSignatureTimestamp")
     }
 
     private fun persistPlayerId(
@@ -219,13 +227,13 @@ object PipePipeNsigDecoder {
                     playerIdExpiryMs = expiry
                     playerFetchFailure = if (sts == null) "no signature timestamp" else null
                     persistPlayerId(id, expiry, sts)
-                    Log.w(TAG, "latest-player ok: id=$id sts=$sts")
+                    logW("latest-player ok: id=$id sts=$sts")
                     id
                 } catch (e: CancellationException) {
                     throw e
                 } catch (e: Exception) {
                     playerFetchFailure = describeFailure(e)
-                    Log.w(TAG, "latest-player fetch failed: ${e.javaClass.simpleName}: ${e.message}")
+                    logW("latest-player fetch failed: ${e.javaClass.simpleName}: ${e.message}")
                     null
                 }
             }
@@ -282,11 +290,11 @@ object PipePipeNsigDecoder {
                             ok++
                         }
                     }
-                    Log.w(TAG, "batch decoded $ok/${missing.size} n params")
+                    logW("batch decoded $ok/${missing.size} n params")
                 } catch (e: CancellationException) {
                     throw e
                 } catch (e: Exception) {
-                    Log.w(TAG, "batch decode failed: ${e.javaClass.simpleName}: ${e.message}")
+                    logW("batch decode failed: ${e.javaClass.simpleName}: ${e.message}")
                 }
             }
         }
@@ -304,7 +312,7 @@ object PipePipeNsigDecoder {
                 nCache["$pid:$n"] = decoded
                 decoded
             } catch (e: Exception) {
-                Log.w(TAG, "decode failed: ${e.javaClass.simpleName}: ${e.message}")
+                logW("decode failed: ${e.javaClass.simpleName}: ${e.message}")
                 null
             }
         }
@@ -315,7 +323,7 @@ object PipePipeNsigDecoder {
         return try {
             JSONObject(body).getJSONArray("responses").getJSONObject(0).getJSONObject("data")
         } catch (e: Exception) {
-            Log.w(TAG, "unexpected response shape: ${e.message}")
+            logW("unexpected response shape: ${e.message}")
             null
         }
     }
@@ -355,7 +363,7 @@ object PipePipeNsigDecoder {
                 } catch (e: CancellationException) {
                     throw e
                 } catch (e: Exception) {
-                    Log.w(TAG, "signature decode failed: ${e.javaClass.simpleName}: ${e.message}")
+                    logW("signature decode failed: ${e.javaClass.simpleName}: ${e.message}")
                 }
             }
         }

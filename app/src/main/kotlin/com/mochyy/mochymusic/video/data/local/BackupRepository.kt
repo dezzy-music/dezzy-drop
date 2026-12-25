@@ -50,6 +50,7 @@ import java.util.concurrent.atomic.AtomicInteger
 import java.util.zip.ZipEntry
 import java.util.zip.ZipInputStream
 import java.util.zip.ZipOutputStream
+import com.mochyy.mochymusic.i18n.appText
 
 data class SettingsBackup(
     val strings: Map<String, String> = emptyMap(),
@@ -848,9 +849,9 @@ class BackupRepository(
                                 name = finalName,
                                 description =
                                     if (isWatchLater) {
-                                        "Your watch later list"
+                                        appText(R.string.vid_fallback_your_watch_later_list)
                                     } else {
-                                        "Imported from YouTube Takeout"
+                                        appText(R.string.lib_imported_queue_title, "YouTube Takeout")
                                     },
                                 thumbnailUrl = firstThumb,
                                 isPrivate = isWatchLater,
@@ -1077,7 +1078,7 @@ class BackupRepository(
                             PlaylistEntity(
                                 id = playlistId,
                                 name = playlist.name,
-                                description = "Imported from NewPipe",
+                                description = appText(R.string.lib_imported_queue_title, "NewPipe"),
                                 thumbnailUrl = firstThumb,
                                 isPrivate = false,
                                 createdAt = System.currentTimeMillis(),
@@ -1180,7 +1181,7 @@ class BackupRepository(
                                 PlaylistEntity(
                                     id = playlistId,
                                     name = name,
-                                    description = "Imported from LibreTube",
+                                    description = appText(R.string.lib_imported_queue_title, "LibreTube"),
                                     thumbnailUrl = firstThumb,
                                     isPrivate = false,
                                     createdAt = System.currentTimeMillis(),
@@ -1244,7 +1245,7 @@ class BackupRepository(
                                 PlaylistEntity(
                                     id = playlistId,
                                     name = name,
-                                    description = "Imported from LibreTube",
+                                    description = appText(R.string.lib_imported_queue_title, "LibreTube"),
                                     thumbnailUrl = firstThumb,
                                     isPrivate = false,
                                     createdAt = System.currentTimeMillis(),

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="radio_experience_detail">Estações ao vivo do mundo todo</string>
+    <string name="radio_search">Buscar rádio</string>
+    <string name="radio_search_hint">Nome, cidade ou gênero</string>
+    <string name="radio_favorites">Suas favoritas</string>
+    <string name="radio_favorites_empty">Toque no coração de uma estação para salvá-la aqui.</string>
+    <string name="radio_popular">Popular em %1$s</string>
+    <string name="radio_see_all">Ver tudo ›</string>
+    <string name="radio_recent">Estações recentes</string>
+    <string name="radio_country">Escolher um país</string>
+    <string name="radio_country_label">%1$s %2$s</string>
+    <string name="radio_stations">Estações</string>
+    <string name="radio_stations_for">Estações de %1$s</string>
+    <string name="radio_catalog_credit">Mais de 50.000 estações de radio-browser.info</string>
+    <string name="radio_vote_counts">%1$s ♥ · %2$s reproduções</string>
+    <string name="radio_bitrate">%1$d kbps</string>
+    <string name="radio_offline">Sem conexão com a internet.</string>
+    <string name="radio_catalog_error">Não foi possível carregar o diretório de rádios.</string>
+    <string name="radio_station_down">Esta estação está indisponível. Tente outra.</string>
+    <string name="radio_empty">Nenhuma estação encontrada.</string>
+    <string name="radio_favorite">Favorita</string>
+    <string name="radio_search_song">Buscar a música no Dezzy</string>
+    <string name="radio_track_history">O que tocou</string>
+    <string name="radio_history_empty">As músicas aparecem aqui quando a estação envia os títulos.</string>
+    <string name="radio_save_song">+ Salvar</string>
+    <string name="radio_song_saved">Salva em Músicas curtidas</string>
+    <string name="radio_song_missing">Nenhuma música correspondente no Dezzy.</string>
+    <string name="radio_song_error">Não foi possível salvar a música. Tente de novo.</string>
+    <string name="radio_loading">Carregando estações</string>
+    <string name="radio_genre_pop">Pop</string>
+    <string name="radio_genre_rock">Rock</string>
+    <string name="radio_genre_lofi">Lo-fi</string>
+    <string name="radio_genre_jazz">Jazz</string>
+</resources>

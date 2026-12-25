@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="drag_add_title">%1$s में जोड़ें</string>
+    <string name="drag_add_failed">गाने नहीं जोड़े जा सके</string>
+</resources>

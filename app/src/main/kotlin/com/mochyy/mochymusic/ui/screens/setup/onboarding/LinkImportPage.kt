@@ -15,7 +15,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -39,6 +38,7 @@ import com.mochyy.mochymusic.R
 import com.mochyy.mochymusic.importer.LinkImporter
 import com.mochyy.mochymusic.importer.ParsedImport
 import com.mochyy.mochymusic.importer.PlaylistAuthor
+import com.mochyy.mochymusic.ui.component.SkeletonMark
 import com.mochyy.mochymusic.ui.screens.library.ImportSourceIcon
 import com.mochyy.mochymusic.ui.theme.CircleShape
 import com.mochyy.mochymusic.ui.theme.RoundedCornerShape
@@ -80,7 +80,7 @@ internal fun LinkImportPage(
         Spacer(Modifier.height(16.dp))
         when (pending) {
             is PendingImport.Loading -> Row(verticalAlignment = Alignment.CenterVertically) {
-                CircularProgressIndicator(modifier = Modifier.size(20.dp), strokeWidth = 2.dp, color = Color.White)
+                SkeletonMark(modifier = Modifier.size(20.dp), color = Color.White)
                 Spacer(Modifier.width(12.dp))
                 Text(stringResource(R.string.onb_link_reading_body), color = Onb.Subtitle, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
             }

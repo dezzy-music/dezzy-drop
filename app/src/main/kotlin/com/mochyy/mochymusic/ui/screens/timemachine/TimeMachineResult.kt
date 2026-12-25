@@ -51,7 +51,12 @@ import com.mochyy.mochymusic.db.entities.PlaylistSongMap
 import com.mochyy.mochymusic.extensions.toMediaItem
 import com.mochyy.mochymusic.models.MediaMetadata
 import com.mochyy.mochymusic.playback.queues.ListQueue
+import com.mochyy.mochymusic.timemachine.TimeMachineRules
 import com.mochyy.mochymusic.ui.component.TopToaster
+import com.mochyy.mochymusic.ui.component.viaje.Viaje3d
+import com.mochyy.mochymusic.ui.component.viaje.Viaje3dState
+import com.mochyy.mochymusic.ui.component.viaje.ViajeLook
+import com.mochyy.mochymusic.ui.component.viaje.ViajePhase
 import com.mochyy.mochymusic.ui.screens.recap.ListeningStats
 import com.mochyy.mochymusic.ui.screens.recap.RecapArtist
 import com.mochyy.mochymusic.ui.screens.recap.RecapSong
@@ -68,7 +73,12 @@ import com.mochyy.mochymusic.ui.screens.songdna.dnaRise
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import java.time.LocalDate
 import java.time.LocalDateTime
+import java.time.temporal.WeekFields
+import java.util.Locale
+import org.json.JSONArray
+import org.json.JSONObject
 
 /** The songs as queue items, in the order of [ids]; ones that are no longer in the library are left out. */
 internal suspend fun mediaItemsFor(database: MusicDatabase, ids: List<String>): List<MediaItem> = withContext(Dispatchers.IO) {
@@ -94,7 +104,15 @@ internal suspend fun saveAsPlaylist(
 }
 
 @Composable
-internal fun TimeMachineResultView(stats: ListeningStats, tone: Int, onBack: () -> Unit, onShare: () -> Unit) {
+internal fun TimeMachineResultView(
+    stats: ListeningStats,
+    tone: Int,
+    onBack: () -> Unit,
+    onShare: () -> Unit,
+    timeline: TimeMachineRules.Timeline? = null,
+    viaje: Viaje3dState? = null,
+    reduced: Boolean = false,
+) {
     val tint = dnaColor(tone)
     val database = LocalDatabase.current
     val playerConnection = LocalPlayerConnection.current
@@ -177,6 +195,29 @@ internal fun TimeMachineResultView(stats: ListeningStats, tone: Int, onBack: () 
                 style = socialTextStyle(14, FontWeight.SemiBold),
                 modifier = Modifier.padding(horizontal = 24.dp, vertical = 4.dp),
             )
+            }
+        }
+        // a month shows its days as 3D towers (the `mes` scene); a year, or a 3D that failed, shows nothing here as before
+        if (viaje != null && timeline != null && stats.range.kind == StatsRange.Kind.Month && viaje.phase != ViajePhase.Failed) {
+            item(key = "calendar") {
+                val range = stats.range
+                val ready = viaje.phase == ViajePhase.Ready
+                val cover = stats.topSongs.firstOrNull()
+                androidx.compose.runtime.LaunchedEffect(ready, range, cover?.id) {
+                    if (!ready) return@LaunchedEffect
+                    val ms = timeline.dayMs(range.year, range.month)
+                    val top = ms.maxOrNull()?.coerceAtLeast(1L) ?: 1L
+                    val first = LocalDate.of(range.year, range.month, 1).dayOfWeek.value
+                    val offset = (first - WeekFields.of(Locale.getDefault()).firstDayOfWeek.value + 7) % 7
+                    val data = JSONObject().put("dias", JSONArray(ms.map { it.toDouble() / top })).put("o", offset)
+                    if (cover?.thumbnailUrl != null) {
+                        viaje.covers[cover.id] = cover.thumbnailUrl
+                        viaje.call("cancion(${JSONObject.quote(cover.id)})")
+                        data.put("n", cover.id)
+                    }
+                    viaje.call("va('mes',$data)")
+                }
+                Viaje3d("epocas", viaje, ViajeLook.Dark, reduced, Modifier.fillMaxWidth().height(260.dp))
             }
         }
         item(key = "buttons") {

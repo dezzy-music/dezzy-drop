@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="byos_no_pack_body">Dezzy работает локально и офлайн, пока ты не добавишь пакет источников .mochypck для стриминга, поиска, обложек или текстов.</string>
+    <string name="byos_import_pack">Импортировать .mochypck</string>
+    <string name="modules_pack_trust_body">Этот файл .mochypck не подписан ключом Dezzy. Его код работает в изолированной песочнице, без доступа к твоим файлам, аккаунтам и ключам, но он всё равно видит запросы Dezzy, например, что ты ищешь. Добавляй только пакеты от тех, кому доверяешь.</string>
+    <string name="modules_pack_fingerprint">SHA-256: %1$s</string>
+    <string name="modules_pack_invalid">Не удалось проверить файл .mochypck: %1$s</string>
+    <string name="modules_choose_pack_or_zip">Выбери файлы .mochypck или .zip</string>
+    <plurals name="modules_pack_brings">
+        <item quantity="one">Также добавляет %d модуль</item>
+        <item quantity="few">Также добавляет %d модуля</item>
+        <item quantity="many">Также добавляет %d модулей</item>
+        <item quantity="other">Также добавляет %d модуля</item>
+    </plurals>
+    <plurals name="modules_pack_remove_modules">
+        <item quantity="one">Также удалить %d добавленный им модуль</item>
+        <item quantity="few">Также удалить %d добавленных им модуля</item>
+        <item quantity="many">Также удалить %d добавленных им модулей</item>
+        <item quantity="other">Также удалить %d добавленного им модуля</item>
+    </plurals>
+    <string name="cipher_byos_desc">Расшифровка потоков и скрипты плеера находятся внутри установленного пакета .mochypck, а не в ядре Dezzy.</string>
+</resources>

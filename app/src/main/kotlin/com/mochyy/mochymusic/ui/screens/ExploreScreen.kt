@@ -55,6 +55,7 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.navigation.NavController
 import androidx.navigation.compose.currentBackStackEntryAsState
+import com.mochyy.mochymusic.module.catalog.ChartsPage
 import com.mochyy.mochymusic.module.catalog.SongItem
 import com.mochyy.mochymusic.module.catalog.WatchEndpoint
 import com.mochyy.mochymusic.LocalPlayerAwareWindowInsets
@@ -77,6 +78,14 @@ import com.mochyy.mochymusic.ui.utils.SnapLayoutInfoProvider
 import com.mochyy.mochymusic.utils.listItemShape
 import com.mochyy.mochymusic.viewmodels.ChartsViewModel
 import com.mochyy.mochymusic.viewmodels.ExploreViewModel
+
+/** The top music videos chart: by its English title, or, when YouTube answers in another language, the top chart made only of videos. */
+private fun ChartsPage.topMusicVideosSection(): ChartsPage.ChartSection? =
+    sections.find { it.title == "Top music videos" }
+        ?: sections.firstOrNull { section ->
+            val songs = section.items.filterIsInstance<SongItem>()
+            section.chartType == ChartsPage.ChartType.TOP && songs.isNotEmpty() && songs.all { it.isVideoSong }
+        }
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalFoundationApi::class)
 @Composable
@@ -102,10 +111,9 @@ fun ExploreScreen(
     val scrollToTop by backStackEntry?.savedStateHandle
         ?.getStateFlow("scrollToTop", false)?.collectAsState() ?: return
 
-    LaunchedEffect(Unit) {
-        if (chartsPage == null) {
-            chartsViewModel.loadCharts()
-        }
+    val contentLanguage by com.mochyy.mochymusic.backend.CatalogBackend.contentLanguage.collectAsState()
+    LaunchedEffect(contentLanguage) {
+        chartsViewModel.loadChartsIn(contentLanguage)
     }
 
     LaunchedEffect(scrollToTop) {
@@ -215,10 +223,12 @@ fun ExploreScreen(
                     )
                 }
             } else {
-                chartsPage?.sections?.filter { it.title != "Top music videos" }?.forEach { section ->
+                val topVideosChart = chartsPage?.topMusicVideosSection()
+                chartsPage?.sections?.filter { it !== topVideosChart }?.forEach { section ->
                     NavigationTitle(
-                        title = when (section.title) {
-                            "Trending" -> stringResource(R.string.trending)
+                        title = when {
+                            // YouTube names the charts in the chosen language, so the trending one is told apart by its type too
+                            section.title == "Trending" || section.chartType == ChartsPage.ChartType.TRENDING -> stringResource(R.string.trending)
                             else -> section.title.ifEmpty { stringResource(R.string.charts) }
                         },
                     )
@@ -357,7 +367,7 @@ fun ExploreScreen(
                     }
                 }
 
-                chartsPage?.sections?.find { it.title == "Top music videos" }?.let { topVideosSection ->
+                chartsPage?.topMusicVideosSection()?.let { topVideosSection ->
                     val topVideos = remember(topVideosSection) {
                         topVideosSection.items.filterIsInstance<SongItem>().distinctBy { it.id }
                     }

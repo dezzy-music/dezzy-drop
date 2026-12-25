@@ -1,5 +1,7 @@
 package com.lagradost.cloudstream3.utils
 
+import androidx.appcompat.content.res.AppCompatResources
+import android.graphics.drawable.Animatable
 import android.Manifest
 import android.annotation.SuppressLint
 import android.app.Activity
@@ -69,8 +71,6 @@ import com.google.android.material.button.MaterialButton
 import com.google.android.material.chip.Chip
 import com.google.android.material.chip.ChipDrawable
 import com.google.android.material.chip.ChipGroup
-import com.google.android.material.progressindicator.CircularProgressIndicatorSpec
-import com.google.android.material.progressindicator.IndeterminateDrawable
 import com.lagradost.cloudstream3.CloudStreamApp.Companion.context
 import com.lagradost.cloudstream3.CommonActivity.activity
 import com.lagradost.cloudstream3.CommonActivity.showToast
@@ -598,20 +598,13 @@ object UIHelper {
         // Use runOnMainThreadNative to allow process on io threads, to make the code a bit cleaner
         runOnMainThreadNative {
             // No need to set it again, as then it will reset the animation
-            if(this.icon is IndeterminateDrawable<*>) {
+            if (this.icon is Animatable) {
                 return@runOnMainThreadNative
             }
-            val spec = CircularProgressIndicatorSpec(
-                context, null, 0,
-                com.google.android.material.R.style.Widget_Material3_CircularProgressIndicator_ExtraSmall
-            )
-
-            spec.indicatorColors = intArrayOf(tintColor)
-
-            val progressIndicatorDrawable =
-                IndeterminateDrawable.createCircularDrawable(context, spec)
-
-            this.icon = progressIndicatorDrawable
+            this.icon = AppCompatResources.getDrawable(context, R.drawable.skeleton_bar)?.mutate()?.apply {
+                setTint(tintColor)
+                (this as? Animatable)?.start()
+            }
             if (this.getTag(R.id.text1) == null)
                 this.setTag(R.id.text1, this.text)
             this.text = ""

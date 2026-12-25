@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="smart_shuffle_sheet_title">Перемешивание</string>
+    <string name="smart_shuffle_off">Выключено</string>
+    <string name="smart_shuffle_off_text">Песни в порядке списка.</string>
+    <string name="smart_shuffle_normal">Перемешивание</string>
+    <string name="smart_shuffle_normal_text">Перемешивает только ваши песни.</string>
+    <string name="smart_shuffle_smart">Умное</string>
+    <string name="smart_shuffle_smart_text">Смешивает ваши песни с новыми, которые подходят к списку.</string>
+    <string name="smart_shuffle_offline">Нужен интернет. Включится само, когда появится связь.</string>
+    <string name="smart_shuffle_amount">Новые песни</string>
+    <string name="smart_shuffle_amount_text">1 на каждые %1$d ваших</string>
+    <string name="smart_shuffle_few">Мало</string>
+    <string name="smart_shuffle_some">Обычно</string>
+    <string name="smart_shuffle_more">Больше</string>
+    <string name="smart_shuffle_on_toast">Умное перемешивание включено</string>
+    <string name="smart_shuffle_for_list">Для этого списка</string>
+    <string name="smart_shuffle_mixing">Смешиваем с вашим списком</string>
+    <string name="smart_shuffle_add">Добавить в список</string>
+    <string name="smart_shuffle_remove">Не предлагать для этого списка</string>
+    <string name="smart_shuffle_added">Добавлено в «%1$s»</string>
+    <string name="smart_shuffle_removed">Больше не будет предлагаться для этого списка</string>
+</resources>

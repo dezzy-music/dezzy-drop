@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vid_description_started_streaming">Iniciou a transmissão</string>
+    <string name="vid_live_watching_now">Assistindo agora</string>
+    <string name="vid_live_watching_short_template">%1$s assistindo</string>
+    <string name="vid_settings_quality_sizes">Mostrar tamanhos no menu de qualidade</string>
+    <string name="vid_settings_quality_sizes_summary">Estimativa de quanto dado cada qualidade usa</string>
+    <string name="vid_error_servers_unreachable">Não foi possível acessar os servidores de vídeo do YouTube</string>
+    <string name="vid_error_servers_unreachable_hint">Sua conexão funciona, mas esses servidores não responderam. Toque em Tentar novamente ou troque de rede.</string>
+    <string name="vid_settings_resume_rewind_title">Voltar um pouco ao retomar</string>
+    <string name="vid_settings_resume_rewind_summary">Retroceder quando um vídeo pausado volta a tocar</string>
+    <string name="vid_settings_resume_rewind_min_pause_title">Pausa mínima</string>
+    <string name="vid_settings_resume_rewind_min_pause_summary">Retroceder apenas após uma pausa desse tamanho</string>
+    <string name="vid_settings_resume_rewind_any_pause">Qualquer pausa</string>
+    <string name="vid_duration_minutes_seconds">%1$d min %2$d s</string>
+</resources>

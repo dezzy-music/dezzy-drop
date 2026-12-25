@@ -79,6 +79,8 @@ import kotlin.math.hypot
 import kotlin.math.max
 import kotlin.math.roundToInt
 import kotlin.math.sin
+import com.mochyy.mochymusic.R
+import androidx.compose.ui.res.stringResource
 
 private enum class ActiveDrag {
     None,
@@ -658,7 +660,7 @@ internal fun MixItWaveformDeck(
                     modifier = Modifier.offset { IntOffset(outColX.roundToInt(), outStackTop.roundToInt()) },
                 )
                 YellowDeckBadge(
-                    label = "Mix",
+                    label = stringResource(R.string.fx_mix),
                     highlighted = outMixActive,
                     onClick = onOpenOutMix,
                     modifier = Modifier.offset { IntOffset(outColX.roundToInt(), (outStackTop + badgePx + gapPx).roundToInt()) },
@@ -671,7 +673,7 @@ internal fun MixItWaveformDeck(
                     modifier = Modifier.offset { IntOffset(inColX.roundToInt(), inStackTop.roundToInt()) },
                 )
                 YellowDeckBadge(
-                    label = "Mix",
+                    label = stringResource(R.string.fx_mix),
                     highlighted = inMixActive,
                     onClick = onOpenInMix,
                     modifier = Modifier.offset { IntOffset(inColX.roundToInt(), (inStackTop + badgePx + gapPx).roundToInt()) },

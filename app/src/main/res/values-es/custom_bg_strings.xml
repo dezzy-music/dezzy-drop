@@ -1,12 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="customise_theme_dezzy">Dezzy</string>
-    <string name="cbg_section_title">Fondo propio</string>
-    <string name="cbg_enable_title">Fondo detrás de la app</string>
-    <string name="cbg_enable_desc">Muestra tu imagen o video vertical en todas las pestañas</string>
     <string name="cbg_source_gallery">Galería</string>
     <string name="cbg_source_pinterest">Pinterest</string>
-    <string name="cbg_source_clip">Clip</string>
     <string name="cbg_pick_media">Elegir foto o video</string>
     <string name="cbg_change">Cambiar</string>
     <string name="cbg_frame">Encuadrar</string>
@@ -19,7 +14,7 @@
     <string name="cbg_clip_coming_soon">Próximamente</string>
     <string name="cbg_clip_coming_soon_desc">Muy pronto podrás usar Clips verticales o Canvas de canciones como fondo.</string>
     <string name="cbg_scrim_title">Oscurecer detrás del texto</string>
-    <string name="cbg_glass_title">Vidrio de tarjetas (GlassKit)</string>
+    <string name="cbg_glass_title">Vidrio de tarjetas</string>
     <string name="cbg_colors_title">Colores del fondo</string>
     <string name="cbg_colors_desc">Botones y barra toman el tono de la imagen</string>
     <string name="cbg_breathing_title">Respiración con la música</string>
@@ -30,4 +25,19 @@
     <string name="cbg_apply">Aplicar fondo</string>
     <string name="cbg_cancel">Cancelar</string>
     <string name="cbg_vertical_badge">Solo vertical · 9:16</string>
+    <string name="cbg_mode_image">Mi imagen</string>
+    <string name="cbg_from">¿De dónde la sacamos?</string>
+    <string name="cbg_source_canvas">Canvas de canción</string>
+    <string name="cbg_photo">Foto</string>
+    <string name="cbg_video">Video</string>
+    <string name="cbg_mood">Ambiente</string>
+    <string name="cbg_mood_crisp">Nítido</string>
+    <string name="cbg_mood_balanced">Equilibrio</string>
+    <string name="cbg_mood_cinema">Cine</string>
+    <string name="cbg_mood_glass">Vidrio</string>
+    <string name="cbg_mood_soft">Suave</string>
+    <string name="cbg_mood_vivid">Vivo</string>
+    <string name="cbg_mood_full">Completo</string>
+    <string name="cbg_fine_tune">Ajuste fino</string>
+    <string name="cbg_fine_tune_summary">Oscurecer texto %1$d%%, vidrio %2$d%%</string>
 </resources>

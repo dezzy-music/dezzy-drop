@@ -101,4 +101,48 @@
     <string name="songdna_posted">Publicado</string>
     <string name="songdna_image_saved">Imagen guardada</string>
     <string name="songdna_share_text">%1$s, ADN de la canción en Dezzy</string>
+    <string name="songdna_family_body">De %1$s, de artistas parecidos y del mismo género.</string>
+    <string name="songdna_first_body">La primera vez que la escuchaste, a las %1$s.</string>
+    <string name="songdna_hear_family">Oír a la familia</string>
+    <string name="songdna_hear_mix">Oír la mezcla</string>
+    <string name="songdna_listened_with_you">contigo</string>
+    <string name="songdna_moment_dawn">Es de madrugada</string>
+    <string name="songdna_moment_morning">Es de mañana</string>
+    <string name="songdna_moment_afternoon">Es de tarde</string>
+    <string name="songdna_moment_night">Es de noche</string>
+    <string name="songdna_moment_body">%1$s a las %2$s es su hora favorita.</string>
+    <string name="songdna_month_yours">%1$s fue suyo</string>
+    <string name="songdna_number">Tu número %1$d</string>
+    <string name="songdna_number_two_body">De todas las de %1$s, solo %2$s le gana.</string>
+    <string name="songdna_number_body">Entre las de %1$s. En primer lugar está %2$s.</string>
+    <string name="songdna_other_artist">Otro artista</string>
+    <string name="songdna_partner_body">Se parece a %1$s.</string>
+    <string name="songdna_save_photo">Guardar foto</string>
+    <string name="songdna_shuffle">Aleatorio</string>
+    <string name="songdna_week_of">Semana del %1$s</string>
+    <string name="songdna_week_one_day">Todas el mismo día: %1$s.</string>
+    <plurals name="songdna_family_count">
+        <item quantity="one">%d pariente</item>
+        <item quantity="other">%d parientes</item>
+    </plurals>
+    <plurals name="songdna_month_body">
+        <item quantity="one">%d vez ese mes. Entre más grueso el peldaño, más sonó esa semana.</item>
+        <item quantity="other">%d veces ese mes. Entre más grueso el peldaño, más sonó esa semana.</item>
+    </plurals>
+    <plurals name="songdna_partner_yours">
+        <item quantity="one">Ya tienes %d canción suya.</item>
+        <item quantity="other">Ya tienes %d canciones suyas.</item>
+    </plurals>
+    <plurals name="songdna_times_word">
+        <item quantity="one">vez</item>
+        <item quantity="other">veces</item>
+    </plurals>
+    <plurals name="songdna_week_best">
+        <item quantity="one">%1$d de ellas, el %2$s.</item>
+        <item quantity="other">%1$d de ellas, el %2$s.</item>
+    </plurals>
+    <plurals name="songdna_with_you">
+        <item quantity="one">%d vez contigo</item>
+        <item quantity="other">%d veces contigo</item>
+    </plurals>
 </resources>

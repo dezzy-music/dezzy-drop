@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="customise_widgets">Widgets</string>
+    <string name="wst_open">Elegir un widget</string>
+    <string name="wst_open_desc">Pon tu música en la pantalla de inicio con el estilo que te guste</string>
+    <string name="wst_title">Estilo del widget</string>
+    <string name="wst_subtitle">Muestra lo que está sonando</string>
+    <string name="wst_preview_hint">Así se verá en tu pantalla</string>
+    <string name="wst_size_large">Grande</string>
+    <string name="wst_size_square">Cuadrado</string>
+    <string name="wst_size_bar">Barra</string>
+    <string name="wst_lyrics">Letra</string>
+    <string name="wst_disc">Disco</string>
+    <string name="wst_full_cover">Portada llena</string>
+    <string name="wst_controls">Controles</string>
+    <string name="wst_polaroid">Polaroid</string>
+    <string name="wst_recent">Recientes</string>
+    <string name="wst_vinyl">Vinilo</string>
+    <string name="wst_cover">Portada</string>
+    <string name="wst_mini">Mini</string>
+    <string name="wst_background">Fondo</string>
+    <string name="wst_bg_cover">Portada</string>
+    <string name="wst_bg_light">Claro</string>
+    <string name="wst_bg_dark">Oscuro</string>
+    <string name="wst_bg_clear">Transparente</string>
+    <string name="wst_like_button">Botón de me gusta</string>
+    <string name="wst_progress_bar">Barra de avance</string>
+    <string name="wst_continue">Continuar</string>
+    <string name="wst_add">Poner en mi pantalla</string>
+    <string name="wst_save">Guardar</string>
+    <string name="wst_back">Atrás</string>
+    <string name="wst_pin_unsupported">Tu celular no deja que las apps pongan widgets. Mantén presionada la pantalla de inicio, abre Widgets y elige Dezzy.</string>
+    <string name="wst_play">Reproducir</string>
+    <string name="wst_pause">Pausar</string>
+    <string name="wst_like">Me gusta</string>
+    <string name="wst_shuffle">Aleatorio</string>
+    <string name="wst_recent_title">Seguir escuchando</string>
+    <string name="wst_recent_hint">Toca una para reproducirla</string>
+    <string name="wst_idle_title">Nada sonando</string>
+    <string name="wst_idle_hint">Toca para seguir con %1$s</string>
+</resources>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="origin_card_queue_empty">キューは空です</string>
+    <string name="origin_card_queue_empty_hint">Dezzyで何か再生してください</string>
+    <string name="origin_card_liked_empty_hint">Dezzyで高評価した曲がここに表示されます</string>
+    <string name="origin_card_local_empty_hint">Dezzyでダウンロードした曲がここに表示されます</string>
+</resources>

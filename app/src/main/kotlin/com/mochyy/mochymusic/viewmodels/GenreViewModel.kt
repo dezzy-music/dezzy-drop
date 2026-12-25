@@ -13,6 +13,7 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
@@ -31,15 +32,17 @@ constructor(
 
     init {
         viewModelScope.launch {
-            CatalogBackend.browse(browseId, params)
-                .onSuccess { page ->
-                    result.value = page
-                    loadCommunity(page)
-                }
-                .onFailure {
-                    reportException(it)
-                    result.value = BrowseResult(title = null, items = emptyList())
-                }
+            CatalogBackend.contentLanguage.collectLatest {
+                CatalogBackend.browse(browseId, params)
+                    .onSuccess { page ->
+                        result.value = page
+                        loadCommunity(page)
+                    }
+                    .onFailure {
+                        reportException(it)
+                        if (result.value == null) result.value = BrowseResult(title = null, items = emptyList())
+                    }
+            }
         }
     }
 

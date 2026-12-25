@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="security_settings">Sicherheit &amp; Datenschutz</string>
+    <string name="security_section_lock">Sperre</string>
+    <string name="security_passcode_lock">Code-Sperre</string>
+    <string name="security_passcode_lock_desc">Fragt bei jedem Start von Dezzy nach dem Code deines Profils. Musik läuft über die Benachrichtigung weiter.</string>
+    <string name="security_block_audio">Audioaufnahme blockieren</string>
+    <string name="security_block_audio_desc">Bildschirmrekorder und andere Apps nehmen statt deiner Musik nur Stille auf. Live-Untertitel funktionieren weiter.</string>
+    <string name="security_allow_http">HTTP erlauben</string>
+    <string name="security_allow_http_desc">Erlaubt Modulen einfaches HTTP zu einem Server auf diesem Handy (z. B. in Termux), im Heimnetz oder über Tailscale. Das Internet bleibt immer HTTPS, und ein Modul auf diesem Handy erreicht nur den Port, mit dem es hinzugefügt wurde.</string>
+</resources>

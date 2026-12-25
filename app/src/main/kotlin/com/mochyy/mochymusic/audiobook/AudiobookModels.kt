@@ -18,6 +18,9 @@ fun parseAudiobookChapterIndex(mediaId: String?): Int? =
 
 fun isAudiobookMediaId(mediaId: String?): Boolean = mediaId?.startsWith(AudiobookMediaIdPrefix) == true
 
+internal fun audiobookModuleId(bookId: String): String? =
+    bookId.takeIf { it.startsWith("module_") && '~' in it }?.removePrefix("module_")?.substringBefore('~')
+
 @Serializable
 enum class AudiobookSource { INTERNET_ARCHIVE, LIBRIVOX, LOCAL_EPUB, LOCAL_AUDIO, MODULE }
 

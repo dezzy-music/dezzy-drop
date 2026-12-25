@@ -1,0 +1,20 @@
+<!doctype html>
+<!-- Dezzy: el 3D de las pantallas inmersivas. Aquí solo se dibuja; textos y botones son de la app. -->
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<style>
+@font-face{font-family:Letra;src:url(/letra.ttf)}
+html,body{margin:0;height:100%;overflow:hidden;background:transparent;-webkit-user-select:none;user-select:none;touch-action:none}
+.f,canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.f{transition:opacity .7s}
+#lupa{border-radius:50%;inset:auto;opacity:0}
+/* vidrio borroso detras del minirreproductor y las pestanas: lo pinta la propia pagina, y entra poco a poco para que no se vea ninguna linea */
+#vidrio{position:absolute;left:0;right:0;bottom:0;height:0;pointer-events:none;display:none}
+#vidrio i{position:absolute;inset:0;backdrop-filter:blur(7px);-webkit-mask-image:linear-gradient(transparent,#000 46%);mask-image:linear-gradient(transparent,#000 46%)}
+#vidrio i+i{backdrop-filter:blur(22px) saturate(1.25);-webkit-mask-image:linear-gradient(transparent 22%,#000 72%);mask-image:linear-gradient(transparent 22%,#000 72%)}
+</style>
+<script type="importmap">{"imports":{"three":"/dj3d/lib/three.module.min.js","three/addons/":"/dj3d/lib/addons/"}}</script></head>
+<body><div class="f" id="f0"></div><div class="f" id="f1"></div><canvas id="lejos"></canvas><div id="lupa" class="f"></div><canvas id="c"></canvas><canvas id="cerca"></canvas><div id="vidrio"><i></i><i></i></div>
+<script type="module">
+addEventListener('error',e=>{document.title='mal'});addEventListener('unhandledrejection',e=>{console.error(e.reason);if(document.title!='listo')document.title='mal'});
+try{const m=new URLSearchParams(location.search).get('m');await import(`./${['adn','radio','podcast','audiolibro','epocas','stats','locutor','dispositivos','reconocer'].includes(m)?m:'ruleta'}.js`);document.title='listo'}catch(e){console.error(e);document.title='mal'}
+</script></body></html>

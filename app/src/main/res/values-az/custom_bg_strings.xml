@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cbg_change">Dəyiş</string>
+    <string name="cbg_clip_coming_soon">Tezliklə</string>
+    <string name="cbg_source_gallery">Qalereya</string>
+    <string name="cbg_source_pinterest">Pinterest</string>
+    <string name="cbg_pick_media">Şəkil və ya video seç</string>
+    <string name="cbg_frame">Kadr</string>
+    <string name="cbg_vertical_only_hint">Yalnız şaquli (9:16). Videolar: 3–8 san kəsim, səssiz, 720p.</string>
+    <string name="cbg_horizontal_rejected">Yalnız şaquli şəkil və videolar (9:16) qəbul edilir</string>
+    <string name="cbg_pinterest_hint">Pinterest pin linkini yapışdırın (şəkil və ya şaquli video)</string>
+    <string name="cbg_pinterest_placeholder">https://pin.it/…</string>
+    <string name="cbg_pinterest_apply">Pini tətbiq et</string>
+    <string name="cbg_pinterest_error">Bu pindən şaquli şəkil və ya video yükləmək olmadı</string>
+    <string name="cbg_clip_coming_soon_desc">Tezliklə burada qısa şaquli Kliplərdən və ya mahnı Canvas-larından istifadə edə biləcəksiniz.</string>
+    <string name="cbg_scrim_title">Mətnin arxasını tündləşdir</string>
+    <string name="cbg_glass_title">Kart şüşəsi</string>
+    <string name="cbg_colors_title">Rənglər arxa fondan</string>
+    <string name="cbg_colors_desc">Düymələr və panellər şəklin tonunu alır</string>
+    <string name="cbg_breathing_title">Musiqi nəfəsi</string>
+    <string name="cbg_breathing_desc">Ritmlə yüngül işıq döyüntüsü (hərəkəti azaltma yanılı olanda sönür)</string>
+    <string name="cbg_frame_title">Şaquli kadr və kəsim</string>
+    <string name="cbg_frame_tap_hint">Fokus nöqtəsinə toxunun ki, heç vaxt örtülməsin</string>
+    <string name="cbg_trim_label">Video kəsimi (3–8 san · səssiz)</string>
+    <string name="cbg_apply">Arxa fonu tətbiq et</string>
+    <string name="cbg_vertical_badge">Yalnız şaquli · 9:16</string>
+    <string name="cbg_mode_image">Mənim şəklim</string>
+    <string name="cbg_from">Haradan götürək?</string>
+    <string name="cbg_source_canvas">Mahnı Canvas-ı</string>
+    <string name="cbg_photo">Foto</string>
+    <string name="cbg_video">Video</string>
+    <string name="cbg_mood">Əhval</string>
+    <string name="cbg_mood_crisp">Aydın</string>
+    <string name="cbg_mood_balanced">Balanslı</string>
+    <string name="cbg_mood_cinema">Kino</string>
+    <string name="cbg_mood_glass">Şüşə</string>
+    <string name="cbg_mood_soft">Yumşaq</string>
+    <string name="cbg_mood_vivid">Canlı</string>
+    <string name="cbg_mood_full">Tam</string>
+    <string name="cbg_fine_tune">Dəqiq tənzimləmə</string>
+    <string name="cbg_fine_tune_summary">Mətn arxası qaraltma %1$d%%, şüşə %2$d%%</string>
+</resources>

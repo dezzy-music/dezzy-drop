@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="livetv_back">رجوع</string>
+    <string name="livetv_pick_title">ماذا تريد أن تشاهد؟</string>
+    <string name="livetv_pick_body">اخترنا هذا حسب هاتفك. غيّره إن أردت.</string>
+    <string name="livetv_country">البلد</string>
+    <string name="livetv_language">لغة المحتوى</string>
+    <string name="livetv_other">أخرى</string>
+    <string name="livetv_continue">متابعة</string>
+    <string name="livetv_see_all">عرض الكل بلا تصفية</string>
+    <string name="livetv_search">بحث</string>
+    <string name="livetv_everything">كل القنوات</string>
+    <string name="livetv_change">تغيير</string>
+    <string name="livetv_from_country">مباشر من بلدك</string>
+    <string name="livetv_same_language">المزيد باللغة: %1$s</string>
+    <string name="livetv_failed">تعذر تحميل القائمة. تحقق من اتصالك.</string>
+    <string name="livetv_retry">إعادة المحاولة</string>
+    <string name="livetv_none">لا توجد قنوات بهذا الاختيار.</string>
+    <string name="livetv_channel_failed">هذه القناة لا تستجيب الآن أو لا يمكن مشاهدتها من بلدك.</string>
+    <string name="livetv_source_title">هل تحتاج إلى مصدر؟ أضفه هنا</string>
+    <string name="livetv_source_body">الصق رابطه أو ابحث عنه في ويكي المجتمع</string>
+    <string name="livetv_about">قائمة القنوات من مشروع iptv-org. لا يستضيف Dezzy القنوات ولا يضمن أن تعمل كلها.</string>
+    <string name="livetv_wiki_body">الصق رابطه في الأسفل. يحتفظ مجتمع CloudStream بقائمة في الويكي الخاص به. ليست لنا ولم يتحقق أحد من أمانها، فأنت من يقرر ما يضيفه.</string>
+    <string name="livetv_wiki_open">فتح الويكي</string>
+    <string name="livetv_group_movies">أفلام</string>
+    <string name="livetv_group_series">مسلسلات</string>
+    <string name="livetv_group_news">أخبار</string>
+    <string name="livetv_group_music">موسيقى</string>
+    <string name="livetv_group_kids">أطفال</string>
+    <string name="livetv_group_culture">ثقافة</string>
+    <string name="livetv_live_title">قنوات مباشرة</string>
+    <string name="livetv_live_body">قنوات مفتوحة حسب البلد واللغة</string>
+    <string name="livetv_cast">إرسال إلى التلفاز</string>
+    <string name="livetv_on_tv">هذه القناة تُعرض على تلفازك</string>
+    <string name="livetv_watch_here">المشاهدة على الهاتف</string>
+    <string name="livetv_channel_tv_failed">لا يمكن إرسال هذه القناة إلى التلفاز. ستبقى على هاتفك.</string>
+</resources>

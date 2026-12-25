@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="signal_badge_lossless">Без потерь</string>
+    <string name="signal_badge_mochy">Dezzy Hi-Fi</string>
+    <string name="signal_badge_bitperfect">Bit-perfect</string>
+    <string name="signal_badge_bluetooth">Bluetooth</string>
+    <string name="signal_value_pair">%1$s · %2$s</string>
+    <string name="signal_value_mochy_rs">%1$s → %2$s, sinc-фильтр Dezzy</string>
+    <string name="signal_path_direct_usb">Собственный USB-драйвер Dezzy</string>
+    <string name="signal_path_direct_libusb">USB-драйвер Dezzy через libusb</string>
+    <string name="signal_score">%1$d/100</string>
+    <string name="signal_value_lossless">Без потерь</string>
+    <string name="signal_value_rounded">Округлено до попадания в Dezzy</string>
+    <string name="signal_value_converted">Преобразовано Dezzy в частоту, поддерживаемую ЦАП</string>
+    <string name="signal_value_volume_mochy">Dezzy регулирует громкость на %1$d%%</string>
+    <plurals name="signal_value_clips">
+        <item quantity="one">%1$d перегруженный участок в записи</item>
+        <item quantity="few">%1$d перегруженных участка в записи</item>
+        <item quantity="many">%1$d перегруженных участков в записи</item>
+        <item quantity="other">%1$d перегруженного участка в записи</item>
+    </plurals>
+    <string name="signal_value_peak">%1$s дБFS</string>
+</resources>

@@ -3,6 +3,8 @@
 package com.mochyy.mochymusic.importer
 
 import com.mochyy.mochymusic.module.catalog.SongItem
+import com.mochyy.mochymusic.R
+import com.mochyy.mochymusic.i18n.appText
 
 data class ImportedTrack(
     val title: String,
@@ -23,7 +25,7 @@ data class ImportedTrack(
 )
 
 /** where imported music came from, kept on every imported song so the library can list imported from spotify and the youtube sync leaves these songs alone */
-enum class ImportSource(val key: String, val label: String) {
+enum class ImportSource(val key: String, private val fixedLabel: String) {
     SPOTIFY("spotify", "Spotify"),
     APPLE_MUSIC("apple_music", "Apple Music"),
     TIDAL("tidal", "Tidal"),
@@ -37,6 +39,9 @@ enum class ImportSource(val key: String, val label: String) {
 
     /** the sources the library gives a category of their own */
     val isListed: Boolean get() = this != OTHER
+
+    /** brand names stay as they are; the nameless source is worded in the app language */
+    val label: String get() = if (this == OTHER) appText(R.string.txt_a_other_sources) else fixedLabel
 
     companion object {
         fun fromKey(key: String?): ImportSource? = entries.firstOrNull { it.key == key }

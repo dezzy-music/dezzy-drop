@@ -75,8 +75,7 @@ import com.mochyy.mochymusic.constants.VideoQualityKey
 import com.mochyy.mochymusic.ui.menu.songedit.SongEditSheet
 import com.mochyy.mochymusic.ui.menu.songedit.VideoPickerSheet
 import com.mochyy.mochymusic.ui.player.PlayerCanvasPlayback
-import com.mochyy.mochymusic.ui.player.YouTubeVideoUrlCache
-import com.mochyy.mochymusic.ui.player.findOfficialMusicVideoId
+import com.mochyy.mochymusic.ui.player.findOfficialVideoFor
 import com.mochyy.mochymusic.ui.player.hasFoundVideo
 import com.mochyy.mochymusic.ui.screens.Screens
 import com.mochyy.mochymusic.ui.screens.video.VideoLaunchBridge
@@ -86,6 +85,7 @@ import com.mochyy.mochymusic.ui.player.video.YouTubeVideoSessions
 import com.mochyy.mochymusic.ui.player.video.qualityLabel
 import com.mochyy.mochymusic.playback.ExoDownloadService
 import com.mochyy.mochymusic.ui.component.AppSwitch
+import com.mochyy.mochymusic.ui.component.devicesIconRes
 import com.mochyy.mochymusic.ui.component.SheetActionCard
 import com.mochyy.mochymusic.ui.component.SheetActionCardRow
 import com.mochyy.mochymusic.ui.component.SheetDownloadCard
@@ -281,9 +281,10 @@ fun PlayerActionMenu(
                         Spacer(modifier = Modifier.height(8.dp))
                     }
                     MenuRow(
-                        icon = R.drawable.cast,
+                        icon = devicesIconRes(),
                         title = stringResource(R.string.menu_change_output),
                         onClick = { showAudioDevices = true },
+                        trailing = { DevicesButtonTrailing() },
                     )
 
                     Spacer(modifier = Modifier.height(SectionGap))
@@ -532,10 +533,13 @@ fun PlayerActionMenu(
                                 try {
                                     val artistText = metadata.artists.joinToString(", ") { it.name }
                                     val resolvedId =
-                                        YouTubeVideoSessions.showing?.videoId
-                                            ?: if (metadata.isVideoSong) metadata.id else null
-                                            ?: YouTubeVideoUrlCache.get(metadata.id)?.videoId
-                                            ?: findOfficialMusicVideoId(metadata.title, artistText)
+                                        findOfficialVideoFor(
+                                            metadata.id,
+                                            metadata.title,
+                                            artistText,
+                                            metadata.isVideoSong,
+                                            YouTubeVideoSessions.showing?.videoId,
+                                        )
                                     if (resolvedId != null) {
                                         playerConnection.player.pause()
                                         VideoLaunchBridge.requestPlay(resolvedId, 0L)
@@ -606,9 +610,10 @@ fun PlayerActionMenu(
                 DeviceVolumeRow()
                 Spacer(modifier = Modifier.height(8.dp))
                 MenuRow(
-                    icon = R.drawable.cast,
+                    icon = devicesIconRes(),
                     title = stringResource(R.string.menu_change_output),
                     onClick = { showAudioDevices = true },
+                    trailing = { DevicesButtonTrailing() },
                 )
                 // a linked tv with mochy open: play there, line it up there, or work it as a remote
                 DeviceMenuRows(onDismiss = onDismiss)
@@ -657,10 +662,12 @@ fun PlayerActionMenu(
 
                 Spacer(modifier = Modifier.height(SectionGap))
 
+                val likeTarget = com.mochyy.mochymusic.ui.player.rememberLikeTarget()
                 MenuRow(
                     icon = if (trackInfo.liked) R.drawable.ic_untitled_heart else R.drawable.ic_untitled_heart_unfill,
                     title = if (trackInfo.liked) stringResource(R.string.menu_remove_from_liked) else stringResource(R.string.menu_add_to_liked),
-                    onClick = { playerConnection.toggleLike() },
+                    modifier = likeTarget.modifier,
+                    onClick = { likeTarget.like(trackInfo.liked, playerConnection::toggleLike) },
                 )
                 Spacer(modifier = Modifier.height(8.dp))
                 val inLibrary = librarySong?.song?.inLibrary != null
@@ -732,7 +739,7 @@ fun PlayerActionMenu(
             topSongArtworkUrl = metadata.thumbnailUrl,
         )
     }
-    reboundSong?.let { ReboundDialog(playerConnection, it) { reboundSong = null } }
+    if (reboundSong != null) ReboundDialog(playerConnection) { reboundSong = null }
     if (showSleepTimer) {
         SleepTimerSheet(onDismiss = { showSleepTimer = false })
     }
@@ -740,6 +747,13 @@ fun PlayerActionMenu(
         DeviceOutputSheet(
             onDismiss = { showAudioDevices = false },
             onOpenConnect = onOpenRoute?.let { open -> { open("connect") } },
+            onOpenTvStyle =
+                onOpenRoute?.let { open ->
+                    {
+                        com.mochyy.mochymusic.ui.component.SettingsHighlight.pending = com.mochyy.mochymusic.ui.screens.gesture.TvStylesHighlightKey
+                        open("customisation_settings")
+                    }
+                },
         )
     }
     if (showPlaybackSpeed) {

@@ -152,6 +152,7 @@ internal fun TvShell(
             LocalPlayerBottomSheetState provides sheet,
             LocalPlayerConnection provides player,
             LocalGlassState provides glassState,
+            com.mochyy.mochymusic.ui.component.LocalSceneGlass provides androidx.compose.runtime.remember(glassState) { listOf(glassState) },
             LocalPlayerAwareWindowInsets provides WindowInsets(0, 0, 0, 0),
             LocalDownloadUtil provides downloadUtil,
             LocalSyncUtils provides syncUtils,

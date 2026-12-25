@@ -326,12 +326,14 @@ fun FlagshipLockScreen(
                     modifier = Modifier.weight(1f),
                 )
                 Spacer(Modifier.width(12.dp))
+                val likeTarget = com.mochyy.mochymusic.ui.player.rememberLikeTarget()
                 FlagshipLockLikeButton(
                     liked = track.liked,
                     enabled = live,
+                    modifier = likeTarget.modifier,
                     onClick = {
                         bumpControls()
-                        connection?.toggleLike()
+                        likeTarget.like(track.liked) { connection?.toggleLike() }
                     },
                 )
             }
@@ -380,6 +382,7 @@ private fun FlagshipLockLikeButton(
     liked: Boolean,
     enabled: Boolean,
     onClick: () -> Unit,
+    modifier: Modifier = Modifier,
 ) {
     val interaction = remember { MutableInteractionSource() }
     val pressed by interaction.collectIsPressedAsState()
@@ -400,7 +403,7 @@ private fun FlagshipLockLikeButton(
     )
     Box(
         contentAlignment = Alignment.Center,
-        modifier = Modifier
+        modifier = modifier
             .size(30.dp)
             .graphicsLayer {
                 scaleX = scale

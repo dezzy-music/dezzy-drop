@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bedside_close">प्लेयर बंद करें</string>
+    <string name="bedside_unlock_to_close">प्लेयर बंद करने के लिए अनलॉक करें</string>
+    <string name="bedside_lock_ask_title">लॉक स्क्रीन पर घड़ी रखें?</string>
+    <string name="bedside_lock_ask_body">आपका फ़ोन ऐप्स को तब तक लॉक स्क्रीन पर नहीं दिखाता जब तक आप अनुमति न दें। अगली स्क्रीन पर \"लॉक स्क्रीन पर दिखाएँ\" चालू करें।</string>
+    <string name="bedside_sheet_title">बेडसाइड</string>
+    <string name="bedside_rest_caption">जब आप इसे अकेला छोड़ दें</string>
+    <string name="bedside_tint_off">सफ़ेद रहे</string>
+    <string name="bedside_tint_off_caption">रंग नहीं बदलते</string>
+    <string name="bedside_tint_orange">गर्म नारंगी</string>
+    <string name="bedside_tint_orange_caption">सब कुछ हल्के नारंगी रंग में बदल जाता है, नींद वाली आँखों के लिए आसान</string>
+    <string name="bedside_tint_cover">कवर का रंग</string>
+    <string name="bedside_tint_cover_caption">सब कुछ गाने के कवर का रंग ले लेता है</string>
+    <string name="bedside_saver">स्क्रीन सेवर</string>
+    <string name="bedside_saver_caption">कभी-कभी थोड़ा धीमा और इधर-उधर होता है, ताकि स्क्रीन पर निशान न पड़ें</string>
+    <string name="bedside_keep_awake">स्क्रीन चालू रखें</string>
+    <string name="bedside_keep_awake_caption">यह खुला रहने पर फ़ोन स्लीप मोड में नहीं जाएगा</string>
+    <string name="bedside_lock_screen">लॉक स्क्रीन पर दिखाएँ</string>
+    <string name="bedside_lock_screen_caption">यह खुला रहते हुए फ़ोन लॉक करें, तो स्क्रीन जागने पर यह वहीं मिलेगा</string>
+    <string name="bedside_lock_blocked">आपका फ़ोन इसे रोक रहा है</string>
+    <string name="bedside_lock_blocked_caption">Dezzy के लिए \"लॉक स्क्रीन पर दिखाएँ\" चालू करने के लिए टैप करें</string>
+    <string name="bedside_lock_blocked_tag">ठीक करें</string>
+</resources>

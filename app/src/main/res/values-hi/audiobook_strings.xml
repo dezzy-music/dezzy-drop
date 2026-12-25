@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ab_retry">पुन: प्रयास करें</string>
+    <string name="ab_footer_sleep_chapter">अध्याय के अंत पर स्लीप</string>
+    <string name="ab_tab_audiobooks">ऑडियोबुक</string>
+    <string name="ab_search_podcasts">पॉडकास्ट खोजें</string>
+    <string name="ab_search_audiobooks">ऑडियोबुक खोजें</string>
+    <string name="ab_podcasts_coming_soon">जल्द आ रहा है</string>
+    <string name="ab_continue_reading">पढ़ना जारी रखें</string>
+    <string name="ab_chapter_of">अध्याय %1$d / %2$d · %3$s बाकी</string>
+    <string name="ab_your_shelf">आपकी शेल्फ़</string>
+    <string name="ab_free_librivox">LibriVox पर मुफ़्त</string>
+    <string name="ab_in_english">अंग्रेज़ी में</string>
+    <string name="ab_add_from_files">अपनी फ़ाइलों से जोड़ें</string>
+    <string name="ab_import_file">EPUB / ऑडियो इम्पोर्ट करें</string>
+    <string name="ab_shelf_empty">ऑडियो वाला EPUB 3 या .m4b/.mp3 फ़ाइल इम्पोर्ट करें</string>
+    <string name="ab_offline_empty">LibriVox लोड नहीं हो सका। अपना कनेक्शन जाँचें।</string>
+    <string name="ab_narrated_by">%1$s · कथावाचक %2$s</string>
+    <string name="ab_stat_chapters">अध्याय</string>
+    <string name="ab_stat_hours">कुल</string>
+    <string name="ab_stat_pages">पृष्ठ</string>
+    <string name="ab_listen_and_read">सुनें और पढ़ें</string>
+    <string name="ab_chapter_short">अध्याय %1$d</string>
+    <string name="ab_footer_page_cap_speed">पृ. %1$d · अध्याय %2$d · %3$s</string>
+    <string name="ab_footer_sleep_in">%1$d मिनट में स्लीप</string>
+    <string name="ab_index">सूची</string>
+    <string name="ab_sleep_end_chapter">अध्याय का अंत</string>
+    <string name="ab_approx_sync_notice">अनुमानित सिंक</string>
+    <string name="ab_voice_is_here">आवाज़ यहाँ है</string>
+    <string name="ab_voice_is_here_hint">वह वाक्य टैप करें जो अभी आप सुन रहे हैं</string>
+    <string name="ab_reading_light">पढ़ने की रोशनी</string>
+    <string name="ab_hours_fmt">%1$d घंटे</string>
+    <string name="ab_mini_remaining">अध्याय %1$d · %2$s बाकी</string>
+    <string name="ab_import_success">आपकी शेल्फ़ में जोड़ा गया</string>
+    <string name="ab_import_error">फ़ाइल नहीं खुल सकी</string>
+</resources>

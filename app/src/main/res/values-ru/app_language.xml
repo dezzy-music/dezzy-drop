@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_sync_lyrics_video_desc">Подстраивать текст песни под субтитры самого видео</string>
+    <string name="settings_sync_lyrics_video_detail">Обычно текст синхронизирован с альбомной версией. Для клипов он подгоняется под субтитры после загрузки</string>
+    <string name="settings_lyrics_order_override">Переопределить порядок источников текста</string>
+    <string name="settings_lyrics_order_override_desc">Приоритет у текстов с максимумом функций, вроде дуэтов и пословного тайминга</string>
+    <string name="settings_lyrics_order_override_on">Используется твой порядок, сначала %1$s</string>
+    <string name="settings_lyrics_order_override_detail">Dezzy ищет текст на языке песни и выбирает вариант с максимумом возможностей: сначала дуэты, затем пословная синхронизация, потом бэк-вокал. Включи эту настройку, чтобы задать свой порядок источников. Текст на другом языке или без тайминга всё равно пропускается. Уже загруженные тексты сохраняются до повторного запроса.</string>
+    <string name="lyrics_sort_title">Порядок источников</string>
+    <string name="settings_youtube_plays_desc">Прослушанные треки засчитываются в YouTube</string>
+    <string name="settings_youtube_plays_detail">Когда трек проигран достаточно долго для истории, Dezzy сообщает об этом YouTube так же, как приложение YouTube Music. Если выполнен вход, он появится и в истории YouTube. Пропущенные треки, локальные файлы и офлайн-прослушивания не отправляются</string>
+    <string name="settings_audio_lab_category">Аудиолаборатория</string>
+</resources>

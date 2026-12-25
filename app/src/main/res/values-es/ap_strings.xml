@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Encargo 76: Apariencia de Dezzy Firma, Letras V2 y fuentes -->
+    <string name="ap_face_title">Cara de la app</string>
+    <string name="ap_reset_cd">Restablecer</string>
+    <string name="ap_section_color">Color y paleta</string>
+    <string name="ap_dynamic_color">Color según la portada</string>
+    <string name="ap_dynamic_color_desc">Tiñe Dezzy con la carátula que suena</string>
+    <string name="ap_random_theme">Tema al azar al abrir</string>
+    <string name="ap_random_theme_desc">Elige una paleta distinta cada vez que abre Dezzy</string>
+    <string name="ap_open_palettes">Paleta y creador de temas</string>
+    <string name="ap_open_palettes_desc">Elige una paleta o crea la tuya</string>
+
+    <string name="ap_section_dark">Claro y oscuro</string>
+    <string name="ap_dark_mode">Apariencia</string>
+    <string name="ap_dark_auto">Sistema</string>
+    <string name="ap_dark_light">Claro</string>
+    <string name="ap_dark_dark">Oscuro</string>
+    <string name="ap_pure_black">Negro puro</string>
+    <string name="ap_pure_black_desc">Fondo negro OLED real en modo oscuro</string>
+
+    <string name="ap_section_blur">Desenfoque</string>
+    <string name="ap_disable_blur">Apagar desenfoque</string>
+    <string name="ap_disable_blur_desc">Usa barras sólidas en lugar de vidrio esmerilado</string>
+
+    <string name="ap_section_wallpaper">Fondo con imagen o video</string>
+    <string name="ap_wallpaper_enable">Fondo con imagen</string>
+    <string name="ap_wallpaper_video_enable">Fondo con video</string>
+    <string name="ap_wallpaper_portrait">Vertical</string>
+    <string name="ap_wallpaper_landscape">Horizontal</string>
+    <string name="ap_wallpaper_pick">Elegir</string>
+    <string name="ap_wallpaper_clear">Quitar</string>
+    <string name="ap_wallpaper_opacity">Opacidad</string>
+    <string name="ap_wallpaper_video_note">Sin sonido; se pausa fuera de pantalla y con ahorro de batería.</string>
+
+    <string name="ap_section_inactivity">Inactividad</string>
+    <string name="ap_inactivity_fade">Atenuar Inicio al estar quieto</string>
+    <string name="ap_inactivity_fade_desc">Se desvanece tras una pausa y vuelve al tocar</string>
+
+    <string name="ap_section_nav">Barra de abajo</string>
+    <string name="ap_unified_dock">Dock inteligente</string>
+    <string name="ap_unified_dock_desc">Une el mini reproductor y la barra en una sola pastilla</string>
+    <string name="ap_slim_nav">Barra delgada</string>
+    <string name="ap_slim_nav_desc">Reduce la altura de la barra inferior</string>
+
+    <string name="ap_section_mini">Mini reproductor</string>
+    <string name="ap_mini_pill">Pastilla</string>
+    <string name="ap_mini_card">Tarjeta</string>
+    <string name="ap_mini_glass">Vidrio</string>
+    <string name="ap_mini_compact">Compacto</string>
+    <string name="ap_mini_glow">Brillo animado</string>
+    <string name="ap_mini_dynamic_color">Color según la portada</string>
+    <string name="ap_mini_bg_default">Fondo normal</string>
+    <string name="ap_mini_bg_gradient">Degradado</string>
+    <string name="ap_mini_bg_blur">Desenfoque</string>
+
+    <string name="ap_section_player_bg">Fondo del reproductor</string>
+    <string name="ap_pbg_default">Tema</string>
+    <string name="ap_pbg_gradient">Degradado</string>
+    <string name="ap_pbg_custom">Personalizado</string>
+    <string name="ap_pbg_blur">Desenfoque</string>
+    <string name="ap_pbg_coloring">Color</string>
+    <string name="ap_pbg_blur_gradient">Degradado difuso</string>
+    <string name="ap_pbg_glow">Brillo</string>
+    <string name="ap_pbg_glow_animated">Brillo animado</string>
+
+    <string name="ap_section_slider">Barra de progreso</string>
+    <string name="ap_sl_standard">Normal</string>
+    <string name="ap_sl_wavy">Onda</string>
+    <string name="ap_sl_thick">Gruesa</string>
+    <string name="ap_sl_circular">Circular</string>
+    <string name="ap_sl_simple">Simple</string>
+    <string name="ap_sl_neon">Neón</string>
+    <string name="ap_sl_capsule">Cápsula</string>
+    <string name="ap_sl_double">Doble línea</string>
+    <string name="ap_sl_dotted">Punteada</string>
+    <string name="ap_sl_waveform">Onda de audio</string>
+    <string name="ap_sl_star">Estrella fugaz</string>
+    <string name="ap_sl_aurora">Aurora</string>
+
+    <string name="ap_section_buttons">Botones del reproductor</string>
+    <string name="ap_btn_default">Normal</string>
+    <string name="ap_btn_primary">Acento</string>
+    <string name="ap_btn_tertiary">Secundario</string>
+
+    <string name="ap_section_artwork">Carátula</string>
+    <string name="ap_hide_artwork">Ocultar carátula</string>
+    <string name="ap_rotate_artwork">Girar carátula</string>
+    <string name="ap_crop_square">Recortar a cuadrado</string>
+    <string name="ap_swipe_artwork">Deslizar para cambiar canción</string>
+    <string name="ap_swipe_sensitivity">Sensibilidad al deslizar</string>
+    <string name="ap_cover_radius">Bordes de portada</string>
+    <string name="ap_cover_radius_value">%1$d dp</string>
+    <string name="ap_opacity_value">%1$d%%</string>
+
+    <string name="ap_section_canvas">Portada en movimiento</string>
+    <string name="ap_canvas_song">Canvas de canción</string>
+    <string name="ap_canvas_artist">Canvas de artista</string>
+    <string name="ap_canvas_apple_fb">Apple + respaldo</string>
+    <string name="ap_canvas_apple">Solo Apple</string>
+    <string name="ap_canvas_spotify_fb">Spotify + respaldo</string>
+    <string name="ap_canvas_spotify">Solo Spotify</string>
+    <string name="ap_canvas_none">Apagado</string>
+
+    <string name="ap_section_player_extras">Reproductor</string>
+    <string name="ap_keep_awake">Mantener pantalla encendida</string>
+    <string name="ap_show_comments">Botón de comentarios</string>
+    <string name="ap_show_codec">Mostrar códec de audio</string>
+    <string name="ap_hide_status_bar">Ocultar barra de estado</string>
+    <string name="ap_style_hint">Funciona en %1$s</string>
+
+    <string name="ap_section_visualizer">Visualizador</string>
+    <string name="ap_vis_swipe">Deslizar para cambiar estilo</string>
+    <string name="ap_vis_bars">Barras</string>
+    <string name="ap_vis_wave">Onda</string>
+    <string name="ap_vis_mirror">Espejo</string>
+    <string name="ap_vis_dots">Puntos</string>
+
+    <string name="ap_section_lyrics_v2">Letras V2</string>
+    <string name="ap_lyrics_v2_enable">Activar estilos Letras V2</string>
+    <string name="ap_lv2_liquid">Flujo líquido</string>
+    <string name="ap_lv2_spotlight">Foco</string>
+    <string name="ap_lv2_depth">Profundidad 3D</string>
+    <string name="ap_lv2_chromatic">Cromático</string>
+    <string name="ap_lv2_glass">Tarjetas de vidrio</string>
+    <string name="ap_lv2_geometric">Geométrico</string>
+    <string name="ap_lv2_typewriter">Máquina de escribir</string>
+    <string name="ap_lv2_heatmap">Mapa de calor</string>
+    <string name="ap_lv2_minimal">Desvanecido mínimo</string>
+    <string name="ap_lv2_bounce">Rebote</string>
+    <string name="ap_lyrics_pos">Posición del texto</string>
+    <string name="ap_lyrics_pos_left">Izquierda</string>
+    <string name="ap_lyrics_pos_center">Centro</string>
+    <string name="ap_lyrics_pos_right">Derecha</string>
+    <string name="ap_lyrics_size">Tamaño de letra</string>
+    <string name="ap_lyrics_size_value">%1$d sp</string>
+    <string name="ap_lyrics_spacing">Espacio entre líneas</string>
+    <string name="ap_lyrics_blur">Desenfoque normal</string>
+    <string name="ap_lyrics_apple_blur">Desenfoque estilo Apple</string>
+    <string name="ap_lyrics_click">Tocar para saltar</string>
+    <string name="ap_lyrics_scroll">Desplazamiento automático</string>
+
+    <string name="ap_section_home_lib">Inicio y Biblioteca</string>
+    <string name="ap_open_tab">Pestaña inicial</string>
+    <string name="ap_tab_home">Inicio</string>
+    <string name="ap_tab_search">Buscar</string>
+    <string name="ap_tab_library">Biblioteca</string>
+    <string name="ap_home_chips">Categorías en Inicio</string>
+    <string name="ap_lib_tags">Etiquetas en Biblioteca</string>
+    <string name="ap_grid_size">Tamaño de cuadrícula</string>
+    <string name="ap_grid_big">Grande</string>
+    <string name="ap_grid_small">Compacta</string>
+
+    <string name="ap_section_auto_pl">Listas automáticas</string>
+    <string name="ap_pl_liked">Me gusta</string>
+    <string name="ap_pl_downloaded">Descargadas</string>
+    <string name="ap_pl_top">Más escuchadas</string>
+    <string name="ap_pl_cached">En caché</string>
+
+    <string name="ap_section_artist">Perfil de artista</string>
+    <string name="ap_artist_video">Video en encabezado</string>
+    <string name="ap_artist_bg_video">Fondo en movimiento</string>
+
+    <string name="ap_fonts_title">Fuentes</string>
+    <string name="ap_fonts_subtitle">Cada ficha en su propia fuente</string>
+    <string name="ap_fonts_role_global">General</string>
+    <string name="ap_fonts_role_heading">Títulos</string>
+    <string name="ap_fonts_role_subheading">Subtítulos</string>
+</resources>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="integration_navidrome_name">Navidrome</string>
+    <string name="yt_integration_premium_badge">Premium</string>
+    <string name="yt_integration_pull_history_desc">Копировать историю прослушиваний YouTube Music в Dezzy</string>
+    <string name="yt_integration_clear_dialog_body">Удаляет синхронизированные лайки, элементы медиатеки и плейлисты YouTube из Dezzy. В твоём аккаунте YouTube Music ничего не удаляется.</string>
+    <string name="svc_integration_signed_out_hint">Войди один раз, чтобы просматривать плейлисты, сохранённые альбомы, историю прослушиваний, копировать ссылки и импортировать прямо в Dezzy.</string>
+    <string name="svc_integration_import_playlist">Импортировать в Dezzy</string>
+    <string name="svc_integration_sign_out_body">Удаляет сохранённую сессию %1$s из Dezzy. Уже импортированные плейлисты останутся в медиатеке.</string>
+    <string name="svc_pack_missing_body">%1$s работает как отдельный устанавливаемый пакет модулей .mochypck, чтобы Dezzy оставался лёгким и модульным.</string>
+    <string name="svc_integration_local_play_tag">Прослушано в Dezzy</string>
+    <plurals name="integration_music_accounts_more">
+        <item quantity="one">%1$s, %2$s и ещё %3$d — в Менеджере приложений</item>
+        <item quantity="few">%1$s, %2$s и ещё %3$d — в Менеджере приложений</item>
+        <item quantity="many">%1$s, %2$s и ещё %3$d — в Менеджере приложений</item>
+        <item quantity="other">%1$s, %2$s и ещё %3$d — в Менеджере приложений</item>
+    </plurals>
+</resources>

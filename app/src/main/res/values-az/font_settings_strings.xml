@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="customise_font_default">Defolt</string>
+    <string name="customise_font_replace">Dəyiş</string>
+    <string name="customise_font_role_global">Qlobal</string>
+    <string name="customise_font_meta_pair">%1$s · %2$s</string>
+    <string name="customise_font_preview_subheading">Son oxunanlar</string>
+    <string name="customise_font_open_customizer">Şrift fərdiləşdiricisini aç</string>
+    <string name="customise_font_sample">İndi oxunur · ABC 123</string>
+    <string name="customise_font_import">Şrift idxal et</string>
+    <string name="customise_font_file_help">32 MB-a qədər .ttf və ya .otf faylı seçin.</string>
+    <string name="customise_font_missing">İdxal edilmiş şrift bu cihazda yoxdur. Yenidən istifadə etmək üçün şrift idxal edin.</string>
+    <string name="customise_font_invalid">Bu fayl dəstəklənən şrift deyil. .ttf və ya .otf faylı seçin.</string>
+    <string name="customise_font_too_large">Şrift 32 MB həddini aşır.</string>
+    <string name="customise_font_storage_error">Fayl seçicini açmaq və ya şrift ayarını saxlamaq olmadı.</string>
+    <string name="customise_font_role_heading">Başlıq</string>
+    <string name="customise_font_role_subheading">Alt başlıq</string>
+    <string name="customise_font_follow_global">Ümumi ilə eyni</string>
+    <string name="customise_font_following_value">%1$s · Ümumi</string>
+    <string name="customise_font_picker_title">%1$s şrifti</string>
+    <string name="customise_font_reset_role">%1$s şriftini sıfırla</string>
+    <string name="customise_font_style_bold">Qalın</string>
+    <string name="customise_font_style_italic">Kursiv</string>
+    <string name="customise_font_kind_variable">Dəyişən</string>
+    <string name="customise_font_single_style">Yalnız adi</string>
+    <string name="customise_font_summary_custom">%1$s · fərdi rollar</string>
+    <string name="customise_font_preview_heading">Salam</string>
+    <string name="customise_font_preview_track_1">Gecəyarısı əks-sədaları</string>
+    <string name="customise_font_preview_artist_1">Dezzy miksi</string>
+    <string name="customise_font_preview_track_2">Məxmər üfüq</string>
+    <string name="customise_font_preview_artist_2">Gecə sürüşü</string>
+    <string name="customise_font_preview_track_3">Yumşaq xışıltı</string>
+    <string name="customise_font_preview_artist_3">Lo-Fi seansları</string>
+</resources>

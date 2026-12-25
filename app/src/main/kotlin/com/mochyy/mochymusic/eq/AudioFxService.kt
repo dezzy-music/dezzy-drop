@@ -23,6 +23,10 @@ class AudioFxService @Inject constructor() {
     @Volatile
     var atmosphere: AtmosphereSettings? = null
 
+    /** while Rebound is open: how much of [atmosphere] sounds at each moment of the song */
+    @Volatile
+    var rebound: ReboundTimeline? = null
+
     @Volatile
     var loudness: LoudnessParams = LoudnessParams()
 

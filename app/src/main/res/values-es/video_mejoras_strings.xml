@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Texts for the parts adapted from Flow by A-EDev (https://github.com/Flow-Tube/Flow), GPL-3.0 -->
+<resources>
+    <string name="vid_description_started_streaming">Empezó la transmisión</string>
+    <string name="vid_live_watching_now">Viendo ahora</string>
+    <string name="vid_live_watching_short_template">%1$s viendo</string>
+    <string name="vid_settings_quality_sizes">Mostrar tamaños en el menú de calidad</string>
+    <string name="vid_settings_quality_sizes_summary">Cuántos datos gasta más o menos cada calidad</string>
+    <string name="vid_error_servers_unreachable">No se pudo llegar a los servidores de video de YouTube</string>
+    <string name="vid_error_servers_unreachable_hint">Tu conexión funciona, pero estos servidores no respondieron. Toca Reintentar o cambia de red.</string>
+    <string name="vid_settings_resume_rewind_title">Retroceder al reanudar</string>
+    <string name="vid_settings_resume_rewind_summary">Vuelve un poco atrás cuando un video pausado se reproduce otra vez</string>
+    <string name="vid_settings_resume_rewind_min_pause_title">Pausa mínima</string>
+    <string name="vid_settings_resume_rewind_min_pause_summary">Retrocede solo después de una pausa así de larga</string>
+    <string name="vid_settings_resume_rewind_any_pause">Cualquier pausa</string>
+    <string name="vid_duration_minutes_seconds">%1$d min %2$d s</string>
+</resources>

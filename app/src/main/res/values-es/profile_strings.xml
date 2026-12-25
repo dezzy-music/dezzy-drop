@@ -82,4 +82,23 @@
     <string name="profile_followers_tab">Seguidores</string>
     <string name="profile_following_tab">Seguidos</string>
     <string name="profile_posts_empty">Aún no has publicado nada</string>
+    <string name="profile_card_usr">USR  #%1$s</string>
+    <string name="home_recommended_eyebrow">PARA TI</string>
+    <string name="home_recommended_for_you">Recomendado para ti</string>
+    <string name="home_recommended_for_user">Recomendado para %1$s</string>
+    <string name="search_top_matches">Mejores coincidencias</string>
+    <string name="search_recommended_songs">Canciones recomendadas</string>
+    <string name="search_recommended_for_you">Recomendado para ti</string>
+    <string name="playback_queue_moods">Estados de ánimo de la cola</string>
+    <string name="playback_queue_moods_desc">Muestra chips de ánimo y descubrimiento en A continuación</string>
+    <string name="profile_section_what_to_do">¿Qué quieres hacer?</string>
+    <string name="profile_section_mochy_stuff">cosas de dezzy</string>
+    <string name="profile_listening_stats">Estadísticas de escucha</string>
+    <string name="profile_module_store">Tienda de módulos</string>
+    <string name="profile_version_label">versión</string>
+    <string name="profile_join_bar_eyebrow">¡A divertirse!</string>
+    <string name="profile_join_bar_title">¡Únete al bar de mochy!</string>
+    <string name="profile_app_info_contributors">Info de la app y colaboradores geniales</string>
+    <string name="profile_support_project">Apoya el\nproyecto</string>
+    <string name="profile_developer_playground">Zona de\ndesarrollo</string>
 </resources>

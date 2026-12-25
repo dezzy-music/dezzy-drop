@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="audiolibro_viaje_shelf">あなたの本棚</string>
+    <string name="audiolibro_viaje_pick">スワイプして本を選び、タップして開く</string>
+    <string name="audiolibro_viaje_resume">第 %1$d 章から続ける</string>
+    <plurals name="audiolibro_viaje_chapters">
+        <item quantity="other">全 %1$d 章</item>
+    </plurals>
+</resources>

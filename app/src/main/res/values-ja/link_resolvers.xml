@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="streaming_share_tile">ストリーミングアプリ</string>
+    <string name="streaming_share_tile_hint">Spotify、Apple Musicなど</string>
+    <string name="streaming_share_title">ストリーミングアプリで共有</string>
+    <string name="streaming_share_subtitle">他の音楽サービスでこのトラックを検索します</string>
+    <string name="streaming_share_local_file">ローカルファイルにはストリーミングリンクがありません。オンライン音源の曲を選んでください。</string>
+    <string name="streaming_share_finding">このトラックを検索中…</string>
+    <string name="streaming_share_another">別のサービスを選択</string>
+    <string name="streaming_share_copied">%1$s のリンクをコピーしました</string>
+    <string name="streaming_share_found_by">%1$s で見つかりました</string>
+    <string name="streaming_share_approximate">近似結果: 正確な曲ではなく %1$s の検索を開きます</string>
+    <string name="streaming_share_no_resolver">リンク解析ツールが有効になっていません。設定の「ストリーミングアプリで共有」から有効にしてください。</string>
+    <string name="streaming_share_offline">リンク解析ツールに接続できません。接続を確認して再試行してください。</string>
+    <string name="streaming_share_not_found">%1$s でこのトラックが見つかりませんでした。</string>
+    <string name="settings_share_streaming_title">ストリーミングアプリで共有</string>
+    <string name="settings_share_streaming_desc">共有シートに行を追加します。下で選んだ解析ツールにトラックのリンクを送ります。</string>
+    <string name="settings_link_resolvers_title">リンク解析ツール</string>
+    <string name="settings_link_resolvers_desc">%2$d 件中 %1$d 件がオン（上から順に試行）</string>
+    <string name="link_resolvers_sheet_title">リンク解析ツール</string>
+    <string name="link_resolvers_sheet_hint">見つかるまで上から順に試します。長押ししてドラッグすると並べ替えできます。</string>
+    <string name="link_resolvers_add">解析ツールを追加</string>
+    <string name="link_resolvers_restore">デフォルトに戻す</string>
+    <string name="link_resolvers_testing">テスト中…</string>
+    <string name="link_resolvers_works">動作します</string>
+    <string name="link_resolvers_failed">失敗しました。再テストしてください</string>
+    <string name="link_resolvers_kurl_public">公開Kurlインスタンス</string>
+    <string name="link_resolvers_self_host">自分のKurlをホスト (GitHub)</string>
+    <string name="link_resolvers_custom_title">Kurl互換リゾルバー</string>
+    <string name="link_resolvers_custom_endpoint">アドレス（例: https://kurl.example.workers.dev）</string>
+</resources>

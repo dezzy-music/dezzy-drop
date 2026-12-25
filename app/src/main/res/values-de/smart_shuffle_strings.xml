@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="smart_shuffle_sheet_title">Zufallswiedergabe</string>
+    <string name="smart_shuffle_off">Aus</string>
+    <string name="smart_shuffle_off_text">Songs in der Reihenfolge der Liste.</string>
+    <string name="smart_shuffle_normal">Zufällig</string>
+    <string name="smart_shuffle_normal_text">Mischt nur deine Songs.</string>
+    <string name="smart_shuffle_smart">Smart</string>
+    <string name="smart_shuffle_smart_text">Mischt deine Songs mit neuen, die zur Liste passen.</string>
+    <string name="smart_shuffle_offline">Braucht Internet. Kommt von selbst zurück, sobald du verbunden bist.</string>
+    <string name="smart_shuffle_amount">Neue Songs</string>
+    <string name="smart_shuffle_amount_text">1 auf je %1$d von deinen</string>
+    <string name="smart_shuffle_few">Wenige</string>
+    <string name="smart_shuffle_some">Normal</string>
+    <string name="smart_shuffle_more">Mehr</string>
+    <string name="smart_shuffle_on_toast">Smarte Zufallswiedergabe an</string>
+    <string name="smart_shuffle_for_list">Für diese Liste</string>
+    <string name="smart_shuffle_mixing">Wird mit deiner Liste gemischt</string>
+    <string name="smart_shuffle_add">Zur Liste hinzufügen</string>
+    <string name="smart_shuffle_remove">Für diese Liste nicht vorschlagen</string>
+    <string name="smart_shuffle_added">Zu %1$s hinzugefügt</string>
+    <string name="smart_shuffle_removed">Wird für diese Liste nicht mehr vorgeschlagen</string>
+</resources>

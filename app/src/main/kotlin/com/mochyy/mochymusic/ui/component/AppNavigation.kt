@@ -97,6 +97,7 @@ private val RouteOwners: List<Pair<String, String>> = listOf(
     "playback_diagnostics" to "settings",
     "mochy_settings" to "settings",
     "general_settings" to "settings",
+    "app_updates" to "settings",
     "playback_settings" to "settings",
     "now_playing_settings" to "settings",
     "experimental_settings" to "settings",

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ext_all">Todas</string>
+    <string name="ext_chip">Extensiones</string>
+    <string name="ext_title">Extensiones de películas y series</string>
+    <string name="ext_included">Incluidas</string>
+    <string name="ext_added">Agregadas por ti</string>
+    <string name="ext_on">Encendida</string>
+    <string name="ext_off">Apagada</string>
+    <string name="ext_responds">Responde</string>
+    <string name="ext_no_response">No responde</string>
+    <string name="ext_banner_down">%1$s no responde</string>
+    <string name="ext_checking">Revisando…</string>
+    <string name="ext_add_link">Agregar otra con enlace</string>
+    <string name="ext_link_hint">Pega el enlace de la extensión</string>
+    <string name="ext_add">Agregar</string>
+    <string name="ext_link_invalid">Ese enlace no es una extensión válida.</string>
+    <string name="ext_added_ok">Agregada.</string>
+    <string name="ext_view_catalog">Ver su catálogo</string>
+    <string name="ext_test">Probar</string>
+    <string name="ext_turn_off">Apagar</string>
+    <string name="ext_turn_on">Encender</string>
+    <string name="ext_close">Cerrar</string>
+    <string name="ext_none_title">Aún no hay incluidas</string>
+    <string name="ext_none_body">Dezzy no trae contenido. Agrega una extensión con su enlace y lo que veas dependerá de ella.</string>
+    <string name="ext_languages">Idiomas</string>
+    <string name="ext_author">Autor</string>
+    <string name="ext_version">Versión</string>
+    <string name="ext_quality">Calidad</string>
+    <string name="ext_catalog_failed">No se pudo cargar el catálogo.</string>
+    <string name="ext_card_title">Las extensiones incluidas están listas</string>
+    <string name="ext_card_body">Dezzy las agregó por ti. Puedes apagar cualquiera.</string>
+    <string name="ext_card_ok">Entendido</string>
+    <string name="ext_open_stream">Abrir Stream</string>
+    <string name="ext_reply_ms">Respondió en %1$d ms</string>
+    <string name="ext_open">Abrir</string>
+    <plurals name="ext_plugins_count">
+        <item quantity="one">%1$d complemento</item>
+        <item quantity="other">%1$d complementos</item>
+    </plurals>
+</resources>

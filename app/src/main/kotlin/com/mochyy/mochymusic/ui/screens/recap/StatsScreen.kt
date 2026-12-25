@@ -79,6 +79,7 @@ import androidx.navigation.NavController
 import coil3.compose.AsyncImage
 import com.mochyy.mochymusic.LocalDatabase
 import com.mochyy.mochymusic.R
+import com.mochyy.mochymusic.ui.screens.songdna.dnaBottomPadding
 import com.mochyy.mochymusic.constants.ProfilePicUriKey
 import com.mochyy.mochymusic.songdna.darkenForWhiteText
 import com.mochyy.mochymusic.ui.screens.songdna.dnaColor
@@ -101,6 +102,9 @@ import java.time.YearMonth
 import java.util.Locale
 import java.time.format.TextStyle as JavaTextStyle
 import com.mochyy.mochymusic.ui.component.sheetHandleRoom
+import androidx.compose.ui.platform.LocalConfiguration
+import com.mochyy.mochymusic.ui.component.viaje.ViajePhase
+import com.mochyy.mochymusic.ui.component.viaje.rememberViaje3d
 
 private val StatsCard = Color(0xFF0F0F0F)
 private val ChipBg = Color(0xFF2A2A2A)
@@ -160,6 +164,16 @@ fun StatsScreen(navController: NavController) {
             }
         }
 
+    // the 3D scenes of the period; when the 3D can't run the page is just as it was
+    val viaje = rememberViaje3d()
+    var scene by rememberSaveable { mutableStateOf(StatsScene.Days) }
+    val shownScene = statsSceneFor(scene, stats, genres)
+    StatsViajeFeed(viaje, stats, genres, shownScene)
+    val heroHeight = (LocalConfiguration.current.screenHeightDp.dp - 170.dp - dnaBottomPadding()).coerceIn(420.dp, 620.dp)
+
+    // the 3D page already says the hours, the artist, the genre and the time: the cards then keep only what it leaves out
+    val withHero = viaje.phase != ViajePhase.Failed
+
     val expanded = remember { mutableStateMapOf<String, Boolean>() }
     val allOpen = CardKeys.all { expanded[it] == true }
 
@@ -209,25 +223,25 @@ fun StatsScreen(navController: NavController) {
     }
 
     Box(modifier = Modifier.fillMaxSize().background(Color.Black)) {
+        StatsViajeLayer(viaje, listState, heroHeight)
         Box(modifier = Modifier.fillMaxSize().glassRoot(glassState, isActive = { collapse > 0f })) {
             LazyColumn(
                 state = listState,
-                contentPadding = PaddingValues(top = topInset + 82.dp, bottom = 200.dp),
+                contentPadding = PaddingValues(top = topInset + 82.dp, bottom = dnaBottomPadding() + 56.dp),
                 modifier = Modifier.fillMaxSize(),
             ) {
                 item(key = "title") {
-                    Row(
-                        verticalAlignment = Alignment.Bottom,
+                    // the year has its own line: beside the title it was squeezed into one word per line on a narrow phone
+                    Column(
                         modifier =
                             Modifier
                                 .padding(horizontal = PagePadding)
                                 .graphicsLayer { alpha = 1f - collapse },
                     ) {
                         Text(stringResource(R.string.rc_stats_title), style = statsText(44f, tracking = -1.6f))
-                        Spacer(Modifier.width(8.dp))
                         Text(
                             stringResource(R.string.rc_stats_year_recap_link, year),
-                            style = statsText(22f, color = StatsInkMuted, tracking = -0.6f),
+                            style = statsText(18f, color = StatsInkMuted, tracking = -0.4f),
                             modifier =
                                 Modifier
                                     .padding(bottom = 6.dp)
@@ -248,6 +262,18 @@ fun StatsScreen(navController: NavController) {
                             if (p.kind == StatsRange.Kind.Month) month = p.month
                         },
                     )
+                }
+                if (withHero) {
+                    item(key = "hero") {
+                        StatsHero(
+                            stats = stats,
+                            genres = genres,
+                            scene = shownScene,
+                            height = heroHeight,
+                            onScene = { scene = it },
+                            onArtist = { a -> if (a.id.isNotBlank()) navController.navigate("artist/${android.net.Uri.encode(a.id)}") },
+                        )
+                    }
                 }
                 item(key = "expandAll") {
                     Row(
@@ -326,9 +352,9 @@ fun StatsScreen(navController: NavController) {
                         }
                     }
                 } else {
-                    item(key = "total") { TotalCard(s, expanded) }
-                    item(key = "genre") { GenreCard(genres, expanded) }
-                    s.topArtists.firstOrNull()?.let { top -> item(key = "artist") { ArtistCard(s, top, expanded) } }
+                    item(key = "total") { TotalCard(s, expanded, withHero) }
+                    item(key = "genre") { GenreCard(genres, expanded, withHero) }
+                    s.topArtists.firstOrNull()?.let { top -> item(key = "artist") { ArtistCard(s, top, expanded, withHero) } }
                     s.topSongs.firstOrNull()?.let { top -> item(key = "song") { SongCard(s, top, expanded) } }
                     s.repeat?.let { repeat -> item(key = "repeat") { RepeatCard(repeat) } }
                     // when everything is new (the very first month) there's nothing to tell apart
@@ -341,7 +367,7 @@ fun StatsScreen(navController: NavController) {
                         )
                     }
                     item(key = "weekday") { WeekdayCard(s, expanded) }
-                    item(key = "hour") { HourCard(s, expanded) }
+                    item(key = "hour") { HourCard(s, expanded, withHero) }
                     s.habits?.let { habits -> item(key = "habits") { HabitsCard(s, habits) } }
                     item(key = "privacy") {
                         Text(
@@ -379,7 +405,7 @@ fun StatsScreen(navController: NavController) {
             Box(
                 Modifier.fillMaxSize().background(
                     if (progressiveBar) {
-                        Brush.verticalGradient(listOf(Color.Black, Color.Black.copy(alpha = 0.7f), Color.Transparent))
+                        Brush.verticalGradient(listOf(Color.Black, Color.Black.copy(alpha = 0.94f), Color.Black.copy(alpha = 0.8f), Color.Transparent))
                     } else {
                         androidx.compose.ui.graphics.SolidColor(
                             Color.Black.copy(alpha = com.mochyy.mochymusic.ui.component.FlatBarScrimAlpha),
@@ -403,7 +429,8 @@ fun StatsScreen(navController: NavController) {
                     .fillMaxWidth()
                     .padding(start = PagePadding, end = PagePadding, top = topInset + 32.dp),
         ) {
-            Box(contentAlignment = Alignment.CenterStart) {
+            // takes what the picture leaves, so a long title is cut with dots and never runs under it
+            Box(contentAlignment = Alignment.CenterStart, modifier = Modifier.weight(1f).padding(end = 12.dp)) {
                 Icon(
                     painter = com.mochyy.mochymusic.ui.component.rememberAppMarkPainter(),
                     contentDescription = "Dezzy",
@@ -429,16 +456,17 @@ fun StatsScreen(navController: NavController) {
                                 renderEffect = BlurEffectCache.element((1f - morph) * 15f)
                             }.clickable(enabled = morph > 0.5f, onClick = ::openPicker),
                 ) {
-                    Text(stringResource(R.string.rc_stats_title), style = statsText(28f, tracking = -1f))
+                    Text(stringResource(R.string.rc_stats_title), style = statsText(26f, tracking = -1f), maxLines = 1)
                     Spacer(Modifier.width(6.dp))
                     Text(
                         stringResource(R.string.rc_stats_year_recap, year),
-                        style = statsText(15f, color = StatsInkMuted, tracking = -0.3f),
-                        modifier = Modifier.padding(bottom = 4.dp),
+                        style = statsText(14f, color = StatsInkMuted, tracking = -0.3f),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.weight(1f, fill = false).padding(bottom = 4.dp),
                     )
                 }
             }
-            Spacer(Modifier.weight(1f))
             AsyncImage(
                 model = profilePicUri.takeIf { it.isNotBlank() }?.let { if (it.contains("://")) it else "file://$it" },
                 contentDescription = stringResource(R.string.rc_stats_cd_profile),
@@ -540,6 +568,7 @@ private fun rememberRoll(key: Any?): () -> Float {
 private fun TotalCard(
     s: ListeningStats,
     expanded: MutableMap<String, Boolean>,
+    brief: Boolean,
 ) {
     val minutes = s.totalMs / 60_000L
     val roll = rememberRoll(s)
@@ -577,6 +606,15 @@ private fun TotalCard(
             }
         },
     ) {
+        if (brief) {
+            Text(
+                stringResource(if (s.range.kind == StatsRange.Kind.Month) R.string.stats_viaje_tab_days else R.string.stats_viaje_tab_months),
+                style = statsText(20f, tracking = -0.6f),
+                modifier = Modifier.padding(bottom = 12.dp),
+            )
+            TotalFacts(s)
+            return@StatsCardBox
+        }
         Text(
             stringResource(
                 if (s.range.kind ==
@@ -600,13 +638,22 @@ private fun TotalCard(
         Spacer(Modifier.height(10.dp))
         Box(Modifier.fillMaxWidth().height(1.dp).background(Color(0xFF3A3A3A)))
         Spacer(Modifier.height(12.dp))
-        // wraps onto a second line; in one row the last fact got squeezed to a sliver under the chevron
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            Fact(pluralStringResource(R.plurals.rc_stats_fact_songs, s.songCount, s.songCount))
-            Fact(pluralStringResource(R.plurals.rc_stats_fact_artists, s.artistCount, s.artistCount))
-            Fact(pluralStringResource(R.plurals.rc_stats_fact_albums, s.albumCount, s.albumCount))
-            Fact(pluralStringResource(R.plurals.rc_stats_fact_plays, s.plays, s.plays))
-        }
+        TotalFacts(s)
+    }
+}
+
+@Composable
+private fun TotalFacts(s: ListeningStats) {
+    // wraps onto a second line; in one row the last fact got squeezed to a sliver under the chevron
+    FlowRow(
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        verticalArrangement = Arrangement.spacedBy(6.dp),
+        modifier = Modifier.padding(end = 30.dp),
+    ) {
+        Fact(pluralStringResource(R.plurals.rc_stats_fact_songs, s.songCount, s.songCount))
+        Fact(pluralStringResource(R.plurals.rc_stats_fact_artists, s.artistCount, s.artistCount))
+        Fact(pluralStringResource(R.plurals.rc_stats_fact_albums, s.albumCount, s.albumCount))
+        Fact(pluralStringResource(R.plurals.rc_stats_fact_plays, s.plays, s.plays))
     }
 }
 
@@ -623,6 +670,7 @@ private fun Fact(text: String) {
 private fun GenreCard(
     state: GenreState,
     expanded: MutableMap<String, Boolean>,
+    brief: Boolean,
 ) {
     val shares = (state as? GenreState.Ready)?.shares
     StatsCardBox(
@@ -647,6 +695,10 @@ private fun GenreCard(
                 }
             },
     ) {
+        if (brief && shares != null) {
+            Text(stringResource(R.string.stats_viaje_tab_genres), style = statsText(20f, tracking = -0.6f))
+            return@StatsCardBox
+        }
         Text(stringResource(R.string.rc_stats_dominant_genre), style = statsText(15f))
         when (state) {
             GenreState.Loading -> {
@@ -718,6 +770,7 @@ private fun ArtistCard(
     s: ListeningStats,
     top: RecapArtist,
     expanded: MutableMap<String, Boolean>,
+    brief: Boolean,
 ) {
     StatsCardBox(
         expandKey = "artist",
@@ -737,6 +790,10 @@ private fun ArtistCard(
             )
         },
     ) {
+        if (brief) {
+            Text(stringResource(R.string.stats_viaje_tab_artists), style = statsText(20f, tracking = -0.6f))
+            return@StatsCardBox
+        }
         Text(stringResource(R.string.rc_stats_artist_love), style = statsText(15f))
         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = 12.dp)) {
             AsyncImage(
@@ -856,6 +913,7 @@ private fun WeekdayCard(
 private fun HourCard(
     s: ListeningStats,
     expanded: MutableMap<String, Boolean>,
+    brief: Boolean,
 ) {
     val best = s.hourMs.indices.maxByOrNull { s.hourMs[it] } ?: 0
     val hourRes =
@@ -876,6 +934,10 @@ private fun HourCard(
             )
         },
     ) {
+        if (brief) {
+            Text(stringResource(R.string.stats_viaje_tab_hours), style = statsText(20f, tracking = -0.6f))
+            return@StatsCardBox
+        }
         Text(stringResource(hourRes), style = statsText(13f, FontWeight.SemiBold))
         Text(hourLabel(best), style = statsText(32f, tracking = -1.2f), modifier = Modifier.padding(vertical = 2.dp))
         Text(

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="stats_viaje_tab_days">Дни</string>
+    <string name="stats_viaje_tab_months">Месяцы</string>
+    <string name="stats_viaje_tab_artists">Артисты</string>
+    <string name="stats_viaje_tab_hours">Часы</string>
+    <string name="stats_viaje_tab_genres">Жанры</string>
+    <string name="stats_viaje_best_day">лучший день</string>
+    <string name="stats_viaje_best_month">лучший месяц</string>
+    <string name="stats_viaje_streak">самая длинная серия</string>
+    <plurals name="stats_viaje_days">
+        <item quantity="one">%1$s день</item>
+        <item quantity="few">%1$s дня</item>
+        <item quantity="many">%1$s дней</item>
+        <item quantity="other">%1$s дня</item>
+    </plurals>
+    <string name="stats_viaje_vs">против: %1$s</string>
+    <string name="stats_viaje_vs_so_far">против: %1$s на этот момент</string>
+    <string name="stats_viaje_night">приходится на ночь</string>
+    <string name="stats_viaje_other_hour">ещё один любимый час</string>
+    <string name="stats_viaje_rare">почти никогда</string>
+    <string name="stats_viaje_marbles">Твоя музыка, шарик за шариком</string>
+    <string name="stats_viaje_open_artist">Открыть: %1$s</string>
+</resources>

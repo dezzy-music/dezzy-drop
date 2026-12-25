@@ -298,4 +298,31 @@
     <string name="new_version_available">Доступна нова версія</string>
     <string name="translation_models">Моделі перекладу</string>
     <string name="clear_translation_models">Очистити моделі перекладу</string>
+
+    <!-- Dezzy Firma (from OpenTune) -->
+    <string name="firma_copied">Скопійовано в буфер обміну</string>
+    <string name="firma_home">Головна</string>
+    <string name="firma_liked_songs">Улюблені пісні</string>
+    <string name="firma_now_playing">Зараз грає</string>
+    <string name="firma_reset">Скинути</string>
+    <string name="firma_save">Зберегти</string>
+    <string name="firma_search">Пошук</string>
+
+    <!-- Dezzy Firma 68b/68c -->
+    <string name="firma_home_keep_listening">Продовжуйте слухати</string>
+    <string name="firma_history">Історія</string>
+    <string name="firma_stats">Статистика</string>
+    <string name="firma_home_quick_picks">Швидкий вибір</string>
+    <string name="firma_matrix_like">Подобається</string>
+    <string name="firma_matrix_shuffle">Перемішати</string>
+    <string name="firma_lib_title">Бібліотека</string>
+    <string name="firma_lib_artists">Виконавці</string>
+    <string name="firma_matrix_play">Грати</string>
+    <string name="firma_account">Акаунт</string>
+    <string name="firma_lib_playlists">Плейлісти</string>
+    <string name="firma_lib_albums">Альбоми</string>
+    <string name="firma_home_your_playlists">Ваші плейлісти YouTube</string>
+    <string name="firma_lib_songs">Пісні</string>
+    <string name="firma_search_title">Пошук</string>
+    <string name="firma_home_forgotten_favorites">Давно не слухали</string>
 </resources>

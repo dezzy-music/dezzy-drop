@@ -262,10 +262,13 @@ internal fun FlagshipLandscape(
     studioAnchors: StudioAnchors? = null,
     studioPieces: StudioPieces? = null,
     onDoubleTapCover: ((Offset) -> Unit)? = null,
+    onLongPressCover: (() -> Unit)? = null,
     bottomFlush: Boolean = false,
 ) {
     val connection = LocalPlayerConnection.current ?: return
     val track by connection.uiState.trackInfo.collectAsState()
+    // the morphing cover that feeds the backdrop sits out sideways, so this follows each song's picture itself or the backdrop kept the last song's colours
+    if (ambient != null) FollowPicture(ambient, track.thumbnailUrl)
     val transportState by connection.uiState.transportState.collectAsState()
     val carousel = LocalSongCarousel.current
     val onTv = com.mochyy.mochymusic.ui.utils.isTvLayout()
@@ -410,6 +413,7 @@ internal fun FlagshipLandscape(
                     editMode = editMode,
                     onTap = onCoverTap,
                     onDoubleTap = onDoubleTapCover,
+                    onLongPress = onLongPressCover,
                     studioModifier = coverStudioModifier,
                 )
                 CoverLook.DISC -> LandscapeDiscCover(
@@ -427,6 +431,7 @@ internal fun FlagshipLandscape(
                     editMode = editMode,
                     interactive = interactive,
                     onTap = onDiscCoverTap,
+                    onLongPress = onLongPressCover,
                     studioModifier = coverStudioModifier,
                 )
                 CoverLook.RECORD -> LandscapeRecord(
@@ -437,6 +442,7 @@ internal fun FlagshipLandscape(
                     interactive = interactive,
                     expanded = expanded,
                     sheetShowing = sheetShowing && !editMode,
+                    onLongPress = onLongPressCover,
                     studioModifier = coverStudioModifier,
                 )
                 CoverLook.FULL, CoverLook.TV_SQUARE -> LandscapeCover(
@@ -449,6 +455,7 @@ internal fun FlagshipLandscape(
                     editMode = editMode,
                     onTap = onCoverTap,
                     onDoubleTap = onDoubleTapCover,
+                    onLongPress = onLongPressCover,
                     studioModifier = coverStudioModifier,
                 )
             }
@@ -935,6 +942,7 @@ private fun BoxScope.PhoneSquareCover(
     editMode: Boolean,
     onTap: () -> Unit,
     onDoubleTap: ((Offset) -> Unit)?,
+    onLongPress: (() -> Unit)? = null,
     studioModifier: Modifier,
 ) {
     val connection = LocalPlayerConnection.current
@@ -967,12 +975,13 @@ private fun BoxScope.PhoneSquareCover(
             .clip(LandscapeSquareShape)
             .onGloballyPositioned { coords[0] = it }
             .then(
-                if (editMode) Modifier else Modifier.pointerInput(onTap, onDoubleTap) {
+                if (editMode) Modifier else Modifier.pointerInput(onTap, onDoubleTap, onLongPress) {
                     detectTapGestures(
                         onTap = { onTap() },
+                        onLongPress = { onLongPress?.invoke() },
                         onDoubleTap = { pos ->
                             val c = coords[0]
-                            if (c != null && c.isAttached && onDoubleTap != null) onDoubleTap(c.localToRoot(pos))
+                            if (c != null && c.isAttached && onDoubleTap != null) onDoubleTap(c.localToWindow(pos))
                         },
                     )
                 },
@@ -1007,6 +1016,7 @@ private fun BoxScope.LandscapeDiscCover(
     editMode: Boolean,
     interactive: () -> Boolean,
     onTap: () -> Unit,
+    onLongPress: (() -> Unit)? = null,
     studioModifier: Modifier,
 ) {
     val connection = LocalPlayerConnection.current
@@ -1034,8 +1044,11 @@ private fun BoxScope.LandscapeDiscCover(
             }
             .then(studioModifier)
             .then(
-                if (editMode) Modifier else Modifier.pointerInput(onTap) {
-                    detectTapGestures(onTap = { onTap() })
+                if (editMode) Modifier else Modifier.pointerInput(onTap, onLongPress) {
+                    detectTapGestures(
+                        onTap = { onTap() },
+                        onLongPress = { onLongPress?.invoke() },
+                    )
                 },
             )
             .styleSongSwipe(interactive, carousel) { connection?.player },
@@ -1063,6 +1076,7 @@ private fun BoxScope.LandscapeRecord(
     interactive: () -> Boolean,
     expanded: () -> Boolean,
     sheetShowing: Boolean,
+    onLongPress: (() -> Unit)? = null,
     studioModifier: Modifier,
 ) {
     val connection = LocalPlayerConnection.current ?: return
@@ -1083,6 +1097,11 @@ private fun BoxScope.LandscapeRecord(
             .width(width)
             .fillMaxHeight()
             .then(studioModifier)
+            .then(
+                if (onLongPress == null) Modifier else Modifier.pointerInput(onLongPress) {
+                    detectTapGestures(onLongPress = { onLongPress() })
+                },
+            )
             .styleSongSwipe(interactive, carousel) { connection.player },
     )
 }
@@ -1099,6 +1118,7 @@ private fun BoxScope.LandscapeCover(
     editMode: Boolean = false,
     onTap: () -> Unit = {},
     onDoubleTap: ((Offset) -> Unit)? = null,
+    onLongPress: (() -> Unit)? = null,
     studioModifier: Modifier = Modifier,
 ) {
     val connection = LocalPlayerConnection.current
@@ -1115,12 +1135,13 @@ private fun BoxScope.LandscapeCover(
             .then(studioModifier)
             .onGloballyPositioned { coords[0] = it }
             .then(
-                if (editMode) Modifier else Modifier.pointerInput(onTap, onDoubleTap) {
+                if (editMode) Modifier else Modifier.pointerInput(onTap, onDoubleTap, onLongPress) {
                     detectTapGestures(
                         onTap = { onTap() },
+                        onLongPress = { onLongPress?.invoke() },
                         onDoubleTap = { pos ->
                             val c = coords[0]
-                            if (c != null && c.isAttached && onDoubleTap != null) onDoubleTap(c.localToRoot(pos))
+                            if (c != null && c.isAttached && onDoubleTap != null) onDoubleTap(c.localToWindow(pos))
                         },
                     )
                 },

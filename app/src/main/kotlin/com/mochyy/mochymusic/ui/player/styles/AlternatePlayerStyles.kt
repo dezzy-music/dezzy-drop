@@ -85,6 +85,13 @@ fun AlternatePlayerStyle(
         PlayerStyle.VIDEO -> com.mochyy.mochymusic.ui.player.video.VideoPlayerStyle(actions, modifier, preview)
         PlayerStyle.BEDSIDE -> com.mochyy.mochymusic.ui.player.bedside.BedsidePlayerStyle(actions, modifier, preview)
         PlayerStyle.BEDSIDE_TILES -> com.mochyy.mochymusic.ui.player.bedside.BedsideTilesStyle(actions, modifier, preview)
+        PlayerStyle.OPEN_CLASSIC -> ClassicPlayerStyle(actions, modifier, preview)
+        PlayerStyle.GLASS -> GlassPlayerStyle(actions, modifier, preview)
+        PlayerStyle.CINEMA -> CinemaPlayerStyle(actions, modifier, preview)
+        PlayerStyle.DEEZER -> DeezerPlayerStyle(actions, modifier, preview)
+        PlayerStyle.SPOTIFY -> SpotifyPlayerStyle(actions, modifier, preview)
+        PlayerStyle.AURORA -> AuroraPlayerStyle(actions, modifier, preview)
+        PlayerStyle.OPEN_MATRIX -> MatrixPlayerStyle(actions, modifier, preview)
         PlayerStyle.MODULE -> ModulePlayerStyle(actions, modifier, preview)
         PlayerStyle.FLAGSHIP, PlayerStyle.TURNTABLE -> Unit
     }

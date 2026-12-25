@@ -13,6 +13,9 @@ import java.time.LocalDateTime
 import java.time.ZoneOffset
 
 import com.mochyy.mochymusic.module.catalog.IpVersion
+import com.mochyy.mochymusic.R
+import com.mochyy.mochymusic.i18n.appText
+import androidx.annotation.StringRes
 
 val IsFirstRunKey = booleanPreferencesKey("isFirstRun")
 val EnableHighRefreshRateKey = booleanPreferencesKey("enableHighRefreshRate")
@@ -34,12 +37,14 @@ val MiniPlayerOutlineKey = booleanPreferencesKey("miniPlayerOutline")
 val DensityScaleKey = floatPreferencesKey("density_scale_factor")
 val CustomDensityScaleKey = floatPreferencesKey("custom_density_scale_value")
 
-enum class DensityScale(val value: Float, val label: String) {
-    NATIVE(1.0f, "Native (100%)"),
-    SLIGHTLY_COMPACT(0.85f, "Slightly Compact (85%)"),
-    COMPACT(0.75f, "Compact (75%)"),
-    VERY_COMPACT(0.65f, "Very Compact (65%)"),
-    ULTRA_COMPACT(0.55f, "Ultra Compact (55%)");
+enum class DensityScale(val value: Float, @StringRes private val labelRes: Int) {
+    NATIVE(1.0f, R.string.txt_native_100),
+    SLIGHTLY_COMPACT(0.85f, R.string.txt_slightly_compact_85),
+    COMPACT(0.75f, R.string.txt_compact_75),
+    VERY_COMPACT(0.65f, R.string.txt_very_compact_65),
+    ULTRA_COMPACT(0.55f, R.string.txt_ultra_compact_55);
+
+    val label: String get() = appText(labelRes)
 
     companion object {
         fun fromValue(value: Float): DensityScale = entries.find { it.value == value } ?: NATIVE
@@ -58,10 +63,12 @@ val SwipeRightActionKey = stringPreferencesKey("swipeRightAction")
 val SwipeLeftActionKey = stringPreferencesKey("swipeLeftAction")
 
 // the top layout of the home tab, picked in customisation settings
-enum class HomeStyle(val displayName: String) {
-    MOCHYY("Mochyy"),
-    LISTEN_NOW("Listen now"),
-    HOP_IN("Hop in"),
+enum class HomeStyle(@StringRes private val displayNameRes: Int) {
+    MOCHYY(R.string.txt_home_style_mochyy),
+    LISTEN_NOW(R.string.txt_listen_now),
+    HOP_IN(R.string.home_hop_in);
+
+    val displayName: String get() = appText(displayNameRes)
 }
 
 val HomeStyleKey = stringPreferencesKey("homeStyle")
@@ -69,10 +76,12 @@ val HomeSectionOrderKey = stringPreferencesKey("homeSectionOrder")
 val HomeHiddenSectionsKey = stringPreferencesKey("homeHiddenSections")
 
 // how playlist and album headers are laid out at the top of the page
-enum class PlaylistStyle(val displayName: String) {
-    FLOW("Flow"),
-    CLASSIC("Classic"),
-    MINIMAL("Minimal"),
+enum class PlaylistStyle(@StringRes private val displayNameRes: Int) {
+    FLOW(R.string.vid_app_launcher_name),
+    CLASSIC(R.string.ps_ipod_classic),
+    MINIMAL(R.string.vid_gesture_overlay_style_minimal);
+
+    val displayName: String get() = appText(displayNameRes)
 }
 
 val PlaylistStyleKey = stringPreferencesKey("playlistStyle")
@@ -228,10 +237,13 @@ enum class AudioQuality {
 // what a download from youtube is saved as; which provider a download comes from is the download order
 val DownloadQualityKey = stringPreferencesKey("downloadQuality")
 
-enum class DownloadQuality(val title: String, val description: String) {
-    HIGH("High", "The best YouTube has: ~160 kbps Opus"),
-    MEDIUM("Medium", "Around 128 kbps, half the space"),
-    LOW("Low", "The smallest files, ~50–70 kbps"),
+enum class DownloadQuality(@StringRes private val titleRes: Int, @StringRes private val descriptionRes: Int) {
+    HIGH(R.string.lab_quality_high, R.string.aq_dl_desc_high),
+    MEDIUM(R.string.lab_quality_medium, R.string.aq_dl_desc_medium),
+    LOW(R.string.lab_quality_low, R.string.aq_dl_desc_low);
+
+    val title: String get() = appText(titleRes)
+    val description: String get() = appText(descriptionRes)
 }
 
 val AudioOffload = booleanPreferencesKey("enableOffload")
@@ -381,14 +393,16 @@ const val TransportFadeMinSeconds = 0.5f
 const val TransportFadeMaxSeconds = 10f
 
 // the crossmix effect layered over a pause, play or skip fade
-enum class TransportEffect(val label: String) {
-    OFF("None"),
-    ECHO("Echo"),
-    REWIND("Rewind"),
-    TAPE_STOP("Tape stop"),
-    FAR_AWAY("Fade to far"),
-    REVERB("Reverb wash"),
-    FILTER("Filter sweep"),
+enum class TransportEffect(@StringRes private val labelRes: Int) {
+    OFF(R.string.xmix_effect_none),
+    ECHO(R.string.xmix_effect_echo),
+    REWIND(R.string.xmix_effect_rewind),
+    TAPE_STOP(R.string.xmix_effect_tape_stop),
+    FAR_AWAY(R.string.xmix_effect_far_away),
+    REVERB(R.string.xmix_effect_reverb),
+    FILTER(R.string.xmix_effect_filter);
+
+    val label: String get() = appText(labelRes)
 }
 
 val MaxImageCacheSizeKey = intPreferencesKey("maxImageCacheSize")
@@ -435,6 +449,24 @@ val DiscordButton2TargetKey = stringPreferencesKey("discordPresenceButton2Target
 val DiscordClearOnPauseKey = booleanPreferencesKey("discordPresenceClearOnPause")
 
 val EnableGoogleCastKey = booleanPreferencesKey("enableGoogleCast")
+// a TvStyle name, the screen Dezzy draws on the tv
+val CastTvStyleKey = stringPreferencesKey("castTvStyle")
+val CastVideoSubtitlesKey = booleanPreferencesKey("castVideoSubtitles")
+// new Chromecast single-source-of-truth engine (default on; off restores previous behavior)
+val NewCastEngineKey = booleanPreferencesKey("newCastEngine")
+
+// Dezzy Firma: optional second visual face (default DEZZY keeps the current app unchanged)
+enum class AppFace {
+    DEZZY,
+    FIRMA,
+}
+
+val AppFaceKey = stringPreferencesKey("appFace")
+val FirmaDynamicThemeKey = booleanPreferencesKey("firmaDynamicTheme")
+val FirmaPaletteKey = stringPreferencesKey("firmaPalette")
+val FirmaRandomThemeKey = booleanPreferencesKey("firmaRandomTheme")
+val FirmaPureBlackKey = booleanPreferencesKey("firmaPureBlack")
+val FirmaCustomThemeKey = stringPreferencesKey("firmaCustomTheme")
 
 val LastFMSessionKey = stringPreferencesKey("lastfmSession")
 val LastFMUsernameKey = stringPreferencesKey("lastfmUsername")
@@ -517,6 +549,12 @@ val RandomizeHomeOrderKey = booleanPreferencesKey("randomizeHomeOrder")
 val AlbumCanvasEnabledKey = booleanPreferencesKey("albumCanvasEnabled")
 
 val UpdatePromptSnoozedAtKey = longPreferencesKey("update_prompt_snoozed_at")
+// the version whose card was closed or sent to "later", it does not come up again on its own, a newer one does
+val UpdatePostponedVersionKey = stringPreferencesKey("update_postponed_version")
+// the last version whose "what is new" card was shown after updating
+val UpdateNewsSeenVersionKey = stringPreferencesKey("update_news_seen_version")
+// updates download only on wi-fi, or on mobile data once the person agrees
+val UpdateWifiOnlyKey = booleanPreferencesKey("update_wifi_only")
 
 val ShowStreamSourceToastKey = booleanPreferencesKey("show_stream_source_toast")
 /** A song a source module or Monochrome can't play falls back to YouTube, and one nothing can play is skipped. */
@@ -749,24 +787,37 @@ enum class PlayerCoverStyle {
 }
 
 // whole player presets picked in the player selector, the flagship can be edited, the turntable has its disc label and the poster its visualizer, and the others are complete designs of their own that can each be turned sideways
-enum class PlayerStyle(val displayName: String, val selectorName: String) {
+enum class PlayerStyle(@StringRes private val displayNameRes: Int, @StringRes private val selectorNameRes: Int) {
     // the flagship as it is now: frosted cover fade, moving cover colours, the new buttons and bottom bar
-    FLAGSHIP("Flagship", "Flagship"),
+    FLAGSHIP(R.string.txt_flagship, R.string.txt_flagship),
     /** the flagship with a record player for its cover, whose arm is the seek bar */
-    TURNTABLE("Turntable", "Turntable"),
+    TURNTABLE(R.string.widget_turntable, R.string.widget_turntable),
     // the song's youtube video across the whole screen, turned sideways, with its lyrics in a pane
-    VIDEO("Full video", "Full video"),
+    VIDEO(R.string.txt_full_video, R.string.txt_full_video),
     // the ipod classic, click wheel and all, browsing the library from inside the player
-    IPOD("iPod", "iPod"),
-    POSTER("Poster", "Poster"),
-    TIMELINE("Timeline", "Timeline"),
-    LYRICS("Lyrics", "Lyrics stage"),
+    IPOD(R.string.txt_brand_ipod, R.string.txt_brand_ipod),
+    POSTER(R.string.vid_lyrics_share_layout_poster, R.string.vid_lyrics_share_layout_poster),
+    TIMELINE(R.string.txt_timeline, R.string.txt_timeline),
+    LYRICS(R.string.car_lyrics, R.string.txt_lyrics_stage),
     // a big quiet clock for the nightstand, with the song a swipe away, that can stay up over the lock screen
-    BEDSIDE("Bedside clock", "Big clock"),
+    BEDSIDE(R.string.txt_bedside_clock, R.string.txt_big_clock),
     // the nightstand as two tiles side by side, the music on one and the lyrics or a clock on the other, each scrolled on its own
-    BEDSIDE_TILES("Bedside", "Bedside"),
+    BEDSIDE_TILES(R.string.txt_bedside, R.string.txt_bedside),
+    // six designs from OpenTune dressed with Dezzy's parts; stored by name, and kept before MODULE so a card's place in the selector stays its entry's place
+    // not named CLASSIC: that old name is moved to FLAGSHIP when read back, so the choice would never stick
+    OPEN_CLASSIC(R.string.ps_ipod_classic, R.string.ps_ipod_classic),
+    GLASS(R.string.ap_mini_glass, R.string.ap_mini_glass),
+    CINEMA(R.string.txt_cinema_poster, R.string.txt_cinema_poster),
+    DEEZER(R.string.txt_brand_deezer, R.string.txt_brand_deezer),
+    SPOTIFY(R.string.txt_brand_spotify, R.string.txt_brand_spotify),
+    AURORA(R.string.txt_brand_aurora, R.string.txt_brand_aurora),
+    // Matrix / Expressive Type design from OpenTune, with real FFT spectrum and stream info sheet
+    OPEN_MATRIX(R.string.txt_brand_matrix, R.string.txt_brand_matrix),
     // a look module's own player, drawn from its layout; kept last so the others keep their places, and only offered while such a module is on
-    MODULE("Module", "Module");
+    MODULE(R.string.txt_module, R.string.txt_module);
+
+    val displayName: String get() = appText(displayNameRes)
+    val selectorName: String get() = appText(selectorNameRes)
 
     val editable: Boolean get() = this == FLAGSHIP || this == TURNTABLE || this == POSTER || this == IPOD || isBedside
 
@@ -809,18 +860,34 @@ enum class PlayerStyle(val displayName: String, val selectorName: String) {
             listOf(POSTER),
             // the lyrics stage sits under the timeline
             listOf(TIMELINE, LYRICS),
+            listOf(OPEN_CLASSIC),
+            listOf(GLASS, CINEMA),
+            listOf(DEEZER, SPOTIFY, AURORA),
+            listOf(OPEN_MATRIX),
         )
     }
 }
 
 val PlayerStyleKey = stringPreferencesKey("playerStyle")
 
+// the Classic player's own background, the same eight as OpenTune's player background picker; kept by name
+enum class ClassicBackgroundStyle { DEFAULT, GRADIENT, CUSTOM, BLUR, COLORING, BLUR_GRADIENT, GLOW, GLOW_ANIMATED }
+
+val ClassicBackgroundStyleKey = stringPreferencesKey("classicBackgroundStyle")
+val ClassicCustomImageUriKey = stringPreferencesKey("classicCustomImageUri")
+val ClassicCustomBlurKey = floatPreferencesKey("classicCustomBlur")
+val ClassicCustomContrastKey = floatPreferencesKey("classicCustomContrast")
+val ClassicCustomBrightnessKey = floatPreferencesKey("classicCustomBrightness")
+
 // lock screen players picked from the lock screen side of the selector pill; OFF keeps the phone's own lock screen
-enum class LockScreenStyle(val displayName: String, val selectorName: String) {
-    OFF("Off", "Off"),
-    FLAGSHIP("Flagship", "Flagship"),
-    TURNTABLE("Turntable", "Turntable"),
-    MODULE("Module", "Module");
+enum class LockScreenStyle(@StringRes private val displayNameRes: Int, @StringRes private val selectorNameRes: Int) {
+    OFF(R.string.ap_canvas_none, R.string.ap_canvas_none),
+    FLAGSHIP(R.string.txt_flagship, R.string.txt_flagship),
+    TURNTABLE(R.string.widget_turntable, R.string.widget_turntable),
+    MODULE(R.string.txt_module, R.string.txt_module);
+
+    val displayName: String get() = appText(displayNameRes)
+    val selectorName: String get() = appText(selectorNameRes)
 
     companion object {
         // built-in lock screen cards in the selector, Flagship and Turntable first and Off at the end
@@ -905,11 +972,13 @@ val PlayerMenuSlotsKey = stringPreferencesKey("playerMenuSlots")
 val PlayerSideButtonKey = stringPreferencesKey("playerSideButton")
 
 /** what sits at the bottom of the player, under the play buttons */
-enum class PlayerBottomBarStyle(val displayName: String) {
+enum class PlayerBottomBarStyle(@StringRes private val displayNameRes: Int) {
     /** the lyrics and queue cards, one behind the other */
-    STACK("Stack"),
+    STACK(R.string.txt_stack),
     /** the phone's volume, with the lyrics and queue buttons under it */
-    VOLUME("Volume"),
+    VOLUME(R.string.lab_effect_volume);
+
+    val displayName: String get() = appText(displayNameRes)
 }
 
 val PlayerBottomBarStyleKey = stringPreferencesKey("playerBottomBarStyle")
@@ -1070,24 +1139,27 @@ val LyricsMotionStyleKey = stringPreferencesKey("lyricsMotionStyle")
 
 // risesWords: words rise and lines cascade (style 1's motion), shaded: the agsl glow and wave run on top
 enum class LyricsMotionStyle(
-    val displayName: String,
-    val description: String,
+    @StringRes private val displayNameRes: Int,
+    @StringRes private val descriptionRes: Int,
     val risesWords: Boolean,
     val shaded: Boolean,
 ) {
     /** Style 1: words rise into place as they're sung, held notes swell and glow, lines cascade. */
-    MOTION("Style 1", "Words rise as they're sung, long notes swell, lines cascade", risesWords = true, shaded = true),
+    MOTION(R.string.appearance_style_1, R.string.appearance_lyrics_motion_desc, risesWords = true, shaded = true),
 
     /** Style 2: the original - a wave across the sung letters, the list scrolls as one piece. */
-    LEGACY("Style 2", "The original wave across the sung letters", risesWords = false, shaded = true),
+    LEGACY(R.string.appearance_style_2, R.string.appearance_lyrics_legacy_desc, risesWords = false, shaded = true),
 
     // style 1 without the shader, for phones that struggle with it
-    BORING("Boring", "Style 1's rise, without the glow", risesWords = true, shaded = false),
+    BORING(R.string.customise_style_boring, R.string.txt_style_1_s_rise_without, risesWords = true, shaded = false),
 
     // style 2 without the shader, just the colour sweeping along
-    PLAIN("Plain", "Style 2's sweep, without the glow or the wave", risesWords = false, shaded = false);
+    PLAIN(R.string.pc_seek_plain, R.string.txt_style_2_s_sweep_without, risesWords = false, shaded = false);
 
     // the same motion with the shader switched off, used when moving people off the old shader switch
+    val displayName: String get() = appText(displayNameRes)
+    val description: String get() = appText(descriptionRes)
+
     val withoutShader: LyricsMotionStyle get() = if (risesWords) BORING else PLAIN
 }
 
@@ -1358,7 +1430,17 @@ val CountryCodeToName =
         "ZW" to "Zimbabwe",
     )
 
-val SuggestionRegionSlugToName =
+/** Region names in the language on screen: countries come from the platform, the two special entries from resources. */
+val SuggestionRegionSlugToName: Map<String, String>
+    get() = SuggestionRegionEnglishNames.mapValues { (slug, english) ->
+        when (slug) {
+            "system" -> appText(R.string.suggestion_system_default)
+            "us" -> appText(R.string.txt_global_usa)
+            else -> java.util.Locale("", slug.uppercase()).getDisplayCountry(java.util.Locale.getDefault()).ifBlank { english }
+        }
+    }
+
+private val SuggestionRegionEnglishNames =
     mapOf(
         "system" to "System Default",
         "us" to "Global (USA)",
@@ -1517,7 +1599,6 @@ val DjTalkKey = stringPreferencesKey("djTalk")
 val DjTasteKey = stringPreferencesKey("djTaste")
 val DjNameKey = stringPreferencesKey("djName")
 val DjLanguageKey = stringPreferencesKey("djLanguage")
-val DjNoKeyOkKey = booleanPreferencesKey("djNoKeyOk")
 /** when "Not now" was tapped on the DJ introduction on Home (ms); it stays hidden for 7 days */
 val DjIntroNotNowKey = longPreferencesKey("djIntroNotNowAt")
 
@@ -1557,3 +1638,43 @@ val TimeMachineHomeCardKey = booleanPreferencesKey("timeMachineHomeCard")
 
 // true = redesigned grid settings layout (default), false = classic list layout
 val SettingsGridViewKey = booleanPreferencesKey("settingsGridView")
+
+// Search, Radio filter: the countries the person prefers (ISO codes joined by commas, first = default) and the one picked last
+val PreferredRadioCountriesKey = stringPreferencesKey("preferredRadioCountries")
+val PreferredRadioCountryKey = stringPreferencesKey("preferredRadioCountry")
+
+// Encargo 76: OpenTune appearance settings ported to Dezzy Firma (kept separate from Mochy's own enums/keys)
+enum class FirmaMiniPlayerStyle { PILL, CARD, GLASS, COMPACT, GLOW_ANIMATED }
+enum class FirmaPlayerBackgroundStyle { DEFAULT, GRADIENT, CUSTOM, BLUR, COLORING, BLUR_GRADIENT, GLOW, GLOW_ANIMATED }
+enum class FirmaSliderStyle { Standard, Wavy, Thick, Circular, Simple, NeonGlow, Capsule, DoubleLine, Dotted, Waveform, ShootingStar, Aurora }
+enum class FirmaLyricsV2Style { LIQUID_FLOW, SPOTLIGHT, DEPTH_3D, CHROMATIC, GLASS_CARDS, GEOMETRIC, TYPEWRITER, HEAT_MAP, MINIMAL_FADE, BOUNCE }
+enum class FirmaCanvasMode { APPLE_WITH_FALLBACK, APPLE, SPOTIFY_WITH_FALLBACK, SPOTIFY, NONE }
+enum class FirmaVisualizerStyle { BARS, WAVE, MIRROR, DOTS }
+
+val FirmaDisableBlurKey = booleanPreferencesKey("firmaDisableBlur")
+val FirmaUseUnifiedDockKey = booleanPreferencesKey("firmaUseUnifiedDock")
+val FirmaMiniPlayerStyleKey = stringPreferencesKey("firmaMiniPlayerStyle")
+val FirmaDynamicMiniPlayerColorKey = booleanPreferencesKey("firmaDynamicMiniPlayerColor")
+val FirmaPlayerBackgroundStyleKey = stringPreferencesKey("firmaPlayerBackgroundStyle")
+val FirmaSliderStyleKey = stringPreferencesKey("firmaSliderStyle")
+val FirmaCropThumbnailToSquareKey = booleanPreferencesKey("firmaCropThumbnailToSquare")
+val FirmaCanvasModeKey = stringPreferencesKey("firmaCanvasMode")
+val FirmaArtistCanvasModeKey = stringPreferencesKey("firmaArtistCanvasMode")
+val FirmaKeepPlayerScreenAwakeKey = booleanPreferencesKey("firmaKeepPlayerScreenAwake")
+val FirmaShowCodecOnPlayerKey = booleanPreferencesKey("firmaShowCodecOnPlayer")
+val FirmaHideStatusBarOnFullscreenKey = booleanPreferencesKey("firmaHideStatusBarOnFullscreen")
+val FirmaHomeInactivityFadeKey = booleanPreferencesKey("firmaHomeInactivityFade")
+val FirmaShowHomeCategoryChipsKey = booleanPreferencesKey("firmaShowHomeCategoryChips")
+val FirmaShowTagsInLibraryKey = booleanPreferencesKey("firmaShowTagsInLibrary")
+val FirmaWallpaperEnabledKey = booleanPreferencesKey("firmaWallpaperEnabled")
+val FirmaWallpaperUriKey = stringPreferencesKey("firmaWallpaperUri")
+val FirmaWallpaperLandscapeUriKey = stringPreferencesKey("firmaWallpaperLandscapeUri")
+val FirmaWallpaperOpacityKey = floatPreferencesKey("firmaWallpaperOpacity")
+val FirmaVideoWallpaperEnabledKey = booleanPreferencesKey("firmaVideoWallpaperEnabled")
+val FirmaVideoWallpaperUriKey = stringPreferencesKey("firmaVideoWallpaperUri")
+val FirmaVideoWallpaperLandscapeUriKey = stringPreferencesKey("firmaVideoWallpaperLandscapeUri")
+val FirmaVideoWallpaperOpacityKey = floatPreferencesKey("firmaVideoWallpaperOpacity")
+val FirmaVisualizerSwipeKey = booleanPreferencesKey("firmaVisualizerSwipe")
+val FirmaVisualizerStyleKey = stringPreferencesKey("firmaVisualizerStyle")
+val UseLyricsV2Key = booleanPreferencesKey("useLyricsV2")
+val FirmaLyricsV2StyleKey = stringPreferencesKey("firmaLyricsV2Style")

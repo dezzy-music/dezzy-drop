@@ -172,8 +172,9 @@ internal fun LegendRow(color: Color, label: String, size: String?) {
     Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
         LegendSwatch(color)
         Spacer(Modifier.width(10.dp))
-        Text(label, style = storageText(17f, FontWeight.SemiBold), modifier = Modifier.weight(1f), maxLines = 1)
+        Text(label, style = storageText(17f, FontWeight.SemiBold), modifier = Modifier.weight(1f), maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
         if (size != null) {
+            Spacer(Modifier.width(8.dp))
             AnimatedContent(
                 targetState = size,
                 transitionSpec = {

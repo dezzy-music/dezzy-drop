@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lab_audio_effect">音声エフェクト</string>
+    <string name="lab_transition">トランジション</string>
+    <string name="lab_status_off">オフ</string>
+    <string name="lab_status_all_off">すべてオフ</string>
+    <string name="lab_transition_crossmix">CrossMix</string>
+    <string name="lab_quality_monochrome">Monochrome · ロスレス</string>
+    <string name="lab_quality_apple_music">Apple Music · AAC</string>
+    <string name="lab_quality_youtube">YouTube · %1$s</string>
+    <string name="lab_effects_and_more">%1$s 他 %2$d 件</string>
+    <string name="lab_effect_reverb">リバーブ</string>
+    <string name="lab_effect_spatial">空間オーディオ</string>
+    <string name="lab_effect_surround">サラウンド</string>
+    <string name="lab_effect_mono">モノラル</string>
+    <string name="lab_effect_stage">3D Sims</string>
+    <string name="lab_fx_on">オン</string>
+    <string name="lab_fx_and_other">他 %1$d 件</string>
+    <string name="preset_sheet_new">新しいプリセット</string>
+    <string name="preset_sheet_edit">プリセットを編集</string>
+    <string name="preset_sheet_taken">同じ名前のプリセットがすでにあります</string>
+    <string name="preset_sheet_delete">プリセットを削除</string>
+    <string name="preset_delete_body">プリセットは完全に削除されますが、現在のサウンド設定はそのまま残ります。</string>
+</resources>

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="customise_widgets">विजेट</string>
+    <string name="wst_size_large">बड़ा</string>
+    <string name="wst_size_square">मैदान</string>
+    <string name="wst_size_bar">छड़</string>
+    <string name="wst_lyrics">गीत</string>
+    <string name="wst_polaroid">Polaroid के बारे में</string>
+    <string name="wst_recent">हाल ही में</string>
+    <string name="wst_cover">कवर</string>
+    <string name="wst_background">पृष्ठभूमि</string>
+    <string name="wst_bg_cover">कवर</string>
+    <string name="wst_bg_light">हल्का</string>
+    <string name="wst_bg_dark">गहरा</string>
+    <string name="wst_bg_clear">स्पष्ट</string>
+    <string name="wst_continue">आगे बढ़ें</string>
+    <string name="wst_save">सहेजें</string>
+    <string name="wst_back">पीछे</string>
+    <string name="wst_play">चलाएं</string>
+    <string name="wst_pause">ब्रेक</string>
+    <string name="wst_like">पसंद</string>
+    <string name="wst_shuffle">फेंटें</string>
+    <string name="wst_recent_title">सुनते रहें</string>
+    <string name="wst_idle_title">खेलने के लिए कुछ नहीं</string>
+    <string name="wst_progress_bar">प्रोग्रेस बार</string>
+    <string name="wst_controls">नियंत्रण</string>
+    <string name="wst_vinyl">वाइनिल</string>
+    <string name="wst_full_cover">पूरा कवर</string>
+    <string name="wst_open">विजेट चुनें</string>
+    <string name="wst_open_desc">अपना संगीत पसंदीदा शैली में होम स्क्रीन पर रखें</string>
+    <string name="wst_title">विजेट की शैली</string>
+    <string name="wst_subtitle">चल रहा गाना दिखाता है</string>
+    <string name="wst_preview_hint">आपकी स्क्रीन पर यह ऐसा दिखेगा</string>
+    <string name="wst_disc">डिस्क</string>
+    <string name="wst_mini">मिनी</string>
+    <string name="wst_like_button">पसंद बटन</string>
+    <string name="wst_add">मेरी होम स्क्रीन पर रखें</string>
+    <string name="wst_pin_unsupported">आपका फ़ोन ऐप्स को विजेट जोड़ने नहीं देता। होम स्क्रीन को दबाकर रखें, विजेट खोलें और Dezzy चुनें।</string>
+    <string name="wst_recent_hint">चलाने के लिए एक पर टैप करें</string>
+    <string name="wst_idle_hint">%1$s के साथ जारी रखने के लिए टैप करें</string>
+</resources>

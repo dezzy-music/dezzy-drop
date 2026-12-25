@@ -363,6 +363,8 @@ fun VideosScreen(
                         modifier =
                             Modifier
                                 .fillMaxSize()
+                                // settings is a solid page, so the strip behind the clock is solid too
+                                .background(if (currentRoute.value.startsWith("settings")) MaterialTheme.colorScheme.background else Color.Transparent)
                                 .padding(contentPadding),
                     ) {
                         CompositionLocalProvider(LocalFlowBackdrop provides !isVideoExpanded) {
@@ -383,7 +385,7 @@ fun VideosScreen(
                                         defaultStartRoute = initialRoute,
                                         openDownloads = { navController.navigate(DOWNLOADS_ROUTE) },
                                         openLocalMedia = { navController.navigate(LOCAL_MEDIA_ROUTE) },
-                                        openMovies = { com.mochyy.mochymusic.movies.openMovies(context) },
+                                        openMovies = { com.mochyy.mochymusic.movies.openLiveTv(context) },
                                         onOpenDrawer = { scope.launch { drawerState.open() } },
                                     )
                                 }

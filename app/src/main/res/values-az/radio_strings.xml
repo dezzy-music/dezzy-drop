@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="radio_title">Radio</string>
+    <string name="radio_see_all">Hamısına bax ›</string>
+    <string name="radio_stations">Stansiyalar</string>
+    <string name="radio_offline">İnternet bağlantısı yoxdur.</string>
+    <string name="radio_station_down">Bu stansiya əlçatan deyil. Başqasını sınayın.</string>
+    <string name="radio_pause">Dayandır</string>
+    <string name="radio_online">Onlayn</string>
+    <string name="radio_genre_pop">Pop</string>
+    <string name="radio_experience_detail">Dünyanın hər yerindən canlı stansiyalar</string>
+    <string name="radio_search">Radio axtar</string>
+    <string name="radio_search_hint">Ad, şəhər və ya janr</string>
+    <string name="radio_favorites">Sevimliləriniz</string>
+    <string name="radio_favorites_empty">Stansiyanı burada saxlamaq üçün ürəyə toxunun.</string>
+    <string name="radio_popular">Populyar: %1$s</string>
+    <string name="radio_recent">Son stansiyalar</string>
+    <string name="radio_country">Ölkə seçin</string>
+    <string name="radio_country_label">%1$s %2$s</string>
+    <string name="radio_stations_for">%1$s stansiyaları</string>
+    <string name="radio_catalog_credit">radio-browser.info saytından 50.000-dən çox stansiya</string>
+    <string name="radio_vote_counts">%1$s ♥ · %2$s dinləmə</string>
+    <string name="radio_catalog_error">Radio kataloqu yüklənmədi.</string>
+    <string name="radio_empty">Stansiya tapılmadı.</string>
+    <string name="radio_favorite">Sevimli</string>
+    <string name="radio_search_song">Mahnını Dezzy-də axtar</string>
+    <string name="radio_track_history">Nələr oxunub</string>
+    <string name="radio_history_empty">Stansiya adlarını göndərəndə mahnılar burada görünür.</string>
+    <string name="radio_save_song">+ Saxla</string>
+    <string name="radio_song_saved">Bəyənilən mahnılarda saxlandı</string>
+    <string name="radio_song_missing">Dezzy-də uyğun mahnı yoxdur.</string>
+    <string name="radio_song_error">Mahnını saxlamaq olmadı. Yenidən cəhd edin.</string>
+    <string name="radio_on_station">%1$s-də</string>
+    <string name="radio_loading">Stansiyalar yüklənir</string>
+    <string name="radio_genre_lofi">Lo-fi</string>
+</resources>

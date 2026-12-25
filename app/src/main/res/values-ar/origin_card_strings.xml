@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="origin_card_queue_empty">لا توجد أغانٍ في قائمة الانتظار</string>
+    <string name="origin_card_queue_empty_hint">شغّل شيئًا في Dezzy</string>
+    <string name="origin_card_liked_empty_hint">تظهر هنا الأغاني التي تعجبك في Dezzy</string>
+    <string name="origin_card_local_empty_hint">تظهر هنا الأغاني التي تنزّلها في Dezzy</string>
+</resources>

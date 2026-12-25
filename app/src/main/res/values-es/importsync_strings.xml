@@ -49,7 +49,6 @@
     <string name="yt_sync_cancel">Cancelar</string>
     <!-- Iniciar sesión en YouTube -->
     <string name="yt_login_title">Iniciar sesión en YouTube</string>
-    <string name="yt_login_subtitle">Página oficial de inicio de sesión de Google. Dezzy nunca ve tu contraseña.</string>
     <string name="yt_login_signed_in_as">Sesión iniciada como %1$s</string>
     <string name="yt_login_signed_in_general">Sesión iniciada en YouTube</string>
     <string name="yt_login_failed">No se pudo completar el inicio de sesión. Inténtalo de nuevo.</string>

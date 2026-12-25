@@ -2,12 +2,7 @@
 
 package com.mochyy.mochymusic.ui.menu
 
-import androidx.compose.ui.res.pluralStringResource
-import com.mochyy.mochymusic.ui.component.SheetHeaderGap
-import com.mochyy.mochymusic.ui.component.SheetHeaderButton
-import com.mochyy.mochymusic.ui.component.SheetHeader
 import android.content.Intent
-import androidx.navigation.NavController
 import android.content.res.Configuration
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
@@ -18,7 +13,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.systemBars
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LocalContentColor
@@ -34,9 +28,11 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.input.TextFieldValue
@@ -45,35 +41,39 @@ import androidx.core.net.toUri
 import androidx.media3.exoplayer.offline.Download
 import androidx.media3.exoplayer.offline.DownloadRequest
 import androidx.media3.exoplayer.offline.DownloadService
-import com.mochyy.mochymusic.backend.CatalogBackend
+import androidx.navigation.NavController
 import com.mochyy.mochymusic.LocalDatabase
 import com.mochyy.mochymusic.LocalDownloadUtil
 import com.mochyy.mochymusic.LocalPlayerConnection
 import com.mochyy.mochymusic.R
+import com.mochyy.mochymusic.backend.CatalogBackend
 import com.mochyy.mochymusic.db.entities.Playlist
-import com.mochyy.mochymusic.db.entities.SpeedDialItem
 import com.mochyy.mochymusic.db.entities.PlaylistSong
 import com.mochyy.mochymusic.db.entities.Song
+import com.mochyy.mochymusic.db.entities.SpeedDialItem
 import com.mochyy.mochymusic.extensions.toMediaItem
 import com.mochyy.mochymusic.playback.ExoDownloadService
-import com.mochyy.mochymusic.playlistcover.PlaylistCoverStore
 import com.mochyy.mochymusic.playback.queues.ListQueue
 import com.mochyy.mochymusic.playback.queues.YouTubeQueue
+import com.mochyy.mochymusic.playlistcover.PlaylistCoverStore
 import com.mochyy.mochymusic.ui.component.DefaultDialog
 import com.mochyy.mochymusic.ui.component.LocalMenuState
-import com.mochyy.mochymusic.ui.component.showEditPlaylistSheet
 import com.mochyy.mochymusic.ui.component.Material3MenuGroup
 import com.mochyy.mochymusic.ui.component.Material3MenuItemData
 import com.mochyy.mochymusic.ui.component.NewAction
 import com.mochyy.mochymusic.ui.component.NewActionGrid
 import com.mochyy.mochymusic.ui.component.PlaylistListItem
+import com.mochyy.mochymusic.ui.component.SheetHeader
+import com.mochyy.mochymusic.ui.component.SheetHeaderButton
+import com.mochyy.mochymusic.ui.component.SheetHeaderGap
+import com.mochyy.mochymusic.ui.component.SkeletonMark
 import com.mochyy.mochymusic.ui.component.TextFieldDialog
+import com.mochyy.mochymusic.ui.component.showEditPlaylistSheet
+import java.time.LocalDateTime
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import java.time.LocalDateTime
-import androidx.compose.ui.graphics.Color
 
 @Composable
 fun PlaylistMenu(
@@ -230,12 +230,16 @@ fun PlaylistMenu(
         subtitle = pluralStringResource(R.plurals.pc_detail_songs, playlist.songCount, playlist.songCount),
         trailing = if (playlist.playlist.isEditable != true) {
             {
+                val likeTarget = com.mochyy.mochymusic.ui.player.rememberLikeTarget()
                 SheetHeaderButton(
                     icon = if (dbPlaylist?.playlist?.bookmarkedAt != null) R.drawable.favorite else R.drawable.favorite_border,
                     tint = if (dbPlaylist?.playlist?.bookmarkedAt != null) MaterialTheme.colorScheme.error else com.mochyy.mochymusic.ui.theme.AppThemeState.palette.primary,
+                    modifier = likeTarget.modifier,
                     onClick = {
-                        database.query {
-                            dbPlaylist?.playlist?.toggleLike()?.let { update(it) }
+                        likeTarget.like(dbPlaylist?.playlist?.bookmarkedAt != null) {
+                            database.query {
+                                dbPlaylist?.playlist?.toggleLike()?.let { update(it) }
+                            }
                         }
                     },
                 )
@@ -492,10 +496,7 @@ fun PlaylistMenu(
                                     Material3MenuItemData(
                                         title = { Text(text = stringResource(R.string.downloading)) },
                                         icon = {
-                                            CircularProgressIndicator(
-                                                modifier = Modifier.size(24.dp),
-                                                strokeWidth = 2.dp
-                                            )
+                                            SkeletonMark(modifier = Modifier.size(24.dp))
                                         },
                                         onClick = {
                                             showRemoveDownloadDialog = true

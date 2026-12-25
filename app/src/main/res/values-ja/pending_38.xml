@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vault_password_button">保管庫パスワードでロック解除</string>
+    <string name="vault_password_locked">保管庫はロックされています。パスワード、または有効な場合は生体認証で解除してください。</string>
+    <string name="vault_password_create">保管庫パスワードを作成</string>
+    <string name="vault_password_change">パスワードを変更</string>
+    <string name="vault_password_help">保管庫専用のPINまたはパスワードを4文字以上で設定してください。</string>
+    <string name="vault_password_current">現在のパスワード</string>
+    <string name="vault_password_label">保管庫のPINまたはパスワード</string>
+    <string name="vault_password_repeat">パスワードを再入力</string>
+    <string name="vault_password_invalid">4文字以上で、同じパスワードを2回入力してください。</string>
+    <string name="vault_password_wrong">保管庫パスワードが正しくありません。</string>
+    <string name="vault_password_save_error">変更を保存できませんでした。もう一度お試しください。</string>
+    <string name="vault_password_forgot">パスワードをお忘れですか？</string>
+    <string name="vault_reset_title">保管庫を消去</string>
+    <string name="vault_reset_body">パスワードは復元できません。保管庫を消去すると中の動画はすべて永久に削除されます。その後新しいパスワードを設定できます。</string>
+    <string name="vault_biometric">生体認証でロック解除</string>
+    <string name="vault_biometric_enable">強力な生体認証を許可</string>
+    <string name="open_map_unavailable">地図は利用できません</string>
+</resources>

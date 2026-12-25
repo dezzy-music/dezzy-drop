@@ -28,4 +28,9 @@
     <string name="xmix_effect_reverb">Reverberação intensa</string>
     <string name="xmix_effect_filter">Variação de filtro</string>
     <string name="xmix_test_title">Testar nesta música</string>
+    <string name="xmix_gapless_desc">Faixas de álbum que emendam uma na outra tocam sem mixagem</string>
+    <string name="xmix_art_transition">Transição da capa</string>
+    <string name="xmix_art_transition_desc">A capa aparece aos poucos enquanto as músicas se misturam</string>
+    <string name="xmix_mini_art_transition">Transição da capa no mini player</string>
+    <string name="xmix_mini_art_transition_desc">O mesmo no mini player</string>
 </resources>

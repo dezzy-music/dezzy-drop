@@ -119,7 +119,7 @@ internal fun VideoStage(
     val canSkipChapters = prefs.chapterSkipGestureEnabled && chapterStartsMs.isNotEmpty() && !playerState.isLive
     val playerManager = remember { EnhancedPlayerManager.getInstance() }
     val skipChapter by rememberUpdatedState { forward: Boolean ->
-        val position = playerManager.getPlayer()?.currentPosition ?: screenState.currentPosition
+        val position = if (playerManager.getPlayer() != null) playerManager.getCurrentPosition() else screenState.currentPosition
         chapterSkipTarget(chapterStartsMs, position, forward)?.let { index ->
             playerManager.seekTo(chapterStartsMs[index], exact = true)
             screenState.showSeekBackAnimation = false
@@ -269,8 +269,10 @@ internal fun VideoStage(
                     .clipToBounds()
                     .graphicsLayer {
                         if (!isMinimized) {
-                            scaleX = screenState.zoomScale
-                            scaleY = screenState.zoomScale
+                            // A picture pinched smaller than the view would sit shrunken in the PiP window.
+                            val zoom = if (localIsInPipMode) maxOf(1f, screenState.zoomScale) else screenState.zoomScale
+                            scaleX = zoom
+                            scaleY = zoom
                             translationX = screenState.zoomOffsetX
                             translationY = screenState.zoomOffsetY
                         }

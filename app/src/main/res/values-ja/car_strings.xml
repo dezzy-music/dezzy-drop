@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="car_home_empty">スマホで数曲再生すると、おすすめがここに表示されます！</string>
+    <string name="car_recent_lists">アルバムとプレイリスト</string>
+    <string name="car_recent_empty">再生した曲がここに表示されます。</string>
+    <string name="car_list_empty">まだ何もありません。</string>
+    <string name="car_couldnt_load">読み込めませんでした。接続を確認して再試行してください。</string>
+    <string name="car_lyrics_on_player">プレーヤーに表示</string>
+    <string name="car_lyrics_none">この曲の歌詞はありません。</string>
+    <string name="car_lyrics_player_on">運転中にプレーヤーへ歌詞が表示されるようになりました（ベータ機能）。</string>
+    <string name="car_lyrics_player_off">プレーヤーの歌詞表示はオフです。</string>
+    <string name="car_pair_code">ペアリングコード</string>
+    <string name="car_pair_how">ペアリング方法</string>
+    <string name="car_pair_steps">もう一方のスマホでDezzyを開き、設定 › デバイス連携 › デバイスを追加 に進んでこのコードを入力してください。同じWi-Fiが必要です。</string>
+    <string name="car_pair_waiting">未接続。ペアリングするスマホを待機しています。</string>
+    <string name="car_pair_connected">%1$s に接続中</string>
+    <plurals name="car_pair_connected_more">
+        <item quantity="other">%1$s と他 %2$d 台のスマホに接続中</item>
+    </plurals>
+    <string name="car_pair_getting_code">コードを取得中…</string>
+</resources>

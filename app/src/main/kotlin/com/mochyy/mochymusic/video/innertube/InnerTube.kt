@@ -3,6 +3,7 @@ package com.mochyy.mochymusic.video.innertube
 
 import android.net.ConnectivityManager
 import android.util.Log
+import androidx.annotation.VisibleForTesting
 import com.mochyy.mochymusic.video.VideoInit
 import com.mochyy.mochymusic.video.data.local.PlayerPreferences
 import com.mochyy.mochymusic.video.innertube.models.Context
@@ -36,6 +37,8 @@ import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.put
 import kotlinx.serialization.json.putJsonObject
 import okhttp3.ConnectionPool
+import okhttp3.HttpUrl
+import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 import okhttp3.OkHttpClient
 import okhttp3.Protocol
 import java.net.Proxy
@@ -105,6 +108,15 @@ class InnerTube {
 
     var useLoginForBrowse: Boolean = false
 
+    @VisibleForTesting
+    internal var playerWebUrl: String = "${YouTubeClient.ORIGIN_YOUTUBE}/youtubei/v1/player"
+
+    @VisibleForTesting
+    internal var youtubeApiUrlOverride: String? = null
+
+    @VisibleForTesting
+    internal var isTrustedAuthTarget: (HttpUrl) -> Boolean = YouTubeWebAuth::isTrustedYouTubeAuthUrl
+
     internal var webClients = WebClients(fetchServiceWorker = ::getServiceWorker)
 
     private fun sanitizeLocale(value: YouTubeLocale): YouTubeLocale =
@@ -153,6 +165,7 @@ class InnerTube {
             // PERFORMANCE OPTIMIZED: Enhanced network configuration
             engine {
                 config {
+                    addNetworkInterceptor(YouTubeAuthGuardInterceptor { isTrustedAuthTarget })
                     FlowRequestLog.install(this)
                     connectionPool(SharedConnectionPool.pool)
 
@@ -499,13 +512,19 @@ class InnerTube {
         apiUrl: String? = null,
         fieldMask: String? = null,
     ) = withRetry {
-        httpClient.post(apiUrl?.let { "${it}player" } ?: "player") {
-            ytClient(client, setLogin = true, apiUrl = apiUrl)
+        val resolvedApiUrl =
+            if (apiUrl == YouTubeClient.API_URL_YOUTUBE && youtubeApiUrlOverride != null) {
+                youtubeApiUrlOverride
+            } else {
+                apiUrl
+            }
+        httpClient.post(resolvedApiUrl?.let { "${it}player" } ?: "player") {
+            ytClient(client, setLogin = false, apiUrl = apiUrl)
             fieldMask?.let { header("X-Goog-FieldMask", it) }
             setBody(
                 PlayerBody(
                     context =
-                        client.toContext(localeOverride ?: locale, visitorData, dataSyncId).let {
+                        client.toContext(localeOverride ?: locale, visitorData, null).let {
                             if (client.isEmbedded) {
                                 it.copy(
                                     thirdParty =
@@ -551,22 +570,35 @@ class InnerTube {
         cpn: String?,
         reloadToken: String? = null,
         client: YouTubeClient = YouTubeClient.WEB,
+        account: YouTubeAccountCredentials? = null,
     ) = withRetry {
-        httpClient.post("https://www.youtube.com/youtubei/v1/player") {
+        val targetUrl = playerWebUrl
+        val parsedTarget = targetUrl.toHttpUrlOrNull()
+        val authHeaders =
+            if (account != null && client.loginSupported && parsedTarget != null && isTrustedAuthTarget(parsedTarget)) {
+                YouTubeWebAuth.buildAuthHeaders(account, YouTubeClient.ORIGIN_YOUTUBE)
+            } else {
+                emptyMap()
+            }
+        httpClient.post(targetUrl) {
             headers {
                 append("X-Goog-Api-Format-Version", "1")
                 append("X-YouTube-Client-Name", client.clientId)
                 append("X-YouTube-Client-Version", client.clientVersion)
+                if (authHeaders.isNotEmpty()) {
+                    append("Origin", YouTubeClient.ORIGIN_YOUTUBE)
+                }
                 append("X-Origin", "https://www.youtube.com")
                 append("Referer", "https://www.youtube.com/")
                 visitorData?.let { append("X-Goog-Visitor-Id", it) }
+                authHeaders.forEach { (name, value) -> append(name, value) }
             }
             contentType(ContentType.Application.Json)
             userAgent(client.userAgent)
             parameter("prettyPrint", false)
             setBody(
                 PlayerBody(
-                    context = client.toContext(locale, visitorData, null),
+                    context = client.toContext(locale, visitorData, if (authHeaders.isNotEmpty()) account?.dataSyncId else null),
                     videoId = videoId,
                     playlistId = null,
                     playbackContext =

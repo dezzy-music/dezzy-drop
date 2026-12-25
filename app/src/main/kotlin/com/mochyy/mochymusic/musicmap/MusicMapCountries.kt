@@ -13,14 +13,20 @@ import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import java.io.DataInputStream
 import java.util.Locale
+import com.mochyy.mochymusic.i18n.appText
 
 internal data class Country(
     val code: String,
-    val name: String,
+    private val fallbackName: String,
     val latitude: Double,
     val longitude: Double,
     val minZoom: Double = 0.0,
-)
+) {
+    /** The country name in the app language, worked out each time it is read so a language change shows. */
+    val name: String
+        get() = if (code == "ZZ") appText(R.string.radio_world)
+        else Locale.forLanguageTag("und-" + code).getDisplayCountry(Locale.getDefault()).ifBlank { fallbackName }
+}
 
 internal object MusicMapCountries {
     val WORLD = Country("ZZ", "Mundial", 15.0, 0.0)

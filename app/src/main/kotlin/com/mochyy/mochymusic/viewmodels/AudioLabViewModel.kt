@@ -39,6 +39,8 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import javax.inject.Inject
 import kotlin.math.abs
+import com.mochyy.mochymusic.R
+import com.mochyy.mochymusic.i18n.appText
 
 sealed interface AutoEqIndex {
     data object Loading : AutoEqIndex
@@ -171,7 +173,7 @@ class AudioLabViewModel @Inject constructor(
         indexJob = viewModelScope.launch {
             if (_index.value !is AutoEqIndex.Ready) _index.value = AutoEqIndex.Loading
             _index.value = runCatching { AutoEqIndex.Ready(autoEq.models(refresh)) }
-                .getOrElse { AutoEqIndex.Failed(it.message ?: "Couldn't reach the AutoEq database") }
+                .getOrElse { AutoEqIndex.Failed(it.message ?: appText(R.string.txt_couldn_t_reach_the_autoeq)) }
         }
     }
 
@@ -201,7 +203,7 @@ class AudioLabViewModel @Inject constructor(
                         ),
                     )
                 }
-            }.onFailure { _error.value = "Couldn't load ${entry.name}. Check your connection." }
+            }.onFailure { _error.value = appText(R.string.txt_couldn_t_load_check_your, entry.name) }
             _busy.value = null
         }
     }
@@ -332,11 +334,11 @@ fun frequencyLabel(hz: Double): String = when {
 fun gainLabel(db: Double): String = (if (db > 0.04) "+" else if (db < -0.04) "−" else "") + String.format("%.1f dB", abs(db))
 
 fun filterTypeLabel(type: FilterType): String = when (type) {
-    FilterType.PK -> "Peak"
-    FilterType.LSC -> "Low shelf"
-    FilterType.HSC -> "High shelf"
-    FilterType.LPQ -> "Low pass"
-    FilterType.HPQ -> "High pass"
+    FilterType.PK -> appText(R.string.aa_peak)
+    FilterType.LSC -> appText(R.string.eqx_filter_low_shelf)
+    FilterType.HSC -> appText(R.string.eqx_filter_high_shelf)
+    FilterType.LPQ -> appText(R.string.eqx_filter_low_pass)
+    FilterType.HPQ -> appText(R.string.eqx_filter_high_pass)
 }
 
 /** whether a band is doing anything, for the "On · Custom" line */

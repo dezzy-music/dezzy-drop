@@ -35,6 +35,8 @@ data class VideoPlayerUiState(
     val errorHint: String? = null,
     /** The error is a bot wall, which a fresh YouTube session may get past. */
     val errorOffersSessionReset: Boolean = false,
+    /** YouTube asked to sign in or the saved session expired. */
+    val errorOffersSignIn: Boolean = false,
     val savedPosition: Long? = null,
     val isAdaptiveMode: Boolean = false,
     val isSubscribed: Boolean = false,
@@ -94,6 +96,7 @@ data class VideoPlayerUiState(
             error = null,
             errorHint = null,
             errorOffersSessionReset = false,
+            errorOffersSignIn = false,
             videoStream = null,
             audioStream = null,
             streamSizes = emptyMap(),

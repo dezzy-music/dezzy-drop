@@ -204,9 +204,9 @@ internal fun FontSection(state: FontSectionState) {
         Column(modifier = Modifier.weight(1f)) {
             Text(
                 text = stringResource(R.string.customise_font_open_customizer),
-                style = CardLabelStyle.copy(fontSize = 16.sp, lineHeight = 20.sp),
+                style = CardLabelStyle.copy(fontSize = 15.sp, lineHeight = 19.sp, hyphens = androidx.compose.ui.text.style.Hyphens.Auto),
                 color = LabColors.Primary,
-                maxLines = 2,
+                maxLines = 3,
                 overflow = TextOverflow.Ellipsis,
             )
             Spacer(Modifier.height(5.dp))

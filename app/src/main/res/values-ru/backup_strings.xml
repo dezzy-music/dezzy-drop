@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="backup_page_subtitle">Твои плейлисты, лайки, статистика, итоги, профиль, настройки и видео в личном облаке.</string>
+    <string name="backup_dropbox_notice">Резервное копирование в Dropbox ещё тестируется. Подключиться могут только первые 500 человек, и Dropbox может приостановить новые входы до одобрения Dezzy. Если не пускает, у WebDAV ограничений нет.</string>
+    <string name="backup_restored">Восстановлено. Dezzy перезапускается…</string>
+    <plurals name="backup_every_minutes">
+        <item quantity="one">Каждую минуту</item>
+        <item quantity="few">Каждые %d минуты</item>
+        <item quantity="many">Каждые %d минут</item>
+        <item quantity="other">Каждые %d минуты</item>
+    </plurals>
+    <plurals name="backup_every_hours">
+        <item quantity="one">Каждый час</item>
+        <item quantity="few">Каждые %d часа</item>
+        <item quantity="many">Каждые %d часов</item>
+        <item quantity="other">Каждые %d часа</item>
+    </plurals>
+    <plurals name="backup_every_days">
+        <item quantity="one">Каждый день</item>
+        <item quantity="few">Каждые %d дня</item>
+        <item quantity="many">Каждые %d дней</item>
+        <item quantity="other">Каждые %d дня</item>
+    </plurals>
+    <plurals name="backup_every_weeks">
+        <item quantity="one">Каждую неделю</item>
+        <item quantity="few">Каждые %d недели</item>
+        <item quantity="many">Каждые %d недель</item>
+        <item quantity="other">Каждые %d недели</item>
+    </plurals>
+    <plurals name="backup_keep_count">
+        <item quantity="one">%d копия</item>
+        <item quantity="few">%d копии</item>
+        <item quantity="many">%d копий</item>
+        <item quantity="other">%d копии</item>
+    </plurals>
+    <string name="backup_restore_body">Выбери копию. Твоя медиатека, статистика и настройки заменятся данными из неё, после чего Dezzy перезапустится. Скачанные треки останутся на месте.</string>
+    <string name="backup_restore_item">%1$s · %2$s</string>
+    <string name="webdav_body">Копии сохраняются в папку Dezzy Backups по этому адресу. Пароль остаётся на телефоне и никогда не попадает в копию.</string>
+    <string name="webdav_address_hint">https://cloud.example.com/remote.php/dav/files/you/</string>
+    <string name="cloud_problem_signed_out">Dezzy больше не авторизован там. Войди снова, чтобы продолжить резервное копирование.</string>
+    <string name="backup_what_title">Что сохранять</string>
+    <string name="backup_what_data_music">Музыка: плейлисты, лайки, статистика, профиль и настройки</string>
+    <string name="backup_what_data_videos">Видео: подписки, лайки, история, плейлисты и заметки</string>
+    <string name="backup_what_downloads_title">Включить загрузки</string>
+    <string name="backup_what_downloads_sizes">Треки %1$s · Видео %2$s</string>
+    <string name="backup_what_downloads_webdav_only">Загрузки копируются только в WebDAV (твой сервер или NAS): в бесплатных Dropbox и OneDrive недостаточно места.</string>
+    <string name="backup_wifi_charging_title">Только по Wi-Fi и на зарядке</string>
+    <string name="backup_wifi_charging_desc">Экономит мобильный трафик и батарею</string>
+    <string name="backup_uploading_downloads">Выгрузка загрузок</string>
+    <string name="backup_downloading_downloads">Скачивание загрузок</string>
+    <string name="backup_downloads_progress">%1$d из %2$d файлов · продолжится, даже если закрыть приложение</string>
+    <string name="backup_downloads_bytes">%1$s / %2$s</string>
+    <string name="backup_downloads_notif_channel">Облачные загрузки</string>
+    <string name="backup_downloads_notif_upload">Резервное копирование загрузок</string>
+    <string name="backup_downloads_notif_download">Восстановление загрузок</string>
+    <string name="backup_downloads_notif_restart">Перезапусти Dezzy, чтобы завершить восстановление скачанных треков</string>
+    <string name="backup_downloads_restore_offer_title">На WebDAV найдены загрузки</string>
+    <string name="backup_downloads_restore_offer_desc">Верни сохранённые треки и видео на этот телефон в фоновом режиме.</string>
+    <string name="backup_downloads_restore_offer_btn">Восстановить загрузки</string>
+</resources>

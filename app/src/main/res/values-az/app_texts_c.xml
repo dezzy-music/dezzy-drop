@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="txt_c_answered">%1$s %2$d cavabını verdi</string>
+    <string name="txt_c_asking_for_the_stream">Yayım istənilir…</string>
+    <string name="txt_c_didn_t_answer">%1$s cavab vermədi</string>
+    <string name="txt_c_find_the_song">Mahnını tap</string>
+    <string name="txt_c_lol_nice_try">hahaha, yaxşı cəhd idi</string>
+    <string name="txt_c_no_matching_recording_of">“%1$s” üçün uyğun yazı yoxdur</string>
+    <string name="txt_c_no_matching_recording_on">%1$s-də uyğun yazı yoxdur</string>
+    <string name="txt_c_not_on">%1$s-də yoxdur</string>
+    <string name="txt_c_searching">%1$s-də axtarılır…</string>
+</resources>

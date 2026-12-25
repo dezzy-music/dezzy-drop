@@ -19,6 +19,10 @@ import androidx.compose.ui.res.stringResource
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.mochyy.mochymusic.R
+import com.mochyy.mochymusic.constants.SYSTEM_DEFAULT
+import com.mochyy.mochymusic.i18n.AppLanguage
+import com.mochyy.mochymusic.ui.screens.settings.appLanguageNativeName
+import com.mochyy.mochymusic.ui.screens.settings.rememberAppLanguagePicker
 import com.mochyy.mochymusic.video.data.local.CONTENT_LANGUAGE_FOLLOW_APP
 import com.mochyy.mochymusic.video.data.translation.TranslationServerType
 import com.mochyy.mochymusic.video.data.translation.TranslationSettings
@@ -28,12 +32,10 @@ import com.mochyy.mochymusic.video.ui.components.settings.switch
 import com.mochyy.mochymusic.video.ui.components.shared.FlowChoice
 import com.mochyy.mochymusic.video.ui.components.shared.FlowChoiceDialog
 import com.mochyy.mochymusic.video.ui.screens.settings.index.LanguageRegionIndex
-import com.mochyy.mochymusic.video.utils.AppLanguageManager
 import com.mochyy.mochymusic.video.utils.RegionCatalog
 import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 
 private enum class LanguageRegionDialog {
-    APP_LANGUAGE,
     CONTENT_LANGUAGE,
     CONTENT_COUNTRY,
     TRANSLATE_WITH,
@@ -49,7 +51,6 @@ internal fun LanguageRegionScreen(
     viewModel: LanguageRegionViewModel = hiltViewModel(),
 ) {
     val context = LocalContext.current
-    val appLanguage by viewModel.appLanguage.collectAsStateWithLifecycle()
     val contentLanguage by viewModel.contentLanguage.collectAsStateWithLifecycle()
     val contentCountry by viewModel.contentCountry.collectAsStateWithLifecycle()
     val translation by viewModel.translation.collectAsStateWithLifecycle()
@@ -57,15 +58,10 @@ internal fun LanguageRegionScreen(
 
     val systemDefault = stringResource(R.string.vid_settings_language_system_default)
     val followApp = stringResource(R.string.vid_music_content_language_follow_app)
-    val appLanguages = remember { AppLanguageManager.getSupportedLanguages() }
-    val normalizedAppLanguage = AppLanguageManager.normalizeLanguageTag(appLanguage)
-    val appLanguageLabel =
-        if (normalizedAppLanguage == AppLanguageManager.SYSTEM_DEFAULT) {
-            systemDefault
-        } else {
-            appLanguages.firstOrNull { it.tag == normalizedAppLanguage }?.nativeName
-                ?: AppLanguageManager.getLanguageLabel(normalizedAppLanguage)
-        }
+    // the same choice as the one in the app's own settings: videos have no language apart
+    val appLanguage = remember(context) { AppLanguage.selection(context) }
+    val appLanguageLabel = if (appLanguage == SYSTEM_DEFAULT) systemDefault else appLanguageNativeName(appLanguage)
+    val pickAppLanguage = rememberAppLanguagePicker()
     val contentLanguageLabel =
         viewModel.contentLanguages.firstOrNull { it.tag == contentLanguage }?.nativeName ?: followApp
     val countryLabel = remember(contentCountry) { RegionCatalog.displayName(contentCountry) }
@@ -81,7 +77,7 @@ internal fun LanguageRegionScreen(
                 value = appLanguageLabel,
                 icon = Icons.Outlined.Language,
                 showChevron = false,
-                onClick = { dialog = LanguageRegionDialog.APP_LANGUAGE },
+                onClick = pickAppLanguage,
             )
             nav(
                 LanguageRegionIndex.contentLanguage,
@@ -144,30 +140,6 @@ internal fun LanguageRegionScreen(
     }
 
     when (dialog) {
-        LanguageRegionDialog.APP_LANGUAGE -> {
-            FlowChoiceDialog(
-                title = stringResource(R.string.vid_settings_language_dialog_title),
-                options =
-                    listOf(
-                        FlowChoice(
-                            AppLanguageManager.SYSTEM_DEFAULT,
-                            systemDefault,
-                            stringResource(R.string.vid_settings_item_app_language_subtitle),
-                        ),
-                    ) +
-                        appLanguages.map { option ->
-                            FlowChoice(option.tag, option.nativeName, option.localizedName.takeIf { it != option.nativeName })
-                        },
-                selected = normalizedAppLanguage,
-                onSelect = { tag ->
-                    viewModel.setAppLanguage(tag).invokeOnCompletion {
-                        if (!AppLanguageManager.systemStoresLanguage) AppLanguageManager.activityContext(context)?.recreate()
-                    }
-                },
-                onDismiss = { dialog = null },
-            )
-        }
-
         LanguageRegionDialog.CONTENT_LANGUAGE -> {
             FlowChoiceDialog(
                 title = stringResource(R.string.vid_music_content_language_dialog_title),

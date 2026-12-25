@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="integration_backup_desc">Sichere deine Mediathek und Statistiken in deiner eigenen Cloud</string>
+    <string name="backup_page_subtitle">Deine Playlists, Likes, Hörstatistiken, Rückblick, Profil, Einstellungen und Videos in deiner persönlichen Cloud.</string>
+    <string name="backup_group_where">Sichern in</string>
+    <string name="backup_not_set_up">In diesem Build nicht eingerichtet</string>
+    <string name="backup_webdav_connected">Sichert in %1$s</string>
+    <string name="backup_waiting_browser">Anmeldung im Browser abschließen</string>
+    <string name="backup_finishing_sign_in">Anmeldung läuft…</string>
+    <string name="backup_no_browser">Auf diesem Handy gibt es keinen Browser zum Anmelden.</string>
+    <string name="backup_dropbox_notice">Das Dropbox-Backup ist noch im Test. Nur die ersten 500 Personen können sich verbinden, und Dropbox kann neue Logins vorher stoppen, bis Dezzy freigegeben ist. Wenn Dropbox dich nicht lässt: WebDAV hat kein Limit.</string>
+    <string name="backup_connected_toast">Verbunden. Deine Backups gehen jetzt an %1$s.</string>
+    <string name="backup_group_backups">Backups</string>
+    <string name="backup_now">Jetzt sichern</string>
+    <string name="backup_last">Letztes Backup %1$s · %2$s</string>
+    <string name="backup_connect_first">Verbinde oben zuerst eine Cloud</string>
+    <string name="backup_packing">Wird gepackt… %1$d%%</string>
+    <string name="backup_uploading">Wird hochgeladen… %1$d%%</string>
+    <string name="backup_downloading">Wird heruntergeladen… %1$d%%</string>
+    <string name="backup_unpacking">Wird entpackt… %1$d%%</string>
+    <string name="backup_restored">Wiederhergestellt. Dezzy startet neu…</string>
+    <string name="backup_done_toast">Gesichert in %1$s</string>
+    <string name="backup_last_failed">Das letzte automatische Backup hat nicht geklappt. %1$s</string>
+    <string name="backup_auto_title">Automatisch sichern</string>
+    <string name="backup_auto_desc">Läuft im Hintergrund bei aktiver Verbindung und überspringt Durchgänge ohne Änderungen</string>
+    <string name="backup_every">Wie oft</string>
+    <string name="backup_keep">In der Cloud behalten</string>
+    <string name="backup_keep_note">Nach jedem Backup werden die ältesten dieses Handys gelöscht, damit nur so viele bleiben. Backups anderer Handys bleiben unberührt.</string>
+    <plurals name="backup_every_minutes">
+        <item quantity="one">Jede Minute</item>
+        <item quantity="other">Alle %d Minuten</item>
+    </plurals>
+    <plurals name="backup_every_hours">
+        <item quantity="one">Jede Stunde</item>
+        <item quantity="other">Alle %d Stunden</item>
+    </plurals>
+    <plurals name="backup_every_days">
+        <item quantity="one">Jeden Tag</item>
+        <item quantity="other">Alle %d Tage</item>
+    </plurals>
+    <plurals name="backup_every_weeks">
+        <item quantity="one">Jede Woche</item>
+        <item quantity="other">Alle %d Wochen</item>
+    </plurals>
+    <plurals name="backup_keep_count">
+        <item quantity="one">%d Backup</item>
+        <item quantity="other">%d Backups</item>
+    </plurals>
+    <string name="backup_restore_body">Wähle eines aus. Mediathek, Statistiken und Einstellungen werden durch den Inhalt ersetzt, dann startet Dezzy neu. Heruntergeladene Songs bleiben unverändert.</string>
+    <string name="backup_restore_loading">Suche in deiner Cloud…</string>
+    <string name="backup_restore_empty">Dort liegen noch keine Backups.</string>
+    <string name="backup_restore_item">%1$s · %2$s</string>
+    <string name="backup_restore_this">Wiederherstellen und neu starten</string>
+    <string name="webdav_title">WebDAV-Server verbinden</string>
+    <string name="webdav_body">Backups landen im Ordner „Dezzy Backups“ unter dieser Adresse. Dein Passwort bleibt auf diesem Handy und kommt nie ins Backup.</string>
+    <string name="webdav_address_hint">https://cloud.example.com/remote.php/dav/files/you/</string>
+    <string name="webdav_username_hint">Dein Benutzername</string>
+    <string name="webdav_password_hint">Dein Passwort oder App-Passwort</string>
+    <string name="cloud_problem_offline">Cloud nicht erreichbar. Prüfe deine Verbindung und versuche es erneut.</string>
+    <string name="cloud_problem_signed_out">Dezzy ist dort nicht mehr angemeldet. Melde dich neu an, um weiter zu sichern.</string>
+    <string name="cloud_problem_wrong_login">Der Server hat Benutzername oder Passwort abgelehnt.</string>
+    <string name="cloud_problem_bad_address">Das sieht nicht nach einer Serveradresse aus.</string>
+    <string name="cloud_problem_not_found">Dieser Ordner wurde auf dem Server nicht gefunden. Prüfe die Adresse.</string>
+    <string name="cloud_problem_not_webdav">Diese Adresse antwortet nicht wie ein WebDAV-Server. Prüfe sie und versuche es erneut.</string>
+    <string name="cloud_problem_full">Deine Cloud ist voll. Gib dort Speicherplatz frei und versuche es erneut.</string>
+    <string name="cloud_problem_no_room">Backup konnte nicht gepackt werden. Mach auf diesem Handy etwas Platz frei und versuche es erneut.</string>
+    <string name="cloud_problem_busy">Die Cloud ist gerade überlastet. Versuche es gleich noch einmal.</string>
+    <string name="cloud_problem_denied">Du hast auf der Anmeldeseite abgelehnt, daher ist nichts verbunden.</string>
+    <string name="cloud_problem_expired">Dieser Anmeldelink war abgelaufen. Versuche dich erneut anzumelden.</string>
+    <string name="backup_what_title">Was gesichert wird</string>
+    <string name="backup_what_data_music">Musik: Playlists, Likes, Statistiken, Profil und Einstellungen</string>
+    <string name="backup_what_data_videos">Videos: Abos, Likes, Verlauf, Playlists und Notizen</string>
+    <string name="backup_what_downloads_title">Downloads einschließen</string>
+    <string name="backup_what_downloads_sizes">Songs %1$s · Videos %2$s</string>
+    <string name="backup_what_downloads_webdav_only">Downloads werden nur per WebDAV gesichert (eigener Server oder NAS): kostenloses Dropbox und OneDrive haben nicht genug Platz.</string>
+    <string name="backup_wifi_charging_title">Nur im WLAN und beim Laden</string>
+    <string name="backup_wifi_charging_desc">Spart mobile Daten und Akku</string>
+    <string name="backup_uploading_downloads">Downloads werden hochgeladen</string>
+    <string name="backup_downloading_downloads">Downloads werden heruntergeladen</string>
+    <string name="backup_downloads_progress">%1$d von %2$d Dateien · läuft weiter, auch wenn du die App schließt</string>
+    <string name="backup_downloads_bytes">%1$s / %2$s</string>
+    <string name="backup_downloads_notif_channel">Cloud-Downloads</string>
+    <string name="backup_downloads_notif_upload">Downloads werden gesichert</string>
+    <string name="backup_downloads_notif_download">Downloads werden wiederhergestellt</string>
+    <string name="backup_downloads_notif_restart">Starte Dezzy neu, um die Wiederherstellung deiner Downloads abzuschließen</string>
+    <string name="backup_downloads_restore_offer_title">Downloads auf WebDAV gefunden</string>
+    <string name="backup_downloads_restore_offer_desc">Hol deine gesicherten Songs und Videos im Hintergrund auf dieses Handy zurück.</string>
+    <string name="backup_downloads_restore_offer_btn">Downloads wiederherstellen</string>
+</resources>

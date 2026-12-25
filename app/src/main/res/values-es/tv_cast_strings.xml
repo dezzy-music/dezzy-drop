@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- transmitir a la tele y dispositivos -->
+    <string name="menu_change_output">Dispositivos</string>
+    <string name="cast_couldnt_connect">No se pudo conectar con %1$s. Comprueba que esté encendido y en la misma red Wi-Fi.</string>
+    <string name="cast_song_failed">%1$s no pudo reproducir esta canción.</string>
+    <string name="cast_lost">Se perdió la conexión con %1$s. Ahora suena aquí.</string>
+    <string name="cast_connecting">Conectando…</string>
+    <string name="cast_reconnecting">Reconectando con %1$s…</string>
+    <string name="tvc_playing_here_now">Reproduciendo aquí ahora</string>
+    <string name="tvc_disconnect">Desconectar</string>
+    <string name="tvc_live">En vivo</string>
+    <string name="tvc_this_phone_detail">La canción sigue donde va</string>
+    <string name="tvc_switch_to">Cambiar a</string>
+    <string name="tvc_tv_style">Estilo en la tele</string>
+    <string name="tvc_style_lyrics">Letra</string>
+    <string name="tvc_style_cover">Carátula</string>
+    <string name="tvc_style_polaroid">Polaroid</string>
+    <string name="tvc_style_video">Video</string>
+    <string name="tvc_subtitled">Subtitulado</string>
+    <string name="tvc_normal">Normal</string>
+    <string name="tvc_official_video">Video oficial</string>
+    <string name="tvc_official_video_desc">Se ve cuando la canción tiene video</string>
+    <string name="tvc_video_fallback">Si no tiene video oficial, se muestra la Carátula.</string>
+    <string name="tvc_seek_bar">Posición de la canción</string>
+    <string name="tvc_volume">Volumen</string>
+    <string name="customise_tv_styles">Estilos de la tele</string>
+    <string name="cast_tv_no_video">Esta canción no tiene video oficial</string>
+    <string name="cast_tv_no_sync">No se pudo ajustar la letra a este video</string>
+    <string name="cast_tv_preparing">Preparando…</string>
+    <string name="cast_tv_unsupported">La tele no puede reproducir este archivo, se omitió</string>
+    <string name="cast_tv_radio_codec">La tele no puede reproducir esta emisora, sigue sonando aquí</string>
+    <string name="cast_tv_radio_dropped">La emisora se cortó en la tele, sigue sonando aquí</string>
+    <string name="cast_tv_external_failed">%1$s no pudo reproducir esto.</string>
+    <string name="cast_roku_open_channel">Abre el canal Dezzy en tu tele para conectar.</string>
+    <string name="cast_roku_not_installed">El canal Dezzy no está instalado en este Roku.</string>
+</resources>

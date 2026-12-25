@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="extras_nothing_playing">请先播放一首歌曲</string>
+    <string name="extras_nothing_playing_hint">开始播放歌曲后再回到这里。</string>
+    <string name="extras_reading">正在聆听歌曲…</string>
+    <string name="extras_no_beats">未能识别这首歌的节拍。你仍然可以手动选择一段。</string>
+    <string name="extras_unavailable_here">无法在这里读取这首歌，请使用手机本地或在线播放的歌曲。</string>
+    <string name="exp_loop_title">无限单曲</string>
+    <string name="exp_loop_subtitle">把你最爱的片段无缝循环播放</string>
+    <string name="exp_radio_edit_title">电台剪辑版</string>
+    <string name="exp_radio_edit_subtitle">更短小的精简版本</string>
+    <string name="exp_practice_title">练习模式</string>
+    <string name="exp_practice_subtitle">循环片段、放慢速度、保持原调</string>
+    <string name="exp_blind_title">盲听品鉴</string>
+    <string name="exp_blind_subtitle">不知道歌名的情况下给歌曲打分</string>
+    <string name="exp_diary_title">听歌日记</string>
+    <string name="exp_diary_subtitle">每天为你自动记录</string>
+    <string name="exp_capsule_title">每日胶囊</string>
+    <string name="exp_capsule_subtitle">用封面记录你的一天</string>
+    <string name="exp_dig_title">音乐考古</string>
+    <string name="exp_dig_subtitle">看看往年此时你在听什么</string>
+    <string name="part_intro">前奏</string>
+    <string name="part_bridge">桥段</string>
+    <string name="part_final">尾奏</string>
+    <string name="part_numbered">第 %1$d 段</string>
+    <string name="loop_lap">第 %1$d 圈</string>
+    <string name="loop_running_sub">%1$s，%2$d 秒</string>
+    <string name="loop_pick_hint">拖动滑块选择要循环的片段</string>
+    <string name="loop_parts_title">适合独立循环的片段</string>
+    <string name="loop_blend">平滑衔接</string>
+    <string name="loop_blend_sub">柔化结尾回到开头的过渡</string>
+    <string name="loop_stop_after">循环后停止</string>
+    <string name="loop_hear_join">试听衔接处</string>
+    <string name="loop_continue">继续播放整首歌</string>
+    <string name="loop_continue_hint">本圈结束后自然往下播放，不中断</string>
+    <string name="loop_leaving">本圈结束后继续播放</string>
+    <string name="loop_part_range">%1$s 至 %2$s</string>
+    <plurals name="loop_bars">
+        <item quantity="other">%d 小节</item>
+    </plurals>
+    <plurals name="loop_laps">
+        <item quantity="other">%d 圈</item>
+    </plurals>
+    <string name="radio_less">比原曲短 %1$s</string>
+    <string name="radio_already_short">这首歌已经很短了</string>
+    <string name="radio_tap_hint">点击片段可剪除或恢复</string>
+    <string name="radio_no_bars">未能在这首歌里找到合适的剪辑点。</string>
+    <string name="radio_hear_cuts">试听剪辑处</string>
+    <string name="radio_reset">恢复自动剪辑</string>
+    <string name="radio_your_version">你的版本 %1$s</string>
+    <string name="radio_original">原曲 %1$s</string>
+    <string name="radio_auto_title">自动播放我的版本</string>
+    <string name="radio_auto_on">播放这首歌时会自动应用你保存的剪辑</string>
+    <string name="radio_auto_off">正在播放原曲</string>
+    <string name="practice_key_shift">调性 %1$+d</string>
+    <string name="practice_mark_hint">拖动滑块标记你想练习的片段</string>
+    <string name="practice_no_lyrics">这首歌没有歌词</string>
+    <string name="practice_loop_range">%1$s 至 %2$s</string>
+    <string name="practice_loop_off">未标记片段：将播放整首歌</string>
+    <string name="practice_pitch_down">降调</string>
+    <string name="practice_pitch_up">升调</string>
+    <string name="blind_how_much">你有多喜欢这首歌？</string>
+    <string name="blind_stars">%1$d / 5 分</string>
+    <string name="blind_not_for_me">不太喜欢</string>
+    <string name="blind_love">超喜欢</string>
+    <string name="blind_i_know">我听出是哪首了</string>
+    <string name="blind_finish">查看结果</string>
+    <string name="blind_wrapped">有一首歌已被隐藏</string>
+    <string name="blind_need_songs">你的媒体库至少需要 6 首歌曲才能开始。</string>
+    <string name="blind_surprise_title">你的最爱是《%1$s》</string>
+    <string name="blind_surprise_body">你平时很少播放它，但盲听时它排在第一。</string>
+    <string name="blind_match_title">你的耳朵很诚实</string>
+    <string name="blind_match_body">你盲听最爱的《%1$s》，也是你平时常听的歌。</string>
+    <string name="blind_not_enough">你认出的歌曲太多，无法对比。再试一轮吧。</string>
+    <string name="blind_blind">盲听</string>
+    <string name="blind_save_favs">保存我的最爱</string>
+    <string name="blind_another">再测一次</string>
+    <string name="blind_saved">已保存为播放列表</string>
+    <string name="blind_playlist_name">盲听最爱</string>
+    <string name="blind_volume_note">歌曲保留各自原始响度，母带更响的歌有时听起来会更抓耳。</string>
+    <plurals name="diary_summary">
+        <item quantity="other">%1$d 个时刻，共 %2$s 音乐</item>
+    </plurals>
+    <string name="diary_empty">这一天还没有听歌记录。</string>
+    <string name="diary_only_here">仅保存在此手机上</string>
+    <string name="diary_prev_day">前一天</string>
+    <string name="diary_next_day">后一天</string>
+    <string name="diary_note_plain">你听过这首歌。</string>
+    <string name="diary_note_temp">播放时气温 %1$d 度。</string>
+    <string name="diary_note_cond">播放时天气为%1$s。</string>
+    <string name="diary_note_both">播放时天气为%1$s，气温 %2$d 度。</string>
+    <plurals name="diary_note_repeat">
+        <item quantity="other">你播放了 %d 次。</item>
+    </plurals>
+    <string name="diary_edit_title">编辑备注</string>
+    <string name="cond_sol">晴朗</string>
+    <string name="cond_nubes">多云</string>
+    <string name="cond_niebla">有雾</string>
+    <string name="cond_lluvia">下雨</string>
+    <string name="cond_tormenta">雷暴</string>
+    <string name="cond_nieve">下雪</string>
+    <string name="cond_viento">大风</string>
+    <string name="capsule_your_day">你的%1$s听起来像</string>
+    <string name="capsule_to">到 %1$s</string>
+    <string name="capsule_all_in">全部在 %1$s</string>
+    <string name="tod_morning">早晨</string>
+    <string name="tod_afternoon">下午</string>
+    <string name="tod_night">夜晚</string>
+    <plurals name="capsule_minutes">
+        <item quantity="other">%d 分钟</item>
+    </plurals>
+    <plurals name="capsule_new_songs">
+        <item quantity="other">%d 首新歌</item>
+    </plurals>
+    <string name="capsule_saved">已保存到相册</string>
+    <string name="capsule_save_failed">未能保存图片</string>
+    <string name="capsule_empty">今天听点音乐，你的胶囊就会出现在这里。</string>
+    <string name="capsule_share_title">分享胶囊</string>
+    <string name="dig_discovered">你发现它的那天</string>
+    <string name="dig_empty">这里还没有埋藏回忆。随着听歌历史积累，往年今天的记录会出现在这里。</string>
+    <plurals name="dig_times">
+        <item quantity="other">%d 次</item>
+    </plurals>
+    <plurals name="dig_play_all">
+        <item quantity="other">播放这 %d 年的歌</item>
+    </plurals>
+</resources>

@@ -44,9 +44,7 @@ import com.mochyy.mochymusic.video.ui.components.videoplayer.motion.computeDragg
 import com.mochyy.mochymusic.video.ui.components.videoplayer.motion.draggablePlayerGestures
 import com.mochyy.mochymusic.video.ui.components.videoplayer.motion.keyboardSafeMiniY
 import com.mochyy.mochymusic.video.ui.components.videoplayer.motion.lerpClamped
-import com.mochyy.mochymusic.video.ui.components.videoplayer.motion.liveVisualMiniScale
 import com.mochyy.mochymusic.video.ui.components.videoplayer.motion.miniPlayerPinchGesture
-import com.mochyy.mochymusic.video.ui.components.videoplayer.motion.morphCornerRadiusPx
 import com.mochyy.mochymusic.video.ui.components.videoplayer.motion.rememberDraggablePlayerGestureMetrics
 import com.mochyy.mochymusic.video.ui.components.videoplayer.motion.rememberMiniPlayerActions
 import com.mochyy.mochymusic.video.ui.components.videoplayer.motion.rememberPlayerGestureThresholds
@@ -276,19 +274,18 @@ fun DraggablePlayerLayout(
                         )
                     }
                 }
-            val cornerRadiusProvider =
-                remember(openRectProvider, expandedVideoWidth, miniCornerRadiusPx, geometry) {
+            val cornerRadiusProvider = rememberMorphCornerRadius(state, openRectProvider, expandedVideoWidth, miniCornerRadiusPx, geometry)
+
+            // How far the video travels from the top of the page to the centre of the window, where
+            // the immersive layout shows it. The pull maps a finger to this distance and the page
+            // slides by the same amount, so the page stays under the finger and glued to the video.
+            val portraitFsTravelProvider =
+                remember(screenHeight, statusBarHeight, currentExpandedVideoHeightProvider) {
                     {
-                        morphCornerRadiusPx(
-                            fraction = state.expandFraction.value,
-                            origin = openRectProvider(),
-                            expandedVideoWidth = expandedVideoWidth,
-                            miniCornerRadiusPx = miniCornerRadiusPx,
-                            visualMiniScale = geometry.liveVisualMiniScale(state.miniSizeScale.value),
-                        )
+                        ((screenHeight - currentExpandedVideoHeightProvider()) / 2f - statusBarHeight)
+                            .coerceAtLeast(1f)
                     }
                 }
-
             ReportExpandedPlayerBottom(
                 statusBarHeight = statusBarHeight,
                 videoHeightProvider = restingVideoHeightProvider,
@@ -297,6 +294,22 @@ fun DraggablePlayerLayout(
 
             SideEffect {
                 state.morphCornerRadiusPx = cornerRadiusProvider
+                state.videoBoxTransform =
+                    if (showImmersiveFullscreen) {
+                        { IdentityVideoBoxTransform }
+                    } else {
+                        {
+                            videoBoxTransform(
+                                state,
+                                geometry,
+                                statusBarHeight,
+                                currentExpandedVideoHeightProvider(),
+                                portraitFsTravelProvider(),
+                                openRectProvider(),
+                                miniRestingY(),
+                            )
+                        }
+                    }
                 state.miniVisualScale = visualMiniScale
                 state.cachedTargetX = geometry.normalTargetX
                 state.cachedTargetY = geometry.normalTargetY
@@ -316,16 +329,6 @@ fun DraggablePlayerLayout(
                 targets = geometry.resnapTargets(isLargeScreen = isLargeWindow),
             )
 
-            // How far the video travels from the top of the page to the centre of the window, where
-            // the immersive layout shows it. The pull maps a finger to this distance and the page
-            // slides by the same amount, so the page stays under the finger and glued to the video.
-            val portraitFsTravelProvider =
-                remember(screenHeight, statusBarHeight, currentExpandedVideoHeightProvider) {
-                    {
-                        ((screenHeight - currentExpandedVideoHeightProvider()) / 2f - statusBarHeight)
-                            .coerceAtLeast(1f)
-                    }
-                }
             // While immersive in portrait the video already sits at the centre, so an exit starts its
             // slide from there; landscape rotates instead and has no slide.
             LaunchedEffect(showImmersiveFullscreen, isLandscape) {

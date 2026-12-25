@@ -2,12 +2,12 @@
 
 package com.mochyy.mochymusic.modules.web
 
-import android.content.res.Resources
 import com.mochyy.mochymusic.R
 import com.mochyy.mochymusic.module.AccountState
 import com.mochyy.mochymusic.module.CatalogTrack
 import com.mochyy.mochymusic.module.DiagnosticStep
 import com.mochyy.mochymusic.module.HttpRequest
+import com.mochyy.mochymusic.module.HttpResponse
 import com.mochyy.mochymusic.module.LookModule
 import com.mochyy.mochymusic.module.LyricsModule
 import com.mochyy.mochymusic.module.MatchedTrack
@@ -30,6 +30,10 @@ import com.mochyy.mochymusic.module.TrackMatcher
 import com.mochyy.mochymusic.module.TrackMetadata
 import com.mochyy.mochymusic.module.TrackQuery
 import com.mochyy.mochymusic.modules.DeviceDecoders
+import com.mochyy.mochymusic.modules.LosslessOutput
+import com.mochyy.mochymusic.modules.ModuleAccess
+import com.mochyy.mochymusic.modules.ModulePermissions
+import com.mochyy.mochymusic.modules.PermissionedModule
 import com.mochyy.mochymusic.modules.security.ModuleNetworkAccess
 import com.mochyy.mochymusic.modules.security.ModuleUrlGuard
 import com.mochyy.mochymusic.modules.skin.ModuleSkin
@@ -48,14 +52,20 @@ import java.io.File
 import java.net.URI
 import java.net.URLEncoder
 import java.util.concurrent.ConcurrentHashMap
+import com.mochyy.mochymusic.i18n.appText
 
 internal class WebModule(
     val base: String,
     private val manifest: WebModuleManifest,
-    private val resources: Resources,
+    private val text: (Int) -> String,
     // the pictures and fonts a zip brought, when it came as one
     files: File? = null,
-) : SourceModule, LyricsModule, LookModule, MetadataModule, ModuleArt, ModuleFields, ModuleIdentity, SkinSource, FieldRanges {
+    output: () -> LosslessOutput = { LosslessOutput() },
+    private val now: () -> Long = System::currentTimeMillis,
+) : SourceModule, LyricsModule, LookModule, MetadataModule, ModuleArt, ModuleFields, ModuleIdentity, SkinSource, FieldRanges, PermissionedModule {
+
+    override val access = ModuleAccess(ModulePermissions.from(manifest), output)
+    internal val requests = WebModuleRequests(access, now)
 
     private val siteName = runCatching { URI(base).host }.getOrNull().orEmpty()
 
@@ -115,7 +125,7 @@ internal class WebModule(
     override val choices: List<ModuleChoice>
         get() = if (ModuleFeature.AudioSource !in adds) emptyList() else listOf(
             ModuleChoice(
-                ChoiceQuality, resources.getString(R.string.quality_module_stream),
+                ChoiceQuality, text(R.string.quality_module_stream),
                 listOf(
                     option(OptionLossless, R.string.web_quality_lossless, R.string.web_quality_lossless_detail),
                     option(OptionHiRes, R.string.web_quality_hires, R.string.web_quality_hires_detail),
@@ -124,7 +134,7 @@ internal class WebModule(
                 ),
             ),
             ModuleChoice(
-                ChoiceMix, resources.getString(R.string.web_mix),
+                ChoiceMix, text(R.string.web_mix),
                 listOf(
                     option(OptionStereo, R.string.web_mix_stereo, R.string.web_mix_stereo_detail),
                     option(OptionAtmos, R.string.web_mix_atmos, R.string.web_mix_atmos_detail),
@@ -132,19 +142,45 @@ internal class WebModule(
             ),
         )
 
-    private fun option(id: String, label: Int, detail: Int) = StreamOption(id, resources.getString(label), resources.getString(detail))
+    private fun option(id: String, label: Int, detail: Int) = StreamOption(id, text(label), text(detail))
 
     private lateinit var host: ModuleHost
 
     internal suspend fun section(resource: String, route: String, query: Map<String, String>): ByteArray? {
         if (!::host.isInitialized || httpOff || resource !in manifest.resourceNames) return null
         val url = sectionEndpoint(base, resource, route, settings.current() + query) ?: return null
-        return host.http(HttpRequest(url, headers = headers)).takeIf { it.ok }
+        return request(url)?.takeIf { it.ok }
             ?.body?.takeIf { it.size <= SectionResponseLimit }
     }
     private val json = Json { ignoreUnknownKeys = true; isLenient = true }
     private val matches = ConcurrentHashMap<String, CatalogTrack>()
     private val misses = ConcurrentHashMap<String, Long>()
+    private data class CachedStream(val at: Long, val result: ResolveResult)
+    private val streamAnswers = ConcurrentHashMap<String, CachedStream>()
+    private val streamLocks = Array(16) { Any() }
+
+    override fun invalidateStream(url: String): Boolean {
+        val removed = streamAnswers.entries.removeIf { (_, entry) -> (entry.result as? ResolveResult.Found)?.stream?.url == url }
+        val invalid = directStreams.entries.filter { it.value == url }.map { it.key }.toSet()
+        if (invalid.isNotEmpty()) {
+            directStreams.keys.removeAll(invalid)
+            matches.entries.removeIf { (_, track) -> invalid.any { it.endsWith("|${track.id}") } }
+        }
+        return removed || invalid.isNotEmpty()
+    }
+
+    internal fun canRequest(url: String = base): Boolean = !httpOff && requests.allowed(url)
+
+    private fun request(url: String): HttpResponse? {
+        if (!canRequest(url)) return null
+        return host.http(HttpRequest(url, headers = headers)).also { requests.observe(url, it) }
+    }
+
+    private fun unavailable(): ResolveResult.Unavailable = when {
+        access.waitingForOutput -> access.blockedResult()
+        access.onlyBitChord.value -> ResolveResult.Unavailable(text(R.string.module_only_bitchord))
+        else -> ResolveResult.Unavailable("$siteName is temporarily unavailable")
+    }
 
     // a search answer may already carry each song's stream, then there's no second request; keyed by what was asked too
     private val directStreams = ConcurrentHashMap<String, String>()
@@ -157,7 +193,8 @@ internal class WebModule(
     }
 
     override fun accountState(): AccountState {
-        if (httpOff) return AccountState.Expired(resources.getString(R.string.module_http_off))
+        if (httpOff) return AccountState.Expired(text(R.string.module_http_off))
+        if (access.onlyBitChord.value) return AccountState.Expired(text(R.string.module_only_bitchord))
         val reason = host.storage.get("unreachable") ?: return AccountState.SignedIn(NO_ACCOUNT_LABEL)
         val markedAt = host.storage.get("unreachable_at")?.toLongOrNull() ?: 0L
         // a server on this phone is usually just asleep (termux in the background), so it's tried again much sooner
@@ -171,8 +208,13 @@ internal class WebModule(
             (ModuleNetworkAccess.isOnThisPhone(info.id) || (ModuleNetworkAccess.allows(info.id) && base.startsWith("http://", ignoreCase = true)))
 
     override suspend fun verifyAccount(): AccountState {
-        if (httpOff) return AccountState.Expired(resources.getString(R.string.module_http_off))
-        val response = runCatching { host.http(HttpRequest("$base/manifest.json", headers = headers)) }.getOrNull()
+        if (httpOff) return AccountState.Expired(text(R.string.module_http_off))
+        if (access.waitingForOutput) return AccountState.Expired(text(R.string.module_lossless_required))
+        if (!requests.allowed(base)) return AccountState.Expired(unavailable().reason.orEmpty())
+        val response = runCatching { request("$base/manifest.json") }.getOrNull()
+        if (!requests.allowed(base)) return AccountState.Expired(
+            if (access.waitingForOutput) text(R.string.module_lossless_required) else unavailable().reason.orEmpty(),
+        )
         return if (response?.ok == true) {
             host.storage.set("unreachable", null)
             AccountState.SignedIn("$NO_ACCOUNT_LABEL · $siteName answers")
@@ -186,6 +228,8 @@ internal class WebModule(
     override fun signOut() {
         matches.clear()
         misses.clear()
+        streamAnswers.clear()
+        directStreams.clear()
     }
 
     // ---- songs ----------------------------------------------------------------------------------
@@ -195,8 +239,13 @@ internal class WebModule(
     override suspend fun diagnose(track: TrackQuery, picks: Map<String, String>, report: (DiagnosticStep) -> Unit): ResolveResult {
         if (ModuleFeature.AudioSource !in adds) return ResolveResult.Unavailable("${info.name} doesn't play songs")
         if (httpOff) {
-            report(DiagnosticStep("Find the song", false, resources.getString(R.string.module_http_off)))
-            return ResolveResult.Unavailable(resources.getString(R.string.module_http_off))
+            report(DiagnosticStep("Find the song", false, text(R.string.module_http_off)))
+            return ResolveResult.Unavailable(text(R.string.module_http_off))
+        }
+        if (!requests.allowed(base)) {
+            val result = unavailable()
+            report(DiagnosticStep("Find the song", false, if (access.waitingForOutput) text(R.string.module_lossless_required) else result.reason.orEmpty()))
+            return result
         }
         val tier = picks[ChoiceQuality]?.takeIf { it in TidalNames } ?: OptionLossless
         // the atmos mix only when this phone can decode it, otherwise the stereo one plays instead of silence
@@ -205,46 +254,55 @@ internal class WebModule(
         val key = "${track.title}|${track.artists.joinToString(",")}|$asked"
         val missedAt = misses[key]
         if (missedAt != null && System.currentTimeMillis() - missedAt < MissMemoryMs) {
-            report(DiagnosticStep("Find the song", false, "Not on ${info.name}"))
-            return ResolveResult.NotFound("Not on ${info.name}")
+            report(DiagnosticStep("Find the song", false, appText(R.string.txt_c_not_on, info.name)))
+            return ResolveResult.NotFound(appText(R.string.txt_c_not_on, info.name))
         }
 
-        report(DiagnosticStep("Find the song", null, "Searching ${info.name}…"))
+        report(DiagnosticStep("Find the song", null, appText(R.string.txt_c_searching, info.name)))
         val found = matches[key] ?: run {
             val query = "${track.artists.firstOrNull().orEmpty()} ${TrackMatcher.core(track.title)}".trim()
-            val response = runCatching { host.http(HttpRequest("$base/search?q=${enc(query)}&${paramsFor(tier, atmos)}", headers = headers)) }.getOrElse {
-                report(DiagnosticStep("Find the song", false, "$siteName didn't answer"))
+            val response = runCatching { request("$base/search?q=${enc(query)}&${paramsFor(tier, atmos)}") }.getOrElse {
+                if (!requests.allowed(base)) return unavailable()
+                report(DiagnosticStep("Find the song", false, appText(R.string.txt_c_didn_t_answer, siteName)))
                 markUnreachable("$siteName didn't answer")
-                return ResolveResult.Unavailable("$siteName didn't answer")
-            }
+                return ResolveResult.Unavailable(appText(R.string.txt_c_didn_t_answer, siteName))
+            } ?: return unavailable()
+            if (!requests.allowed(base)) return unavailable()
             if (!response.ok) {
-                report(DiagnosticStep("Find the song", false, "$siteName answered ${response.code}"))
-                return ResolveResult.Unavailable("$siteName answered ${response.code}")
+                report(DiagnosticStep("Find the song", false, appText(R.string.txt_c_answered, siteName, response.code)))
+                return ResolveResult.Unavailable(appText(R.string.txt_c_answered, siteName, response.code))
             }
             host.storage.set("unreachable", null)
             val best = pick(TrackMatcher.ranked(track, tracksIn(response.text, asked)), atmos)
             if (best == null) {
                 misses[key] = System.currentTimeMillis()
-                report(DiagnosticStep("Find the song", false, "No matching recording of “${track.title}”"))
-                return ResolveResult.NotFound("No matching recording on ${info.name}")
+                report(DiagnosticStep("Find the song", false, appText(R.string.txt_c_no_matching_recording_of, track.title)))
+                return ResolveResult.NotFound(appText(R.string.txt_c_no_matching_recording_on, info.name))
             }
             matches[key] = best
             best
         }
         report(DiagnosticStep("Find the song", true, "${found.title} · ${found.artist}"))
 
-        report(DiagnosticStep("Stream", null, "Asking for the stream…"))
+        report(DiagnosticStep("Stream", null, appText(R.string.txt_c_asking_for_the_stream)))
         val asTiered = streamFor(found, tier, atmos)
         // a 192 khz master this phone can't decode would be passed over, the same song in cd quality is the better answer
-        val stream = if (asTiered != null && tier == OptionHiRes && !DeviceDecoders.canPlay(asTiered)) {
-            streamFor(found, OptionLossless, atmos) ?: asTiered
+        val answer = if (asTiered is ResolveResult.Found && tier == OptionHiRes && !DeviceDecoders.canPlay(asTiered.stream)) {
+            val fallback = streamFor(found, OptionLossless, atmos)
+            if (!requests.allowed(base) || fallback is ResolveResult.Found) fallback else asTiered
         } else {
             asTiered
         }
-        if (stream == null) {
-            report(DiagnosticStep("Stream", false, "$siteName gave no stream Dezzy can play"))
-            return ResolveResult.Unavailable("$siteName gave no stream Dezzy can play")
+        if (answer !is ResolveResult.Found) {
+            val reason = when (answer) {
+                is ResolveResult.NotFound -> answer.reason
+                is ResolveResult.Unavailable -> if (access.waitingForOutput) text(R.string.module_lossless_required) else answer.reason
+            }
+            report(DiagnosticStep("Stream", false, reason.orEmpty()))
+            return answer
         }
+        if (!requests.allowed(base)) return unavailable()
+        val stream = answer.stream
         report(DiagnosticStep("Stream", true, stream.qualityLabel))
         return ResolveResult.Found(
             stream.copy(
@@ -329,12 +387,33 @@ internal class WebModule(
         }
     }
 
-    private fun streamFor(track: CatalogTrack, tier: String, atmos: Boolean): SourceStream? {
+    private fun streamFor(track: CatalogTrack, tier: String, atmos: Boolean): ResolveResult {
+        if (!requests.allowed(base)) return unavailable()
         val rowIsAtmos = track.id in atmosRows
-        directStreams["$tier|$atmos|${track.id}"]?.let { url -> return streamOf(url, JsonObject(emptyMap()), rowIsAtmos) }
-        val response = runCatching { host.http(HttpRequest("$base/stream/${enc(track.id)}?${paramsFor(tier, atmos)}", headers = headers)) }.getOrNull()
-        if (response == null || !response.ok) return null
-        val answer = runCatching { json.parseToJsonElement(response.text) as? JsonObject }.getOrNull() ?: return null
+        directStreams["$tier|$atmos|${track.id}"]?.let { url -> return ResolveResult.Found(streamOf(url, JsonObject(emptyMap()), rowIsAtmos)) }
+        val endpoint = "$base/stream/${enc(track.id)}?${paramsFor(tier, atmos)}"
+        return synchronized(streamLocks[(endpoint.hashCode() and Int.MAX_VALUE) % streamLocks.size]) {
+            if (!requests.allowed(base)) return@synchronized unavailable()
+            val time = now()
+            streamAnswers[endpoint]?.takeIf { time - it.at < StreamMemoryMs }?.let { return@synchronized it.result }
+            val response = runCatching { request(endpoint) }.getOrNull()
+            if (!requests.allowed(base)) return@synchronized unavailable()
+            val result = when (response?.code) {
+                404 -> ResolveResult.NotFound("Not on ${info.name}")
+                429 -> unavailable()
+                else -> response?.takeIf { it.ok }?.let { parseStream(it.text, rowIsAtmos) }?.let { ResolveResult.Found(it) }
+                    ?: ResolveResult.Unavailable("$siteName gave no stream Dezzy can play")
+            }
+            if (response?.code != 429) {
+                streamAnswers.entries.removeIf { time - it.value.at >= StreamMemoryMs }
+                streamAnswers[endpoint] = CachedStream(now(), result)
+            }
+            result
+        }
+    }
+
+    private fun parseStream(body: String, rowIsAtmos: Boolean): SourceStream? {
+        val answer = runCatching { json.parseToJsonElement(body) as? JsonObject }.getOrNull() ?: return null
         if ((answer["encrypted"] as? JsonPrimitive)?.let { it.booleanOrNull ?: (it.contentOrNull !in setOf(null, "", "false", "none")) } == true) return null
         val url = answer.string("url")?.takeIf { ModuleUrlGuard.isSafeRemoteUrl(it, reach = ModuleNetworkAccess.reachOf(info.id)) } ?: return null
         return streamOf(url, answer, rowIsAtmos)
@@ -394,7 +473,7 @@ internal class WebModule(
 
     override suspend fun lyrics(track: TrackQuery): String? {
         if (ModuleFeature.Lyrics !in adds) return null
-        val response = runCatching { host.http(HttpRequest("$base/lyrics?${songParams(track)}", headers = headers)) }.getOrNull()
+        val response = runCatching { request("$base/lyrics?${songParams(track)}") }.getOrNull()
         if (response == null || !response.ok) return null
         val answer = runCatching { json.parseToJsonElement(response.text) as? JsonObject }.getOrNull()
             ?: return response.text.takeIf { it.isNotBlank() && !it.trimStart().startsWith("{") }
@@ -406,7 +485,7 @@ internal class WebModule(
 
     override suspend fun metadata(track: TrackQuery): TrackMetadata? {
         if (ModuleFeature.Metadata !in adds) return null
-        val response = runCatching { host.http(HttpRequest("$base/metadata?${songParams(track)}", headers = headers)) }.getOrNull()
+        val response = runCatching { request("$base/metadata?${songParams(track)}") }.getOrNull()
         if (response == null || !response.ok) return null
         val o = runCatching { json.parseToJsonElement(response.text) as? JsonObject }.getOrNull() ?: return null
         val found = TrackMetadata(
@@ -452,6 +531,7 @@ internal class WebModule(
 
     private companion object {
         const val MissMemoryMs = 30L * 60 * 1000
+        const val StreamMemoryMs = 5L * 60 * 1000
         const val UnreachableRetryMs = 10L * 60 * 1000
         const val PhoneRetryMs = 15_000L
         val headers = mapOf("Accept" to "application/json", "User-Agent" to "Mochy")

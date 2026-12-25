@@ -16,6 +16,8 @@ import androidx.compose.ui.res.stringResource
 import com.lagradost.cloudstream3.CommonActivity.activity
 import com.lagradost.cloudstream3.R
 import com.lagradost.cloudstream3.actions.VideoClickActionHolder
+import com.lagradost.cloudstream3.ui.player.CloudStreamPlayback
+import com.lagradost.cloudstream3.ui.player.VideoEnhancePreset
 import com.lagradost.cloudstream3.ui.player.source_priority.QualityProfileDialog
 import com.lagradost.cloudstream3.ui.settings.SettingsFragment.Companion.getFolderSize
 import com.lagradost.cloudstream3.ui.subtitles.ChromecastSubtitlesFragment
@@ -141,6 +143,19 @@ object SettingsPlayerScreen : SearchableSettings {
                         title = stringResource(R.string.compressor_setting),
                         subtitle = stringResource(R.string.compressor_setting_summary),
                         icon = painterResource(R.drawable.ic_compressor_24),
+                    ),
+                    Preference.PreferenceItem.ListPreference(
+                        preference = settings.player.videoEnhanceMode,
+                        enabled = CloudStreamPlayback.videoEnhancerBridge?.isSupported(context) == true,
+                        title = stringResource(R.string.video_enhance_title),
+                        subtitle = stringResource(R.string.video_enhance_summary),
+                        icon = painterResource(R.drawable.ic_baseline_tune_24),
+                        entries = persistentMapOf(
+                            VideoEnhancePreset.OFF.id to stringResource(R.string.video_enhance_off),
+                            VideoEnhancePreset.SOFT.id to stringResource(R.string.video_enhance_soft),
+                            VideoEnhancePreset.CINEMA.id to stringResource(R.string.video_enhance_cinema),
+                            VideoEnhancePreset.STRONG.id to stringResource(R.string.video_enhance_strong),
+                        ),
                     ),
 
                     Preference.PreferenceItem.SwitchPreference(

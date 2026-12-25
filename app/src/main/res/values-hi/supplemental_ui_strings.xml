@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="supplemental_update_downloading">डाउनलोड हो रहा है… %1$d%%</string>
+    <string name="supplemental_adding">जोड़ा जा रहा है…</string>
+    <string name="supplemental_kind_songs">गाने</string>
+    <string name="supplemental_artist_category">%1$s %2$s</string>
+    <string name="supplemental_count_playlists">%1$s प्लेलिस्ट</string>
+    <string name="supplemental_count_artists">%1$s कलाकार</string>
+    <string name="supplemental_count_albums">%1$s एल्बम</string>
+    <string name="supplemental_count_songs">%1$s गाने</string>
+    <string name="supplemental_support_title">Mochy के विकास में साथ दें!</string>
+    <string name="supplemental_support_body">इसे आज़माने के लिए धन्यवाद! वैसे, Mochy Music हमेशा मुफ़्त रहेगा, हमेशा आपका! &lt;3\n\nअगर आप डेवलपर का साथ देंगे, चाहे थोड़ा ही सही, तो हमारे लिए यह बहुत काम आएगा!! &lt;3\nMochy के रिपो को स्टार देना ही काफ़ी है। फिर से धन्यवाद!</string>
+    <string name="supplemental_support_donate">हमें दान दें!</string>
+    <string name="supplemental_support_star">रिपो को स्टार दें!</string>
+    <string name="supplemental_support_dismiss">इन भिखारियों को यहाँ से भगाओ, नहीं!</string>
+    <string name="supplemental_coming_soon">जल्द आ रहा है</string>
+    <string name="supplemental_coming_soon_detail">%1$s अभी बन रहा है।</string>
+    <string name="supplemental_search_all_songs">सभी गाने खोजें</string>
+    <string name="supplemental_playlist_recommended">इस प्लेलिस्ट के लिए सुझाए गए</string>
+    <string name="supplemental_online_search_failed">ऑनलाइन खोज नहीं हो सकी। कनेक्शन जाँचें और फिर से कोशिश करें।</string>
+    <string name="supplemental_search_nothing">“%1$s” के लिए कुछ नहीं मिला।</string>
+    <string name="supplemental_playlist_suggestions_empty">पहले कुछ गाने जोड़ें, फिर हम उनसे मेल खाते और गाने सुझाएँगे।</string>
+    <string name="supplemental_playlist_suggestions_failed">अभी कोई सुझाव नहीं है। कनेक्शन जाँचें, या ऊपर किसी गाने को खोजें।</string>
+    <string name="supplemental_library_search_empty">आपकी लाइब्रेरी खाली है। कोई भी गाना ढूँढने के लिए ऊपर खोजें।</string>
+    <string name="supplemental_add_songs_failed">वे गाने नहीं जोड़े जा सके। फिर से कोशिश करें।</string>
+    <string name="supplemental_update_personal">अपडेट उपलब्ध है, %1$s!</string>
+    <string name="supplemental_update_changes">%1$s में क्या बदला</string>
+    <string name="supplemental_update_snooze">नहीं, धन्यवाद, 24 घंटे बाद याद दिलाएँ</string>
+    <string name="supplemental_featured_playlist">चुनी हुई प्लेलिस्ट</string>
+    <string name="supplemental_featured_songs">चुने हुए गाने</string>
+    <string name="supplemental_artist_new_releases">उनकी नई रिलीज़</string>
+    <string name="supplemental_nothing_here">यहाँ अभी दिखाने को कुछ नहीं है</string>
+    <string name="supplemental_start_of_line">लाइन की शुरुआत</string>
+    <string name="supplemental_artist_top_songs">सबसे ज़्यादा सुने गए %1$s गाने</string>
+    <string name="supplemental_kind_albums">एल्बम</string>
+    <string name="supplemental_kind_videos">वीडियो</string>
+    <string name="supplemental_kind_playlists">प्लेलिस्ट</string>
+    <string name="supplemental_kind_artists">कलाकार</string>
+    <string name="supplemental_count_videos">%1$s वीडियो</string>
+    <string name="supplemental_items_retry">यह पेज लोड नहीं हो सका। फिर से कोशिश के लिए टैप करें</string>
+    <string name="supplemental_install_permission">Dezzy के लिए “अज्ञात ऐप इंस्टॉल करें” की अनुमति दें, फिर यहाँ इंस्टॉल फिर से टैप करें।</string>
+    <string name="supplemental_update_install_target">इंस्टॉल होने वाला -</string>
+    <string name="supplemental_update_no_apk">इस रिलीज़ में कोई APK नहीं है</string>
+    <string name="supplemental_install_here">यहाँ इंस्टॉल करें</string>
+    <string name="supplemental_update_open_web">वेब खोलें</string>
+    <plurals name="supplemental_add_song_count">
+        <item quantity="one">%1$d गाना जोड़ें</item>
+        <item quantity="other">%1$d गाने जोड़ें</item>
+    </plurals>
+    <plurals name="supplemental_song_count">
+        <item quantity="one">%1$d गाना</item>
+        <item quantity="other">%1$d गाने</item>
+    </plurals>
+</resources>

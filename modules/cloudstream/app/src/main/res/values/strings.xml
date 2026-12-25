@@ -836,4 +836,14 @@
     <string name="dezzy_stream_upstream_credit">Basado en CloudStream (github.com/recloudstream)</string>
     <string name="dezzy_stream_menu">Menú</string>
     <string name="dezzy_stream_drawer_extensions">Extensiones</string>
+    <string name="player_cast_to_device">Cast to device</string>
+    <string name="error_file_drm_unsupported_toast">This video uses protected encryption and can\'t be downloaded.</string>
+    <string name="video_enhance_key" translatable="false">video_enhance_mode</string>
+    <string name="video_enhance_title">Enhance image</string>
+    <string name="video_enhance_summary">Subtle sharpening without halos plus balanced shadows and contrast (SDR only)</string>
+    <string name="video_enhance_off">Off</string>
+    <string name="video_enhance_soft">Soft</string>
+    <string name="video_enhance_cinema">Cinema</string>
+    <string name="video_enhance_strong">Strong</string>
+    <string name="video_enhance_failed_toast">Image enhancement wasn\'t supported on this video and was turned off.</string>
 </resources>

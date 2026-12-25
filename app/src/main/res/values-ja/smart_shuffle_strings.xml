@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="smart_shuffle_off_text">リストの順番どおりに再生します。</string>
+    <string name="smart_shuffle_normal_text">リスト内の曲だけをシャッフルします。</string>
+    <string name="smart_shuffle_smart">スマート</string>
+    <string name="smart_shuffle_smart_text">リストに合う新しい曲を混ぜてシャッフルします。</string>
+    <string name="smart_shuffle_offline">インターネット接続が必要です。接続すると自動的に戻ります。</string>
+    <string name="smart_shuffle_amount">新しい曲</string>
+    <string name="smart_shuffle_amount_text">あなたの曲 %1$d 曲ごとに1曲</string>
+    <string name="smart_shuffle_few">少なめ</string>
+    <string name="smart_shuffle_on_toast">スマートシャッフルをオンにしました</string>
+    <string name="smart_shuffle_for_list">このリスト向け</string>
+    <string name="smart_shuffle_mixing">リストに混ぜています</string>
+    <string name="smart_shuffle_add">リストに追加</string>
+    <string name="smart_shuffle_remove">このリストではおすすめしない</string>
+    <string name="smart_shuffle_added">%1$s に追加しました</string>
+    <string name="smart_shuffle_removed">このリストでは今後おすすめしません</string>
+</resources>

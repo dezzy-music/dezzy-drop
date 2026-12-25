@@ -45,6 +45,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -82,6 +83,7 @@ import com.mochyy.mochymusic.constants.PlayerBackgroundStyleKey
 import com.mochyy.mochymusic.constants.PlayerCoverStyle
 import com.mochyy.mochymusic.constants.DefaultPlayerCoverStyle
 import com.mochyy.mochymusic.constants.PlayerCoverStyleKey
+import com.mochyy.mochymusic.ui.player.customize.isDisc
 import com.mochyy.mochymusic.constants.PlayerStyle
 import com.mochyy.mochymusic.constants.ShowPlayerBottomCardKey
 import com.mochyy.mochymusic.constants.PlayerBottomBarStyle
@@ -233,6 +235,10 @@ fun BottomSheetPlayer(
         com.mochyy.mochymusic.ui.screens.audiobook.AudiobookPlayerSheet(state, navController, modifier, pureBlack, playerConnection, it)
         return
     }
+    if (com.mochyy.mochymusic.ui.screens.dj.rememberDjHostOnAir(playerConnection)) {
+        com.mochyy.mochymusic.ui.screens.dj.DjHostPlayerSheet(state, modifier, pureBlack, playerConnection)
+        return
+    }
     // one row of songs for every part of the player so they all slide together whichever style is showing
     val songCarousel = rememberSongCarousel(playerConnection)
     androidx.compose.runtime.CompositionLocalProvider(LocalSongCarousel provides songCarousel) {
@@ -252,8 +258,8 @@ private fun PlayerSheet(
     val transportState by playerConnection.uiState.transportState.collectAsState()
 
     val morphingGlassState = remember { GlassState() }
-    // The like animation: hearts fly home to the like button on whichever page is showing.
-    val likeBurst = remember { LikeBurstState() }
+    // The like animation: shared from the window's LocalLikeBurst so hearts fly over the whole app without duplicating overlays.
+    val likeBurst = LocalLikeBurst.current ?: remember { LikeBurstState() }
     // the lyrics and queue pages share the header morph and the slot above the seek bar, only one is open and it grows out of the bottom card
     val transition = rememberPlayerPageTransition()
     val deck = remember { PlayerDeckState() }
@@ -282,8 +288,17 @@ private fun PlayerSheet(
     val ownStyles = remember { PlayerStyle.entries.filter { it != PlayerStyle.MODULE } }
     val firstModuleStyle = ownStyles.size
     // the selector's columns, as indexes into playerStyles: the flagship with its older layouts under it
+    // the Classic's other seven backgrounds are extra cards after the module ones, under the Classic
+    val classicBgs = com.mochyy.mochymusic.constants.ClassicBackgroundStyle.entries
+    val classicBase = PlayerStyle.OPEN_CLASSIC.ordinal
+    val classicExtraStart = firstModuleStyle + moduleStyles.size
+    val classicBackgrounds = remember(classicExtraStart, onTv) {
+        if (onTv) emptyMap() else classicBgs.withIndex().associate { (i, bg) -> (if (i == 0) classicBase else classicExtraStart + i - 1) to bg }
+    }
     val selectorColumns = remember(moduleStyles, onTv) {
-        val own = PlayerStyle.selectorColumns.map { column -> column.map { it.ordinal } }
+        val own = PlayerStyle.selectorColumns.map { column ->
+            column.map { it.ordinal }.let { if (!onTv && classicBase in it) it + (1 until classicBgs.size).map { i -> classicExtraStart + i - 1 } else it }
+        }
         // a tv only offers the looks made for it
         val shown = if (onTv) PlayerStyle.selectorColumns.map { column -> column.filter { it.availableOnTv }.map { it.ordinal } }.filter { it.isNotEmpty() } else own
         val modules = moduleStyles.withIndex().groupBy({ it.value.group }, { firstModuleStyle + it.index }).values.toList()
@@ -420,13 +435,40 @@ private fun PlayerSheet(
         if (studioEngaged) transition.close()
     }
     // the module style is last among the entries, so leaving it out keeps every other style's index; each module style is one more card after them
-    val playerStyles = remember(ownStyles, moduleStyles.size) { ownStyles + List(moduleStyles.size) { PlayerStyle.MODULE } }
+    val playerStyles = remember(ownStyles, moduleStyles.size, onTv) {
+        ownStyles + List(moduleStyles.size) { PlayerStyle.MODULE } + List(if (onTv) 0 else classicBgs.size - 1) { PlayerStyle.OPEN_CLASSIC }
+    }
+    val (storedClassicBg, setStoredClassicBg) = rememberPreference(com.mochyy.mochymusic.constants.ClassicBackgroundStyleKey, "")
+    val (classicCustomUri, setClassicCustomUri) = rememberPreference(com.mochyy.mochymusic.constants.ClassicCustomImageUriKey, "")
+    val (classicCustomBlur, setClassicCustomBlur) = rememberPreference(com.mochyy.mochymusic.constants.ClassicCustomBlurKey, 8f)
+    val (classicCustomContrast, setClassicCustomContrast) = rememberPreference(com.mochyy.mochymusic.constants.ClassicCustomContrastKey, 1f)
+    val (classicCustomBrightness, setClassicCustomBrightness) = rememberPreference(com.mochyy.mochymusic.constants.ClassicCustomBrightnessKey, 1f)
+    var showClassicEmptyBgDialog by remember { mutableStateOf(false) }
+    var showClassicCustomizeBg by remember { mutableStateOf(false) }
+    val classicContext = androidx.compose.ui.platform.LocalContext.current
+    val classicScope = rememberCoroutineScope()
+    val pickClassicImage = androidx.activity.compose.rememberLauncherForActivityResult(
+        androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia(),
+    ) { uri ->
+        if (uri != null) {
+            classicScope.launch {
+                val saved = com.mochyy.mochymusic.ui.player.styles.importClassicCustomImage(classicContext, uri)
+                if (saved != null) {
+                    setClassicCustomUri(saved)
+                    showClassicCustomizeBg = true
+                }
+            }
+        }
+    }
     val currentPlayerStyleForStudio by androidx.compose.runtime.rememberUpdatedState(playerStyle)
     val currentModuleStyles by androidx.compose.runtime.rememberUpdatedState(moduleStyles)
     // where a style's card is: a module style's is the one picked among them
     val styleIndex: (PlayerStyle) -> Int = { style ->
         if (style == PlayerStyle.MODULE) {
             firstModuleStyle + currentModuleStyles.indexOf(com.mochyy.mochymusic.modules.skin.ActiveSkin.style).coerceAtLeast(0)
+        } else if (style == PlayerStyle.OPEN_CLASSIC) {
+            // the card of the background the Classic has on now
+            classicBackgrounds.entries.firstOrNull { it.value.name == storedClassicBg }?.key ?: classicBase
         } else {
             ownStyles.indexOf(style).coerceAtLeast(0)
         }
@@ -919,9 +961,14 @@ private fun PlayerSheet(
                 }
                 com.mochyy.mochymusic.ui.player.studio.PlayerMenuAction.SLEEP_TIMER -> showSleepTimer = true
                 com.mochyy.mochymusic.ui.player.studio.PlayerMenuAction.SEE_VIDEO -> {
-                    val next = !seeVideo
-                    seeVideo = next
-                    if (remoteControl.target.value != null) remoteControl.setVideo(next)
+                    // a record on the cover, or a style that draws the player itself, has no place for the video: the full video mode shows it
+                    if (remoteControl.target.value == null && (shownCoverStyle.isDisc || !playerStyle.flagshipFamily || landscapeFlagship)) {
+                        enterVideoMode()
+                    } else {
+                        val next = !seeVideo
+                        seeVideo = next
+                        if (remoteControl.target.value != null) remoteControl.setVideo(next)
+                    }
                 }
                 com.mochyy.mochymusic.ui.player.studio.PlayerMenuAction.REPEAT -> playerConnection.toggleRepeat()
                 com.mochyy.mochymusic.ui.player.studio.PlayerMenuAction.SHUFFLE -> playerConnection.toggleShuffle()
@@ -1092,6 +1139,7 @@ private fun PlayerSheet(
                         com.mochyy.mochymusic.ui.player.styles.LocalStyleInteractive provides styleInteractive,
                         com.mochyy.mochymusic.ui.player.styles.LocalStyleCovered provides styleCoveredNow,
                         com.mochyy.mochymusic.ui.player.styles.LocalModuleEditor provides moduleEditor,
+                        com.mochyy.mochymusic.ui.player.styles.LocalOpenPlayerSelector provides holdToStudio,
                     ) {
                         com.mochyy.mochymusic.ui.player.styles.AlternatePlayerStyle(
                             style = playerStyle,
@@ -1183,6 +1231,7 @@ private fun PlayerSheet(
                             likeBurst.likeFromDoubleTap(position, trackInfo.liked, playerConnection::toggleLike)
                         }
                     },
+                    onLongPressCover = holdToStudio,
                     studioParts = if (playerStyle.hasFullEditor) studioParts else null,
                     studioAnchors = if (playerStyle.hasFullEditor) studioAnchors else null,
                     studioPieces = if (playerStyle.hasFullEditor) studioPieces else null,
@@ -1296,6 +1345,29 @@ private fun PlayerSheet(
             // unmounted while the player is collapsed because the lines keep per frame clocks that would tick behind home, and each page's flags are read in a scope of their own so a flip doesn't rebuild the player mid open
             com.mochyy.mochymusic.ui.utils.OwnScope {
             if (lyricsPageMounted && sheetShowing) {
+                // the Classic player with its own picture as background: the lyrics page wears that same picture, with the same blur, contrast and brightness
+                if (playerStyle == PlayerStyle.OPEN_CLASSIC &&
+                    storedClassicBg == com.mochyy.mochymusic.constants.ClassicBackgroundStyle.CUSTOM.name &&
+                    classicCustomUri.isNotBlank()
+                ) {
+                    Box(
+                        Modifier
+                            .fillMaxSize()
+                            .pageTransitionLayer(PlayerPage.LYRICS, transition, morph, pageLook) { lyricsPageProgress },
+                    ) {
+                        com.mochyy.mochymusic.ui.player.styles.ClassicBackdrop(
+                            style = com.mochyy.mochymusic.constants.ClassicBackgroundStyle.CUSTOM,
+                            url = null,
+                            colors = listOf(Color(0xFF2B2B33), Color(0xFF1A1A20), Color(0xFF0E0E10)),
+                            defaultColor = Color(0xFF121214),
+                            customUri = classicCustomUri,
+                            customBlur = classicCustomBlur,
+                            customContrast = classicCustomContrast,
+                            customBrightness = classicCustomBrightness,
+                            clock = { 0f },
+                        )
+                    }
+                }
                 LyricsScreen(
                     onClose = { transition.close() },
                     screenHeight = screenHeight,
@@ -1642,6 +1714,8 @@ private fun PlayerSheet(
                                         tint = if (shuffleOn) Color.White else Color.White.copy(alpha = 0.85f),
                                         containerColor = if (shuffleOn) Color.White.copy(alpha = 0.32f) else Color.White.copy(alpha = 0.15f),
                                         onClick = playerConnection::toggleShuffle,
+                                        onLongClick = com.mochyy.mochymusic.ui.component.rememberShuffleSheet(),
+                                        sparkle = transportState.smartShuffle,
                                         hasShadow = false,
                                         modifier = Modifier.graphicsLayer {
                                             openOutFromChevron(queuePageProgress, PageButtonStep.toPx())
@@ -1776,8 +1850,7 @@ private fun PlayerSheet(
             )
         }
 
-        // Above the player and its controls, so a heart can fly over everything on its way home.
-        LikeBurstOverlay(state = likeBurst)
+        // The overlay is drawn once at the activity root via LocalLikeBurst so two hearts never fire together.
 
         ExpandMenuOverlay(
             // a lambda, so a tap on the chevron recomposes the menu and not the whole player
@@ -1891,6 +1964,11 @@ private fun PlayerSheet(
                     navController.navigate("connect")
                     state.collapseSoft()
                 },
+                onOpenTvStyle = {
+                    com.mochyy.mochymusic.ui.component.SettingsHighlight.pending = com.mochyy.mochymusic.ui.screens.gesture.TvStylesHighlightKey
+                    navController.navigate("customisation_settings")
+                    state.collapseSoft()
+                },
             )
         }
         // opened by "Switch" at the end of the lyrics page
@@ -1962,16 +2040,59 @@ private fun PlayerSheet(
         }
 
         // the player studio, over the player: the selector, the editor's header and editors, its sheets
+        if (showClassicEmptyBgDialog) {
+            com.mochyy.mochymusic.ui.player.styles.ClassicEmptyCustomImageDialog(
+                onPickFromGallery = {
+                    showClassicEmptyBgDialog = false
+                    pickClassicImage.launch(
+                        androidx.activity.result.PickVisualMediaRequest(
+                            androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia.ImageOnly,
+                        ),
+                    )
+                },
+                onDismiss = { showClassicEmptyBgDialog = false },
+            )
+        }
+        if (showClassicCustomizeBg) {
+            com.mochyy.mochymusic.ui.player.styles.ClassicCustomizeBackgroundDialog(
+                customUri = classicCustomUri,
+                onUriChange = setClassicCustomUri,
+                blur = classicCustomBlur,
+                onBlurChange = setClassicCustomBlur,
+                contrast = classicCustomContrast,
+                onContrastChange = setClassicCustomContrast,
+                brightness = classicCustomBrightness,
+                onBrightnessChange = setClassicCustomBrightness,
+                onRemove = {
+                    setClassicCustomUri("")
+                    setStoredClassicBg(com.mochyy.mochymusic.constants.ClassicBackgroundStyle.DEFAULT.name)
+                },
+                onDismiss = { showClassicCustomizeBg = false },
+            )
+        }
         PlayerSelectorOverlay(
             studio = studio,
             styles = playerStyles,
+            classicBackgrounds = classicBackgrounds,
             onSet = { index, velocity ->
                 val style = playerStyles[index]
                 // a module style is also a pick among them, which changes the player even when the style itself stays module
                 val moduleStyle = moduleStyles.getOrNull(index - firstModuleStyle)
                 val repicked = moduleStyle != null && moduleStyle != com.mochyy.mochymusic.modules.skin.ActiveSkin.style
                 moduleStyle?.let { com.mochyy.mochymusic.modules.skin.ActiveSkin.pick(it.key) }
-                val restyled = style != playerStyle || repicked
+                val classicBg = classicBackgrounds[index]
+                val bgChanged = classicBg != null && classicBg.name != (storedClassicBg.ifEmpty { "DEFAULT" })
+                if (classicBg != null) {
+                    setStoredClassicBg(classicBg.name)
+                    if (classicBg == com.mochyy.mochymusic.constants.ClassicBackgroundStyle.CUSTOM) {
+                        if (classicCustomUri.isEmpty()) {
+                            showClassicEmptyBgDialog = true
+                        } else {
+                            showClassicCustomizeBg = true
+                        }
+                    }
+                }
+                val restyled = style != playerStyle || repicked || bgChanged
                 if (style != playerStyle) onPlayerStyleChange(style)
                 studio.settleOn(index, restyled, velocity = velocity)
             },

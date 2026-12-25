@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="radio_experience_detail">Прямые эфиры со всего мира</string>
+    <string name="radio_search">Поиск радио</string>
+    <string name="radio_search_hint">Название, город или жанр</string>
+    <string name="radio_favorites">Избранные</string>
+    <string name="radio_favorites_empty">Нажми на сердечко у станции, чтобы сохранить её здесь.</string>
+    <string name="radio_popular">Популярные в %1$s</string>
+    <string name="radio_see_all">Все ›</string>
+    <string name="radio_recent">Недавние станции</string>
+    <string name="radio_country">Выбери страну</string>
+    <string name="radio_stations">Станции</string>
+    <string name="radio_stations_for">Станции: %1$s</string>
+    <string name="radio_catalog_credit">Более 50 000 станций из radio-browser.info</string>
+    <string name="radio_vote_counts">%1$s ♥ · %2$s просл.</string>
+    <string name="radio_offline">Нет подключения к интернету.</string>
+    <string name="radio_catalog_error">Не удалось загрузить каталог радио.</string>
+    <string name="radio_station_down">Эта станция недоступна. Попробуй другую.</string>
+    <string name="radio_empty">Станции не найдены.</string>
+    <string name="radio_favorite">Избранное</string>
+    <string name="radio_search_song">Искать этот трек в Dezzy</string>
+    <string name="radio_track_history">Что играло</string>
+    <string name="radio_history_empty">Треки появляются здесь, когда станция передаёт их названия.</string>
+    <string name="radio_save_song">+ Сохранить</string>
+    <string name="radio_song_saved">Добавлено в «Понравившиеся»</string>
+    <string name="radio_song_missing">Подходящего трека в Dezzy нет.</string>
+    <string name="radio_song_error">Не удалось сохранить трек. Попробуй снова.</string>
+    <string name="radio_loading">Загрузка станций</string>
+    <string name="radio_genre_lofi">Лоу-фай</string>
+</resources>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="radio_viaje_menu">القائمة</string>
+    <string name="radio_viaje_enter">ادخل إلى %1$s</string>
+    <string name="radio_viaje_tap_country">أدر العالم والمس دولة</string>
+    <string name="radio_viaje_spin_hint">اسحب لتدوير الكوكب. عند الإفلات، تُحدَّد الدولة الموجودة في المنتصف.</string>
+    <string name="radio_viaje_antenna_hint">مرّر للتنقل بين الهوائيات، واضغط على أحدها للاستماع</string>
+    <string name="radio_viaje_city">استكشف %1$s</string>
+    <string name="radio_viaje_all">القائمة الكاملة</string>
+    <string name="radio_viaje_map">الخريطة</string>
+    <string name="radio_viaje_player">افتح المشغّل</string>
+    <plurals name="radio_viaje_stations">
+        <item quantity="zero">بلا محطات</item>
+        <item quantity="one">محطة واحدة</item>
+        <item quantity="two">محطتان</item>
+        <item quantity="few">%1$s محطات</item>
+        <item quantity="many">%1$s محطةً</item>
+        <item quantity="other">%1$s محطة</item>
+    </plurals>
+</resources>

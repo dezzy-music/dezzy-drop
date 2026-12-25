@@ -812,6 +812,8 @@ internal fun PageAlbumsBlock(block: PageBlock.Albums, page: PageContext) {
     }
 
     if (items.isEmpty()) {
+        // "empty": "" means the module would rather show nothing than a note
+        if (block.empty?.isEmpty() == true) return
         Text(
             block.empty?.takeIf { it.isNotBlank() } ?: stringResource(R.string.module_page_empty_albums),
             fontFamily = InterFontFamily, fontSize = 13.sp, color = LabColors.Secondary,
@@ -1057,9 +1059,12 @@ internal fun PageNowPlayingBlock(block: PageBlock.NowPlaying, glass: GlassState?
                 if (block.showControls && song != null && connection != null) {
                     val liked = currentSong?.song?.liked == true
                     Row(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
+                        val likeTarget = com.mochyy.mochymusic.ui.player.rememberLikeTarget()
                         Box(
                             contentAlignment = Alignment.Center,
-                            modifier = Modifier.size(34.dp).clip(CircleShape).clickable { connection.toggleLike() },
+                            modifier = likeTarget.modifier.size(34.dp).clip(CircleShape).clickable {
+                                likeTarget.like(liked) { connection.toggleLike() }
+                            },
                         ) {
                             Icon(
                                 painterResource(if (liked) R.drawable.ic_untitled_heart else R.drawable.ic_untitled_heart_unfill),
@@ -1198,6 +1203,7 @@ internal fun PageSpeedDialBlock(block: PageBlock.SpeedDial, page: PageContext) {
     val items by remember(database) { database.speedDialDao.getAll() }.collectAsState(initial = emptyList())
     val visible = remember(items, block.limit) { items.take(block.limit) }
     if (visible.isEmpty()) {
+        if (block.empty?.isEmpty() == true) return
         Text(
             block.empty?.takeIf { it.isNotBlank() } ?: stringResource(R.string.module_page_empty_speed_dial),
             fontFamily = InterFontFamily, fontSize = 13.sp, color = LabColors.Secondary,

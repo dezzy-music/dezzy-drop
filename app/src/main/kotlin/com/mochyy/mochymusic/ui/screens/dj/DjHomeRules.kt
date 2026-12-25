@@ -22,7 +22,7 @@ internal object DjHomeRules {
     val Morning = DjHomePalette(0xFFC9791C, 0xFF4A2208, 0xFFFFB35C)
     val Afternoon = DjHomePalette(0xFF8C2F52, 0xFF3A1226, 0xFFFFC2A8)
     val Night = DjHomePalette(0xFF3D5F9C, 0xFF182A4D, 0xFF8FB4F2)
-    val FirstUse = DjHomePalette(0xFF5B3A8E, 0xFF21143A, 0xFFCBB0FF)
+    val FirstUse = DjHomePalette(0xFF2F8A84, 0xFF0F3230, 0xFF9FE6DF)
     val Offline = DjHomePalette(0xFF4A4A4E, 0xFF1A1A1C, 0xFF9A9AA0)
 
     /** morning 6:00-11:59, afternoon 12:00-19:59, night the rest */
@@ -54,13 +54,12 @@ internal object DjHomeRules {
     /**
      * Which of the card's pages to show. The voice and the session come first; a build in progress
      * stays on the resting page; no network turns it grey; and the introduction only shows while there
-     * is no Gemini key, the person never chose "use without a key" and didn't say "Not now" this week.
+     * is no Gemini key and the person didn't say "Not now" this week.
      * [hasBrain] null means it isn't read yet, which never counts as a first use.
      */
     fun screenFor(
         phase: DjPhase,
         hasBrain: Boolean?,
-        noKeyOk: Boolean,
         introHidden: Boolean,
         offline: Boolean,
     ): DjHomeScreen = when {
@@ -68,7 +67,7 @@ internal object DjHomeRules {
         phase == DjPhase.PLAYING -> DjHomeScreen.SESSION
         phase == DjPhase.GENERATING -> DjHomeScreen.REST
         offline -> DjHomeScreen.OFFLINE
-        hasBrain == false && !noKeyOk && !introHidden -> DjHomeScreen.FIRST_USE
+        hasBrain == false && !introHidden -> DjHomeScreen.FIRST_USE
         else -> DjHomeScreen.REST
     }
 

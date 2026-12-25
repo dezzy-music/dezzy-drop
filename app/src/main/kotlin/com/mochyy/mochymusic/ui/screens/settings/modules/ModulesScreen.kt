@@ -33,6 +33,7 @@ import androidx.compose.material.icons.rounded.SportsEsports
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import com.mochyy.mochymusic.ui.component.statusBarShade
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -109,6 +110,7 @@ fun ModulesScreen(navController: NavController, viewModel: ModulesViewModel = hi
                 .align(Alignment.TopCenter)
                 .widthIn(max = 1000.dp)
                 .fillMaxSize()
+                .statusBarShade(Color.Black, top)
                 .verticalScroll(rememberScrollState())
                 .padding(start = 20.dp, end = 20.dp, top = top + 12.dp, bottom = bottom + 120.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
@@ -211,13 +213,13 @@ private fun ShelfTile(category: ModuleCategory, count: Int, onClick: () -> Unit,
         modifier
             .heightIn(min = 78.dp)
             .hubCard(interaction, 22.dp, onClick, color = HubTileColor)
-            .padding(horizontal = 16.dp, vertical = 14.dp),
+            .padding(horizontal = 12.dp, vertical = 14.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Icon(category.icon(), null, tint = category.tint, modifier = Modifier.size(30.dp))
-        Spacer(Modifier.width(12.dp))
+        Icon(category.icon(), null, tint = category.tint, modifier = Modifier.size(26.dp))
+        Spacer(Modifier.width(8.dp))
         Column {
-            Text(stringResource(category.label), fontFamily = InterFontFamily, fontWeight = FontWeight.SemiBold, fontSize = 15.sp, lineHeight = 18.sp, color = Color.White, maxLines = 2)
+            Text(stringResource(category.label), fontFamily = InterFontFamily, fontWeight = FontWeight.SemiBold, fontSize = 14.sp, lineHeight = 18.sp, color = Color.White, maxLines = 2, style = androidx.compose.material3.LocalTextStyle.current.copy(hyphens = androidx.compose.ui.text.style.Hyphens.Auto))
             Text(pluralStringResource(R.plurals.module_manager_count, count, count), fontFamily = InterFontFamily, fontSize = 11.sp, color = Color(0xFF8A8A8E))
         }
     }

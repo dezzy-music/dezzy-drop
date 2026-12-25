@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="stats_viaje_tab_days">Days</string>
+    <string name="stats_viaje_tab_months">Months</string>
+    <string name="stats_viaje_tab_artists">Artists</string>
+    <string name="stats_viaje_tab_hours">Hours</string>
+    <string name="stats_viaje_tab_genres">Genres</string>
+    <string name="stats_viaje_best_day">your best day</string>
+    <string name="stats_viaje_best_month">your best month</string>
+    <string name="stats_viaje_streak">longest streak</string>
+    <plurals name="stats_viaje_days">
+        <item quantity="one">%1$s day</item>
+        <item quantity="other">%1$s days</item>
+    </plurals>
+    <string name="stats_viaje_vs">than %1$s</string>
+    <string name="stats_viaje_vs_so_far">than %1$s so far</string>
+    <string name="stats_viaje_night">of it at night</string>
+    <string name="stats_viaje_other_hour">your other hour</string>
+    <string name="stats_viaje_rare">almost never</string>
+    <string name="stats_viaje_marbles">Your music, marble by marble</string>
+    <string name="stats_viaje_open_artist">Open %1$s</string>
+</resources>

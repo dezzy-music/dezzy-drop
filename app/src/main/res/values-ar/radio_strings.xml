@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="radio_now">يُعرض الآن</string>
+    <string name="radio_pause">إيقاف</string>
+    <string name="radio_see_all">عرض الكل ›</string>
+    <string name="radio_offline">لا يوجد اتصال بالإنترنت.</string>
+    <string name="radio_sleep">النوم</string>
+    <string name="radio_bitrate">%1$d kbps</string>
+    <string name="radio_experience_detail">محطات مباشرة من حول العالم</string>
+    <string name="radio_search">ابحث في الراديو</string>
+    <string name="radio_search_hint">الاسم أو المدينة أو النوع</string>
+    <string name="radio_favorites">مفضلاتك</string>
+    <string name="radio_favorites_empty">اضغط على القلب في محطة لتحتفظ بها هنا.</string>
+    <string name="radio_popular">الأكثر شعبية في %1$s</string>
+    <string name="radio_recent">المحطات الأخيرة</string>
+    <string name="radio_country">اختر دولة</string>
+    <string name="radio_country_label">%1$s %2$s</string>
+    <string name="radio_stations">المحطات</string>
+    <string name="radio_stations_for">محطات %1$s</string>
+    <string name="radio_catalog_credit">أكثر من 50,000 محطة من radio-browser.info</string>
+    <string name="radio_vote_counts">%1$s ♥ · %2$s تشغيل</string>
+    <string name="radio_catalog_error">تعذّر تحميل دليل الراديو.</string>
+    <string name="radio_station_down">هذه المحطة غير متاحة. جرّب أخرى.</string>
+    <string name="radio_empty">لم تُعثر على محطات.</string>
+    <string name="radio_favorite">مفضلة</string>
+    <string name="radio_search_song">ابحث عن الأغنية في Dezzy</string>
+    <string name="radio_track_history">ما الذي تم تشغيله</string>
+    <string name="radio_history_empty">تظهر الأغاني هنا عندما ترسل المحطة عناوينها.</string>
+    <string name="radio_save_song">+ حفظ</string>
+    <string name="radio_song_saved">حُفظت في الأغاني المعجَب بها</string>
+    <string name="radio_song_missing">لا توجد أغنية مطابقة في Dezzy.</string>
+    <string name="radio_song_error">تعذّر حفظ الأغنية. حاول مجددًا.</string>
+    <string name="radio_on_station">على %1$s</string>
+    <string name="radio_loading">جارٍ تحميل المحطات</string>
+    <string name="radio_genre_lofi">Lo-fi</string>
+</resources>

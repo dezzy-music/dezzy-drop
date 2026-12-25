@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="recon_party_hours_short">%1$d س</string>
+    <string name="recon_source_party">حفلة</string>
+    <string name="recon_party_stop">توقف</string>
+    <string name="recon_party_discard">تجاهل</string>
+    <string name="recon_party_saving">جارٍ الحفظ…</string>
+    <string name="recon_about_song">عن الأغنية</string>
+    <string name="recon_attempt_body">المحاولة %1$d من %2$d. لا تحتاج إلى فعل أي شيء.</string>
+    <string name="recon_blocked">ذلك التطبيق لا يسمح بأن يُسمع</string>
+    <string name="recon_blocked_body">أو لم يكن هناك شيء يُشغَّل. إذا كان مكبر صوت الهاتف مفعّلًا، يستطيع الميكروفون سماعه.</string>
+    <string name="recon_by_words">ابحث بالكلمات</string>
+    <string name="recon_go_on">تابع في Dezzy</string>
+    <string name="recon_go_on_from">تابع من %1$s</string>
+    <string name="recon_keep">استمر في الانتظار</string>
+    <string name="recon_listen_other">استمع إلى أغنية أخرى</string>
+    <string name="recon_listening_body">أنا أبحث عنها بالفعل. إن كان الصوت واضحًا، فالأمر يستغرق ثوانٍ.</string>
+    <string name="recon_match_most">تطابق معظمها</string>
+    <string name="recon_match_part">تطابق جزء منها</string>
+    <string name="recon_no_lyrics">لم أجد كلمات هذه الأغنية</string>
+    <string name="recon_noisy_title">هناك ضوضاء، وأنا أزيلها</string>
+    <string name="recon_none_title">لم أتعرّف عليها هذه المرة</string>
+    <string name="recon_none_body">استمعت لمدة %1$d ثانية وحاولت %2$d مرات. اقترب من مكبر الصوت، وارفع الصوت، وابتعد عن الأصوات والضوضاء.</string>
+    <string name="recon_offline_body">لا يوجد اتصال، وهي ليست من تنزيلاتك.</string>
+    <string name="recon_party_empty">لم يُسمع أي صوت بعد. يمكنك قفل الهاتف، وسأواصل الاستماع.</string>
+    <string name="recon_party_finish">إنهاء قائمة التشغيل وحفظها</string>
+    <string name="recon_party_go_on">متابعة الاستماع</string>
+    <string name="recon_party_intro">أسجّل كل أغنية تُسمع مع وقتها، وأترك لك قائمة التشغيل في النهاية. أثناء الاستماع ستظهر لك دائمًا رسالة تنبيه. يستخدم هذا الميكروفون وبعضًا من البطارية.</string>
+    <string name="recon_party_list">حفلة %1$s</string>
+    <string name="recon_party_not_saved">تعذّر حفظ قائمة التشغيل. أغانيك ما زالت هنا، حاول مرة أخرى مع الإنترنت.</string>
+    <string name="recon_party_notice">وضع الحفلة يستمع</string>
+    <string name="recon_party_over">انتهت الحفلة</string>
+    <string name="recon_party_save">حفظ قائمة التشغيل</string>
+    <string name="recon_party_since">يستمع منذ %1$s · يُغلق في %2$s</string>
+    <string name="recon_party_start">ابدأ الحفلة</string>
+    <string name="recon_party_title">وضع الحفلة</string>
+    <string name="recon_party_turns_off">يُغلق تلقائيًا خلال</string>
+    <string name="recon_party_until">يُغلق في %1$s</string>
+    <string name="recon_phone_body">أتعرّف عليها دون الميكروفون. بعض التطبيقات لا تسمح بذلك.</string>
+    <string name="recon_phone_title">إنها تُشغَّل في تطبيق آخر</string>
+    <string name="recon_source_around">حول</string>
+    <string name="recon_to_dj">إلى الـ DJ</string>
+    <string name="recon_use_mic">استخدام الميكروفون</string>
+    <string name="recon_waiting_found">%1$s · كانت من الأصوات التي تنتظرها</string>
+    <string name="recon_waiting_title">محفوظة لوقت لاحق</string>
+    <string name="recon_words_again">قلها مرة أخرى</string>
+    <string name="recon_words_body">تكفي بضع كلمات من الكلمات، حتى لو لم تكن دقيقة.</string>
+    <string name="recon_words_example">قل لي الكلمات التي تتذكرها</string>
+    <string name="recon_words_failed">تعذّر البحث. تحقق من اتصالك بالإنترنت وحاول مرة أخرى.</string>
+    <string name="recon_words_found">هل هي واحدة من هذه؟</string>
+    <string name="recon_words_none">لم أجد شيئًا بتلك الكلمات</string>
+    <string name="recon_words_say">قُلها</string>
+    <string name="recon_words_title">قل لي مقطعًا</string>
+    <string name="recon_words_write">اكتبها</string>
+    <plurals name="recon_found_in">
+        <item quantity="zero">وجدتها فورًا</item>
+        <item quantity="one">وجدتها في ثانية واحدة</item>
+        <item quantity="two">وجدتها في ثانيتين</item>
+        <item quantity="few">وجدتها في %d ثوانٍ</item>
+        <item quantity="many">وجدتها في %d ثانيةً</item>
+        <item quantity="other">وجدتها في %d ثانية</item>
+    </plurals>
+    <plurals name="recon_party_more_hours">
+        <item quantity="zero">لا تحتاج إلى الاستماع أكثر</item>
+        <item quantity="one">استمع ساعة أخرى</item>
+        <item quantity="two">استمع ساعتين أخريين</item>
+        <item quantity="few">استمع %d ساعات أخرى</item>
+        <item quantity="many">استمع %d ساعةً أخرى</item>
+        <item quantity="other">استمع %d ساعة أخرى</item>
+    </plurals>
+    <plurals name="recon_party_saved">
+        <item quantity="zero">لم تُحفَظ أي أغنية في %2$s</item>
+        <item quantity="one">حُفظت أغنية واحدة في %2$s</item>
+        <item quantity="two">حُفظت أغنيتان في %2$s</item>
+        <item quantity="few">حُفظت %1$d أغانٍ في %2$s</item>
+        <item quantity="many">حُفظت %1$d أغنيةً في %2$s</item>
+        <item quantity="other">حُفظت %1$d أغنية في %2$s</item>
+    </plurals>
+    <plurals name="recon_party_songs">
+        <item quantity="zero">لا توجد أغانٍ</item>
+        <item quantity="one">أغنية واحدة</item>
+        <item quantity="two">أغنيتان</item>
+        <item quantity="few">%d أغانٍ</item>
+        <item quantity="many">%d أغنيةً</item>
+        <item quantity="other">%d أغنية</item>
+    </plurals>
+    <plurals name="recon_waiting_count">
+        <item quantity="zero">ليس لديّ أي صوت في الانتظار، وسأبحث بنفسي عند توفّر الاتصال.</item>
+        <item quantity="one">لديّ صوت واحد في الانتظار، وسأبحث عنه بنفسي عند توفّر الاتصال.</item>
+        <item quantity="two">لديّ صوتان في الانتظار، وسأبحث عنهما بنفسي عند توفّر الاتصال.</item>
+        <item quantity="few">لديّ %d أصوات في الانتظار، وسأبحث عنها بنفسي عند توفّر الاتصال.</item>
+        <item quantity="many">لديّ %d صوتًا في الانتظار، وسأبحث عنه بنفسي عند توفّر الاتصال.</item>
+        <item quantity="other">لديّ %d صوت في الانتظار، وسأبحث عنه بنفسي عند توفّر الاتصال.</item>
+    </plurals>
+</resources>

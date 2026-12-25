@@ -37,7 +37,6 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarScrollBehavior
-import androidx.compose.material3.pulltorefresh.PullToRefreshDefaults
 import androidx.compose.material3.pulltorefresh.pullToRefresh
 import androidx.compose.material3.pulltorefresh.rememberPullToRefreshState
 import androidx.compose.runtime.Composable
@@ -62,14 +61,16 @@ import androidx.navigation.NavController
 import coil3.compose.AsyncImage
 import com.mochyy.mochymusic.LocalPlayerAwareWindowInsets
 import com.mochyy.mochymusic.R
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
-import org.json.JSONArray
+import com.mochyy.mochymusic.i18n.appText
+import com.mochyy.mochymusic.ui.component.SkeletonPullBar
 import java.net.URL
 import java.time.ZonedDateTime
 import java.time.format.DateTimeFormatter
 import java.util.Locale
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import org.json.JSONArray
 
 data class CommitData(
     val sha: String,
@@ -122,7 +123,7 @@ fun CommitScreen(
                     val message = fullMessage.lines().firstOrNull { it.isNotBlank() } ?: fullMessage
 
                     val authorObj = commitObj.getJSONObject("author")
-                    val authorName = authorObj.optString("name", "Unknown")
+                    val authorName = authorObj.optString("name", appText(R.string.fx_state_unknown))
                     val rawDate = authorObj.optString("date", "")
                     val formattedDate = try {
                         ZonedDateTime.parse(rawDate).format(outputFormatter)
@@ -246,7 +247,7 @@ fun CommitScreen(
                         scaleY = scaleFraction()
                     }
             ) {
-                PullToRefreshDefaults.LoadingIndicator(state = pullToRefreshState, isRefreshing = isLoading)
+                SkeletonPullBar(state = pullToRefreshState, isRefreshing = isLoading)
             }
         }
     }

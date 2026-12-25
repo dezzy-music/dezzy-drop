@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- update card: new version, previews, download -->
+<resources>
+    <string name="upc_new_version">Новая версия</string>
+    <string name="upc_you_have">У вас версия %1$s</string>
+    <string name="upc_you_now_have">Теперь у вас</string>
+    <string name="upc_update">Обновить</string>
+    <string name="upc_update_size">Обновить · %1$s</string>
+    <string name="upc_use_data_size">Использовать мобильные данные · %1$s</string>
+    <string name="upc_metered_note">Вы в мобильной сети. Обновления загружаются только по Wi-Fi, пока вы не разрешите иначе.</string>
+    <string name="upc_later">Позже</string>
+    <string name="upc_install">Установить</string>
+    <string name="upc_section_new">Новое</string>
+    <string name="upc_section_improved">Улучшено</string>
+    <string name="upc_section_fixed">Исправлено</string>
+    <string name="upc_expand">Посмотреть все новое</string>
+    <string name="upc_collapse">Назад к карточке</string>
+    <string name="upc_downloading">Загрузка %1$s</string>
+    <string name="upc_progress_of">%1$d из %2$d МБ</string>
+    <string name="upc_ready_title">%1$s готова</string>
+    <string name="upc_ready_text">Ваша музыка и плейлисты сохранятся</string>
+    <string name="upc_failed_title">Не удалось загрузить</string>
+    <string name="upc_failed_text">Проверьте подключение и попробуйте снова.</string>
+    <string name="upc_retry">Повторить</string>
+    <string name="upc_cancel_download">Отменить загрузку</string>
+    <string name="upc_close">Закрыть</string>
+    <string name="upc_perm_title">Разрешите Dezzy обновляться</string>
+    <string name="upc_perm_text">Android запрашивает это разрешение один раз. Включите его, и вы вернётесь сюда для установки.</string>
+    <string name="upc_perm_grant">Разрешить</string>
+    <string name="upc_perm_not_now">Не сейчас</string>
+    <string name="upc_try_now">Попробовать</string>
+    <string name="upc_settings_title">Обновления приложения</string>
+    <string name="upc_status_latest">У вас последняя версия</string>
+    <string name="upc_status_available">Вышла новая версия: %1$s</string>
+    <string name="upc_status_offline">Нет подключения</string>
+    <string name="upc_check_now">Проверить</string>
+    <string name="upc_see_news">Что нового</string>
+    <string name="upc_notify_open">Сообщать при открытии приложения</string>
+    <string name="upc_notify_open_desc">Один раз за версию</string>
+    <string name="upc_wifi_only">Загружать только по Wi-Fi</string>
+    <string name="upc_wifi_only_desc">Не расходует мобильный трафик</string>
+    <string name="upc_this_version">Что нового в этой версии</string>
+    <string name="upc_past_versions">Предыдущие версии</string>
+    <string name="upc_past_versions_desc">Что принесла каждая</string>
+    <string name="upc_no_past">Предыдущие версии не найдены</string>
+    <string name="upc_mark_desc">Логотип приложения</string>
+</resources>

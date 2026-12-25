@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="expv2_resume">متابعة الاستماع</string>
+    <string name="mapv2_today">اليوم في العالم</string>
+    <string name="mapv2_progress">من %1$d دولة</string>
+    <string name="mapv2_number_ones">الأولى في المركز</string>
+    <string name="mapv2_your_music">موسيقاك · %1$d</string>
+    <string name="mapv2_checking_music">جارٍ البحث عن موسيقاك في القوائم…</string>
+    <string name="mapv2_no_matches">أغانيك ليست في هذه القوائم بعد. استكشف الأولى في العالم.</string>
+    <string name="mapv2_unavailable">القوائم غير متوفرة</string>
+    <string name="mapv2_offline">بلا اتصال</string>
+    <string name="mapv2_try_later">ستظهر قوائم الدول عند توفر اتصال.</string>
+    <string name="mapv2_saved">يتم عرض القوائم المحفوظة. ستُحدَّث عند توفرها مرة أخرى.</string>
+    <string name="mapv2_country_rank">%1$s · رقم %2$d</string>
+    <string name="mapv2_country_empty">لا توجد قائمة متاحة لهذه الدولة بعد.</string>
+    <string name="mapv2_youtube_music">YouTube Music</string>
+    <string name="mapv2_country_top">أفضل %1$d · اليوم</string>
+    <string name="mapv2_preparing">جارٍ جلب الأغاني…</string>
+    <string name="mapv2_unplayable">تعذّر العثور على بعض الأغاني للتشغيل.</string>
+    <string name="mapv2_artist_streams">%1$s · %2$s تشغيلاً في آخر يوم</string>
+    <string name="expv2_duration">%1$d س %2$d د</string>
+    <string name="expv2_top_song">الأولى في %1$s: %2$s</string>
+    <string name="expv2_one_year">قبل سنة</string>
+    <string name="expv2_no_past">ما استمعت إليه قبل سنة سيظهر هنا.</string>
+    <string name="expv2_no_week">استمع قليلاً لترى أسبوعك هنا.</string>
+    <string name="expv2_no_book">ابدأ كتاباً وعُد إلى هنا لمواصلة الاستماع.</string>
+    <string name="expv2_today_experience">اليوم · %1$s</string>
+    <string name="expv2_world_headline">ما يُعزف\nفي %1$d دولة</string>
+</resources>

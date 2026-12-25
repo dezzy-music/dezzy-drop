@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="module_section_radio">Radio</string>
+    <string name="module_section_books">Audiokitablar</string>
+    <string name="module_section_sources">Mənbələr</string>
+    <string name="module_section_movies">Filmlər və TV</string>
+    <string name="module_movie_repo_error">Film repozitoriyasını açmaq olmadı.</string>
+    <string name="module_movie_repo_added">Repozitoriya Filmlər və TV bölməsinə əlavə edildi.</string>
+</resources>

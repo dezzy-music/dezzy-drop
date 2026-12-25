@@ -32,6 +32,8 @@ class PlayerUiState(connection: PlayerConnection) {
         )
     }.combine(connection.effectivePlaybackState) { partial, playbackState ->
         partial.copy(playbackState = playbackState)
+    }.combine(connection.smartShuffle) { partial, smart ->
+        partial.copy(smartShuffle = smart)
     }.distinctUntilChanged().stateIn(scope, SharingStarted.Lazily, TransportState())
 
     val trackInfo: StateFlow<TrackInfo> = combine(

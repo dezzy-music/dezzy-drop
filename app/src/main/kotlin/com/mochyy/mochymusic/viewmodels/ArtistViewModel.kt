@@ -57,6 +57,9 @@ import java.time.temporal.ChronoUnit
 import java.util.Locale
 import javax.inject.Inject
 import com.mochyy.mochymusic.extensions.filterVideoSongs as filterVideoSongsLocal
+import com.mochyy.mochymusic.R
+import com.mochyy.mochymusic.i18n.appText
+import com.mochyy.mochymusic.i18n.appPlural
 
 // the card under the artist's buttons, their newest release or for an artist with none listed their top song, and the album or song is what the card's play and save act on
 data class ArtistRelease(
@@ -353,9 +356,9 @@ class ArtistViewModel @Inject constructor(
                 ?.items?.firstOrNull() as? SongItem
                 ?: return null
             return ArtistRelease(
-                label = "Highlight",
+                label = appText(R.string.vid_sb_category_highlight),
                 title = top.title,
-                subtitle = top.album?.name ?: "Top song",
+                subtitle = top.album?.name ?: appText(R.string.rw_top_song),
                 thumbnailUrl = top.thumbnail,
                 dateLabel = null,
                 song = top,
@@ -369,13 +372,13 @@ class ArtistViewModel @Inject constructor(
             date != null -> ChronoUnit.DAYS.between(date, LocalDate.now()) in 0..120
             else -> album.year != null && album.year!! >= LocalDate.now().year
         }
-        val kind = if (isSingle) "Single" else "Album"
+        val kind = if (isSingle) appText(R.string.txt_single) else appText(R.string.fx_rg_album)
         return ArtistRelease(
-            label = if (recent) "New release" else "Latest release",
+            label = if (recent) appText(R.string.txt_new_release) else appText(R.string.txt_latest_release),
             title = album.title,
             subtitle = listOfNotNull(
                 kind,
-                latest?.trackCount?.takeIf { matched != null && it > 1 }?.let { "$it songs" },
+                latest?.trackCount?.takeIf { matched != null && it > 1 }?.let { appPlural(R.plurals.txt_songs_count, it, it) },
             ).joinToString(" · "),
             thumbnailUrl = album.thumbnail,
             dateLabel = date?.format(DateTimeFormatter.ofPattern("d MMM yyyy", Locale.getDefault()))

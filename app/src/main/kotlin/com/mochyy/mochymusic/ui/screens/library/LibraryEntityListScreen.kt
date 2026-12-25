@@ -2,6 +2,7 @@
 
 package com.mochyy.mochymusic.ui.screens.library
 
+import com.mochyy.mochymusic.ui.component.playlistDrop
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
@@ -149,6 +150,7 @@ fun <T> LibraryEntityListScreen(
                             songId = playingIdOf?.invoke(row.item),
                             onClick = { onClick(row.item) },
                             onLongClick = { onLongClick(row.item) },
+                            modifier = Modifier.playlistDrop(row.item as? com.mochyy.mochymusic.db.entities.Playlist),
                         )
                     }
                 }

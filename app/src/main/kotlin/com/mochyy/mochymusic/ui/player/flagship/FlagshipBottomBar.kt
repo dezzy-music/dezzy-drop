@@ -80,6 +80,7 @@ import com.mochyy.mochymusic.LocalPlayerConnection
 import com.mochyy.mochymusic.R
 import com.mochyy.mochymusic.playback.audio.AudioOutputs
 import com.mochyy.mochymusic.ui.player.PlayerPageTransition
+import com.mochyy.mochymusic.ui.player.RelativeCastVolumeButtons
 import com.mochyy.mochymusic.ui.player.rememberMusicVolume
 import com.mochyy.mochymusic.ui.player.studio.PlayerMenuAction
 import com.mochyy.mochymusic.ui.theme.InterFontFamily
@@ -150,13 +151,20 @@ internal fun FlagshipBottomBar(
     if (LocalPlayerConnection.current == null) return
     val visible by remember { derivedStateOf { progressProvider() > 0.98f } }
     if (!visible) return
+    val cast = LocalPlayerConnection.current?.service?.castConnectionHandler
+    val isCasting by remember(cast) { cast?.isCasting ?: MutableStateFlow(false) }.collectAsState()
+    val isRelativeVolume by remember(cast) { cast?.isRelativeVolume ?: MutableStateFlow(false) }.collectAsState()
     Column(
         modifier = modifier
             .fillMaxWidth()
             .height(FlagshipBarHeight)
             .padding(horizontal = BarInset),
     ) {
-        AppleVolume(listening = !preview)
+        if (!preview && isCasting && isRelativeVolume && cast != null) {
+            RelativeCastVolumeButtons(cast = cast, height = VolumeRowHeight)
+        } else {
+            AppleVolume(listening = !preview)
+        }
         Spacer(Modifier.height(PillGap))
         Row(
             verticalAlignment = Alignment.CenterVertically,
@@ -309,9 +317,11 @@ private fun OutputPill(onClick: () -> Unit, modifier: Modifier = Modifier) {
     val cast = service?.castConnectionHandler
     val isCasting by remember(cast) { cast?.isCasting ?: MutableStateFlow(false) }.collectAsState()
     val castingTo by remember(cast) { cast?.castDeviceName ?: MutableStateFlow(null) }.collectAsState()
+    val isReconnecting by remember(cast) { cast?.isReconnecting ?: MutableStateFlow(false) }.collectAsState()
     val active = devices.firstOrNull { it.isActive }
 
     val label = when {
+        isReconnecting -> stringResource(R.string.cast_reconnecting, castingTo.orEmpty())
         isCasting -> castingTo ?: stringResource(R.string.flagship_output_speaker)
         active == null -> stringResource(R.string.flagship_output_speaker)
         active.name.isNotBlank() -> active.name

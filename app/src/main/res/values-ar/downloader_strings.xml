@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="link_downloads">التحميلات</string>
+    <string name="link_download_scan">امسح مرة أخرى</string>
+    <string name="link_download_paste">الصق رابطاً</string>
+    <string name="link_download_detect">اقترح روابط من الحافظة</string>
+    <string name="link_download_link">رابط عام</string>
+    <string name="link_download_inspect">عرض الخيارات</string>
+    <string name="link_download_private">هذا الرابط خاص</string>
+    <string name="link_download_unsupported">لا يوجد تنزيل مدعوم بلا علامة مائية لهذا الرابط</string>
+    <string name="link_download_network">لا يوجد اتصال. يستأنف التنزيل عند عودته.</string>
+    <string name="link_download_waiting">في انتظار التنزيل</string>
+    <string name="link_download_no_space">لا توجد مساحة كافية</string>
+    <string name="link_download_storage">اسمح بالوصول إلى التخزين لحفظ الملف</string>
+    <string name="link_download_progress">التنزيلات: %1$d · %2$d %%</string>
+    <string name="link_download_mp3">MP3 320</string>
+    <string name="link_download_m4a">M4A</string>
+    <string name="link_download_opus">Opus</string>
+    <string name="link_download_photos">الصور</string>
+    <string name="link_download_remember">تذكّر اختياري</string>
+    <string name="link_download_save_song">احفظ كأغنية</string>
+    <string name="link_download_flow">تنزيلات الفيديو</string>
+    <string name="link_download_wallpaper">تعيين خلفية</string>
+    <string name="link_download_wallpaper_ok">تم تطبيق الخلفية</string>
+    <string name="link_download_your_videos">مقاطع الفيديو الخاصة بك</string>
+    <string name="link_download_import">استيراد الملفات</string>
+    <string name="link_download_pick_folder">اختر مجلداً</string>
+    <string name="link_download_pick_files">اختر الملفات</string>
+    <string name="link_download_import_video">استيراد مقاطع الفيديو</string>
+    <string name="link_download_import_music">استيراد الموسيقى</string>
+    <string name="link_download_copied">تم استيراد مقاطع الفيديو</string>
+</resources>

@@ -1,7 +1,5 @@
 <resources>
     <string name="rebound_title">Rebote</string>
-    <string name="rebound_analyzing">Escuchando la canción…</string>
-    <string name="rebound_unknown_duration">La duración de la canción no está disponible.</string>
     <string name="rebound_back">Regresar</string>
     <string name="rebound_restart">Reiniciar</string>
     <string name="rebound_streak">RACHA x%d</string>

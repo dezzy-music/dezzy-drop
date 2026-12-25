@@ -58,6 +58,7 @@ import com.lagradost.cloudstream3.utils.ExtractorLink
 import com.lagradost.cloudstream3.utils.ExtractorLinkType
 import com.lagradost.cloudstream3.utils.M3u8Helper
 import com.lagradost.cloudstream3.utils.M3u8Helper2
+import com.lagradost.cloudstream3.utils.UnsupportedHlsEncryptionException
 import com.lagradost.cloudstream3.utils.SubtitleHelper.fromTagToEnglishLanguageName
 import com.lagradost.cloudstream3.utils.SubtitleUtils.deleteMatchingSubtitles
 import com.lagradost.cloudstream3.utils.UIHelper.colorFromAttribute
@@ -206,11 +207,13 @@ object VideoDownloadManager {
             override val success: Boolean = false
         }
 
-        /** The download only downloaded partial */
-        data object PartialSuccess : DownloadStatus {
+        /** The download failed after saving partial progress; retry/resume same source without discarding file or marking completed. */
+        data class PartialSuccess(
+            val cause: Throwable? = null,
+        ) : DownloadStatus {
             override val retrySame = true
             override val tryNext = false
-            override val success = true
+            override val success = false
         }
 
         /** bad config, skip all mirrors as every call to download will have the same bad config */
@@ -581,6 +584,7 @@ object VideoDownloadManager {
         // this is how many segments that has been written to the file
         // will always be <= hlsProgress as we may keep some in a buffer
         var hlsWrittenProgress: Int = 0,
+        var hlsFingerprint: String? = null,
 
         // this is used for copy with metadata on how much we have downloaded for setKey
         private var downloadFileInfoTemplate: DownloadedFileInfo? = null
@@ -591,11 +595,13 @@ object VideoDownloadManager {
             lastDownloadedBytes = length
         }
 
-        /** Returns the appropriate failed status based on download progress */
-        fun failedStatus(throwable: Throwable?) = if (this.bytesWritten > DOWNLOAD_PARTIAL_MIN_SIZE)
-            DownloadStatus.PartialSuccess
-        else
-            DownloadStatus.Failed(throwable)
+        /** Returns PartialSuccess only when significant progress is saved and encryption is supported. */
+        fun failedStatus(throwable: Throwable?): DownloadStatus =
+            if (throwable !is UnsupportedHlsEncryptionException && this.bytesWritten > DOWNLOAD_PARTIAL_MIN_SIZE) {
+                DownloadStatus.PartialSuccess(throwable)
+            } else {
+                DownloadStatus.Failed(throwable)
+            }
 
         val approxTotalBytes: Long
             get() = totalBytes ?: hlsTotal?.let { total ->
@@ -662,7 +668,7 @@ object VideoDownloadManager {
                     template.copy(
                         linkHash = linkHash,
                         totalBytes = totalBytesValue,
-                        extraInfo = if (isHLS) hlsWrittenProgress.toString() else null
+                        extraInfo = if (isHLS) M3u8Helper2.encodeResumeExtra(hlsWrittenProgress, hlsFingerprint) else null
                     )
                 )
             }
@@ -1298,7 +1304,8 @@ object VideoDownloadManager {
         parentId: Int?,
         startIndex: Int?,
         createNotificationCallback: (CreateNotificationMetadata) -> Unit,
-        parallelConnections: Int = 3
+        parallelConnections: Int = 3,
+        resumeFingerprint: String? = null,
     ): DownloadStatus = withContext(Dispatchers.IO) {
         if (parallelConnections < 1) return@withContext DownloadStatus.InvalidInput
 
@@ -1312,8 +1319,31 @@ object VideoDownloadManager {
         try {
             val extension = "mp4"
 
-            // the start .ts index
-            var startAt = startIndex ?: 0
+            val preExistingLength = if (startIndex != null && startIndex > 0) {
+                existingPartialFileLength(context, name, folder, extension)
+            } else {
+                0L
+            }
+            if (preExistingLength > 0L) {
+                metadata.setResumeLength(preExistingLength)
+                metadata.hlsProgress = startIndex ?: 0
+                metadata.hlsWrittenProgress = startIndex ?: 0
+            }
+
+            // Fetch and validate the playlist before touching any existing partial file on disk.
+            val m3u8 = M3u8Helper.M3u8Stream(
+                link.url, link.quality, link.headers.appendAndDontOverride(
+                    mapOf(
+                        "user-agent" to USER_AGENT,
+                    ) + if (link.referer.isNotBlank()) mapOf("referer" to link.referer) else emptyMap()
+                )
+            )
+
+            val items = M3u8Helper2.hslLazy(m3u8, selectBest = true, requireAudio = true)
+            metadata.hlsFingerprint = items.fingerprint
+
+            val matchesSavedPlaylist = resumeFingerprint == null || resumeFingerprint == items.fingerprint
+            var startAt = if (matchesSavedPlaylist) (startIndex ?: 0) else 0
 
             // set up the file data
             val (baseFile, basePath) = context.getBasePath()
@@ -1340,16 +1370,20 @@ object VideoDownloadManager {
                 )
             )
 
-            // do the initial get request to fetch the segments
-            val m3u8 = M3u8Helper.M3u8Stream(
-                link.url, link.quality, link.headers.appendAndDontOverride(
-                    mapOf(
-                        "user-agent" to USER_AGENT,
-                    ) + if (link.referer.isNotBlank()) mapOf("referer" to link.referer) else emptyMap()
-                )
-            )
-
-            val items = M3u8Helper2.hslLazy(m3u8, selectBest = true, requireAudio = true)
+            val initialization = items.resolveInitialization()
+            if (initialization != null) {
+                if (startAt == 0) {
+                    fileStream.write(initialization)
+                    metadata.addBytes(initialization.size.toLong())
+                    metadata.addBytesWritten(initialization.size.toLong())
+                } else {
+                    // Older partial downloads did not save EXT-X-MAP. Appending would make an unreadable file.
+                    val prefixMatches = stream.file.openInputStreamOrThrow().buffered().use { input ->
+                        initialization.all { byte -> input.read() == (byte.toInt() and 255) }
+                    }
+                    if (!prefixMatches) throw IOException("The partial download is missing its HLS initialization segment")
+                }
+            }
 
             metadata.hlsTotal = items.size
             metadata.type = DownloadType.IsDownloading
@@ -1359,6 +1393,7 @@ object VideoDownloadManager {
 
             val fileMutex = Mutex()
             val pendingData: HashMap<Int, ByteArray> = hashMapOf()
+            val failureCause = java.util.concurrent.atomic.AtomicReference<Throwable?>(null)
 
             val fileChecker = launch(Dispatchers.IO) {
                 while (isActive) {
@@ -1408,7 +1443,13 @@ object VideoDownloadManager {
 
                         // in case something has gone wrong set to failed if the fail is not caused by
                         // user cancellation
-                        val bytes = items.resolveLinkSafe(index) ?: run {
+                        val bytes = try {
+                            items.resolveLinkSafe(index)
+                        } catch (t: UnsupportedHlsEncryptionException) {
+                            failureCause.compareAndSet(null, t)
+                            null
+                        } ?: run {
+                            failureCause.compareAndSet(null, IOException("HLS segment failed or was incomplete"))
                             fileMutex.withLock {
                                 if (metadata.type != DownloadType.IsStopped) {
                                     metadata.type = DownloadType.IsFailed
@@ -1453,6 +1494,7 @@ object VideoDownloadManager {
                             } catch (t: Throwable) {
                                 // this is in case of write fail
                                 logError(t)
+                                failureCause.compareAndSet(null, t)
                                 if (metadata.type != DownloadType.IsStopped) {
                                     metadata.type = DownloadType.IsFailed
                                 }
@@ -1475,7 +1517,7 @@ object VideoDownloadManager {
             if (!stream.exists) metadata.type = DownloadType.IsStopped
 
             if (metadata.type == DownloadType.IsFailed) {
-                return@withContext metadata.failedStatus(null)
+                return@withContext metadata.failedStatus(failureCause.get())
             }
 
             if (metadata.type == DownloadType.IsStopped) {
@@ -1486,8 +1528,19 @@ object VideoDownloadManager {
                 return@withContext DownloadStatus.Stopped
             }
 
+            if (metadata.hlsWrittenProgress != items.size || pendingData.isNotEmpty()) {
+                metadata.type = DownloadType.IsFailed
+                return@withContext metadata.failedStatus(
+                    failureCause.get() ?: IOException("Incomplete HLS download (${metadata.hlsWrittenProgress}/${items.size})")
+                )
+            }
+
             metadata.type = DownloadType.IsDone
             return@withContext DownloadStatus.Success
+        } catch (t: UnsupportedHlsEncryptionException) {
+            logError(t)
+            metadata.type = DownloadType.IsFailed
+            return@withContext DownloadStatus.Failed(t)
         } catch (t: Throwable) {
             logError(t)
             metadata.type = DownloadType.IsFailed
@@ -1500,6 +1553,67 @@ object VideoDownloadManager {
 
     private fun getDisplayName(name: String, extension: String): String {
         return "$name.$extension"
+    }
+
+    private fun existingPartialFileLength(
+        context: Context,
+        name: String,
+        folder: String,
+        extension: String,
+    ): Long = safe {
+        val (baseFile, _) = context.getBasePath()
+        val subDir = baseFile?.gotoDirectory(folder, createMissingDirectories = false)
+        val foundFile = subDir?.findFile(getDisplayName(name, extension))
+        if (foundFile?.exists() == true) foundFile.lengthOrThrow() else 0L
+    } ?: 0L
+
+    internal data class MirrorLoopResult(
+        val completed: Boolean,
+        val preserveResumePackage: Boolean,
+        val finalStatus: DownloadStatus,
+    )
+
+    internal fun failureCauseOf(status: DownloadStatus): Throwable? = when (status) {
+        is DownloadStatus.Failed -> status.cause
+        is DownloadStatus.PartialSuccess -> status.cause
+        else -> null
+    }
+
+    internal suspend fun runMirrorRetryLoop(
+        linkCount: Int,
+        initialIndex: Int?,
+        onPrepareMirror: (index: Int) -> Unit,
+        downloadAttempt: suspend (index: Int, tryResume: Boolean) -> DownloadStatus,
+    ): MirrorLoopResult {
+        var lastStatus: DownloadStatus = DownloadStatus.Failed(null)
+        val startIdx = (initialIndex ?: 0).coerceAtLeast(0)
+        for (index in startIdx until linkCount) {
+            onPrepareMirror(index)
+            var connectionResult = downloadAttempt(index, initialIndex == index)
+            if (connectionResult.retrySame && failureCauseOf(connectionResult) !is UnsupportedHlsEncryptionException) {
+                connectionResult = downloadAttempt(index, true)
+            }
+            lastStatus = connectionResult
+            if (connectionResult.success) {
+                return MirrorLoopResult(
+                    completed = true,
+                    preserveResumePackage = false,
+                    finalStatus = connectionResult,
+                )
+            }
+            if (!connectionResult.tryNext || index >= linkCount - 1) {
+                return MirrorLoopResult(
+                    completed = false,
+                    preserveResumePackage = connectionResult is DownloadStatus.PartialSuccess,
+                    finalStatus = connectionResult,
+                )
+            }
+        }
+        return MirrorLoopResult(
+            completed = false,
+            preserveResumePackage = false,
+            finalStatus = lastStatus,
+        )
     }
 
     private suspend fun downloadSingleEpisode(
@@ -1546,12 +1660,14 @@ object VideoDownloadManager {
         try {
             when (link.type) {
                 ExtractorLinkType.M3U8 -> {
-                    val startIndex = if (tryResume) {
-                        context.getKey<DownloadedFileInfo>(
-                            KEY_DOWNLOAD_INFO,
-                            ep.id.toString(),
-                            null
-                        )?.extraInfo?.toIntOrNull()
+                    val resumeInfo = if (tryResume) {
+                        M3u8Helper2.parseResumeExtra(
+                            context.getKey<DownloadedFileInfo>(
+                                KEY_DOWNLOAD_INFO,
+                                ep.id.toString(),
+                                null
+                            )?.extraInfo
+                        )
                     } else null
 
                     return downloadHLS(
@@ -1560,8 +1676,10 @@ object VideoDownloadManager {
                         name,
                         folder ?: "",
                         ep.id,
-                        startIndex,
-                        callback, parallelConnections = maxConcurrentConnections(context)
+                        resumeInfo?.writtenSegments,
+                        callback,
+                        parallelConnections = maxConcurrentConnections(context),
+                        resumeFingerprint = resumeInfo?.fingerprint,
                     )
                 }
 
@@ -1736,27 +1854,35 @@ object VideoDownloadManager {
             isCancelled = true
         }
 
-        // Run to cancel ongoing work, delete partial work and refresh queue
-        private fun cleanup(status: DownloadType) {
+        // Run to cancel ongoing work, delete partial work and refresh queue (unless keeping partial resume data)
+        private fun cleanup(status: DownloadType, preserveResume: Boolean = false) {
             removeKey(KEY_RESUME_IN_QUEUE, downloadQueueWrapper.id.toString())
             val id = downloadQueueWrapper.id
 
-            // Delete subtitles on cancel
-            safe {
-                val info = context.getKey<DownloadedFileInfo>(KEY_DOWNLOAD_INFO, id.toString())
-                if (info != null) {
-                    deleteMatchingSubtitles(context, info)
+            if (!preserveResume) {
+                // Delete subtitles on cancel or full failure
+                safe {
+                    val info = context.getKey<DownloadedFileInfo>(KEY_DOWNLOAD_INFO, id.toString())
+                    if (info != null) {
+                        deleteMatchingSubtitles(context, info)
+                    }
                 }
             }
 
             downloadStatusEvent.invoke(Pair(id, status))
             downloadStatus[id] = status
-            downloadEvent.invoke(Pair(id, DownloadActionType.Stop))
+            if (preserveResume) {
+                DownloadQueueManager.cancelDownload(id)
+            } else {
+                downloadEvent.invoke(Pair(id, DownloadActionType.Stop))
+            }
 
             // Force refresh the queue when failed.
             // May lead to some redundant calls, but ensures that the queue is always up to date.
             DownloadQueueManager.forceRefreshQueue()
         }
+
+        private var preserveResumePackageOnFail = false
 
         var isCancelled = false
             set(value) {
@@ -1765,7 +1891,7 @@ object VideoDownloadManager {
 
                 // Clean up cancelled work, but only once
                 if (value && !oldField) {
-                    cleanup(DownloadType.IsStopped)
+                    cleanup(DownloadType.IsStopped, preserveResume = false)
                 }
             }
 
@@ -1779,7 +1905,7 @@ object VideoDownloadManager {
 
                 // Clean up failed work, but only once
                 if (value && !oldField) {
-                    cleanup(DownloadType.IsFailed)
+                    cleanup(DownloadType.IsFailed, preserveResume = preserveResumePackageOnFail)
                 }
             }
 
@@ -1812,74 +1938,64 @@ object VideoDownloadManager {
             }
 
             try {
-                for (index in (downloadResumePackage.linkIndex ?: 0) until item.links.size) {
-                    val link = item.links[index]
-                    val resume = downloadResumePackage.linkIndex == index
-
-                    setKey(
-                        KEY_RESUME_PACKAGES,
-                        id.toString(),
-                        DownloadResumePackage(item, index)
-                    )
-
-                    var connectionResult =
+                val outcome = runMirrorRetryLoop(
+                    linkCount = item.links.size,
+                    initialIndex = downloadResumePackage.linkIndex,
+                    onPrepareMirror = { index ->
+                        setKey(
+                            KEY_RESUME_PACKAGES,
+                            id.toString(),
+                            DownloadResumePackage(item, index)
+                        )
+                    },
+                    downloadAttempt = { index, tryResume ->
                         downloadSingleEpisode(
                             context,
                             item.source,
                             item.folder,
                             item.ep,
-                            link,
+                            item.links[index],
                             notificationCallback,
-                            resume
-                        )
-
-                    if (connectionResult.retrySame) {
-                        connectionResult = downloadSingleEpisode(
-                            context,
-                            item.source,
-                            item.folder,
-                            item.ep,
-                            link,
-                            notificationCallback,
-                            true
+                            tryResume
                         )
                     }
+                )
+                if (outcome.completed) {
+                    isCompleted = true
+                } else {
+                    when (val status = outcome.finalStatus) {
+                        is DownloadStatus.InvalidInput -> {
+                            showToast(R.string.error_file_invalid_toast)
+                        }
 
-                    if (connectionResult.success) { // SUCCESS
-                        isCompleted = true
-                        break
-                    } else if (!connectionResult.tryNext || index >= item.links.lastIndex) {
-                        // Show failure toast on the last tried connection to prevent spam on repeated failures
-                        when (connectionResult) {
-                            is DownloadStatus.InvalidInput -> {
-                                showToast(R.string.error_file_invalid_toast)
-                            }
+                        is DownloadStatus.BadConfig -> {
+                            showToast(R.string.error_settings_invalid_toast)
+                        }
 
-                            is DownloadStatus.Failed -> {
-                                when (connectionResult.cause) {
-                                    is IOException -> {
-                                        showToast(R.string.error_file_io_toast)
-                                    }
+                        is DownloadStatus.Failed, is DownloadStatus.PartialSuccess -> {
+                            when (failureCauseOf(status)) {
+                                is UnsupportedHlsEncryptionException -> {
+                                    showToast(R.string.error_file_drm_unsupported_toast)
+                                }
 
-                                    is IllegalStateException -> {
-                                        showToast(R.string.error_file_invalid_toast)
-                                    }
+                                is IOException -> {
+                                    showToast(R.string.error_file_io_toast)
+                                }
 
-                                    is Throwable -> {
-                                        showToast(R.string.error_file_unknown_toast)
-                                    }
+                                is IllegalStateException -> {
+                                    showToast(R.string.error_file_invalid_toast)
+                                }
+
+                                is Throwable -> {
+                                    showToast(R.string.error_file_unknown_toast)
                                 }
                             }
-
-                            is DownloadStatus.BadConfig -> {
-                                showToast(R.string.error_settings_invalid_toast)
-                            }
-
-                            else -> {}
                         }
-                        isFailed = true
-                        break
+
+                        else -> {}
                     }
+                    preserveResumePackageOnFail = outcome.preserveResumePackage
+                    isFailed = true
                 }
             } catch (e: Exception) {
                 isFailed = true

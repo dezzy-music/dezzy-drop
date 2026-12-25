@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="customise_widgets">小组件</string>
+    <string name="wst_open">选择小组件</string>
+    <string name="wst_open_desc">用你喜欢的风格将音乐放到桌面上</string>
+    <string name="wst_title">小组件样式</string>
+    <string name="wst_subtitle">显示正在播放的内容</string>
+    <string name="wst_preview_hint">这就是桌面上的显示效果</string>
+    <string name="wst_size_large">大号</string>
+    <string name="wst_size_square">方形</string>
+    <string name="wst_size_bar">横条</string>
+    <string name="wst_lyrics">歌词</string>
+    <string name="wst_disc">唱片</string>
+    <string name="wst_full_cover">全封面</string>
+    <string name="wst_controls">控制</string>
+    <string name="wst_polaroid">拍立得</string>
+    <string name="wst_recent">最近</string>
+    <string name="wst_vinyl">黑胶</string>
+    <string name="wst_cover">封面</string>
+    <string name="wst_mini">迷你</string>
+    <string name="wst_background">背景</string>
+    <string name="wst_bg_cover">封面</string>
+    <string name="wst_bg_light">浅色</string>
+    <string name="wst_bg_dark">深色</string>
+    <string name="wst_bg_clear">透明</string>
+    <string name="wst_like_button">喜欢按钮</string>
+    <string name="wst_progress_bar">进度条</string>
+    <string name="wst_continue">继续</string>
+    <string name="wst_add">添加到桌面</string>
+    <string name="wst_save">保存</string>
+    <string name="wst_back">返回</string>
+    <string name="wst_pin_unsupported">你的手机不允许应用直接添加小组件。请长按桌面，打开“小组件”并选择 Dezzy。</string>
+    <string name="wst_play">播放</string>
+    <string name="wst_pause">暂停</string>
+    <string name="wst_like">喜欢</string>
+    <string name="wst_shuffle">随机</string>
+    <string name="wst_recent_title">继续收听</string>
+    <string name="wst_recent_hint">点击即可播放</string>
+    <string name="wst_idle_title">无正在播放的歌曲</string>
+    <string name="wst_idle_hint">点击继续收听 %1$s</string>
+</resources>

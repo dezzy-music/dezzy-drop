@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="security_settings">Sécurité et confidentialité</string>
+    <string name="security_section_lock">Verrouillage</string>
+    <string name="security_passcode_lock">Verrouillage par code</string>
+    <string name="security_passcode_lock_desc">Demande le code de votre profil à chaque ouverture de Dezzy. La musique continue via la notification.</string>
+    <string name="security_block_audio">Bloquer l\'enregistrement audio</string>
+    <string name="security_block_audio_desc">Les enregistreurs d\'écran et autres apps ne captent que du silence. Les sous-titres en direct fonctionnent toujours.</string>
+    <string name="security_allow_http">Autoriser HTTP</string>
+    <string name="security_allow_http_desc">Permet aux modules d\'utiliser HTTP simple vers un serveur local (ex. Termux), votre réseau domestique ou Tailscale. Internet reste toujours en HTTPS.</string>
+</resources>

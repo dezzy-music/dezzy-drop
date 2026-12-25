@@ -2,6 +2,7 @@
 
 package com.mochyy.mochymusic.ui.screens.playlist
 
+import com.mochyy.mochymusic.ui.component.SkeletonPullBar
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
@@ -25,7 +26,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBarScrollBehavior
-import androidx.compose.material3.pulltorefresh.PullToRefreshDefaults.Indicator
 import androidx.compose.material3.pulltorefresh.pullToRefresh
 import androidx.compose.material3.pulltorefresh.rememberPullToRefreshState
 import androidx.compose.runtime.Composable
@@ -142,11 +142,11 @@ fun AutoPlaylistScreen(
         "uploaded" -> stringResource(R.string.uploaded_playlist)
         "downloaded" -> stringResource(R.string.offline)
         "local" -> stringResource(R.string.library_tab_local)
-        "local_liked" -> "Local liked songs"
-        "cached" -> "Cached"
-        "cached_liked" -> "Cached liked songs"
-        "songs" -> "All Songs"
-        "recently_added" -> "Recently Added"
+        "local_liked" -> stringResource(R.string.txt_local_liked_songs)
+        "cached" -> stringResource(R.string.ap_pl_cached)
+        "cached_liked" -> stringResource(R.string.txt_cached_liked_songs)
+        "songs" -> stringResource(R.string.lib_all_songs_title)
+        "recently_added" -> stringResource(R.string.txt_recently_added)
         else -> viewModel.playlist
     }
 
@@ -405,7 +405,7 @@ fun AutoPlaylistScreen(
                 headerItems = if (isSearching) 0 else 1
             )
             if (canRefresh) {
-                Indicator(
+                SkeletonPullBar(
                     isRefreshing = isRefreshing,
                     state = pullRefreshState,
                     modifier = Modifier
@@ -431,6 +431,7 @@ fun AutoPlaylistScreen(
                 EmptyPlaceholder(
                     icon = R.drawable.music_note,
                     text = stringResource(R.string.playlist_is_empty),
+                    modifier = Modifier.padding(top = com.mochyy.mochymusic.ui.screens.songdna.dnaTopPadding() + 160.dp),
                 )
             }
             return@PlaylistDetailScaffold
@@ -462,7 +463,7 @@ fun AutoPlaylistScreen(
                                 label = { type ->
                                     when (type) {
                                         LikedSongSortType.CREATE_DATE -> stringResource(R.string.sort_by_create_date)
-                                        LikedSongSortType.IMPORT_ORDER -> "Import order"
+                                        LikedSongSortType.IMPORT_ORDER -> stringResource(R.string.txt_import_order)
                                         LikedSongSortType.NAME -> stringResource(R.string.sort_by_name)
                                         LikedSongSortType.ARTIST -> stringResource(R.string.sort_by_artist)
                                         LikedSongSortType.PLAY_TIME -> stringResource(R.string.sort_by_play_time)

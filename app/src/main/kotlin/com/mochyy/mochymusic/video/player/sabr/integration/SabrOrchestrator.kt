@@ -21,6 +21,7 @@ import kotlinx.coroutines.launch
 
 class SabrOrchestrator(
     private val controller: SabrStreamController,
+    private val authenticated: Boolean = false,
     private val reloadResolver: (suspend (SabrEvent.ReloadRequired) -> SabrStreamInfo?)? = null,
 ) {
     companion object {
@@ -243,12 +244,18 @@ class SabrOrchestrator(
                         // A page token is attested whichever visitor the session opened with; a jnn
                         // one for the same visitor draws the same pending verdict again.
                         val client = SabrClientIdentity.sabrClientFor(controller.sessionState.clientNameId)
-                        val pageToken = PagePoToken.forClient(client.clientName)?.mint(videoId, fresh = urgent)
+                        val pageMinter =
+                            if (authenticated) {
+                                PagePoToken.forAuthenticatedClient(client.clientName)
+                            } else {
+                                PagePoToken.forClient(client.clientName)
+                            }
+                        val pageToken = pageMinter?.mint(videoId, fresh = urgent)
                         if (pageToken != null) {
                             PoTokenResult(pageToken.token, pageToken.token)
                         } else if (visitorData.isBlank()) {
                             null
-                        } else if (urgent) {
+                        } else if (urgent && !authenticated) {
                             WebPoTokenSession.refreshForVisitorData(videoId, visitorData)
                         } else {
                             WebPoTokenSession.mintForVisitorData(videoId, visitorData)

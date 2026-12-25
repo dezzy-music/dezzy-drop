@@ -2,18 +2,21 @@
 
 package com.mochyy.mochymusic.discord
 
+import com.mochyy.mochymusic.R
+import com.mochyy.mochymusic.i18n.appText
+
 /** The words the user can drop into any status line or button, and Discord's length rules. */
 object PresenceText {
     const val AppName = "Dezzy"
 
     /** the placeholder, and what it means, in the order the Discord page lists them */
-    val Placeholders = listOf(
-        "{name}" to "Song name",
-        "{artist}" to "Artist name",
-        "{album}" to "Album",
+    val Placeholders: List<Pair<String, String>> get() = listOf(
+        "{name}" to appText(R.string.discord_ph_name),
+        "{artist}" to appText(R.string.discord_ph_artist),
+        "{album}" to appText(R.string.fx_rg_album),
         "{app}" to AppName,
-        "{quality}" to "Format and bitrate, like OPUS · 160 kbps",
-        "{apple}" to "The Apple logo (only Apple devices can show it)",
+        "{quality}" to appText(R.string.discord_ph_quality),
+        "{apple}" to appText(R.string.discord_ph_apple),
     )
 
     fun fill(template: String, track: NowPlaying): String = template

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="livetv_back">返回</string>
+    <string name="livetv_pick_title">想看什么？</string>
+    <string name="livetv_pick_body">我们根据您的手机选择了这些，您可以更改。</string>
+    <string name="livetv_country">国家或地区</string>
+    <string name="livetv_language">内容语言</string>
+    <string name="livetv_other">其他</string>
+    <string name="livetv_continue">继续</string>
+    <string name="livetv_see_all">查看全部，不筛选</string>
+    <string name="livetv_search">搜索</string>
+    <string name="livetv_everything">所有频道</string>
+    <string name="livetv_change">更改</string>
+    <string name="livetv_from_country">您所在国家的直播</string>
+    <string name="livetv_same_language">更多%1$s频道</string>
+    <string name="livetv_failed">无法加载列表。请检查网络连接。</string>
+    <string name="livetv_retry">重试</string>
+    <string name="livetv_none">没有符合该筛选条件的频道。</string>
+    <string name="livetv_channel_failed">该频道暂时没有响应，或在您所在的国家无法观看。</string>
+    <string name="livetv_source_title">需要片源？在此添加</string>
+    <string name="livetv_source_body">粘贴链接，或在社区维基中查找</string>
+    <string name="livetv_about">频道列表来自 iptv-org 项目。Dezzy 不托管这些频道，也无法保证它们都能播放。</string>
+    <string name="livetv_wiki_body">在下方粘贴链接。CloudStream 社区在其维基上维护着一份列表。它不属于我们，也没有人检查过其安全性，添加什么由您决定。</string>
+    <string name="livetv_wiki_open">打开维基</string>
+    <string name="livetv_group_movies">电影</string>
+    <string name="livetv_group_series">剧集</string>
+    <string name="livetv_group_news">新闻</string>
+    <string name="livetv_group_music">音乐</string>
+    <string name="livetv_group_kids">儿童</string>
+    <string name="livetv_group_culture">文化</string>
+    <string name="livetv_live_title">直播频道</string>
+    <string name="livetv_live_body">按国家和语言分类的公开频道</string>
+    <string name="livetv_cast">投送到电视</string>
+    <string name="livetv_on_tv">此频道正在您的电视上播放</string>
+    <string name="livetv_watch_here">在手机上观看</string>
+    <string name="livetv_channel_tv_failed">此频道无法投送到电视，将继续在手机上播放。</string>
+</resources>

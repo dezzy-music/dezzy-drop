@@ -1,5 +1,7 @@
 package com.mochyy.mochymusic.scrobble
 
+import com.mochyy.mochymusic.R
+import com.mochyy.mochymusic.i18n.appText
 import com.music.lastfm.ScrobbleTrack
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.okhttp.OkHttp
@@ -100,7 +102,7 @@ internal class ListenBrainzClient(
         val status = response.status.value
         if (status in 200..299) return
         val parsed = parseJson(response.bodyAsText())
-        val message = parsed.errorMessage("ListenBrainz answered $status")
+        val message = parsed.errorMessage(appText(R.string.txt_b_listenbrainz_answered, status))
         throw ScrobbleBackendException(
             message = message,
             isSignedOut = status == 401,

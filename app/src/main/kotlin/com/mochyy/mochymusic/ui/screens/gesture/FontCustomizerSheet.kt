@@ -696,27 +696,76 @@ private fun RoleFontPickerContent(
                 )
             }
 
-            fontState.options.forEach { option ->
-                val isSelected = currentRoleConfig.fontId == option.id
-                FontOptionPickerRow(
-                    name = option.name,
-                    subtitle = optionSubtitle(option),
-                    family = AppFonts.familyForOption(option.id),
-                    selected = isSelected,
-                    onClick = {
-                        haptic.performHapticFeedback(HapticFeedbackType.SegmentTick)
-                        state.updateRole(role) { it.copy(fontId = option.id) }
-                        onDismiss()
-                    },
-                    onDelete = if (option.isCustom) {
-                        {
-                            haptic.performHapticFeedback(HapticFeedbackType.Confirm)
-                            state.deleteCustomFont(option.id)
+            // Approved 2-column grid (e76-ajustes-boceto.png phone 3): each chip previews "Aa" + name in its own font lazily.
+            fontState.options.chunked(2).forEach { pair ->
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    pair.forEach { option ->
+                        val isSelected = currentRoleConfig.fontId == option.id
+                        val chipFamily = remember(option.id) { AppFonts.familyForOption(option.id) }
+                        val chipShape = RoundedCornerShape(16.dp)
+                        val chipBg = if (isSelected) AppThemeState.palette.pillActiveBg else AppThemeState.palette.field
+                        val chipInk = if (isSelected) AppThemeState.palette.pillActiveText else AppThemeState.palette.primary
+                        val chipBorder = if (isSelected) AppThemeState.palette.pillActiveBg else AppThemeState.palette.divider
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            modifier = Modifier
+                                .weight(1f)
+                                .heightIn(min = 56.dp)
+                                .clip(chipShape)
+                                .background(chipBg)
+                                .border(1.dp, chipBorder, chipShape)
+                                .clickable(role = Role.RadioButton) {
+                                    haptic.performHapticFeedback(HapticFeedbackType.SegmentTick)
+                                    state.updateRole(role) { it.copy(fontId = option.id) }
+                                    onDismiss()
+                                }
+                                .padding(horizontal = 12.dp, vertical = 10.dp)
+                                .semantics {
+                                    selected = isSelected
+                                    contentDescription = option.name
+                                },
+                        ) {
+                            Text(
+                                text = "Aa",
+                                fontFamily = chipFamily,
+                                fontSize = 20.sp,
+                                color = chipInk,
+                                maxLines = 1,
+                            )
+                            Spacer(Modifier.width(8.dp))
+                            Text(
+                                text = option.name,
+                                fontFamily = chipFamily,
+                                fontSize = 13.sp,
+                                color = chipInk,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                                modifier = Modifier.weight(1f),
+                            )
+                            if (option.isCustom) {
+                                Icon(
+                                    painter = painterResource(R.drawable.delete),
+                                    contentDescription = stringResource(R.string.delete),
+                                    tint = chipInk.copy(alpha = 0.7f),
+                                    modifier = Modifier
+                                        .size(22.dp)
+                                        .clip(CircleShape)
+                                        .clickable {
+                                            haptic.performHapticFeedback(HapticFeedbackType.Confirm)
+                                            state.deleteCustomFont(option.id)
+                                        }
+                                        .padding(3.dp),
+                                )
+                            }
                         }
-                    } else {
-                        null
-                    },
-                )
+                    }
+                    if (pair.size == 1) {
+                        Spacer(Modifier.weight(1f))
+                    }
+                }
             }
         }
     }

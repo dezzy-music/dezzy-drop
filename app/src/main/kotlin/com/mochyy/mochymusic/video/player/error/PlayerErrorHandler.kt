@@ -11,6 +11,7 @@ import androidx.media3.exoplayer.ExoPlaybackException
 import androidx.media3.exoplayer.ExoPlayer
 import com.mochyy.mochymusic.R
 import com.mochyy.mochymusic.video.player.config.PlayerConfig
+import com.mochyy.mochymusic.video.player.datasource.UnreachableHostRetryDataSource
 import com.mochyy.mochymusic.video.player.state.EnhancedPlayerState
 import com.mochyy.mochymusic.video.player.stream.ClientGateTracker
 import com.mochyy.mochymusic.video.player.stream.VideoCodecUtils
@@ -47,11 +48,11 @@ class PlayerErrorHandler(
     private val onStreamExpired: () -> Unit,
     private val onPlaybackAbandoned: () -> Unit,
     private val onDecoderGaveUp: () -> Unit,
+    private val onServersUnreachable: () -> Unit,
     private val rememberPlaybackForRecovery: () -> Unit,
     private val onGatedCodecFallback: (Long) -> Boolean,
     private val getFailedStreamUrls: () -> Set<String>,
     private val markStreamFailed: (String) -> Unit,
-    private val incrementStreamErrors: () -> Unit,
     private val getStreamErrorCount: () -> Int,
     private val isAdaptiveQualityEnabled: () -> Boolean,
     private val getManualQualityHeight: () -> Int?,
@@ -61,6 +62,7 @@ class PlayerErrorHandler(
     private val setCurrentAudioStream: (AudioStream) -> Unit,
     private val setRecoveryState: () -> Unit,
     private val reloadPlaybackManager: () -> Unit,
+    private val isOnline: () -> Boolean,
     private val isPlayingDeviceFile: () -> Boolean = { false },
 ) {
     companion object {
@@ -83,6 +85,7 @@ class PlayerErrorHandler(
         )
 
     private val decoderRecovery = VideoDecoderRecoveryPolicy()
+    private val unreachableStreams = UnreachableStreamPolicy()
 
     // ── Public entry point ────────────────────────────────────────────────────
 
@@ -183,7 +186,7 @@ class PlayerErrorHandler(
             PlaybackException.ERROR_CODE_IO_NETWORK_CONNECTION_TIMEOUT,
             PlaybackException.ERROR_CODE_UNSPECIFIED,
             -> {
-                handleNetworkError(error)
+                handleNetworkError(error, player)
             }
 
             // ── Parsing / manifest ────────────────────────────────────────
@@ -256,8 +259,9 @@ class PlayerErrorHandler(
         stateFlow.value = stateFlow.value.copy(isBuffering = true, error = null)
     }
 
-    fun resetForNewVideo() {
+    fun resetForNewVideo(videoId: String) {
         denialRecovery.resetExpiryCounter()
+        unreachableStreams.onVideoLoaded(videoId)
         decoderRecovery.reset()
     }
 
@@ -265,7 +269,10 @@ class PlayerErrorHandler(
         decoderRecovery.onFirstFrameRendered()
     }
 
-    fun hasGivenUp(): Boolean = denialRecovery.hasGivenUp()
+    /** The viewer asked for playback again. */
+    fun onPlaybackRequested() = unreachableStreams.reset()
+
+    fun hasGivenUp(): Boolean = denialRecovery.hasGivenUp() || unreachableStreams.hasGivenUpOn(stateFlow.value.currentVideoId)
 
     private fun handleParsingError(error: PlaybackException) {
         Log.e(TAG, "Source validation error: ${error.errorCode} - ${error.message}")
@@ -294,7 +301,6 @@ class PlayerErrorHandler(
             videoContent != null
         ) {
             markStreamFailed(videoContent)
-            incrementStreamErrors()
             Log.w(TAG, "Corrupted stream (NAL/Parser): $videoContent — error count: ${getStreamErrorCount()}")
             if (getStreamErrorCount() >= PlayerConfig.MAX_STREAM_ERRORS) {
                 if (isAdaptiveQualityEnabled()) {
@@ -310,7 +316,10 @@ class PlayerErrorHandler(
         reloadPlaybackManager()
     }
 
-    private fun handleNetworkError(error: PlaybackException) {
+    private fun handleNetworkError(
+        error: PlaybackException,
+        player: ExoPlayer?,
+    ) {
         val errorMessage = error.message ?: ""
         val causeMessage = error.cause?.message ?: ""
         val fullErrorInfo = "$errorMessage $causeMessage"
@@ -330,7 +339,6 @@ class PlayerErrorHandler(
             val videoContent = getCurrentVideoStream()?.content
             if (videoContent != null) {
                 markStreamFailed(videoContent)
-                incrementStreamErrors()
                 if (getStreamErrorCount() >= PlayerConfig.MAX_STREAM_ERRORS) {
                     if (isAdaptiveQualityEnabled()) {
                         onQualityDowngrade()
@@ -362,22 +370,34 @@ class PlayerErrorHandler(
 
         // Standard network error
         Log.w(TAG, "Network error (${error.errorCode}): ${error.message}")
-        val videoContent = getCurrentVideoStream()?.content
-        if (videoContent != null) {
-            incrementStreamErrors()
-            if (getStreamErrorCount() >= PlayerConfig.MAX_STREAM_ERRORS) {
-                if (isAdaptiveQualityEnabled()) {
-                    markStreamFailed(videoContent)
-                    onQualityDowngrade()
-                } else {
-                    onReloadStream(0L, "manual-quality-network")
-                }
-                return
+        val state = stateFlow.value
+        val serverUnreachable =
+            !state.isLive && !isPlayingDeviceFile() &&
+                UnreachableHostRetryDataSource.unreachableUrl(error) != null && isOnline()
+        val decision =
+            if (serverUnreachable) {
+                unreachableStreams.onUnreachable(state.currentVideoId, player?.currentPosition ?: 0L)
+            } else {
+                UnreachableStreamPolicy.Decision.RELOAD
+            }
+        if (serverUnreachable) PlayerDiagnostics.logWarning(TAG, "No server of ${state.currentVideoId} can be reached: $decision")
+        when (decision) {
+            UnreachableStreamPolicy.Decision.RELOAD -> {
+                setRecoveryState()
+                reloadPlaybackManager()
+            }
+
+            UnreachableStreamPolicy.Decision.FRESH_LINKS -> {
+                setRecoveryState()
+                onStreamExpired()
+            }
+
+            UnreachableStreamPolicy.Decision.GIVE_UP -> {
+                onPlaybackShutdown()
+                stateFlow.value = stateFlow.value.copy(error = appContext.getString(R.string.vid_error_servers_unreachable))
+                onServersUnreachable()
             }
         }
-
-        setRecoveryState()
-        reloadPlaybackManager()
     }
 
     /** Returns true when the error was recovered in place and needs no notification. */

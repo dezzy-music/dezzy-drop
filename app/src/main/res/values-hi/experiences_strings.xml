@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="exp_title_audiobooks">ऑडियोबुक</string>
+    <string name="exp_sub_audiobooks">LibriVox पर मुफ़्त</string>
+    <string name="exp_header_subtitle">%1$s · आज के लिए आपकी %2$d चीज़ें</string>
+    <string name="exp_countries_count">%1$d देश</string>
+    <string name="exp_more_no1">+%1$d #1</string>
+    <string name="exp_continue_audiobook">जारी रखें · ऑडियोबुक</string>
+    <string name="exp_chapter_short">अध्याय %1$d</string>
+    <string name="exp_min_left">%1$d मिनट बाकी</string>
+    <string name="exp_soon_badge">जल्द</string>
+    <string name="exp_sub_map">दुनिया भर में क्या बज रहा है</string>
+    <string name="exp_sub_time_machine">अपने सालों में घूमें</string>
+    <string name="exp_title_dna">गाने का DNA</string>
+    <string name="exp_sub_dna">यह कहाँ से आया</string>
+    <string name="exp_sub_dna_empty">पहले कुछ सुनें</string>
+    <string name="exp_sub_podcasts">आपके शो</string>
+    <string name="exp_sub_your_week_empty">इस हफ़्ते कोई बजाना नहीं</string>
+    <string name="exp_title_roulette">रूले</string>
+    <string name="exp_sub_roulette">किस्मत को तय करने दें</string>
+    <string name="exp_sub_dj">कुछ बजाता है और आपको बताता है</string>
+    <string name="map_your_music_plays_in">आप जो सुनते हैं, वह इनमें बजता है</string>
+    <string name="map_countries_plural">देश</string>
+    <string name="map_country_singular">देश</string>
+    <string name="map_mode_no1">#1</string>
+    <string name="map_chip_world">दुनिया</string>
+    <string name="map_top50_hours_ago">टॉप 50 · %1$d घंटे पहले</string>
+    <string name="map_top50_today">टॉप 50 · आज</string>
+    <string name="map_source_apple_kworb">Apple Music चार्ट · Spotify स्ट्रीम kworb से</string>
+    <string name="map_source_apple">Apple Music चार्ट</string>
+    <string name="map_source_yt">YouTube Music के टॉप गाने</string>
+    <string name="map_source_kworb">Spotify स्ट्रीम kworb से</string>
+    <string name="map_streams_today_delta">आज %1$s स्ट्रीम · %2$s</string>
+    <string name="map_streams_today">आज %1$s स्ट्रीम</string>
+    <string name="map_search_hint">देश या गाना खोजें</string>
+    <string name="map_loading">दुनिया के चार्ट लोड हो रहे हैं…</string>
+    <string name="where_plays_menu">यह कहाँ बजता है</string>
+    <string name="where_plays_label">यह कहाँ बजता है</string>
+    <string name="where_plays_countries_in_top">टॉप में देश</string>
+    <string name="where_plays_consecutive_days">लगातार दिन</string>
+    <string name="where_plays_streams_today">आज की स्ट्रीम</string>
+    <string name="where_plays_on_map">नक्शे पर</string>
+    <string name="where_plays_greener_better">जितना हरा, उतनी ऊँची रैंक</string>
+    <string name="where_plays_rank_today">आज #%1$d</string>
+    <string name="where_plays_empty">आज यह उन %1$d देशों के टॉप में नहीं है जिन्हें Dezzy जाँचता है</string>
+    <string name="where_plays_disclaimer">Apple Music की रैंक और Spotify स्ट्रीम (kworb)। दिन में एक बार अपडेट होता है।</string>
+    <string name="roulette_you_got">आपको मिला</string>
+    <string name="roulette_spin_again">फिर से घुमाएँ</string>
+    <string name="roulette_empty">रूले घुमाने से पहले कुछ गाने सुनें</string>
+    <string name="roulette_empty_liked">आपके पास अभी कोई पसंद किया गाना नहीं है। किसी पर दिल टैप करें, फिर वे यहाँ घुमाए जाएँगे</string>
+    <string name="roulette_spin">घुमाएँ</string>
+    <string name="roulette_skip">एनिमेशन छोड़ें</string>
+    <string name="roulette_needle_title">सुई रखें</string>
+    <string name="roulette_needle_body">बाँह को रिकॉर्ड पर खींचें और जानें कि यह कौन-सा है।</string>
+    <string name="roulette_groove">आप उसकी लय में उतर जाते हैं</string>
+    <string name="roulette_never_title">बिल्कुल नया</string>
+    <string name="roulette_never_body">आपने यह अभी तक नहीं बजाया है। यह पहली बार होगा।</string>
+    <string name="roulette_times_body">30 दिन में। हर चढ़ा रिकॉर्ड एक बार बजने का निशान है। आखिरी बार %1$s था।</string>
+    <string name="roulette_before_title">आपको पहले मिल चुका है</string>
+    <string name="roulette_before_body">%1$s, %2$s का। बाकी देखने के लिए बॉक्स स्वाइप करें।</string>
+    <plurals name="roulette_count_recent">
+        <item quantity="one">%d हाल का गाना</item>
+        <item quantity="other">%d हाल के गाने</item>
+    </plurals>
+    <plurals name="roulette_count_liked">
+        <item quantity="one">%d गाना जो आपको पसंद है</item>
+        <item quantity="other">%d गाने जो आपको पसंद हैं</item>
+    </plurals>
+    <plurals name="roulette_count_all">
+        <item quantity="one">आपका %d गाना</item>
+        <item quantity="other">आपके %d गाने</item>
+    </plurals>
+    <plurals name="roulette_times">
+        <item quantity="one">%d बार</item>
+        <item quantity="other">%d बार</item>
+    </plurals>
+</resources>

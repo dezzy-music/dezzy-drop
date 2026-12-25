@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="link_download_detect">Предлагать ссылки из буфера обмена</string>
+    <string name="link_download_link">Публичная ссылка</string>
+    <string name="link_download_inspect">Показать варианты</string>
+    <string name="link_download_private">Эта ссылка приватная</string>
+    <string name="link_download_unsupported">Для этой ссылки нет поддерживаемой загрузки без водяных знаков</string>
+    <string name="link_download_network">Нет сети. Загрузка продолжится, когда подключение вернётся.</string>
+    <string name="link_download_waiting">Ожидание загрузки</string>
+    <string name="link_download_no_space">Недостаточно места</string>
+    <string name="link_download_storage">Разреши доступ к хранилищу, чтобы сохранить файл</string>
+    <string name="link_download_progress">Загрузки: %1$d · %2$d %%</string>
+    <string name="link_download_mp3">MP3 320</string>
+    <string name="link_download_m4a">M4A</string>
+    <string name="link_download_opus">Opus</string>
+    <string name="link_download_photos">Фото</string>
+    <string name="link_download_remember">Запомнить мой выбор</string>
+    <string name="link_download_save_song">Сохранить как трек</string>
+    <string name="link_download_flow">Загрузки видео</string>
+    <string name="link_download_wallpaper">Установить обоями</string>
+    <string name="link_download_wallpaper_ok">Обои применены</string>
+    <string name="link_download_your_videos">Твои видео</string>
+    <string name="link_download_import">Импорт файлов</string>
+    <string name="link_download_scan">Сканировать снова</string>
+    <string name="link_download_pick_files">Выбрать файлы</string>
+    <string name="link_download_import_video">Импорт видео</string>
+    <string name="link_download_import_music">Импорт музыки</string>
+    <string name="link_download_copied">Видео импортированы</string>
+</resources>

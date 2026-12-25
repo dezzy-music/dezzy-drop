@@ -86,7 +86,7 @@
     <string name="audiopass_blocker_lossy">Las canciones con pérdida (YouTube, Apple Music) siempre se reproducen de forma estándar.</string>
     <string name="audiopass_now_bitperfect">Bit-perfect enviado a %1$s · %2$s kHz · %3$s bits</string>
     <string name="audiopass_now_untouched">Enviado sin procesar a %1$s · %2$s kHz · %3$s bits.</string>
-    <string name="audiopass_now_inexact">Enviado a %1$s sin cambios adicionales.</string>
+    <string name="audiopass_now_inexact">Llega a %1$s sin cambios, pero las muestras de esta canción ya venían redondeadas antes de llegar a Dezzy.</string>
     <string name="audiopass_now_waiting">Listo. La siguiente canción compatible irá directamente al DAC.</string>
     <string name="audiopass_now_fell">Una canción de %1$s kHz %2$s bits no pudo abrir el DAC en este modo, reproduciéndose normalmente.</string>
     <string name="audiopass_usb_title">USB directo</string>
@@ -95,7 +95,7 @@
     <string name="audiopass_usb_no_dac">Conecta un DAC USB y Dezzy tomará el control.</string>
     <string name="audiopass_fixed_volume">DACs sin control de volumen propio</string>
     <string name="audiopass_dac_volume">Volumen del DAC</string>
-    <string name="audiopass_dac_volume_desc">Ajustado en el propio hardware del DAC.</string>
+    <string name="audiopass_dac_volume_desc">Se ajusta en el propio DAC, así la música no se escala. Las teclas de volumen también lo mueven.</string>
     <string name="audiopass_value_db">%1$s dB</string>
     <string name="audiopass_blocker_lossy_direct">Las canciones con pérdida van al DAC sin procesado adicional.</string>
     <string name="audiopass_blockers_restore">Volver a activar estos ajustes</string>
@@ -117,4 +117,15 @@
     <string name="audiopass_offer_title">Hay ajustes interfiriendo con la pasarela</string>
     <string name="audiopass_offer_body">Passthrough requiere que nada altere el sonido. Actualmente activos:</string>
     <string name="audiopass_offer_keep">Mantenerlos activos</string>
+    <string name="audiopass_mode_native">Nativo</string>
+    <string name="audiopass_mode_native_desc">Dezzy decodifica FLAC por sí mismo con libFLAC y envía cada canción al DAC a su propia frecuencia, la mejor forma que tiene tu teléfono. Solo cuando el DAC no acepta una frecuencia, el filtro propio de Dezzy la convierte.</string>
+    <string name="audiopass_blocker_mix_it">Mézclala en la lista que se está reproduciendo (apágalo en los ajustes de esa lista)</string>
+    <string name="audiopass_usb_driver">Controlador USB</string>
+    <string name="audiopass_usb_driver_mochy">El propio de Dezzy</string>
+    <string name="audiopass_usb_driver_libusb">libusb</string>
+    <string name="audiopass_usb_driver_desc">El propio de Dezzy habla directo con el DAC. libusb es la biblioteca de código abierto que usan muchos reproductores de audio USB; pruébala si un DAC hace clics, se queda en silencio o no arranca, y vuelve al otro si no mejora.</string>
+    <string name="audiopass_now_converted">Exclusivo para %1$s · %2$s → %3$s kHz · %4$s bits. El DAC no acepta la frecuencia de la canción, así que el filtro propio de Dezzy la convierte.</string>
+    <string name="audiopass_now_scaled">Exclusivo para %1$s · %2$s kHz · %3$s bits, pero con el volumen del teléfono por debajo del máximo, Android puede escalar las muestras. Para bit-perfect, baja tu amplificador y sube el teléfono al máximo.</string>
+    <string name="audiopass_every_rate">Todas las frecuencias, incluso las que el DAC no lista</string>
+    <string name="audiopass_every_rate_desc">Envía la canción a su propia frecuencia aunque el DAC diga que no puede reproducirla. Algunos DAC la reproducen perfecto; otros crujen. Pruébalo y desactívalo si una frecuencia suena peor.</string>
 </resources>

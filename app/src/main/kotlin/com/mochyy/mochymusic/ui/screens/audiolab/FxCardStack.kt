@@ -47,6 +47,7 @@ import com.mochyy.mochymusic.ui.component.damageBoundary
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import com.mochyy.mochymusic.ui.component.RemoteFocus
+import com.mochyy.mochymusic.i18n.appText
 
 /** an effect that's on, as the header's cards and the hub's status line name it */
 class ActiveEffect(val key: String, val label: String)
@@ -60,15 +61,15 @@ internal fun activeEffects(
     volume: VolumeSettings,
     stage: StageSettings,
 ): List<ActiveEffect> = buildList {
-    if (stage.enabled) add(ActiveEffect("stage", "3D Sims"))
-    if (reverb.enabled) add(ActiveEffect("reverb", "Reverb"))
-    if (loudness.enabled) add(ActiveEffect("loudness", "Loudness"))
-    if (spatial.enabled) add(ActiveEffect("spatial", "Spatial"))
-    if (eightD.enabled) add(ActiveEffect("eight_d", "8D Audio"))
-    if (spatial.surround) add(ActiveEffect("surround", "Surround"))
-    if (spatial.mono) add(ActiveEffect("mono", "Mono"))
-    if (!playback.isNormal) add(ActiveEffect("playback", "Playback"))
-    if (volume.enabled) add(ActiveEffect("volume", "Volume"))
+    if (stage.enabled) add(ActiveEffect("stage", appText(R.string.lab_effect_stage)))
+    if (reverb.enabled) add(ActiveEffect("reverb", appText(R.string.lab_effect_reverb)))
+    if (loudness.enabled) add(ActiveEffect("loudness", appText(R.string.lab_effect_loudness)))
+    if (spatial.enabled) add(ActiveEffect("spatial", appText(R.string.lab_effect_spatial)))
+    if (eightD.enabled) add(ActiveEffect("eight_d", appText(R.string.eight_d_title)))
+    if (spatial.surround) add(ActiveEffect("surround", appText(R.string.lab_effect_surround)))
+    if (spatial.mono) add(ActiveEffect("mono", appText(R.string.lab_effect_mono)))
+    if (!playback.isNormal) add(ActiveEffect("playback", appText(R.string.settings_playback_category)))
+    if (volume.enabled) add(ActiveEffect("volume", appText(R.string.lab_effect_volume)))
 }
 
 /** the string for an effect's key; [ActiveEffect.label] stays the English fallback */

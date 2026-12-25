@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fcast_drm">Dieser Film ist geschützt und kann nicht an den Fernseher gesendet werden. Er läuft auf deinem Handy weiter.</string>
+    <string name="fcast_torrent">Dieser Link ist ein Torrent – Dezzy kann Torrents nicht an den Fernseher senden. Er läuft auf deinem Handy weiter.</string>
+    <string name="fcast_torrent_preparing">Torrent wird vorbereitet…</string>
+    <string name="fcast_torrent_status">Torrent wird vorbereitet · %1$s · %2$d Peers</string>
+    <string name="fcast_torrent_no_seeds">Gerade teilt niemand diesen Torrent. Probiere eine andere Quelle oder schau auf deinem Handy weiter.</string>
+    <string name="fcast_torrent_failed">Dezzy konnte diesen Torrent nicht für den Fernseher laden. Probiere eine andere Quelle oder schau auf deinem Handy weiter.</string>
+    <string name="fcast_no_link">Es gibt keinen Videolink für den Fernseher. Der Film läuft auf deinem Handy weiter.</string>
+    <string name="fcast_no_address">Dezzy erreicht den Fernseher in diesem WLAN nicht. Der Film läuft auf deinem Handy weiter.</string>
+    <string name="fcast_trying_other">Diese Quelle hat auf dem Fernseher nicht funktioniert. Probiere eine andere.</string>
+    <string name="fcast_fail_video_format">Dezzy konnte das Bild für deinen Fernseher nicht vorbereiten. Probiere eine andere Quelle oder schau auf deinem Handy weiter.</string>
+    <string name="fcast_fail_video_big">Dezzy konnte dieses Bild für deinen Fernseher nicht vorbereiten. Probiere eine kleinere Version oder schau auf deinem Handy weiter.</string>
+    <string name="fcast_fail_audio">Dezzy konnte den Ton für deinen Fernseher nicht vorbereiten. Probiere eine andere Quelle oder schau auf deinem Handy weiter.</string>
+    <string name="fcast_fail_source">Der Fernseher konnte diesen Film nicht öffnen und die anderen Quellen sind auch fehlgeschlagen. Es geht zurück aufs Handy.</string>
+    <string name="fcast_video_local_format">Dezzy konnte dieses Video nicht für deinen Fernseher vorbereiten. Öffne es auf dem Handy oder lade es erneut herunter.</string>
+    <string name="fcast_video_none">Dezzy konnte keine Version finden, die dein Fernseher abspielt. Das Video bleibt auf deinem Handy.</string>
+    <string name="fcast_video_ended">Das Video ist auf dem Fernseher zu Ende.</string>
+    <string name="fcast_video_preparing">Video wird für deinen Fernseher vorbereitet…</string>
+    <string name="fcast_video_lower_quality">Dezzy hat die Qualität gesenkt, damit das Video auf dem Fernseher weiterläuft.</string>
+    <string name="fcast_video_slow">Dein Handy braucht etwas länger, um das Video vorzubereiten. Dezzy puffert noch ein paar Sekunden vor dem Start.</string>
+    <string name="fcast_video_missing_start">Dem Download fehlt der Anfang. Lade das Video mit Dezzy erneut herunter.</string>
+    <string name="fcast_video_prepare_failed">Dezzy konnte dieses Video nicht für deinen Fernseher vorbereiten. Öffne es auf dem Handy oder lade es erneut herunter.</string>
+    <string name="fcast_video_picture_failed">Dezzy konnte das Bild für deinen Fernseher nicht vorbereiten. Probiere eine andere Quelle oder schau auf dem Handy weiter.</string>
+    <string name="fcast_video_size_failed">Dezzy konnte das Bild für deinen Fernseher nicht vorbereiten. Probiere eine kleinere Version oder schau auf dem Handy weiter.</string>
+    <string name="fcast_video_sound_failed">Dezzy konnte den Ton für deinen Fernseher nicht vorbereiten. Probiere eine andere Quelle oder schau auf dem Handy weiter.</string>
+</resources>

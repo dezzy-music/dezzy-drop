@@ -106,7 +106,7 @@
 
     <!-- Recap story -->
     <string name="rc_story_hey">oi, %1$s!</string>
-    <string name="rc_story_journey_started">%1$s você começou sua jornada no Mochy em</string>
+    <string name="rc_story_journey_started">%1$s você começou sua jornada no Dezzy em</string>
     <string name="rc_story_journey_listening">e já passou um total de</string>
     <string name="rc_story_journey_bye">até mais, parceiro!</string>
     <string name="rc_story_month_is">%1$s é</string>
@@ -178,7 +178,7 @@
     <string name="rc_new_export_saved">Salvo na galeria</string>
     <string name="rc_new_export_failed">Não foi possível criar este arquivo. Tente novamente daqui a pouco.</string>
     <string name="rc_new_export_cancel">Cancelar</string>
-    <string name="rc_new_share_chooser">Compartilhar seu Rewind do Mochy</string>
+    <string name="rc_new_share_chooser">Compartilhar seu Rewind do Dezzy</string>
     <string name="rw_brand_name">Rewrap</string>
     <string name="rw_empty_history">Ouça algumas músicas para liberar seu Rewrap.</string>
     <string name="rw_year_stories">Um ano pode ter\nmuitas histórias</string>
@@ -219,4 +219,13 @@
     <string name="rw_hero_share">Compartilhar</string>
     <string name="rw_outro_title">Até\no ano que vem</string>
     <string name="rw_outro_hint">mantenha pressionado para compartilhar\ne ver algumas surpresas!</string>
+    <string name="rw_card_times_listened">vezes ouvidas</string>
+    <string name="rw_card_greeting">oi, sou eu, %1$s!</string>
+    <string name="rw_card_greeting_anon">oi, sou eu!</string>
+    <string name="rw_card_minutes_sentence">minutos que %1$s ouviu\nmúsica este ano!</string>
+    <string name="rw_card_minutes_sentence_anon">minutos ouvindo música\neste ano!</string>
+    <string name="rw_card_times_sentence">vezes que %1$s ouviu\nmúsica este ano!</string>
+    <string name="rw_card_times_sentence_anon">vezes ouvindo música\neste ano!</string>
+    <string name="rw_card_and_also">e também</string>
+    <string name="rw_rotate_prompt">Gire o celular para ver o Rewrap</string>
 </resources>

@@ -164,7 +164,7 @@ fun TopPlaylistScreen(
         onShuffleClick = { play(shuffled = true) },
         query = query,
         onQueryChange = { query = it },
-        searchPlaceholder = "Search your top songs",
+        searchPlaceholder = stringResource(R.string.txt_search_your_top_songs),
         onBackClick = { navController.navigateUp() },
         onBackLongClick = { navController.backToMain() },
         creator = "Dezzy",

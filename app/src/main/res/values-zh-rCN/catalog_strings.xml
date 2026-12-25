@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="catalog_kind_theme">主题</string>
+    <string name="catalog_unavailable">暂时不可用</string>
+    <string name="catalog_unavailable_short">不可用</string>
+    <string name="catalog_from">目录：%1$s</string>
+    <string name="catalog_sources_title">目录来源</string>
+    <string name="catalog_sources_body">商店汇总来自这些 GitHub 目录的模块并自动去重。内置目录可以关闭，但不能删除。</string>
+    <string name="catalog_factory">内置目录</string>
+    <string name="catalog_add_hint">其他 catalog.json 的地址</string>
+    <string name="catalog_add_rejected">该地址无效、已在列表中，或已达到允许的目录上限。</string>
+    <string name="catalog_add">添加目录</string>
+</resources>

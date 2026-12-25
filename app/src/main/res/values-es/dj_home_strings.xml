@@ -25,8 +25,8 @@
     <string name="dj_card_keep">Seguir</string>
     <string name="dj_card_first_label">Conoce a tu DJ</string>
     <string name="dj_card_first_title">Hola, soy\ntu DJ</string>
-    <string name="dj_card_first_body">Armo sesiones con lo que escuchas y te hablo entre canciones. Gratis.</string>
-    <string name="dj_card_first_short">Gratis, sin clave</string>
+    <string name="dj_card_first_body">Armo sesiones con lo que escuchas y te hablo entre canciones. Tú pones tus claves.</string>
+    <string name="dj_card_first_short">Con tus propias claves</string>
     <string name="dj_card_meet">Conocerme</string>
     <string name="dj_card_offline_tag">Tu DJ · %1$s · sin conexión</string>
     <string name="dj_card_offline_title">Sin conexión</string>

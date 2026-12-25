@@ -931,6 +931,25 @@ class SocialRepository @Inject constructor(
         if (voice.url.isEmpty()) VoiceFiles.audio(context, message.id)?.takeIf { it.isFile } else VoiceFiles.ensure(context, message.id, voice)
     }
 
+    /**
+     * Time capsule / hidden dedication: seals [plain] on the phone (new key each time), uploads it encrypted and tells [peer] in a
+     * normal encrypted chat message ([label] and the link). REJECTED if too big, not signed in or [peer] is not allowed.
+     */
+    suspend fun sendSealedExtra(peer: String, label: String, kind: String, openAt: Long, plain: ByteArray): ActionResult = withContext(Dispatchers.IO) {
+        val k = ready() ?: return@withContext ActionResult.REJECTED
+        if (plain.isEmpty() || peer.length != 64 || peer == k.publicKey || peer in state.value.blocked) return@withContext ActionResult.REJECTED
+        val sealed = VoiceCrypto.seal(plain)
+        if (sealed.cipher.size > ExtraLink.MAX_CIPHER_BYTES) return@withContext ActionResult.REJECTED
+        val url = SocialMedia.upload(k, sealed.cipher, "application/octet-stream") ?: return@withContext ActionResult.OFFLINE
+        sendChat(peer, label.take(300) + "\n" + ExtraLink(url, sealed.key, sealed.nonce, sealed.hash, kind, openAt).text())
+    }
+
+    /** The decrypted bytes of a capsule / dedication, or null when it cannot be downloaded or does not open. */
+    suspend fun openSealedExtra(link: ExtraLink): ByteArray? = withContext(Dispatchers.IO) {
+        val cipher = SocialMedia.download(link.url, ExtraLink.MAX_CIPHER_BYTES) ?: return@withContext null
+        VoiceCrypto.open(cipher, link.key, link.nonce, link.hash)
+    }
+
     /** Chats and messages that match [query] (blocked people and deleted requests are left out). [nameOf] gives the name shown for a key. */
     fun searchChats(query: String, nameOf: (String) -> String): ChatSearchResult {
         val s = state.value

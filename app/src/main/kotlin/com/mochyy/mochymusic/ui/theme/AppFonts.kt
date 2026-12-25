@@ -162,6 +162,44 @@ internal object AppFonts {
         mono = FontCapabilities(supportsBold = false, supportsExtraBold = false, supportsItalic = false, supportsLight = false),
     )
 
+    // Must stay above `state`: State() reads these while the object is being created, and
+    // Kotlin fills properties from top to bottom, so declared later they would still be null.
+    private class ExtraBuiltinFont(
+        val id: String,
+        val name: String,
+        val resId: Int,
+        val caps: FontCapabilities,
+    )
+
+    private val CleanCaps = FontCapabilities(supportsBold = true, supportsExtraBold = true, supportsItalic = false, supportsLight = false)
+    private val DisplayNoFauxBoldCaps = FontCapabilities(supportsBold = false, supportsExtraBold = false, supportsItalic = false, supportsLight = false)
+
+    // 20 free open-source fonts copied from OpenTune (OFL-1.1 / Apache-2.0); excludes SF Pro and Ndot.
+    private val ExtraBuiltinFonts = listOf(
+        ExtraBuiltinFont("builtin:outfit", "Outfit", com.mochyy.mochymusic.R.font.outfit, CleanCaps),
+        ExtraBuiltinFont("builtin:poppins", "Poppins", com.mochyy.mochymusic.R.font.poppins, CleanCaps),
+        ExtraBuiltinFont("builtin:montserrat", "Montserrat", com.mochyy.mochymusic.R.font.montserrat, CleanCaps),
+        ExtraBuiltinFont("builtin:nunito", "Nunito", com.mochyy.mochymusic.R.font.nunito, CleanCaps),
+        ExtraBuiltinFont("builtin:rubik", "Rubik", com.mochyy.mochymusic.R.font.rubik, CleanCaps),
+        ExtraBuiltinFont("builtin:space_grotesk", "Space Grotesk", com.mochyy.mochymusic.R.font.space_grotesk, CleanCaps),
+        ExtraBuiltinFont("builtin:syne", "Syne", com.mochyy.mochymusic.R.font.syne, DisplayNoFauxBoldCaps),
+        ExtraBuiltinFont("builtin:comfortaa", "Comfortaa", com.mochyy.mochymusic.R.font.comfortaa, DisplayNoFauxBoldCaps),
+        ExtraBuiltinFont("builtin:kanit", "Kanit", com.mochyy.mochymusic.R.font.kanit, CleanCaps),
+        ExtraBuiltinFont("builtin:oswald", "Oswald", com.mochyy.mochymusic.R.font.oswald, CleanCaps),
+        ExtraBuiltinFont("builtin:roboto", "Roboto", com.mochyy.mochymusic.R.font.roboto, CleanCaps),
+        ExtraBuiltinFont("builtin:lora", "Lora", com.mochyy.mochymusic.R.font.lora, CleanCaps),
+        ExtraBuiltinFont("builtin:merriweather", "Merriweather", com.mochyy.mochymusic.R.font.merriweather, CleanCaps),
+        ExtraBuiltinFont("builtin:playfair_display", "Playfair Display", com.mochyy.mochymusic.R.font.playfair_display, CleanCaps),
+        ExtraBuiltinFont("builtin:cinzel", "Cinzel", com.mochyy.mochymusic.R.font.cinzel, DisplayNoFauxBoldCaps),
+        ExtraBuiltinFont("builtin:caveat", "Caveat", com.mochyy.mochymusic.R.font.caveat, DisplayNoFauxBoldCaps),
+        ExtraBuiltinFont("builtin:dancing_script", "Dancing Script", com.mochyy.mochymusic.R.font.dancing_script, DisplayNoFauxBoldCaps),
+        ExtraBuiltinFont("builtin:pacifico", "Pacifico", com.mochyy.mochymusic.R.font.pacifico, DisplayNoFauxBoldCaps),
+        ExtraBuiltinFont("builtin:lobster", "Lobster", com.mochyy.mochymusic.R.font.lobster, DisplayNoFauxBoldCaps),
+        ExtraBuiltinFont("builtin:great_vibes", "Great Vibes", com.mochyy.mochymusic.R.font.great_vibes, DisplayNoFauxBoldCaps),
+    )
+
+    private val extraBuiltinFamilyCache = HashMap<String, FontFamily>()
+
     var state by mutableStateOf(State())
         private set
 
@@ -443,7 +481,7 @@ internal object AppFonts {
             BuiltinSerifId -> FontFamily.Serif
             BuiltinMonoId -> FontFamily.Monospace
             BuiltinBbhBartleId -> BundledBbhBartle
-            else -> customFamilies[fontId] ?: lookFamily ?: BundledInter
+            else -> extraBuiltinFamily(fontId) ?: customFamilies[fontId] ?: lookFamily ?: BundledInter
         }
 
     private fun loadFamily(context: Context, record: CustomFontRecord): FontFamily? {
@@ -619,7 +657,7 @@ internal object AppFonts {
         FontOption(BuiltinSerifId, "Serif", caps.serif),
         FontOption(BuiltinMonoId, "Monospace", caps.mono),
         FontOption(BuiltinBbhBartleId, "BBH Bartle", BbhBartleCaps),
-    )
+    ) + ExtraBuiltinFonts.map { FontOption(it.id, it.name, it.caps) }
 
     private fun sanitizeRole(
         role: FontRole,
@@ -641,7 +679,9 @@ internal object AppFonts {
             BuiltinSerifId -> caps.serif
             BuiltinMonoId -> caps.mono
             BuiltinBbhBartleId -> BbhBartleCaps
-            else -> config.customFonts.firstOrNull { it.id == effectiveId }?.capabilities() ?: InterCaps
+            else -> ExtraBuiltinFonts.firstOrNull { it.id == effectiveId }?.caps
+                ?: config.customFonts.firstOrNull { it.id == effectiveId }?.capabilities()
+                ?: InterCaps
         }
         val weight = when (roleConfig.weight) {
             RoleWeight.BOLD -> if (fontCaps.supportsBold) RoleWeight.BOLD else RoleWeight.AUTO
@@ -862,6 +902,25 @@ internal object AppFonts {
 
     private class InvalidFontException : IOException()
 
-    private val BuiltinIds = setOf(BuiltinInterId, BuiltinSystemId, BuiltinSerifId, BuiltinMonoId, BuiltinBbhBartleId)
+    private fun extraBuiltinFamily(id: String): FontFamily? {
+        extraBuiltinFamilyCache[id]?.let { return it }
+        val entry = ExtraBuiltinFonts.firstOrNull { it.id == id } ?: return null
+        val created = if (entry.caps.supportsBold) {
+            FontFamily(
+                Font(entry.resId, FontWeight.Normal),
+                Font(entry.resId, FontWeight.Medium),
+                Font(entry.resId, FontWeight.SemiBold),
+                Font(entry.resId, FontWeight.Bold),
+            )
+        } else {
+            // Single weight avoids ugly synthetic faux bold on cursive/display fonts.
+            FontFamily(Font(entry.resId, FontWeight.Normal))
+        }
+        extraBuiltinFamilyCache[id] = created
+        return created
+    }
+
+    private val BuiltinIds = setOf(BuiltinInterId, BuiltinSystemId, BuiltinSerifId, BuiltinMonoId, BuiltinBbhBartleId) +
+        ExtraBuiltinFonts.map { it.id }
     private val FontIdRegex = Regex("[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}")
 }

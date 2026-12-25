@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="catalog_kind_source">ソース</string>
+    <string name="catalog_kind_theme">テーマ</string>
+    <string name="catalog_unavailable">現在利用できません</string>
+    <string name="catalog_unavailable_short">利用不可</string>
+    <string name="catalog_from">カタログ: %1$s</string>
+    <string name="catalog_sources_title">カタログソース</string>
+    <string name="catalog_sources_body">ストアはこれらのGitHubカタログのモジュールを重複なくまとめます。内蔵カタログはオフにできますが削除できません。</string>
+    <string name="catalog_factory">内蔵カタログ</string>
+    <string name="catalog_add_hint">別の catalog.json のアドレス</string>
+    <string name="catalog_add_rejected">そのアドレスは無効か、既に追加済みか、登録上限に達しています。</string>
+    <string name="catalog_add">カタログを追加</string>
+</resources>

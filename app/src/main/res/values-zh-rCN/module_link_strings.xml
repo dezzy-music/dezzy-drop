@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="modules_link_json_no_purpose">该链接是一个 JSON 文件，但未说明其用途。模块需要包含资源（如歌词、搜索或流媒体）、外观或音效。</string>
+    <string name="modules_link_json_list">该链接是一组链接列表。请单独打开它以一次全部添加。</string>
+</resources>

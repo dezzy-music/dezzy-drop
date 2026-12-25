@@ -6,6 +6,7 @@ import com.mochyy.mochymusic.core.updater.ApkVerifier
 import kotlinx.coroutines.*
 import java.io.File
 import java.io.FileOutputStream
+import com.mochyy.mochymusic.i18n.appText
 
 class CustomDownloadManager {
     private var downloadJob: Job? = null
@@ -27,7 +28,7 @@ class CustomDownloadManager {
                 val fileLength = connection.contentLengthLong
                 if (fileLength > ApkVerifier.MaxApkBytes) {
                     connection.disconnect()
-                    withContext(Dispatchers.Main) { onError("Update file exceeds maximum allowed size") }
+                    withContext(Dispatchers.Main) { onError(appText(R.string.txt_update_file_exceeds_maximum_allowed)) }
                     return@launch
                 }
 
@@ -50,7 +51,7 @@ class CustomDownloadManager {
                                 totalBytesRead += bytesRead
                                 if (totalBytesRead > ApkVerifier.MaxApkBytes) {
                                     outputFile.delete()
-                                    withContext(Dispatchers.Main) { onError("Update file exceeded maximum allowed size") }
+                                    withContext(Dispatchers.Main) { onError(appText(R.string.txt_update_file_exceeded_maximum_allowed)) }
                                     return@launch
                                 }
                                 outputStream.write(buffer, 0, bytesRead)
@@ -71,7 +72,7 @@ class CustomDownloadManager {
 
                 if (!ApkVerifier.verifyUpdateApk(context, outputFile)) {
                     outputFile.delete()
-                    withContext(Dispatchers.Main) { onError("Update APK signature verification failed") }
+                    withContext(Dispatchers.Main) { onError(appText(R.string.txt_update_apk_signature_verification_failed)) }
                     return@launch
                 }
 

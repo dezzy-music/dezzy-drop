@@ -60,7 +60,7 @@
     <string name="fx_curve_steep">陡峭</string>
     <string name="fx_curve">曲线</string>
     <string name="fx_volume_limit">音量上限</string>
-    <string name="fx_volume_note">调整 Mochy 自身的音量（播放器滑块、淡入淡出与闪避）。上限限制应用播放的最大音量。</string>
+    <string name="fx_volume_note">调整 Dezzy 自身的音量（播放器滑块、淡入淡出与闪避）。上限限制应用播放的最大音量。</string>
 
     <string name="fx_reverb_title">混响</string>
     <string name="fx_reverb_room">房间</string>
@@ -84,4 +84,5 @@
     <string name="fx_presets">预设</string>
     <string name="fx_presets_place">音频效果</string>
     <string name="fx_preset_hint">深夜驾车</string>
+    <string name="fx_atmos_sub">使用 Dezzy 的头部模型，在任意耳机上以 3D 音效播放 5.1、7.1 和 Atmos 音轨，而不会将其折叠为立体声。从下一首歌曲开始生效。</string>
 </resources>

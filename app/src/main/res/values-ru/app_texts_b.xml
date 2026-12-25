@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="txt_b_flac_lossless">FLAC · без потерь</string>
+    <string name="txt_b_original_lossless">Оригинал · без потерь</string>
+    <string name="txt_b_kbps">%1$d кбит/с</string>
+    <string name="txt_b_not_available">Н/Д</string>
+    <string name="txt_b_resample_failed">Не удалось передискретизировать аудио: %1$s</string>
+    <string name="txt_b_fingerprint_failed">Не удалось создать отпечаток: %1$s</string>
+    <string name="txt_b_shader_missing">%1$s отсутствует в модуле</string>
+    <string name="txt_b_shader_too_big">%1$s больше %2$d КБ</string>
+    <string name="txt_b_shader_convert_failed">%1$s: не удалось преобразовать шейдер для этой версии Android</string>
+    <string name="txt_b_shader_nested">%1$s: вложенные входы шейдера требуют Android 13</string>
+    <string name="txt_b_engine_error">ошибка движка</string>
+    <string name="txt_b_listenbrainz_answered">ListenBrainz ответил: %1$d</string>
+    <string name="txt_b_streamed">Транслировалось</string>
+    <string name="txt_b_premiered">Премьера</string>
+    <string name="txt_b_navidrome_not_installed">Пакет Navidrome не установлен.</string>
+    <string name="txt_b_navidrome_unreachable">Не удалось подключиться к серверу Navidrome.</string>
+    <string name="txt_b_asking_license">Запрос лицензии на этом телефоне…</string>
+    <string name="txt_b_decoding_start">Декодирование начала трека без звука…</string>
+    <string name="txt_b_asking_lyrics">Запрос текста у %1$s…</string>
+    <string name="txt_b_no_lyrics_for">Нет текста для «%1$s»</string>
+    <string name="txt_b_asking_about_song">Запрос информации о треке у %1$s…</string>
+    <string name="txt_b_nothing_about">Ничего не найдено о «%1$s»</string>
+    <string name="txt_b_written_by">автор: %1$s</string>
+    <string name="txt_b_says_about">рассказывает, о чём трек</string>
+    <string name="txt_b_empty_answer">Пустой ответ</string>
+    <plurals name="txt_b_timed_lines">
+        <item quantity="one">%1$d строка с таймингом · «%2$s»</item>
+        <item quantity="few">%1$d строки с таймингом · «%2$s»</item>
+        <item quantity="many">%1$d строк с таймингом · «%2$s»</item>
+        <item quantity="other">%1$d строки с таймингом · «%2$s»</item>
+    </plurals>
+    <plurals name="txt_b_plain_lines">
+        <item quantity="one">%1$d обычная строка · «%2$s»</item>
+        <item quantity="few">%1$d обычные строки · «%2$s»</item>
+        <item quantity="many">%1$d обычных строк · «%2$s»</item>
+        <item quantity="other">%1$d обычной строки · «%2$s»</item>
+    </plurals>
+    <plurals name="txt_b_licensed">
+        <item quantity="one">Лицензировано на этом телефоне (Widevine %1$s, %2$d ключ)</item>
+        <item quantity="few">Лицензировано на этом телефоне (Widevine %1$s, %2$d ключа)</item>
+        <item quantity="many">Лицензировано на этом телефоне (Widevine %1$s, %2$d ключей)</item>
+        <item quantity="other">Лицензировано на этом телефоне (Widevine %1$s, %2$d ключа)</item>
+    </plurals>
+</resources>

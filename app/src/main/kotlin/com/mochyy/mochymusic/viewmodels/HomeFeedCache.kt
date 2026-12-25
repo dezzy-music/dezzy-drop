@@ -4,6 +4,7 @@ package com.mochyy.mochymusic.viewmodels
 
 import android.content.Context
 import androidx.core.content.edit
+import com.mochyy.mochymusic.i18n.AppLanguage
 import com.mochyy.mochymusic.utils.HomeVideo
 import com.mochyy.mochymusic.module.catalog.CatalogItem
 import com.mochyy.mochymusic.module.catalog.ExplorePage
@@ -16,6 +17,22 @@ class HomeFeedCache(context: Context) {
     private val appContext = context.applicationContext
     private val dir = File(appContext.cacheDir, "home_feed").apply { mkdirs() }
     private val json = Json { ignoreUnknownKeys = true }
+
+    init {
+        dropOtherLanguage()
+    }
+
+    /** Section names are saved as they were written, so a feed kept in another language is thrown away. */
+    fun dropOtherLanguage() {
+        val language = AppLanguage.current.value
+        val marker = File(dir, "language.txt")
+        runCatching {
+            if (marker.isFile && marker.readText() == language) return
+            dir.listFiles()?.forEach { it.delete() }
+            appContext.getSharedPreferences("home_feed_cache", Context.MODE_PRIVATE).edit { clear() }
+            marker.writeText(language)
+        }
+    }
 
     fun loadHomePage(): HomePage? = load(KEY_HOME_PAGE)
     fun saveHomePage(value: HomePage) = save(KEY_HOME_PAGE, value)

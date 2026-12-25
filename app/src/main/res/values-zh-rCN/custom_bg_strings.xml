@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cbg_source_gallery">相册</string>
+    <string name="cbg_source_pinterest">Pinterest</string>
+    <string name="cbg_pick_media">选择照片或视频</string>
+    <string name="cbg_frame">画面裁剪</string>
+    <string name="cbg_vertical_only_hint">仅限竖屏（9:16）。视频：3–8 秒，静音，720p。</string>
+    <string name="cbg_horizontal_rejected">仅接受竖屏图片和视频（9:16）</string>
+    <string name="cbg_pinterest_hint">粘贴 Pinterest 图钉链接（图片或竖屏视频）</string>
+    <string name="cbg_pinterest_placeholder">https://pin.it/…</string>
+    <string name="cbg_pinterest_apply">应用图钉</string>
+    <string name="cbg_pinterest_error">无法从该图钉加载竖屏图片或视频</string>
+    <string name="cbg_clip_coming_soon">即将推出</string>
+    <string name="cbg_clip_coming_soon_desc">很快就能在这里使用竖屏短片或歌曲 Canvas 循环视频。</string>
+    <string name="cbg_scrim_title">文字后方压暗</string>
+    <string name="cbg_glass_title">卡片玻璃效果</string>
+    <string name="cbg_colors_title">从背景取色</string>
+    <string name="cbg_colors_desc">按钮与底栏跟随照片色调</string>
+    <string name="cbg_breathing_title">音乐呼吸灯</string>
+    <string name="cbg_breathing_desc">随节拍微弱律动（减弱动画时关闭）</string>
+    <string name="cbg_frame_title">竖屏画面与剪辑</string>
+    <string name="cbg_frame_tap_hint">点击焦点位置，确保不会被遮挡</string>
+    <string name="cbg_trim_label">视频剪辑（3–8 秒 · 静音）</string>
+    <string name="cbg_apply">应用背景</string>
+    <string name="cbg_vertical_badge">仅限竖屏 · 9:16</string>
+    <string name="cbg_mode_image">我的图片</string>
+    <string name="cbg_from">从哪里选取？</string>
+    <string name="cbg_source_canvas">歌曲 Canvas</string>
+    <string name="cbg_photo">照片</string>
+    <string name="cbg_video">视频</string>
+    <string name="cbg_mood">氛围</string>
+    <string name="cbg_mood_crisp">清晰</string>
+    <string name="cbg_mood_balanced">均衡</string>
+    <string name="cbg_mood_cinema">影院</string>
+    <string name="cbg_mood_glass">玻璃</string>
+    <string name="cbg_mood_soft">柔和</string>
+    <string name="cbg_mood_vivid">鲜明</string>
+    <string name="cbg_mood_full">完整</string>
+    <string name="cbg_fine_tune">精细调节</string>
+    <string name="cbg_fine_tune_summary">文字背景变暗 %1$d%%，玻璃 %2$d%%</string>
+</resources>

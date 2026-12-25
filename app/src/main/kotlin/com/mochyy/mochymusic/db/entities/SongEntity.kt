@@ -65,12 +65,13 @@ data class SongEntity(
     )
 
     // pure local state update, callers sync to youtube throught the like song helper so retries, offline queueing, the likes memory and import exclusion rules stay consistent with no double firing
-    fun toggleLike() = copy(
+    // quiet is for likes made in bulk by an import, which don't get the like animation
+    fun toggleLike(quiet: Boolean = false) = copy(
         liked = !liked,
         likedDate = if (!liked) LocalDateTime.now() else null,
         inLibrary = if (!liked) inLibrary ?: LocalDateTime.now() else inLibrary,
         addedByLike = if (!liked && inLibrary == null) true else addedByLike,
-    )
+    ).also { if (it.liked && !quiet) com.mochyy.mochymusic.utils.LikeSignal.liked() }
 
     // byLike is for the youtube sync, where a liked song lands in the library on its own
     fun toggleLibrary(syncToYouTube: Boolean = true, byLike: Boolean = false) = copy(

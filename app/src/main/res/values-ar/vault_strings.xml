@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vault_title">الخزنة</string>
+    <string name="vault_unlock_title">افتح الخزنة</string>
+    <string name="vault_unlock_subtitle">أكّد هويتك لرؤية فيديوهاتك الخاصة.</string>
+    <string name="vault_unlock_failed">تعذّر فتح الخزنة.</string>
+    <string name="vault_locked_hint">الخزنة مقفلة. لا يفتحها إلا Dezzy، بعد أن تفكّ قفلها.</string>
+    <string name="vault_empty_title">خزنتك فارغة</string>
+    <string name="vault_empty_body">احفظ هنا الفيديوهات التي لا يراها أي مدير ملفات أو معرض صور أو تطبيق آخر. استخدم \"نقل إلى الخزنة\" من قائمة الفيديو.</string>
+    <string name="vault_data_warning">إذا مسحت بيانات Dezzy أو أزلت التطبيق، ستُفقد الفيديوهات الموجودة في الخزنة. ولا تُدرج في النسخ الاحتياطية.</string>
+    <string name="vault_pin_create_title">أنشئ رمز PIN للخزنة</string>
+    <string name="vault_pin_create_body">ليس لهاتفك قفل شاشة، لذا ستستخدم الخزنة رمز PIN خاصًا بها (4 أرقام على الأقل).</string>
+    <string name="vault_pin_enter_title">رمز PIN للخزنة</string>
+    <string name="vault_pin_label">رمز PIN</string>
+    <string name="vault_pin_confirm_label">أعد كتابة رمز PIN</string>
+    <string name="vault_pin_wrong">رمز PIN خاطئ.</string>
+    <string name="vault_pin_mismatch">رمزا PIN غير متطابقين أو قصيران جدًا.</string>
+    <string name="vault_take_out">إخراج من الخزنة</string>
+    <string name="vault_delete_title">هل تريد حذف هذا الفيديو؟</string>
+    <string name="vault_delete_body">سيُحذف من الخزنة نهائيًا ولا يمكن استرجاعه.</string>
+    <string name="vault_taken_out">تم: الفيديو في Movies/Dezzy.</string>
+    <string name="vault_take_out_failed">تعذّر إخراج الفيديو. ما زال في الخزنة.</string>
+    <string name="vault_deleted">تم حذف الفيديو من الخزنة.</string>
+    <string name="vault_play_failed">تعذّر تشغيل هذا الفيديو.</string>
+    <string name="vault_move_to">نقل إلى الخزنة</string>
+    <string name="vault_move_supporting">يُشفَّر ويُزال من المعرض</string>
+    <string name="vault_moved">تم نقل الفيديو إلى الخزنة.</string>
+    <string name="vault_moved_original_kept">الفيديو في الخزنة، لكن تعذّر حذف الأصل.</string>
+    <string name="vault_move_failed">تعذّر نقله إلى الخزنة. يبقى الأصل في مكانه.</string>
+    <string name="vault_moved_count">فيديوهات تم نقلها إلى الخزنة: %1$d.</string>
+    <string name="vault_save_downloads_title">احفظ التنزيلات مباشرة في الخزنة</string>
+    <string name="vault_save_downloads_body">تُشفَّر الفيديوهات المنزّلة ولا تظهر في المعرض.</string>
+</resources>

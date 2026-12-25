@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cbg_source_gallery">Galerie</string>
+    <string name="cbg_source_pinterest">Pinterest</string>
+    <string name="cbg_pick_media">Choisir une photo ou vidéo</string>
+    <string name="cbg_frame">Cadrage</string>
+    <string name="cbg_vertical_only_hint">Vertical uniquement (9:16). Vidéos : 3–8 s, muettes, 720p.</string>
+    <string name="cbg_horizontal_rejected">Seules les images et vidéos verticales (9:16) sont acceptées</string>
+    <string name="cbg_pinterest_hint">Collez un lien d\'épingle Pinterest (image ou vidéo verticale)</string>
+    <string name="cbg_pinterest_placeholder">https://pin.it/…</string>
+    <string name="cbg_pinterest_apply">Appliquer l\'épingle</string>
+    <string name="cbg_pinterest_error">Impossible de charger une image ou vidéo verticale depuis cette épingle</string>
+    <string name="cbg_clip_coming_soon">Bientôt</string>
+    <string name="cbg_clip_coming_soon_desc">Utilisez bientôt de courts Clips verticaux ou des boucles Canvas ici.</string>
+    <string name="cbg_scrim_title">Assombrir derrière le texte</string>
+    <string name="cbg_glass_title">Verre des cartes</string>
+    <string name="cbg_colors_title">Couleurs du fond</string>
+    <string name="cbg_colors_desc">Les boutons et barres suivent la teinte de la photo</string>
+    <string name="cbg_breathing_title">Respiration musicale</string>
+    <string name="cbg_breathing_desc">Légère pulsation lumineuse au rythme (coupée si animations réduites)</string>
+    <string name="cbg_frame_title">Cadrage vertical et découpe</string>
+    <string name="cbg_frame_tap_hint">Touchez le point focal pour qu\'il ne soit jamais masqué</string>
+    <string name="cbg_trim_label">Découpe vidéo (3–8 s · muette)</string>
+    <string name="cbg_apply">Appliquer le fond</string>
+    <string name="cbg_vertical_badge">Vertical uniquement · 9:16</string>
+    <string name="cbg_mode_image">Mon image</string>
+    <string name="cbg_from">D’où vient-elle ?</string>
+    <string name="cbg_source_canvas">Canvas de la chanson</string>
+    <string name="cbg_photo">Photo</string>
+    <string name="cbg_video">Vidéo</string>
+    <string name="cbg_mood">Ambiance</string>
+    <string name="cbg_mood_crisp">Net</string>
+    <string name="cbg_mood_balanced">Équilibré</string>
+    <string name="cbg_mood_cinema">Cinéma</string>
+    <string name="cbg_mood_glass">Verre</string>
+    <string name="cbg_mood_soft">Doux</string>
+    <string name="cbg_mood_vivid">Vif</string>
+    <string name="cbg_mood_full">Complet</string>
+    <string name="cbg_fine_tune">Réglage fin</string>
+    <string name="cbg_fine_tune_summary">Assombrissement du texte %1$d %%, verre %2$d %%</string>
+</resources>

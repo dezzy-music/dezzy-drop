@@ -46,6 +46,7 @@ data class AlbumEntity(
     )
 
     fun toggleLike() = localToggleLike().also {
+        if (it.bookmarkedAt != null) com.mochyy.mochymusic.utils.LikeSignal.liked()
         CoroutineScope(Dispatchers.IO).launch {
             if (playlistId != null)
                 CatalogBackend.likePlaylist(playlistId, bookmarkedAt == null)

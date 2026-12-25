@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="security_settings">セキュリティとプライバシー</string>
+    <string name="security_section_lock">ロック</string>
+    <string name="security_passcode_lock">パスコードロック</string>
+    <string name="security_passcode_lock_desc">Dezzyを開くたびにプロフィールのパスコードを求めます。音楽は通知から操作できます。</string>
+    <string name="security_block_audio">音声録音をブロック</string>
+    <string name="security_block_audio_desc">画面録画や他のアプリには音楽の代わりに無音が渡ります。ライブキャプションは引き続き使えます。</string>
+    <string name="security_allow_http">HTTPを許可</string>
+    <string name="security_allow_http_desc">Termuxなどこのスマホ上のサーバーや、自宅ネットワーク・Tailscale上のサーバーに平文HTTPで接続することをモジュールに許可します。インターネット通信は常にHTTPSのままで、ローカルモジュールは追加時のポートのみにアクセスします。</string>
+</resources>

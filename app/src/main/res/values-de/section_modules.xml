@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="module_section_radio">Radio</string>
+    <string name="module_section_podcasts">Podcasts</string>
+    <string name="module_section_books">Hörbücher</string>
+    <string name="module_section_movies">Filme &amp; Serien</string>
+    <string name="module_section_sources">Quellen</string>
+    <string name="module_movie_repo_error">Film-Repository konnte nicht geöffnet werden.</string>
+    <string name="module_movie_repo_added">Repository zu Filme &amp; Serien hinzugefügt.</string>
+</resources>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="smart_shuffle_sheet_title">Shuffle</string>
+    <string name="smart_shuffle_off">Off</string>
+    <string name="smart_shuffle_off_text">Songs in the order of the list.</string>
+    <string name="smart_shuffle_normal">Shuffle</string>
+    <string name="smart_shuffle_normal_text">Mixes only your songs.</string>
+    <string name="smart_shuffle_smart">Smart</string>
+    <string name="smart_shuffle_smart_text">Mixes yours with new songs that go with the list.</string>
+    <string name="smart_shuffle_offline">Needs internet. It comes back by itself when you’re connected.</string>
+    <string name="smart_shuffle_amount">New songs</string>
+    <string name="smart_shuffle_amount_text">1 for every %1$d of yours</string>
+    <string name="smart_shuffle_few">Few</string>
+    <string name="smart_shuffle_some">Normal</string>
+    <string name="smart_shuffle_more">More</string>
+    <string name="smart_shuffle_on_toast">Smart shuffle on</string>
+    <string name="smart_shuffle_for_list">For this list</string>
+    <string name="smart_shuffle_mixing">Mixing with your list</string>
+    <string name="smart_shuffle_add">Add to the list</string>
+    <string name="smart_shuffle_remove">Don’t suggest for this list</string>
+    <string name="smart_shuffle_added">Added to %1$s</string>
+    <string name="smart_shuffle_removed">Won’t be suggested for this list again</string>
+</resources>

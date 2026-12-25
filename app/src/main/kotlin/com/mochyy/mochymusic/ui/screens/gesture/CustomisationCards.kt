@@ -101,7 +101,7 @@ private val ArcTail = 12.dp
 private val HighlightColor: Color get() = LabColors.Primary.copy(alpha = 0.9f)
 
 private val CardLabelStyleCache = com.mochyy.mochymusic.ui.theme.subheadingTextStyle(
-    TextStyle(fontWeight = FontWeight.SemiBold, fontSize = 15.sp, lineHeight = 14.sp, letterSpacing = (-0.03).em),
+    TextStyle(fontWeight = FontWeight.SemiBold, fontSize = 15.sp, lineHeight = 18.sp, letterSpacing = (-0.03).em),
 )
 internal val CardLabelStyle: TextStyle get() = CardLabelStyleCache.current()
 
@@ -418,7 +418,8 @@ private fun StyleCard(
             text = category,
             style = CardLabelStyle,
             color = LabColors.Primary.copy(alpha = 0.9f),
-            modifier = Modifier.padding(start = CardTextInset, top = CardTextInset),
+            maxLines = 3,
+            modifier = Modifier.padding(start = CardTextInset, top = CardTextInset, end = PreviewWidth + 28.dp),
         )
         // a long name shrinks to fit beside the preview instead of breaking mid-word
         BasicText(

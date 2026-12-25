@@ -12,7 +12,7 @@
     <string name="backup_waiting_browser">Completa el inicio de sesión en tu navegador</string>
     <string name="backup_finishing_sign_in">Iniciando sesión…</string>
     <string name="backup_no_browser">No hay navegador instalado en este teléfono.</string>
-    <string name="backup_dropbox_notice">Copia en Dropbox en fase de pruebas. Si Dropbox no te permite entrar, WebDAV no tiene límite.</string>
+    <string name="backup_dropbox_notice">La copia en Dropbox sigue en pruebas. Sólo pueden conectarse las primeras 500 personas, y Dropbox podría frenar los registros antes hasta que apruebe a Dezzy. Si no te deja entrar, WebDAV no tiene límite.</string>
     <string name="backup_disconnect">Desconectar</string>
     <string name="backup_connected_toast">Conectado. Tus copias se guardarán en %1$s ahora.</string>
     <!-- respaldar y restaurar -->

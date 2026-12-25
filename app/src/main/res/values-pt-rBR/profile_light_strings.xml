@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="profile_light_listening_summary">%1$dh %2$dm ouvindo</string>
+</resources>

@@ -11,6 +11,19 @@ import com.mochyy.mochymusic.video.ui.components.shared.playbackSpeedLabel
 import com.mochyy.mochymusic.video.utils.LanguageCatalog
 import com.mochyy.mochymusic.video.utils.formatMultiplierLabel
 
+/** How long a pause must last before a video rewinds on resume: seconds, then minutes and seconds. */
+@Composable
+internal fun resumeRewindPauseLabel(seconds: Int): String {
+    val minutes = seconds / 60
+    val rest = seconds % 60
+    return when {
+        seconds <= 0 -> stringResource(R.string.vid_settings_resume_rewind_any_pause)
+        minutes == 0 -> pluralStringResource(R.plurals.vid_player_settings_autoplay_countdown_seconds_template, seconds, seconds)
+        rest == 0 -> pluralStringResource(R.plurals.vid_duration_minutes, minutes, minutes)
+        else -> stringResource(R.string.vid_duration_minutes_seconds, minutes, rest)
+    }
+}
+
 @Composable
 internal fun countdownLabel(seconds: Int): String =
     if (seconds <= 0) {

@@ -351,7 +351,7 @@ private fun LabBadge(text: String) {
 
 /** keeps what scrolls up under the status bar and the back button readable */
 @Composable
-private fun TopScrim(scroll: ScrollState, headerHeight: Int, statusTop: Dp) {
+internal fun TopScrim(scroll: ScrollState, headerHeight: Int, statusTop: Dp) {
     val pageBg = LabColors.Page
     Box(
         modifier = Modifier
@@ -362,7 +362,7 @@ private fun TopScrim(scroll: ScrollState, headerHeight: Int, statusTop: Dp) {
                 val reach = headerHeight - (statusTop + 64.dp).toPx()
                 alpha = ((scroll.value - reach) / 48.dp.toPx()).coerceIn(0f, 1f)
             }
-            .background(Brush.verticalGradient(listOf(pageBg, pageBg.copy(alpha = 0.85f), Color.Transparent))),
+            .background(Brush.verticalGradient(0f to pageBg, 0.75f to pageBg.copy(alpha = 0.92f), 1f to Color.Transparent)),
     )
 }
 

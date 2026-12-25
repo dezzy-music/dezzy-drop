@@ -205,9 +205,15 @@ private fun ProgressTime(progress: BedsideProgress, total: Boolean, size: Dp, co
 @Composable
 private fun SmallCover(url: String?, ink: BedsideInk, modifier: Modifier, shape: RoundedCornerShape = ThumbShape) {
     val painter = rememberCoverPainter(url)
+    val openSelector = com.mochyy.mochymusic.ui.player.styles.LocalOpenPlayerSelector.current
     Box(
         modifier
             .clip(shape)
+            .then(
+                if (openSelector == null) Modifier else Modifier.pointerInput(openSelector) {
+                    detectTapGestures(onLongPress = { openSelector() })
+                },
+            )
             .drawBehind {
                 drawRect(Color.White.copy(alpha = 0.12f))
                 drawCover(painter, ink.greyFilter())
@@ -219,7 +225,11 @@ private fun SmallCover(url: String?, ink: BedsideInk, modifier: Modifier, shape:
 private fun LikeButton(liked: Boolean) {
     val connection = LocalPlayerConnection.current ?: return
     val label = stringResource(R.string.bedside_like)
-    TileButton(onClick = connection::toggleLike, modifier = Modifier.semantics { contentDescription = label }) {
+    val likeTarget = com.mochyy.mochymusic.ui.player.rememberLikeTarget()
+    TileButton(
+        onClick = { likeTarget.like(liked, connection::toggleLike) },
+        modifier = likeTarget.modifier.semantics { contentDescription = label },
+    ) {
         Icon(
             painter = painterResource(if (liked) R.drawable.favorite else R.drawable.favorite_border),
             contentDescription = null,

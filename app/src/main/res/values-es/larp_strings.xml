@@ -66,7 +66,7 @@
     <string name="larp_brainrot_source">Mesa de mezcla, en vivo</string>
     <string name="larp_brainrot_decoder">Ninguno, Dezzy lee FLAC fluido</string>
     <string name="larp_brainrot_runs">Brainrot</string>
-    <string name="larp_brainrot_effects">Ninguno</string>
+    <string name="larp_brainrot_effects">Ninguno, el artista aprobó cada bit</string>
     <string name="larp_brainrot_hires">64-bit flotante, chapado en oro</string>
     <string name="larp_brainrot_route">Dezzy al DAC sobre cable de plata</string>
     <string name="larp_brainrot_jitter">1 ps</string>
@@ -79,7 +79,7 @@
     <string name="larp_maxxing_source">Cinta master original del estudio</string>
     <string name="larp_maxxing_decoder">Ninguno, transmisión cruda</string>
     <string name="larp_maxxing_runs">Pura dopamina</string>
-    <string name="larp_maxxing_effects">Ninguno</string>
+    <string name="larp_maxxing_effects">Ninguno, cada bit llega como lo soñó el artista</string>
     <string name="larp_maxxing_hires">64-bit flotante, directo</string>
     <string name="larp_maxxing_route">Dezzy al DAC sin decodificador intermedio</string>
     <string name="larp_maxxing_jitter">0 ps</string>

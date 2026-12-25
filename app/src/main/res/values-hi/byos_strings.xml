@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="module_adds_catalog">कैटलॉग &amp; खोज</string>
+    <string name="module_adds_cover">कवर</string>
+    <string name="byos_offline_badge">लोकल ऑफ़लाइन मोड</string>
+    <string name="byos_no_pack_title">कोई सोर्स पैक इंस्टॉल नहीं है</string>
+    <string name="byos_no_pack_body">स्ट्रीमिंग, खोज, कवर या बोल के लिए .mochypck सोर्स पैक जोड़ने तक Dezzy ऑफ़लाइन लोकल चलता है।</string>
+    <string name="byos_import_pack">.mochypck इम्पोर्ट करें</string>
+    <string name="byos_open_modules">मॉड्यूल और पैक प्रबंधित करें</string>
+    <string name="modules_pack_verified">सत्यापित आधिकारिक पैक</string>
+    <string name="modules_pack_community">कम्युनिटी पैक</string>
+    <string name="modules_pack_preinstalled">पहले से इंस्टॉल</string>
+    <string name="modules_pack_trust_title">कम्युनिटी पैक इंस्टॉल करें?</string>
+    <string name="modules_pack_trust_body">यह .mochypck Dezzy की key से साइन नहीं है। इसका कोड एक बंद सैंडबॉक्स में चलता है, आपकी फ़ाइलों, लॉगिन और keys से दूर, लेकिन जो Dezzy उससे पूछता है, जैसे आपके खोजे गाने, वह फिर भी देखता है। सिर्फ़ उन्हीं लोगों के पैक जोड़ें जिन पर आप भरोसा करते हैं।</string>
+    <string name="modules_pack_fingerprint">SHA-256: %1$s</string>
+    <string name="modules_pack_providers_count">%1$d प्रदाता शामिल हैं</string>
+    <string name="modules_pack_invalid">वह .mochypck फ़ाइल सत्यापित नहीं हो सकी: %1$s</string>
+    <string name="modules_choose_pack_or_zip">.mochypck या .zip फ़ाइलें चुनें</string>
+    <string name="modules_pack_module_in_pack">पैक में शामिल है</string>
+    <string name="modules_pack_module_from_store">मॉड्यूल स्टोर से</string>
+    <string name="modules_pack_skipped">%1$s नहीं जोड़ा गया: %2$s</string>
+    <string name="pack_module_broken">जोड़ने में कुछ गड़बड़ हो गई</string>
+    <string name="pack_module_store_failed">मॉड्यूल स्टोर से नहीं मिल सका</string>
+    <string name="pack_module_store_signed_out">जोड़ने के लिए मॉड्यूल स्टोर में साइन इन करें</string>
+    <string name="pack_module_not_a_module">यह ऐसी चीज़ नहीं है जिसे कोई पैक जोड़ सके</string>
+    <string name="pack_module_have_it">यह आपके पास पहले से है</string>
+    <string name="cipher_byos_status_pack">सोर्स पैक द्वारा प्रबंधित</string>
+    <string name="cipher_byos_status_none">कोई स्ट्रीम पैक इंस्टॉल नहीं है</string>
+    <string name="cipher_byos_desc">स्ट्रीम डिक्रिप्शन और प्लेयर स्क्रिप्ट Dezzy के मुख्य हिस्से में नहीं, बल्कि आपके इंस्टॉल किए .mochypck बैकएंड पैक के अंदर रहते हैं।</string>
+    <string name="cipher_byos_refresh_done">सक्रिय पैक में स्ट्रीम इंजन को नए सिरे से गरम करने का अनुरोध किया गया।</string>
+    <string name="cipher_byos_cleared">सक्रिय पैक में स्ट्रीम इंजन का कैश साफ़ किया गया।</string>
+    <plurals name="modules_pack_brings">
+        <item quantity="one">%d मॉड्यूल भी जोड़ता है</item>
+        <item quantity="other">%d मॉड्यूल भी जोड़ते हैं</item>
+    </plurals>
+    <plurals name="modules_pack_remove_modules">
+        <item quantity="one">इसके जोड़े हुए %d मॉड्यूल भी हटाएँ</item>
+        <item quantity="other">इसके जोड़े हुए %d मॉड्यूल भी हटाएँ</item>
+    </plurals>
+</resources>

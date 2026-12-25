@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="timemachine_close">बंद करें</string>
+    <string name="timemachine_totals">%1$s · %2$s</string>
+    <string name="timemachine_decade">%1$s · %2$s</string>
+    <string name="timemachine_era_line">%1$s · %2$s</string>
+    <string name="timemachine_dur_h">%1$d घंटे</string>
+    <string name="timemachine_month_of_year">%1$s %2$d</string>
+    <string name="timemachine_era_cassette">कैसेट</string>
+    <string name="timemachine_era_mp3">MP3 प्लेयर</string>
+    <string name="timemachine_other_apps">दूसरे ऐप</string>
+    <string name="timemachine_me">मैं</string>
+    <string name="timemachine_stat_plays">बजे</string>
+    <string name="timemachine_unit_h">घं</string>
+    <string name="timemachine_show_name">मेरा नाम दिखाएँ</string>
+    <string name="timemachine_to_friend">एक दोस्त को</string>
+    <string name="timemachine_to_wall">मेरी वॉल पर</string>
+    <string name="timemachine_save_image">इमेज सेव करें</string>
+    <string name="timemachine_pick_friend">एक दोस्त चुनें</string>
+    <string name="timemachine_image_saved">इमेज सेव हो गई</string>
+    <string name="timemachine_stat_artists">कलाकार</string>
+    <string name="timemachine_mode_month">महीने के हिसाब से</string>
+    <string name="timemachine_mode_year">पूरा साल</string>
+    <string name="timemachine_stat_time">संगीत का</string>
+    <string name="timemachine_empty_title">यहाँ अभी आपका कोई संगीत नहीं है</string>
+    <string name="timemachine_empty_since">Dezzy ने %1$s से आपका सुना हुआ सेव करना शुरू किया। उस तारीख से पहले दिखाने को कुछ नहीं है।</string>
+    <string name="timemachine_empty_gap">इस अवधि में आपने Dezzy पर कुछ नहीं सुना।</string>
+    <string name="timemachine_empty_none">अभी कुछ सेव नहीं है। कुछ सुनें और फिर आएँ।</string>
+    <string name="timemachine_go_to_month">%1$s %2$d पर जाएँ</string>
+    <string name="timemachine_go_to_year">%1$d पर जाएँ</string>
+    <string name="timemachine_hits_button">%1$d के हिट</string>
+    <string name="timemachine_playlist_hits">%1$d के हिट</string>
+    <string name="timemachine_hits_error">हिट नहीं ढूँढे जा सके। कनेक्शन जाँचें।</string>
+    <string name="timemachine_play_list">प्लेलिस्ट चलाएँ</string>
+    <string name="timemachine_save_list">सूची सेव करें</string>
+    <string name="timemachine_artist_top_month">इस महीने के आपके कलाकार</string>
+    <string name="timemachine_play_artist">उनके गाने चलाएँ</string>
+    <string name="timemachine_playlist_month">%1$s %2$d में चल रहा है</string>
+    <string name="timemachine_saved">प्लेलिस्ट सेव हुई: %1$s</string>
+    <string name="timemachine_save_failed">प्लेलिस्ट सेव नहीं हो सकी।</string>
+    <string name="timemachine_nothing_to_play">चलाने के लिए कोई गाना नहीं है।</string>
+    <string name="timemachine_card_month">मेरा महीना ऐसा सुनाई दिया</string>
+    <string name="timemachine_card_year">मेरा साल ऐसा सुनाई दिया</string>
+    <string name="timemachine_show_name_desc">कार्ड में \"%1$s द्वारा\" जोड़ता है</string>
+    <string name="timemachine_no_friends">इसे भेजने के लिए अभी आपका कोई दोस्त नहीं है।</string>
+    <string name="timemachine_posted">आपकी वॉल पर पोस्ट हुआ</string>
+    <string name="timemachine_share_failed">साझा नहीं हो सका। फिर से कोशिश करें।</string>
+    <string name="timemachine_share_text">Dezzy पर %1$s: %2$s। सबसे ज़्यादा सुने गए गाने: %3$s</string>
+    <string name="timemachine_card_cd">कार्ड: %1$s</string>
+    <string name="timemachine_ago_label">एक साल पहले</string>
+    <string name="timemachine_ago_song">आपने %2$s का \"%1$s\" बहुत चलाया</string>
+    <string name="timemachine_ago_go">उस पल में वापस जाएँ</string>
+    <string name="timemachine_home_setting">होम पर \"एक साल पहले\" कार्ड</string>
+    <string name="timemachine_home_setting_desc">दिखाता है कि आपने एक साल पहले क्या सुना, सिर्फ़ तब जब उस समय का इतिहास हो</string>
+    <string name="timemachine_stats_row_desc">किसी और तारीख को आपने क्या सुना</string>
+    <string name="timemachine_decade_years">%1$s का दशक</string>
+    <string name="timemachine_era_vinyl">वाइनिल</string>
+    <string name="timemachine_era_cd">CD</string>
+    <string name="timemachine_era_speaker">स्मार्ट स्पीकर</string>
+    <string name="timemachine_ago_now">इस महीने</string>
+    <string name="timemachine_ago_year_now">इस साल</string>
+    <string name="timemachine_ago_ym">%1$s और %2$s पहले</string>
+    <string name="timemachine_traveling_to">यात्रा कर रहे हैं</string>
+    <string name="timemachine_travel_month">%1$s %2$d की यात्रा करें</string>
+    <string name="timemachine_busiest">आपका सबसे व्यस्त महीना %1$s था, %2$s के साथ।</string>
+    <string name="timemachine_ruler_month_cd">महीनों का पैमाना। हर निशान एक दिन है और उसकी ऊँचाई बताती है कि आपने कितना सुना। चुना गया: %1$s।</string>
+    <string name="timemachine_ruler_year_cd">सालों का पैमाना। हर समूह एक साल है, हर महीने का एक निशान। चुना गया: %1$d।</string>
+    <string name="timemachine_ruler_earlier">पहले वाले पर जाएँ</string>
+    <string name="timemachine_ruler_later">बाद वाले पर जाएँ</string>
+    <string name="timemachine_story_close">कहानी बंद करें</string>
+    <string name="timemachine_story_card_cd">कार्ड %1$d / %2$d</string>
+    <string name="timemachine_story_intro">यह कैसा सुनाई दिया</string>
+    <string name="timemachine_story_listened">आपने सुना</string>
+    <string name="timemachine_story_rank_first">आपके शुरू करने के बाद से सबसे ज़्यादा संगीत वाला महीना!</string>
+    <string name="timemachine_story_rank">शुरू करने के बाद से यह आपका %1$d नंबर का सबसे ज़्यादा संगीत वाला महीना था।</string>
+    <string name="timemachine_story_busiest_day">सबसे व्यस्त दिन: %1$d, %2$s</string>
+    <string name="timemachine_song_top_month">इस महीने का आपका गाना</string>
+    <string name="timemachine_story_also">साथ में: %1$s</string>
+    <string name="timemachine_story_final">आप यही सुन रहे थे</string>
+    <string name="timemachine_story_see_list">सूची देखें</string>
+    <string name="timemachine_hits_source">YouTube Music से</string>
+    <string name="timemachine_artists_total">%1$d कलाकार</string>
+    <plurals name="timemachine_months_ago">
+        <item quantity="one">%d महीने पहले</item>
+        <item quantity="other">%d महीने पहले</item>
+    </plurals>
+    <plurals name="timemachine_plays">
+        <item quantity="one">%d प्ले</item>
+        <item quantity="other">%d प्ले</item>
+    </plurals>
+    <plurals name="timemachine_times">
+        <item quantity="one">%d बार</item>
+        <item quantity="other">%d बार</item>
+    </plurals>
+    <plurals name="timemachine_years_ago">
+        <item quantity="one">%d साल पहले</item>
+        <item quantity="other">%d साल पहले</item>
+    </plurals>
+    <plurals name="timemachine_unit_years">
+        <item quantity="one">%d साल</item>
+        <item quantity="other">%d साल</item>
+    </plurals>
+    <plurals name="timemachine_unit_months">
+        <item quantity="one">%d महीना</item>
+        <item quantity="other">%d महीने</item>
+    </plurals>
+    <plurals name="timemachine_story_hours_min">
+        <item quantity="one">घंटा और %1$d मिनट संगीत।</item>
+        <item quantity="other">घंटे और %1$d मिनट संगीत।</item>
+    </plurals>
+    <plurals name="timemachine_story_hours_only">
+        <item quantity="one">घंटा संगीत।</item>
+        <item quantity="other">घंटे संगीत।</item>
+    </plurals>
+    <plurals name="timemachine_story_minutes_only">
+        <item quantity="one">मिनट संगीत।</item>
+        <item quantity="other">मिनट संगीत।</item>
+    </plurals>
+</resources>

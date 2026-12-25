@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fx_replaygain">REPLAYGAIN</string>
+    <string name="fx_mode_crossfeed">Crossfeed</string>
+    <string name="fx_atmos_sub">Воспроизводит дорожки 5.1, 7.1 и Atmos как 3D-звук на любых наушниках с моделью головы Dezzy вместо сведения в стерео. Со следующего трека.</string>
+    <string name="fx_atmos_needs_android">Android 12L+</string>
+    <string name="fx_speed_slowed_reverb">Замедленный + реверб</string>
+    <string name="fx_speed_nightcore">Nightcore</string>
+    <string name="fx_volume_note">Регулирует собственную громкость Dezzy (ползунок плеера, затухания и приглушение). Ограничитель задаёт максимальный уровень громкости.</string>
+</resources>

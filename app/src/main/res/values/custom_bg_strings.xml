@@ -1,12 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="customise_theme_dezzy">Dezzy</string>
-    <string name="cbg_section_title">Custom background</string>
-    <string name="cbg_enable_title">Background behind the app</string>
-    <string name="cbg_enable_desc">Shows your vertical image or video across tabs</string>
     <string name="cbg_source_gallery">Gallery</string>
     <string name="cbg_source_pinterest">Pinterest</string>
-    <string name="cbg_source_clip">Clip</string>
     <string name="cbg_pick_media">Choose photo or video</string>
     <string name="cbg_change">Change</string>
     <string name="cbg_frame">Frame</string>
@@ -19,7 +14,7 @@
     <string name="cbg_clip_coming_soon">Coming soon</string>
     <string name="cbg_clip_coming_soon_desc">Use short vertical Clips or song Canvas loops right here soon.</string>
     <string name="cbg_scrim_title">Darken behind text</string>
-    <string name="cbg_glass_title">Card glass (GlassKit)</string>
+    <string name="cbg_glass_title">Card glass</string>
     <string name="cbg_colors_title">Colors from background</string>
     <string name="cbg_colors_desc">Buttons and bars pick up the photo tone</string>
     <string name="cbg_breathing_title">Music breathing</string>
@@ -30,4 +25,19 @@
     <string name="cbg_apply">Apply background</string>
     <string name="cbg_cancel">Cancel</string>
     <string name="cbg_vertical_badge">Vertical only · 9:16</string>
+    <string name="cbg_mode_image">My image</string>
+    <string name="cbg_from">Where should it come from?</string>
+    <string name="cbg_source_canvas">Song canvas</string>
+    <string name="cbg_photo">Photo</string>
+    <string name="cbg_video">Video</string>
+    <string name="cbg_mood">Mood</string>
+    <string name="cbg_mood_crisp">Crisp</string>
+    <string name="cbg_mood_balanced">Balanced</string>
+    <string name="cbg_mood_cinema">Cinema</string>
+    <string name="cbg_mood_glass">Glass</string>
+    <string name="cbg_mood_soft">Soft</string>
+    <string name="cbg_mood_vivid">Vivid</string>
+    <string name="cbg_mood_full">Full</string>
+    <string name="cbg_fine_tune">Fine tuning</string>
+    <string name="cbg_fine_tune_summary">Text shading %1$d%%, glass %2$d%%</string>
 </resources>

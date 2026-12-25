@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vault_password_button">افتح بكلمة مرور الخزنة</string>
+    <string name="vault_password_locked">الخزنة مقفلة. استخدم كلمة مرورها أو القياسات الحيوية المسجّلة إن فعّلتها.</string>
+    <string name="vault_password_create">أنشئ كلمة مرور للخزنة</string>
+    <string name="vault_password_change">تغيير كلمة المرور</string>
+    <string name="vault_password_help">اختر رقم PIN أو كلمة مرور خاصة بخزنتك فقط. استخدم 4 أحرف على الأقل.</string>
+    <string name="vault_password_current">كلمة المرور الحالية</string>
+    <string name="vault_password_label">رقم PIN أو كلمة مرور الخزنة</string>
+    <string name="vault_password_repeat">أعد كتابة كلمة المرور</string>
+    <string name="vault_password_invalid">استخدم 4 أحرف على الأقل، وأدخل كلمة المرور نفسها مرتين.</string>
+    <string name="vault_password_wrong">كلمة مرور الخزنة غير صحيحة.</string>
+    <string name="vault_password_save_error">تعذّر حفظ تغيير الخزنة. حاول مجددًا.</string>
+    <string name="vault_password_forgot">نسيت كلمة المرور؟</string>
+    <string name="vault_reset_title">مسح الخزنة</string>
+    <string name="vault_reset_body">لا يمكن استعادة كلمة المرور. مسح الخزنة يحذف كل فيديو بداخلها نهائيًا. بعدها يمكنك تعيين كلمة مرور جديدة.</string>
+    <string name="vault_biometric">افتح بالقياسات الحيوية</string>
+    <string name="vault_biometric_enable">السماح بالقياسات الحيوية القوية</string>
+    <string name="open_map_unavailable">الخريطة غير متاحة</string>
+</resources>

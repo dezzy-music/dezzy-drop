@@ -18,7 +18,7 @@
     <string name="changelog">変更履歴</string>
     <string name="making_update_ready">更新準備中(これには時間がかかることがあります)</string>
     <string name="your_app_getting_better">あなたのアプリをより良くしています…</string>
-    <string name="update_includes_features">Mochy music %1$sアップデートには便利な新機能が含まれています。　詳しくはこちらを見てください: %2$s</string>
+    <string name="update_includes_features">このアップデートには新機能と mochy-music %1$s の最新情報が含まれており、アプリがさらに便利になります。詳しくはこちら: %2$s</string>
     <string name="whats_new">新着情報</string>
     <string name="update_available">アップデート</string>
     <string name="checking_for_updates">アップデートを確認中…</string>
@@ -70,4 +70,22 @@
     <string name="new_update">新しいアップデート</string>
     <string name="release_date_v">公開日: %1$s</string>
     <string name="update_size_v">サイズ: %1$s MB</string>
+    <string name="tap_to_install_version">タップしてバージョン %1$s をインストール</string>
+    <string name="installing_system_update">アップデートを\nインストール中…</string>
+    <string name="cant_check_updates">アップデートを\n確認できません</string>
+    <string name="last_checked">最終確認: %1$s</string>
+    <string name="later">あとで</string>
+    <string name="mochy_music_title">Dezzy</string>
+    <string name="developer_name">mochyDH P ASHOKAN</string>
+    <string name="collaborator_tboyke">T-Boyke</string>
+    <string name="channel_switch_to_nightly">Nightly に切り替え</string>
+    <string name="channel_switch_to_release">安定版に切り替え</string>
+    <string name="channel_release_waits">新しい安定版待ち</string>
+    <string name="channel_nightly_title">チャンネル\n変更</string>
+    <string name="channel_nightly_tagline">新しいお試し機能がいっぱいです！うまく動くといいですね…きっと。</string>
+    <string name="channel_nightly_warning">Nightlyビルドは不安定な場合があり、まれに1日最大5回アップデートされることがあります。古い安定版に戻すとデータが破損する場合もあります。</string>
+    <string name="channel_release_title">安定版に\n戻る</string>
+    <string name="channel_release_tagline">お使いのNightlyより新しい安定版が公開されているので、戻ることができます。</string>
+    <string name="channel_release_warning">次のアップデートから安定版が届き、Nightlyは表示されなくなります。</string>
+    <string name="update_allow_unknown_apps">設定でDezzyによる不明なアプリのインストールを許可してから、ここに戻りもう一度「インストール」を押してください。</string>
 </resources>

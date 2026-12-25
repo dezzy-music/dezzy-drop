@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="radio_viaje_enter">Войти: %1$s</string>
+    <string name="radio_viaje_tap_country">Поверните глобус и коснитесь страны</string>
+    <string name="radio_viaje_spin_hint">Проведите пальцем, чтобы повернуть планету. Когда отпустите, страна в центре будет отмечена.</string>
+    <string name="radio_viaje_antenna_hint">Проведите, чтобы перейти к другой антенне, и коснитесь, чтобы послушать</string>
+    <string name="radio_viaje_city">Смотреть: %1$s</string>
+    <string name="radio_viaje_all">Весь список</string>
+    <string name="radio_viaje_map">Карта</string>
+    <string name="radio_viaje_menu">Меню</string>
+    <string name="radio_viaje_player">Открыть плеер</string>
+    <plurals name="radio_viaje_stations">
+        <item quantity="one">%1$s станция</item>
+        <item quantity="few">%1$s станции</item>
+        <item quantity="many">%1$s станций</item>
+        <item quantity="other">%1$s станции</item>
+    </plurals>
+</resources>

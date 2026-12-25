@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="audiolibro_viaje_shelf">Твоя полка</string>
+    <string name="audiolibro_viaje_pick">Проведи пальцем, чтобы выбрать книгу, и нажми, чтобы открыть</string>
+    <string name="audiolibro_viaje_resume">Продолжить с главы %1$d</string>
+    <plurals name="audiolibro_viaje_chapters">
+        <item quantity="one">%1$d глава</item>
+        <item quantity="few">%1$d главы</item>
+        <item quantity="many">%1$d глав</item>
+        <item quantity="other">%1$d главы</item>
+    </plurals>
+</resources>

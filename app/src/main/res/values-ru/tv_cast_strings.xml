@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cast_tv_no_video">У этого трека нет официального видео</string>
+    <string name="cast_tv_no_sync">Не удалось синхронизировать текст с этим видео</string>
+    <string name="cast_tv_unsupported">Телевизор не может воспроизвести этот файл — он пропущен</string>
+    <string name="cast_tv_radio_codec">Телевизор не может воспроизвести эту станцию, она продолжит играть здесь</string>
+    <string name="cast_tv_radio_dropped">Станция остановилась на телевизоре, она продолжит играть здесь</string>
+    <string name="cast_tv_external_failed">%1$s не смог это воспроизвести</string>
+    <string name="cast_roku_open_channel">Твой Roku работает в ограниченном режиме. Открой канал Dezzy на телевизоре, чтобы подключиться.</string>
+    <string name="cast_roku_not_installed">Канал Dezzy не установлен на этом Roku.</string>
+</resources>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="customise_font_open_customizer">Schrift-Editor öffnen</string>
+    <string name="customise_font_sample">Läuft gerade · ABC 123</string>
+    <string name="customise_font_import">Schrift importieren</string>
+    <string name="customise_font_file_help">Wähle eine .ttf- oder .otf-Datei bis 32 MB.</string>
+    <string name="customise_font_missing">Die importierte Schrift ist auf diesem Gerät nicht verfügbar. Importiere sie erneut, um sie zu nutzen.</string>
+    <string name="customise_font_invalid">Diese Datei ist keine unterstützte Schrift. Wähle eine .ttf- oder .otf-Datei.</string>
+    <string name="customise_font_too_large">Die Schrift überschreitet das Limit von 32 MB.</string>
+    <string name="customise_font_storage_error">Dateiauswahl konnte nicht geöffnet oder Schrifteinstellung nicht gespeichert werden.</string>
+    <string name="customise_font_role_heading">Überschrift</string>
+    <string name="customise_font_role_subheading">Unterüberschrift</string>
+    <string name="customise_font_role_global">Global</string>
+    <string name="customise_font_follow_global">Wie Global</string>
+    <string name="customise_font_following_value">%1$s · Global</string>
+    <string name="customise_font_picker_title">%1$s-Schrift</string>
+    <string name="customise_font_reset_role">%1$s-Schrift zurücksetzen</string>
+    <string name="customise_font_style_bold">Fett</string>
+    <string name="customise_font_style_italic">Kursiv</string>
+    <string name="customise_font_kind_variable">Variabel</string>
+    <string name="customise_font_single_style">Nur Regular</string>
+    <string name="customise_font_meta_pair">%1$s · %2$s</string>
+    <string name="customise_font_summary_custom">%1$s · eigene Rollen</string>
+    <string name="customise_font_preview_heading">Hallo</string>
+    <string name="customise_font_preview_track_1">Midnight Echoes</string>
+    <string name="customise_font_preview_artist_1">Dezzy Mix</string>
+    <string name="customise_font_preview_track_2">Velvet Horizon</string>
+    <string name="customise_font_preview_artist_2">Night Drive</string>
+    <string name="customise_font_preview_track_3">Soft Static</string>
+    <string name="customise_font_preview_artist_3">Lo-Fi Sessions</string>
+</resources>

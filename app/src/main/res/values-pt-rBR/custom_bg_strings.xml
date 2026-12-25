@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cbg_source_gallery">Galeria</string>
+    <string name="cbg_source_pinterest">Pinterest</string>
+    <string name="cbg_pick_media">Escolher foto ou vídeo</string>
+    <string name="cbg_frame">Enquadramento</string>
+    <string name="cbg_vertical_only_hint">Somente vertical (9:16). Vídeos: corte de 3–8 s, sem som, 720p.</string>
+    <string name="cbg_horizontal_rejected">Apenas imagens e vídeos verticais (9:16) são aceitos</string>
+    <string name="cbg_pinterest_hint">Cole o link de um pin do Pinterest (imagem ou vídeo vertical)</string>
+    <string name="cbg_pinterest_placeholder">https://pin.it/…</string>
+    <string name="cbg_pinterest_apply">Aplicar pin</string>
+    <string name="cbg_pinterest_error">Não foi possível carregar imagem ou vídeo vertical desse pin</string>
+    <string name="cbg_clip_coming_soon">Em breve</string>
+    <string name="cbg_clip_coming_soon_desc">Use Clips curtos verticais ou loops Canvas das músicas aqui em breve.</string>
+    <string name="cbg_scrim_title">Escurecer atrás do texto</string>
+    <string name="cbg_glass_title">Vidro nos cartões</string>
+    <string name="cbg_colors_title">Cores do fundo</string>
+    <string name="cbg_colors_desc">Botões e barras seguem o tom da foto</string>
+    <string name="cbg_breathing_title">Respiração musical</string>
+    <string name="cbg_breathing_desc">Pulso suave de luz no ritmo (desativado com redução de movimento)</string>
+    <string name="cbg_frame_title">Enquadramento vertical e corte</string>
+    <string name="cbg_frame_tap_hint">Toque no ponto focal para nunca ficar coberto</string>
+    <string name="cbg_trim_label">Corte de vídeo (3–8 s · sem som)</string>
+    <string name="cbg_apply">Aplicar fundo</string>
+    <string name="cbg_vertical_badge">Somente vertical · 9:16</string>
+    <string name="cbg_mode_image">Minha imagem</string>
+    <string name="cbg_from">De onde ela vem?</string>
+    <string name="cbg_source_canvas">Canvas da música</string>
+    <string name="cbg_photo">Foto</string>
+    <string name="cbg_video">Vídeo</string>
+    <string name="cbg_mood">Clima</string>
+    <string name="cbg_mood_crisp">Nítido</string>
+    <string name="cbg_mood_balanced">Equilíbrio</string>
+    <string name="cbg_mood_cinema">Cinema</string>
+    <string name="cbg_mood_glass">Vidro</string>
+    <string name="cbg_mood_soft">Suave</string>
+    <string name="cbg_mood_vivid">Vivo</string>
+    <string name="cbg_mood_full">Completo</string>
+    <string name="cbg_fine_tune">Ajuste fino</string>
+    <string name="cbg_fine_tune_summary">Escurecer texto %1$d%%, vidro %2$d%%</string>
+</resources>

@@ -46,4 +46,13 @@
     <string name="library_imported_albums_subtitle">Álbuns com músicas que você importou de %1$s.</string>
     <string name="search_top_result">Melhor resultado</string>
     <string name="search_offline_no_matches">Modo off-line: nada na sua biblioteca corresponde à pesquisa</string>
+    <string name="settings_sync_lyrics_video_desc">Alinhar as letras com as legendas do próprio vídeo</string>
+    <string name="settings_sync_lyrics_video_detail">As letras costumam seguir o tempo da versão de álbum. Em clipes, elas são ajustadas às legendas assim que carregadas</string>
+    <string name="settings_lyrics_order_override">Ignorar ordenação das letras</string>
+    <string name="settings_lyrics_order_override_desc">Letras com mais recursos vencem, como duetos e tempo por palavra</string>
+    <string name="settings_lyrics_order_override_on">Usando sua ordem, %1$s primeiro</string>
+    <string name="settings_lyrics_order_override_detail">O Dezzy procura letras no idioma da música e escolhe as mais completas: duetos primeiro, depois tempo por palavra e vocais de apoio. Ative para usar sua própria ordem de provedores. Letras no idioma errado ou sem sincronização continuam perdendo. Músicas que já têm letra mantêm a atual até você buscar de novo.</string>
+    <string name="lyrics_sort_title">Ordenar provedor</string>
+    <string name="settings_youtube_plays_desc">Músicas ouvidas contam como reproduções no YouTube</string>
+    <string name="settings_youtube_plays_detail">Quando uma música toca tempo suficiente para entrar no histórico, o Dezzy avisa o YouTube, igual ao app YouTube Music. Se você estiver logado, aparece no histórico do YouTube também. Músicas puladas, arquivos locais e reproduções offline nunca são enviados</string>
 </resources>

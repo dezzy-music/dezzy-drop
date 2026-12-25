@@ -27,6 +27,7 @@ import androidx.navigation.NavController
 import com.mochyy.mochymusic.R
 import com.mochyy.mochymusic.constants.CrossmixTestToolsKey
 import com.mochyy.mochymusic.constants.ForcePlaybackKey
+import com.mochyy.mochymusic.constants.NewCastEngineKey
 import com.mochyy.mochymusic.constants.ShowStreamSourceToastKey
 import com.mochyy.mochymusic.constants.ForceYtBackdropBlur1500Key
 import com.mochyy.mochymusic.constants.HapticFocus
@@ -73,6 +74,7 @@ fun ExperimentalSettingsScreen(navController: NavController) {
     val crossmixTools = crossmixTestItems(isVisible = crossmixTestTools)
     val (sourceBanner, onSourceBannerChange) = rememberPreference(ShowStreamSourceToastKey, defaultValue = false)
     val (forcePlayback, onForcePlaybackChange) = rememberPreference(ForcePlaybackKey, defaultValue = false)
+    val (newCastEngine, onNewCastEngineChange) = rememberPreference(NewCastEngineKey, defaultValue = true)
     val (simulateFork, onSimulateForkChange) = rememberPreference(SimulateForkKey, defaultValue = false)
     val (streamBackend, onStreamBackendChange) = rememberEnumPreference(
         com.mochyy.mochymusic.constants.StreamBackendKey,
@@ -174,6 +176,18 @@ fun ExperimentalSettingsScreen(navController: NavController) {
                     )
                     add(
                         SettingsItem(
+                            title = { Text(stringResource(R.string.experimental_new_cast_engine_title)) },
+                            highlightKey = "Transmisión nueva",
+                            icon = painterResource(R.drawable.cast),
+                            iconShape = com.mochyy.mochymusic.ui.theme.CircleShape,
+                            onClick = { onNewCastEngineChange(!newCastEngine) },
+                            trailingContent = {
+                                AppSwitch(checked = newCastEngine, onCheckedChange = onNewCastEngineChange)
+                            }
+                        )
+                    )
+                    add(
+                        SettingsItem(
                             title = { Text(stringResource(R.string.experimental_force_playback_title)) },
                             highlightKey = "Force playback",
                             icon = painterResource(R.drawable.play),
@@ -230,7 +244,7 @@ fun ExperimentalSettingsScreen(navController: NavController) {
                         SettingsItem(
                             title = { Text(stringResource(R.string.experimental_rewarp_title)) },
                             highlightKey = "Rewarp",
-                            icon = painterResource(R.drawable.ic_mochy_mark),
+                            icon = com.mochyy.mochymusic.ui.component.rememberAppMarkPainter(),
                             iconShape = com.mochyy.mochymusic.ui.theme.CircleShape,
                             onClick = { sheetState.showRewarpStory(anytime = true) },
                         )

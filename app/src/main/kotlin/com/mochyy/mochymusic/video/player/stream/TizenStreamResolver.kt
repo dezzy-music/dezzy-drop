@@ -27,6 +27,12 @@ internal object TizenStreamResolver {
     private const val PLAYER_TIMEOUT_MS = 8_000L
     private const val LOCAL_PLAYER_WAIT_MS = 4_000L
 
+    private fun logW(msg: String) {
+        runCatching { Log.w(TAG, msg) }
+    }
+
+    private fun safeNowMs(): Long = runCatching { SystemClock.elapsedRealtime() }.getOrElse { System.nanoTime() / 1_000_000L }
+
     /**
      * @param failureReasons the ladder's list, so a refusal here counts toward its verdicts.
      * @param liveDetected set when TV_TIZEN refuses the video as a live broadcast, which it does
@@ -58,7 +64,7 @@ internal object TizenStreamResolver {
                             apiUrl = YouTubeClient.API_URL_YOUTUBE,
                         ).getOrNull()
                 } ?: return@withContext refuse("timeout or null response")
-            val answeredAtMs = SystemClock.elapsedRealtime()
+            val answeredAtMs = safeNowMs()
             if (LiveDetectionRules.refusedBroadcast(response.playabilityStatus.status, response.videoDetails?.isLive)) {
                 liveDetected?.set(0, true)
                 return@withContext refuse("live broadcast, ${response.playabilityStatus.status}")
@@ -74,11 +80,11 @@ internal object TizenStreamResolver {
                 return@withContext refuse("${playable.size}/${formats.size} formats solved")
             }
             val prerollMs = PrerollWait.of(response.adPlacements)
-            val waitMs = prerollMs - (SystemClock.elapsedRealtime() - answeredAtMs)
+            val waitMs = prerollMs - (safeNowMs() - answeredAtMs)
             val message =
                 "TV_TIZEN streams for $videoId: ${video.size} video, ${audio.size} audio" +
                     if (prerollMs > 0) ", pre-roll wait ${waitMs.coerceAtLeast(0)}ms" else ""
-            Log.w(TAG, message)
+            logW(message)
             PlayerDiagnostics.logWarning(TAG, message)
             if (waitMs > 0) delay(waitMs)
             InnerTubeVideoStreamExtractor.VideoExtractionResult(
@@ -168,7 +174,7 @@ internal object TizenStreamResolver {
         failureReasons: MutableList<String>?,
     ): InnerTubeVideoStreamExtractor.VideoExtractionResult? {
         failureReasons?.add("TV_TIZEN: $why")
-        Log.w(TAG, "TV_TIZEN unavailable for $videoId: $why")
+        logW("TV_TIZEN unavailable for $videoId: $why")
         PlayerDiagnostics.logWarning(TAG, "TV_TIZEN unavailable for $videoId: $why")
         return null
     }

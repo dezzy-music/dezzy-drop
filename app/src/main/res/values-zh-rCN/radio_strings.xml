@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="radio_experience_detail">来自世界各地的直播电台</string>
+    <string name="radio_search">搜索电台</string>
+    <string name="radio_search_hint">名称、城市或流派</string>
+    <string name="radio_favorites">你的收藏</string>
+    <string name="radio_favorites_empty">点击电台上的爱心即可保存在这里。</string>
+    <string name="radio_popular">%1$s 热门</string>
+    <string name="radio_see_all">查看全部 ›</string>
+    <string name="radio_recent">最近收听</string>
+    <string name="radio_country">选择国家/地区</string>
+    <string name="radio_country_label">%1$s %2$s</string>
+    <string name="radio_stations">电台</string>
+    <string name="radio_stations_for">%1$s 的电台</string>
+    <string name="radio_catalog_credit">超过 50,000 个电台，来自 radio-browser.info</string>
+    <string name="radio_vote_counts">%1$s ♥ · %2$s 次播放</string>
+    <string name="radio_bitrate">%1$d kbps</string>
+    <string name="radio_offline">无网络连接。</string>
+    <string name="radio_catalog_error">无法加载电台目录。</string>
+    <string name="radio_station_down">此电台暂不可用，请换一个试试。</string>
+    <string name="radio_empty">未找到电台。</string>
+    <string name="radio_favorite">收藏</string>
+    <string name="radio_search_song">在 Dezzy 中搜索这首歌</string>
+    <string name="radio_track_history">播出记录</string>
+    <string name="radio_history_empty">电台发送曲目名称后会显示在这里。</string>
+    <string name="radio_save_song">+ 保存</string>
+    <string name="radio_song_saved">已保存到我喜欢的音乐</string>
+    <string name="radio_song_missing">Dezzy 中未找到匹配歌曲。</string>
+    <string name="radio_song_error">无法保存歌曲，请重试。</string>
+    <string name="radio_loading">正在加载电台</string>
+    <string name="radio_genre_lofi">Lo-fi</string>
+</resources>

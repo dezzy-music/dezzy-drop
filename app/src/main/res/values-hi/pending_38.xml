@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vault_password_button">वॉल्ट पासवर्ड से अनलॉक करें</string>
+    <string name="vault_password_locked">वॉल्ट लॉक है। अगर आपने चालू किया है तो उसका पासवर्ड या दर्ज बायोमेट्रिक्स इस्तेमाल करें।</string>
+    <string name="vault_password_create">वॉल्ट पासवर्ड बनाएँ</string>
+    <string name="vault_password_change">पासवर्ड बदलें</string>
+    <string name="vault_password_help">सिर्फ़ आपके वॉल्ट के लिए एक PIN या पासवर्ड चुनें। कम से कम 4 अक्षर इस्तेमाल करें।</string>
+    <string name="vault_password_current">मौजूदा पासवर्ड</string>
+    <string name="vault_password_label">वॉल्ट PIN या पासवर्ड</string>
+    <string name="vault_password_repeat">पासवर्ड दोबारा लिखें</string>
+    <string name="vault_password_invalid">कम से कम 4 अक्षर इस्तेमाल करें और एक ही पासवर्ड दो बार लिखें।</string>
+    <string name="vault_password_wrong">वॉल्ट का पासवर्ड गलत है।</string>
+    <string name="vault_password_save_error">वॉल्ट का बदलाव सेव नहीं हो सका। फिर कोशिश करें।</string>
+    <string name="vault_password_forgot">पासवर्ड भूल गए?</string>
+    <string name="vault_reset_title">वॉल्ट मिटाएँ</string>
+    <string name="vault_reset_body">आपका पासवर्ड वापस नहीं मिल सकता। वॉल्ट मिटाने से उसके अंदर का हर वीडियो हमेशा के लिए हट जाता है। उसके बाद आप नया पासवर्ड सेट कर सकते हैं।</string>
+    <string name="vault_biometric">बायोमेट्रिक्स से अनलॉक करें</string>
+    <string name="vault_biometric_enable">मज़बूत बायोमेट्रिक्स की अनुमति दें</string>
+    <string name="open_map_unavailable">मैप उपलब्ध नहीं है</string>
+</resources>

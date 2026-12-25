@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="copia_toggle_title">मेरे पूरे फ़ोन की कॉपी</string>
+    <string name="copia_toggle_sub">प्लेलिस्ट, सहेजे गाने, एल्बम, कलाकार, इतिहास, रेडियो, पॉडकास्ट और ऑडियोबुक आपके कंप्यूटर पर कॉपी होते हैं, फिर सिर्फ़ बदलाव। पासवर्ड या keys कभी नहीं।</string>
+    <string name="copia_off">बंद है। कुछ भी कॉपी नहीं होता।</string>
+    <string name="copia_running">कॉपी हो रहा है… %1$d / %2$d</string>
+    <string name="copia_failed">यह बीच में कट गया। आपका कंप्यूटर वापस आने पर यह फिर शुरू होगा।</string>
+    <string name="copia_never">पहली कॉपी का इंतज़ार</string>
+    <string name="copia_last">आखिरी कॉपी: %1$s</string>
+    <string name="copia_counts">%1$d प्लेलिस्ट, %2$d गाने</string>
+    <string name="copia_now">अभी कॉपी करें</string>
+    <string name="sigue_moved_title">आपके PC पर भेजा गया</string>
+    <string name="sigue_moved_sub">वापस लाने के लिए टैप करें</string>
+</resources>

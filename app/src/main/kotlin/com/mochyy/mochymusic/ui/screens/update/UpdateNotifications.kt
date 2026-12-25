@@ -20,6 +20,7 @@ import com.mochyy.mochymusic.core.updater.GithubRelease
 import com.mochyy.mochymusic.core.updater.UpdateState
 import com.mochyy.mochymusic.core.updater.getLatestRelease
 import com.mochyy.mochymusic.core.updater.updateChannel
+import com.mochyy.mochymusic.link.isTelevision
 import com.mochyy.mochymusic.core.updater.isNewerThanInstalled
 import com.mochyy.mochymusic.ui.component.LocalZoomOutOverlayState
 import com.mochyy.mochymusic.utils.AppIcons
@@ -112,6 +113,11 @@ fun UpdateNotificationOpener(requests: Int, onOpenDevSpace: (Int) -> Unit = {}) 
             UpdateState.Available(release)
         } else {
             UpdateState.UpToDate
+        }
+        // a newer version goes straight to the update card, the television keeps the old sheet
+        if (state is UpdateState.Available && !context.isTelevision()) {
+            UpdateCardController.open(UpdateCardRequest.Offer(state.release))
+            return@LaunchedEffect
         }
         popup.showUpdateSheet(state, onOpenDevSpace = { index ->
             popup.dismissAll()

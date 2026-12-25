@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="supplemental_support_title">Unterstütze die Entwicklung von Mochy!</string>
+    <string name="supplemental_support_body">Danke fürs Ausprobieren! Übrigens: Mochy Music bleibt für immer kostenlos und dein! &lt;3\n\nEs hilft uns sehr, wenn du den Entwickler unterstützt, egal wie klein der Beitrag ist!! &lt;3\nEin Stern für Mochys Repo reicht schon aus. Und nochmals danke!</string>
+    <string name="supplemental_support_donate">Unterstütze uns!</string>
+    <string name="supplemental_support_star">Stern geben!</string>
+    <string name="supplemental_support_dismiss">weg mit dem Bettler, nein!</string>
+    <string name="supplemental_coming_soon">Bald verfügbar</string>
+    <string name="supplemental_coming_soon_detail">%1$s ist noch in Arbeit.</string>
+    <string name="supplemental_adding">Wird hinzugefügt…</string>
+    <string name="supplemental_search_all_songs">Alle Songs suchen</string>
+    <string name="supplemental_playlist_recommended">Für diese Playlist empfohlen</string>
+    <string name="supplemental_online_search_failed">Online-Suche fehlgeschlagen. Prüfe deine Verbindung und versuche es erneut.</string>
+    <string name="supplemental_search_nothing">Nichts für „%1$s“ gefunden.</string>
+    <string name="supplemental_playlist_suggestions_empty">Füge zuerst ein paar Songs hinzu, dann schlagen wir passende vor.</string>
+    <string name="supplemental_playlist_suggestions_failed">Gerade keine Vorschläge. Prüfe deine Verbindung oder suche oben nach einem Song.</string>
+    <string name="supplemental_library_search_empty">Deine Mediathek ist leer. Suche oben nach einem Song.</string>
+    <string name="supplemental_add_songs_failed">Diese Songs konnten nicht hinzugefügt werden. Versuche es erneut.</string>
+    <string name="supplemental_update_personal">Update verfügbar, %1$s!</string>
+    <string name="supplemental_update_changes">Was sich in %1$s geändert hat</string>
+    <string name="supplemental_update_install_target">Wird installiert –</string>
+    <string name="supplemental_update_downloading">Wird heruntergeladen… %1$d%%</string>
+    <string name="supplemental_update_no_apk">Keine APK in dieser Version</string>
+    <string name="supplemental_install_here">Hier installieren</string>
+    <string name="supplemental_update_open_web">Website öffnen</string>
+    <string name="supplemental_update_snooze">nein danke, erinnere mich in 24 Stunden</string>
+    <string name="supplemental_install_permission">Erlaube „Unbekannte Apps installieren“ für Dezzy und tippe dann erneut auf „Hier installieren“.</string>
+    <string name="supplemental_featured_playlist">Empfohlene Playlist</string>
+    <string name="supplemental_featured_songs">Empfohlene Songs</string>
+    <string name="supplemental_artist_new_releases">Neu von ihnen</string>
+    <string name="supplemental_nothing_here">Hier gibt es noch nichts zu sehen</string>
+    <string name="supplemental_start_of_line">ANFANG DER ZEILE</string>
+    <plurals name="supplemental_add_song_count">
+        <item quantity="one">%1$d Song hinzufügen</item>
+        <item quantity="other">%1$d Songs hinzufügen</item>
+    </plurals>
+    <string name="supplemental_artist_top_songs">Top-Songs von %1$s</string>
+    <string name="supplemental_artist_category">%1$s %2$s</string>
+    <string name="supplemental_kind_songs">Songs</string>
+    <string name="supplemental_kind_albums">Alben</string>
+    <string name="supplemental_kind_videos">Videos</string>
+    <string name="supplemental_kind_playlists">Playlists</string>
+    <string name="supplemental_kind_artists">Künstler</string>
+    <string name="supplemental_count_songs">%1$s Songs</string>
+    <string name="supplemental_count_albums">%1$s Alben</string>
+    <string name="supplemental_count_videos">%1$s Videos</string>
+    <string name="supplemental_count_playlists">%1$s Playlists</string>
+    <string name="supplemental_count_artists">%1$s Künstler</string>
+    <string name="supplemental_items_retry">Diese Seite konnte nicht geladen werden. Tippen für neuen Versuch</string>
+    <plurals name="supplemental_song_count">
+        <item quantity="one">%1$d Song</item>
+        <item quantity="other">%1$d Songs</item>
+    </plurals>
+</resources>

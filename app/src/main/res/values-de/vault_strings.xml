@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vault_title">Tresor</string>
+    <string name="vault_unlock_title">Tresor entsperren</string>
+    <string name="vault_unlock_subtitle">Bestätige deine Identität, um deine privaten Videos zu sehen.</string>
+    <string name="vault_unlock_button">Entsperren</string>
+    <string name="vault_unlock_failed">Tresor konnte nicht entsperrt werden.</string>
+    <string name="vault_locked_hint">Der Tresor ist gesperrt. Nur Dezzy kann ihn öffnen, sobald du ihn entsperrst.</string>
+    <string name="vault_empty_title">Dein Tresor ist leer</string>
+    <string name="vault_empty_body">Bewahre hier Videos auf, die kein Dateimanager, keine Galerie und keine andere App sehen kann. Nutze „In den Tresor verschieben“ im Menü eines Videos.</string>
+    <string name="vault_data_warning">Wenn du die Daten von Dezzy löschst oder die App deinstallierst, gehen die Videos im Tresor verloren. Sie sind nicht in Backups enthalten.</string>
+    <string name="vault_pin_create_title">PIN für den Tresor erstellen</string>
+    <string name="vault_pin_create_body">Dein Handy hat keine Bildschirmsperre, daher nutzt der Tresor eine eigene PIN (mindestens 4 Ziffern).</string>
+    <string name="vault_pin_enter_title">Tresor-PIN</string>
+    <string name="vault_pin_label">PIN</string>
+    <string name="vault_pin_confirm_label">PIN wiederholen</string>
+    <string name="vault_pin_wrong">Falsche PIN.</string>
+    <string name="vault_pin_mismatch">Die PINs stimmen nicht überein oder sind zu kurz.</string>
+    <string name="vault_ok">OK</string>
+    <string name="vault_take_out">Aus dem Tresor holen</string>
+    <string name="vault_delete_title">Dieses Video löschen?</string>
+    <string name="vault_delete_body">Es wird endgültig aus dem Tresor gelöscht und kann nicht wiederhergestellt werden.</string>
+    <string name="vault_taken_out">Fertig: Das Video liegt in Movies/Dezzy.</string>
+    <string name="vault_take_out_failed">Das Video konnte nicht herausgeholt werden. Es bleibt im Tresor.</string>
+    <string name="vault_deleted">Video aus dem Tresor gelöscht.</string>
+    <string name="vault_play_failed">Dieses Video konnte nicht abgespielt werden.</string>
+    <string name="vault_move_to">In den Tresor verschieben</string>
+    <string name="vault_move_supporting">Wird verschlüsselt und aus der Galerie entfernt</string>
+    <string name="vault_moved">Video in den Tresor verschoben.</string>
+    <string name="vault_moved_original_kept">Das Video ist im Tresor, aber das Original konnte nicht gelöscht werden.</string>
+    <string name="vault_move_failed">Konnte nicht in den Tresor verschoben werden. Das Original bleibt, wo es war.</string>
+    <string name="vault_moved_count">In den Tresor verschobene Videos: %1$d.</string>
+    <string name="vault_save_downloads_title">Downloads direkt im Tresor speichern</string>
+    <string name="vault_save_downloads_body">Heruntergeladene Videos werden verschlüsselt und erscheinen nicht in der Galerie.</string>
+</resources>

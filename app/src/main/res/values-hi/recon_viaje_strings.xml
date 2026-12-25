@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="recon_party_hours_short">%1$d घंटे</string>
+    <string name="recon_party_discard">हटाएँ</string>
+    <string name="recon_about_song">गाने के बारे में</string>
+    <string name="recon_attempt_body">%2$d में से %1$d कोशिश। आपको कुछ करने की ज़रूरत नहीं।</string>
+    <string name="recon_blocked">वह ऐप अपनी आवाज़ सुनने नहीं देता</string>
+    <string name="recon_blocked_body">या कुछ चल ही नहीं रहा था। अगर फ़ोन का स्पीकर चालू है, तो माइक्रोफ़ोन उसे सुन सकता है।</string>
+    <string name="recon_by_words">बोल से खोजें</string>
+    <string name="recon_go_on">Dezzy में जारी रखें</string>
+    <string name="recon_go_on_from">%1$s से जारी रखें</string>
+    <string name="recon_keep">इंतज़ार जारी रखें</string>
+    <string name="recon_listen_other">कोई और सुनें</string>
+    <string name="recon_listening_body">मैं इसे पहले से खोज रहा हूँ। अगर आवाज़ साफ़ है, तो कुछ ही सेकंड लगते हैं।</string>
+    <string name="recon_match_most">लगभग पूरा मेल खाता है</string>
+    <string name="recon_match_part">कुछ हिस्सा मेल खाता है</string>
+    <string name="recon_no_lyrics">इसके बोल नहीं मिल सके</string>
+    <string name="recon_noisy_title">शोर है, मैं उसे हटा रहा हूँ</string>
+    <string name="recon_none_title">इस बार यह पहचान में नहीं आया</string>
+    <string name="recon_none_body">मैंने %1$d सेकंड सुना और %2$d बार कोशिश की। स्पीकर के पास जाएँ, आवाज़ बढ़ाएँ, और आवाज़ों और शोर से दूर रहें।</string>
+    <string name="recon_offline_body">कोई कनेक्शन नहीं है, और यह आपके डाउनलोड में भी नहीं है।</string>
+    <string name="recon_party_empty">अभी कुछ नहीं बजा। आप फ़ोन लॉक कर सकते हैं, मैं सुनता रहूँगा।</string>
+    <string name="recon_party_finish">खत्म करें और प्लेलिस्ट सेव करें</string>
+    <string name="recon_party_go_on">सुनना जारी रखें</string>
+    <string name="recon_party_intro">जो भी गाना बजता है, मैं उसे उसके समय के साथ लिख लेता हूँ, और अंत में आपको प्लेलिस्ट देता हूँ। सुनते समय आपको हमेशा एक सूचना दिखेगी। इसमें माइक्रोफ़ोन और कुछ बैटरी लगती है।</string>
+    <string name="recon_party_list">पार्टी %1$s</string>
+    <string name="recon_party_not_saved">प्लेलिस्ट सेव नहीं हो सकी। आपके गाने अब भी यहीं हैं, इंटरनेट के साथ फिर कोशिश करें।</string>
+    <string name="recon_party_notice">पार्टी मोड सुन रहा है</string>
+    <string name="recon_party_over">पार्टी खत्म हो गई</string>
+    <string name="recon_party_since">%1$s से सुन रहा है · %2$s पर बंद होगा</string>
+    <string name="recon_party_start">पार्टी शुरू करें</string>
+    <string name="recon_party_title">पार्टी मोड</string>
+    <string name="recon_party_turns_off">इतने में अपने-आप बंद हो जाएगा</string>
+    <string name="recon_party_until">%1$s पर बंद होगा</string>
+    <string name="recon_phone_body">मैं इसे बिना माइक्रोफ़ोन के पहचानता हूँ। कुछ ऐप इसकी अनुमति नहीं देते।</string>
+    <string name="recon_phone_title">यह किसी और ऐप में चल रहा है</string>
+    <string name="recon_source_around">लगभग</string>
+    <string name="recon_to_dj">DJ को</string>
+    <string name="recon_use_mic">माइक्रोफ़ोन इस्तेमाल करें</string>
+    <string name="recon_waiting_found">%1$s · यह आपकी इंतज़ार वाली आवाज़ों में से एक था</string>
+    <string name="recon_waiting_title">बाद के लिए रखा</string>
+    <string name="recon_words_again">फिर से बोलें</string>
+    <string name="recon_words_body">बोल के कुछ शब्द काफ़ी हैं, भले ही वे पूरी तरह सटीक न हों।</string>
+    <string name="recon_words_example">वे शब्द बताएँ जो आपको याद हों</string>
+    <string name="recon_words_failed">खोज नहीं हो सकी। इंटरनेट जाँचें और फिर कोशिश करें।</string>
+    <string name="recon_words_found">क्या यह इनमें से एक है?</string>
+    <string name="recon_words_none">उन शब्दों से कुछ नहीं मिला</string>
+    <string name="recon_words_say">बोलें</string>
+    <string name="recon_words_title">एक हिस्सा बताएँ</string>
+    <string name="recon_words_write">लिखें</string>
+    <plurals name="recon_found_in">
+        <item quantity="one">मुझे यह %d सेकंड में मिला</item>
+        <item quantity="other">मुझे यह %d सेकंड में मिला</item>
+    </plurals>
+    <plurals name="recon_party_more_hours">
+        <item quantity="one">%d घंटा और सुनें</item>
+        <item quantity="other">%d घंटे और सुनें</item>
+    </plurals>
+    <plurals name="recon_party_saved">
+        <item quantity="one">%2$s में %1$d गाना सेव हुआ</item>
+        <item quantity="other">%2$s में %1$d गाने सेव हुए</item>
+    </plurals>
+    <plurals name="recon_party_songs">
+        <item quantity="one">%d गाना</item>
+        <item quantity="other">%d गाने</item>
+    </plurals>
+    <plurals name="recon_waiting_count">
+        <item quantity="one">मेरे पास %d गाना इंतज़ार में है, कनेक्शन होने पर मैं इसे खुद खोजूँगा।</item>
+        <item quantity="other">मेरे पास %d गाने इंतज़ार में हैं, कनेक्शन होने पर मैं इन्हें खुद खोजूँगा।</item>
+    </plurals>
+</resources>

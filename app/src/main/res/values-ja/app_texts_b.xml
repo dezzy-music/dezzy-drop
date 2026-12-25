@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="txt_b_flac_lossless">FLAC · ロスレス</string>
+    <string name="txt_b_original_lossless">オリジナル · ロスレス</string>
+    <string name="txt_b_kbps">%1$d Kbps</string>
+    <string name="txt_b_not_available">N/A</string>
+    <string name="txt_b_starting">開始中…</string>
+    <string name="txt_b_resample_failed">オーディオのリサンプルに失敗しました: %1$s</string>
+    <string name="txt_b_fingerprint_failed">フィンガープリントの生成に失敗しました: %1$s</string>
+    <string name="txt_b_shader_missing">%1$s はモジュールに含まれていません</string>
+    <string name="txt_b_shader_too_big">%1$s は %2$d KB を超えています</string>
+    <string name="txt_b_shader_convert_failed">%1$s: このAndroidバージョン向けにシェーダーを変換できませんでした</string>
+    <string name="txt_b_shader_nested">%1$s: ネストされたシェーダー入力にはAndroid 13が必要です</string>
+    <string name="txt_b_engine_error">エンジンエラー</string>
+    <string name="txt_b_listenbrainz_answered">ListenBrainz が %1$d を返しました</string>
+    <string name="txt_b_navidrome_not_installed">Navidromeパックがインストールされていません。</string>
+    <string name="txt_b_navidrome_unreachable">Navidromeサーバーに接続できませんでした。</string>
+    <string name="txt_b_asking_license">この端末でライセンスを取得中…</string>
+    <string name="txt_b_decoding_start">曲の先頭をミュートでデコード中…</string>
+    <string name="txt_b_asking_lyrics">%1$s に歌詞を問い合わせ中…</string>
+    <string name="txt_b_no_lyrics_for">「%1$s」の歌詞はありません</string>
+    <string name="txt_b_asking_about_song">%1$s に曲の情報を問い合わせ中…</string>
+    <string name="txt_b_nothing_about">「%1$s」の情報はありません</string>
+    <string name="txt_b_written_by">執筆: %1$s</string>
+    <string name="txt_b_says_about">楽曲の解説</string>
+    <string name="txt_b_empty_answer">空の応答</string>
+    <plurals name="txt_b_timed_lines">
+        <item quantity="other">同期済み %1$d 行 · 「%2$s」</item>
+    </plurals>
+    <plurals name="txt_b_plain_lines">
+        <item quantity="other">プレーン %1$d 行 · 「%2$s」</item>
+    </plurals>
+    <plurals name="txt_b_licensed">
+        <item quantity="other">この端末でライセンス認証済み（Widevine %1$s、キー %2$d 個）</item>
+    </plurals>
+</resources>

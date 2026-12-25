@@ -20,6 +20,8 @@ import kotlinx.serialization.json.Json
 import timber.log.Timber
 import javax.inject.Inject
 import javax.inject.Singleton
+import com.mochyy.mochymusic.R
+import com.mochyy.mochymusic.i18n.appText
 
 /** the mixer as the pages set it: every change reaches the players right away and is saved a moment later, so faders drag freely (docs/notes/mixer.md) */
 @Singleton
@@ -210,7 +212,7 @@ class MixerStore @Inject constructor(
     }
 
     fun saveMix(name: String) {
-        val preset = MixPreset("mix_${System.currentTimeMillis()}", name.trim().ifBlank { "Mix" }, _state.value.copy(presetId = null))
+        val preset = MixPreset("mix_${System.currentTimeMillis()}", name.trim().ifBlank { appText(R.string.fx_mix) }, _state.value.copy(presetId = null))
         _presets.update { it + preset }
         _state.update { it.copy(presetId = preset.id) }
         scheduleSave()

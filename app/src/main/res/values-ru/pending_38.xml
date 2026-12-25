@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vault_password_button">Разблокировать паролем сейфа</string>
+    <string name="vault_password_locked">Сейф заблокирован. Используй пароль или биометрию, если она включена.</string>
+    <string name="vault_password_create">Создать пароль сейфа</string>
+    <string name="vault_password_change">Изменить пароль</string>
+    <string name="vault_password_help">Придумай ПИН или пароль только для сейфа. Минимум 4 символа.</string>
+    <string name="vault_password_current">Текущий пароль</string>
+    <string name="vault_password_label">ПИН или пароль сейфа</string>
+    <string name="vault_password_repeat">Повтори пароль</string>
+    <string name="vault_password_invalid">Введи минимум 4 символа и повтори одинаковый пароль дважды.</string>
+    <string name="vault_password_wrong">Неверный пароль сейфа.</string>
+    <string name="vault_password_save_error">Не удалось сохранить изменения сейфа. Попробуй снова.</string>
+    <string name="vault_password_forgot">Забыл пароль?</string>
+    <string name="vault_reset_title">Очистить сейф</string>
+    <string name="vault_reset_body">Пароль невозможно восстановить. Очистка сейфа навсегда удалит все видео внутри него. После этого можно задать новый пароль.</string>
+    <string name="vault_biometric">Разблокировать по биометрии</string>
+    <string name="vault_biometric_enable">Разрешить строгую биометрию</string>
+    <string name="open_map_unavailable">Карта недоступна</string>
+</resources>

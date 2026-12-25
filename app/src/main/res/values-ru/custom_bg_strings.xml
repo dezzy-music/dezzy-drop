@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cbg_source_gallery">Галерея</string>
+    <string name="cbg_source_pinterest">Pinterest</string>
+    <string name="cbg_pick_media">Выбрать фото или видео</string>
+    <string name="cbg_frame">Кадрирование</string>
+    <string name="cbg_vertical_only_hint">Только вертикальные (9:16). Видео: обрезка 3–8 с, без звука, 720p.</string>
+    <string name="cbg_horizontal_rejected">Принимаются только вертикальные фото и видео (9:16)</string>
+    <string name="cbg_pinterest_hint">Вставь ссылку на пин Pinterest (фото или вертикальное видео)</string>
+    <string name="cbg_pinterest_placeholder">https://pin.it/…</string>
+    <string name="cbg_pinterest_apply">Применить пин</string>
+    <string name="cbg_pinterest_error">Не удалось загрузить вертикальное фото или видео из этого пина</string>
+    <string name="cbg_clip_coming_soon">Скоро</string>
+    <string name="cbg_clip_coming_soon_desc">Скоро здесь можно будет использовать короткие вертикальные клипы или Canvas-петли.</string>
+    <string name="cbg_scrim_title">Затемнение за текстом</string>
+    <string name="cbg_glass_title">Стекло карточек</string>
+    <string name="cbg_colors_title">Цвета из фона</string>
+    <string name="cbg_colors_desc">Кнопки и панели подстраиваются под тон фото</string>
+    <string name="cbg_breathing_title">Дыхание музыки</string>
+    <string name="cbg_breathing_desc">Лёгкая пульсация света в такт (выключается при уменьшении анимации)</string>
+    <string name="cbg_frame_title">Вертикальный кадр и обрезка</string>
+    <string name="cbg_frame_tap_hint">Нажми на главную точку, чтобы её не перекрывало</string>
+    <string name="cbg_trim_label">Обрезка видео (3–8 с · без звука)</string>
+    <string name="cbg_apply">Применить фон</string>
+    <string name="cbg_vertical_badge">Только вертикально · 9:16</string>
+    <string name="cbg_mode_image">Моё фото</string>
+    <string name="cbg_from">Откуда взять фон?</string>
+    <string name="cbg_source_canvas">Canvas песни</string>
+    <string name="cbg_photo">Фото</string>
+    <string name="cbg_video">Видео</string>
+    <string name="cbg_mood">Настроение</string>
+    <string name="cbg_mood_crisp">Чёткий</string>
+    <string name="cbg_mood_balanced">Баланс</string>
+    <string name="cbg_mood_cinema">Кино</string>
+    <string name="cbg_mood_glass">Стекло</string>
+    <string name="cbg_mood_soft">Мягкий</string>
+    <string name="cbg_mood_vivid">Яркий</string>
+    <string name="cbg_mood_full">Полный</string>
+    <string name="cbg_fine_tune">Точная настройка</string>
+    <string name="cbg_fine_tune_summary">Затемнение текста %1$d%%, стекло %2$d%%</string>
+</resources>

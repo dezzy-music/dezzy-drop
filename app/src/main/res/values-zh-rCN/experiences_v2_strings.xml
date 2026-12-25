@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mapv2_today">今日全球</string>
+    <string name="mapv2_progress">共 %1$d 个国家/地区</string>
+    <string name="mapv2_number_ones">榜首金曲</string>
+    <string name="mapv2_your_music">你的音乐 · %1$d</string>
+    <string name="mapv2_checking_music">正在榜单中查找你的音乐…</string>
+    <string name="mapv2_no_matches">你的歌曲暂未进入这些榜单，去探索全球冠军曲吧。</string>
+    <string name="mapv2_unavailable">榜单暂不可用</string>
+    <string name="mapv2_try_later">恢复连接后将显示各国榜单。</string>
+    <string name="mapv2_saved">正在显示已保存的榜单，恢复后将自动更新。</string>
+    <string name="mapv2_country_rank">%1$s · 第 %2$d 名</string>
+    <string name="mapv2_country_empty">该国家/地区暂无可用榜单。</string>
+    <string name="mapv2_youtube_music">YouTube Music</string>
+    <string name="mapv2_country_top">TOP %1$d · 今日</string>
+    <string name="mapv2_preparing">正在获取歌曲…</string>
+    <string name="mapv2_unplayable">部分歌曲暂时无法播放。</string>
+    <string name="mapv2_artist_streams">%1$s · 最近一日播放 %2$s 次</string>
+    <string name="expv2_top_song">%1$s 冠军：%2$s</string>
+    <string name="expv2_one_year">1 年前</string>
+    <string name="expv2_no_past">你一年前听过的音乐会出现在这里。</string>
+    <string name="expv2_no_week">多听几首歌即可在这里看到你的本周记录。</string>
+    <string name="expv2_no_book">开始听一本书，回来这里继续收听。</string>
+    <string name="expv2_resume">继续收听</string>
+    <string name="expv2_today_experience">今日 · %1$s</string>
+    <string name="expv2_world_headline">正在 %1$d 个国家/地区\n热播的音乐</string>
+</resources>

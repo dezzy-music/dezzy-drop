@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="aq_nothing_on">Ничего не включено</string>
+    <string name="aq_turn_provider_on">Включи источник</string>
+    <string name="aq_youtube_tier">YouTube · %1$s</string>
+    <string name="aq_youtube_status_on">Играет то, чего нет у остальных</string>
+    <string name="aq_youtube_status_off_none">Выключено, а других источников нет — треки не будут играть</string>
+    <string name="aq_youtube_status_off">Выключено: треки, которых нет у остальных, пропускаются</string>
+    <string name="aq_quality_lossless">Без потерь</string>
+    <string name="aq_fmt_high">~160 кбит/с · Opus</string>
+    <string name="aq_fmt_medium">~128 кбит/с · AAC</string>
+    <string name="aq_fmt_low">~50–70 кбит/с · Opus</string>
+    <string name="aq_desc_monochrome_lossless">FLAC из Monochrome: качество CD или выше</string>
+</resources>

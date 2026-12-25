@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="playback_logs_clip_label">Wiedergabeprotokolle</string>
+    <string name="storage_manage_sort_by">Sortieren nach – </string>
+    <string name="storage_manage_sort_size">Größe</string>
+    <string name="storage_manage_sort_name">Name</string>
+    <string name="storage_manage_sort_recent">zuletzt heruntergeladen</string>
+    <string name="storage_manage_sort_most_played">am häufigsten gehört</string>
+    <string name="storage_manage_sort_least_played">am seltensten gehört</string>
+    <string name="storage_manage_remove_one">1 Song entfernen · %1$s</string>
+    <string name="storage_manage_remove_many">%1$d Songs entfernen · %2$s</string>
+    <string name="storage_manage_confirm_remove_one">Diesen Download entfernen?</string>
+    <string name="storage_manage_confirm_remove_many">%1$d Downloads entfernen?</string>
+    <string name="storage_manage_confirm_message">Sie werden von diesem Handy gelöscht, bleiben aber in deiner Mediathek und werden beim Abspielen wieder gestreamt.</string>
+    <string name="storage_manage_search_placeholder">Deine Downloads durchsuchen</string>
+    <string name="storage_manage_song_single">Song</string>
+    <string name="storage_manage_song_plural">Songs</string>
+    <string name="storage_manage_empty_note">Noch nichts heruntergeladen. Deine Downloads erscheinen hier.</string>
+    <string name="storage_manage_no_match">Keine Downloads passen zu „%1$s“.</string>
+    <string name="storage_manage_shelf_biggest">Größte</string>
+    <string name="storage_manage_shelf_less_listened">Seltener gehört</string>
+    <string name="storage_manage_shelf_less_listened_sub">Vor einer Weile geladen und kaum gespielt</string>
+    <string name="storage_manage_unpick">Abwählen</string>
+    <string name="storage_manage_pick_all">Alle wählen</string>
+    <string name="sheet_label_recents">zuletzt</string>
+    <string name="sheet_label_results">Ergebnisse</string>
+    <string name="sheet_label_all">alle</string>
+    <string name="ps_device_usb_audio">USB-Audio</string>
+    <string name="ps_device_usb_dac">USB-DAC</string>
+</resources>

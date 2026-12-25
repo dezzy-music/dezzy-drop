@@ -46,6 +46,8 @@ import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
 import javax.inject.Inject
 import kotlin.random.Random
+import com.mochyy.mochymusic.R
+import com.mochyy.mochymusic.i18n.appText
 
 /** the profile a restored backup brought, for the card at the end of setup */
 data class RestoredProfile(val username: String, val photo: String?, val cardNumber: String?, val joinedEpochDay: Long?)
@@ -120,10 +122,10 @@ class OnboardingViewModel @Inject constructor(
     suspend fun importBackup(uri: Uri): String? = withContext(Dispatchers.IO) {
         try {
             val text = context.contentResolver.openInputStream(uri)?.bufferedReader(Charsets.UTF_8)?.use { it.readText() }
-                ?: return@withContext "Couldn't open that file."
-            val parsed = parseImportCsv(text, fallbackPlaylistName = "Imported playlist")
-            if (parsed.totalSongs == 0 && parsed.totalPlaylists == 0) return@withContext "No songs in that file."
-            if (!importService.startImport(parsed)) return@withContext "Another import is still running."
+                ?: return@withContext appText(R.string.txt_couldn_t_open_that_file)
+            val parsed = parseImportCsv(text, fallbackPlaylistName = appText(R.string.imported_playlist))
+            if (parsed.totalSongs == 0 && parsed.totalPlaylists == 0) return@withContext appText(R.string.txt_no_songs_in_that_file)
+            if (!importService.startImport(parsed)) return@withContext appText(R.string.txt_another_import_is_still_running)
             null
         } catch (e: CancellationException) {
             throw e

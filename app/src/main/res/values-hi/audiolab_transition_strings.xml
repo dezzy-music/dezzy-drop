@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="xmix_back">ऑडियो लैब</string>
+    <string name="xmix_crossmix">क्रॉसमिक</string>
+    <string name="xmix_off_desc">बोरिंग, बोरिंग, बोरिंग</string>
+    <string name="xmix_auto">ऑटो क्रॉसफ़ेड</string>
+    <string name="xmix_auto_desc">हर गाने से अगले गाने तक %1$d सेकंड का चिकना ब्लेंड</string>
+    <string name="xmix_manual">मैनुअल क्रॉसफ़ेड</string>
+    <string name="xmix_manual_desc">अपना क्रॉसफ़ेड सेट करें</string>
+    <string name="xmix_crossmix_desc">DJ-शैली: हर गाने का टेम्पो, बीट, की, एनर्जी और उसकी आवाज़ कहाँ है, यह पढ़ता है, फिर 27 ट्रांज़िशन में से सही चुनता है, ताकि दो आवाज़ें कभी एक साथ न गाएँ</string>
+    <string name="xmix_crossmix_desc_unavailable">अभी ट्यून हो रहा है, इसलिए अभी चालू नहीं किया जा सकता। DJ-शैली के मिक्स जो हर गाने का टेम्पो, बीट, की और आवाज़ पढ़ते हैं</string>
+    <string name="xmix_gapless">बिना अंतराल वाले एल्बम जैसे हैं वैसे रखें</string>
+    <string name="xmix_gapless_desc">एल्बम के वे ट्रैक जो एक-दूसरे में सीधे जुड़ते हैं, बिना मिक्स किए चलते हैं</string>
+    <string name="xmix_art_transition">कवर ट्रांज़िशन</string>
+    <string name="xmix_art_transition_desc">गाने मिक्स होते समय कवर धीरे-धीरे फ़ेड होकर आता है</string>
+    <string name="xmix_mini_art_transition">मिनी प्लेयर में कवर ट्रांज़िशन</string>
+    <string name="xmix_mini_art_transition_desc">मिनी प्लेयर में भी यही</string>
+    <string name="xmix_transport_title">रोकने, चलाने, आगे और पीछे जाने पर ट्रांज़िशन</string>
+    <string name="xmix_fade_enable">फ़ेड चालू करें</string>
+    <string name="xmix_fade_enable_desc">रोकने या छोड़ने पर संगीत धीरे से कम होता है, और चलाने पर धीरे से वापस आता है</string>
+    <string name="xmix_layered_effect">परत वाला इफ़ेक्ट</string>
+    <string name="xmix_layered_effect_desc">फ़ेड पर एक CrossMix इफ़ेक्ट, जैसे एको की पूँछ या रिकॉर्ड का उल्टा घूमना</string>
+    <string name="xmix_choose_effect">इफ़ेक्ट चुनें</string>
+    <string name="xmix_effect_echo">एको</string>
+    <string name="xmix_effect_rewind">रीवाइंड</string>
+    <string name="xmix_effect_tape_stop">टेप स्टॉप</string>
+    <string name="xmix_effect_far_away">फ़ेड टू फ़ार</string>
+    <string name="xmix_effect_reverb">रिवर्ब वॉश</string>
+    <string name="xmix_effect_filter">फ़िल्टर स्वीप</string>
+    <string name="xmix_test_title">इस गाने पर परखें</string>
+</resources>

@@ -9,6 +9,7 @@ import androidx.lifecycle.repeatOnLifecycle
 import androidx.media3.common.C
 import androidx.media3.common.Player
 import androidx.media3.common.Timeline
+import com.mochyy.mochymusic.cast.VideoOnTv
 import com.mochyy.mochymusic.video.player.EnhancedPlayerManager
 import com.mochyy.mochymusic.video.ui.screens.player.state.PlayerScreenState
 import kotlinx.coroutines.delay
@@ -31,6 +32,13 @@ private fun updateScreenPositionFromPlayer(
     screenState: PlayerScreenState,
 ) {
     val managerState = EnhancedPlayerManager.getInstance().playerState.value
+    // on the tv: the bar follows the tv, the phone's own copy stands still
+    VideoOnTv.of(managerState.currentVideoId)?.let { tv ->
+        screenState.currentPosition = tv.positionMs
+        screenState.bufferedPosition = tv.positionMs
+        if (tv.durationMs > 0L) screenState.duration = tv.durationMs
+        return
+    }
     if (managerState.isLive || player.isCurrentMediaItemLive) {
         updateLiveScreenPosition(player, screenState)
         return

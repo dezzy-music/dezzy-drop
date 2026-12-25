@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ab_tab_audiobooks">Аудиокниги</string>
+    <string name="ab_search_podcasts">Поиск подкастов</string>
+    <string name="ab_search_audiobooks">Поиск аудиокниг</string>
+    <string name="ab_podcasts_coming_soon">Скоро</string>
+    <string name="ab_continue_reading">Продолжить чтение</string>
+    <string name="ab_chapter_of">Глава %1$d из %2$d · осталось %3$s</string>
+    <string name="ab_your_shelf">Твоя полка</string>
+    <string name="ab_free_librivox">Бесплатно на LibriVox</string>
+    <string name="ab_in_english">На английском</string>
+    <string name="ab_add_from_files">Добавить из файлов</string>
+    <string name="ab_import_file">Импорт EPUB / аудио</string>
+    <string name="ab_shelf_empty">Импортируй EPUB 3 со звуком или файл .m4b/.mp3</string>
+    <string name="ab_offline_empty">Не удалось загрузить LibriVox. Проверь подключение.</string>
+    <string name="ab_narrated_by">%1$s · читает %2$s</string>
+    <string name="ab_stat_chapters">глав</string>
+    <string name="ab_stat_hours">всего</string>
+    <string name="ab_stat_pages">страниц</string>
+    <string name="ab_listen_and_read">Слушать и читать</string>
+    <string name="ab_downloaded">Скачано</string>
+    <string name="ab_chapter_short">Гл. %1$d</string>
+    <string name="ab_footer_page_cap_speed">с. %1$d · гл. %2$d · %3$s</string>
+    <string name="ab_footer_sleep_in">Сон через %1$d мин</string>
+    <string name="ab_footer_sleep_chapter">Сон в конце главы</string>
+    <string name="ab_index">Содержание</string>
+    <string name="ab_sleep_end_chapter">В конце главы</string>
+    <string name="ab_approx_sync_notice">Примерная синхронизация</string>
+    <string name="ab_voice_is_here">Голос здесь</string>
+    <string name="ab_voice_is_here_hint">Нажми на фразу, которую слышишь сейчас</string>
+    <string name="ab_reading_light">Свет для чтения</string>
+    <string name="ab_hours_fmt">%1$d ч</string>
+    <string name="ab_mini_remaining">Гл. %1$d · осталось %2$s</string>
+    <string name="ab_import_success">Добавлено на полку</string>
+    <string name="ab_import_error">Не удалось открыть файл</string>
+</resources>

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="modules_link_json_no_purpose">そのリンクはJSONファイルですが、用途が指定されていません。モジュールにはリソース（歌詞・検索・ストリーム）、見た目、または音声エフェクトが必要です。</string>
+    <string name="modules_link_json_list">そのリンクはリンク一覧です。まとめて追加するには直接開いてください。</string>
+</resources>

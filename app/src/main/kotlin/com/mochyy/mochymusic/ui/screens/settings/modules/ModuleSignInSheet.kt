@@ -19,6 +19,7 @@ import com.mochyy.mochymusic.ui.screens.settings.importsync.showBrowserSignInShe
 import com.mochyy.mochymusic.ui.screens.settings.importsync.spotifySignedInCookie
 import com.mochyy.mochymusic.ui.screens.setup.onboarding.ProviderSquircle
 import com.mochyy.mochymusic.viewmodels.ModulesViewModel
+import com.mochyy.mochymusic.i18n.appText
 
 // domains belonging to mochy's own logins that an untrusted third-party module can't hijack via shared webview cookies
 private val ProtectedSignInHosts = setOf(
@@ -41,7 +42,7 @@ fun PopupSheetState.showModuleSignInSheet(module: MochyModule, viewModel: Module
     val id = module.info.id
     val trusted = (id == ServiceIds.APPLE_MUSIC || id == ServiceIds.SPOTIFY) && viewModel.isOfficialOrBuiltIn(id)
     if (!isAllowedSignInUrl(spec.startUrl, trusted) || spec.sessionOrigins.any { !isAllowedSignInUrl(it, trusted) }) {
-        onDone(AccountState.Expired("lol nice try"))
+        onDone(AccountState.Expired(appText(R.string.txt_c_lol_nice_try)))
         return
     }
     val importService = when (id) {

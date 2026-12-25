@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="storage_manage_done">تم</string>
+    <string name="ps_device_usb_audio">صوت USB</string>
+    <string name="ps_device_usb_dac">USB DAC</string>
+    <string name="playback_logs_clip_label">سجلات التشغيل</string>
+    <string name="storage_manage_song_single">أغنية</string>
+    <string name="storage_manage_sort_by">ترتيب حسب -</string>
+    <string name="storage_manage_sort_size">الحجم</string>
+    <string name="storage_manage_sort_name">الاسم</string>
+    <string name="storage_manage_sort_recent">آخر ما نُزّل</string>
+    <string name="storage_manage_sort_most_played">الأكثر تشغيلًا</string>
+    <string name="storage_manage_sort_least_played">الأقل تشغيلًا</string>
+    <string name="storage_manage_remove_one">إزالة أغنية واحدة · %1$s</string>
+    <string name="storage_manage_remove_many">إزالة %1$d أغنية · %2$s</string>
+    <string name="storage_manage_confirm_remove_one">إزالة هذا التنزيل؟</string>
+    <string name="storage_manage_confirm_remove_many">إزالة %1$d تنزيلات؟</string>
+    <string name="storage_manage_confirm_message">تُحذف من هذا الهاتف لكنها تبقى في مكتبتك، وتُبَث مجددًا عند تشغيلها.</string>
+    <string name="storage_manage_search_placeholder">ابحث في تنزيلاتك</string>
+    <string name="storage_manage_song_plural">أغانٍ</string>
+    <string name="storage_manage_empty_note">لم تُنزَّل أي أغنية بعد. تظهر هنا الأغاني التي تنزّلها.</string>
+    <string name="storage_manage_no_match">لا توجد تنزيلات تطابق \"%1$s\".</string>
+    <string name="storage_manage_shelf_biggest">الأكبر</string>
+    <string name="storage_manage_shelf_less_listened">الأقل استماعًا</string>
+    <string name="storage_manage_shelf_less_listened_sub">نُزّلت منذ فترة ولم تُشغَّل تقريبًا</string>
+    <string name="storage_manage_unpick">إلغاء الاختيار</string>
+    <string name="storage_manage_pick_all">اختيار الكل</string>
+    <string name="sheet_label_recents">الأحدث</string>
+    <string name="sheet_label_results">النتائج</string>
+    <string name="sheet_label_all">الكل</string>
+</resources>

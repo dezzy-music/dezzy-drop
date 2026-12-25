@@ -102,6 +102,8 @@ import com.mochyy.mochymusic.ui.component.RemoteFocus
 import com.mochyy.mochymusic.ui.component.sheetHandleRoom
 import com.mochyy.mochymusic.ui.theme.CircleShape
 import com.mochyy.mochymusic.ui.theme.RoundedCornerShape
+import com.mochyy.mochymusic.i18n.appText
+import com.mochyy.mochymusic.link.isTelevision
 
 @Composable
 fun rememberUpdateState(): androidx.compose.runtime.State<UpdateState> {
@@ -121,7 +123,7 @@ private suspend fun checkUpdate(channel: UpdateChannel, force: Boolean): UpdateS
                 else -> UpdateState.UpToDate
             }
         },
-        onFailure = { UpdateState.Failed(it.message ?: "Couldn't reach GitHub") },
+        onFailure = { UpdateState.Failed(it.message ?: appText(R.string.dev_couldnt_reach_github)) },
     )
 
 /** shows the app version sheet as a PopupSheet, see docs/popup-sheet.skill.md */
@@ -208,8 +210,9 @@ private fun ColumnScope.UpdateSheetContent(
     val room = sheetHandleRoom()
     Box(Modifier.fillMaxWidth()) {
         // centred just inside the sheet's top-right corner so its edge cuts the ring off, no size of its own so it never pushes content around
+        val appName = stringResource(R.string.dezzy_app_label)
         VersionRing(
-            text = "DEZZY $installed",
+            text = "${appName.uppercase(java.util.Locale.getDefault())} $installed",
             modifier = Modifier
                 .align(Alignment.TopEnd)
                 .layout { measurable, constraints ->
@@ -238,7 +241,7 @@ private fun ColumnScope.UpdateSheetContent(
             }
 
             Spacer(Modifier.height(14.dp))
-            Text("Dezzy", fontSize = 17.sp, fontWeight = FontWeight.Bold, letterSpacing = (-0.5).sp)
+            Text(appName, fontSize = 17.sp, fontWeight = FontWeight.Bold, letterSpacing = (-0.5).sp)
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
                     installed,
@@ -508,7 +511,7 @@ private fun ActionRow(
     }
 }
 
-const val UpdateHeadline = "Theres an update~!"
+val UpdateHeadline: String get() = appText(R.string.txt_theres_an_update)
 
 @Composable
 private fun ColumnScope.UpdateDetailContent(
@@ -518,6 +521,7 @@ private fun ColumnScope.UpdateDetailContent(
 ) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
+    val popup = com.mochyy.mochymusic.ui.component.LocalZoomOutOverlayState.current
 
     var downloading by remember { mutableStateOf(false) }
     var error by remember { mutableStateOf<String?>(null) }
@@ -656,13 +660,21 @@ private fun ColumnScope.UpdateDetailContent(
                 onClick = {
                     if (downloading) return@clickable
                     error = null
-                    if (isDownloaded(context, release)) {
-                        startInstall(apkFileFor(context, release))
-                    } else {
-                        downloading = true
-                        onLocked(true)
-                        progress.floatValue = 0f
-                        scope.launch {
+                    if (!context.isTelevision()) {
+                        // the update card does the downloading, and keeps going on every screen
+                        com.mochyy.mochymusic.ui.screens.update.UpdateCardController.open(UpdateCardRequest.Offer(release))
+                        popup.dismissAll()
+                        return@clickable
+                    }
+                    // on a television the card can't be reached with a remote, so this keeps its own download
+                    scope.launch {
+                        val have = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { isDownloaded(context, release) }
+                        if (have) {
+                            startInstall(apkFileFor(context, release))
+                        } else {
+                            downloading = true
+                            onLocked(true)
+                            progress.floatValue = 0f
                             val result = downloadApk(context, release) { progress.floatValue = it }
                             downloading = false
                             onLocked(false)

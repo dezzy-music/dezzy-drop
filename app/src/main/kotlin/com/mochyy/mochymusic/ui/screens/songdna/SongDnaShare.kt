@@ -48,6 +48,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asAndroidBitmap
+import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.layer.drawLayer
 import androidx.compose.ui.graphics.rememberGraphicsLayer
@@ -92,7 +93,33 @@ internal data class DnaShareData(
     val partnerName: String?,
     val colorA: Color,
     val colorB: Color,
+    val flask: Bitmap? = null,
 )
+
+/** The picture that "save photo" keeps: the flask over the two colours of the cover, with [line] under it. */
+internal fun flaskPoster(flask: Bitmap, a: Color, b: Color, line: String): Bitmap {
+    val w = 1080
+    val h = 1350
+    val out = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
+    val canvas = android.graphics.Canvas(out)
+    canvas.drawColor(0xFF08070A.toInt())
+    val paint = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG or android.graphics.Paint.FILTER_BITMAP_FLAG)
+    listOf(Triple(0f, 0f, a), Triple(w.toFloat(), h.toFloat(), b)).forEach { (x, y, tone) ->
+        paint.shader = android.graphics.RadialGradient(x, y, w * 1.15f, tone.copy(alpha = 0.7f).toArgb(), tone.copy(alpha = 0f).toArgb(), android.graphics.Shader.TileMode.CLAMP)
+        canvas.drawRect(0f, 0f, w.toFloat(), h.toFloat(), paint)
+    }
+    paint.shader = null
+    val tall = 1130f
+    val wide = tall * flask.width / flask.height
+    canvas.drawBitmap(flask, null, android.graphics.RectF((w - wide) / 2, 40f, (w + wide) / 2, 40f + tall), paint)
+    paint.color = android.graphics.Color.WHITE
+    paint.textAlign = android.graphics.Paint.Align.CENTER
+    paint.typeface = android.graphics.Typeface.create("sans-serif", android.graphics.Typeface.BOLD)
+    paint.textSize = 68f
+    while (paint.measureText(line) > w - 120f && paint.textSize > 24f) paint.textSize -= 2f
+    canvas.drawText(line, w / 2f, h - 90f, paint)
+    return out
+}
 
 /** The data of the card; with no mix there is no second artist, so both colours are the cover's own. */
 internal fun dnaShareData(info: DnaSongInfo, history: SongHistory, partner: String?, a: Color, b: Color, cover: Color): DnaShareData =
@@ -314,7 +341,13 @@ internal fun DnaShareCard(data: DnaShareData, name: String?, modifier: Modifier 
             }
             .semantics { contentDescription = cardDescription },
     ) {
-        if (data.partnerName != null) {
+        if (data.flask != null) {
+            androidx.compose.foundation.Image(
+                data.flask.asImageBitmap(),
+                contentDescription = null,
+                modifier = Modifier.align(Alignment.CenterEnd).fillMaxHeight(0.94f).aspectRatio(data.flask.width / data.flask.height.toFloat(), matchHeightConstraintsFirst = true),
+            )
+        } else if (data.partnerName != null) {
             DnaHelix(
                 data.colorA,
                 data.colorB,
@@ -365,7 +398,7 @@ internal fun DnaShareCard(data: DnaShareData, name: String?, modifier: Modifier 
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.weight(1f),
                 )
-                Icon(painterResource(R.drawable.nav_d_filled), contentDescription = null, tint = Color.White, modifier = Modifier.size(26.dp))
+                Icon(com.mochyy.mochymusic.ui.component.rememberAppMarkPainter(), contentDescription = null, tint = Color.White, modifier = Modifier.size(26.dp))
             }
         }
     }

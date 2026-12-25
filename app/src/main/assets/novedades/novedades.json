@@ -1,0 +1,187 @@
+{
+ "format": 1,
+ "version": "9.0.0",
+ "cards": [
+  {
+   "image": {
+    "dark": "widgets-oscuro.webp",
+    "light": "widgets-claro.webp"
+   },
+   "icon": "grid_view",
+   "open": "customisation_settings",
+   "title": {
+    "en": "Widgets with style",
+    "es": "Widgets con estilo",
+    "ru": "Стильные виджеты",
+    "de": "Widgets mit Stil",
+    "az": "Üslublu vidcetlər"
+   },
+   "text": {
+    "en": "Your music on the home screen, with a record, lyrics or a polaroid.",
+    "es": "Tu música en la pantalla de inicio, con disco, letra o polaroid.",
+    "ru": "Ваша музыка на главном экране: с пластинкой, текстом или полароидом.",
+    "de": "Deine Musik auf dem Startbildschirm: als Platte, Songtext oder Polaroid.",
+    "az": "Musiqiniz ana ekranda: val, mahnı sözləri və ya polaroid ilə."
+   },
+   "action": {
+    "title": {
+     "en": "Add a widget",
+     "es": "Poner un widget",
+     "ru": "Добавить виджет",
+     "de": "Widget hinzufügen",
+     "az": "Vidcet əlavə et"
+    },
+    "text": {
+     "en": "Pick your style",
+     "es": "Elige tu estilo",
+     "ru": "Выберите свой стиль",
+     "de": "Wähle deinen Stil",
+     "az": "Üslubunuzu seçin"
+    }
+   }
+  },
+  {
+   "image": {
+    "dark": "arrastrar-oscuro.webp",
+    "light": "arrastrar-claro.webp"
+   },
+   "icon": "playlist_add",
+   "open": "library",
+   "title": {
+    "en": "Drag songs",
+    "es": "Arrastra canciones",
+    "ru": "Перетаскивайте песни",
+    "de": "Songs verschieben",
+    "az": "Mahnıları sürükləyin"
+   },
+   "text": {
+    "en": "Pick up several covers and drop them in a playlist.",
+    "es": "Levanta varias portadas y suéltalas en una lista.",
+    "ru": "Возьмите несколько обложек и отпустите их в плейлист.",
+    "de": "Nimm mehrere Cover auf und lege sie in einer Playlist ab.",
+    "az": "Bir neçə üz qabığını götürüb pleylistə buraxın."
+   },
+   "action": {
+    "title": {
+     "en": "Drag songs",
+     "es": "Arrastrar canciones",
+     "ru": "Перетащить песни",
+     "de": "Songs verschieben",
+     "az": "Mahnıları sürüklə"
+    },
+    "text": {
+     "en": "Open your library",
+     "es": "Abre tu biblioteca",
+     "ru": "Откройте медиатеку",
+     "de": "Öffne deine Bibliothek",
+     "az": "Kitabxananızı açın"
+    }
+   }
+  },
+  {
+   "image": {
+    "dark": "idiomas-oscuro.webp",
+    "light": "idiomas-claro.webp"
+   },
+   "icon": "language",
+   "open": "general_settings",
+   "title": {
+    "en": "Dezzy in your language",
+    "es": "Dezzy en tu idioma",
+    "ru": "Dezzy на вашем языке",
+    "de": "Dezzy in deiner Sprache",
+    "az": "Dezzy sizin dilinizdə"
+   },
+   "text": {
+    "en": "Pick yours in Settings. Every version translates more.",
+    "es": "Elige el tuyo en Ajustes. Cada versión traduce más.",
+    "ru": "Выберите свой в настройках. С каждой версией перевод полнее.",
+    "de": "Wähle deine in den Einstellungen. Jede Version übersetzt mehr.",
+    "az": "Öz dilinizi Ayarlarda seçin. Hər versiyada tərcümə artır."
+   },
+   "action": {
+    "title": {
+     "en": "Change the language",
+     "es": "Cambiar el idioma",
+     "ru": "Сменить язык",
+     "de": "Sprache ändern",
+     "az": "Dili dəyiş"
+    },
+    "text": {
+     "en": "Open Settings",
+     "es": "Abre Ajustes",
+     "ru": "Откройте настройки",
+     "de": "Öffne die Einstellungen",
+     "az": "Ayarları açın"
+    }
+   }
+  }
+ ],
+ "sections": [
+  {
+   "kind": "new",
+   "items": [
+    {
+     "icon": "grid_view",
+     "text": {
+      "en": "Styled widgets for your home screen",
+      "es": "Widgets con estilo para tu pantalla de inicio",
+      "ru": "Стильные виджеты для главного экрана",
+      "de": "Widgets mit Stil für deinen Startbildschirm",
+      "az": "Ana ekran üçün üslublu vidcetlər"
+     }
+    },
+    {
+     "icon": "playlist_add",
+     "text": {
+      "en": "Drag several songs into a playlist",
+      "es": "Arrastra varias canciones a una lista",
+      "ru": "Перетаскивайте несколько песен в плейлист",
+      "de": "Ziehe mehrere Songs in eine Playlist",
+      "az": "Bir neçə mahnını pleylistə sürükləyin"
+     }
+    },
+    {
+     "icon": "language",
+     "text": {
+      "en": "More languages",
+      "es": "Más idiomas",
+      "ru": "Больше языков",
+      "de": "Mehr Sprachen",
+      "az": "Daha çox dil"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "improved",
+   "items": [
+    {
+     "icon": "graphic_eq",
+     "text": {
+      "en": "Cleaner DJ transitions",
+      "es": "Transiciones del DJ más limpias",
+      "ru": "Более чистые переходы диджея",
+      "de": "Sauberere DJ-Übergänge",
+      "az": "Daha təmiz DJ keçidləri"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "fixed",
+   "items": [
+    {
+     "icon": "check",
+     "text": {
+      "en": "The bottom bar no longer overlaps",
+      "es": "La barra de abajo ya no se encima",
+      "ru": "Нижняя панель больше не накладывается",
+      "de": "Die untere Leiste überlappt nicht mehr",
+      "az": "Alt panel artıq üst-üstə düşmür"
+     }
+    }
+   ]
+  }
+ ]
+}

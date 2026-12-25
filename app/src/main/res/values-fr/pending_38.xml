@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vault_password_button">Déverrouiller avec le mot de passe du coffre</string>
+    <string name="vault_password_locked">Le coffre est verrouillé. Utilisez son mot de passe ou la biométrie si activée.</string>
+    <string name="vault_password_create">Créer un mot de passe pour le coffre</string>
+    <string name="vault_password_change">Changer le mot de passe</string>
+    <string name="vault_password_help">Choisissez un code PIN ou mot de passe dédié au coffre (au moins 4 caractères).</string>
+    <string name="vault_password_current">Mot de passe actuel</string>
+    <string name="vault_password_label">PIN ou mot de passe du coffre</string>
+    <string name="vault_password_repeat">Répéter le mot de passe</string>
+    <string name="vault_password_invalid">Utilisez au moins 4 caractères et saisissez deux fois le même mot de passe.</string>
+    <string name="vault_password_wrong">Mot de passe du coffre incorrect.</string>
+    <string name="vault_password_save_error">Impossible d\'enregistrer la modification du coffre. Réessayez.</string>
+    <string name="vault_password_forgot">Mot de passe oublié ?</string>
+    <string name="vault_reset_title">Effacer le coffre</string>
+    <string name="vault_reset_body">Impossible de récupérer votre mot de passe. Effacer le coffre supprime définitivement toutes ses vidéos. Vous pourrez ensuite définir un nouveau mot de passe.</string>
+    <string name="vault_biometric">Déverrouiller par biométrie</string>
+    <string name="vault_biometric_enable">Autoriser la biométrie forte</string>
+    <string name="open_map_unavailable">Carte indisponible</string>
+</resources>

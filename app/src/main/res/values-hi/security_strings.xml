@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="security_settings">सुरक्षा &amp; गोपनीयता</string>
+    <string name="security_section_lock">लॉक</string>
+    <string name="security_passcode_lock">पासकोड लॉक</string>
+    <string name="security_passcode_lock_desc">हर बार Dezzy शुरू होने पर आपकी प्रोफ़ाइल का पासकोड माँगता है। संगीत सूचना से चलता रहता है।</string>
+    <string name="security_block_audio">ऑडियो रिकॉर्डिंग रोकें</string>
+    <string name="security_block_audio_desc">स्क्रीन रिकॉर्डर और दूसरे ऐप्स को आपके संगीत की जगह खामोशी मिलती है। लाइव कैप्शन फिर भी काम करते हैं।</string>
+    <string name="security_allow_http">HTTP की अनुमति दें</string>
+    <string name="security_allow_http_desc">मॉड्यूल को इस फ़ोन के सर्वर से, जैसे Termux वाला, या आपके घरेलू नेटवर्क और Tailscale पर सर्वर से सादे http के ज़रिए बात करने देता है। इंटरनेट हमेशा https ही रहता है, और इस फ़ोन पर मॉड्यूल केवल उसी एक पोर्ट तक पहुँचता है जिसके साथ वह जोड़ा गया था।</string>
+</resources>

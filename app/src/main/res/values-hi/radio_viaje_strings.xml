@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="radio_viaje_enter">%1$s दर्ज करें</string>
+    <string name="radio_viaje_tap_country">दुनिया घुमाएँ और किसी देश पर टैप करें</string>
+    <string name="radio_viaje_spin_hint">ग्रह घुमाने के लिए खींचें। छोड़ने पर बीच वाला देश चिह्नित होता है।</string>
+    <string name="radio_viaje_antenna_hint">एंटीना के बीच जाने के लिए स्वाइप करें, सुनने के लिए किसी एक पर टैप करें</string>
+    <string name="radio_viaje_all">पूरी सूची</string>
+    <string name="radio_viaje_player">प्लेयर खोलें</string>
+    <plurals name="radio_viaje_stations">
+        <item quantity="one">%1$s स्टेशन</item>
+        <item quantity="other">%1$s स्टेशन</item>
+    </plurals>
+</resources>

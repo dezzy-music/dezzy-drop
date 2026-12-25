@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="import_sync_tunemymusic_title">TuneMyMusic CSV</string>
+    <string name="import_sync_export_csv_title">Экспорт в Dezzy CSV</string>
+    <string name="import_sync_export_csv_desc">Понравившиеся треки и плейлисты</string>
+    <string name="import_sync_export_csv_detail">Понравившиеся треки и плейлисты; восстановить можно через Импорт → Резервная копия Dezzy</string>
+    <string name="yt_sync_pull_history_desc">Прослушивания с других устройств добавляются в историю Dezzy при каждой синхронизации</string>
+    <string name="yt_sync_pull_history_now_desc">Добавляет только те прослушивания, которых ещё нет в Dezzy</string>
+    <string name="yt_sync_dialog_upload_body">Для каждого плейлиста, который есть только в Dezzy, создаётся приватная копия в аккаунте YouTube. После этого изменения синхронизируются в обе стороны.</string>
+    <string name="import_mochy_backup_desc">Файл CSV из «Экспорт в Dezzy CSV». Восстанавливает точные треки</string>
+    <string name="import_tunemymusic_csv_desc">Приватные плейлисты, понравившиеся треки и любые другие сервисы</string>
+    <string name="import_other_services_title">Amazon Music, SoundCloud, Pandora…</string>
+    <string name="account_import_resync_subtitle">На странице самого %1$s. Dezzy читает только синхронизируемый плейлист</string>
+    <string name="account_import_signin_subtitle">На странице самого %1$s. Dezzy читает только твои плейлисты</string>
+</resources>

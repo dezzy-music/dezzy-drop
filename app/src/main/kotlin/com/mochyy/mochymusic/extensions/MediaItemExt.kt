@@ -97,3 +97,15 @@ fun MediaItem.withManualQueued(manual: Boolean): MediaItem {
         .setMediaMetadata(mediaMetadata.buildUpon().setExtras(extras).build())
         .build()
 }
+
+private const val SmartExtra = "mochy.smart"
+
+/** a song smart shuffle put between yours */
+val MediaItem.isSmart: Boolean
+    get() = mediaMetadata.extras?.getBoolean(SmartExtra, false) == true
+
+fun MediaItem.withSmart(smart: Boolean): MediaItem {
+    if (isSmart == smart) return this
+    val extras = Bundle(mediaMetadata.extras ?: Bundle()).apply { putBoolean(SmartExtra, smart) }
+    return buildUpon().setMediaMetadata(mediaMetadata.buildUpon().setExtras(extras).build()).build()
+}

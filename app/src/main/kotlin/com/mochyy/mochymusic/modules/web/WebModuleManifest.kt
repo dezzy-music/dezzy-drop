@@ -65,6 +65,8 @@ internal data class WebModuleManifest(
     val category: JsonElement? = null,
     val subcategory: JsonElement? = null,
     val flairs: JsonElement? = null,
+    val allowDownloads: JsonElement? = null,
+    val checkValidLossless: JsonElement? = null,
 ) {
     /** the category as written, checked against mochy's own list later */
     val categoryName: String? get() = (category as? JsonPrimitive)?.contentOrNull?.trim()?.takeIf { it.isNotEmpty() }

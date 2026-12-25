@@ -35,6 +35,8 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import timber.log.Timber
 import javax.inject.Inject
+import com.mochyy.mochymusic.R
+import com.mochyy.mochymusic.i18n.appText
 
 sealed interface PendingImport {
     data object Idle : PendingImport
@@ -66,17 +68,17 @@ class ImportSyncViewModel @Inject constructor(
     fun loadLink(link: String) {
         val source = LinkImporter.detect(link)?.label ?: "link"
         loadJob?.cancel()
-        _pending.value = PendingImport.Loading("Reading the $source playlist…")
+        _pending.value = PendingImport.Loading(appText(R.string.txt_reading_the_playlist, source))
         loadJob = viewModelScope.launch(Dispatchers.IO) {
             _pending.value = try {
                 PendingImport.Ready(LinkImporter.fetch(link), source)
             } catch (e: CancellationException) {
                 throw e
             } catch (e: LinkImportException) {
-                PendingImport.Failed(e.message ?: "Couldn't read that link.")
+                PendingImport.Failed(e.message ?: appText(R.string.txt_couldn_t_read_that_link))
             } catch (e: Exception) {
                 Timber.e(e, "Link import failed")
-                PendingImport.Failed("Couldn't read that link.")
+                PendingImport.Failed(appText(R.string.txt_couldn_t_read_that_link))
             }
         }
     }
@@ -84,12 +86,12 @@ class ImportSyncViewModel @Inject constructor(
     /** [sourceLabel] is only for the review dialog ("Mochy backup", "TuneMyMusic"). */
     fun loadFile(uri: Uri, sourceLabel: String) {
         loadJob?.cancel()
-        _pending.value = PendingImport.Loading("Reading the file…")
+        _pending.value = PendingImport.Loading(appText(R.string.txt_reading_the_file))
         loadJob = viewModelScope.launch(Dispatchers.IO) {
             _pending.value = try {
                 val size = queryColumn(uri, OpenableColumns.SIZE)?.toLongOrNull()
                 if (size != null && size > MAX_CSV_BYTES) {
-                    PendingImport.Failed("That file is too big to be a playlist export.")
+                    PendingImport.Failed(appText(R.string.txt_that_file_is_too_big))
                 } else {
                     val text = context.contentResolver.openInputStream(uri)?.bufferedReader(Charsets.UTF_8)?.use { it.readText() }
                         ?: throw IllegalStateException("Couldn't open that file")
@@ -106,7 +108,7 @@ class ImportSyncViewModel @Inject constructor(
                 throw e
             } catch (e: Exception) {
                 Timber.e(e, "File import failed")
-                PendingImport.Failed("Couldn't read that file. Make sure it's a .csv export.")
+                PendingImport.Failed(appText(R.string.txt_couldn_t_read_that_file))
             }
         }
     }
@@ -134,7 +136,7 @@ class ImportSyncViewModel @Inject constructor(
     fun clearFinishedImport() = importService.clearFinished()
 
     fun export(uri: Uri) {
-        _exportMessage.value = "Exporting…"
+        _exportMessage.value = appText(R.string.import_sync_exporting)
         viewModelScope.launch(Dispatchers.IO) {
             _exportMessage.value = try {
                 val (csv, summary) = MochyCsvExporter.build(database)

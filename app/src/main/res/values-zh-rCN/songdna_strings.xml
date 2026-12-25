@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="songdna_title">歌曲 DNA</string>
+    <string name="songdna_menu_subtitle">你与它的故事及相似歌曲</string>
+    <string name="songdna_unavailable">此歌曲不可用</string>
+    <string name="songdna_local_note">这首歌来自你的手机，因此仅展示已知信息。</string>
+    <string name="songdna_story_title">你与它的故事</string>
+    <string name="songdna_stat_times">次</string>
+    <string name="songdna_stat_listened">已收听</string>
+    <string name="songdna_stat_month">最爱它的月份</string>
+    <string name="songdna_see_story">查看你与它的故事</string>
+    <string name="songdna_never_title">你还没听过这首歌</string>
+    <string name="songdna_never_body">多听几次后，这里会显示你听了多少次以及时间。</string>
+    <string name="songdna_similar">听起来像</string>
+    <string name="songdna_mix_title">听起来像</string>
+    <string name="songdna_your_artist">你的艺人</string>
+    <string name="songdna_related_artist">相似艺人</string>
+    <string name="songdna_change_cd">更换相似艺人</string>
+    <string name="songdna_change_title">更换相似艺人</string>
+    <string name="songdna_change_note">仅限 YouTube Music 为 %1$s 返回的艺人。</string>
+    <string name="songdna_affinity_1">YouTube Music 最相似</string>
+    <string name="songdna_affinity_2">第二相似</string>
+    <string name="songdna_affinity_3">第三相似</string>
+    <string name="songdna_affinity_n">YouTube Music 相似艺人</string>
+    <string name="songdna_mix_numbers">%1$d 位相似艺人 · 合辑含 %2$d 首歌</string>
+    <string name="songdna_saved">已保存为“%1$s”</string>
+    <string name="songdna_reason_artist">同一艺人</string>
+    <string name="songdna_reason_related">相似艺人</string>
+    <string name="songdna_reason_genre">相同流派</string>
+    <string name="songdna_helix_cd">连接两位艺人的双螺旋线</string>
+    <string name="songdna_searching">正在寻找相似歌曲…</string>
+    <string name="songdna_no_internet">无网络连接</string>
+    <string name="songdna_offline_title">未连接</string>
+    <string name="songdna_offline_body">你与这首歌的故事还在，但生成合辑需要联网。</string>
+    <string name="songdna_no_mix">暂未找到相似歌曲。</string>
+    <string name="songdna_local_label">来自手机的歌曲</string>
+    <string name="songdna_local_file">手机本地文件</string>
+    <string name="songdna_local_body">YouTube Music 不识别这首本地歌曲，因此无合辑，但你与它的故事仍会保留。</string>
+    <string name="songdna_story_seen">你已经听过它了</string>
+    <string name="songdna_story_rank_first">这是你听过的 %1$s 歌曲中最常播放的一首。</string>
+    <string name="songdna_story_rank">这是你最常播放的 %2$s 歌曲中的第 %1$d 首。</string>
+    <string name="songdna_story_only_this">仅这首歌就</string>
+    <string name="songdna_first_label">首次收听</string>
+    <string name="songdna_last_time">最近一次</string>
+    <string name="songdna_story_tap">点击继续</string>
+    <string name="songdna_story_strong">你最沉迷它的月份</string>
+    <string name="songdna_story_window">过去 12 个月。你从 %2$d 年 %1$s 开始听这首歌。</string>
+    <string name="songdna_story_share_title">分享它</string>
+    <string name="songdna_open_mix">打开合辑</string>
+    <string name="songdna_see_in_tm">在时光机中查看 %1$s</string>
+    <string name="songdna_dur_h">%1$d 小时</string>
+    <string name="songdna_unit_hm">小时 %1$d 分</string>
+    <plurals name="songdna_plays">
+        <item quantity="other">%d 次</item>
+    </plurals>
+    <plurals name="songdna_story_times_dot">
+        <item quantity="other">次。</item>
+    </plurals>
+    <plurals name="songdna_story_in_one_month">
+        <item quantity="other">单月播放 %d 次。</item>
+    </plurals>
+    <string name="songdna_card_badge">歌曲 DNA</string>
+    <string name="songdna_card_similar">听起来像 %1$s</string>
+    <string name="songdna_card_cd">歌曲 DNA 卡片：%1$s</string>
+    <string name="songdna_show_name">显示我的名字</string>
+    <string name="songdna_show_name_desc">你的名字将出现在卡片上</string>
+    <string name="songdna_to_friend">发给朋友</string>
+    <string name="songdna_to_wall">发到动态墙</string>
+    <string name="songdna_pick_friend">选择朋友</string>
+    <string name="songdna_no_friends">你还没有好友</string>
+    <string name="songdna_share_failed">无法分享</string>
+    <string name="songdna_posted">已发布</string>
+    <string name="songdna_share_text">%1$s，Dezzy 歌曲 DNA</string>
+    <string name="songdna_family_body">来自 %1$s、相似艺人及相同流派。</string>
+    <string name="songdna_first_body">你第一次听到它是在 %1$s。</string>
+    <string name="songdna_hear_family">播放家族歌单</string>
+    <string name="songdna_hear_mix">播放合辑</string>
+    <string name="songdna_listened_with_you">陪你一起</string>
+    <string name="songdna_moment_dawn">属于深夜的歌</string>
+    <string name="songdna_moment_morning">属于清晨的歌</string>
+    <string name="songdna_moment_afternoon">属于午后的歌</string>
+    <string name="songdna_moment_night">属于夜晚的歌</string>
+    <string name="songdna_moment_body">%1$s %2$s 是它最常出现的时刻。</string>
+    <string name="songdna_month_yours">%1$s 几乎都在听它</string>
+    <string name="songdna_number">你的第 %1$d 名</string>
+    <string name="songdna_number_two_body">在 %1$s 的所有歌曲中，只有 %2$s 排在它前面。</string>
+    <string name="songdna_number_body">在 %1$s 的歌曲中，第一名是 %2$s。</string>
+    <string name="songdna_other_artist">其他艺人</string>
+    <string name="songdna_partner_body">听起来像 %1$s。</string>
+    <string name="songdna_save_photo">保存照片</string>
+    <string name="songdna_week_of">%1$s 当周</string>
+    <string name="songdna_week_one_day">全部发生在同一天：%1$s。</string>
+    <plurals name="songdna_family_count">
+        <item quantity="other">%d 首关联曲目</item>
+    </plurals>
+    <plurals name="songdna_month_body">
+        <item quantity="other">当月播放 %d 次。横档越粗，那周听得越多。</item>
+    </plurals>
+    <plurals name="songdna_partner_yours">
+        <item quantity="other">你已经有他们 %d 首歌了。</item>
+    </plurals>
+    <plurals name="songdna_times_word">
+        <item quantity="other">次</item>
+    </plurals>
+    <plurals name="songdna_week_best">
+        <item quantity="other">其中 %1$d 次在 %2$s。</item>
+    </plurals>
+    <plurals name="songdna_with_you">
+        <item quantity="other">陪你 %d 次</item>
+    </plurals>
+</resources>

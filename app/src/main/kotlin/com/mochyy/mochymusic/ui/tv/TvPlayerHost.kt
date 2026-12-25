@@ -482,9 +482,9 @@ private fun TvTransportExtras(player: PlayerConnection) {
     val track by player.uiState.trackInfo.collectAsState()
     val dim = Color.White.copy(alpha = 0.45f)
     Row(verticalAlignment = Alignment.CenterVertically) {
-        TvGlyphButton(onClick = { player.player.shuffleModeEnabled = !transport.shuffleModeEnabled }) {
+        TvGlyphButton(onClick = { player.toggleShuffle() }) {
             Icon(
-                painterResource(R.drawable.shuffle),
+                painterResource(com.mochyy.mochymusic.ui.component.shuffleIcon(transport.smartShuffle)),
                 contentDescription = null,
                 tint = if (transport.shuffleModeEnabled) Color.White else dim,
                 modifier = Modifier.size(20.dp),

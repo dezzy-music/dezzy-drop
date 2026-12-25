@@ -21,11 +21,6 @@
     <string name="recognize_title">Reconocer música</string>
     <string name="recognize_recent_title">Reconocidas hace poco</string>
     <string name="recognize_see_all">Ver todas</string>
-    <plurals name="recognize_seconds_left">
-        <item quantity="one">Falta %d segundo</item>
-        <item quantity="many">Faltan %d segundos</item>
-        <item quantity="other">Faltan %d segundos</item>
-    </plurals>
     <string name="recognize_found">Encontrada</string>
     <string name="recognize_play_in_app">Reproducir en Dezzy</string>
     <string name="recognize_save">Guardar</string>
@@ -49,10 +44,9 @@
     <string name="recognize_tip_noise">Evita voces y ruido a tu alrededor</string>
     <string name="recognize_try_again">Intentar otra vez</string>
     <string name="recognize_search_words">Buscar con palabras</string>
-    <string name="recognize_offline_body">Para reconocer necesitas internet. Conéctate e inténtalo de nuevo.</string>
     <string name="recognize_error_body">No se pudo buscar la canción en este momento. Inténtalo de nuevo en un momento.</string>
     <string name="recognize_permission_title">Acceso al micrófono</string>
-    <string name="recognize_permission_body">Dezzy escucha 10 segundos para encontrar la canción. Solo envía una huella corta del sonido, nunca el audio, y no se graba ni se guarda nada.</string>
+    <string name="recognize_permission_body">Dezzy escucha hasta 20 segundos para encontrar la canción. Solo envía una huella corta del sonido, nunca el audio. Sin internet, el sonido espera en este celular hasta poder buscarlo y luego se borra.</string>
     <string name="recognize_permission_allow">Permitir el micrófono</string>
     <string name="recognize_permission_settings">Abrir ajustes</string>
     <string name="recognize_permission_denied_hint">El micrófono está desactivado. Actívalo en los ajustes de la app.</string>

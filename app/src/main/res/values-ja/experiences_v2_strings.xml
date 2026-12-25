@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mapv2_today">今日の世界</string>
+    <string name="mapv2_progress">全 %1$d か国</string>
+    <string name="mapv2_number_ones">1位の曲</string>
+    <string name="mapv2_your_music">あなたの音楽 · %1$d</string>
+    <string name="mapv2_checking_music">チャートからあなたの音楽を探しています…</string>
+    <string name="mapv2_no_matches">あなたの曲はまだこれらのチャートに入っていません。世界の1位を見てみましょう。</string>
+    <string name="mapv2_unavailable">チャートを利用できません</string>
+    <string name="mapv2_offline">オフライン</string>
+    <string name="mapv2_try_later">接続すると国別チャートが表示されます。</string>
+    <string name="mapv2_saved">保存済みのチャートを表示しています。利用可能になり次第更新されます。</string>
+    <string name="mapv2_country_rank">%1$s · 第 %2$d 位</string>
+    <string name="mapv2_country_empty">この国のチャートはまだありません。</string>
+    <string name="mapv2_youtube_music">YouTube Music</string>
+    <string name="mapv2_country_top">トップ %1$d · 今日</string>
+    <string name="mapv2_preparing">曲を取得中…</string>
+    <string name="mapv2_unplayable">再生できない曲がいくつかありました。</string>
+    <string name="mapv2_artist_streams">%1$s · 最新日の再生数 %2$s</string>
+    <string name="expv2_top_song">%1$s の1位: %2$s</string>
+    <string name="expv2_one_year">1年前</string>
+    <string name="expv2_no_past">1年前に聴いた曲がここに表示されます。</string>
+    <string name="expv2_no_week">少し聴くと今週の振り返りが表示されます。</string>
+    <string name="expv2_no_book">本を聴き始めると、ここから続きを再生できます。</string>
+    <string name="expv2_resume">続きを聴く</string>
+    <string name="expv2_today_experience">今日 · %1$s</string>
+    <string name="expv2_world_headline">%1$d か国で\n今聴かれている曲</string>
+</resources>

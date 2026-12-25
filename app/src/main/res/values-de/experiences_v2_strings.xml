@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mapv2_today">HEUTE IN DER WELT</string>
+    <string name="mapv2_number_ones">Die Nummer-1-Hits</string>
+    <string name="mapv2_your_music">Deine Musik · %1$d</string>
+    <string name="mapv2_country_rank">%1$s · Nr. %2$d</string>
+    <string name="mapv2_country_top">TOP %1$d · HEUTE</string>
+    <string name="expv2_duration">%1$d Std. %2$d Min.</string>
+    <string name="expv2_top_song">Nr. 1 in %1$s: %2$s</string>
+    <string name="expv2_one_year">Vor 1 Jahr</string>
+    <string name="expv2_no_past">Hier erscheint, was du vor einem Jahr gehört hast.</string>
+    <string name="expv2_no_week">Hör ein bisschen Musik, damit deine Woche hier erscheint.</string>
+    <string name="expv2_no_book">Starte ein Buch und komm hierher zurück, um weiterzuhören.</string>
+    <string name="expv2_resume">WEITERHÖREN</string>
+    <string name="expv2_today_experience">HEUTE · %1$s</string>
+    <string name="expv2_world_headline">Was gerade\nin %1$d Ländern läuft</string>
+</resources>

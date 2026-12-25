@@ -90,5 +90,5 @@
     <string name="channel_release_warning">Bir sonraki sürümü güncelleme olarak alırsın ve gece sürümleri görünmez olur.</string>
     <string name="channel_yes">Evet</string>
     <string name="channel_no">Hayır</string>
-    <string name="update_allow_unknown_apps">Ayarlar\'da Mochy\'nin bilinmeyen uygulamaları yüklemesine izin ver, sonra geri gel ve buradaki Yükle\'ye tekrar bas.</string>
+    <string name="update_allow_unknown_apps">Ayarlar\'da Dezzy\'nin bilinmeyen uygulamaları yüklemesine izin ver, sonra geri gel ve buradaki Yükle\'ye tekrar bas.</string>
 </resources>

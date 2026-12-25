@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="platform_stats_pair">%1$s · %2$s</string>
+    <string name="platform_duration_hours_minutes">%1$d س %2$d د</string>
+    <string name="platform_generated_empty">لا يوجد شيء هنا يطابق \"%1$s\"</string>
+    <string name="platform_artist_monthly_listeners">%1$s مستمعًا شهريًا</string>
+    <string name="platform_stats_ruler_description">يُعرض %1$s. اسحب لاختيار آخر.</string>
+    <string name="platform_volume_level">مستوى الصوت</string>
+    <string name="platform_audio_available">متاح</string>
+    <string name="platform_external_speaker">مكبر صوت خارجي</string>
+    <string name="platform_audio_load_failed">تعذّر تحميل الأجهزة: %1$s</string>
+    <string name="platform_cast_play_first">شغّل أغنية أولًا لتبثها</string>
+    <string name="platform_cast_stop">إيقاف البث</string>
+    <string name="platform_cast_target">بث إلى</string>
+    <string name="platform_cast_none">لم يُعثر على أجهزة بث</string>
+    <string name="platform_cast_same_wifi">تأكد من أن جهازك على شبكة Wi-Fi نفسها</string>
+</resources>

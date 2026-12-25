@@ -1,0 +1,995 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vid_app_name">Dezzy</string>
+    <string name="vid_shorts">Shorts</string>
+    <string name="vid_premiered_date_template">Estreou em %1$s</string>
+    <string name="vid_history_tab_shorts">Shorts</string>
+    <string name="vid_lyrics_repeat_count">(×%1$d)</string>
+    <string name="vid_lyrics_on_lock_screen_timing">Sincronia das letras na tela de bloqueio</string>
+    <string name="vid_player_appearance_lyrics_on_cover_subtitle">O botão de letras mostra a letra no player em vez de em uma folha</string>
+    <string name="vid_player_appearance_split_transport_subtitle">Anterior e próximo ficam colados ao botão tocar/pausar</string>
+    <string name="vid_player_appearance_sleep_timer_button_title">Botão do temporizador de sono</string>
+    <string name="vid_player_appearance_sleep_timer_button_subtitle">Mostrar ao lado do botão de fila</string>
+    <string name="vid_player_appearance_mini_cover_morphing">Mórfico</string>
+    <string name="vid_cover_shape_fan">Leque</string>
+    <string name="vid_cover_shape_oval">Oval</string>
+    <string name="vid_cover_shape_cookie_4">Biscoito 4</string>
+    <string name="vid_cover_shape_cookie_6">Biscoito 6</string>
+    <string name="vid_cover_shape_cookie_7">Biscoito 7</string>
+    <string name="vid_cover_shape_cookie_9">Biscoito 9</string>
+    <string name="vid_cover_shape_cookie_12">Biscoito 12</string>
+    <string name="vid_cover_shape_clover_4">Trevo 4</string>
+    <string name="vid_cover_shape_boom">Explosão</string>
+    <string name="vid_cover_shape_soft_boom">Explosão suave</string>
+    <string name="vid_cover_shape_puffy">Fofo</string>
+    <string name="vid_cover_shape_puffy_diamond">Losango fofo</string>
+    <string name="vid_cover_shape_bun">Pãozinho</string>
+    <string name="vid_player_appearance_cover_paused_subtitle">O formato em que a capa descansa</string>
+    <string name="vid_player_appearance_cover_paused_keep">Manter o formato da música</string>
+    <string name="vid_lyrics_share_size_square">1:1</string>
+    <string name="vid_lyrics_share_size_story">Story</string>
+    <string name="vid_lyrics_sync_offset_value">%1$ss</string>
+    <string name="vid_hz">Hz</string>
+    <string name="vid_kbps">kbps</string>
+    <string name="vid_audio_bitrate_kbps_template">%1$d kbps</string>
+    <string name="vid_explicit_badge">E</string>
+    <string name="vid_codec_label">Codec</string>
+    <string name="vid_share_link_only_template">https://youtube.com/watch?v=%1$s</string>
+    <string name="vid_quality_auto_with_resolution">Automático (%1$s)</string>
+    <string name="vid_description_premiered">Estreou</string>
+    <string name="vid_itag">iTag</string>
+    <string name="vid_video_metadata_template">%1$s • %2$s • %3$s</string>
+    <string name="vid_video_metadata_short_template">%1$s • %2$s</string>
+    <string name="vid_comment_time_edited_template">%1$s (%2$s)</string>
+    <string name="vid_nav_shorts">Shorts</string>
+    <string name="vid_playlist">Playlist</string>
+    <string name="vid_app_name_uppercase">DEZZY</string>
+    <string name="vid_notification_badge_9_plus">9+</string>
+    <string name="vid_metadata_separator">·</string>
+    <string name="vid_list_separator_dot">" · "</string>
+    <string name="vid_player_time_separator"> / </string>
+    <string name="vid_explicit">E</string>
+    <string name="vid_search_feature_hd">HD</string>
+    <string name="vid_search_feature_4k">4K</string>
+    <string name="vid_search_feature_hdr">HDR</string>
+    <string name="vid_search_feature_creative_commons">Creative Commons</string>
+    <string name="vid_search_feature_360">360°</string>
+    <string name="vid_search_feature_vr180">VR180</string>
+    <string name="vid_search_feature_3d">3D</string>
+    <string name="vid_filter_hd">HD</string>
+    <string name="vid_filter_4k">4K</string>
+    <string name="vid_quality_badge_2k">2K</string>
+    <string name="vid_quality_badge_qhd">QHD</string>
+    <string name="vid_quality_badge_fhd">FHD</string>
+    <string name="vid_quality_badge_sd">SD</string>
+    <string name="vid_quality_badge_height_template">%1$dp</string>
+    <string name="vid_duration_3_20">3-20 min</string>
+    <string name="vid_channel_post_image_count">%1$d / %2$d</string>
+    <string name="vid_channel_post_poll_votes">%1$s</string>
+    <string name="vid_tab_shorts">Shorts</string>
+    <string name="vid_notifications_meta">%1$s · %2$s</string>
+    <string name="vid_settings_flow_engine_header">Flow Engine</string>
+    <string name="vid_notif_inbox_dialog_body">As notificações do celular continuam seguindo o sininho de cada canal.</string>
+    <string name="vid_notif_type_shorts">Shorts</string>
+    <string name="vid_appearance_role_scrim">Película escura</string>
+    <string name="vid_icon_name_dynamic">Material You</string>
+    <string name="vid_icon_name_material_sky">Material Sky</string>
+    <string name="vid_icon_name_material_mint">Material Mint</string>
+    <string name="vid_icon_name_expressive_oval">Oval</string>
+    <string name="vid_gesture_overlay_style_circular">Circular</string>
+    <string name="vid_gesture_overlay_style_vertical">Vertical</string>
+    <string name="vid_stats_line">%1$s: %2$s</string>
+    <string name="vid_stats_volume">Volume</string>
+    <string name="vid_stats_viewport">Janela</string>
+    <string name="vid_player_scroll_away_title">Recolher o player ao rolar</string>
+    <string name="vid_player_fullscreen_seekbar_width_value">%1$d dp</string>
+    <string name="vid_lyrics_provider_lrclib">LrcLib</string>
+    <string name="vid_lyrics_provider_simpmusic">SimpMusic</string>
+    <string name="vid_lyrics_provider_lyrics_plus">LyricsPlus</string>
+    <string name="vid_lyrics_provider_lrc_red">lrc.red</string>
+    <string name="vid_lyrics_provider_kugou">KuGou</string>
+    <string name="vid_lyrics_provider_paxsenix">Apple Music (Paxsenix)</string>
+    <string name="vid_lyrics_provider_unison">Unison</string>
+    <string name="vid_lyrics_provider_netease">NetEase</string>
+    <string name="vid_lyrics_provider_amll">AMLL</string>
+    <string name="vid_lyrics_provider_youtube_music">YouTube Music</string>
+    <string name="vid_theme_name_material_you">Material You</string>
+    <string name="vid_theme_name_cyberpunk">Cyberpunk</string>
+    <string name="vid_theme_name_yin_yang">Yin &amp; Yang</string>
+    <string name="vid_content_settings_home_chips_title">Chips no Início</string>
+    <string name="vid_content_settings_home_chips_subtitle">Mostrar a linha de chips acima do feed</string>
+    <string name="vid_settings_video_card_style_keywords">cartão, miniatura, cantos, arredondado, largura total, borda a borda</string>
+    <string name="vid_content_settings_header_shorts">Shorts</string>
+    <string name="vid_content_settings_search_shorts_subtitle">Manter o chip Shorts na busca mesmo com Shorts ocultos</string>
+    <string name="vid_content_settings_hide_watched_suggestions_subtitle">Tirar de A seguir e reprodução automática</string>
+    <string name="vid_content_settings_subs_search_global_subtitle">O botão de busca abre a busca do app</string>
+    <string name="vid_content_settings_subs_posts_chip_title">Chip Publicações</string>
+    <string name="vid_content_settings_subs_posts_chip_subtitle">Mostrar o chip Publicações acima do feed</string>
+    <string name="vid_content_settings_subs_all_chip_title">Chip Tudo</string>
+    <string name="vid_content_settings_subs_all_chip_subtitle">Desligado abre o feed no seu primeiro grupo</string>
+    <string name="vid_content_settings_subs_ungrouped_subtitle">Um chip para canais sem grupo</string>
+    <string name="vid_nav_local_media">Local</string>
+    <string name="vid_categories_rate_limited">O YouTube está limitando solicitações agora. Tente novamente em alguns minutos.</string>
+    <string name="vid_proxy_type_http">HTTP</string>
+    <string name="vid_proxy_type_socks5">SOCKS5</string>
+    <string name="vid_player_settings_rytd_title">Return YouTube Dislike</string>
+    <string name="vid_playback_speed_multiplier">%1$s×</string>
+    <string name="vid_playback_speed_multiplier_precise">%1$.2f×</string>
+    <string name="vid_player_settings_stable_volume">Volume estável</string>
+    <string name="vid_player_settings_stable_volume_summary">Equilibra trechos altos e baixos</string>
+    <string name="vid_player_settings_stable_volume_unavailable">Indisponível para este vídeo</string>
+    <string name="vid_player_settings_immersive_scroll_dim">Escurecer ao rolar</string>
+    <string name="vid_player_settings_sponsorblock">SponsorBlock</string>
+    <string name="vid_player_settings_dearrow">DeArrow</string>
+    <string name="vid_dearrow_badge">DeArrow</string>
+    <string name="vid_sb_settings_title">SponsorBlock, DeArrow e RYD</string>
+    <string name="vid_sb_category_hook">Gancho / Saudações</string>
+    <string name="vid_player_settings_seek_indicator">Indicador de avanço</string>
+    <string name="vid_player_settings_seek_indicator_summary">Como o avanço por toque duplo aparece no vídeo</string>
+    <string name="vid_player_settings_two_finger_speed_swipe">Dois dedos para velocidade</string>
+    <string name="vid_player_settings_two_finger_speed_swipe_summary">Deslize com dois dedos para cima ou para baixo em tela cheia</string>
+    <string name="vid_player_settings_hold_speed_slide">Deslizar ao segurar</string>
+    <string name="vid_player_settings_hold_speed_slide_summary">Deslize para o lado enquanto segura para mudar a velocidade</string>
+    <string name="vid_player_settings_seek_zone_back">−%1$d s</string>
+    <string name="vid_player_settings_seek_zone_forward">+%1$d s</string>
+    <string name="vid_quality_144p">144p</string>
+    <string name="vid_quality_240p">240p</string>
+    <string name="vid_quality_360p">360p</string>
+    <string name="vid_quality_480p">480p</string>
+    <string name="vid_quality_720p_hd">720p HD</string>
+    <string name="vid_quality_1080p_full_hd">1080p Full HD</string>
+    <string name="vid_quality_1440p_qhd">1440p QHD</string>
+    <string name="vid_quality_2160p_4k">2160p 4K</string>
+    <string name="vid_disk_read_ahead_title">Buffer antecipado no disco</string>
+    <string name="vid_cache_size_100mb">100 MB</string>
+    <string name="vid_cache_size_200mb">200 MB</string>
+    <string name="vid_cache_size_1gb">1 GB</string>
+    <string name="vid_cache_size_2gb">2 GB</string>
+    <string name="vid_cache_size_5gb">5 GB</string>
+    <string name="vid_cache_size_500mb_plain">500 MB</string>
+    <string name="vid_cache_group_header">Cache</string>
+    <string name="vid_cache_size_unit_mb">MB</string>
+    <string name="vid_cache_size_unit_gb">GB</string>
+    <string name="vid_cache_size_mb_value">%1$s MB</string>
+    <string name="vid_cache_size_gb_value">%1$s GB</string>
+    <string name="vid_daily_limit_wait_body">Seu limite já acabou hoje, então mudá-lo exige uma pequena espera.</string>
+    <string name="vid_sleep_timer_min_label">5 min</string>
+    <string name="vid_sleep_timer_max_label">120 min</string>
+    <string name="vid_sleep_timer_unit">min</string>
+    <string name="vid_import_from_metrolist">Importar do Metrolist</string>
+    <string name="vid_import_from_metrolist_desc">Importe playlists de música de um backup do Metrolist (.zip). Elas aparecem na Biblioteca de Música.</string>
+    <string name="vid_import_label_metrolist_playlists">Playlists de música do Metrolist</string>
+    <string name="vid_total_space_template">Total: %1$s</string>
+    <string name="vid_location_downloads_label">Downloads / Flow</string>
+    <string name="vid_backup_no_file_picker">Esta TV não tem seletor de arquivos, então backups não podem ser salvos ou restaurados aqui.</string>
+    <string name="vid_location_manual_hint">/storage/emulated/0/…</string>
+    <string name="vid_donation_prompt_methods">Open Collective · Patreon · Bitcoin · Ethereum · Solana · USDT · Monero</string>
+    <string name="vid_about_creator_name">A-EDev</string>
+    <string name="vid_about_website_address">flow-tube.org</string>
+    <string name="vid_about_reddit">Reddit</string>
+    <string name="vid_about_reddit_subtitle">r/Dezzy_Official</string>
+    <string name="vid_newpipe_extractor_title">NewPipe Extractor</string>
+    <string name="vid_about_license_name">GNU GPL v3</string>
+    <string name="vid_gnu_license_full_title">GNU General Public License</string>
+    <string name="vid_v_version_template">v%1$s (%2$s)</string>
+    <string name="vid_btn_ok">OK</string>
+    <string name="vid_github_label">GitHub</string>
+    <string name="vid_playlist_sort_manual">Manual</string>
+    <string name="vid_onboarding_import_source_youtube">YouTube</string>
+    <string name="vid_year_artist_template">%1$s • %2$s</string>
+    <string name="vid_queue_position_template">%1$d / %2$d</string>
+    <string name="vid_chart_position_template">#%1$d</string>
+    <string name="vid_next_up_template">%1$s: %2$s</string>
+    <string name="vid_equalizer_frequency_label">F</string>
+    <string name="vid_equalizer_gain_label">G</string>
+    <string name="vid_equalizer_q_label">Q</string>
+    <string name="vid_section_daily_mix_title">Mix de %1$s</string>
+    <string name="vid_settings_music_speed_swipe_summary">Deslize para cima ou para baixo no lado esquerdo do player</string>
+    <string name="vid_settings_music_volume_swipe_title">Deslize de volume</string>
+    <string name="vid_settings_music_volume_swipe_summary">Deslize para cima ou para baixo no lado direito do player</string>
+    <string name="vid_player_appearance_animated_artwork_source_title">Fonte de capas animadas</string>
+    <string name="vid_player_appearance_animated_artwork_source_subtitle">Ambos tenta Apple Music primeiro e depois Spotify Canvas</string>
+    <string name="vid_player_appearance_animated_artwork_source_apple">Apple Music</string>
+    <string name="vid_player_appearance_animated_artwork_source_canvas">Spotify</string>
+    <string name="vid_player_appearance_animated_artwork_quality_title">Qualidade das capas animadas</string>
+    <string name="vid_player_appearance_animated_artwork_quality_subtitle">Automático ajusta ao tamanho da capa na tela</string>
+    <string name="vid_music_metric_total_plays_detail">+50%+ de reproduções</string>
+    <string name="vid_section_vibe_vibes">Vibes de %1$s</string>
+    <string name="vid_template_freq">%1$dHz</string>
+    <string name="vid_template_gain">%1$.1fdB</string>
+    <string name="vid_template_q">%1$.1f</string>
+    <string name="vid_eq_preset_hip_hop">Hip-hop</string>
+    <string name="vid_eq_preset_jazz">Jazz</string>
+    <string name="vid_eq_preset_metal">Metal</string>
+    <string name="vid_eq_preset_pop">Pop</string>
+    <string name="vid_eq_preset_rnb">R&amp;B</string>
+    <string name="vid_eq_preset_rock">Rock</string>
+    <string name="vid_eq_band_line">%1$s · %2$s</string>
+    <string name="vid_eq_band_q">Q %1$s</string>
+    <string name="vid_eq_q">Q</string>
+    <string name="vid_eq_unit_hz">Hz</string>
+    <string name="vid_eq_unit_khz">kHz</string>
+    <string name="vid_eq_unit_db">dB</string>
+    <string name="vid_filter_podcasts">Podcasts</string>
+    <string name="vid_subtitle_playlist_template">Playlist • %1$s</string>
+    <string name="vid_shorts_no_captions">Este Short não tem legendas</string>
+    <string name="vid_player_settings_zoom_to_fill">Preencher a tela</string>
+    <string name="vid_download_size_estimate">~%1$s</string>
+    <string name="vid_download_may_stutter">Pode travar aqui</string>
+    <string name="vid_download_quality_hdr">HDR</string>
+    <string name="vid_download_progress_percent">%1$d%%</string>
+    <string name="vid_download_status_paused_template">%1$d%% • %2$s</string>
+    <string name="vid_file_size_kb">%1$s KB</string>
+    <string name="vid_file_size_mb">%1$s MB</string>
+    <string name="vid_file_size_gb">%1$s GB</string>
+    <string name="vid_youtube_page_unavailable">O YouTube diz que esta página não está disponível</string>
+    <string name="vid_playlist_loading_all_unknown">Carregando todos os vídeos</string>
+    <string name="vid_audio_track_number_template">%1$s %2$d</string>
+    <string name="vid_subtitle_auto_generated_template">%1$s (%2$s)</string>
+    <string name="vid_subtitle_timing_step_template">%1$s s</string>
+    <string name="vid_subtitle_fullscreen_position_top">Posição em tela cheia: Topo</string>
+    <string name="vid_subtitle_fullscreen_vertical">Vertical</string>
+    <string name="vid_play_on_volume">Volume</string>
+    <string name="vid_linked_consent_title">Reprodução a partir deste dispositivo</string>
+    <string name="vid_linked_webdav_url_hint">https://cloud.example.org/remote.php/dav/files/you/flow-sync/</string>
+    <string name="vid_linked_login_change_due">Um dispositivo removido ainda pode acessar esta pasta até a senha mudar. Faça isso no dispositivo de onde você o removeu.</string>
+    <string name="vid_linked_login_change_waiting">Aguardando estes dispositivos receberem a nova senha: %1$s. Você pode continuar sem um deles, mas terá que digitar a senha nele.</string>
+    <string name="vid_linked_login_change_now">Agora defina esta senha no seu provedor. Se ele tiver senhas de app, crie a nova e revogue a antiga.</string>
+    <string name="vid_linked_server_url_hint">https://sync.example.org</string>
+    <string name="vid_linked_restore_choose_body">Restaurar desconecta todo dispositivo não marcado. Marque apenas os que você tem em mãos, não só pelo nome. Se ainda tiver um dispositivo funcionando, volte e vincule este por lá.</string>
+    <string name="vid_linked_device_online">%1$s, online</string>
+    <string name="vid_linked_device_name_with_id">%1$s · %2$s</string>
+    <string name="vid_linked_recovery_notice_body">%1$s substituiu a chave. Este dispositivo notou em %2$s. Suas palavras podem ter parado de funcionar.</string>
+    <string name="vid_linked_leave_stops_others">Este dispositivo definiu suas palavras atuais, então os outros pararão de enviar mudanças até você criar novas palavras em um deles.</string>
+    <string name="vid_linked_remove_also">%1$s adicionou estes dispositivos. Marque os que você não reconhece para removê-los também.</string>
+    <string name="vid_linked_remove_body">Ele para de receber novidades na hora. O que já tem continua nele. Mudanças feitas que este dispositivo ainda não recebeu podem não chegar.</string>
+    <string name="vid_linked_scan_this_code_body">No outro dispositivo, abra Dispositivos vinculados e escaneie este código. Mantenha os dois na mesma rede se o outro não alcançar o servidor.</string>
+    <string name="vid_linked_synced_at">Sincronizado %1$s</string>
+    <string name="vid_linked_where_it_syncs">Onde sincroniza</string>
+    <string name="vid_linked_sync_choice_body">Desativado: para de enviar e ignora dados dos outros dispositivos. Reativar retoma do grupo. O servidor limpa dados antigos apenas enquanto pelo menos um dispositivo sincroniza tudo.</string>
+    <string name="vid_linked_leave_failed_body">%1$s\n\nVocê ainda pode esquecer este grupo neste dispositivo: isso apaga as chaves e a cópia do grupo. Os outros dispositivos continuam listando este até você removê-lo em Dispositivos vinculados.</string>
+    <string name="vid_linked_forget_anyway">Esquecer este grupo neste dispositivo mesmo assim</string>
+    <string name="vid_linked_error_connect_timeout">Nada respondeu nesse endereço. Confira endereço, porta e se o servidor aceita conexões deste dispositivo.</string>
+    <string name="vid_linked_error_connection_refused">O servidor recusou a conexão. Confira a porta no endereço.</string>
+    <string name="vid_linked_error_no_such_host">Esse nome ou endereço de servidor não foi encontrado nesta rede.</string>
+    <string name="vid_linked_error_no_answer">O servidor parou de responder. Tente novamente em instantes.</string>
+    <string name="vid_linked_error_not_http">Esse endereço não responde como um servidor web. Confira http ou https e a porta.</string>
+    <string name="vid_linked_error_folder_redirected">O servidor redireciona esse endereço. Use o endereço exato da pasta WebDAV.</string>
+    <string name="vid_linked_error_folder_missing">Essa pasta não existe no servidor. Confira o endereço da pasta.</string>
+    <string name="vid_linked_error_folder_forbidden">O servidor não permite gravar nessa pasta.</string>
+    <string name="vid_linked_error_removal_unconfirmed">Este dispositivo não está mais na lista do grupo, mas essa lista substituiu mudanças já vistas.</string>
+    <string name="vid_linked_error_rolled_back">O armazenamento não mostra mais uma mudança na lista de dispositivos já vista, então a escrita foi interrompida.</string>
+    <string name="vid_linked_error_roster_changed">O armazenamento alterou a lista de dispositivos de forma indevida, então a escrita foi interrompida.</string>
+    <string name="vid_linked_unconfirmed_body">A lista de dispositivos do grupo não inclui mais este aparelho, mas substituiu mudanças já vistas, então nada foi apagado. Se não esperava isso, confira seus outros dispositivos antes de esquecer o grupo.</string>
+    <string name="vid_linked_contest_body">Dois dispositivos deste grupo se removeram mutuamente e não dá para saber em qual você confia. A sincronização foi pausada e nada foi apagado. Mantenha o dispositivo que ainda tem. Os outros perguntarão também.</string>
+    <string name="vid_linked_profile_merge_note">Entrar em um perfil sincronizado une histórico, curtidas e playlists com este.</string>
+    <string name="vid_linked_profile_switch_body">Só o perfil em uso pode iniciar a sincronização, então o Dezzy reinicia nele primeiro. Depois ative a sincronização lá.</string>
+    <string name="vid_sync_bullet_item">• %1$s</string>
+    <string name="vid_sync_progress_fraction">%1$d / %2$d</string>
+    <string name="vid_sync_expires_seconds">%1$ds</string>
+    <string name="vid_player_gesture_level_percent">%1$d%%</string>
+    <string name="vid_player_seek_delta_forward">+%1$s</string>
+    <string name="vid_player_seek_delta_back">-%1$s</string>
+    <string name="vid_player_seek_seconds_forward">+%1$d</string>
+    <string name="vid_player_seek_seconds_back">-%1$d</string>
+    <string name="vid_share_start_at">Começar em %1$s</string>
+    <string name="vid_share_more_apps">Mais apps</string>
+    <string name="vid_settings_combine_share_title">Um só botão Compartilhar</string>
+    <string name="vid_settings_combine_share_summary">Compartilhar também copia o link</string>
+    <string name="vid_settings_icon_only_actions_title">Botões só com ícone</string>
+    <string name="vid_settings_icon_only_actions_summary">Os rótulos aparecem ao manter pressionado</string>
+    <string name="vid_player_live_time_behind">-%1$s</string>
+    <string name="vid_diagnostics_profiles_footer">Apenas em versões de depuração. Trocar reinicia o app.</string>
+    <string name="vid_profiles_settings_for">Configurações do perfil, %1$s</string>
+    <string name="vid_profiles_delete_running">Troque para outro perfil para excluir este</string>
+    <string name="vid_profiles_delete_main">O perfil principal não pode ser excluído</string>
+    <string name="vid_reminder_bedtime_title">Hora de dormir! 😴</string>
+    <string name="vid_datetime_format_iso_hint">ISO 8601</string>
+    <string name="vid_interface_mode_tv">TV</string>
+    <string name="vid_tv_guide_key_ok">OK</string>
+    <string name="vid_widget_short_badge">Short</string>
+    <string name="vid_widget_playlist_label">Playlist</string>
+    <string name="vid_settings_widgets_title">Widgets</string>
+    <string name="vid_ui_flow_logo">Logo do Dezzy</string>
+    <string name="vid_crash_title">O Dezzy fechou inesperadamente</string>
+    <string name="vid_ui_instrumental">I N S T R U M E N T A L</string>
+    <string name="vid_subtitle_unavailable_for_video">Legendas em %1$s indisponíveis para este vídeo</string>
+    <string name="vid_notification_download_progress">%1$d%% • %2$s / %3$s</string>
+    <string name="vid_notification_download_yielding">%1$s · Aguardando enquanto algo toca</string>
+    <string name="vid_update_version_change">%1$s → %2$s</string>
+    <string name="vid_update_dont_open_at_launch">Não abrir ao iniciar</string>
+    <string name="vid_update_page_launch_off_toast">Ative novamente em Configurações › Notificações</string>
+    <string name="vid_update_page_on_launch">Mostrar página de atualização ao iniciar</string>
+    <string name="vid_update_page_on_launch_summary">Quando sair uma nova versão</string>
+    <string name="vid_local_filter_quality_sd">SD</string>
+    <string name="vid_local_filter_quality_hd">HD</string>
+    <string name="vid_local_filter_quality_full_hd">Full HD</string>
+    <string name="vid_local_filter_quality_4k">4K</string>
+    <string name="vid_local_detail_fps">%1$s fps</string>
+    <string name="vid_local_detail_resolution_value">%1$d × %2$d</string>
+    <string name="vid_download_waiting_network">Aguardando rede</string>
+    <string name="vid_notification_download_waiting_network">Aguardando rede. Retoma sozinho.</string>
+    <string name="vid_download_waiting_storage">Aguardando espaço</string>
+    <string name="vid_download_waiting_storage_amount">Precisa de mais %1$s de espaço</string>
+    <string name="vid_notification_download_waiting_storage">Aguardando espaço. Libere armazenamento para continuar.</string>
+    <string name="vid_notification_download_waiting_storage_amount">Aguardando espaço. Libere %1$s para continuar.</string>
+    <string name="vid_duration_hours_short">%1$dh</string>
+    <string name="vid_storage_size_gb">%1$.1f GB</string>
+    <string name="vid_duration_hours_decimal">%1$.1fh</string>
+    <string name="vid_duration_minutes_short">%1$dm</string>
+    <string name="vid_font_preview_glyphs">Aa</string>
+    <string name="vid_settings_skeleton_gradient_title">Esqueletos de carregamento com gradiente</string>
+    <string name="vid_settings_skeleton_gradient_summary">Colorir marcadores com seu tema ou cores do vídeo</string>
+    <string name="vid_settings_skeleton_gradient_keywords">gradiente, carregamento, esqueleto, brilho</string>
+    <string name="vid_settings_loading_animation_title">Animação de carregamento</string>
+    <string name="vid_settings_loading_animation_keywords">carregamento, esqueleto, marcador, brilho, pulso</string>
+    <string name="vid_loading_animation_pulse">Pulso</string>
+    <string name="vid_loading_animation_subtle_pulse">Pulso suave</string>
+    <string name="vid_loading_animation_shimmer">Brilho</string>
+    <string name="vid_settings_marquee_keywords">letreiro, texto rolante, título, artista, desempenho</string>
+    <string name="vid_settings_classic_loader_keywords">carregador, círculo, progresso, animação de carregamento</string>
+    <string name="vid_settings_section_layout">Layout</string>
+    <string name="vid_settings_value_pair">%1$s · %2$s</string>
+    <string name="vid_translation_server_value">%1$s · %2$s</string>
+    <string name="vid_translation_server_libretranslate">LibreTranslate</string>
+    <string name="vid_translation_server_lingva">Lingva</string>
+    <string name="vid_translation_server_url_placeholder">https://translate.example.com</string>
+    <string name="vid_settings_keywords_watch_actions">reordenar, ocultar, curtir, salvar, baixar, compartilhar, copiar link</string>
+    <string name="vid_settings_seconds_value">%1$s s</string>
+    <string name="vid_settings_crossfade_auto_title">Suavizar ao final da música</string>
+    <string name="vid_settings_crossfade_auto_summary">Misturar automaticamente com a próxima</string>
+    <string name="vid_settings_crossfade_skip_title">Suavizar ao pular</string>
+    <string name="vid_settings_crossfade_skip_summary">Misturar com a música para a qual você pula</string>
+    <string name="vid_settings_crossfade_curve_title">Curva de transição</string>
+    <string name="vid_crossfade_curve_equal_power">Potência igual</string>
+    <string name="vid_crossfade_curve_equal_power_detail">Volume constante durante toda a transição</string>
+    <string name="vid_crossfade_curve_s_curve_detail">Começa e termina devagar, muda no meio</string>
+    <string name="vid_crossfade_curve_hold_detail">Mantém a música atual enquanto a próxima entra</string>
+    <string name="vid_crossfade_curve_gentle_detail">A música atual sai cedo e a próxima entra firme</string>
+    <string name="vid_settings_keywords_crossfade">fade, transição, mistura, sem pausa, mix, crossfade</string>
+    <string name="vid_settings_milliseconds_value">%1$s ms</string>
+    <string name="vid_settings_track_gap_title">Pausa entre músicas</string>
+    <string name="vid_settings_track_gap_crossfade_on">Desativada enquanto o crossfade estiver ligado</string>
+    <string name="vid_settings_track_gap_albums_title">Sem pausa dentro de um álbum</string>
+    <string name="vid_settings_track_gap_albums_summary">Músicas do mesmo álbum tocam direto</string>
+    <string name="vid_settings_keywords_track_gap">intervalo, pausa, silêncio, entre músicas, atraso</string>
+    <string name="vid_settings_pause_fade_title">Fade ao pausar e retomar</string>
+    <string name="vid_settings_pause_fade_summary">Diminui ao pausar e sobe ao retomar</string>
+    <string name="vid_settings_pause_fade_duration_title">Duração do fade de pausa</string>
+    <string name="vid_settings_keywords_pause_fade">fade, pausa, retomar, tocar, suave, volume</string>
+    <string name="vid_settings_quality_tab_shorts">Shorts</string>
+    <string name="vid_settings_section_codec">Codec</string>
+    <string name="vid_settings_quality_lower_when_small">Menor qualidade no mini player e PiP</string>
+    <string name="vid_settings_quality_lower_when_small_summary">Automático usa até 480p enquanto o vídeo estiver pequeno</string>
+    <string name="vid_settings_quality_limit_frame_rate">Limitar a 30 fps</string>
+    <string name="vid_settings_quality_metered_wifi">Wi-Fi medido usa qualidade de dados móveis</string>
+    <string name="vid_settings_quality_metered_wifi_summary">Pontos de acesso e redes marcadas como limitadas no Android</string>
+    <string name="vid_settings_quality_limit_frame_rate_summary">Economiza dados e bateria em celulares antigos</string>
+    <string name="vid_quality_high_frame_rate_hidden">Qualidades 60 fps estão ocultas</string>
+    <string name="vid_quality_stream_online">Reproduzir online</string>
+    <string name="vid_quality_stream_online_summary">Reproduz do YouTube em vez do download, com todas as qualidades</string>
+    <string name="vid_content_settings_search_keyboard_title">Abrir teclado na busca</string>
+    <string name="vid_content_settings_search_keyboard_subtitle">Focar no campo de busca assim que ela abrir</string>
+    <string name="vid_content_settings_explore_start_title">Abrir Explorar em</string>
+    <string name="vid_content_settings_explore_start_subtitle">A categoria que Explorar mostra primeiro</string>
+    <string name="vid_content_settings_explore_start_last">Última categoria</string>
+    <string name="vid_settings_topics_tab_interests">Interesses</string>
+    <string name="vid_settings_truncated">%1$s…</string>
+    <string name="vid_settings_backup_source_newpipe">NewPipe</string>
+    <string name="vid_settings_backup_source_libretube">LibreTube</string>
+    <string name="vid_settings_backup_source_freetube">FreeTube</string>
+    <string name="vid_settings_backup_source_metrolist">Metrolist</string>
+    <string name="vid_settings_keywords_stream_client">cliente de stream, player, visionos, web, tv, android vr, buffer</string>
+    <string name="vid_settings_section_stream_client">Streams de vídeo</string>
+    <string name="vid_settings_stream_client">Cliente de stream</string>
+    <string name="vid_settings_stream_client_footer">Se este cliente falhar, o Dezzy tenta os outros na ordem normal</string>
+    <string name="vid_settings_stream_client_dialog_body">O Dezzy pede vídeos primeiro a este cliente. Shorts, música e downloads pulam clientes web.</string>
+    <string name="vid_stream_client_automatic_desc">Ordem própria do Dezzy, melhor para a maioria</string>
+    <string name="vid_stream_client_visionos">visionOS</string>
+    <string name="vid_stream_client_visionos_desc">O cliente que o Dezzy já tenta primeiro</string>
+    <string name="vid_stream_client_visionos_experimental">visionOS Experimental</string>
+    <string name="vid_stream_client_visionos_experimental_desc">Uma versão mais recente do visionOS</string>
+    <string name="vid_stream_client_mobile_web">Web móvel</string>
+    <string name="vid_stream_client_mobile_web_desc">Todas as faixas de áudio, mais lento para iniciar</string>
+    <string name="vid_stream_client_web">Web</string>
+    <string name="vid_stream_client_web_desc">Web desktop, mais lento para iniciar</string>
+    <string name="vid_stream_client_tv">TV</string>
+    <string name="vid_stream_client_tv_desc">Também reproduz vídeos de gravadoras e infantis</string>
+    <string name="vid_stream_client_tv_simply">TV Simply</string>
+    <string name="vid_stream_client_tv_simply_desc">Cliente de TV de console de jogos</string>
+    <string name="vid_stream_client_android_vr_desc">Costuma parar após um minuto e o Dezzy troca de cliente</string>
+    <string name="vid_settings_diagnostics_android_value">Android %1$s (SDK %2$d)</string>
+    <string name="vid_device_info_chipset">Chipset</string>
+    <string name="vid_device_info_android">Android</string>
+    <string name="vid_device_info_android_value">%1$s (SDK %2$d)</string>
+    <string name="vid_device_info_kernel">Kernel</string>
+    <string name="vid_device_info_resolution_value">%1$d × %2$d</string>
+    <string name="vid_device_info_density_value">%1$d dpi</string>
+    <string name="vid_device_info_refresh_rate_value">%1$d Hz</string>
+    <string name="vid_device_info_hdr">HDR</string>
+    <string name="vid_device_info_hardware">Hardware</string>
+    <string name="vid_recap_format_shorts">Shorts</string>
+    <string name="vid_recap_format_share">%1$s · %2$s</string>
+    <string name="vid_home_mix_title">Mix - %1$s</string>
+    <string name="vid_settings_auto_download_playlist_additions_title">Baixar novos itens em playlists baixadas</string>
+    <string name="vid_settings_auto_download_playlist_additions_summary">Músicas e vídeos adicionados também ficam offline</string>
+    <string name="vid_channel_auto_download_title">Novos envios de canais</string>
+    <string name="vid_channel_auto_download_summary">Baixar vídeos novos de canais escolhidos</string>
+    <string name="vid_channel_auto_download_keywords">automático, auto download, inscrições, vídeos novos, canais, envios</string>
+    <string name="vid_channel_auto_download_enabled">Baixar novos envios</string>
+    <string name="vid_channel_auto_download_enabled_summary">Dos canais abaixo, conforme forem saindo</string>
+    <string name="vid_channel_auto_download_quality_same">Igual à qualidade de download</string>
+    <string name="vid_channel_auto_download_shorts">Incluir Shorts</string>
+    <string name="vid_channel_auto_download_shorts_summary">Também baixar novos Shorts</string>
+    <string name="vid_channel_auto_download_wifi_only_summary">Aguarda Wi-Fi antes de baixar</string>
+    <string name="vid_channel_auto_download_interval">Verificar a cada</string>
+    <string name="vid_channel_auto_download_interval_summary">%1$s, compartilhado com alertas de novos vídeos</string>
+    <string name="vid_channel_auto_download_check_now">Verificar agora</string>
+    <string name="vid_channel_auto_download_channels_count">Canais, %1$d de %2$d</string>
+    <string name="vid_channel_auto_download_no_channels">Inscreva-se em um canal para escolhê-lo aqui</string>
+    <string name="vid_subscribe_menu_download_new_uploads">Baixar novos envios</string>
+    <string name="vid_scrobbling_lastfm">Last.fm</string>
+    <string name="vid_scrobbling_librefm">Libre.fm</string>
+    <string name="vid_scrobbling_listenbrainz">ListenBrainz</string>
+    <string name="vid_scrobbling_webhooks">Webhooks</string>
+    <string name="vid_scrobbling_webhooks_footer">Cada reprodução é enviada como JSON no formato do Web Scrobbler. Os endereços ficam neste dispositivo.</string>
+    <string name="vid_scrobbling_webhook_add">Adicionar webhook</string>
+    <string name="vid_scrobbling_webhook_add_summary">Enviar reproduções para seu servidor ou app</string>
+    <string name="vid_scrobbling_webhook_title">Webhook</string>
+    <string name="vid_scrobbling_webhook_url">URL</string>
+    <string name="vid_scrobbling_webhook_url_note">Um endereço http:// ou https://</string>
+    <string name="vid_music_home_lastfm_discover">Descobrir com Last.fm</string>
+    <string name="vid_music_home_lastfm_discover_subtitle">Escolhido por ouvintes do Last.fm com base nas suas mais repetidas</string>
+    <string name="vid_session_lyric_repeated">%1$s (x%2$d)</string>
+    <string name="vid_ai_list_attribution_summary">CC BY-NC 4.0</string>
+    <string name="vid_ai_music_attribution_blocker_summary">MIT, © CennoxX</string>
+    <string name="vid_ai_list_source_default">Flow</string>
+    <string name="vid_ai_hidden_title">Ocultado para você</string>
+    <string name="vid_ai_hidden_summary">Quantos canais e artistas de IA foram ocultados</string>
+    <string name="vid_ai_hidden_none">Nada ocultado ainda</string>
+    <string name="vid_ai_hidden_counts_since">%1$s desde %2$s</string>
+    <string name="vid_ai_hidden_both_since">%1$s e %2$s desde %3$s</string>
+    <string name="vid_ai_hidden_since">Contando desde %1$s</string>
+    <string name="vid_player_action_report_ai">Denunciar IA</string>
+    <string name="vid_ai_report_lookup_failed">Não foi possível consultar este canal, tente mais tarde</string>
+    <string name="vid_load_error_offline_hint">Carrega de novo quando voltar a ficar online</string>
+    <string name="vid_home_offline_downloads_hint">Seus downloads continuam funcionando</string>
+    <string name="vid_home_back_online_refresh">Online novamente · Atualizar</string>
+    <string name="vid_search_showing_results_for">Mostrando resultados para %1$s</string>
+    <string name="vid_search_instead_for">Buscar %1$s</string>
+    <string name="vid_search_did_you_mean">Você quis dizer %1$s</string>
+    <string name="vid_search_age_check_music_results">O YouTube pede login para esta busca. Mostrando resultados do YouTube Music.</string>
+    <string name="vid_settings_section_everywhere">Em toda parte</string>
+    <string name="vid_content_settings_hide_members_only_title">Ocultar vídeos para membros</string>
+    <string name="vid_content_settings_hide_members_only_subtitle">Na busca, canais, Início e sugestões</string>
+    <string name="vid_content_settings_subs_refresh_when_opened_subtitle">Desativado: atualiza só puxando ou tocando na aba</string>
+    <string name="vid_upcoming_live_stream">Transmissão ao vivo em breve</string>
+    <string name="vid_notification_new_video_upcoming_stream">Transmissão ao vivo em breve: %1$s</string>
+    <string name="vid_dont_show_which_channel">Não mostrar qual canal?</string>
+    <string name="vid_sb_start_off_title">Começar vídeos desligado</string>
+    <string name="vid_sb_start_off_summary">Ative para um vídeo pelo player</string>
+    <string name="vid_music_download_location_summary">Músicas e downloads só de áudio</string>
+    <string name="vid_quality_codec_av1_no_hardware">%1$s. Sem AV1 por hardware aqui, então outro codec será usado</string>
+    <string name="vid_download_batch_your_quality">Sua qualidade</string>
+    <string name="vid_error_sign_in_required_video">O YouTube exige login para este vídeo</string>
+    <string name="vid_error_sign_in_required_video_hint">Entre com sua conta do YouTube para verificar idade, assinatura do canal ou acesso.</string>
+    <string name="vid_error_session_expired">Sua sessão do YouTube expirou</string>
+    <string name="vid_error_session_expired_hint">Entre novamente para continuar assistindo vídeos que exigem conta.</string>
+    <string name="vid_error_account_rejected_note">Tentamos com sua conta do YouTube, mas o YouTube ainda recusou. Você pode abrir direto no YouTube.</string>
+    <string name="vid_settings_use_youtube_account_title">Usar minha conta do YouTube</string>
+    <string name="vid_settings_use_youtube_account_summary">Apenas quando um vídeo pedir login, verificação de idade, membros ou acesso privado. Não altera o histórico nem libera todo conteúdo pago ou restrito.</string>
+    <plurals name="vid_subscriptions_refresh_progress_template">
+        <item quantity="one">Atualizando %1$d de %2$d canal</item>
+        <item quantity="other">Atualizando %1$d de %2$d canais</item>
+    </plurals>
+    <plurals name="vid_subscriptions_refresh_checks_template">
+        <item quantity="one">Verificando %1$d de %2$d canal para Shorts e lives</item>
+        <item quantity="other">Verificando %1$d de %2$d canais para Shorts e lives</item>
+    </plurals>
+    <plurals name="vid_subscriptions_last_refreshed_template">
+        <item quantity="one">Última atualização %1$s - %2$d vídeo verificado</item>
+        <item quantity="other">Última atualização %1$s - %2$d vídeos verificados</item>
+    </plurals>
+    <plurals name="vid_subscriptions_failed_channels_title">
+        <item quantity="one">Não foi possível carregar %d canal</item>
+        <item quantity="other">Não foi possível carregar %d canais</item>
+    </plurals>
+    <plurals name="vid_download_all_confirmation">
+        <item quantity="one">Baixar %1$d vídeo? Isso pode usar bastante espaço.</item>
+        <item quantity="other">Baixar todos os %1$d vídeos? Isso pode usar bastante espaço.</item>
+    </plurals>
+    <plurals name="vid_player_appearance_cover_shapes_count">
+        <item quantity="one">%d formato</item>
+        <item quantity="other">%d formatos</item>
+    </plurals>
+    <plurals name="vid_queue_track_count">
+        <item quantity="one">%1$d faixa</item>
+        <item quantity="other">%1$d faixas</item>
+    </plurals>
+    <plurals name="vid_channels_count">
+        <item quantity="one">%d canal</item>
+        <item quantity="other">%d canais</item>
+    </plurals>
+    <plurals name="vid_comments_oldest_capped">
+        <item quantity="one">Mais antigo do último %1$d comentário</item>
+        <item quantity="other">Mais antigo dos últimos %1$d comentários</item>
+    </plurals>
+    <plurals name="vid_view_replies_template">
+        <item quantity="one">Ver %1$d resposta</item>
+        <item quantity="other">Ver %1$d respostas</item>
+    </plurals>
+    <plurals name="vid_comment_folded_replies">
+        <item quantity="one">%1$d resposta</item>
+        <item quantity="other">%1$d respostas</item>
+    </plurals>
+    <plurals name="vid_videos_curated_template">
+        <item quantity="one">%1$d vídeo escolhido para você</item>
+        <item quantity="other">%1$d vídeos escolhidos para você</item>
+    </plurals>
+    <plurals name="vid_course_lessons_count">
+        <item quantity="one">Curso · %d aula</item>
+        <item quantity="other">Curso · %d aulas</item>
+    </plurals>
+    <plurals name="vid_videos_count_template">
+        <item quantity="one">%1$d vídeo</item>
+        <item quantity="other">%1$d vídeos</item>
+    </plurals>
+    <plurals name="vid_songs_count_template">
+        <item quantity="one">%1$d música</item>
+        <item quantity="other">%1$d músicas</item>
+    </plurals>
+    <plurals name="vid_playlists_count_template">
+        <item quantity="one">%1$d playlist</item>
+        <item quantity="other">%1$d playlists</item>
+    </plurals>
+    <plurals name="vid_shorts_count_template">
+        <item quantity="one">%1$d Short</item>
+        <item quantity="other">%1$d Shorts</item>
+    </plurals>
+    <plurals name="vid_library_items_count">
+        <item quantity="one">%1$d item</item>
+        <item quantity="other">%1$d itens</item>
+    </plurals>
+    <plurals name="vid_downloads_recovered_count">
+        <item quantity="one">Encontrado %d download de uma instalação anterior</item>
+        <item quantity="other">Encontrados %d downloads de uma instalação anterior</item>
+    </plurals>
+    <plurals name="vid_notes_count">
+        <item quantity="one">%d nota</item>
+        <item quantity="other">%d notas</item>
+    </plurals>
+    <plurals name="vid_notes_deleted">
+        <item quantity="one">%d nota excluída</item>
+        <item quantity="other">%d notas excluídas</item>
+    </plurals>
+    <plurals name="vid_notifications_removed_count">
+        <item quantity="one">%d notificação removida</item>
+        <item quantity="other">%d notificações removidas</item>
+    </plurals>
+    <plurals name="vid_notifications_channel_uploads">
+        <item quantity="one">%d vídeo enviado</item>
+        <item quantity="other">%d vídeos enviados</item>
+    </plurals>
+    <plurals name="vid_notifications_clear_body">
+        <item quantity="one">Isso remove %d notificação. Não é possível desfazer.</item>
+        <item quantity="other">Isso remove %d notificações. Não é possível desfazer.</item>
+    </plurals>
+    <plurals name="vid_deep_flow_duration_hours">
+        <item quantity="one">%1$d hora</item>
+        <item quantity="other">%1$d horas</item>
+    </plurals>
+    <plurals name="vid_appearance_themes_count_all">
+        <item quantity="one">%1$d tema</item>
+        <item quantity="other">%1$d temas</item>
+    </plurals>
+    <plurals name="vid_lyrics_providers_enabled">
+        <item quantity="one">%1$d / %2$d provedor ativo</item>
+        <item quantity="other">%1$d / %2$d provedores ativos</item>
+    </plurals>
+    <plurals name="vid_player_settings_shorts_playback_mode_auto_interval_summary">
+        <item quantity="one">Rolar automaticamente a cada %1$d segundo</item>
+        <item quantity="other">Rolar automaticamente a cada %1$d segundos</item>
+    </plurals>
+    <plurals name="vid_player_settings_shorts_auto_scroll_seconds_template">
+        <item quantity="one">%1$d segundo</item>
+        <item quantity="other">%1$d segundos</item>
+    </plurals>
+    <plurals name="vid_player_settings_autoplay_countdown_seconds_template">
+        <item quantity="one">%1$d segundo</item>
+        <item quantity="other">%1$d segundos</item>
+    </plurals>
+    <plurals name="vid_player_settings_double_tap_seek_subtitle">
+        <item quantity="one">%1$d segundo por toque duplo lateral</item>
+        <item quantity="other">%1$d segundos por toque duplo lateral</item>
+    </plurals>
+    <plurals name="vid_disk_read_ahead_minutes">
+        <item quantity="one">%1$d minuto</item>
+        <item quantity="other">%1$d minutos</item>
+    </plurals>
+    <plurals name="vid_topics_count_template">
+        <item quantity="one">%1$d tópico</item>
+        <item quantity="other">%1$d tópicos</item>
+    </plurals>
+    <plurals name="vid_topics_blocked_count_plural">
+        <item quantity="one">%1$d tópico</item>
+        <item quantity="other">%1$d tópicos</item>
+    </plurals>
+    <plurals name="vid_selected_count_template">
+        <item quantity="one">%1$d selecionado</item>
+        <item quantity="other">%1$d selecionados</item>
+    </plurals>
+    <plurals name="vid_every_min_template">
+        <item quantity="one">A cada %1$d min</item>
+        <item quantity="other">A cada %1$d min</item>
+    </plurals>
+    <plurals name="vid_every_minutes_template">
+        <item quantity="one">A cada %1$d minuto</item>
+        <item quantity="other">A cada %1$d minutos</item>
+    </plurals>
+    <plurals name="vid_sleep_timer_minutes">
+        <item quantity="one">%1$d min</item>
+        <item quantity="other">%1$d min</item>
+    </plurals>
+    <plurals name="vid_currently_searches_template">
+        <item quantity="one">Atualmente: %1$d busca</item>
+        <item quantity="other">Atualmente: %1$d buscas</item>
+    </plurals>
+    <plurals name="vid_delete_after_days_template">
+        <item quantity="one">Excluir após %1$d dia</item>
+        <item quantity="other">Excluir após %1$d dias</item>
+    </plurals>
+    <plurals name="vid_delete_older_than_template">
+        <item quantity="one">Excluir buscas com mais de %1$d dia</item>
+        <item quantity="other">Excluir buscas com mais de %1$d dias</item>
+    </plurals>
+    <plurals name="vid_searches_count_template">
+        <item quantity="one">%1$d busca</item>
+        <item quantity="other">%1$d buscas</item>
+    </plurals>
+    <plurals name="vid_days_count_template">
+        <item quantity="one">%1$d dia</item>
+        <item quantity="other">%1$d dias</item>
+    </plurals>
+    <plurals name="vid_import_takeout_part_subscriptions">
+        <item quantity="one">%d inscrição</item>
+        <item quantity="other">%d inscrições</item>
+    </plurals>
+    <plurals name="vid_import_takeout_part_history">
+        <item quantity="one">%d item do histórico</item>
+        <item quantity="other">%d itens do histórico</item>
+    </plurals>
+    <plurals name="vid_import_takeout_part_playlists">
+        <item quantity="one">%1$d playlist (%2$d vídeos)</item>
+        <item quantity="other">%1$d playlists (%2$d vídeos)</item>
+    </plurals>
+    <plurals name="vid_import_takeout_part_music_playlists">
+        <item quantity="one">%d playlist em Música</item>
+        <item quantity="other">%d playlists em Música</item>
+    </plurals>
+    <plurals name="vid_import_takeout_part_music_library">
+        <item quantity="one">%d música da biblioteca do YouTube Music</item>
+        <item quantity="other">%d músicas da biblioteca do YouTube Music</item>
+    </plurals>
+    <plurals name="vid_import_takeout_part_searches">
+        <item quantity="one">%d busca</item>
+        <item quantity="other">%d buscas</item>
+    </plurals>
+    <plurals name="vid_import_takeout_part_ads_removed">
+        <item quantity="one">%d anúncio removido do histórico</item>
+        <item quantity="other">%d anúncios removidos do histórico</item>
+    </plurals>
+    <plurals name="vid_import_yt_playlist_success_template">
+        <item quantity="one">Playlist “%1$s” importada com %2$d vídeo</item>
+        <item quantity="other">Playlist “%1$s” importada com %2$d vídeos</item>
+    </plurals>
+    <plurals name="vid_threads_per_download_template">
+        <item quantity="one">%1$d conexão por download</item>
+        <item quantity="other">%1$d conexões por download</item>
+    </plurals>
+    <plurals name="vid_threads_count_label">
+        <item quantity="one">%1$d conexão</item>
+        <item quantity="other">%1$d conexões</item>
+    </plurals>
+    <plurals name="vid_remove_selected_videos_title">
+        <item quantity="one">Remover %1$d vídeo?</item>
+        <item quantity="other">Remover %1$d vídeos?</item>
+    </plurals>
+    <plurals name="vid_onboarding_channels_added_count">
+        <item quantity="one">%1$d canal adicionado</item>
+        <item quantity="other">%1$d canais adicionados</item>
+    </plurals>
+    <plurals name="vid_master_restore_waiting">
+        <item quantity="one">Backup principal restaurado. %1$s será restaurado na próxima abertura.</item>
+        <item quantity="other">Backup principal restaurado. %1$s serão restaurados na próxima abertura.</item>
+    </plurals>
+    <plurals name="vid_onboarding_import_count">
+        <item quantity="one">%d importação</item>
+        <item quantity="other">%d importações</item>
+    </plurals>
+    <plurals name="vid_onboarding_pick_more">
+        <item quantity="one">Escolha mais %d</item>
+        <item quantity="other">Escolha mais %d</item>
+    </plurals>
+    <plurals name="vid_onboarding_ready_interests">
+        <item quantity="one">%d interesse</item>
+        <item quantity="other">%d interesses</item>
+    </plurals>
+    <plurals name="vid_onboarding_ready_channels">
+        <item quantity="one">%d canal</item>
+        <item quantity="other">%d canais</item>
+    </plurals>
+    <plurals name="vid_onboarding_ready_imports">
+        <item quantity="one">%d importação</item>
+        <item quantity="other">%d importações</item>
+    </plurals>
+    <plurals name="vid_eq_band_total">
+        <item quantity="one">%d banda</item>
+        <item quantity="other">%d bandas</item>
+    </plurals>
+    <plurals name="vid_favorites_count_template">
+        <item quantity="one">%1$d faixa favorita</item>
+        <item quantity="other">%1$d faixas favoritas</item>
+    </plurals>
+    <plurals name="vid_playlist_loading_all">
+        <item quantity="one">Carregando %1$d vídeo</item>
+        <item quantity="other">Carregando todos os %1$d vídeos</item>
+    </plurals>
+    <plurals name="vid_playlist_download_new">
+        <item quantity="one">Baixar %1$d novo vídeo</item>
+        <item quantity="other">Baixar %1$d novos vídeos</item>
+    </plurals>
+    <plurals name="vid_remove_incomplete_downloads_message">
+        <item quantity="one">Remover %1$d download pausado, com falha ou parcial? Downloads concluídos não serão afetados.</item>
+        <item quantity="other">Remover %1$d downloads pausados, com falha ou parciais? Downloads concluídos não serão afetados.</item>
+    </plurals>
+    <plurals name="vid_linked_received">
+        <item quantity="one">Recebida %1$d mudança de %2$s</item>
+        <item quantity="other">Recebidas %1$d mudanças de %2$s</item>
+    </plurals>
+    <plurals name="vid_sync_selected_count">
+        <item quantity="one">%1$d de %2$d selecionado</item>
+        <item quantity="other">%1$d de %2$d selecionados</item>
+    </plurals>
+    <plurals name="vid_export_newpipe_subs_skipped">
+        <item quantity="one">Exportado, mas %1$d canal sem ID ficou de fora</item>
+        <item quantity="other">Exportado, mas %1$d canais sem ID ficaram de fora</item>
+    </plurals>
+    <plurals name="vid_merge_playlist_success">
+        <item quantity="one">Adicionada %1$d música em “%2$s”</item>
+        <item quantity="other">Adicionadas %1$d músicas em “%2$s”</item>
+    </plurals>
+    <plurals name="vid_taste_topic_breadth_detail">
+        <item quantity="one">%1$d tópico no vetor global</item>
+        <item quantity="other">%1$d tópicos no vetor global</item>
+    </plurals>
+    <plurals name="vid_widget_minutes_left">
+        <item quantity="one">Falta %d min</item>
+        <item quantity="other">Faltam %d min</item>
+    </plurals>
+    <plurals name="vid_widget_downloads_in_progress">
+        <item quantity="one">%d baixando</item>
+        <item quantity="other">%d baixando</item>
+    </plurals>
+    <plurals name="vid_widget_playlist_songs">
+        <item quantity="one">%d música</item>
+        <item quantity="other">%d músicas</item>
+    </plurals>
+    <plurals name="vid_widget_playlist_videos">
+        <item quantity="one">%d vídeo</item>
+        <item quantity="other">%d vídeos</item>
+    </plurals>
+    <plurals name="vid_ui_downloading_videos">
+        <item quantity="one">Baixando %1$d vídeo…</item>
+        <item quantity="other">Baixando %1$d vídeos…</item>
+    </plurals>
+    <plurals name="vid_sb_video_segments">
+        <item quantity="one">%d segmento neste vídeo</item>
+        <item quantity="other">%d segmentos neste vídeo</item>
+    </plurals>
+    <plurals name="vid_toast_downloaded_tracks_from_playlist">
+        <item quantity="one">%1$d faixa baixada de %2$s</item>
+        <item quantity="other">%1$d faixas baixadas de %2$s</item>
+    </plurals>
+    <plurals name="vid_toast_downloaded_tracks">
+        <item quantity="one">%1$d faixa baixada</item>
+        <item quantity="other">%1$d faixas baixadas</item>
+    </plurals>
+    <plurals name="vid_notification_downloads_active">
+        <item quantity="one">Baixando %1$d item</item>
+        <item quantity="other">Baixando %1$d itens</item>
+    </plurals>
+    <plurals name="vid_notification_downloads_paused">
+        <item quantity="one">%1$d download pausado</item>
+        <item quantity="other">%1$d downloads pausados</item>
+    </plurals>
+    <plurals name="vid_notification_new_videos_from_subscriptions">
+        <item quantity="one">%1$d novo vídeo das suas inscrições</item>
+        <item quantity="other">%1$d novos vídeos das suas inscrições</item>
+    </plurals>
+    <plurals name="vid_local_hidden_count">
+        <item quantity="one">%1$d arquivo oculto</item>
+        <item quantity="other">%1$d arquivos ocultos</item>
+    </plurals>
+    <plurals name="vid_local_videos_count">
+        <item quantity="one">%1$d vídeo</item>
+        <item quantity="other">%1$d vídeos</item>
+    </plurals>
+    <plurals name="vid_local_songs_count">
+        <item quantity="one">%1$d música</item>
+        <item quantity="other">%1$d músicas</item>
+    </plurals>
+    <plurals name="vid_local_files_trashed">
+        <item quantity="one">%1$d arquivo movido para a lixeira</item>
+        <item quantity="other">%1$d arquivos movidos para a lixeira</item>
+    </plurals>
+    <plurals name="vid_local_files_deleted">
+        <item quantity="one">%1$d arquivo excluído</item>
+        <item quantity="other">%1$d arquivos excluídos</item>
+    </plurals>
+    <plurals name="vid_local_setting_seconds">
+        <item quantity="one">%1$d segundo</item>
+        <item quantity="other">%1$d segundos</item>
+    </plurals>
+    <plurals name="vid_delete_downloads_dialog_text">
+        <item quantity="one">Excluir %1$d download deste dispositivo?</item>
+        <item quantity="other">Excluir %1$d downloads deste dispositivo?</item>
+    </plurals>
+    <plurals name="vid_downloads_deleted">
+        <item quantity="one">%1$d download excluído</item>
+        <item quantity="other">%1$d downloads excluídos</item>
+    </plurals>
+    <plurals name="vid_playlist_videos_removed">
+        <item quantity="one">%1$d vídeo removido</item>
+        <item quantity="other">%1$d vídeos removidos</item>
+    </plurals>
+    <plurals name="vid_duration_minutes">
+        <item quantity="one">%1$d min</item>
+        <item quantity="other">%1$d min</item>
+    </plurals>
+    <plurals name="vid_songs_removed_from_queue">
+        <item quantity="one">%d música removida da fila</item>
+        <item quantity="other">%d músicas removidas da fila</item>
+    </plurals>
+    <plurals name="vid_add_songs_to_playlist_title">
+        <item quantity="one">Adicionar %d música a uma playlist</item>
+        <item quantity="other">Adicionar %d músicas a uma playlist</item>
+    </plurals>
+    <plurals name="vid_chapters_count_template">
+        <item quantity="one">%1$d capítulo</item>
+        <item quantity="other">%1$d capítulos</item>
+    </plurals>
+    <plurals name="vid_settings_highlight_new_days">
+        <item quantity="one">%d dia</item>
+        <item quantity="other">%d dias</item>
+    </plurals>
+    <plurals name="vid_settings_custom_theme_imported">
+        <item quantity="one">%1$d tema importado</item>
+        <item quantity="other">%1$d temas importados</item>
+    </plurals>
+    <plurals name="vid_taste_hidden_count">
+        <item quantity="one">%d item oculto</item>
+        <item quantity="other">%d itens ocultos</item>
+    </plurals>
+    <plurals name="vid_recap_days">
+        <item quantity="one">%d dia</item>
+        <item quantity="other">%d dias</item>
+    </plurals>
+    <plurals name="vid_recap_views_count">
+        <item quantity="one">%d visualização</item>
+        <item quantity="other">%d visualizações</item>
+    </plurals>
+    <plurals name="vid_recap_plays_count">
+        <item quantity="one">%d reprodução</item>
+        <item quantity="other">%d reproduções</item>
+    </plurals>
+    <plurals name="vid_recap_times_count">
+        <item quantity="one">%d vez</item>
+        <item quantity="other">%d vezes</item>
+    </plurals>
+    <plurals name="vid_recap_new_channels">
+        <item quantity="one">%d novo canal</item>
+        <item quantity="other">%d novos canais</item>
+    </plurals>
+    <plurals name="vid_recap_new_artists">
+        <item quantity="one">%d novo artista</item>
+        <item quantity="other">%d novos artistas</item>
+    </plurals>
+    <plurals name="vid_recap_videos_count">
+        <item quantity="one">%d vídeo</item>
+        <item quantity="other">%d vídeos</item>
+    </plurals>
+    <plurals name="vid_recap_story_intro_body">
+        <item quantity="one">Ao longo de %d dia</item>
+        <item quantity="other">Ao longo de %d dias</item>
+    </plurals>
+    <plurals name="vid_playlists_exported">
+        <item quantity="one">%d playlist salva</item>
+        <item quantity="other">%d playlists salvas</item>
+    </plurals>
+    <plurals name="vid_playlists_imported">
+        <item quantity="one">%d playlist importada</item>
+        <item quantity="other">%d playlists importadas</item>
+    </plurals>
+    <plurals name="vid_playlist_imported">
+        <item quantity="one">%1$s importada, %2$d vídeo</item>
+        <item quantity="other">%1$s importada, %2$d vídeos</item>
+    </plurals>
+    <plurals name="vid_watch_later_watched_removed">
+        <item quantity="one">%d vídeo assistido removido</item>
+        <item quantity="other">%d vídeos assistidos removidos</item>
+    </plurals>
+    <plurals name="vid_liked_videos_removed">
+        <item quantity="one">Curtida removida de %d vídeo</item>
+        <item quantity="other">Curtida removida de %d vídeos</item>
+    </plurals>
+    <plurals name="vid_songs_removed_from_playlist">
+        <item quantity="one">%d música removida</item>
+        <item quantity="other">%d músicas removidas</item>
+    </plurals>
+    <plurals name="vid_songs_unliked">
+        <item quantity="one">Curtida removida de %d música</item>
+        <item quantity="other">Curtida removida de %d músicas</item>
+    </plurals>
+    <plurals name="vid_music_playlist_imported">
+        <item quantity="one">%1$s importada, %2$d música</item>
+        <item quantity="other">%1$s importada, %2$d músicas</item>
+    </plurals>
+    <plurals name="vid_songs_downloading">
+        <item quantity="one">Baixando %d música</item>
+        <item quantity="other">Baixando %d músicas</item>
+    </plurals>
+    <plurals name="vid_songs_download_queued">
+        <item quantity="one">%d música na fila de download</item>
+        <item quantity="other">%d músicas na fila de download</item>
+    </plurals>
+    <plurals name="vid_channel_auto_download_channel_count">
+        <item quantity="one">%d canal</item>
+        <item quantity="other">%d canais</item>
+    </plurals>
+    <plurals name="vid_onboarding_ready_artists">
+        <item quantity="one">%d artista</item>
+        <item quantity="other">%d artistas</item>
+    </plurals>
+    <plurals name="vid_scrobbling_waiting">
+        <item quantity="one">%d aguardando</item>
+        <item quantity="other">%d aguardando</item>
+    </plurals>
+    <plurals name="vid_scrobbling_import_done">
+        <item quantity="one">%d artista adicionado aos favoritos</item>
+        <item quantity="other">%d artistas adicionados aos favoritos</item>
+    </plurals>
+    <plurals name="vid_app_lock_after_minutes">
+        <item quantity="one">Após %1$d minuto</item>
+        <item quantity="other">Após %1$d minutos</item>
+    </plurals>
+    <plurals name="vid_ai_hidden_channels">
+        <item quantity="one">%1$s canal</item>
+        <item quantity="other">%1$s canais</item>
+    </plurals>
+    <plurals name="vid_ai_hidden_artists">
+        <item quantity="one">%1$s artista</item>
+        <item quantity="other">%1$s artistas</item>
+    </plurals>
+    <plurals name="vid_playlist_download_sheet_title">
+        <item quantity="one">Baixar %1$d vídeo</item>
+        <item quantity="other">Baixar %1$d vídeos</item>
+    </plurals>
+    <plurals name="vid_playlist_download_already_downloaded">
+        <item quantity="one">%1$d já baixado, pulado</item>
+        <item quantity="other">%1$d já baixados, pulados</item>
+    </plurals>
+    <string-array name="vid_settings_block_suggestions">
+        <item>ASMR</item>
+        <item>Unboxing</item>
+        <item>Reação</item>
+        <item>Vlogs</item>
+        <item>Notícias</item>
+        <item>Política</item>
+        <item>Jogos</item>
+        <item>Clickbait</item>
+        <item>Drama</item>
+        <item>Fofoca</item>
+        <item>Desafios</item>
+        <item>Vlog de família</item>
+    </string-array>
+</resources>

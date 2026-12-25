@@ -87,7 +87,7 @@ class DownloadNotifier
                     } else {
                         context.getString(R.string.vid_download_started_toast)
                     },
-                ).setSmallIcon(android.R.drawable.stat_sys_download)
+                ).apply { com.mochyy.mochymusic.utils.AppIcons.applySmallIcon(this, context) }
                 .setOnlyAlertOnce(true)
                 .setOngoing(true)
                 .setSilent(true)
@@ -127,7 +127,7 @@ class DownloadNotifier
                 NotificationCompat
                     .Builder(context, CHANNEL_ID)
                     .setContentTitle(title)
-                    .setSmallIcon(android.R.drawable.stat_sys_download)
+                    .apply { com.mochyy.mochymusic.utils.AppIcons.applySmallIcon(this, context) }
                     .setOnlyAlertOnce(true)
                     .setSilent(true)
                     .setContentIntent(openApp(notificationId(videoId)))
@@ -193,7 +193,7 @@ class DownloadNotifier
                     builder
                         .setContentText(phase.message)
                         .setStyle(NotificationCompat.BigTextStyle().bigText(phase.message))
-                        .setSmallIcon(android.R.drawable.stat_notify_error)
+                        .apply { com.mochyy.mochymusic.utils.AppIcons.applySmallIcon(this, context) }
                         .addAction(action(videoId, DownloadActionReceiver.ACTION_RETRY, R.string.vid_retry))
                 }
 
@@ -208,7 +208,7 @@ class DownloadNotifier
                     builder
                         .setContentText(text)
                         .setStyle(NotificationCompat.BigTextStyle().bigText(text))
-                        .setSmallIcon(android.R.drawable.stat_sys_download_done)
+                        .apply { com.mochyy.mochymusic.utils.AppIcons.applySmallIcon(this, context) }
                         .setAutoCancel(true)
                 }
             }

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="txt_b_flac_lossless">FLAC · sans perte</string>
+    <string name="txt_b_original_lossless">Original · sans perte</string>
+    <string name="txt_b_kbps">%1$d Kbps</string>
+    <string name="txt_b_not_available">N/D</string>
+    <string name="txt_b_resample_failed">Échec du rééchantillonnage : %1$s</string>
+    <string name="txt_b_fingerprint_failed">Échec de l\'empreinte audio : %1$s</string>
+    <string name="txt_b_shader_missing">%1$s n\'est pas dans le module</string>
+    <string name="txt_b_shader_too_big">%1$s dépasse %2$d Ko</string>
+    <string name="txt_b_shader_convert_failed">%1$s : impossible de convertir le shader pour cette version d\'Android</string>
+    <string name="txt_b_shader_nested">%1$s : les entrées imbriquées nécessitent Android 13</string>
+    <string name="txt_b_engine_error">erreur moteur</string>
+    <string name="txt_b_listenbrainz_answered">ListenBrainz a répondu %1$d</string>
+    <string name="txt_b_navidrome_not_installed">Le pack Navidrome n\'est pas installé.</string>
+    <string name="txt_b_navidrome_unreachable">Impossible de joindre le serveur Navidrome.</string>
+    <string name="txt_b_asking_license">Demande de licence sur ce téléphone…</string>
+    <string name="txt_b_decoding_start">Décodage du début du titre en silence…</string>
+    <string name="txt_b_asking_lyrics">Demande des paroles à %1$s…</string>
+    <string name="txt_b_no_lyrics_for">Aucune parole pour « %1$s »</string>
+    <string name="txt_b_asking_about_song">Demande d\'infos sur le titre à %1$s…</string>
+    <string name="txt_b_nothing_about">Rien sur « %1$s »</string>
+    <string name="txt_b_written_by">écrite par %1$s</string>
+    <string name="txt_b_says_about">dit de quoi il s\'agit</string>
+    <string name="txt_b_empty_answer">Réponse vide</string>
+    <plurals name="txt_b_timed_lines">
+        <item quantity="one">%1$d ligne synchronisée · « %2$s »</item>
+        <item quantity="other">%1$d lignes synchronisées · « %2$s »</item>
+    </plurals>
+    <plurals name="txt_b_plain_lines">
+        <item quantity="one">%1$d ligne simple · « %2$s »</item>
+        <item quantity="other">%1$d lignes simples · « %2$s »</item>
+    </plurals>
+    <plurals name="txt_b_licensed">
+        <item quantity="one">Sous licence sur ce téléphone (Widevine %1$s, %2$d clé)</item>
+        <item quantity="other">Sous licence sur ce téléphone (Widevine %1$s, %2$d clés)</item>
+    </plurals>
+</resources>

@@ -1,11 +1,5 @@
 package com.mochyy.mochymusic.podcast
 
-import com.mochyy.mochymusic.modules.graph.Slot
-import com.mochyy.mochymusic.modules.web.SectionSourcesButton
-import com.mochyy.mochymusic.modules.web.readSectionPodcasts
-import com.mochyy.mochymusic.modules.web.rememberSectionSources
-import com.mochyy.mochymusic.modules.web.sectionResults
-
 import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -15,6 +9,7 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
@@ -40,82 +35,131 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.navigation.NavController
-import com.mochyy.mochymusic.LocalAppBarHeight
+import com.mochyy.mochymusic.ui.screens.songdna.dnaBottomPadding
 import com.mochyy.mochymusic.R
+import com.mochyy.mochymusic.modules.graph.Slot
+import com.mochyy.mochymusic.modules.web.SectionSourcesButton
+import com.mochyy.mochymusic.modules.web.readSectionPodcasts
+import com.mochyy.mochymusic.modules.web.rememberSectionSources
+import com.mochyy.mochymusic.modules.web.sectionArtwork
 import com.mochyy.mochymusic.radio.LocalRadioColors
 import com.mochyy.mochymusic.radio.RadioBackdrop
 import com.mochyy.mochymusic.radio.RadioCard
 import com.mochyy.mochymusic.radio.RadioIconButton
 import com.mochyy.mochymusic.radio.RadioPill
 import com.mochyy.mochymusic.radio.radioOffline
+import com.mochyy.mochymusic.ui.component.CatalogListAutoLoad
+import com.mochyy.mochymusic.ui.component.CatalogPageResult
+import com.mochyy.mochymusic.ui.component.SkeletonMark
+import com.mochyy.mochymusic.ui.component.SkeletonRows
+import com.mochyy.mochymusic.ui.component.pageSources
+import com.mochyy.mochymusic.ui.component.sectionPagedResults
+import java.io.ByteArrayOutputStream
+import java.io.IOException
+import java.util.Locale
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import java.io.ByteArrayOutputStream
-import java.io.IOException
-import java.util.Locale
 
-private enum class PodcastGenre(val genre: Int?, val label: Int?) {
-    Top(null, null), Comedy(1303, R.string.podcast_comedy), News(1489, R.string.podcast_news),
-    Stories(1483, R.string.podcast_stories), Science(1533, R.string.podcast_science), Sports(1545, R.string.podcast_sports),
-}
+private data class PodcastSearchFilterKey(
+    val country: String,
+    val query: String,
+    val sourceIds: List<String>,
+)
 
 @Composable
-internal fun PodcastDiscoverScreen(navController: NavController) {
+internal fun PodcastDiscoverScreen(
+    navController: NavController,
+    viewModel: PodcastCatalogViewModel = hiltViewModel(),
+) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val locale = LocalConfiguration.current.locales[0]
     val country = locale.country.takeIf { it.length == 2 } ?: "US"
     val countryName = Locale("", country).getDisplayCountry(locale)
     val library by PodcastLibrary.library.collectAsState()
-    val bottom = LocalAppBarHeight.current
+    val bottom = dnaBottomPadding()
+    val listState = rememberLazyListState()
+
     var query by rememberSaveable { mutableStateOf("") }
     var menu by remember { mutableStateOf(false) }
     var genre by rememberSaveable { mutableStateOf(PodcastGenre.Top) }
-    var retry by remember { mutableIntStateOf(0) }
-    var loading by remember { mutableStateOf(true) }
     var importing by remember { mutableStateOf(false) }
     var pendingFollow by remember { mutableStateOf(emptySet<String>()) }
-    var error by remember { mutableIntStateOf(0) }
-    var ranked by remember { mutableStateOf(false) }
-    var results by remember { mutableStateOf(emptyList<PodcastResult>()) }
-    val rss = podcastLink(query)
-    val genreLabel = genre.label?.let { stringResource(it) }.orEmpty()
-    val hasQuery = query.isNotBlank()
 
+    val rss = podcastLink(query)
+    val genreLabel = genre.labelRes?.let { stringResource(it) }.orEmpty()
+    val hasQuery = query.isNotBlank()
     val sources = rememberSectionSources(Slot.Podcasts)
+
+    val chartState by viewModel.chartCatalog.state.collectAsState()
+    val searchState by viewModel.searchCatalog.state.collectAsState()
+
     LaunchedEffect(context) { PodcastLibrary.load(context) }
-    LaunchedEffect(country, query, genre, retry, sources) {
-        error = 0
-        ranked = false
-        results = emptyList()
-        loading = rss == null
-        if (rss != null) return@LaunchedEffect
-        if (hasQuery) delay(320)
-        val found = PodcastDirectory.available {
-            sectionResults(sources, {
-                when {
-                    hasQuery -> PodcastDirectory.search(query.trim(), country)
-                    genre.genre == null -> PodcastDirectory.top(country).also { ranked = sources.size == 1 }
-                    else -> {
-                        val chart = PodcastDirectory.available { PodcastDirectory.top(country, genre.genre) }.getOrNull().orEmpty()
-                        if (chart.isNotEmpty()) chart.also { ranked = sources.size == 1 } else PodcastDirectory.search(genreLabel, country)
-                    }
-                }
-            }) { provider ->
-                val args = mapOf("q" to query.trim().ifBlank { genreLabel }, "country" to country)
-                readSectionPodcasts(provider.section("podcasts", "search", args) ?: return@sectionResults emptyList())
-                    .map { PodcastResult(it.title, it.author.ifBlank { provider.info.name },
-                        com.mochyy.mochymusic.modules.web.sectionArtwork(it.image), it.feed) }
-            }.distinctBy { it.feed }
+
+    LaunchedEffect(country, genre, genreLabel, sources) {
+        if (hasQuery || rss != null) return@LaunchedEffect
+        bindPodcastChartCatalog(
+            controller = viewModel.chartCatalog,
+            cachedIds = viewModel.cachedChartIds,
+            country = country,
+            genre = genre,
+            genreLabel = genreLabel,
+            sources = sources,
+        )
+    }
+
+    LaunchedEffect(country, query, sources) {
+        if (!hasQuery || rss != null) return@LaunchedEffect
+        val trimmed = query.trim()
+        val key = PodcastSearchFilterKey(country, trimmed, sources.map { it.id })
+        viewModel.searchCatalog.ensureLoaded(filterKey = key, initialCursor = PodcastSearchCursor()) { cursor ->
+            if (cursor.isInitial) delay(320)
+            val eligible = pageSources(sources, isFirstPage = cursor.isInitial) { it.module != null }
+            var nextCursor: PodcastSearchCursor? = null
+            val outcome = sectionPagedResults(
+                sources = eligible,
+                builtin = {
+                    val page = PodcastDirectory.searchPage(trimmed, country, cursor)
+                    nextCursor = page.nextCursor
+                    page.results
+                },
+                module = { provider ->
+                    val args = mapOf("q" to trimmed, "country" to country)
+                    readSectionPodcasts(provider.section("podcasts", "search", args) ?: return@sectionPagedResults emptyList())
+                        .map {
+                            PodcastResult(
+                                title = it.title,
+                                author = it.author.ifBlank { provider.info.name },
+                                image = sectionArtwork(it.image),
+                                feed = it.feed,
+                            )
+                        }
+                },
+            )
+            CatalogPageResult(
+                items = outcome.items.distinctBy { it.feed },
+                nextCursor = if (outcome.builtinError != null) cursor else nextCursor,
+                partialError = outcome.builtinError,
+            )
         }
-        results = found.getOrElse {
-            error = if (radioOffline(context)) R.string.podcast_offline else R.string.podcast_directory_error
-            emptyList()
-        }
-        loading = false
+    }
+
+    val activeState = if (hasQuery) searchState else chartState
+    if (rss == null) {
+        CatalogListAutoLoad(
+            listState = listState,
+            hasMore = activeState.hasMore,
+            loadingInitial = activeState.loadingInitial,
+            loadingMore = activeState.loadingMore,
+            error = activeState.error,
+            onLoadMore = {
+                if (hasQuery) viewModel.searchCatalog.loadNext() else viewModel.chartCatalog.loadNext()
+            },
+        )
     }
 
     val importFile = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
@@ -149,7 +193,7 @@ internal fun PodcastDiscoverScreen(navController: NavController) {
                         val saved = PodcastDirectory.available {
                             val present = PodcastLibrary.load(context).index.shows[podcastId(link)]
                             if (present != null) PodcastLibrary.follow(context, present.id, true)
-                            else PodcastLibrary.saveFeed(context, PodcastNetwork.feed(link), follow = true)
+                            else PodcastLibrary.saveFeed(context, PodcastNetwork.feed(context, link), follow = true)
                         }
                         if (saved.isSuccess) count++
                     }
@@ -175,7 +219,8 @@ internal fun PodcastDiscoverScreen(navController: NavController) {
         }
     }
 
-    val feature = results.firstOrNull()?.takeIf { !hasQuery && genre == PodcastGenre.Top && ranked }
+    val ranked = !hasQuery && sources.size == 1
+    val feature = activeState.items.firstOrNull()?.takeIf { !hasQuery && genre == PodcastGenre.Top && ranked }
     RadioBackdrop(station = null, modifier = Modifier.fillMaxSize(), artwork = feature?.image, title = feature?.title) {
         val colors = LocalRadioColors.current
         Column(Modifier.fillMaxSize().statusBarsPadding()) {
@@ -195,7 +240,9 @@ internal fun PodcastDiscoverScreen(navController: NavController) {
                     }
                 }
             }
-            LazyColumn(Modifier.fillMaxSize(),
+            LazyColumn(
+                state = listState,
+                modifier = Modifier.fillMaxSize(),
                 contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 16.dp, bottom = bottom + 18.dp),
             ) {
                 item {
@@ -205,7 +252,7 @@ internal fun PodcastDiscoverScreen(navController: NavController) {
                     Spacer(Modifier.height(14.dp))
                     LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         items(PodcastGenre.entries) { selected ->
-                            val label = selected.label?.let { stringResource(it) }
+                            val label = selected.labelRes?.let { stringResource(it) }
                                 ?: stringResource(R.string.podcast_top_chip, countryName)
                             RadioPill(label, selected == genre && !hasQuery) {
                                 genre = selected
@@ -219,9 +266,14 @@ internal fun PodcastDiscoverScreen(navController: NavController) {
                         Spacer(Modifier.height(14.dp))
                         RadioPill(stringResource(R.string.podcast_open_feed), selected = true) { navController.openPodcast(rss) }
                     }
-                    loading -> item { PodcastState(R.string.podcast_loading) }
-                    error != 0 -> item { PodcastState(error) { retry++ } }
-                    results.isEmpty() -> item { PodcastState(R.string.podcast_no_results) }
+                    activeState.loadingInitial && activeState.items.isEmpty() -> item { PodcastState(R.string.podcast_loading) }
+                    activeState.error && activeState.items.isEmpty() -> item {
+                        val errRes = if (radioOffline(context)) R.string.podcast_offline else R.string.podcast_directory_error
+                        PodcastState(errRes) {
+                            if (hasQuery) viewModel.searchCatalog.retry() else viewModel.chartCatalog.retry()
+                        }
+                    }
+                    activeState.items.isEmpty() -> item { PodcastState(R.string.podcast_no_results) }
                     else -> {
                         if (feature != null) item {
                             Box(Modifier.fillMaxWidth().padding(top = 16.dp).height(170.dp).clip(RoundedCornerShape(24.dp))
@@ -238,8 +290,8 @@ internal fun PodcastDiscoverScreen(navController: NavController) {
                         if (!hasQuery) item {
                             PodcastSection(if (genre == PodcastGenre.Top) stringResource(R.string.podcast_top, countryName) else genreLabel)
                         }
-                        items(results.size, key = { results[it].feed }) { index ->
-                            val result = results[index]
+                        items(activeState.items.size, key = { activeState.items[it].feed }) { index ->
+                            val result = activeState.items[index]
                             val followed = podcastId(result.feed) in library.index.follows
                             Row(Modifier.fillMaxWidth().heightIn(min = 66.dp), verticalAlignment = Alignment.CenterVertically,
                                 horizontalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -253,7 +305,7 @@ internal fun PodcastDiscoverScreen(navController: NavController) {
                                         if (result.author.isNotBlank()) Text(result.author, color = colors.secondary, fontSize = 12.sp, maxLines = 1)
                                     }
                                 }
-                                if (result.feed in pendingFollow) CircularProgressIndicator(Modifier.size(22.dp), strokeWidth = 2.dp)
+                                if (result.feed in pendingFollow) SkeletonMark(modifier = Modifier.size(22.dp))
                                 else RadioPill(stringResource(if (followed) R.string.podcast_following else R.string.podcast_follow), followed) {
                                     scope.launch {
                                         pendingFollow = pendingFollow + result.feed
@@ -262,7 +314,7 @@ internal fun PodcastDiscoverScreen(navController: NavController) {
                                                 val id = podcastId(result.feed)
                                                 if (library.index.shows[id] != null) PodcastLibrary.follow(context, id, !followed)
                                                 else {
-                                                    PodcastLibrary.saveFeed(context, PodcastNetwork.feed(result.feed), follow = true)
+                                                    PodcastLibrary.saveFeed(context, PodcastNetwork.feed(context, result.feed), follow = true)
                                                     PodcastWork.scheduleRefresh(context)
                                                 }
                                             }
@@ -276,13 +328,23 @@ internal fun PodcastDiscoverScreen(navController: NavController) {
                                 }
                             }
                         }
+                        if (activeState.loadingMore) item(key = "discover_loading_more") {
+                            Box(Modifier.fillMaxWidth().padding(vertical = 14.dp), contentAlignment = Alignment.Center) {
+                                SkeletonRows(color = colors.text)
+                            }
+                        } else if (activeState.error) item(key = "discover_retry") {
+                            val errRes = if (radioOffline(context)) R.string.podcast_offline else R.string.podcast_directory_error
+                            PodcastState(errRes) {
+                                if (hasQuery) viewModel.searchCatalog.retry() else viewModel.chartCatalog.retry()
+                            }
+                        }
                     }
                 }
                 item {
                     Column(Modifier.fillMaxWidth().padding(top = 14.dp), horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.spacedBy(7.dp)) {
                         Text(stringResource(R.string.podcast_sources), fontSize = 12.sp, color = colors.secondary)
-                        if (importing) CircularProgressIndicator(Modifier.size(22.dp), strokeWidth = 2.dp)
+                        if (importing) SkeletonMark(modifier = Modifier.size(22.dp))
                         else RadioPill(stringResource(R.string.podcast_import_opml)) { importFile.launch(arrayOf("*/*")) }
                     }
                 }

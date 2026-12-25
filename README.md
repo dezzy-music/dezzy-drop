@@ -40,6 +40,14 @@
 </div>
 
 
+## Download Dezzy / Descargar Dezzy
+
+Dezzy for Android is only published in [this repository's releases](https://github.com/dezzy-music/dezzy-drop/releases). Any other site offering it is not ours.
+
+Dezzy para Android solo se publica en [las versiones de este repositorio](https://github.com/dezzy-music/dezzy-drop/releases). Cualquier otra página que la ofrezca no es nuestra.
+
+**Languages finished:** English, Español, Français, Português (Brasil), Deutsch, Русский, 简体中文, हिन्दी, العربية, Azərbaycanca. The other languages are not complete yet and will be updated from time to time.
+
 > [!WARNING]
 > Mochy is still in beta, expect some bugs! Reporting them helps a lot.
 
@@ -268,6 +276,7 @@ Forks are welcome, that's what open source is for! Just two asks:
 - **Flow** by [A-EDev](https://github.com/A-EDev) ([Repository](https://github.com/Flow-Tube/Flow)) -- For the Videos tab, video player, Shorts, subscriptions, feeds and video downloads (GPL-3.0).
 - [CloudStream](https://github.com/recloudstream/cloudstream) by recloudstream contributors powers Movies and Series in Dezzy (GPL-3.0).
 - [yt-dlp](https://github.com/yt-dlp/yt-dlp) and [youtubedl-android](https://github.com/yausername/youtubedl-android) for public media extraction on Android.
+- **Seal** ([Repository](https://github.com/JunkFood02/Seal)) -- The link downloader is adapted from it (GPL-3.0). **Seal Plus** ([Repository](https://github.com/MaheshTechnicals/Sealplus)) -- Retry all, several links at once, the queue that survives closing, thumbnails and download fixes (GPL-3.0).
 - [FFmpeg](https://ffmpeg.org/) for muxing and audio conversion.
 - [gallery-dl](https://github.com/mikf/gallery-dl) for its open-source image gallery downloader.
 - **BitChord** by [ayhamo](https://github.com/ayhamo) ([Repository](https://github.com/ayhamo/BitChord)) -- Inspiration for the Automix-style cover art transition during CrossMix (GPL-3.0).

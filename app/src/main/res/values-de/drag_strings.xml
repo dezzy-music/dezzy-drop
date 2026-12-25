@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="drag_add_title">Zu %1$s hinzufügen</string>
+    <string name="drag_add">Hinzufügen</string>
+    <string name="drag_add_failed">Die Songs konnten nicht hinzugefügt werden</string>
+</resources>

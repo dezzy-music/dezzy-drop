@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="smart_shuffle_sheet_title">Qarışdırma</string>
+    <string name="smart_shuffle_off">Söndürülüb</string>
+    <string name="smart_shuffle_off_text">Mahnılar siyahıdakı sıra ilə.</string>
+    <string name="smart_shuffle_normal">Qarışdırma</string>
+    <string name="smart_shuffle_normal_text">Yalnız sizin mahnılarınızı qarışdırır.</string>
+    <string name="smart_shuffle_smart">Ağıllı</string>
+    <string name="smart_shuffle_smart_text">Mahnılarınızı siyahıya uyğun yeni mahnılarla qarışdırır.</string>
+    <string name="smart_shuffle_offline">İnternet lazımdır. Bağlantı olanda özü qayıdır.</string>
+    <string name="smart_shuffle_amount">Yeni mahnılar</string>
+    <string name="smart_shuffle_amount_text">Hər %1$d mahnınıza 1</string>
+    <string name="smart_shuffle_few">Az</string>
+    <string name="smart_shuffle_some">Normal</string>
+    <string name="smart_shuffle_more">Çox</string>
+    <string name="smart_shuffle_on_toast">Ağıllı qarışdırma açıldı</string>
+    <string name="smart_shuffle_for_list">Bu siyahı üçün</string>
+    <string name="smart_shuffle_mixing">Siyahınızla qarışdırılır</string>
+    <string name="smart_shuffle_add">Siyahıya əlavə et</string>
+    <string name="smart_shuffle_remove">Bu siyahı üçün təklif etmə</string>
+    <string name="smart_shuffle_added">%1$s siyahısına əlavə edildi</string>
+    <string name="smart_shuffle_removed">Bu siyahı üçün bir daha təklif edilməyəcək</string>
+</resources>

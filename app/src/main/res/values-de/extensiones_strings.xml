@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ext_all">Alle</string>
+    <string name="ext_chip">Erweiterungen</string>
+    <string name="ext_title">Erweiterungen für Filme und Serien</string>
+    <string name="ext_included">Enthalten</string>
+    <string name="ext_added">Von dir hinzugefügt</string>
+    <string name="ext_on">An</string>
+    <string name="ext_off">Aus</string>
+    <string name="ext_responds">Antwortet</string>
+    <string name="ext_no_response">Antwortet nicht</string>
+    <string name="ext_banner_down">%1$s antwortet nicht</string>
+    <string name="ext_checking">Wird geprüft…</string>
+    <string name="ext_add_link">Weitere per Link hinzufügen</string>
+    <string name="ext_link_hint">Link der Erweiterung einfügen</string>
+    <string name="ext_add">Hinzufügen</string>
+    <string name="ext_link_invalid">Dieser Link ist keine gültige Erweiterung.</string>
+    <string name="ext_added_ok">Hinzugefügt.</string>
+    <string name="ext_view_catalog">Katalog ansehen</string>
+    <string name="ext_test">Testen</string>
+    <string name="ext_turn_off">Ausschalten</string>
+    <string name="ext_turn_on">Einschalten</string>
+    <string name="ext_close">Schließen</string>
+    <string name="ext_none_title">Noch nichts enthalten</string>
+    <string name="ext_none_body">Dezzy bringt keine Inhalte mit. Füge eine Erweiterung per Link hinzu, was du siehst, hängt von ihr ab.</string>
+    <string name="ext_languages">Sprachen</string>
+    <string name="ext_author">Autor</string>
+    <string name="ext_version">Version</string>
+    <string name="ext_quality">Qualität</string>
+    <string name="ext_catalog_failed">Katalog konnte nicht geladen werden.</string>
+    <string name="ext_card_title">Enthaltene Erweiterungen sind bereit</string>
+    <string name="ext_card_body">Dezzy hat sie für dich hinzugefügt. Du kannst jede ausschalten.</string>
+    <string name="ext_card_ok">Verstanden</string>
+    <string name="ext_open_stream">Stream öffnen</string>
+    <string name="ext_reply_ms">Antwort in %1$d ms</string>
+    <string name="ext_open">Öffnen</string>
+    <plurals name="ext_plugins_count">
+        <item quantity="one">%1$d Plugin</item>
+        <item quantity="other">%1$d Plugins</item>
+    </plurals>
+</resources>

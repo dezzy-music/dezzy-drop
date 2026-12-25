@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dj_card_tagline">Dein DJ · %1$s</string>
+    <string name="dj_card_today">Heute lege ich %1$s auf.</string>
+    <string name="dj_card_join3">%1$s, %2$s und %3$s</string>
+    <string name="dj_card_today_none">Ich baue deine Session aus dem, was du hörst.</string>
+    <string name="dj_card_today_short">Heute: %1$s und %2$d weitere</string>
+    <string name="dj_card_today_short_one">Heute: %1$s</string>
+    <string name="dj_card_mood_cd">Stimmung wählen, aktuell %1$s</string>
+    <string name="dj_card_open_cd">Dein DJ, Kabine öffnen</string>
+    <string name="dj_card_on_air">Auf Sendung · %1$s</string>
+    <string name="dj_card_open">Kabine öffnen</string>
+    <string name="dj_card_follows">Als Nächstes: %1$s.</string>
+    <plurals name="dj_card_talk_in">
+        <item quantity="one">Ich melde mich in %1$d Song wieder.</item>
+        <item quantity="other">Ich melde mich in %1$d Songs wieder.</item>
+    </plurals>
+    <string name="dj_card_end_title">Session beenden?</string>
+    <string name="dj_card_end_body">Die Musik läuft weiter, der DJ hört nur auf zu sprechen.</string>
+    <string name="dj_card_keep">Weitermachen</string>
+    <string name="dj_card_first_label">Triff deinen DJ</string>
+    <string name="dj_card_first_title">Hallo, ich bin\ndein DJ</string>
+    <string name="dj_card_first_body">Ich stelle Sessions nach deinem Geschmack zusammen und rede zwischen den Songs. Du bringst deine eigenen Schlüssel mit.</string>
+    <string name="dj_card_first_short">Mit deinen eigenen Schlüsseln</string>
+    <string name="dj_card_meet">Kennenlernen</string>
+    <string name="dj_card_offline_tag">Dein DJ · %1$s · offline</string>
+    <string name="dj_card_offline_title">Keine Verbindung</string>
+    <string name="dj_card_offline_body">Ich spiele deine gespeicherte Musik und melde mich mit Stimme zurück, sobald wieder Netz da ist.</string>
+    <string name="dj_card_offline_start">Mit gespeicherter Musik starten</string>
+    <string name="dj_card_offline_none">Verbinde dich, damit der DJ deine Session bauen kann</string>
+    <string name="dj_card_offline_short">Deine gespeicherte Musik läuft weiter</string>
+</resources>

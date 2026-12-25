@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="txt_c_answered">%1$s が %2$d を返しました</string>
+    <string name="txt_c_asking_for_the_stream">ストリームを取得中…</string>
+    <string name="txt_c_didn_t_answer">%1$s から応答がありませんでした</string>
+    <string name="txt_c_find_the_song">曲を探す</string>
+    <string name="txt_c_lol_nice_try">惜しかったですね</string>
+    <string name="txt_c_no_matching_recording_of">「%1$s」に一致する音源が見つかりませんでした</string>
+    <string name="txt_c_no_matching_recording_on">%1$s に一致する音源が見つかりませんでした</string>
+    <string name="txt_c_not_on">%1$s にはありません</string>
+    <string name="txt_c_searching">%1$s を検索中…</string>
+</resources>

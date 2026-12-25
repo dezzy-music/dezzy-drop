@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="import_notice_channel">استيراد الموسيقى</string>
+    <string name="import_notice_finished">اكتمل الاستيراد</string>
+    <string name="import_notice_matched">تمت مطابقة %1$d من %2$d أغنية</string>
+    <string name="import_notice_resync_failed">تعذّرت إعادة مزامنة «%1$s». %2$s</string>
+    <string name="import_notice_up_to_date">«%1$s» محدّثة</string>
+    <string name="import_notice_many_added">أُضيفت أغانٍ جديدة: %1$d؛ وتم تحديث قوائم التشغيل: %2$d</string>
+    <string name="import_notice_many_failed">تعذّرت إعادة مزامنة %1$s</string>
+    <string name="media_info_copied">تم نسخ %1$s</string>
+    <string name="update_notice_available">صدر Dezzy %1$s</string>
+    <string name="update_notice_details">اضغط لمعرفة الجديد.</string>
+    <plurals name="import_notice_added_missing">
+        <item quantity="zero">لم تُضَف أي أغنية جديدة إلى “%2$s”. تعذّر العثور على %3$d أخرى في YouTube Music</item>
+        <item quantity="one">أُضيفت أغنية جديدة واحدة إلى “%2$s”. تعذّر العثور على %3$d أخرى في YouTube Music</item>
+        <item quantity="two">أُضيفت أغنيتان جديدتان إلى “%2$s”. تعذّر العثور على %3$d أخرى في YouTube Music</item>
+        <item quantity="few">أُضيفت %1$d أغانٍ جديدة إلى “%2$s”. تعذّر العثور على %3$d أخرى في YouTube Music</item>
+        <item quantity="many">أُضيف %1$d أغنيةً جديدةً إلى “%2$s”. تعذّر العثور على %3$d أخرى في YouTube Music</item>
+        <item quantity="other">أُضيفت %1$d أغنية جديدة إلى “%2$s”. تعذّر العثور على %3$d أخرى في YouTube Music</item>
+    </plurals>
+    <plurals name="import_notice_added">
+        <item quantity="zero">لم تُضَف أي أغنية جديدة إلى “%2$s”</item>
+        <item quantity="one">أُضيفت أغنية جديدة واحدة إلى “%2$s”</item>
+        <item quantity="two">أُضيفت أغنيتان جديدتان إلى “%2$s”</item>
+        <item quantity="few">أُضيفت %1$d أغانٍ جديدة إلى “%2$s”</item>
+        <item quantity="many">أُضيفت %1$d أغنيةً جديدةً إلى “%2$s”</item>
+        <item quantity="other">أُضيفت %1$d أغنية جديدة إلى “%2$s”</item>
+    </plurals>
+    <plurals name="import_notice_missing">
+        <item quantity="zero">كل الأغاني الجديدة موجودة في YouTube Music</item>
+        <item quantity="one">تعذّر العثور على أغنية جديدة واحدة في YouTube Music</item>
+        <item quantity="two">تعذّر العثور على أغنيتين جديدتين في YouTube Music</item>
+        <item quantity="few">تعذّر العثور على %1$d أغانٍ جديدة في YouTube Music</item>
+        <item quantity="many">تعذّر العثور على %1$d أغنيةً جديدةً في YouTube Music</item>
+        <item quantity="other">تعذّر العثور على %1$d أغنية جديدة في YouTube Music</item>
+    </plurals>
+    <plurals name="import_notice_many_current">
+        <item quantity="zero">قوائم التشغيل المستوردة لديك محدّثة</item>
+        <item quantity="one">قائمة التشغيل المستوردة لديك محدّثة</item>
+        <item quantity="two">قائمتا التشغيل المستوردتان لديك محدّثتان</item>
+        <item quantity="few">%1$d قوائم تشغيل مستوردة لديك محدّثة</item>
+        <item quantity="many">%1$d قائمةَ تشغيل مستوردةً لديك محدّثة</item>
+        <item quantity="other">%1$d قائمة تشغيل مستوردة لديك محدّثة</item>
+    </plurals>
+</resources>

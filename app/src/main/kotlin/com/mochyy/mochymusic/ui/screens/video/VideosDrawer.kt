@@ -14,7 +14,6 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
@@ -70,8 +69,7 @@ internal fun VideosDrawerContent(
     val isNotes = currentRoute == "notes"
     val isSettings = currentRoute.startsWith("settings")
 
-    val appBarHeight = com.mochyy.mochymusic.LocalAppBarHeight.current
-    val tint = if (palette.isDark) Color(0xCF121112) else Color(0xDCF5F2F3)
+    val tint = if (palette.isDark) Color(0xF0121112) else Color(0xF2F5F2F3)
     ModalDrawerSheet(
         modifier = Modifier.width(296.dp),
         drawerContainerColor = Color.Transparent,
@@ -91,8 +89,8 @@ internal fun VideosDrawerContent(
                     Modifier
                         .fillMaxHeight()
                         .statusBarsPadding()
-                        .navigationBarsPadding()
-                        .padding(start = 14.dp, end = 14.dp, top = 12.dp, bottom = 12.dp + appBarHeight),
+                        // the bar, the mini player and the system buttons all sit over the foot of the drawer
+                        .padding(start = 14.dp, end = 14.dp, top = 12.dp, bottom = 12.dp + com.mochyy.mochymusic.ui.screens.songdna.dnaBottomPadding()),
             ) {
                 DrawerBrandHeader()
 

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="stats_viaje_tab_days">أيام</string>
+    <string name="stats_viaje_tab_hours">ساعات</string>
+    <string name="stats_viaje_best_day">أفضل يوم لك</string>
+    <string name="stats_viaje_best_month">أفضل شهر لك</string>
+    <string name="stats_viaje_streak">أطول سلسلة متتالية</string>
+    <string name="stats_viaje_vs">من %1$s</string>
+    <string name="stats_viaje_vs_so_far">من %1$s حتى الآن</string>
+    <string name="stats_viaje_night">منها ليلًا</string>
+    <string name="stats_viaje_other_hour">ساعتك الأخرى</string>
+    <string name="stats_viaje_rare">شبه أبدًا</string>
+    <string name="stats_viaje_marbles">موسيقاك، حجرًا بحجر</string>
+    <string name="stats_viaje_open_artist">افتح %1$s</string>
+    <plurals name="stats_viaje_days">
+        <item quantity="zero">بلا أيام</item>
+        <item quantity="one">يوم واحد</item>
+        <item quantity="two">يومان</item>
+        <item quantity="few">%1$s أيام</item>
+        <item quantity="many">%1$s يومًا</item>
+        <item quantity="other">%1$s يوم</item>
+    </plurals>
+</resources>

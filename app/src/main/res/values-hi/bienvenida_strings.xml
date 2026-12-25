@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="intro_face_close">बंद करें</string>
+    <string name="intro_look_light">हल्का</string>
+    <string name="intro_look_dark">गहरा</string>
+    <string name="intro_lang_title">हम कौन सी भाषा बोलें?</string>
+    <string name="intro_lang_sub">आप इसे कभी भी बदल सकते हैं।</string>
+    <string name="intro_lang_phone">आपके फ़ोन की भाषा</string>
+    <string name="intro_lang_ru">रूसी</string>
+    <string name="intro_lang_de">जर्मन</string>
+    <string name="intro_lang_az">अज़रबैजानी</string>
+    <string name="intro_face_title">आप इसे कैसे देखना चाहेंगे?</string>
+    <string name="intro_face_sub">वही ऐप, वही संगीत। सिर्फ़ डिज़ाइन बदलता है। दोनों चेहरे तस्वीर वाले बैकग्राउंड के साथ काम करते हैं।</string>
+    <string name="intro_face_mochy_desc">काला, ग्लासी, फ़्लोटिंग पट्टी के साथ</string>
+    <string name="intro_face_dezzy_desc">गर्म, आपके संगीत के रंगों के साथ</string>
+    <string name="intro_face_use_mochy">Mochy इस्तेमाल करें</string>
+    <string name="intro_face_use_dezzy">Dezzy इस्तेमाल करें</string>
+    <string name="intro_face_full_hint">पूरी स्क्रीन पर देखने के लिए एक पर टैप करें</string>
+    <string name="intro_face_swipe">दूसरा देखने के लिए स्वाइप करें।</string>
+    <string name="intro_look_title">इसे अपना बनाएँ</string>
+    <string name="intro_look_sub">बैकग्राउंड और रंग। या इसे छोड़कर आगे बढ़ें।</string>
+    <string name="intro_look_image">आपकी तस्वीर</string>
+    <string name="intro_look_image_failed">वह तस्वीर इस्तेमाल नहीं हो सकी। कोई और आज़माएँ।</string>
+</resources>

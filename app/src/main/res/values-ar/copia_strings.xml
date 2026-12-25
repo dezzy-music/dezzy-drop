@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="copia_toggle_title">نسخة من هاتفي بالكامل</string>
+    <string name="copia_toggle_sub">تُنسخ قوائم التشغيل والأغاني المحفوظة والألبومات والفنانون والسجل والراديو والبودكاست والكتب الصوتية إلى حاسوبك، ثم التغييرات فقط. لا تُنسخ أبداً كلمات المرور أو المفاتيح.</string>
+    <string name="copia_off">متوقف. لا يُنسخ شيء.</string>
+    <string name="copia_running">جارٍ النسخ… %1$d من %2$d</string>
+    <string name="copia_failed">انقطع. يستأنف عندما يعود حاسوبك.</string>
+    <string name="copia_never">بانتظار النسخة الأولى</string>
+    <string name="copia_last">آخر نسخة: %1$s</string>
+    <string name="copia_counts">%1$d قائمة تشغيل، %2$d أغنية</string>
+    <string name="copia_now">انسخ الآن</string>
+    <string name="sigue_moved_title">نُقل إلى حاسوبك</string>
+    <string name="sigue_moved_sub">اضغط لإعادته</string>
+</resources>

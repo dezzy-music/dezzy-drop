@@ -10,6 +10,8 @@ import androidx.navigation.NavController
 import com.mochyy.mochymusic.ui.utils.resize
 import com.mochyy.mochymusic.utils.ArtistPageCache
 import com.mochyy.mochymusic.viewmodels.ArtistSimilarViewModel
+import com.mochyy.mochymusic.R
+import androidx.compose.ui.res.stringResource
 
 /** "similar to <artist>": the artists around them, the playlists they're on, those artists' songs */
 @Composable
@@ -26,10 +28,10 @@ fun ArtistSimilarScreen(
         navController = navController,
         bandImageUrl = header?.bannerUrl
             ?: (page?.artist?.thumbnail ?: viewModel.picks?.artistThumbnailUrl)?.resize(544, 544),
-        smallLine = "similar to",
+        smallLine = stringResource(R.string.txt_similar_to),
         bigLine = header?.name ?: page?.artist?.title ?: viewModel.picks?.artistName.orEmpty(),
         groups = groups,
         deepLoading = deepLoading,
-        artistsTitle = "Similar Artist",
+        artistsTitle = stringResource(R.string.artist_similar),
     )
 }

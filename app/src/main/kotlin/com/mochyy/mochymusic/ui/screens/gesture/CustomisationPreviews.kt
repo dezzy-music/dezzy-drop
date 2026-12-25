@@ -22,6 +22,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawWithCache
+import androidx.compose.ui.graphics.graphicsLayer
+import com.mochyy.mochymusic.cast.TvStyle
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
@@ -219,6 +221,111 @@ internal fun HomeStylePreview(style: HomeStyle, coverRadius: Dp) {
             Bar(44.dp, 5.dp)
             Spacer(Modifier.height(6.dp))
             Shelf(radius)
+        }
+    }
+}
+
+// the four screens Dezzy draws on the tv, as the same bars and blocks the other previews use
+@Composable
+internal fun TvStylePreview(style: TvStyle) {
+    when (style) {
+        TvStyle.LYRICS -> Column(
+            verticalArrangement = Arrangement.spacedBy(7.dp),
+            modifier = Modifier.fillMaxSize().padding(start = 12.dp, top = 18.dp),
+        ) {
+            Bar(70.dp, 7.dp, BoneDim)
+            Bar(100.dp, 9.dp)
+            Bar(86.dp, 9.dp)
+            Bar(64.dp, 7.dp, BoneDim)
+        }
+        TvStyle.COVER -> Column(
+            horizontalAlignment = Alignment.CenterHorizontally,
+            modifier = Modifier.fillMaxSize().padding(top = 14.dp),
+        ) {
+            Box(Modifier.size(78.dp).background(ArtLight, RoundedCornerShape(8.dp)))
+            Spacer(Modifier.height(10.dp))
+            TitleBars()
+        }
+        TvStyle.POLAROID -> Box(contentAlignment = Alignment.TopCenter, modifier = Modifier.fillMaxSize().padding(top = 14.dp)) {
+            Column(
+                modifier = Modifier
+                    .graphicsLayer { rotationZ = -4f }
+                    .size(width = 86.dp, height = 104.dp)
+                    .background(Ink, RoundedCornerShape(3.dp))
+                    .padding(7.dp),
+            ) {
+                Box(Modifier.fillMaxWidth().height(66.dp).background(ArtFill))
+                Spacer(Modifier.height(8.dp))
+                Bar(40.dp, 4.dp, Bone)
+            }
+        }
+        // the video across the card with its subtitle lines at the foot
+        TvStyle.VIDEO -> Box(Modifier.fillMaxSize().background(ArtFill)) {
+            Column(
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(4.dp),
+                modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 22.dp),
+            ) {
+                Bar(84.dp, 5.dp)
+                Bar(58.dp, 5.dp)
+            }
+        }
+        // spinning vinyl disc with radial spectrum ring
+        TvStyle.RING -> Box(contentAlignment = Alignment.Center, modifier = Modifier.fillMaxSize()) {
+            androidx.compose.foundation.Canvas(modifier = Modifier.size(116.dp)) {
+                val cx = size.width / 2f
+                val cy = size.height / 2f
+                val inner = size.minDimension * 0.34f
+                for (i in 0 until 32) {
+                    val ang = (i / 32.0) * kotlin.math.PI * 2.0
+                    val amp = 0.25f + 0.75f * kotlin.math.abs(kotlin.math.sin(i * 0.85)).toFloat()
+                    val outer = inner + size.minDimension * 0.14f * amp
+                    drawLine(
+                        color = ArtLight.copy(alpha = 0.9f),
+                        start = androidx.compose.ui.geometry.Offset(
+                            cx + (kotlin.math.cos(ang) * inner).toFloat(),
+                            cy + (kotlin.math.sin(ang) * inner).toFloat(),
+                        ),
+                        end = androidx.compose.ui.geometry.Offset(
+                            cx + (kotlin.math.cos(ang) * outer).toFloat(),
+                            cy + (kotlin.math.sin(ang) * outer).toFloat(),
+                        ),
+                        strokeWidth = 2.5f,
+                    )
+                }
+                drawCircle(color = Color(0xFF0E0E12), radius = size.minDimension * 0.31f)
+                drawCircle(brush = ArtFill, radius = size.minDimension * 0.15f)
+                drawCircle(color = Color(0xFF0E0E12), radius = size.minDimension * 0.03f)
+            }
+        }
+        // left cover + right faded lyrics + low equalizer bars
+        TvStyle.PULSE -> Box(modifier = Modifier.fillMaxSize().padding(12.dp)) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
+                modifier = Modifier.fillMaxWidth().padding(bottom = 26.dp),
+            ) {
+                Box(Modifier.size(44.dp).background(ArtLight, RoundedCornerShape(6.dp)))
+                Column(verticalArrangement = Arrangement.spacedBy(5.dp), modifier = Modifier.weight(1f)) {
+                    Bar(44.dp, 5.dp, BoneDim)
+                    Bar(66.dp, 7.dp)
+                    Bar(52.dp, 5.dp, BoneDim)
+                }
+            }
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(3.dp),
+                verticalAlignment = Alignment.Bottom,
+                modifier = Modifier.align(Alignment.BottomCenter).fillMaxWidth().height(20.dp),
+            ) {
+                listOf(0.4f, 0.7f, 0.5f, 0.9f, 0.6f, 0.8f, 0.4f, 0.65f, 0.95f, 0.5f, 0.75f, 0.45f).forEach { h ->
+                    Box(
+                        modifier = Modifier
+                            .weight(1f)
+                            .height((18f * h).dp)
+                            .background(Bone.copy(alpha = 0.45f), RoundedCornerShape(1.5.dp)),
+                    )
+                }
+            }
         }
     }
 }

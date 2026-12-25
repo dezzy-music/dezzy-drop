@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="catalog_kind_source">Quellen</string>
+    <string name="catalog_kind_theme">Themes</string>
+    <string name="catalog_unavailable">Derzeit nicht verfügbar</string>
+    <string name="catalog_unavailable_short">NICHT VERFÜGBAR</string>
+    <string name="catalog_from">Katalog: %1$s</string>
+    <string name="catalog_sources_title">Katalogquellen</string>
+    <string name="catalog_sources_body">Der Store vereint die Module aus diesen GitHub-Katalogen ohne Duplikate. Der integrierte Katalog kann deaktiviert, aber nicht gelöscht werden.</string>
+    <string name="catalog_factory">Integrierter Katalog</string>
+    <string name="catalog_add_hint">Adresse einer weiteren catalog.json</string>
+    <string name="catalog_add_rejected">Diese Adresse funktioniert nicht, steht bereits in der Liste oder das Limit an Katalogen ist erreicht.</string>
+    <string name="catalog_add">Katalog hinzufügen</string>
+</resources>

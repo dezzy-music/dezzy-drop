@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mapv2_close">बंद करें</string>
+    <string name="mapv2_retry">पुन: प्रयास करें</string>
+    <string name="expv2_resume">सुनना जारी रखें</string>
+    <string name="mapv2_today">आज दुनिया में</string>
+    <string name="mapv2_progress">%1$d देशों का</string>
+    <string name="mapv2_number_ones">नंबर 1 गाने</string>
+    <string name="mapv2_your_music">आपका संगीत · %1$d</string>
+    <string name="mapv2_checking_music">चार्ट में आपका संगीत ढूँढ रहे हैं…</string>
+    <string name="mapv2_no_matches">आपके गाने अभी इन चार्ट में नहीं हैं। दुनिया के नंबर 1 गाने देखें।</string>
+    <string name="mapv2_unavailable">चार्ट उपलब्ध नहीं हैं</string>
+    <string name="mapv2_offline">ऑफ़लाइन</string>
+    <string name="mapv2_try_later">कनेक्शन मिलने पर देशों के चार्ट दिखेंगे।</string>
+    <string name="mapv2_saved">सेव किए गए चार्ट दिखाए जा रहे हैं। उपलब्ध होने पर ये अपडेट होंगे।</string>
+    <string name="mapv2_country_rank">%1$s · नंबर %2$d</string>
+    <string name="mapv2_country_empty">इस देश का चार्ट अभी उपलब्ध नहीं है।</string>
+    <string name="mapv2_youtube_music">YouTube Music</string>
+    <string name="mapv2_country_top">टॉप %1$d · आज</string>
+    <string name="mapv2_preparing">गाने ला रहे हैं…</string>
+    <string name="mapv2_unplayable">कुछ गाने बजाने के लिए नहीं मिल सके।</string>
+    <string name="mapv2_artist_streams">%1$s · नवीनतम दिन पर %2$s स्ट्रीम</string>
+    <string name="expv2_top_song">%1$s में नंबर 1: %2$s</string>
+    <string name="expv2_one_year">1 साल पहले</string>
+    <string name="expv2_no_past">एक साल पहले आपने जो सुना था, वह यहाँ दिखेगा।</string>
+    <string name="expv2_no_week">अपना हफ़्ता यहाँ देखने के लिए थोड़ा सुनें।</string>
+    <string name="expv2_no_book">कोई किताब शुरू करें और सुनना जारी रखने के लिए यहाँ लौटें।</string>
+    <string name="expv2_today_experience">आज · %1$s</string>
+    <string name="expv2_world_headline">अभी क्या बज रहा है\nइन %1$d देशों में</string>
+</resources>

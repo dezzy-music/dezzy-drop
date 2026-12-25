@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="videos_coming_soon">即将推出</string>
+    <string name="videos_credit_flow">Videos based on Flow by A-EDev</string>
+    <string name="videos_drawer_shorts">Shorts</string>
+    <string name="videos_drawer_channels">你的频道</string>
+    <string name="videos_drawer_settings">视频设置</string>
+    <string name="watch_in_videos">在视频中观看</string>
+    <string name="watch_in_videos_not_found">未找到此歌曲对应的视频</string>
+    <string name="artist_view_channel">查看频道</string>
+    <string name="channel_open_in_music">在音乐中打开</string>
+    <string name="search_see_more_in_videos">在视频中查看更多</string>
+    <string name="library_downloaded_videos">已下载的视频</string>
+    <string name="library_downloaded_videos_search">搜索已下载的视频</string>
+    <string name="vid_import_youtube_account_header">YouTube 账号</string>
+    <string name="vid_import_youtube_account_title">从我的 YouTube 账号导入</string>
+    <string name="vid_import_youtube_account_summary">复制订阅、歌单、喜欢、稍后观看及可选历史记录</string>
+    <string name="vid_import_youtube_account_not_signed_in">请先在“设置 → 账号”中登录 YouTube 账号。</string>
+    <string name="vid_import_youtube_account_history">YouTube 历史记录</string>
+    <string name="vid_import_youtube_account_importing">正在从 YouTube 导入…</string>
+    <string name="vid_import_youtube_account_done">已导入：%1$s</string>
+</resources>

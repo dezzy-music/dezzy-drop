@@ -4,6 +4,9 @@ package com.mochyy.mochymusic.utils
 
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
+import com.mochyy.mochymusic.constants.AccountChannelHandleKey
+import com.mochyy.mochymusic.constants.AccountEmailKey
+import com.mochyy.mochymusic.constants.AccountNameKey
 import com.mochyy.mochymusic.constants.AuthUserKey
 import com.mochyy.mochymusic.constants.DataSyncIdKey
 import com.mochyy.mochymusic.constants.PageIdKey
@@ -24,6 +27,7 @@ import com.mochyy.mochymusic.constants.OpenRouterApiKey
 import com.mochyy.mochymusic.constants.ProxyPasswordKey
 import com.mochyy.mochymusic.constants.TurnstileBypassTokenKey
 import com.mochyy.mochymusic.constants.VisitorDataKey
+import com.mochyy.mochymusic.constants.YtAccountIsPremiumKey
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
@@ -49,10 +53,14 @@ class SecretPreferences(private val raw: DataStore<Preferences>) : DataStore<Pre
         return unsealMemoized(stored)
     }
 
-    // upgrade plain or old enc1 secrets to the new random-key vault on boot
+    // upgrade plain or old enc1 secrets to the new random-key vault on boot, and drop unreadable restored secrets
     suspend fun sealLeftovers() {
         val stored = raw.data.first()
-        if (SecretKeys.none { key -> stored[key]?.let { SecretVault.needsUpgrade(it) } == true }) return
+        val hasUpgradeOrUnreadable = SecretKeys.any { key ->
+            val value = stored[key] ?: return@any false
+            SecretVault.needsUpgrade(value) || SecretVault.open(value, SecretVault.SettingsDomain) == null
+        }
+        if (!hasUpgradeOrUnreadable) return
         raw.updateData { seal(unsealMemoized(it), it) }
     }
 
@@ -85,15 +93,23 @@ class SecretPreferences(private val raw: DataStore<Preferences>) : DataStore<Pre
         fun unseal(stored: Preferences): Preferences {
             val out = stored.toMutablePreferences()
             val active = ArrayList<String>(SecretKeys.size)
+            var droppedYouTubeCookie = false
             for (key in SecretKeys) {
                 val value = stored[key] ?: continue
                 val plain = SecretVault.open(value, SecretVault.SettingsDomain)
                 if (plain == null) {
                     out.remove(key)
+                    if (key == InnerTubeCookieKey) droppedYouTubeCookie = true
                 } else {
                     if (plain != value) out[key] = plain
                     if (key != VisitorDataKey && plain.isNotBlank()) active += plain
                 }
+            }
+            if (droppedYouTubeCookie) {
+                out.remove(AccountNameKey)
+                out.remove(AccountEmailKey)
+                out.remove(AccountChannelHandleKey)
+                out.remove(YtAccountIsPremiumKey)
             }
             com.mochyy.mochymusic.modules.security.SecretGuard.register("settings", *active.toTypedArray())
             return out.toPreferences()

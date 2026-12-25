@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_np_2x2">再生中 2×2</string>
+    <string name="widget_np_4x1">再生中 4×1</string>
+    <string name="widget_np_4x2">再生中 4×2</string>
+    <string name="widget_np_description">前へ・再生・次へを備えた再生中カード</string>
+    <string name="widget_np_pill_description">高評価・再生・リピート操作を備えたスリムな再生中ピル</string>
+    <string name="widget_np_preview_title_artist">曲名 - アーティスト</string>
+    <string name="widget_np_lyrics_loading">歌詞を探しています…</string>
+    <string name="widget_np_lyrics_not_synced">この曲の歌詞は同期されていません</string>
+    <string name="widget_np_time_zero">00:00</string>
+</resources>

@@ -34,6 +34,8 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.sync.Semaphore
 import kotlinx.coroutines.sync.withPermit
 import java.util.concurrent.ConcurrentHashMap
+import com.mochyy.mochymusic.R
+import com.mochyy.mochymusic.i18n.appText
 
 data class ServiceHomeFeed(
     val serviceId: String,
@@ -85,7 +87,7 @@ object ServiceHomeProvider {
             .split(",", "&", "feat.", "ft.")
             .map { it.trim() }
             .filter { it.isNotEmpty() }
-            .ifEmpty { listOf(track.artist.ifBlank { "Unknown" }) }
+            .ifEmpty { listOf(track.artist.ifBlank { appText(R.string.fx_state_unknown) }) }
             .map { CatalogArtistRef(name = it, id = null) }
         return SongItem(
             id = syntheticId,
@@ -234,7 +236,7 @@ object ServiceHomeProvider {
                                 title = artist.name,
                                 items = items,
                                 thumbnailUrl = artist.artworkUrl,
-                                label = "More like",
+                                label = appText(R.string.home_more_like),
                             )
                         } else null
                     }
@@ -253,7 +255,7 @@ object ServiceHomeProvider {
                                 title = trackSeed.title,
                                 items = items,
                                 thumbnailUrl = trackSeed.artworkUrl,
-                                label = "Because you like",
+                                label = appText(R.string.home_because_you_like),
                             )
                         } else null
                     } else null
@@ -270,7 +272,7 @@ object ServiceHomeProvider {
             }
             if (shortRotationItems.size >= 4) {
                 homeSections += HomePage.Section(
-                    title = "Your $serviceName Rotation",
+                    title = appText(R.string.txt_your_rotation, serviceName),
                     label = serviceName,
                     thumbnail = shortRotationItems.firstOrNull()?.thumbnail,
                     items = shortRotationItems,
@@ -284,7 +286,7 @@ object ServiceHomeProvider {
             }
             if (longFavItems.size >= 4) {
                 homeSections += HomePage.Section(
-                    title = "All-Time $serviceName Favorites",
+                    title = appText(R.string.txt_all_time_favorites, serviceName),
                     label = serviceName,
                     thumbnail = longFavItems.firstOrNull()?.thumbnail,
                     items = longFavItems,
@@ -415,7 +417,7 @@ object ServiceHomeProvider {
             .filter { (k, v) -> k.isNotBlank() && v.isNotEmpty() }
             .take(10)
             .map { (_, songs) ->
-                val displayName = songs.first().artists.firstOrNull()?.name ?: "Artist"
+                val displayName = songs.first().artists.firstOrNull()?.name ?: appText(R.string.item_kind_artist)
                 ArtistGroup(
                     artistName = displayName,
                     artistId = null,

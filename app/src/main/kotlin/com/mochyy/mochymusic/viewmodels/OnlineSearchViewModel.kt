@@ -59,6 +59,8 @@ import kotlinx.coroutines.sync.Semaphore
 import kotlinx.coroutines.sync.withPermit
 import kotlinx.coroutines.withContext
 import javax.inject.Inject
+import com.mochyy.mochymusic.R
+import com.mochyy.mochymusic.i18n.appText
 
 @HiltViewModel
 class OnlineSearchViewModel
@@ -310,12 +312,12 @@ constructor(
                     withContext(Dispatchers.Main) {
                         playerConnection.playQueue(
                             ListQueue(
-                                title = "${seed.title} Radio",
+                                title = appText(R.string.radio_queue_title, seed.title),
                                 items = items.map { it.toMediaItem() },
                             ),
                         )
                     }
-                    TopToaster.show("Started $serviceName Radio (${items.size} tracks)", thumbnail = seed.artworkUrl)
+                    TopToaster.show(appText(R.string.txt_started_radio_tracks, serviceName, items.size), thumbnail = seed.artworkUrl)
                 }
             } finally {
                 withContext(Dispatchers.Main) {
@@ -353,12 +355,12 @@ constructor(
                     withContext(Dispatchers.Main) {
                         playerConnection.playQueue(
                             ListQueue(
-                                title = "${artist.name} Radio",
+                                title = appText(R.string.radio_queue_title, artist.name),
                                 items = items.map { it.toMediaItem() },
                             ),
                         )
                     }
-                    TopToaster.show("Started ${artist.name} Radio ($serviceName)", thumbnail = artist.artworkUrl)
+                    TopToaster.show(appText(R.string.txt_started_radio, artist.name, serviceName), thumbnail = artist.artworkUrl)
                 }
             } finally {
                 withContext(Dispatchers.Main) {

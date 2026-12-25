@@ -12,7 +12,6 @@ import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import com.mochyy.mochymusic.R
-import com.mochyy.mochymusic.utils.AppIconFamily
 import com.mochyy.mochymusic.utils.AppIcons
 import com.mochyy.mochymusic.utils.AppMarkKind
 
@@ -20,19 +19,12 @@ import com.mochyy.mochymusic.utils.AppMarkKind
 fun rememberAppMarkPainter(videoHeader: Boolean = false): Painter {
     val context = LocalContext.current
     val version by AppIcons.markChangeFlow(context).collectAsState(initial = 0L)
-    if (videoHeader) return painterResource(remember(version) { AppIcons.videoMarkRes(context) })
-    val kind = remember(version) { AppIcons.activeMarkKind(context) }
-    return when (kind) {
-        AppMarkKind.CustomSvg -> {
-            val bmp = remember(version) { AppIcons.customSvgMonoBitmap(context, sizePx = 192) }
-            if (bmp != null) {
-                remember(bmp) { BitmapPainter(bmp.asImageBitmap()) }
-            } else {
-                painterResource(R.drawable.small_icon_d)
-            }
-        }
-        AppMarkKind.Star -> painterResource(R.drawable.small_icon_star)
-        AppMarkKind.DPlay -> painterResource(R.drawable.small_icon_d)
+    val mark = remember(version, videoHeader) { AppIcons.brandMark(context, sizePx = 192) }
+    val bmp = mark.bitmap
+    return if (bmp != null) {
+        remember(bmp) { BitmapPainter(bmp.asImageBitmap()) }
+    } else {
+        painterResource(mark.resId)
     }
 }
 
@@ -40,17 +32,15 @@ fun rememberAppMarkPainter(videoHeader: Boolean = false): Painter {
 fun rememberAppTabPainters(): Pair<Painter, Painter> {
     val context = LocalContext.current
     val version by AppIcons.markChangeFlow(context).collectAsState(initial = 0L)
-    val customActive = remember(version) { AppIcons.isCustomSvgActive(context) }
-    if (customActive) {
-        val bmp = remember(version) { AppIcons.customSvgMonoBitmap(context, sizePx = 192) }
-        if (bmp != null) {
-            val painter = remember(bmp) { BitmapPainter(bmp.asImageBitmap()) }
-            return painter to painter
-        }
+    val mark = remember(version) { AppIcons.brandMark(context, sizePx = 192) }
+    val bmp = mark.bitmap
+    if (bmp != null) {
+        val painter = remember(bmp) { BitmapPainter(bmp.asImageBitmap()) }
+        return painter to painter
     }
-    return when (remember(version) { AppIcons.current(context).family }) {
-        AppIconFamily.Star -> painterResource(R.drawable.small_icon_star) to painterResource(R.drawable.nav_star_filled)
-        AppIconFamily.Anime -> painterResource(R.drawable.small_icon_anime) to painterResource(R.drawable.small_icon_anime)
-        AppIconFamily.DPlay -> painterResource(R.drawable.nav_d_outline) to painterResource(R.drawable.nav_d_filled)
+    return when (mark.kind) {
+        AppMarkKind.Star -> painterResource(R.drawable.small_icon_star) to painterResource(R.drawable.nav_star_filled)
+        AppMarkKind.Anime -> painterResource(R.drawable.small_icon_anime) to painterResource(R.drawable.small_icon_anime)
+        AppMarkKind.DPlay, AppMarkKind.CustomSvg -> painterResource(R.drawable.nav_d_outline) to painterResource(R.drawable.nav_d_filled)
     }
 }

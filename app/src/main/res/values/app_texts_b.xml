@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="txt_b_flac_lossless">FLAC · lossless</string>
+    <string name="txt_b_original_lossless">Original · lossless</string>
+    <string name="txt_b_kbps">%1$d Kbps</string>
+    <string name="txt_b_not_available">N/A</string>
+    <string name="txt_b_starting">Starting…</string>
+    <string name="txt_b_resample_failed">Failed to resample audio: %1$s</string>
+    <string name="txt_b_fingerprint_failed">Failed to generate fingerprint: %1$s</string>
+    <string name="txt_b_unknown_error">Unknown error</string>
+    <string name="txt_b_unknown_title">Unknown Title</string>
+    <string name="txt_b_unknown_channel">Unknown Channel</string>
+    <string name="txt_b_shader_missing">%1$s isn\'t in the module</string>
+    <string name="txt_b_shader_too_big">%1$s is bigger than %2$d KB</string>
+    <string name="txt_b_shader_convert_failed">%1$s: couldn\'t convert shader for this Android version</string>
+    <string name="txt_b_shader_nested">%1$s: nested shader inputs need Android 13</string>
+    <string name="txt_b_engine_error">engine error</string>
+    <string name="txt_b_listenbrainz_answered">ListenBrainz answered %1$d</string>
+    <string name="txt_b_streamed">Streamed</string>
+    <string name="txt_b_premiered">Premiered</string>
+    <string name="txt_b_navidrome_not_installed">Navidrome pack is not installed.</string>
+    <string name="txt_b_navidrome_unreachable">Failed to reach Navidrome server.</string>
+    <string name="txt_b_asking_license">Asking for a license on this phone…</string>
+    <string name="txt_b_decoding_start">Decoding the start of the song, muted…</string>
+    <string name="txt_b_asking_lyrics">Asking %1$s for the lyrics…</string>
+    <string name="txt_b_no_lyrics_for">No lyrics for “%1$s”</string>
+    <string name="txt_b_asking_about_song">Asking %1$s about the song…</string>
+    <string name="txt_b_nothing_about">Nothing about “%1$s”</string>
+    <string name="txt_b_written_by">written by %1$s</string>
+    <string name="txt_b_says_about">says what it\'s about</string>
+    <string name="txt_b_empty_answer">An answer with nothing in it</string>
+    <plurals name="txt_b_timed_lines">
+        <item quantity="one">%1$d timed line · “%2$s”</item>
+        <item quantity="other">%1$d timed lines · “%2$s”</item>
+    </plurals>
+    <plurals name="txt_b_plain_lines">
+        <item quantity="one">%1$d plain line · “%2$s”</item>
+        <item quantity="other">%1$d plain lines · “%2$s”</item>
+    </plurals>
+    <plurals name="txt_b_licensed">
+        <item quantity="one">Licensed on this phone (Widevine %1$s, %2$d key)</item>
+        <item quantity="other">Licensed on this phone (Widevine %1$s, %2$d keys)</item>
+    </plurals>
+</resources>

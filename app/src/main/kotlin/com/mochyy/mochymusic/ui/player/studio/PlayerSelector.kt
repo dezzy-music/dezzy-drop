@@ -184,6 +184,8 @@ fun PlayerSelectorOverlay(
     /** optional editor callback when editing a lock screen style (style + optional custom module) */
     onEditLock: ((LockScreenStyle, ModuleStyle?) -> Unit)? = null,
     modifier: Modifier = Modifier,
+    /** the Classic's cards: card index to the background it shows */
+    classicBackgrounds: Map<Int, com.mochyy.mochymusic.constants.ClassicBackgroundStyle> = emptyMap(),
 ) {
     val shown by remember(studio) { derivedStateOf { studio.selector.value > 0.0005f || studio.stage == StudioStage.SELECTOR } }
     if (!shown) return
@@ -552,8 +554,11 @@ fun PlayerSelectorOverlay(
                     val style = styles[index]
                     val column = studio.columnOf(index)
                     val row = studio.rowOf(index)
+                    val classicBackground = classicBackgrounds[index]
                     val cardKey: Any = if (style == PlayerStyle.MODULE) {
                         moduleStyleAt(styles, index)?.key ?: "module:$index"
+                    } else if (classicBackground != null) {
+                        "classic:$index"
                     } else {
                         style
                     }
@@ -590,7 +595,9 @@ fun PlayerSelectorOverlay(
                                 PlayerStyle.MODULE -> CompositionLocalProvider(LocalModuleStyle provides moduleStyleAt(styles, index)) {
                                     AlternatePlayerStyle(style = style, actions = previewActions, preview = true, modifier = Modifier.fillMaxSize())
                                 }
-                                else -> AlternatePlayerStyle(style = style, actions = previewActions, preview = true, modifier = Modifier.fillMaxSize())
+                                else -> CompositionLocalProvider(com.mochyy.mochymusic.ui.player.styles.LocalClassicBackground provides classicBackground) {
+                                    AlternatePlayerStyle(style = style, actions = previewActions, preview = true, modifier = Modifier.fillMaxSize())
+                                }
                             }
                         }
                     }
@@ -813,6 +820,8 @@ fun PlayerSelectorOverlay(
                             if (style == LockScreenStyle.MODULE) moduleLockStyles.getOrNull(focusedLock - firstModuleLockStyle)?.title ?: style.selectorName
                             else style.selectorName
                         }.orEmpty()
+                    } else if (classicBackgrounds[focused] != null) {
+                        stringResource(com.mochyy.mochymusic.ui.player.styles.classicBackgroundName(classicBackgrounds.getValue(focused)))
                     } else {
                         styles.getOrNull(focused)?.let { style ->
                             if (style == PlayerStyle.MODULE) moduleStyleAt(styles, focused)?.title ?: style.selectorName

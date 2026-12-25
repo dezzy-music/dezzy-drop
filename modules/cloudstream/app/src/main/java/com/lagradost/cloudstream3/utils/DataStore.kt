@@ -80,8 +80,12 @@ data class Editor(
         return false
     }
 
-    fun apply() {
-        editor.apply()
+    fun apply(commitNow: Boolean = false) {
+        if (commitNow) {
+            editor.commit()
+        } else {
+            editor.apply()
+        }
         System.gc()
     }
 }

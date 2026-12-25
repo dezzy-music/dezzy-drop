@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="security_settings">الأمان &amp; الخصوصية</string>
+    <string name="security_section_lock">القفل</string>
+    <string name="security_passcode_lock">قفل برمز سري</string>
+    <string name="security_passcode_lock_desc">يطلب الرمز السري لملفك في كل مرة يبدأ فيها Dezzy. تستمر الموسيقى في التشغيل من الإشعار.</string>
+    <string name="security_block_audio">حظر تسجيل الصوت</string>
+    <string name="security_block_audio_desc">تحصل مسجلات الشاشة وتطبيقات أخرى على صمت بدلًا من موسيقاك. تعمل الترجمات الحية كالمعتاد.</string>
+    <string name="security_allow_http">السماح بـ HTTP</string>
+    <string name="security_allow_http_desc">يسمح للوحدات باستخدام HTTP العادي مع خادم على هذا الهاتف، مثل الخادم في Termux، أو على شبكتك المنزلية وTailscale. يبقى الإنترنت دائمًا عبر HTTPS، وأي وحدة على هذا الهاتف تصل فقط إلى المنفذ الذي أُضيفت به.</string>
+</resources>

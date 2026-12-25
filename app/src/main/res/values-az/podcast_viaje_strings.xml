@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="podcast_viaje_word_detective">Detektiv</string>
+    <string name="podcast_viaje_word_today">Bu gün</string>
+    <string name="podcast_viaje_word_onair">Efirdə</string>
+    <string name="podcast_viaje_word_play">Oyna</string>
+    <string name="podcast_viaje_word_scene">Səhnə</string>
+    <string name="podcast_viaje_word_take">Dubl</string>
+    <string name="podcast_viaje_word_roll">Lent</string>
+    <string name="podcast_viaje_word_tape">Keçmək olmaz</string>
+    <string name="podcast_viaje_terror">Gecə yarısı dəhşəti</string>
+    <string name="podcast_viaje_terror_sub">Yalnız cəsurlar üçün</string>
+    <string name="podcast_viaje_terror_query">dəhşət</string>
+    <string name="podcast_viaje_enter">Aç</string>
+    <string name="podcast_viaje_wall">Bütün qapılar</string>
+    <string name="podcast_viaje_classic">Klassik siyahı</string>
+    <string name="podcast_viaje_doors">Qapılara qayıt</string>
+    <string name="podcast_viaje_hint">Qapını dəyişmək üçün sürüşdürün, açmaq üçün toxunun</string>
+    <string name="podcast_viaje_wall_hint">Seçmək üçün qapıya toxunun, daha çoxu üçün sürüşdürün</string>
+    <string name="podcast_viaje_menu">Menyu</string>
+    <string name="podcast_viaje_door_desc">Qapı: %1$s</string>
+    <string name="podcast_viaje_page_desc">Səhifə %1$d / %2$d</string>
+</resources>

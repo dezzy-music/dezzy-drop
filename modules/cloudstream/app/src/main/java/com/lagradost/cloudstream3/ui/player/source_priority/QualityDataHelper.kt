@@ -253,7 +253,10 @@ object QualityDataHelper {
         )
         val sourcePriority = getSourcePriority(qualityProfile, linkData?.source)
 
-        return qualityPriority + sourcePriority + SourceSpeedStats.bonus(linkData?.source)
+        val base = qualityPriority + sourcePriority
+        val total = base + SourceSpeedStats.bonus(linkData?.source)
+        // Dezzy: past failures only reorder; going negative could hide the source for good
+        return if (base >= 0) total.coerceAtLeast(0) else total
     }
 
     private fun closestQuality(target: Int?): Qualities {

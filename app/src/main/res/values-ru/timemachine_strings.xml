@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="timemachine_mode_month">По месяцам</string>
+    <string name="timemachine_mode_year">Весь год</string>
+    <string name="timemachine_month_of_year">%1$s %2$d</string>
+    <plurals name="timemachine_months_ago">
+        <item quantity="one">%d месяц назад</item>
+        <item quantity="few">%d месяца назад</item>
+        <item quantity="many">%d месяцев назад</item>
+        <item quantity="other">%d месяца назад</item>
+    </plurals>
+    <string name="timemachine_stat_time">музыки</string>
+    <string name="timemachine_dur_h">%1$d ч</string>
+    <string name="timemachine_empty_title">Твоей музыки здесь пока нет</string>
+    <string name="timemachine_empty_since">Dezzy начал сохранять историю прослушиваний %1$s. До этой даты показывать нечего.</string>
+    <string name="timemachine_empty_gap">В этот период ты ничего не слушал в Dezzy.</string>
+    <string name="timemachine_empty_none">Пока ничего не сохранено. Послушай музыку и возвращайся.</string>
+    <string name="timemachine_go_to_month">Перейти к %1$s %2$d</string>
+    <string name="timemachine_go_to_year">Перейти к %1$d</string>
+    <string name="timemachine_hits_button">Хиты %1$d года</string>
+    <string name="timemachine_hits_error">Не удалось загрузить хиты. Проверь подключение.</string>
+    <plurals name="timemachine_plays">
+        <item quantity="one">%d прослушивание</item>
+        <item quantity="few">%d прослушивания</item>
+        <item quantity="many">%d прослушиваний</item>
+        <item quantity="other">%d прослушивания</item>
+    </plurals>
+    <string name="timemachine_totals">%1$s · %2$s</string>
+    <string name="timemachine_play_list">Включить список</string>
+    <string name="timemachine_save_list">Сохранить список</string>
+    <plurals name="timemachine_times">
+        <item quantity="one">%d раз</item>
+        <item quantity="few">%d раза</item>
+        <item quantity="many">%d раз</item>
+        <item quantity="other">%d раза</item>
+    </plurals>
+    <string name="timemachine_artist_top_month">Твой исполнитель месяца</string>
+    <string name="timemachine_play_artist">Слушать его треки</string>
+    <string name="timemachine_playlist_month">Звучало в %1$s %2$d</string>
+    <string name="timemachine_playlist_hits">Хиты %1$d года</string>
+    <string name="timemachine_saved">Плейлист сохранён: %1$s</string>
+    <string name="timemachine_save_failed">Не удалось сохранить плейлист.</string>
+    <string name="timemachine_nothing_to_play">Нет треков для воспроизведения.</string>
+    <string name="timemachine_card_month">Вот так звучал мой месяц</string>
+    <string name="timemachine_card_year">Вот так звучал мой год</string>
+    <string name="timemachine_me">Я</string>
+    <string name="timemachine_show_name">Показывать моё имя</string>
+    <string name="timemachine_show_name_desc">Добавляет «от %1$s» на карточку</string>
+    <string name="timemachine_to_friend">Другу</string>
+    <string name="timemachine_to_wall">На мою стену</string>
+    <string name="timemachine_save_image">Сохранить картинку</string>
+    <string name="timemachine_pick_friend">Выбери друга</string>
+    <string name="timemachine_no_friends">У тебя пока нет друзей, чтобы отправить.</string>
+    <string name="timemachine_posted">Опубликовано на стене</string>
+    <string name="timemachine_share_failed">Не удалось поделиться. Попробуй снова.</string>
+    <string name="timemachine_image_saved">Картинка сохранена</string>
+    <string name="timemachine_share_text">%1$s в Dezzy: %2$s. Главные треки: %3$s</string>
+    <string name="timemachine_card_cd">Карточка: %1$s</string>
+    <string name="timemachine_ago_label">Год назад</string>
+    <string name="timemachine_ago_song">Ты часто слушал «%1$s» от %2$s</string>
+    <string name="timemachine_ago_go">Вернуться в тот момент</string>
+    <string name="timemachine_home_setting">Карточка «Год назад» на Главной</string>
+    <string name="timemachine_home_setting_desc">Показывает, что ты слушал год назад, если есть история за то время</string>
+    <string name="timemachine_stats_row_desc">Что ты слушал в другую дату</string>
+    <string name="timemachine_decade">%1$s · %2$s</string>
+    <string name="timemachine_decade_years">%1$s-е</string>
+    <string name="timemachine_era_vinyl">Винил</string>
+    <string name="timemachine_era_cassette">Кассета</string>
+    <string name="timemachine_era_cd">CD</string>
+    <string name="timemachine_era_mp3">MP3-плеер</string>
+    <string name="timemachine_era_speaker">Умная колонка</string>
+    <string name="timemachine_era_line">%1$s · %2$s</string>
+    <string name="timemachine_ago_now">в этом месяце</string>
+    <string name="timemachine_ago_year_now">в этом году</string>
+    <plurals name="timemachine_years_ago">
+        <item quantity="one">%d год назад</item>
+        <item quantity="few">%d года назад</item>
+        <item quantity="many">%d лет назад</item>
+        <item quantity="other">%d года назад</item>
+    </plurals>
+    <plurals name="timemachine_unit_years">
+        <item quantity="one">%d год</item>
+        <item quantity="few">%d года</item>
+        <item quantity="many">%d лет</item>
+        <item quantity="other">%d года</item>
+    </plurals>
+    <plurals name="timemachine_unit_months">
+        <item quantity="one">%d месяц</item>
+        <item quantity="few">%d месяца</item>
+        <item quantity="many">%d месяцев</item>
+        <item quantity="other">%d месяца</item>
+    </plurals>
+    <string name="timemachine_ago_ym">%1$s и %2$s назад</string>
+    <string name="timemachine_traveling_to">Переход в</string>
+    <string name="timemachine_travel_month">Перейти в %1$s %2$d</string>
+    <string name="timemachine_busiest">Самым музыкальным месяцем стал %1$s (%2$s).</string>
+    <string name="timemachine_ruler_month_cd">Шкала месяцев. Каждая отметка — день, высота — сколько ты слушал. Выбрано: %1$s.</string>
+    <string name="timemachine_ruler_year_cd">Шкала лет. Каждая группа — год, по отметке на месяц. Выбрано: %1$d.</string>
+    <string name="timemachine_ruler_earlier">Раньше</string>
+    <string name="timemachine_ruler_later">Позже</string>
+    <string name="timemachine_story_close">Закрыть историю</string>
+    <string name="timemachine_story_card_cd">Карточка %1$d из %2$d</string>
+    <string name="timemachine_story_intro">Как это звучало</string>
+    <string name="timemachine_story_listened">Ты слушал</string>
+    <plurals name="timemachine_story_hours_min">
+        <item quantity="one">час и %1$d мин музыки.</item>
+        <item quantity="few">часа и %1$d мин музыки.</item>
+        <item quantity="many">часов и %1$d мин музыки.</item>
+        <item quantity="other">часа и %1$d мин музыки.</item>
+    </plurals>
+    <plurals name="timemachine_story_hours_only">
+        <item quantity="one">час музыки.</item>
+        <item quantity="few">часа музыки.</item>
+        <item quantity="many">часов музыки.</item>
+        <item quantity="other">часа музыки.</item>
+    </plurals>
+    <plurals name="timemachine_story_minutes_only">
+        <item quantity="one">минуту музыки.</item>
+        <item quantity="few">минуты музыки.</item>
+        <item quantity="many">минут музыки.</item>
+        <item quantity="other">минуты музыки.</item>
+    </plurals>
+    <string name="timemachine_story_rank_first">Самый музыкальный месяц с самого начала!</string>
+    <string name="timemachine_story_rank">Это был твой %1$d-й месяц по количеству музыки с самого начала.</string>
+    <string name="timemachine_story_busiest_day">Самый активный день: %1$d, %2$s</string>
+    <string name="timemachine_song_top_month">Твой трек месяца</string>
+    <string name="timemachine_story_also">Также: %1$s</string>
+    <string name="timemachine_story_final">Вот что ты тогда слушал</string>
+    <string name="timemachine_story_see_list">Открыть список</string>
+    <string name="timemachine_hits_source">Из YouTube Music</string>
+    <string name="timemachine_artists_total">Исполнителей: %1$d</string>
+</resources>

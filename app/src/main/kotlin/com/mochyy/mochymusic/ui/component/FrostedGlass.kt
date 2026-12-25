@@ -38,6 +38,9 @@ import com.mochyy.mochymusic.utils.rememberPreference
 /** How much of the chrome colour covers the blurred app. */
 private const val FrostTintAlpha = 0.78f
 
+/** The same over a 3D page, which blurs itself behind the bars. */
+private const val SceneTintAlpha = 0.36f
+
 /** The hairline is 2 real pixels on every screen, not 2dp: any thicker and it reads as a border. */
 private const val ChromeOutlineWidthPx = 2f
 private val ChromeOutlineColor: Color get() = com.mochyy.mochymusic.ui.theme.AppThemeState.palette.chromeOutline
@@ -131,8 +134,8 @@ fun FrostedChromeGlass(
         GlassPillBackground(
             state = state,
             blurRadius = { GlassChromeBlurRadius },
-            tint = color.copy(alpha = FrostTintAlpha),
-            foundationColor = color,
+            tint = color.copy(alpha = if (state.clearScenes.intValue > 0) SceneTintAlpha else FrostTintAlpha),
+            foundationColor = color.takeIf { state.clearScenes.intValue == 0 },
             accentWash = accentWash,
             // Only reaches the margin's outer edge now, too far out to show.
             tileMode = android.graphics.Shader.TileMode.CLAMP,

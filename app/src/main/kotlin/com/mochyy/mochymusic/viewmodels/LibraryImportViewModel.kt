@@ -38,6 +38,8 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 import javax.inject.Inject
+import com.mochyy.mochymusic.i18n.appText
+import com.mochyy.mochymusic.i18n.appPlural
 
 /** A storage scan for the Add music sheet. */
 sealed interface DeviceScan {
@@ -85,7 +87,11 @@ class LibraryImportViewModel @Inject constructor(
         if (!withMediaStore) return uris.toSet()
         return uris.toHashSet().apply {
             uris.filter { it.startsWith("content://") && !it.startsWith("content://media/") }.forEach { uri ->
-                LocalFolders.mediaStoreUri(context, Uri.parse(uri))?.let { add(it.toString()) }
+                LocalFolders.mediaStoreUri(context, Uri.parse(uri))?.let { mapped ->
+                    add(mapped.toString())
+                    // the scan asks in the generic external form as well, so a folder song counts whichever volume form it was stored under
+                    LocalFolders.externalMediaUri(mapped)?.let { add(it.toString()) }
+                }
             }
         }
     }
@@ -97,13 +103,13 @@ class LibraryImportViewModel @Inject constructor(
             LocalFolders.scan(context, tree)
         }
         if (scanned == null) {
-            TopToaster.show("Couldn't keep access to that folder. Try picking it again.", iconRes = R.drawable.library_music)
+            TopToaster.show(appText(R.string.txt_couldn_t_keep_access_to), iconRes = R.drawable.library_music)
             return false
         }
         // picking a folder again also brings the lyrics and covers beside its songs to the ones already in
         reportRepaired(LocalSongRepair.repair(context, database, scanned.files))
         val files = withContext(Dispatchers.IO) { LocalFolders.onlyNew(context, scanned.files, knownLocalUris(withMediaStore = false)) }
-        val started = startFolderImport(files, emptyMessage = "Every song in that folder is already in your library")
+        val started = startFolderImport(files, emptyMessage = appText(R.string.txt_every_song_in_that_folder))
         reportScan(scanned, missing = emptyList())
         return started
     }
@@ -115,7 +121,7 @@ class LibraryImportViewModel @Inject constructor(
             fixed to LocalFolders.scanSaved(context)
         }
         if (fixedCovers > 0) {
-            TopToaster.show(if (fixedCovers == 1) "Brought back 1 cover" else "Brought back $fixedCovers covers", iconRes = R.drawable.library_music)
+            TopToaster.show(appPlural(R.plurals.txt_brought_back_covers, fixedCovers, fixedCovers), iconRes = R.drawable.library_music)
         }
         reportRepaired(LocalSongRepair.repair(context, database, scanned.files))
         val (files, missing) = withContext(Dispatchers.IO) {
@@ -165,7 +171,7 @@ class LibraryImportViewModel @Inject constructor(
             return false
         }
         if (!localImport.importFolderFiles(files)) {
-            TopToaster.show("An import is still running. Try again once it's done.", iconRes = R.drawable.library_music)
+            TopToaster.show(appText(R.string.lib_import_still_running), iconRes = R.drawable.library_music)
             return false
         }
         return true
@@ -184,33 +190,33 @@ class LibraryImportViewModel @Inject constructor(
             DownloadService.sendRemoveDownload(context, ExoDownloadService::class.java, item.key, false)
         }
         TopToaster.show(
-            if (running.size == 1) "Cancelled 1 download" else "Cancelled ${running.size} downloads",
+            appPlural(R.plurals.txt_cancelled_downloads, running.size, running.size),
             iconRes = R.drawable.library_music,
         )
     }
 
     // ---- Manage imports ----
 
-    fun deleteAllImports() = report { "Removed ${songs(history.deleteAllImports())} you imported" }
+    fun deleteAllImports() = report { appText(R.string.txt_removed_you_imported, songs(history.deleteAllImports())) }
 
     fun undoLatestImport() = report {
-        history.undoLatestImport()?.let { "Undid your last import: ${songs(it)} removed" } ?: "There's no import to undo"
+        history.undoLatestImport()?.let { appText(R.string.txt_undid_your_last_import_removed, songs(it)) } ?: appText(R.string.txt_there_s_no_import_to)
     }
 
     fun deleteImportsFrom(source: ImportSource) = report {
-        "Removed ${songs(history.deleteImportsFrom(source))} imported from ${source.label}"
+        appText(R.string.txt_removed_imported_from, songs(history.deleteImportsFrom(source)), source.label)
     }
 
     // ---- Manage local ----
 
     fun undoLatestLocalImport() = report {
-        history.undoLatestLocalImport()?.let { "Undid your last local import: ${songs(it)} removed" }
-            ?: "There's no local import to undo"
+        history.undoLatestLocalImport()?.let { appText(R.string.txt_undid_your_last_local_import, songs(it)) }
+            ?: appText(R.string.txt_there_s_no_local_import)
     }
 
     fun removeLocalSongs(songIds: Collection<String>) = report {
         history.removeLocalSongs(songIds)
-        "Removed ${songs(songIds.size)}. The files are still on your phone."
+        appText(R.string.txt_removed_the_files_are_still, songs(songIds.size))
     }
 
     // fills the playlist create playlist just made with a finished batch, the create sheet saves the playlist on a background thread and doesn't wait so this waits for it to exist
@@ -229,5 +235,5 @@ class LibraryImportViewModel @Inject constructor(
         }
     }
 
-    private fun songs(count: Int) = if (count == 1) "1 song" else "$count songs"
+    private fun songs(count: Int) = appPlural(R.plurals.txt_songs_count, count, count)
 }

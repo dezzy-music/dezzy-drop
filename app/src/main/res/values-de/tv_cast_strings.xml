@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cast_tv_no_video">Dieser Song hat kein offizielles Video</string>
+    <string name="cast_tv_no_sync">Songtext konnte nicht mit diesem Video synchronisiert werden</string>
+    <string name="cast_tv_unsupported">Der Fernseher kann diese Datei nicht abspielen, sie wurde übersprungen</string>
+    <string name="cast_tv_radio_codec">Der Fernseher kann diesen Sender nicht abspielen, er läuft hier weiter</string>
+    <string name="cast_tv_radio_dropped">Der Sender hat auf dem Fernseher gestoppt, er läuft hier weiter</string>
+    <string name="cast_tv_external_failed">%1$s konnte das nicht abspielen</string>
+    <string name="cast_roku_open_channel">Dein Roku ist im eingeschränkten Modus. Öffne den Dezzy-Kanal auf deinem Fernseher, um zu verbinden.</string>
+    <string name="cast_roku_not_installed">Der Dezzy-Kanal ist auf diesem Roku nicht installiert.</string>
+</resources>

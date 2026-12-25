@@ -27,6 +27,8 @@ import kotlin.math.min
 import kotlin.math.pow
 import kotlin.math.roundToInt
 import kotlin.math.sin
+import com.mochyy.mochymusic.R
+import com.mochyy.mochymusic.i18n.appText
 
 // pure zero allocation dsp evaluator for user crafted mix it transitions, called per 32 sample block on the audio thread, every song is untouched before beat 0, silent before its entry, quiet after its length and tail beats, and back to dry once settled
 object MixItScriptEvaluator {
@@ -680,11 +682,11 @@ object MixItPlanner {
             else -> null
         }
         val title = when (direction) {
-            TempoSyncDirection.NATURAL_LOCK -> "${outBpm?.roundToInt() ?: 120} BPM · Synced"
-            TempoSyncDirection.SONG2_TO_SONG1 -> if (hasCustomSpeed) "${(customSpeedRatio * 100).roundToInt()}% Speed" else "Match → Song 1"
-            TempoSyncDirection.SONG1_TO_SONG2 -> "Match → Song 2"
-            TempoSyncDirection.GAP -> "Free Sync"
-            TempoSyncDirection.NONE -> if (mode == MixItBeatMatchMode.OFF) "Sync Off" else "Beat-Match"
+            TempoSyncDirection.NATURAL_LOCK -> appText(R.string.txt_bpm_synced, outBpm?.roundToInt() ?: 120)
+            TempoSyncDirection.SONG2_TO_SONG1 -> if (hasCustomSpeed) appText(R.string.txt_speed, (customSpeedRatio * 100).roundToInt()) else appText(R.string.txt_match_song_1_2)
+            TempoSyncDirection.SONG1_TO_SONG2 -> appText(R.string.txt_match_song_2_2)
+            TempoSyncDirection.GAP -> appText(R.string.txt_free_sync)
+            TempoSyncDirection.NONE -> if (mode == MixItBeatMatchMode.OFF) appText(R.string.txt_sync_off) else appText(R.string.mixit_beatmatch_title)
         }
         val detail = when (direction) {
             TempoSyncDirection.NATURAL_LOCK -> "${outBpm?.roundToInt()} BPM"
@@ -710,14 +712,14 @@ object MixItPlanner {
     fun displayLabel(transition: PlaylistTransition): String {
         val sec = (transition.durationMs / 1000f)
         val secText = if (abs(sec - sec.roundToInt()) < 0.15f) "${sec.roundToInt()}s" else "%.1fs".format(sec)
-        val name = transition.presetName?.takeIf { it.isNotBlank() } ?: run {
+        val name = MixItPreset.displayName(transition.presetName) ?: run {
             val outFx = MixItEffect.fromName(transition.outEffect)
             val inFx = MixItEffect.fromName(transition.inEffect)
             when {
                 outFx != MixItEffect.CROSSFADE && outFx != MixItEffect.NONE -> outFx.label
                 inFx != MixItEffect.CROSSFADE && inFx != MixItEffect.NONE -> inFx.label
-                transition.bassSwap -> "Bass Swap"
-                else -> "Custom Fade"
+                transition.bassSwap -> appText(R.string.mixit_bass_swap)
+                else -> appText(R.string.txt_custom_fade)
             }
         }
         return "$name · $secText"

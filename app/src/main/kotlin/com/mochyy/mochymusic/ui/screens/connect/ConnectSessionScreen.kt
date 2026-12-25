@@ -3,6 +3,7 @@
 package com.mochyy.mochymusic.ui.screens.connect
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -125,6 +126,8 @@ fun ConnectSessionScreen(navController: NavController) {
                 },
             )
             ConnectNoticeHost(Modifier.align(Alignment.TopCenter).padding(top = ltTopInset() + 64.dp))
+            // "Sigue en la PC": the song went to the computer; one tap brings it back to this phone
+            SigueRegresoPill(Modifier.align(Alignment.TopCenter).padding(top = ltTopInset() + 112.dp))
         }
     }
 }

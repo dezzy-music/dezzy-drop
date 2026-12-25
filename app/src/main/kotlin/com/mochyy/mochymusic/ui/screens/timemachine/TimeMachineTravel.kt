@@ -42,6 +42,8 @@ import com.mochyy.mochymusic.ui.screens.recap.OdometerText
 import com.mochyy.mochymusic.ui.screens.social.socialTextStyle
 import com.mochyy.mochymusic.ui.screens.songdna.DnaPill
 import com.mochyy.mochymusic.ui.screens.songdna.Emphasized
+import com.mochyy.mochymusic.ui.component.viaje.ViajePill
+import com.mochyy.mochymusic.ui.theme.LocalAppPalette
 import kotlin.math.PI
 import kotlin.math.sin
 
@@ -49,6 +51,7 @@ private const val TravelMs = 900
 
 /**
  * @param flood the colour that floods the screen at the end
+ * @param flat the 3D page underneath draws the journey (the month tunnel flying by): no rings, device or black, and the texts follow the theme
  * @param monthLabel the month going to ("march"), or null when travelling to a whole year
  * @param onArrive the moment to change the screen underneath (the flood hides the swap)
  * @param onDone the overlay can go
@@ -60,12 +63,14 @@ internal fun TimeMachineTravel(
     tint: Color,
     flood: Color,
     year: Int,
+    flat: Boolean,
     monthLabel: String?,
     onSkip: () -> Unit,
     onArrive: () -> Unit,
     onDone: () -> Unit,
 ) {
     val haptic = LocalHapticFeedback.current
+    val ink = if (flat) LocalAppPalette.current.primary else Color.White
     val t = remember { Animatable(0f) }
     val fade = remember { Animatable(0f) }
     val arrive = rememberUpdatedState(onArrive)
@@ -81,7 +86,7 @@ internal fun TimeMachineTravel(
         Modifier
             .fillMaxSize()
             .graphicsLayer { alpha = 1f - fade.value }
-            .background(Color.Black)
+            .background(if (flat) Color.Transparent else Color.Black)
             // nothing underneath can be touched during the journey
             .pointerInput(Unit) { detectTapGestures { } }
             .drawWithContent {
@@ -101,7 +106,7 @@ internal fun TimeMachineTravel(
                 if (flow > 0f) drawRect(flood.copy(alpha = flow))
             },
     ) {
-        Box(
+        if (!flat) Box(
             Modifier
                 .fillMaxSize()
                 .drawBehind {
@@ -119,11 +124,15 @@ internal fun TimeMachineTravel(
                 Modifier.fillMaxWidth().padding(top = tmTopInset() + 8.dp, start = 16.dp, end = 16.dp),
                 horizontalArrangement = Arrangement.End,
             ) {
-                DnaPill(stringResource(R.string.timemachine_skip), onSkip, solid = false, minHeight = 48.dp)
+                if (flat) {
+                    ViajePill(stringResource(R.string.timemachine_skip), onSkip)
+                } else {
+                    DnaPill(stringResource(R.string.timemachine_skip), onSkip, solid = false, minHeight = 48.dp)
+                }
             }
             Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
                 // the ruler winds in: rings turn and draw close around the device
-                TimeMachineRings(
+                if (!flat) TimeMachineRings(
                     tint = tint,
                     modifier = Modifier.fillMaxSize(),
                     count = 8,
@@ -133,7 +142,7 @@ internal fun TimeMachineTravel(
                     spin = { t.value * 220f },
                     spread = { 1.35f - 0.95f * t.value },
                 )
-                TimeMachineDevice(
+                if (!flat) TimeMachineDevice(
                     era = era,
                     tint = tint,
                     glow = 0.5f,
@@ -146,15 +155,15 @@ internal fun TimeMachineTravel(
                         },
                 )
             }
-            Text(stringResource(R.string.timemachine_traveling_to), style = socialTextStyle(13, FontWeight.Bold, Color.White.copy(alpha = 0.85f)))
+            Text(stringResource(R.string.timemachine_traveling_to), style = socialTextStyle(13, FontWeight.Bold, ink.copy(alpha = 0.85f)))
             OdometerText(
                 text = year.toString(),
-                style = tmGiantStyle(124),
+                style = tmGiantStyle(124, ink),
                 progress = { (t.value / 0.9f).coerceIn(0f, 1f) },
                 modifier = Modifier.padding(top = 4.dp),
             )
             if (monthLabel != null) {
-                Text(monthLabel, style = tmGiantStyle(40), modifier = Modifier.padding(top = 2.dp))
+                Text(monthLabel, style = tmGiantStyle(40, ink), modifier = Modifier.padding(top = 2.dp))
             } else {
                 androidx.compose.foundation.layout.Spacer(Modifier.height(40.dp))
             }
@@ -164,7 +173,7 @@ internal fun TimeMachineTravel(
                     .fillMaxWidth()
                     .height(4.dp)
                     .drawBehind {
-                        drawRoundRect(Color.White.copy(alpha = 0.18f), cornerRadius = androidx.compose.ui.geometry.CornerRadius(2.dp.toPx()))
+                        drawRoundRect(ink.copy(alpha = 0.18f), cornerRadius = androidx.compose.ui.geometry.CornerRadius(2.dp.toPx()))
                         drawRoundRect(
                             tint,
                             size = androidx.compose.ui.geometry.Size(size.width * t.value, size.height),

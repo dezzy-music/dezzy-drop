@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="link_download_paste">Link einfügen</string>
+    <string name="link_download_detect">Links aus der Zwischenablage vorschlagen</string>
+    <string name="link_download_link">Öffentlicher Link</string>
+    <string name="link_download_inspect">Optionen ansehen</string>
+    <string name="link_download_private">Dieser Link ist privat</string>
+    <string name="link_download_unsupported">Für diesen Link gibt es keinen unterstützten Download ohne Wasserzeichen</string>
+    <string name="link_download_network">Keine Verbindung. Der Download läuft weiter, sobald sie zurück ist.</string>
+    <string name="link_download_waiting">Warte auf Download</string>
+    <string name="link_download_no_space">Nicht genug Speicherplatz</string>
+    <string name="link_download_storage">Erlaube Speicherzugriff, um die Datei zu speichern</string>
+    <string name="link_download_progress">Downloads: %1$d · %2$d %%</string>
+    <string name="link_download_video">Videos</string>
+    <string name="link_download_audio">Audio</string>
+    <string name="link_download_mp3">MP3 320</string>
+    <string name="link_download_m4a">M4A</string>
+    <string name="link_download_opus">Opus</string>
+    <string name="link_download_photos">Fotos</string>
+    <string name="link_download_remember">Auswahl merken</string>
+    <string name="link_download_save_song">Als Song speichern</string>
+    <string name="link_download_flow">Video-Downloads</string>
+    <string name="link_download_wallpaper">Als Hintergrund setzen</string>
+    <string name="link_download_wallpaper_ok">Hintergrund angewendet</string>
+    <string name="link_download_your_videos">Deine Videos</string>
+    <string name="link_download_import">Dateien importieren</string>
+    <string name="link_download_scan">Erneut scannen</string>
+    <string name="link_download_pick_folder">Ordner wählen</string>
+    <string name="link_download_pick_files">Dateien wählen</string>
+    <string name="link_download_import_video">Videos importieren</string>
+    <string name="link_download_import_music">Musik importieren</string>
+    <string name="link_download_copied">Videos importiert</string>
+</resources>

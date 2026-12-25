@@ -1,0 +1,169 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "com.lagradost",
+    "module": "shared",
+    "version": "4.9.1-e873fe0",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.4.1"
+    }
+  },
+  "variants": [
+    {
+      "name": "metadataApiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-metadata",
+        "org.jetbrains.kotlin.platform.type": "common"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.4.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "shared-metadata-4.9.1-e873fe0.jar",
+          "url": "shared-4.9.1-e873fe0.jar",
+          "size": 841,
+          "sha512": "201eeb4004a21e34949b7ac3aa7d648e2a3164c3bca90d56843078d652b2598e195f0e50f28c298fee8a5fe6b76bd026de7f527ee4ba74f20b5b186ac352ec1a",
+          "sha256": "4d0988552964909fff1ae8a8ab8ec3ead7a25c49e993b691dd044cbb9bef115c",
+          "sha1": "d976aba28995e1023778e990c9d31d7de428b18e",
+          "md5": "6adb47a810b6678ccea8801daced4feb"
+        }
+      ]
+    },
+    {
+      "name": "metadataSourcesElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-runtime",
+        "org.jetbrains.kotlin.platform.type": "common"
+      },
+      "files": [
+        {
+          "name": "shared-kotlin-4.9.1-e873fe0-sources.jar",
+          "url": "shared-4.9.1-e873fe0-sources.jar",
+          "size": 94399,
+          "sha512": "e64bb04b413352d6c8a7bbc9d1b9028194786089e7b1771d32aa6af7eb5d7128e85e249a3aa621381eab63c0ee635a7b429907e797e03ada12ff90840e7d26f1",
+          "sha256": "0b0f49c8012d5044d34ea575f57a88b7334b71eb503de0dde4dc9243177ae179",
+          "sha1": "e735d9e10be1aca85435ac9aa04b511d0aa352e7",
+          "md5": "66af3abff6e23911a4faef72e498bf3b"
+        }
+      ]
+    },
+    {
+      "name": "androidApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "android",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-api",
+        "org.jetbrains.kotlin.platform.type": "androidJvm"
+      },
+      "available-at": {
+        "url": "../../shared-android/4.9.1-e873fe0/shared-android-4.9.1-e873fe0.module",
+        "group": "com.lagradost",
+        "module": "shared-android",
+        "version": "4.9.1-e873fe0"
+      }
+    },
+    {
+      "name": "androidRuntimeElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "android",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "androidJvm"
+      },
+      "available-at": {
+        "url": "../../shared-android/4.9.1-e873fe0/shared-android-4.9.1-e873fe0.module",
+        "group": "com.lagradost",
+        "module": "shared-android",
+        "version": "4.9.1-e873fe0"
+      }
+    },
+    {
+      "name": "androidSourcesElements-published",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.jvm.environment": "android",
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "androidJvm"
+      },
+      "available-at": {
+        "url": "../../shared-android/4.9.1-e873fe0/shared-android-4.9.1-e873fe0.module",
+        "group": "com.lagradost",
+        "module": "shared-android",
+        "version": "4.9.1-e873fe0"
+      }
+    },
+    {
+      "name": "jvmApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "available-at": {
+        "url": "../../shared-jvm/4.9.1-e873fe0/shared-jvm-4.9.1-e873fe0.module",
+        "group": "com.lagradost",
+        "module": "shared-jvm",
+        "version": "4.9.1-e873fe0"
+      }
+    },
+    {
+      "name": "jvmRuntimeElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "available-at": {
+        "url": "../../shared-jvm/4.9.1-e873fe0/shared-jvm-4.9.1-e873fe0.module",
+        "group": "com.lagradost",
+        "module": "shared-jvm",
+        "version": "4.9.1-e873fe0"
+      }
+    },
+    {
+      "name": "jvmSourcesElements-published",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "available-at": {
+        "url": "../../shared-jvm/4.9.1-e873fe0/shared-jvm-4.9.1-e873fe0.module",
+        "group": "com.lagradost",
+        "module": "shared-jvm",
+        "version": "4.9.1-e873fe0"
+      }
+    }
+  ]
+}

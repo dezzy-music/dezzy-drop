@@ -18,6 +18,7 @@ import com.mochyy.mochymusic.video.data.local.DEFAULT_VIDEO_VOLUME_NORMALIZATION
 import com.mochyy.mochymusic.video.data.local.PlayerPreferences
 import com.mochyy.mochymusic.video.data.model.ShortVideo
 import com.mochyy.mochymusic.video.player.audio.LoudnessGain
+import com.mochyy.mochymusic.video.player.datasource.ServerFallbackDataSource
 import com.mochyy.mochymusic.video.player.datasource.YouTubeHttpDataSource
 import com.mochyy.mochymusic.video.player.stream.ResolvedCaption
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -161,7 +162,7 @@ class ShortsPlayerPool private constructor() {
 
         val appContext = context.applicationContext
         Log.d(TAG, "Initializing 3-player pool for Shorts")
-        dataSourceFactory = DefaultDataSource.Factory(appContext, YouTubeHttpDataSource.Factory())
+        dataSourceFactory = DefaultDataSource.Factory(appContext, ServerFallbackDataSource.Factory(YouTubeHttpDataSource.Factory()))
         sharedCache.attach(appContext)
         val preferences = PlayerPreferences(appContext)
         preferenceObservers.start(

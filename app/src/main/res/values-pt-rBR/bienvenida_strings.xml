@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="intro_lang_title">Em qual idioma vamos conversar?</string>
+    <string name="intro_lang_sub">Você pode mudar quando quiser.</string>
+    <string name="intro_lang_phone">Idioma do seu celular</string>
+    <string name="intro_face_title">Como você quer ver o app?</string>
+    <string name="intro_face_sub">Mesmo app, mesma música. Só muda o visual. Os dois estilos funcionam com imagem de fundo.</string>
+    <string name="intro_face_mochy_desc">Preto, efeito vidro e barra flutuante</string>
+    <string name="intro_face_dezzy_desc">Aconchegante, com as cores da sua música</string>
+    <string name="intro_face_use_mochy">Usar Mochy</string>
+    <string name="intro_face_use_dezzy">Usar Dezzy</string>
+    <string name="intro_face_full_hint">Toque em um para ver em tela cheia</string>
+    <string name="intro_face_swipe">Deslize para ver o outro.</string>
+    <string name="intro_look_title">Deixe do seu jeito</string>
+    <string name="intro_look_sub">Fundo e cor. Ou pule e continue.</string>
+    <string name="intro_look_image">Sua foto</string>
+    <string name="intro_look_image_failed">Não foi possível usar essa foto. Tente outra.</string>
+</resources>

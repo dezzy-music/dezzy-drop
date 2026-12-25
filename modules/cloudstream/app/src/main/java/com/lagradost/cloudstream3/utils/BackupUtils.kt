@@ -173,24 +173,25 @@ object BackupUtils {
         backupFile: BackupFile,
         restoreSettings: Boolean,
         restoreDataStore: Boolean,
+        commitNow: Boolean = false,
     ) {
         if (context == null) return
         if (restoreSettings) {
-            context.restoreMap(backupFile.settings.bool, true)
-            context.restoreMap(backupFile.settings.int, true)
-            context.restoreMap(backupFile.settings.string, true)
-            context.restoreMap(backupFile.settings.float, true)
-            context.restoreMap(backupFile.settings.long, true)
-            context.restoreMap(backupFile.settings.stringSet, true)
+            context.restoreMap(backupFile.settings.bool, true, commitNow)
+            context.restoreMap(backupFile.settings.int, true, commitNow)
+            context.restoreMap(backupFile.settings.string, true, commitNow)
+            context.restoreMap(backupFile.settings.float, true, commitNow)
+            context.restoreMap(backupFile.settings.long, true, commitNow)
+            context.restoreMap(backupFile.settings.stringSet, true, commitNow)
         }
 
         if (restoreDataStore) {
-            context.restoreMap(backupFile.datastore.bool)
-            context.restoreMap(backupFile.datastore.int)
-            context.restoreMap(backupFile.datastore.string)
-            context.restoreMap(backupFile.datastore.float)
-            context.restoreMap(backupFile.datastore.long)
-            context.restoreMap(backupFile.datastore.stringSet)
+            context.restoreMap(backupFile.datastore.bool, commitNow = commitNow)
+            context.restoreMap(backupFile.datastore.int, commitNow = commitNow)
+            context.restoreMap(backupFile.datastore.string, commitNow = commitNow)
+            context.restoreMap(backupFile.datastore.float, commitNow = commitNow)
+            context.restoreMap(backupFile.datastore.long, commitNow = commitNow)
+            context.restoreMap(backupFile.datastore.stringSet, commitNow = commitNow)
         }
 
         // Make sure the library is fresh
@@ -306,9 +307,17 @@ object BackupUtils {
         }
     }
 
+    fun exportJson(context: Context): String = getBackup(context).toJson()
+
+    fun importJson(context: Context, json: String) {
+        val restored = parseJson<BackupFile>(json)
+        restore(context, restored, restoreSettings = true, restoreDataStore = true, commitNow = true)
+    }
+
     private fun <T> Context.restoreMap(
         map: Map<String, T>?,
         isEditingAppSettings: Boolean = false,
+        commitNow: Boolean = false,
     ) {
         val editor = DataStore.editor(this, isEditingAppSettings)
         map?.forEach {
@@ -316,7 +325,7 @@ object BackupUtils {
                 editor.setKeyRaw(it.key, it.value)
             }
         }
-        editor.apply()
+        editor.apply(commitNow)
     }
 
     /**

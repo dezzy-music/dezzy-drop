@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="audiolibro_viaje_shelf">رفّك</string>
+    <string name="audiolibro_viaje_pick">اسحب لاختيار كتاب، واضغط لفتحه</string>
+    <string name="audiolibro_viaje_resume">متابعة من الفصل %1$d</string>
+    <plurals name="audiolibro_viaje_chapters">
+        <item quantity="zero">لا توجد فصول</item>
+        <item quantity="one">فصل واحد</item>
+        <item quantity="two">فصلان</item>
+        <item quantity="few">%1$d فصول</item>
+        <item quantity="many">%1$d فصلًا</item>
+        <item quantity="other">%1$d فصل</item>
+    </plurals>
+</resources>

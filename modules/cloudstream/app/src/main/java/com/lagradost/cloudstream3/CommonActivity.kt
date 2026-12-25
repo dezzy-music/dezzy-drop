@@ -240,12 +240,19 @@ object CommonActivity {
     fun Context.updateLocale() {
         val settingsManager = PreferenceManager.getDefaultSharedPreferences(this)
         val localeCode = settingsManager.getString(getString(R.string.locale_key), null)
-        setLocale(this, localeCode)
+        // with nothing chosen here it follows the app's own language
+        setLocale(this, localeCode ?: Locale.getDefault().toLanguageTag())
     }
 
     fun init(act: Activity) {
         setActivityInstance(act)
-        ioSafe { Torrent.deleteAllFiles() }
+        ioSafe {
+            if (!com.lagradost.cloudstream3.ui.player.CloudStreamPlayback.castActive &&
+                !com.lagradost.cloudstream3.ui.player.Torrent.hasActiveSessions()
+            ) {
+                Torrent.deleteAllFiles()
+            }
+        }
         val componentActivity = activity as? ComponentActivity ?: return
 
         componentActivity.updateLocale()

@@ -132,7 +132,7 @@ fun ModuleScreen(navController: NavController, id: String, viewModel: ModulesVie
                 }
                 Spacer(Modifier.height(10.dp))
                 UsedInCard(id) { slot -> navController.navigate(com.mochyy.mochymusic.ui.screens.settings.appmanager.appManagerRoute(slot)) }
-                InfoCard(entry, onRaise = { viewModel.raise(id) })
+                InfoCard(entry, viewModel.moduleAudioOutput, onRaise = { viewModel.raise(id) })
                 UpdateCard(
                     entry = entry,
                     updating = viewModel.updating.collectAsState().value == id,

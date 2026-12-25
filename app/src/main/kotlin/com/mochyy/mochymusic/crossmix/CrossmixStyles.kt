@@ -7,6 +7,9 @@ import kotlin.math.pow
 import kotlin.math.min
 import kotlin.math.sin
 import kotlin.math.sqrt
+import com.mochyy.mochymusic.R
+import com.mochyy.mochymusic.i18n.appText
+import androidx.annotation.StringRes
 
 /** every crossmix renderer knob at one moment (defaults are the untouched track), a style fills it from the beat position alone so it always sounds the same */
 class FxParams {
@@ -81,7 +84,7 @@ enum class StyleUse { Everyday, Lift, Fall, Flavour }
 
 /** the transitions crossmix can play; needsBeatMatch ones overlap on the beat, entersAtEnd ones bring the next song in after the outgoing one is gone (a drop) */
 enum class CrossmixStyle(
-    val label: String,
+    @StringRes private val labelRes: Int,
     val needsBeatMatch: Boolean,
     val entersAtEnd: Boolean,
     /** lengths that suit it, in beats */
@@ -90,33 +93,35 @@ enum class CrossmixStyle(
     val tailBeats: Int = 0,
     val use: StyleUse = StyleUse.Flavour,
 ) {
-    SilkBlend("Silk blend", false, false, intArrayOf(8, 16), use = StyleUse.Everyday),
-    BassSwap("Bass swap", true, false, intArrayOf(8, 16, 32), use = StyleUse.Everyday),
-    FilterSweep("Filter sweep", false, false, intArrayOf(8, 16), use = StyleUse.Everyday),
-    HighPassLift("High-pass lift", false, true, intArrayOf(8, 16), use = StyleUse.Lift),
-    EchoOut("Echo out", false, true, intArrayOf(4, 8), tailBeats = 12, use = StyleUse.Everyday),
-    DubThrow("Dub throw", false, true, intArrayOf(8), tailBeats = 16),
-    ReverbWash("Reverb wash", false, false, intArrayOf(16, 24), tailBeats = 16),
-    Backspin("Backspin", false, true, intArrayOf(4, 8), use = StyleUse.Lift),
-    RewindWash("Rewind wash", false, true, intArrayOf(8), tailBeats = 12),
-    TapeStop("Tape stop", false, true, intArrayOf(4, 8), use = StyleUse.Fall),
-    PowerDown("Power down", false, true, intArrayOf(8), tailBeats = 8, use = StyleUse.Fall),
-    LoopRoll("Loop roll", false, true, intArrayOf(8, 16), use = StyleUse.Lift),
-    StutterGate("Stutter gate", true, false, intArrayOf(16, 32)),
-    RiserBuild("Riser build", false, true, intArrayOf(16, 32), tailBeats = 4, use = StyleUse.Lift),
-    Downlifter("Downlifter", false, false, intArrayOf(8, 16), tailBeats = 8, use = StyleUse.Fall),
-    PhaserGlide("Phaser glide", false, false, intArrayOf(16, 32)),
-    LofiMelt("Lo-fi melt", false, false, intArrayOf(16, 24)),
-    SpatialOrbit("Spatial orbit", false, false, intArrayOf(16, 32), tailBeats = 8),
-    DopplerPass("Doppler pass", false, false, intArrayOf(8, 16)),
-    VocalHandoff("Vocal hand-off", false, true, intArrayOf(4, 8), tailBeats = 8, use = StyleUse.Everyday),
-    DropCut("Drop cut", true, true, intArrayOf(8, 16), use = StyleUse.Everyday),
-    GateFade("Gate fade", true, false, intArrayOf(16, 32)),
-    HarmonicGlide("Harmonic glide", true, false, intArrayOf(16, 32), use = StyleUse.Everyday),
-    BreakdownBridge("Breakdown bridge", false, false, intArrayOf(16, 24), tailBeats = 4),
-    ThunderDrop("Thunder drop", false, true, intArrayOf(8, 16), tailBeats = 12, use = StyleUse.Lift),
-    FarAway("Fade to far", false, false, intArrayOf(8, 16), tailBeats = 8, use = StyleUse.Everyday),
-    Dampen("Dampen", false, false, intArrayOf(8, 16), tailBeats = 6, use = StyleUse.Everyday);
+    SilkBlend(R.string.txt_silk_blend, false, false, intArrayOf(8, 16), use = StyleUse.Everyday),
+    BassSwap(R.string.txt_bass_swap, true, false, intArrayOf(8, 16, 32), use = StyleUse.Everyday),
+    FilterSweep(R.string.xmix_effect_filter, false, false, intArrayOf(8, 16), use = StyleUse.Everyday),
+    HighPassLift(R.string.txt_high_pass_lift, false, true, intArrayOf(8, 16), use = StyleUse.Lift),
+    EchoOut(R.string.txt_echo_out, false, true, intArrayOf(4, 8), tailBeats = 12, use = StyleUse.Everyday),
+    DubThrow(R.string.txt_dub_throw, false, true, intArrayOf(8), tailBeats = 16),
+    ReverbWash(R.string.xmix_effect_reverb, false, false, intArrayOf(16, 24), tailBeats = 16),
+    Backspin(R.string.txt_backspin, false, true, intArrayOf(4, 8), use = StyleUse.Lift),
+    RewindWash(R.string.txt_rewind_wash, false, true, intArrayOf(8), tailBeats = 12),
+    TapeStop(R.string.xmix_effect_tape_stop, false, true, intArrayOf(4, 8), use = StyleUse.Fall),
+    PowerDown(R.string.txt_power_down, false, true, intArrayOf(8), tailBeats = 8, use = StyleUse.Fall),
+    LoopRoll(R.string.txt_loop_roll, false, true, intArrayOf(8, 16), use = StyleUse.Lift),
+    StutterGate(R.string.txt_stutter_gate, true, false, intArrayOf(16, 32)),
+    RiserBuild(R.string.txt_riser_build, false, true, intArrayOf(16, 32), tailBeats = 4, use = StyleUse.Lift),
+    Downlifter(R.string.txt_downlifter, false, false, intArrayOf(8, 16), tailBeats = 8, use = StyleUse.Fall),
+    PhaserGlide(R.string.txt_phaser_glide, false, false, intArrayOf(16, 32)),
+    LofiMelt(R.string.txt_lo_fi_melt, false, false, intArrayOf(16, 24)),
+    SpatialOrbit(R.string.txt_spatial_orbit, false, false, intArrayOf(16, 32), tailBeats = 8),
+    DopplerPass(R.string.txt_doppler_pass, false, false, intArrayOf(8, 16)),
+    VocalHandoff(R.string.txt_vocal_hand_off, false, true, intArrayOf(4, 8), tailBeats = 8, use = StyleUse.Everyday),
+    DropCut(R.string.txt_drop_cut, true, true, intArrayOf(8, 16), use = StyleUse.Everyday),
+    GateFade(R.string.txt_gate_fade, true, false, intArrayOf(16, 32)),
+    HarmonicGlide(R.string.txt_harmonic_glide, true, false, intArrayOf(16, 32), use = StyleUse.Everyday),
+    BreakdownBridge(R.string.txt_breakdown_bridge, false, false, intArrayOf(16, 24), tailBeats = 4),
+    ThunderDrop(R.string.txt_thunder_drop, false, true, intArrayOf(8, 16), tailBeats = 12, use = StyleUse.Lift),
+    FarAway(R.string.xmix_effect_far_away, false, false, intArrayOf(8, 16), tailBeats = 8, use = StyleUse.Everyday),
+    Dampen(R.string.txt_dampen, false, false, intArrayOf(8, 16), tailBeats = 6, use = StyleUse.Everyday);
+
+    val label: String get() = appText(labelRes)
 
     /** the beat the low end changes hands and the next song's landing is heard: the end for a drop, otherwise up to two bars before it */
     fun swapAt(length: Int): Int = if (entersAtEnd) length else length - min(8, length / 2)

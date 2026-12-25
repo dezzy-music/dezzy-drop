@@ -4,6 +4,7 @@
     android:minHeight="110dp"
     android:minResizeWidth="180dp"
     android:minResizeHeight="110dp"
+    android:configure="com.mochyy.mochymusic.widget.estilo.WidgetStyleActivity"
     android:updatePeriodMillis="1800000"
     android:previewLayout="@layout/widget_np_4x2"
     android:initialLayout="@layout/widget_np_4x2"

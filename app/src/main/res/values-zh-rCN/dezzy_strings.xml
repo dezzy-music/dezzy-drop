@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dezzy_author_of">Dezzy 作者</string>
+    <string name="dezzy_author_role">作者兼主要开发者</string>
+    <string name="dezzy_support_dezzy">支持 Dezzy</string>
+    <string name="dezzy_support_paypal">通过 PayPal 支持我们</string>
+    <string name="dezzy_support_creators">支持 Mochy Music 的创作者</string>
+    <string name="library_card_saved_videos">已保存的视频</string>
+    <string name="library_card_audiobooks">有声书</string>
+    <string name="library_card_radios">收藏的电台</string>
+</resources>

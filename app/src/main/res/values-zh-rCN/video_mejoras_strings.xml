@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vid_description_started_streaming">开始直播</string>
+    <string name="vid_live_watching_now">正在观看</string>
+    <string name="vid_live_watching_short_template">%1$s 人观看</string>
+    <string name="vid_settings_quality_sizes">在画质菜单中显示体积</string>
+    <string name="vid_settings_quality_sizes_summary">估算每种画质大约消耗的流量</string>
+    <string name="vid_error_servers_unreachable">无法连接到 YouTube 视频服务器</string>
+    <string name="vid_error_servers_unreachable_hint">你的网络正常，但这些服务器没有响应。请点击重试或切换网络。</string>
+    <string name="vid_settings_resume_rewind_title">恢复播放时回退</string>
+    <string name="vid_settings_resume_rewind_summary">暂停的视频重新播放时向后退几秒</string>
+    <string name="vid_settings_resume_rewind_min_pause_title">最短暂停时间</string>
+    <string name="vid_settings_resume_rewind_min_pause_summary">仅在暂停超过此时长后才回退</string>
+    <string name="vid_settings_resume_rewind_any_pause">任意暂停</string>
+    <string name="vid_duration_minutes_seconds">%1$d 分 %2$d 秒</string>
+</resources>

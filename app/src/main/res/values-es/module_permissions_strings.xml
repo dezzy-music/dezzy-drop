@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="module_streaming_only">Solo para escuchar</string>
+    <string name="module_lossless_required">Necesita audífonos con cable, USB o Bluetooth LDAC</string>
+    <string name="module_lossless_codec">Códec Bluetooth actual (%1$s)</string>
+    <string name="module_lossless_codec_unknown">Códec Bluetooth desconocido</string>
+    <string name="module_nearby_permission">Conceder permiso de Dispositivos cercanos</string>
+    <string name="module_only_bitchord">Este módulo solo funciona en BitChord</string>
+    <string name="module_download_source_changed">La descarga debe empezar de nuevo porque cambió la fuente.</string>
+</resources>

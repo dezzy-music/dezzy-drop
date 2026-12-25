@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="modules_link_json_no_purpose">هذا الرابط ملف JSON، لكنه لا يوضح ما يفعله. تحتاج الوحدة إلى موارد (مثل الكلمات أو البحث أو البث)، أو مظهر، أو مؤثرات صوتية.</string>
+    <string name="modules_link_json_list">هذا الرابط قائمة من الروابط. افتحه وحده لإضافتها كلها دفعة واحدة.</string>
+</resources>

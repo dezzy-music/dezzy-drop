@@ -12,7 +12,15 @@ import android.widget.RemoteViews
 import androidx.core.content.ContextCompat
 import com.mochyy.mochymusic.MainActivity
 import com.mochyy.mochymusic.R
+import com.mochyy.mochymusic.di.WidgetEntryPoint
 import com.mochyy.mochymusic.playback.MusicService
+import com.mochyy.mochymusic.widget.estilo.WidgetLooks
+import dagger.hilt.android.EntryPointAccessors
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withTimeoutOrNull
 
 // the three now playing widgets, each its own receiver so the launcher lists them apart; they share the other widgets' actions
 abstract class NowPlayingWidgetReceiver : AppWidgetProvider() {
@@ -36,11 +44,16 @@ abstract class NowPlayingWidgetReceiver : AppWidgetProvider() {
                 action = MusicWidgetReceiver.ACTION_UPDATE_WIDGET
             }
             try {
-                ContextCompat.startForegroundService(context, intent)
+                context.startService(intent)
             } catch (e: Exception) {
 
             }
         } else {
+            // the ones given a style stand with the last song heard, whatever is left keeps the plain card
+            val styled = appWidgetIds.filter { WidgetLooks.of(context, it) != null }
+            if (styled.isNotEmpty()) drawIdle(context, styled.toIntArray())
+            val plain = appWidgetIds.filterNot { it in styled }
+            if (plain.isEmpty()) return
             // the app isn't running: show a tappable card instead of the preview text
             val views = RemoteViews(context.packageName, layoutRes)
             bindIdle(context, views)
@@ -51,7 +64,7 @@ abstract class NowPlayingWidgetReceiver : AppWidgetProvider() {
                     NowPlayingWidgetIntents.broadcast(context, this::class.java, action, index)
                 )
             }
-            appWidgetIds.forEach { appWidgetManager.updateAppWidget(it, views) }
+            plain.forEach { appWidgetManager.updateAppWidget(it, views) }
         }
     }
 
@@ -63,25 +76,65 @@ abstract class NowPlayingWidgetReceiver : AppWidgetProvider() {
         newOptions: Bundle
     ) {
         super.onAppWidgetOptionsChanged(context, appWidgetManager, appWidgetId, newOptions)
-        if (!MusicService.isRunning) return
+        if (!MusicService.isRunning) {
+            if (WidgetLooks.of(context, appWidgetId) != null) drawIdle(context, intArrayOf(appWidgetId))
+            return
+        }
         val intent = Intent(context, MusicService::class.java).apply {
             action = MusicWidgetReceiver.ACTION_UPDATE_WIDGET
         }
         try {
-            ContextCompat.startForegroundService(context, intent)
+            context.startService(intent)
         } catch (e: Exception) {
 
         }
     }
 
+    override fun onDeleted(context: Context, appWidgetIds: IntArray) {
+        super.onDeleted(context, appWidgetIds)
+        WidgetLooks.remove(context, appWidgetIds)
+    }
+
+    private fun drawIdle(context: Context, ids: IntArray) = work { drawer(context).drawIdle(ids) }
+
+    // keeps the receiver alive while it draws, and always lets go of it well before Android would complain
+    private fun work(block: suspend () -> Unit) {
+        val pending = goAsync()
+        CoroutineScope(SupervisorJob() + Dispatchers.Default).launch {
+            try {
+                withTimeoutOrNull(8_000) { block() }
+            } catch (e: Exception) {
+                android.util.Log.w("WidgetReceiver", "Widget not drawn: ${e.javaClass.simpleName}")
+            } finally {
+                pending?.finish()
+            }
+        }
+    }
+
+    private fun drawer(context: Context) =
+        EntryPointAccessors.fromApplication(context.applicationContext, WidgetEntryPoint::class.java).widgetDrawer()
+
     override fun onReceive(context: Context, intent: Intent) {
         super.onReceive(context, intent)
+
+        if (intent.action == WidgetLooks.ACTION_PINNED) {
+            // the launcher placed the widget the style picker asked for, and only now says which one it is
+            val id = intent.getIntExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, AppWidgetManager.INVALID_APPWIDGET_ID)
+            val look = WidgetLooks.from(intent)
+            if (id != AppWidgetManager.INVALID_APPWIDGET_ID && look != null) {
+                WidgetLooks.save(context, id, look)
+                work { drawer(context).redraw(id) }
+            }
+            return
+        }
 
         when (intent.action) {
             MusicWidgetReceiver.ACTION_PLAY_PAUSE,
             MusicWidgetReceiver.ACTION_NEXT,
             MusicWidgetReceiver.ACTION_PREVIOUS,
             MusicWidgetReceiver.ACTION_LIKE,
+            MusicWidgetReceiver.ACTION_SHUFFLE,
+            MusicWidgetReceiver.ACTION_PLAY_SONG,
             MusicWidgetReceiver.ACTION_REPEAT -> {
                 val serviceIntent = Intent(context, MusicService::class.java).apply {
                     action = intent.action

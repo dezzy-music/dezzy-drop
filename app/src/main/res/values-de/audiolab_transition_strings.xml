@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="xmix_back">Audio Lab</string>
+    <string name="xmix_off_desc">Langweilig, langweilig, langweilig</string>
+    <string name="xmix_auto">Auto-Überblenden</string>
+    <string name="xmix_auto_desc">Ein sanfter %1$d-Sekunden-Übergang von jedem Song zum nächsten</string>
+    <string name="xmix_manual">Manuelles Überblenden</string>
+    <string name="xmix_manual_desc">Eigenes Überblenden festlegen</string>
+    <string name="xmix_crossmix">CrossMix</string>
+    <string name="xmix_crossmix_desc">Wie ein DJ: erkennt Tempo, Beats, Tonart, Energie und Gesang jedes Songs und wählt den passenden der 27 Übergänge, damit nie zwei Stimmen übereinander singen</string>
+    <string name="xmix_crossmix_desc_unavailable">Wird noch abgestimmt und kann noch nicht aktiviert werden. DJ-Übergänge, die Tempo, Beats, Tonart und Stimme jedes Songs erkennen</string>
+    <string name="xmix_gapless">Lückenlose Alben intakt lassen</string>
+    <string name="xmix_gapless_desc">Albumtitel, die nahtlos ineinander übergehen, laufen ungemischt durch</string>
+    <string name="xmix_art_transition">Cover-Übergang</string>
+    <string name="xmix_art_transition_desc">Das Cover blendet langsam über, während die Songs gemischt werden</string>
+    <string name="xmix_mini_art_transition">Cover-Übergang im Mini-Player</string>
+    <string name="xmix_mini_art_transition_desc">Dasselbe im Mini-Player</string>
+    <string name="xmix_transport_title">Übergang bei Pause, Play, Vor- und Zurück</string>
+    <string name="xmix_fade_enable">Ausblenden aktivieren</string>
+    <string name="xmix_fade_enable_desc">Blendet die Musik beim Pausieren oder Überspringen sanft aus und beim Starten wieder ein</string>
+    <string name="xmix_layered_effect">Zusatzeffekt</string>
+    <string name="xmix_layered_effect_desc">Ein CrossMix-Effekt über der Blende, etwa eine Echospur oder eine zurückdrehende Platte</string>
+    <string name="xmix_choose_effect">Effekt wählen</string>
+    <string name="xmix_effect_echo">Echo</string>
+    <string name="xmix_effect_rewind">Zurückspulen</string>
+    <string name="xmix_effect_tape_stop">Tape-Stopp</string>
+    <string name="xmix_effect_far_away">In die Ferne blenden</string>
+    <string name="xmix_effect_reverb">Hall-Fahne</string>
+    <string name="xmix_effect_filter">Filter-Fahrt</string>
+    <string name="xmix_test_title">Mit diesem Song testen</string>
+</resources>

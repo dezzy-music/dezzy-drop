@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dezzy_author_of">Autor von Dezzy</string>
+    <string name="dezzy_author_role">Autor und Hauptentwickler</string>
+    <string name="dezzy_support_dezzy">Dezzy unterstützen</string>
+    <string name="dezzy_support_paypal">Unterstütze uns über PayPal</string>
+    <string name="dezzy_support_creators">Unterstütze die Macher von Mochy Music</string>
+    <string name="library_card_saved_videos">Gespeicherte Videos</string>
+    <string name="library_card_audiobooks">Hörbücher</string>
+    <string name="library_card_podcasts">Podcasts</string>
+    <string name="library_card_radios">Lieblingsradios</string>
+</resources>

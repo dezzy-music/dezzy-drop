@@ -4,6 +4,7 @@ package com.mochyy.mochymusic.video.ui.screens.player.stage
 import android.widget.Toast
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
@@ -52,6 +53,13 @@ internal fun VideoStageControls(
     val screenState = session.screenState
     val playerState = session.playerState
     val playerUiState = session.uiState
+    // In a side panel's first frame the stage is already scaled up to fill the window, so the controls
+    // go in that frame instead of fading out at the wrong size. A later tap shows them as usual.
+    val sidePanelOpen =
+        canUseFullscreenSidePanel && SidePanelSheets(screenState, playerUiState.isLiveChatAvailable, session.prefs.commentsEnabled).any
+    val sidePanelWasOpen = remember { booleanArrayOf(sidePanelOpen) }
+    val sidePanelOpening = sidePanelOpen && !sidePanelWasOpen[0]
+    SideEffect { sidePanelWasOpen[0] = sidePanelOpen }
     val playerViewModel = session.viewModel
     val playerSheetState = session.sheetState
     val prefs = session.prefs
@@ -95,7 +103,7 @@ internal fun VideoStageControls(
     val isLive = playerUiState.isLive
     val controlsState =
         PlayerControlsUiState(
-            isVisible = screenState.showControls || screenState.isTouchLocked,
+            isVisible = !sidePanelOpening && (screenState.showControls || screenState.isTouchLocked),
             isPlaying = playerState.playWhenReady,
             hasEnded = playerState.hasEnded,
             isBuffering = playerState.isBuffering,
@@ -265,6 +273,7 @@ internal fun VideoStageControls(
         bufferedPercentage = bufferedFraction,
         windowInsets = WindowInsets(0, 0, 0, 0),
         isLayerPlaced = expandedSurfacesPlaced,
+        hideAtOnce = sidePanelOpening,
     )
 
     AutoplayCountdownOverlay()

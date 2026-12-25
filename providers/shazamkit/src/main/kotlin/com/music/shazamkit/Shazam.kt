@@ -357,7 +357,9 @@ object Shazam {
             appleMusicUrl = appleAction?.uri,
             spotifyUrl = spotifyProvider?.actions?.firstOrNull()?.uri,
             isrc = track.isrc,
-            youtubeVideoId = youtubeVideoId
+            youtubeVideoId = youtubeVideoId,
+            offsetSeconds = matches?.firstOrNull()?.offset,
+            timeSkew = matches?.firstOrNull()?.timeskew
         )
     }
 

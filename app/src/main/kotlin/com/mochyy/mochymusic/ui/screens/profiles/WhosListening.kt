@@ -49,7 +49,6 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -86,6 +85,7 @@ import com.mochyy.mochymusic.profiles.ProfileActions
 import com.mochyy.mochymusic.profiles.Profiles
 import com.mochyy.mochymusic.ui.component.RemoteFocus
 import com.mochyy.mochymusic.ui.component.SheetHandleRow
+import com.mochyy.mochymusic.ui.component.SkeletonMark
 import com.mochyy.mochymusic.ui.launch.LaunchGate
 import com.mochyy.mochymusic.ui.launch.LocalLaunchIntro
 import com.mochyy.mochymusic.ui.screens.recap.Emphasized
@@ -474,7 +474,7 @@ private fun PickCircle(
     ) {
         Box(contentAlignment = Alignment.Center) {
             ProfileCircle(profile, size)
-            if (busy) CircularProgressIndicator(color = Color.White, strokeWidth = 3.dp, modifier = Modifier.size(size * 0.36f))
+            if (busy) SkeletonMark(modifier = Modifier.size(size * 0.36f), color = Color.White)
             if (profile.hasPasscode) {
                 Box(
                     contentAlignment = Alignment.Center,

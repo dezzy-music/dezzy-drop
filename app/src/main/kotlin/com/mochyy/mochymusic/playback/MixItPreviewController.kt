@@ -27,6 +27,8 @@ import kotlin.coroutines.coroutineContext
 import kotlin.math.abs
 import kotlin.math.max
 import kotlin.math.min
+import com.mochyy.mochymusic.R
+import com.mochyy.mochymusic.i18n.appText
 
 /** Live playback state for the Mix It Transition Editor preview button and animated playhead. */
 @Immutable
@@ -152,7 +154,7 @@ class MixItPreviewController(
             val outProc = host.processorFor(out)
             val inProc = host.processorFor(inc)
             if (outProc == null || inProc == null) {
-                _state.value = MixItPreviewState(error = "Audio preview unavailable")
+                _state.value = MixItPreviewState(error = appText(R.string.txt_audio_preview_unavailable))
                 return
             }
 
@@ -176,14 +178,14 @@ class MixItPreviewController(
             val deadline = System.currentTimeMillis() + PrepareTimeoutMs
             while (coroutineContext.isActive) {
                 if (outFailed || inFailed) {
-                    _state.value = MixItPreviewState(error = "Couldn't load audio stream for preview")
+                    _state.value = MixItPreviewState(error = appText(R.string.txt_couldn_t_load_audio_stream))
                     return
                 }
                 val outReady = out.playbackState == Player.STATE_READY && outProc.configured
                 val inReady = inc.playbackState == Player.STATE_READY && inProc.configured
                 if (outReady && inReady) break
                 if (System.currentTimeMillis() > deadline) {
-                    _state.value = MixItPreviewState(error = "Preview timed out while loading")
+                    _state.value = MixItPreviewState(error = appText(R.string.txt_preview_timed_out_while_loading))
                     return
                 }
                 delay(40)
@@ -192,7 +194,7 @@ class MixItPreviewController(
             inc.removeListener(inListener)
 
             if (outProc.unsupported || inProc.unsupported) {
-                _state.value = MixItPreviewState(error = "This track's audio format can't be previewed")
+                _state.value = MixItPreviewState(error = appText(R.string.txt_this_track_s_audio_format))
                 return
             }
 
@@ -281,7 +283,7 @@ class MixItPreviewController(
             }
         } catch (t: Throwable) {
             if (t is kotlinx.coroutines.CancellationException) throw t
-            _state.value = MixItPreviewState(error = t.message ?: "Preview stopped")
+            _state.value = MixItPreviewState(error = t.message ?: appText(R.string.txt_preview_stopped))
         } finally {
             releasePlayers()
             host.onPreviewActiveChanged(false)

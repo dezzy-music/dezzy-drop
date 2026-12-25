@@ -102,7 +102,6 @@ private fun DjContent(navController: NavController, viewModel: DjViewModel) {
     val pc = LocalPlayerConnection.current ?: return
     val session = viewModel.session
     val state by session.state.collectAsStateWithLifecycle()
-    val prefs by viewModel.prefs.collectAsStateWithLifecycle()
     val context = LocalContext.current
     val sheets = LocalZoomOutOverlayState.current
     val art = LocalDjArt.current
@@ -117,8 +116,6 @@ private fun DjContent(navController: NavController, viewModel: DjViewModel) {
 
     Box(Modifier.fillMaxSize().background(DjTints.Page)) {
         when {
-            state.hasBrain == false && !prefs.noKeyOk && state.phase == DjPhase.IDLE && !state.askingTaste ->
-                DjNoKey(onBack = back, onConnect = settings, onSkip = viewModel::useWithoutKey)
             state.askingTaste && state.phase != DjPhase.GENERATING -> DjTaste(
                 state = state,
                 session = session,
@@ -221,43 +218,6 @@ private fun DjCabin(
             }
         }
         DjTopBar(onBack, onSettings, Modifier.padding(start = SideMargin, end = SideMargin, top = top))
-    }
-}
-
-/* ---------------- no key ---------------- */
-
-@Composable
-private fun DjNoKey(onBack: () -> Unit, onConnect: () -> Unit, onSkip: () -> Unit) {
-    val top = statusBarTop()
-    BoxWithConstraints(Modifier.fillMaxSize().djGlow({ DjTints.NoKey }, { DjTints.NoKeyDeep })) {
-        val girlHeight = (maxHeight * 0.42f).coerceAtLeast(230.dp)
-        DjColumn(horizontal = 0.dp) {
-            DjGirlStage(
-                pose = DjPose.IDLE,
-                mouthLevel = { 0f },
-                modifier = Modifier.height(girlHeight),
-                topPad = 8.dp,
-                behind = { width ->
-                    DjGraffiti({ lerp(DjTints.NoKey, Color.White, 0.4f) }, 0.3f, Modifier.fillMaxWidth().height(width * 0.62f).offset(y = width * 0.05f))
-                },
-            )
-            Column(Modifier.padding(horizontal = SideMargin)) {
-                DjTitle(stringResource(R.string.dj_nokey_title))
-                Text(
-                    stringResource(R.string.dj_nokey_body),
-                    fontFamily = InterFontFamily,
-                    fontSize = 15.sp,
-                    lineHeight = 21.sp,
-                    color = DjTints.Soft,
-                    modifier = Modifier.padding(top = 12.dp),
-                )
-                Column(Modifier.padding(top = 28.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    DjPill(stringResource(R.string.dj_nokey_connect), onConnect, Modifier.fillMaxWidth())
-                    DjPill(stringResource(R.string.dj_nokey_skip), onSkip, Modifier.fillMaxWidth(), primary = false)
-                }
-            }
-        }
-        DjTopBar(onBack, null, Modifier.padding(start = SideMargin, end = SideMargin, top = top))
     }
 }
 
@@ -482,13 +442,6 @@ private fun DjSpeaking(state: DjState, pc: PlayerConnection, session: DjSession)
 
 /* ---------------- playing ---------------- */
 
-private sealed interface DjRow {
-    val key: String
-
-    data class Talk(override val key: String) : DjRow
-    data class Song(override val key: String, val item: DjUpcoming) : DjRow
-}
-
 @Composable
 private fun DjPlaying(
     state: DjState,
@@ -501,14 +454,6 @@ private fun DjPlaying(
     val meta by pc.mediaMetadata.collectAsStateWithLifecycle()
     val isPlaying by pc.isPlaying.collectAsStateWithLifecycle()
     val offline = state.offline
-    val rows = remember(state.upcoming) {
-        buildList {
-            state.upcoming.forEachIndexed { i, up ->
-                if (up.talksBefore) add(DjRow.Talk("talk_${i}_${up.mediaId}"))
-                add(DjRow.Song("song_${i}_${up.mediaId}", up))
-            }
-        }
-    }
     val top = statusBarTop()
     val bottom = playerBottom()
     val listState = rememberLazyListState()
@@ -542,7 +487,8 @@ private fun DjPlaying(
                         DjTitle(meta?.title.orEmpty(), Modifier.fillMaxWidth(), size = 44)
                         Text(artist, fontFamily = InterFontFamily, fontSize = 18.sp, color = DjTints.Soft, maxLines = 1, overflow = TextOverflow.Ellipsis)
                     }
-                    DjTransport(pc, isPlaying, if (offline) Color.White else DjTints.PlayPeach, Modifier.padding(top = 20.dp, start = SideMargin, end = SideMargin))
+                    // one pause button: skipping stays in the mini player, the notification and asking the DJ
+                    DjTransport(pc, isPlaying, if (offline) Color.White else DjTints.PlayPeach, Modifier.padding(top = 20.dp, start = SideMargin, end = SideMargin), showSkips = false)
                 }
             }
             if (offline) {
@@ -605,46 +551,6 @@ private fun DjPlaying(
                 }
                 item(key = "ask") {
                     DjAskBar(onOpen = onOpenRequest, onVoice = { session.request(it, pc) }, modifier = Modifier.padding(start = SideMargin, end = SideMargin, top = 12.dp))
-                }
-            }
-            item(key = "up_next_title") {
-                DjTitle(stringResource(R.string.dj_up_next), Modifier.padding(start = SideMargin, end = SideMargin, top = 36.dp, bottom = 10.dp))
-            }
-            items(rows, key = { it.key }) { row ->
-                // the groove: one thin line behind every row, so the covers and her face sit on it
-                Row(
-                    Modifier
-                        .padding(horizontal = SideMargin)
-                        .fillMaxWidth()
-                        .drawBehind {
-                            val x = 32.dp.toPx()
-                            drawLine(Color.White.copy(alpha = 0.25f), Offset(x, 0f), Offset(x, size.height), 2.dp.toPx())
-                        }
-                        .padding(vertical = 6.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    when (row) {
-                        is DjRow.Talk -> {
-                            DjFace(
-                                Modifier.padding(start = 10.dp).size(44.dp).clip(CircleShape).border(3.dp, DjTints.RingAccent, CircleShape),
-                            )
-                            Text(
-                                stringResource(R.string.dj_talks_here),
-                                fontFamily = InterFontFamily,
-                                fontWeight = FontWeight.SemiBold,
-                                fontSize = 14.sp,
-                                color = DjTints.RingAccent,
-                                modifier = Modifier.padding(start = 14.dp),
-                            )
-                        }
-                        is DjRow.Song -> {
-                            DjCover(row.item.artworkUri, 64.dp)
-                            Column(Modifier.weight(1f).padding(start = 14.dp)) {
-                                Text(row.item.title, fontFamily = InterFontFamily, fontWeight = FontWeight.ExtraBold, fontSize = 18.sp, letterSpacing = (-0.02).em, color = Color.White, maxLines = 2, overflow = TextOverflow.Ellipsis)
-                                Text(row.item.artist, fontFamily = InterFontFamily, fontSize = 14.sp, color = DjTints.Soft, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                            }
-                        }
-                    }
                 }
             }
             item(key = "end") {

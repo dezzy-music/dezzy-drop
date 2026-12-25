@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="upc_new_version">新版本</string>
+    <string name="upc_you_have">当前版本 %1$s</string>
+    <string name="upc_you_now_have">当前已更新为</string>
+    <string name="upc_update">更新</string>
+    <string name="upc_update_size">更新 · %1$s</string>
+    <string name="upc_use_data_size">使用流量 · %1$s</string>
+    <string name="upc_metered_note">你正在使用移动数据。除非允许，否则更新仅在 Wi-Fi 下下载。</string>
+    <string name="upc_later">稍后</string>
+    <string name="upc_install">安装</string>
+    <string name="upc_section_new">新增</string>
+    <string name="upc_section_improved">优化</string>
+    <string name="upc_section_fixed">修复</string>
+    <string name="upc_expand">查看全部更新内容</string>
+    <string name="upc_collapse">返回卡片</string>
+    <string name="upc_downloading">正在下载 %1$s</string>
+    <string name="upc_progress_of">%1$d / %2$d MB</string>
+    <string name="upc_ready_title">%1$s 已就绪</string>
+    <string name="upc_ready_text">你的音乐和歌单都会保留</string>
+    <string name="upc_failed_title">无法下载</string>
+    <string name="upc_failed_text">请检查网络连接后重试。</string>
+    <string name="upc_retry">重试</string>
+    <string name="upc_cancel_download">取消下载</string>
+    <string name="upc_close">关闭</string>
+    <string name="upc_perm_title">允许 Dezzy 自行更新</string>
+    <string name="upc_perm_text">Android 只会请求一次此权限，开启后返回此处即可安装。</string>
+    <string name="upc_perm_grant">允许</string>
+    <string name="upc_perm_not_now">暂不</string>
+    <string name="upc_try_now">立即体验</string>
+    <string name="upc_settings_title">应用更新</string>
+    <string name="upc_status_latest">已是最新版本</string>
+    <string name="upc_status_available">有新版本可用：%1$s</string>
+    <string name="upc_status_offline">无网络连接</string>
+    <string name="upc_check_now">立即检查</string>
+    <string name="upc_see_news">查看新内容</string>
+    <string name="upc_notify_open">打开应用时提醒我</string>
+    <string name="upc_notify_open_desc">每个版本提醒一次</string>
+    <string name="upc_wifi_only">仅在 Wi-Fi 下下载</string>
+    <string name="upc_wifi_only_desc">不消耗移动数据</string>
+    <string name="upc_this_version">此版本更新内容</string>
+    <string name="upc_past_versions">历史版本</string>
+    <string name="upc_past_versions_desc">各版本带来的变化</string>
+    <string name="upc_no_past">未找到更早版本</string>
+    <string name="upc_mark_desc">应用标志</string>
+</resources>

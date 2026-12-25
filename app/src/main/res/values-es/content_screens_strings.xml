@@ -115,4 +115,32 @@
     <string name="album_releases_for_you">Lanzamientos para ti</string>
     <string name="album_explicit_tag">Explícito</string>
     <string name="album_load_failed">No se pudo cargar este álbum. Toca para reintentar</string>
+    <string name="about_license_offline_title">GNU General Public License v3.0</string>
+    <string name="about_license_offline_subtitle">Lee la licencia GPL-3.0 completa sin conexión</string>
+    <string name="about_license_loading">Cargando el texto de la licencia…</string>
+    <string name="about_license_open_online">Ver en GitHub \u2192</string>
+    <string name="about_license_failed">No se pudo leer el archivo de licencia incluido.</string>
+    <string name="playlist_menu_duplicates">Quitar duplicadas</string>
+    <string name="playlist_menu_duplicates_desc">Revisa las canciones que están más de una vez</string>
+    <string name="duplicates_title">Duplicadas</string>
+    <string name="duplicates_looking">Buscando canciones que están dos veces…</string>
+    <string name="duplicates_none">Todas las canciones de esta lista están una sola vez.</string>
+    <string name="duplicates_hint">Las copias marcadas se quitan. La misma canción repetida ya viene marcada; otras versiones, como su video musical, se quedan a menos que las marques.</string>
+    <string name="duplicates_group">%1$s · %2$s</string>
+    <string name="duplicates_row_first">Primera en la lista · #%1$d</string>
+    <string name="duplicates_row_same">Misma canción otra vez · #%1$d</string>
+    <string name="duplicates_row_video">Video musical · #%1$d</string>
+    <string name="duplicates_row_version">Otra versión · #%1$d</string>
+    <string name="duplicates_nothing_ticked">Marca una copia para quitarla</string>
+    <string name="duplicates_removing">Quitando…</string>
+    <plurals name="duplicates_remove">
+        <item quantity="one">Quitar %d canción</item>
+        <item quantity="many">Quitar %d canciones</item>
+        <item quantity="other">Quitar %d canciones</item>
+    </plurals>
+    <plurals name="duplicates_removed">
+        <item quantity="one">Se quitó %1$d duplicada de %2$s</item>
+        <item quantity="many">Se quitaron %1$d duplicadas de %2$s</item>
+        <item quantity="other">Se quitaron %1$d duplicadas de %2$s</item>
+    </plurals>
 </resources>

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="customise_font_default">افتراضي</string>
+    <string name="customise_font_system">النظام</string>
+    <string name="customise_font_preview_subheading">مشغل مؤخرا</string>
+    <string name="customise_font_role_global">عام</string>
+    <string name="customise_font_meta_pair">%1$s · %2$s</string>
+    <string name="customise_font_open_customizer">فتح أداة تخصيص الخط</string>
+    <string name="customise_font_sample">يتم التشغيل الآن · ABC 123</string>
+    <string name="customise_font_import">استيراد خط</string>
+    <string name="customise_font_file_help">اختر ملف .ttf أو .otf بحجم يصل إلى 32 ميغابايت.</string>
+    <string name="customise_font_missing">الخط المستورد غير متاح على هذا الجهاز. استورد خطاً لاستخدامه مرة أخرى.</string>
+    <string name="customise_font_invalid">هذا الملف ليس خطاً مدعوماً. اختر ملف .ttf أو .otf.</string>
+    <string name="customise_font_too_large">الخط يتجاوز حد 32 ميغابايت.</string>
+    <string name="customise_font_storage_error">تعذّر فتح منتقي الملفات أو حفظ إعداد الخط.</string>
+    <string name="customise_font_role_heading">العنوان</string>
+    <string name="customise_font_role_subheading">عنوان فرعي</string>
+    <string name="customise_font_follow_global">مثل الإعداد العام</string>
+    <string name="customise_font_following_value">%1$s · عام</string>
+    <string name="customise_font_picker_title">خط %1$s</string>
+    <string name="customise_font_reset_role">إعادة ضبط خط %1$s</string>
+    <string name="customise_font_style_bold">عريض</string>
+    <string name="customise_font_style_italic">مائل</string>
+    <string name="customise_font_kind_variable">متغيّر</string>
+    <string name="customise_font_single_style">عادي فقط</string>
+    <string name="customise_font_summary_custom">%1$s · أدوار مخصصة</string>
+    <string name="customise_font_preview_heading">مرحباً</string>
+    <string name="customise_font_preview_track_1">Midnight Echoes</string>
+    <string name="customise_font_preview_artist_1">Dezzy Mix</string>
+    <string name="customise_font_preview_track_2">Velvet Horizon</string>
+    <string name="customise_font_preview_artist_2">Night Drive</string>
+    <string name="customise_font_preview_track_3">Soft Static</string>
+    <string name="customise_font_preview_artist_3">Lo-Fi Sessions</string>
+</resources>

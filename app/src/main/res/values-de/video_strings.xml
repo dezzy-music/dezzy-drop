@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="videos_tab">Videos</string>
+    <string name="videos_coming_soon">Bald verfügbar</string>
+    <string name="videos_credit_flow">Videos based on Flow by A-EDev</string>
+    <string name="videos_drawer_subtitle">Videos</string>
+    <string name="videos_drawer_shorts">Shorts</string>
+    <string name="videos_drawer_channels">Deine Kanäle</string>
+    <string name="videos_drawer_settings">Video-Einstellungen</string>
+    <string name="watch_in_videos">In Videos ansehen</string>
+    <string name="watch_in_videos_not_found">Kein Video für diesen Song gefunden</string>
+    <string name="artist_view_channel">Kanal ansehen</string>
+    <string name="channel_open_in_music">In Musik öffnen</string>
+    <string name="search_see_more_in_videos">Mehr in Videos ansehen</string>
+    <string name="library_downloaded_videos">Heruntergeladene Videos</string>
+    <string name="library_downloaded_videos_search">Heruntergeladene Videos durchsuchen</string>
+    <string name="vid_import_youtube_account_header">YouTube-Konto</string>
+    <string name="vid_import_youtube_account_title">Aus meinem YouTube-Konto holen</string>
+    <string name="vid_import_youtube_account_summary">Abos, Playlists, Likes, Später ansehen und optional den Verlauf kopieren</string>
+    <string name="vid_import_youtube_account_not_signed_in">Melde dich zuerst in Einstellungen → Konto bei YouTube an.</string>
+    <string name="vid_import_youtube_account_history">YouTube-Verlauf</string>
+    <string name="vid_import_youtube_account_importing">Importiere von YouTube…</string>
+    <string name="vid_import_youtube_account_done">Importiert: %1$s</string>
+</resources>

@@ -27,6 +27,9 @@ import coil3.toBitmap
 import com.mochyy.mochymusic.MainActivity
 import com.mochyy.mochymusic.R
 import com.mochyy.mochymusic.db.MusicDatabase
+import com.mochyy.mochymusic.widget.estilo.WidgetDrawer
+import com.mochyy.mochymusic.widget.estilo.WidgetFrame
+import com.mochyy.mochymusic.widget.estilo.WidgetSize
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.sync.withLock
@@ -37,7 +40,8 @@ import javax.inject.Singleton
 @Singleton
 class MochyWidgetManager @Inject constructor(
     @ApplicationContext private val context: Context,
-    private val database: MusicDatabase
+    private val database: MusicDatabase,
+    private val styledWidgets: WidgetDrawer,
 ) {
     // share the app's singleton image loader instead of keeping a second untrimmed coil memory cache
     private val imageLoader: ImageLoader get() = coil3.SingletonImageLoader.get(context)
@@ -94,9 +98,12 @@ class MochyWidgetManager @Inject constructor(
         progressOnly: Boolean = false,
         // one of Player.REPEAT_MODE_*, for the repeat button of the now playing 4x1 widget
         repeatMode: Int = 0,
+        // the song itself and the shuffle state, for the widgets that were given a style
+        songId: String? = null,
+        shuffle: Boolean = false,
     ) = withContext(Dispatchers.Default) {
         updating.withLock {
-            drawWidgets(title, artist, artworkUri, isPlaying, isLiked, duration, currentPosition, currentLyric, nextLyric, progressOnly, repeatMode)
+            drawWidgets(title, artist, artworkUri, isPlaying, isLiked, duration, currentPosition, currentLyric, nextLyric, progressOnly, repeatMode, songId, shuffle)
         }
     }
 
@@ -105,6 +112,7 @@ class MochyWidgetManager @Inject constructor(
         updating.withLock {
             if (!isPlaying || !hasTickingWidgets) {
                 clearArtworkCaches()
+                styledWidgets.trim()
             }
         }
     }
@@ -133,18 +141,47 @@ class MochyWidgetManager @Inject constructor(
         nextLyric: String,
         progressOnly: Boolean,
         repeatMode: Int,
+        songId: String?,
+        shuffle: Boolean,
     ) {
         val appWidgetManager = AppWidgetManager.getInstance(context)
         val componentName = ComponentName(context, MusicWidgetReceiver::class.java)
         val widgetIds = appWidgetManager.getAppWidgetIds(componentName)
         val turntableComponentName = ComponentName(context, TurntableWidgetReceiver::class.java)
         val turntableWidgetIds = if (progressOnly) IntArray(0) else appWidgetManager.getAppWidgetIds(turntableComponentName)
+        // a widget given a style is drawn apart, one without keeps this file's drawing
+        val styled = WidgetSize.entries.associateWith { styledWidgets.styled(it) }
+        fun plain(size: WidgetSize) = appWidgetManager.getAppWidgetIds(ComponentName(context, size.receiver))
+            .filterNot { it in styled.getValue(size) }.toIntArray()
         // both lyric widgets refresh on the tick so their line keeps up with the song
-        val np2x2Ids = appWidgetManager.getAppWidgetIds(ComponentName(context, NowPlaying2x2WidgetReceiver::class.java))
-        val np4x1Ids = if (progressOnly) IntArray(0) else appWidgetManager.getAppWidgetIds(ComponentName(context, NowPlaying4x1WidgetReceiver::class.java))
-        val np4x2Ids = appWidgetManager.getAppWidgetIds(ComponentName(context, NowPlaying4x2WidgetReceiver::class.java))
-        hasLyricWidgets = np2x2Ids.isNotEmpty() || np4x2Ids.isNotEmpty()
-        hasTickingWidgets = widgetIds.isNotEmpty() || hasLyricWidgets
+        val np2x2Ids = plain(WidgetSize.SQUARE)
+        val np4x1Ids = if (progressOnly) IntArray(0) else plain(WidgetSize.BAR)
+        val np4x2Ids = plain(WidgetSize.LARGE)
+        val looks = styled.values.flatMap { it.entries }.associate { it.key to it.value }
+        hasLyricWidgets = np2x2Ids.isNotEmpty() || np4x2Ids.isNotEmpty() || looks.values.any { it.style.showsLyrics }
+        hasTickingWidgets = widgetIds.isNotEmpty() || hasLyricWidgets || looks.values.any { it.showsProgress }
+        if (looks.isNotEmpty()) {
+            val loading = currentLyric == context.getString(R.string.widget_np_lyrics_loading)
+            styledWidgets.draw(
+                looks,
+                WidgetFrame(
+                    songId = songId,
+                    title = title,
+                    artist = artist,
+                    isPlaying = isPlaying,
+                    isLiked = isLiked,
+                    position = currentPosition,
+                    duration = duration,
+                    lyric = currentLyric,
+                    nextLyric = nextLyric,
+                    lyricLoading = loading,
+                    repeatMode = repeatMode,
+                    shuffle = shuffle,
+                ),
+                artworkUri,
+                progressOnly,
+            )
+        }
         if (widgetIds.isEmpty() && turntableWidgetIds.isEmpty() &&
             np2x2Ids.isEmpty() && np4x1Ids.isEmpty() && np4x2Ids.isEmpty()
         ) {

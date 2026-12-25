@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="catalog_kind_source">المصادر</string>
+    <string name="catalog_kind_theme">المظاهر</string>
+    <string name="catalog_unavailable">غير متوفر حالياً</string>
+    <string name="catalog_unavailable_short">غير متوفر</string>
+    <string name="catalog_from">المكتبة: %1$s</string>
+    <string name="catalog_sources_title">مصادر المكتبات</string>
+    <string name="catalog_sources_body">يجمع المتجر الوحدات من مكتبات GitHub هذه دون تكرار أي منها. يمكن إيقاف المكتبة المدمجة، لكن لا يمكن حذفها.</string>
+    <string name="catalog_factory">المكتبة المدمجة</string>
+    <string name="catalog_add_hint">عنوان ملف catalog.json آخر</string>
+    <string name="catalog_add_rejected">هذا العنوان لا يعمل، أو موجود في القائمة بالفعل، أو أنك وصلت إلى أقصى عدد مسموح من المكتبات.</string>
+    <string name="catalog_add">إضافة مكتبة</string>
+</resources>

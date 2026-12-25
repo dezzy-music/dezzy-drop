@@ -13,7 +13,7 @@
     <string name="backup_waiting_browser">Terminez la connexion dans votre navigateur</string>
     <string name="backup_finishing_sign_in">Connexion…</string>
     <string name="backup_no_browser">Aucun navigateur n\'est disponible sur ce téléphone pour vous connecter.</string>
-    <string name="backup_dropbox_notice">La sauvegarde Dropbox est encore en test. Seules les 500 premières personnes peuvent s\'y connecter, et Dropbox peut bloquer les nouvelles connexions plus tôt tant qu\'il n\'a pas approuvé Mochy. Si Dropbox vous refuse l\'accès, WebDAV n\'a aucune limite.</string>
+    <string name="backup_dropbox_notice">La sauvegarde Dropbox est encore en test. Seules les 500 premières personnes peuvent s\'y connecter, et Dropbox peut bloquer les nouvelles connexions plus tôt tant qu\'il n\'a pas approuvé Dezzy. Si Dropbox vous refuse l\'accès, WebDAV n\'a aucune limite.</string>
     <string name="backup_disconnect">Se déconnecter</string>
     <string name="backup_connected_toast">Connecté. Vos sauvegardes sont désormais envoyées vers %1$s.</string>
 
@@ -27,7 +27,7 @@
     <string name="backup_uploading">Envoi… %1$d%%</string>
     <string name="backup_downloading">Téléchargement… %1$d%%</string>
     <string name="backup_unpacking">Décompression… %1$d%%</string>
-    <string name="backup_restored">Restaurée. Mochy redémarre…</string>
+    <string name="backup_restored">Restaurée. Dezzy redémarre…</string>
     <string name="backup_done_toast">Sauvegardé sur %1$s</string>
     <string name="backup_last_failed">La dernière sauvegarde automatique a échoué. %1$s</string>
     <string name="backup_restore_title">Restaurer une sauvegarde</string>
@@ -60,7 +60,7 @@
     </plurals>
 
     <!-- panneau de restauration -->
-    <string name="backup_restore_body">Choisissez-en une. Votre bibliothèque, vos statistiques et vos paramètres sont remplacés par ceux qu\'elle contient, puis Mochy redémarre. Les titres téléchargés restent intacts.</string>
+    <string name="backup_restore_body">Choisissez-en une. Votre bibliothèque, vos statistiques et vos paramètres sont remplacés par ceux qu\'elle contient, puis Dezzy redémarre. Les titres téléchargés restent intacts.</string>
     <string name="backup_restore_loading">Recherche dans votre cloud…</string>
     <string name="backup_restore_empty">Aucune sauvegarde ici pour l\'instant.</string>
     <string name="backup_restore_item">%1$s · %2$s</string>
@@ -69,7 +69,7 @@
 
     <!-- panneau WebDAV -->
     <string name="webdav_title">Connecter un serveur WebDAV</string>
-    <string name="webdav_body">Les sauvegardes sont placées dans un dossier Mochy Backups à cette adresse. Votre mot de passe reste sur ce téléphone et n\'est jamais inclus dans une sauvegarde.</string>
+    <string name="webdav_body">Les sauvegardes sont placées dans un dossier Dezzy Backups à cette adresse. Votre mot de passe reste sur ce téléphone et n\'est jamais inclus dans une sauvegarde.</string>
     <string name="webdav_address">Adresse du serveur</string>
     <string name="webdav_address_hint">https://cloud.exemple.com/remote.php/dav/files/vous/</string>
     <string name="webdav_username_hint">Votre nom d\'utilisateur</string>
@@ -79,7 +79,7 @@
 
     <!-- erreurs possibles -->
     <string name="cloud_problem_offline">Impossible de joindre le cloud. Vérifiez votre connexion et réessayez.</string>
-    <string name="cloud_problem_signed_out">Mochy n\'y est plus connecté. Reconnectez-vous pour poursuivre les sauvegardes.</string>
+    <string name="cloud_problem_signed_out">Dezzy n\'y est plus connecté. Reconnectez-vous pour poursuivre les sauvegardes.</string>
     <string name="cloud_problem_wrong_login">Le serveur a refusé ce nom d\'utilisateur ou ce mot de passe.</string>
     <string name="cloud_problem_bad_address">Cela ne ressemble pas à une adresse de serveur.</string>
     <string name="cloud_problem_not_found">Impossible de trouver ce dossier sur le serveur. Vérifiez l\'adresse.</string>
@@ -89,4 +89,23 @@
     <string name="cloud_problem_busy">Le cloud rencontre un souci passager. Réessayez dans un instant.</string>
     <string name="cloud_problem_denied">Vous avez refusé sur la page de connexion, rien n\'est donc connecté.</string>
     <string name="cloud_problem_expired">Ce lien de connexion a expiré. Essayez de vous reconnecter.</string>
+    <string name="backup_what_title">Que sauvegarder</string>
+    <string name="backup_what_data_music">Musique : playlists, J\'aime, stats, profil et paramètres</string>
+    <string name="backup_what_data_videos">Vidéos : abonnements, J\'aime, historique, playlists et notes</string>
+    <string name="backup_what_downloads_title">Inclure les téléchargements</string>
+    <string name="backup_what_downloads_sizes">Titres %1$s · Vidéos %2$s</string>
+    <string name="backup_what_downloads_webdav_only">Les téléchargements sont sauvegardés uniquement sur WebDAV (votre serveur ou NAS) : Dropbox et OneDrive gratuits manquent d\'espace.</string>
+    <string name="backup_wifi_charging_title">Uniquement en Wi-Fi et en charge</string>
+    <string name="backup_wifi_charging_desc">Économise vos données mobiles et la batterie</string>
+    <string name="backup_uploading_downloads">Envoi des téléchargements</string>
+    <string name="backup_downloading_downloads">Téléchargement des fichiers</string>
+    <string name="backup_downloads_progress">%1$d sur %2$d fichiers · continue même si vous fermez l\'app</string>
+    <string name="backup_downloads_bytes">%1$s / %2$s</string>
+    <string name="backup_downloads_notif_channel">Téléchargements cloud</string>
+    <string name="backup_downloads_notif_upload">Sauvegarde des téléchargements</string>
+    <string name="backup_downloads_notif_download">Restauration des téléchargements</string>
+    <string name="backup_downloads_notif_restart">Redémarrez Dezzy pour terminer la restauration de vos titres</string>
+    <string name="backup_downloads_restore_offer_title">Téléchargements trouvés sur WebDAV</string>
+    <string name="backup_downloads_restore_offer_desc">Récupérez vos titres et vidéos sauvegardés en arrière-plan.</string>
+    <string name="backup_downloads_restore_offer_btn">Restaurer les téléchargements</string>
 </resources>

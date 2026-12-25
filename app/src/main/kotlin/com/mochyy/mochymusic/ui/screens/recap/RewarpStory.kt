@@ -25,7 +25,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -68,13 +67,14 @@ import com.mochyy.mochymusic.LocalPlayerConnection
 import com.mochyy.mochymusic.R
 import com.mochyy.mochymusic.ui.component.PopupSheetHandle
 import com.mochyy.mochymusic.ui.component.PopupSheetState
+import com.mochyy.mochymusic.ui.component.SkeletonPage
 import com.mochyy.mochymusic.ui.component.TopToaster
 import com.mochyy.mochymusic.ui.theme.InterFontFamily
+import java.time.LocalDate
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
-import java.time.LocalDate
 
 private const val RewarpTag = "Rewarp"
 
@@ -160,11 +160,7 @@ private fun RewarpStorySheet(
                         .fillMaxSize()
                         .background(RewarpTones.Scrim),
                 ) {
-                    CircularProgressIndicator(
-                        color = Color.White.copy(alpha = 0.75f),
-                        strokeWidth = 2.5.dp,
-                        modifier = Modifier.size(32.dp),
-                    )
+                    SkeletonPage(color = Color.White.copy(alpha = 0.75f))
                 }
             }
         } else {
@@ -404,7 +400,7 @@ private fun RewarpStory(
                         colors = colorScheme,
                         typography = typography,
                         screenWidthDp = widthPx / density.density,
-                        songSource = songSource,
+                        songSource = playerConnection?.service?.shareDataSourceFactory(savingAudio = true),
                         database = database,
                         songStarts = songStarts.toMap(),
                     )

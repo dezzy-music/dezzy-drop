@@ -14,13 +14,14 @@ import com.mochyy.mochymusic.R
 import com.mochyy.mochymusic.utils.AppIcons
 import com.mochyy.mochymusic.utils.isMiui
 import com.mochyy.mochymusic.utils.requestPromotedOngoing
+import com.mochyy.mochymusic.i18n.appText
 
 object DownloadNotificationManager {
     private lateinit var notificationManager: NotificationManager
     private lateinit var appContext: Context
 
     const val CHANNEL_ID = "download_progress_channel"
-    private const val CHANNEL_NAME = "Download Progress"
+    private val CHANNEL_NAME: String get() = appText(R.string.download_progress_channel)
     private const val NOTIFICATION_ID = 5678
 
     fun initialize(context: Context) {
@@ -65,7 +66,7 @@ object DownloadNotificationManager {
         val file = java.io.File(filePath)
         if (!com.mochyy.mochymusic.core.updater.ApkVerifier.verifyUpdateApk(appContext, file)) {
             runCatching { file.delete() }
-            showDownloadFailed(version, "Update APK signature verification failed")
+            showDownloadFailed(version, appText(R.string.txt_update_apk_signature_verification_failed))
             return
         }
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.BAKLAVA) {
@@ -76,8 +77,10 @@ object DownloadNotificationManager {
     }
 
     fun showDownloadFailed(version: String, errorMessage: String) {
-        val notification = NotificationCompat.Builder(appContext, CHANNEL_ID)
-            .setSmallIcon(android.R.drawable.stat_sys_warning)
+        val notification = AppIcons.applySmallIcon(
+            NotificationCompat.Builder(appContext, CHANNEL_ID),
+            appContext,
+        )
             .setContentTitle(appContext.getString(R.string.update_failed))
             .setContentText(appContext.getString(R.string.failed_to_download_version, version))
             .setStyle(
@@ -152,8 +155,10 @@ object DownloadNotificationManager {
             PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
         )
 
-        val builder = Notification.Builder(appContext, CHANNEL_ID)
-            .setSmallIcon(R.drawable.updated)
+        val builder = AppIcons.applySmallIcon(
+            Notification.Builder(appContext, CHANNEL_ID),
+            appContext,
+        )
             .setContentTitle(appContext.getString(R.string.update_ready))
             .setContentText(appContext.getString(R.string.tap_to_install_version, version))
             .setAutoCancel(true)
@@ -230,8 +235,10 @@ object DownloadNotificationManager {
             PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
         )
 
-        val notification = NotificationCompat.Builder(appContext, CHANNEL_ID)
-            .setSmallIcon(R.drawable.updated)
+        val notification = AppIcons.applySmallIcon(
+            NotificationCompat.Builder(appContext, CHANNEL_ID),
+            appContext,
+        )
             .setContentTitle(appContext.getString(R.string.update_ready))
             .setContentText(appContext.getString(R.string.tap_to_install_version, version))
             .setProgress(0, 0, false)

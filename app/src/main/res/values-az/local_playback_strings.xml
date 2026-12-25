@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="local_already_on_phone">Bu mahnı artıq telefonunuzdadır</string>
+    <string name="local_error_file_gone">Bu mahnının faylı artıq telefonunuzda deyil. Köçürülmüş və ya silinmiş ola bilər.</string>
+    <string name="local_error_access_lost">Dezzy bu faylı artıq aça bilmir. Geri qaytarmaq üçün qovluğunu Kitabxanadan yenidən əlavə edin.</string>
+    <string name="local_error_permission">Bu mahnını oxutmaq üçün Dezzy-yə musiqinizi oxumaq icazəsi lazımdır</string>
+    <string name="local_error_format">Dezzy hələ bu növ faylı oxuda bilmir</string>
+    <string name="local_error_damaged">Bu fayl zədələnmiş görünür, ona görə oxudula bilmir</string>
+    <string name="local_import_folder_cap">Bu qovluqda %1$d mahnıdan çox var, ona görə yalnız ilk %1$d gəldi. Qalanı üçün alt qovluqları bir-bir əlavə edin.</string>
+    <string name="local_import_pick_folder_hint">Bu qədər mahnı üçün qovluğu əlavə edin. Android yalnız təxminən 500 tək fayla icazəni saxlayır, sonra ən köhnələri oxunmur.</string>
+    <plurals name="local_import_skipped_formats">
+        <item quantity="one">Dezzy-nin hələ oxuda bilmədiyi %1$d fayl keçildi (WMA, AIFF, APE, WavPack və ya DSD)</item>
+        <item quantity="other">Dezzy-nin hələ oxuda bilmədiyi %1$d fayl keçildi (WMA, AIFF, APE, WavPack və ya DSD)</item>
+    </plurals>
+    <plurals name="local_missing_files">
+        <item quantity="one">%1$d mahnının faylı artıq telefonunuzda yoxdur</item>
+        <item quantity="other">%1$d mahnının faylı artıq telefonunuzda yoxdur</item>
+    </plurals>
+</resources>

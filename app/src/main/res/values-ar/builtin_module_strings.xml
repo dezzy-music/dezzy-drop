@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="builtin_module_apple_description">يشغّل اشتراك Apple Music الخاص بك داخل Dezzy بصيغة AAC 256، مع كل تأثيرات مختبر الصوت</string>
+    <string name="builtin_module_monochrome_description">FLAC بلا فقدان لكل أغنية متوفرة في Monochrome، دون حاجة إلى حساب، مع كل تأثيرات مختبر الصوت</string>
+    <string name="builtin_module_jiosaavn_description">مكتبة JioSaavn بصيغة AAC حتى 320 kbps، دون حاجة إلى حساب. الأقوى في الموسيقى الهندية</string>
+    <string name="builtin_module_stream">البث</string>
+    <string name="builtin_module_apple_aac_description">بث Apple Music الستيريو القياسي</string>
+    <string name="builtin_module_apple_he_description">ربع البيانات، للشبكات البطيئة أو المحسوبة بالاستخدام</string>
+    <string name="builtin_module_saavn_320_description">أفضل ما لدى JioSaavn، و160 للأغاني التي لا تملكه</string>
+    <string name="builtin_module_saavn_160_description">نصف البيانات، ومع ذلك واضح</string>
+    <string name="builtin_module_saavn_96_description">للشبكات البطيئة أو المحسوبة بالاستخدام</string>
+    <string name="builtin_module_region">المنطقة</string>
+    <string name="builtin_module_account_region">منطقة حسابك</string>
+    <string name="builtin_module_account_region_description">يبحث في مكتبة دولة حساب Apple الخاص بك</string>
+    <string name="builtin_module_region_description">يبحث في مكتبة %1$s. قد يتم رفض الأغاني التي لا يرخّصها بلد حسابك</string>
+    <string name="builtin_module_spotify_description">يربط حساب Spotify الخاص بك لقوائم التشغيل والألبومات المحفوظة وسجل الاستماع ونسخ الروابط وCanvas</string>
+</resources>

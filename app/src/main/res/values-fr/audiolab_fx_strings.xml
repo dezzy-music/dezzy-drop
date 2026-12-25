@@ -60,7 +60,7 @@
     <string name="fx_curve_steep">Prononcée</string>
     <string name="fx_curve">Courbe</string>
     <string name="fx_volume_limit">Limite de volume</string>
-    <string name="fx_volume_note">Façonne le volume propre à Mochy (le curseur du lecteur, les fondus et l\'atténuation). La limite plafonne le niveau sonore maximal de l\'application.</string>
+    <string name="fx_volume_note">Façonne le volume propre à Dezzy (le curseur du lecteur, les fondus et l\'atténuation). La limite plafonne le niveau sonore maximal de l\'application.</string>
 
     <string name="fx_reverb_title">Réverbération</string>
     <string name="fx_reverb_room">Pièce</string>
@@ -84,4 +84,5 @@
     <string name="fx_presets">Préréglages</string>
     <string name="fx_presets_place">Effets audio</string>
     <string name="fx_preset_hint">Route de nuit</string>
+    <string name="fx_atmos_sub">Joue les pistes 5.1, 7.1 et Atmos en son 3D sur n\'importe quel casque grâce au modèle de tête Dezzy, au lieu de les réduire en stéréo. Dès le prochain titre.</string>
 </resources>

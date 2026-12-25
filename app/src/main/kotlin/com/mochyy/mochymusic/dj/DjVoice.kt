@@ -24,11 +24,14 @@ import okhttp3.Request
 import okhttp3.RequestBody.Companion.toRequestBody
 import org.json.JSONObject
 import java.io.File
+import java.util.Locale
 import java.util.concurrent.TimeUnit
+import com.mochyy.mochymusic.R
+import com.mochyy.mochymusic.i18n.appText
 
 /**
  * Voz del DJ con la clave de cada usuario (Ajustes › DJ). Mochy no lleva ninguna clave de pago
- * dentro: sin clave, el DJ habla con la voz gratuita.
+ * dentro: sin clave, el DJ no habla (sin voz).
  *
  * La clave se guarda cifrada (SecretPreferences) y sólo
  * se envía al proveedor elegido.
@@ -52,16 +55,16 @@ object DjVoice {
         val remaining: Int? = null,
     )
 
-    val OPENAI_VOICES = listOf(
-        Voice("nova", "Nova", "Cálida y clara"),
-        Voice("coral", "Coral", "Alegre"),
-        Voice("shimmer", "Shimmer", "Suave"),
-        Voice("sage", "Sage", "Serena"),
-        Voice("alloy", "Alloy", "Neutra"),
-        Voice("ash", "Ash", "Cercana"),
-        Voice("echo", "Echo", "Grave"),
-        Voice("onyx", "Onyx", "Locutor grave"),
-        Voice("fable", "Fable", "Narradora"),
+    val OPENAI_VOICES: List<Voice> get() = listOf(
+        Voice("nova", "Nova", appText(R.string.txt_warm_and_clear)),
+        Voice("coral", "Coral", appText(R.string.txt_cheerful)),
+        Voice("shimmer", "Shimmer", appText(R.string.stage_walls_soft)),
+        Voice("sage", "Sage", appText(R.string.dj_dial_calm)),
+        Voice("alloy", "Alloy", appText(R.string.firma_theme_seed_neutral)),
+        Voice("ash", "Ash", appText(R.string.txt_friendly)),
+        Voice("echo", "Echo", appText(R.string.eqx_preset_deep)),
+        Voice("onyx", "Onyx", appText(R.string.txt_deep_announcer)),
+        Voice("fable", "Fable", appText(R.string.txt_storyteller)),
     )
 
     /** Dónde se saca la clave de cada proveedor. */
@@ -73,7 +76,7 @@ object DjVoice {
     fun providerName(provider: String): String = when (provider) {
         ELEVENLABS -> "ElevenLabs"
         OPENAI -> "OpenAI"
-        else -> "Voz gratuita"
+        else -> appText(R.string.txt_no_voice_2)
     }
 
     fun defaultVoice(provider: String): String = when (provider) {
@@ -129,7 +132,11 @@ object DjVoice {
         }
     }
 
-    /** Borra la clave y vuelve a la voz gratuita. */
+    /** El DJ solo se abre con las dos claves puestas: la de Gemini y una de voz. */
+    suspend fun hasAllKeys(context: Context): Boolean =
+        geminiKey(context).isNotBlank() && provider(context) != FREE && apiKey(context).isNotBlank()
+
+    /** Borra la clave y queda sin voz. */
     suspend fun forget(context: Context) {
         context.dataStore.edit {
             it[DjTtsProviderKey] = FREE
@@ -155,7 +162,7 @@ object DjVoice {
 
     suspend fun checkGemini(key: String): KeyCheck = withContext(Dispatchers.IO) {
         val k = key.trim()
-        if (k.isEmpty()) return@withContext KeyCheck(false, "Pega tu clave")
+        if (k.isEmpty()) return@withContext KeyCheck(false, appText(R.string.dj_key_hint))
         runCatching {
             http.newCall(
                 Request.Builder()
@@ -164,35 +171,35 @@ object DjVoice {
                     .build(),
             ).execute().use { r ->
                 when {
-                    r.isSuccessful -> KeyCheck(true, "Clave válida")
-                    r.code == 400 || r.code == 401 || r.code == 403 -> KeyCheck(false, "Esa clave no es válida")
-                    r.code == 429 -> KeyCheck(false, "Has llegado al límite gratuito de hoy")
-                    else -> KeyCheck(false, "Google no responde (${r.code})")
+                    r.isSuccessful -> KeyCheck(true, appText(R.string.txt_valid_key))
+                    r.code == 400 || r.code == 401 || r.code == 403 -> KeyCheck(false, appText(R.string.txt_that_key_isn_t_valid))
+                    r.code == 429 -> KeyCheck(false, appText(R.string.txt_you_ve_reached_today_s))
+                    else -> KeyCheck(false, appText(R.string.txt_google_isn_t_responding, r.code))
                 }
             }
-        }.getOrElse { KeyCheck(false, "Sin conexión. Inténtalo de nuevo") }
+        }.getOrElse { KeyCheck(false, appText(R.string.txt_no_connection_try_again)) }
     }
 
     /* ── Comprobar claves ── */
 
     suspend fun check(provider: String, key: String): KeyCheck = withContext(Dispatchers.IO) {
         val k = key.trim()
-        if (k.isEmpty()) return@withContext KeyCheck(false, "Pega tu clave")
+        if (k.isEmpty()) return@withContext KeyCheck(false, appText(R.string.dj_key_hint))
         runCatching {
             when (provider) {
                 ELEVENLABS -> checkElevenLabs(k)
                 OPENAI -> checkOpenAi(k)
-                else -> KeyCheck(true, "No hace falta clave")
+                else -> KeyCheck(true, appText(R.string.txt_no_key_needed))
             }
-        }.getOrElse { KeyCheck(false, "Sin conexión. Inténtalo de nuevo") }
+        }.getOrElse { KeyCheck(false, appText(R.string.txt_no_connection_try_again)) }
     }
 
     private fun checkElevenLabs(key: String): KeyCheck {
         val voices = http.newCall(
             Request.Builder().url("https://api.elevenlabs.io/v1/voices").header("xi-api-key", key).build(),
         ).execute().use { r ->
-            if (r.code == 401 || r.code == 403) return KeyCheck(false, "Esa clave no es válida")
-            if (!r.isSuccessful) return KeyCheck(false, "ElevenLabs no responde (${r.code})")
+            if (r.code == 401 || r.code == 403) return KeyCheck(false, appText(R.string.txt_that_key_isn_t_valid))
+            if (!r.isSuccessful) return KeyCheck(false, appText(R.string.txt_elevenlabs_isn_t_responding, r.code))
             val arr = JSONObject(r.body?.string().orEmpty()).optJSONArray("voices")
             buildList {
                 for (i in 0 until (arr?.length() ?: 0)) {
@@ -205,7 +212,7 @@ object DjVoice {
                     add(
                         Voice(
                             o.optString("voice_id"),
-                            o.optString("name").ifBlank { "Voz" },
+                            o.optString("name").ifBlank { appText(R.string.dj_voice) },
                             desc.replaceFirstChar { it.uppercase() },
                             o.optString("preview_url").takeIf { it.startsWith("http") },
                         ),
@@ -223,7 +230,7 @@ object DjVoice {
                 (o.optInt("character_limit") - o.optInt("character_count")).coerceAtLeast(0)
             }
         }.getOrNull()
-        val msg = if (remaining != null) "Clave válida · ${"%,d".format(remaining).replace(',', '.')} caracteres restantes" else "Clave válida"
+        val msg = if (remaining != null) appText(R.string.txt_valid_key_characters_left, String.format(Locale.getDefault(), "%,d", remaining)) else appText(R.string.txt_valid_key)
         return KeyCheck(true, msg, voices, remaining)
     }
 
@@ -232,24 +239,24 @@ object DjVoice {
             Request.Builder().url("https://api.openai.com/v1/models").header("Authorization", "Bearer $key").build(),
         ).execute().use { r ->
             when {
-                r.code == 401 -> KeyCheck(false, "Esa clave no es válida")
-                r.code == 429 -> KeyCheck(false, "Tu cuenta de OpenAI no tiene saldo")
-                !r.isSuccessful -> KeyCheck(false, "OpenAI no responde (${r.code})")
-                else -> KeyCheck(true, "Clave válida", OPENAI_VOICES)
+                r.code == 401 -> KeyCheck(false, appText(R.string.txt_that_key_isn_t_valid))
+                r.code == 429 -> KeyCheck(false, appText(R.string.txt_your_openai_account_has_no))
+                !r.isSuccessful -> KeyCheck(false, appText(R.string.txt_openai_isn_t_responding, r.code))
+                else -> KeyCheck(true, appText(R.string.txt_valid_key), OPENAI_VOICES)
             }
         }
 
     /* ── Hablar ── */
 
     /**
-     * Graba `text` en `out` con el proveedor y la voz guardados. Falla (y el DJ usa la voz
-     * gratuita) si no hay clave o el proveedor no responde.
+     * Graba `text` en `out` con el proveedor y la voz guardados. Falla
+     * si no hay clave o el proveedor no responde.
      */
     suspend fun synthesize(context: Context, text: String, out: File): Result<File> {
         val provider = provider(context)
-        if (provider == FREE) return Result.failure(IllegalStateException("Voz gratuita"))
+        if (provider == FREE) return Result.failure(IllegalStateException(appText(R.string.dj_err_no_voice)))
         val key = apiKey(context)
-        if (key.isBlank()) return Result.failure(IllegalStateException("Sin clave"))
+        if (key.isBlank()) return Result.failure(IllegalStateException(appText(R.string.dj_err_no_key)))
         val voice = voiceFor(provider, readPref(context, DjVoiceKey, ""))
         return synthesizeWith(provider, key, voice, text, out, readPref(context, DjStyleKey, "radio"))
     }
@@ -286,11 +293,11 @@ object DjVoice {
                                 .toString()
                                 .toRequestBody(JSON),
                         )
-                    else -> error("Voz gratuita")
+                    else -> error(appText(R.string.dj_err_no_voice))
                 }.build()
                 http.newCall(request).execute().use { r ->
-                    if (!r.isSuccessful) error("${providerName(provider)} respondió ${r.code}")
-                    val body = r.body ?: error("Respuesta vacía")
+                    if (!r.isSuccessful) error(appText(R.string.dj_err_provider_code, providerName(provider), r.code))
+                    val body = r.body ?: error(appText(R.string.dj_err_empty_response))
                     out.outputStream().use { body.byteStream().copyTo(it) }
                 }
                 out
@@ -298,9 +305,9 @@ object DjVoice {
         }
 
     private fun styleInstructions(style: String) = when (style) {
-        "party" -> "Habla como un DJ de club: mucha energía, ritmo rápido y alegría."
-        "chill" -> "Habla tranquilo, cálido y pausado, como radio de madrugada."
-        else -> "Habla como un locutor de radio cercano y con ritmo."
+        "party" -> "Speak in the language of the input text like an upbeat club DJ: high energy, brisk pace, joyful tone."
+        "chill" -> "Speak in the language of the input text calmly, warmly, and gently, like a late-night radio host."
+        else -> "Speak in the language of the input text like a friendly, rhythmic radio host."
     }
 
     private val JSON = "application/json; charset=utf-8".toMediaType()

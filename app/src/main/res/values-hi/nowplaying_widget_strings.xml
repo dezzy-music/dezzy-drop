@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_np_2x2">अभी चल रहा 2×2</string>
+    <string name="widget_np_4x1">अभी चल रहा 4×1</string>
+    <string name="widget_np_4x2">अभी चल रहा 4×2</string>
+    <string name="widget_np_description">पिछला, चलाएँ और अगला के साथ अभी चल रहा कार्ड</string>
+    <string name="widget_np_pill_description">पसंद, प्लेबैक और दोहराने के नियंत्रण वाला पतला अभी चल रहा पिल</string>
+    <string name="widget_np_preview_title_artist">गाने का शीर्षक - कलाकार</string>
+    <string name="widget_np_lyrics_loading">बोल खोजे जा रहे हैं…</string>
+    <string name="widget_np_lyrics_not_synced">इस गाने के बोल सिंक नहीं हैं</string>
+    <string name="widget_np_time_zero">00:00</string>
+</resources>

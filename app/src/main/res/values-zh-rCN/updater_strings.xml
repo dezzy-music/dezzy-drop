@@ -90,5 +90,5 @@
     <string name="channel_release_warning">你将收到下一个正式版作为更新，每夜版将不再显示。</string>
     <string name="channel_yes">是</string>
     <string name="channel_no">否</string>
-    <string name="update_allow_unknown_apps">请在设置中允许 Mochy 安装未知应用，然后回来再次点按此处的“安装”。</string>
+    <string name="update_allow_unknown_apps">请在设置中允许 Dezzy 安装未知应用，然后回来再次点按此处的“安装”。</string>
 </resources>

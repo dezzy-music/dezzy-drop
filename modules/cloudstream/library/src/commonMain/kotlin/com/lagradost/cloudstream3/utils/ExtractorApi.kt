@@ -276,6 +276,7 @@ import com.lagradost.cloudstream3.extractors.VidHidePro5
 import com.lagradost.cloudstream3.extractors.VidHidePro6
 import com.lagradost.cloudstream3.extractors.VidHideHub
 import com.lagradost.cloudstream3.extractors.Ryderjet
+import com.lagradost.cloudstream3.extractors.SeenSt
 import com.lagradost.cloudstream3.extractors.Streamcash
 import com.lagradost.cloudstream3.extractors.Thebesthostertv
 import com.lagradost.cloudstream3.extractors.VidChampions
@@ -910,7 +911,7 @@ suspend fun unshortenLinkSafe(url: String): String {
     }
 }
 
-private const val EXTRACTOR_TIMEOUT_MS = 8_000L
+private const val EXTRACTOR_TIMEOUT_MS = 10_000L
 
 suspend fun loadExtractor(
     url: String,
@@ -947,7 +948,7 @@ suspend fun loadExtractor(
         val extractor = extractorApis[index]
         if (compareUrl.startsWith(extractor.mainUrl.replace(schemaStripRegex, ""))) {
             try {
-                // Dezzy: a slow extractor gives up after 8 s so it cannot hold back the others
+                // Dezzy: a slow extractor gives up after 10 s so it cannot hold back the others
                 withTimeoutOrNull(EXTRACTOR_TIMEOUT_MS) {
                     extractor.getUrl(currentUrl, referer, subtitleCallback, callback)
                 }
@@ -971,7 +972,7 @@ suspend fun loadExtractor(
             ) > 80
         ) {
             try {
-                // Dezzy: a slow extractor gives up after 8 s so it cannot hold back the others
+                // Dezzy: a slow extractor gives up after 10 s so it cannot hold back the others
                 withTimeoutOrNull(EXTRACTOR_TIMEOUT_MS) {
                     extractor.getUrl(currentUrl, referer, subtitleCallback, callback)
                 }
@@ -1350,6 +1351,7 @@ val extractorApis: AtomicMutableList<ExtractorApi> = atomicListOf(
     Vids(),
     Playmate(),
     Hexload(),
+    SeenSt(),
 )
 
 

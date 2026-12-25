@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="txt_b_flac_lossless">FLAC · verlustfrei</string>
+    <string name="txt_b_original_lossless">Original · verlustfrei</string>
+    <string name="txt_b_kbps">%1$d kbps</string>
+    <string name="txt_b_not_available">N/V</string>
+    <string name="txt_b_starting">Wird gestartet…</string>
+    <string name="txt_b_resample_failed">Audio-Resampling fehlgeschlagen: %1$s</string>
+    <string name="txt_b_fingerprint_failed">Fingerabdruck konnte nicht erstellt werden: %1$s</string>
+    <string name="txt_b_shader_missing">%1$s ist nicht im Modul</string>
+    <string name="txt_b_shader_too_big">%1$s ist größer als %2$d KB</string>
+    <string name="txt_b_shader_convert_failed">%1$s: Shader konnte für diese Android-Version nicht umgewandelt werden</string>
+    <string name="txt_b_shader_nested">%1$s: verschachtelte Shader-Eingaben brauchen Android 13</string>
+    <string name="txt_b_engine_error">Engine-Fehler</string>
+    <string name="txt_b_listenbrainz_answered">ListenBrainz hat mit %1$d geantwortet</string>
+    <string name="txt_b_navidrome_not_installed">Navidrome-Paket ist nicht installiert.</string>
+    <string name="txt_b_navidrome_unreachable">Navidrome-Server konnte nicht erreicht werden.</string>
+    <string name="txt_b_asking_license">Lizenz wird auf diesem Handy angefragt…</string>
+    <string name="txt_b_decoding_start">Anfang des Songs wird stumm dekodiert…</string>
+    <string name="txt_b_asking_lyrics">Songtext wird bei %1$s angefragt…</string>
+    <string name="txt_b_no_lyrics_for">Kein Songtext für „%1$s“</string>
+    <string name="txt_b_asking_about_song">Infos zum Song werden bei %1$s angefragt…</string>
+    <string name="txt_b_nothing_about">Nichts über „%1$s“ gefunden</string>
+    <string name="txt_b_written_by">geschrieben von %1$s</string>
+    <string name="txt_b_says_about">erklärt, worum es geht</string>
+    <string name="txt_b_empty_answer">Eine leere Antwort</string>
+    <plurals name="txt_b_timed_lines">
+        <item quantity="one">%1$d synchronisierte Zeile · „%2$s“</item>
+        <item quantity="other">%1$d synchronisierte Zeilen · „%2$s“</item>
+    </plurals>
+    <plurals name="txt_b_plain_lines">
+        <item quantity="one">%1$d einfache Zeile · „%2$s“</item>
+        <item quantity="other">%1$d einfache Zeilen · „%2$s“</item>
+    </plurals>
+    <plurals name="txt_b_licensed">
+        <item quantity="one">Auf diesem Handy lizenziert (Widevine %1$s, %2$d Schlüssel)</item>
+        <item quantity="other">Auf diesem Handy lizenziert (Widevine %1$s, %2$d Schlüssel)</item>
+    </plurals>
+</resources>

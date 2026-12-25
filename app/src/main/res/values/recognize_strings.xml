@@ -21,10 +21,6 @@
     <string name="recognize_title">Recognize music</string>
     <string name="recognize_recent_title">Recently recognized</string>
     <string name="recognize_see_all">See all</string>
-    <plurals name="recognize_seconds_left">
-        <item quantity="one">%d second left</item>
-        <item quantity="other">%d seconds left</item>
-    </plurals>
     <string name="recognize_found">Found</string>
     <string name="recognize_play_in_app">Play in Dezzy</string>
     <string name="recognize_save">Save</string>
@@ -48,10 +44,9 @@
     <string name="recognize_tip_noise">Avoid voices and noise around you</string>
     <string name="recognize_try_again">Try again</string>
     <string name="recognize_search_words">Search with words</string>
-    <string name="recognize_offline_body">Recognizing needs the internet. Connect and try again.</string>
     <string name="recognize_error_body">The song couldn\'t be looked up right now. Try again in a moment.</string>
     <string name="recognize_permission_title">Microphone access</string>
-    <string name="recognize_permission_body">Dezzy listens for 10 seconds to find the song. It only sends a short fingerprint of the sound, never the audio, and nothing is recorded or kept.</string>
+    <string name="recognize_permission_body">Dezzy listens for up to 20 seconds to find the song. It only sends a short fingerprint of the sound, never the audio. With no internet, the sound waits on this phone until it can be searched, and is then deleted.</string>
     <string name="recognize_permission_allow">Allow microphone</string>
     <string name="recognize_permission_settings">Open settings</string>
     <string name="recognize_permission_denied_hint">Microphone access is off. Turn it on in the app settings.</string>

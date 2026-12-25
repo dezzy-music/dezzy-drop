@@ -20,7 +20,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
@@ -42,6 +41,7 @@ import androidx.compose.ui.unit.sp
 import coil3.compose.AsyncImage
 import com.mochyy.mochymusic.R
 import com.mochyy.mochymusic.module.AccountState
+import com.mochyy.mochymusic.ui.component.SkeletonMark
 import com.mochyy.mochymusic.ui.screens.settings.integrations.discord.DiscordCard
 import com.mochyy.mochymusic.ui.screens.settings.integrations.discord.DiscordCardTitle
 import com.mochyy.mochymusic.ui.screens.settings.integrations.discord.DiscordColors
@@ -313,11 +313,7 @@ internal fun CompactPillAction(
             .padding(horizontal = 10.dp),
     ) {
         if (loading) {
-            CircularProgressIndicator(
-                modifier = Modifier.size(15.dp),
-                strokeWidth = 2.dp,
-                color = Color.White,
-            )
+            SkeletonMark(modifier = Modifier.size(15.dp), color = Color.White)
         } else {
             Text(
                 text = text,
@@ -391,11 +387,7 @@ internal fun ServiceLinkPasteCard(
                     .clickable(enabled = canImport, onClick = onImport),
             ) {
                 if (resolving) {
-                    CircularProgressIndicator(
-                        modifier = Modifier.size(16.dp),
-                        strokeWidth = 2.dp,
-                        color = Color.White,
-                    )
+                    SkeletonMark(modifier = Modifier.size(16.dp), color = Color.White)
                 } else {
                     Text(
                         text = stringResource(R.string.svc_integration_import_button),

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ab_tab_podcasts">Podcasts</string>
+    <string name="ab_tab_audiobooks">Audiolivros</string>
+    <string name="ab_search_podcasts">Buscar podcasts</string>
+    <string name="ab_search_audiobooks">Buscar audiolivros</string>
+    <string name="ab_podcasts_coming_soon">Em breve</string>
+    <string name="ab_continue_reading">Continuar lendo</string>
+    <string name="ab_chapter_of">Capítulo %1$d de %2$d · %3$s restantes</string>
+    <string name="ab_your_shelf">Sua estante</string>
+    <string name="ab_free_librivox">Grátis no LibriVox</string>
+    <string name="ab_in_english">Em inglês</string>
+    <string name="ab_add_from_files">Adicionar dos arquivos</string>
+    <string name="ab_import_file">Importar EPUB / áudio</string>
+    <string name="ab_shelf_empty">Importe um EPUB 3 com áudio ou um arquivo .m4b/.mp3</string>
+    <string name="ab_offline_empty">Não foi possível carregar o LibriVox. Verifique sua conexão.</string>
+    <string name="ab_narrated_by">%1$s · narrado por %2$s</string>
+    <string name="ab_stat_chapters">capítulos</string>
+    <string name="ab_stat_hours">total</string>
+    <string name="ab_stat_pages">páginas</string>
+    <string name="ab_listen_and_read">Ouvir e ler</string>
+    <string name="ab_chapter_short">Cap. %1$d</string>
+    <string name="ab_footer_page_cap_speed">p. %1$d · cap. %2$d · %3$s</string>
+    <string name="ab_footer_sleep_in">Pausar em %1$d min</string>
+    <string name="ab_footer_sleep_chapter">Pausar no fim do capítulo</string>
+    <string name="ab_index">Índice</string>
+    <string name="ab_sleep_end_chapter">Fim do capítulo</string>
+    <string name="ab_approx_sync_notice">Sincronização aproximada</string>
+    <string name="ab_voice_is_here">A voz está aqui</string>
+    <string name="ab_voice_is_here_hint">Toque na frase que você está ouvindo agora</string>
+    <string name="ab_reading_light">Luz de leitura</string>
+    <string name="ab_hours_fmt">%1$d h</string>
+    <string name="ab_mini_remaining">Cap. %1$d · %2$s restantes</string>
+    <string name="ab_import_success">Adicionado à sua estante</string>
+    <string name="ab_import_error">Não foi possível abrir o arquivo</string>
+</resources>

@@ -14,7 +14,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -37,6 +36,7 @@ import com.mochyy.mochymusic.R
 import com.mochyy.mochymusic.constants.AllowHttpKey
 import com.mochyy.mochymusic.constants.AllowLocalNetworkKey
 import com.mochyy.mochymusic.module.AccountState
+import com.mochyy.mochymusic.ui.component.SkeletonMark
 import com.mochyy.mochymusic.ui.screens.settings.SecuritySettingsRoute
 import com.mochyy.mochymusic.ui.screens.settings.integrations.discord.DiscordCard
 import com.mochyy.mochymusic.ui.screens.settings.integrations.discord.DiscordCardTitle
@@ -201,11 +201,7 @@ internal fun NavidromeSignInForm(
         ) {
             if (connecting) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    CircularProgressIndicator(
-                        modifier = Modifier.size(16.dp),
-                        strokeWidth = 2.dp,
-                        color = Color.White,
-                    )
+                    SkeletonMark(modifier = Modifier.size(16.dp), color = Color.White)
                     Spacer(Modifier.width(10.dp))
                     Text(
                         text = stringResource(R.string.navidrome_connecting),

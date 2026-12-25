@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ext_quality">‌الجودة</string>
+    <string name="ext_checking">جارٍ الفحص…</string>
+    <string name="ext_chip">الإضافات</string>
+    <string name="ext_title">إضافات الأفلام والمسلسلات</string>
+    <string name="ext_included">مضمّنة</string>
+    <string name="ext_added">أضفتها أنت</string>
+    <string name="ext_responds">تستجيب</string>
+    <string name="ext_no_response">لا تستجيب</string>
+    <string name="ext_banner_down">%1$s لا تستجيب</string>
+    <string name="ext_add_link">أضف أخرى برابط</string>
+    <string name="ext_link_hint">الصق رابط الإضافة</string>
+    <string name="ext_link_invalid">هذا الرابط ليس إضافة صالحة.</string>
+    <string name="ext_added_ok">تمت الإضافة.</string>
+    <string name="ext_view_catalog">عرض الكتالوج</string>
+    <string name="ext_test">اختبار</string>
+    <string name="ext_turn_off">إيقاف</string>
+    <string name="ext_none_title">لا توجد إضافات مضمّنة بعد</string>
+    <string name="ext_none_body">لا يأتي Dezzy مع أي محتوى. أضف إضافة برابطها، وما تراه يعتمد عليها.</string>
+    <string name="ext_languages">اللغات</string>
+    <string name="ext_author">المؤلف</string>
+    <string name="ext_catalog_failed">تعذّر تحميل الكتالوج.</string>
+    <string name="ext_card_title">الإضافات المضمّنة جاهزة</string>
+    <string name="ext_card_body">أضافها Dezzy لك. يمكنك إيقاف أيٍّ منها.</string>
+    <string name="ext_card_ok">فهمت</string>
+    <string name="ext_open_stream">افتح Stream</string>
+    <string name="ext_reply_ms">الرد خلال %1$d ms</string>
+    <plurals name="ext_plugins_count">
+        <item quantity="zero">لا توجد إضافات</item>
+        <item quantity="one">إضافة واحدة</item>
+        <item quantity="two">إضافتان</item>
+        <item quantity="few">%1$d إضافات</item>
+        <item quantity="many">%1$d إضافةً</item>
+        <item quantity="other">%1$d إضافة</item>
+    </plurals>
+</resources>

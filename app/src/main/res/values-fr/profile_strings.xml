@@ -36,7 +36,7 @@
 
     <!-- Feuille de modification du profil -->
     <string name="profile_edit_title">Modifier le profil</string>
-    <string name="profile_data_privacy_hint">Mochy ne stockera jamais vos données en ligne !</string>
+    <string name="profile_data_privacy_hint">Dezzy ne stockera jamais vos données en ligne !</string>
     <string name="profile_done">Terminé</string>
     <string name="profile_username_label">nom d\'utilisateur</string>
     <string name="profile_username_placeholder">nom d\'utilisateur</string>
@@ -65,4 +65,29 @@
     <string name="profile_your_playlists">Vos playlists</string>
     <string name="profile_top_artists">Meilleurs artistes</string>
     <string name="profile_top_artists_empty">Les artistes que vous écoutez le plus apparaîtront ici.</string>
+    <string name="profile_card_usr">USR  #%1$s</string>
+    <string name="profile_section_what_to_do">Que voulez-vous faire ?</string>
+    <string name="profile_section_mochy_stuff">trucs dezzy</string>
+    <string name="profile_module_store">Boutique de modules</string>
+    <string name="profile_version_label">version</string>
+    <string name="profile_join_bar_eyebrow">Amusons-nous !</string>
+    <string name="profile_join_bar_title">Rejoignez le mochy bar !</string>
+    <string name="profile_app_info_contributors">Infos de l\'app et contributeurs</string>
+    <string name="profile_support_project">Soutenir le\nprojet</string>
+    <string name="profile_developer_playground">Espace\ndéveloppeur</string>
+    <string name="profile_view_full">Voir le profil complet</string>
+    <string name="profile_stats_summary">%1$d publications · %2$d abonnés</string>
+    <string name="profile_create_social">Créez votre profil social</string>
+    <string name="profile_edit_photo_and_cover">photo et bannière</string>
+    <string name="profile_edit_privacy_label">confidentialité</string>
+    <string name="profile_edit_private_subtitle">Seuls vos abonnés voient votre musique et vos publications</string>
+    <string name="profile_edit_create_social_hint">Créez votre profil social pour utiliser une bannière</string>
+    <string name="profile_followers_tab">Abonnés</string>
+    <string name="profile_posts_empty">Vous n\'avez encore rien publié</string>
+    <string name="home_recommended_eyebrow">POUR VOUS</string>
+    <string name="home_recommended_for_user">Recommandé pour %1$s</string>
+    <string name="search_top_matches">Meilleurs résultats</string>
+    <string name="search_recommended_songs">Titres recommandés</string>
+    <string name="playback_queue_moods">Ambiances de file</string>
+    <string name="playback_queue_moods_desc">Afficher les filtres d\'ambiance et de découverte dans À suivre</string>
 </resources>

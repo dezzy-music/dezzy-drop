@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ab_tab_audiobooks">Audiokitablar</string>
+    <string name="ab_search_podcasts">Podkast axtar</string>
+    <string name="ab_podcasts_coming_soon">Tezliklə</string>
+    <string name="ab_your_shelf">Rəfin</string>
+    <string name="ab_free_librivox">LibriVox-da pulsuz</string>
+    <string name="ab_listen_only">Dinlə</string>
+    <string name="ab_downloading">Endirilir…</string>
+    <string name="ab_chapter_remaining">%1$s qalıb</string>
+    <string name="ab_footer_sleep_chapter">Fəslin sonunda yat</string>
+    <string name="ab_sleep_off">Qeyri-aktiv</string>
+    <string name="ab_sleep_minutes">%1$d dəq</string>
+    <string name="ab_reading_light_auto">Avto</string>
+    <string name="ab_hours_fmt">%1$d saat</string>
+    <string name="ab_minutes_fmt">%1$d dəq</string>
+    <string name="ab_search_audiobooks">Audiokitab axtar</string>
+    <string name="ab_continue_reading">Oxumağa davam et</string>
+    <string name="ab_chapter_of">Fəsil %1$d / %2$d · %3$s qalıb</string>
+    <string name="ab_in_english">İngiliscə</string>
+    <string name="ab_add_from_files">Fayllarınızdan əlavə edin</string>
+    <string name="ab_import_file">EPUB / audio idxal et</string>
+    <string name="ab_shelf_empty">Audiolu EPUB 3 və ya .m4b/.mp3 faylı idxal edin</string>
+    <string name="ab_offline_empty">LibriVox yüklənmədi. Bağlantını yoxlayın.</string>
+    <string name="ab_narrated_by">%1$s · səsləndirən: %2$s</string>
+    <string name="ab_stat_chapters">fəsil</string>
+    <string name="ab_stat_hours">cəmi</string>
+    <string name="ab_stat_pages">səhifə</string>
+    <string name="ab_listen_and_read">Dinlə və oxu</string>
+    <string name="ab_chapter_short">Fəs. %1$d</string>
+    <string name="ab_footer_page_cap_speed">səh. %1$d · fəs. %2$d · %3$s</string>
+    <string name="ab_footer_sleep_in">%1$d dəq sonra yuxu</string>
+    <string name="ab_index">Mündəricat</string>
+    <string name="ab_sleep_end_chapter">Fəslin sonu</string>
+    <string name="ab_approx_sync_notice">Təxmini sinxronlaşma</string>
+    <string name="ab_voice_is_here">Səs buradadır</string>
+    <string name="ab_voice_is_here_hint">İndi eşitdiyiniz cümləyə toxunun</string>
+    <string name="ab_reading_light">Oxu işığı</string>
+    <string name="ab_mini_remaining">Fəs. %1$d · %2$s qalıb</string>
+    <string name="ab_import_success">Rəfinizə əlavə edildi</string>
+    <string name="ab_import_error">Faylı açmaq olmadı</string>
+</resources>

@@ -25,7 +25,6 @@ import androidx.compose.material.icons.rounded.Replay
 import androidx.compose.material.icons.rounded.Replay10
 import androidx.compose.material.icons.rounded.SkipNext
 import androidx.compose.material.icons.rounded.SkipPrevious
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
@@ -46,6 +45,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.mochyy.mochymusic.R
+import com.mochyy.mochymusic.ui.component.SkeletonMark
 import com.mochyy.mochymusic.video.player.EnhancedPlayerManager
 import com.mochyy.mochymusic.video.player.GlobalPlayerState
 import com.mochyy.mochymusic.video.player.state.EnhancedPlayerState
@@ -177,11 +177,7 @@ internal fun MiniPlayerControls(
                 backgroundColor = PlayerScrimMiniTopButton,
             ) {
                 if (playerState.isBuffering) {
-                    CircularProgressIndicator(
-                        modifier = Modifier.size(if (isWideWindow) 30.dp else 24.dp),
-                        strokeWidth = 2.dp,
-                        color = PlayerScrimContent,
-                    )
+                    SkeletonMark(modifier = Modifier.size(if (isWideWindow) 30.dp else 24.dp), color = PlayerScrimContent)
                 } else {
                     Icon(
                         imageVector =

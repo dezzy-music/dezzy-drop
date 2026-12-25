@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ab_tab_podcasts">Podcasts</string>
+    <string name="ab_tab_audiobooks">Livres audio</string>
+    <string name="ab_search_podcasts">Rechercher des podcasts</string>
+    <string name="ab_search_audiobooks">Rechercher des livres audio</string>
+    <string name="ab_podcasts_coming_soon">Bientôt</string>
+    <string name="ab_continue_reading">Continuer la lecture</string>
+    <string name="ab_chapter_of">Chapitre %1$d sur %2$d · %3$s restants</string>
+    <string name="ab_your_shelf">Votre étagère</string>
+    <string name="ab_free_librivox">Gratuit sur LibriVox</string>
+    <string name="ab_in_english">En anglais</string>
+    <string name="ab_add_from_files">Ajouter depuis vos fichiers</string>
+    <string name="ab_import_file">Importer EPUB / audio</string>
+    <string name="ab_shelf_empty">Importez un EPUB 3 avec audio ou un fichier .m4b/.mp3</string>
+    <string name="ab_offline_empty">Impossible de charger LibriVox. Vérifiez votre connexion.</string>
+    <string name="ab_narrated_by">%1$s · lu par %2$s</string>
+    <string name="ab_stat_chapters">chapitres</string>
+    <string name="ab_stat_hours">total</string>
+    <string name="ab_stat_pages">pages</string>
+    <string name="ab_listen_and_read">Écouter et lire</string>
+    <string name="ab_downloaded">Téléchargé</string>
+    <string name="ab_chapter_short">Ch. %1$d</string>
+    <string name="ab_footer_page_cap_speed">p. %1$d · ch. %2$d · %3$s</string>
+    <string name="ab_footer_sleep_in">Veille dans %1$d min</string>
+    <string name="ab_footer_sleep_chapter">Veille en fin de chapitre</string>
+    <string name="ab_index">Index</string>
+    <string name="ab_sleep_off">Désactivé</string>
+    <string name="ab_sleep_end_chapter">Fin de chapitre</string>
+    <string name="ab_approx_sync_notice">Synchro approximative</string>
+    <string name="ab_voice_is_here">La voix est ici</string>
+    <string name="ab_voice_is_here_hint">Touchez la phrase que vous entendez maintenant</string>
+    <string name="ab_reading_light">Lumière de lecture</string>
+    <string name="ab_hours_fmt">%1$d h</string>
+    <string name="ab_mini_remaining">Ch. %1$d · %2$s restants</string>
+    <string name="ab_import_success">Ajouté à votre étagère</string>
+    <string name="ab_import_error">Impossible d\'ouvrir le fichier</string>
+</resources>

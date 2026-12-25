@@ -56,6 +56,8 @@ import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 @HiltViewModel
+// @Stable: without it the compiler walks this whole object graph again for every lambda (hours in a full build)
+@androidx.compose.runtime.Stable
 class ShortsViewModel
     @Inject
     constructor(

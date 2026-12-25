@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="security_settings">Təhlükəsizlik və məxfilik</string>
+    <string name="security_section_lock">Kilid</string>
+    <string name="security_passcode_lock">Kod kilidi</string>
+    <string name="security_passcode_lock_desc">Dezzy hər açılanda profilinizin kodunu soruşur. Musiqi bildirişdən oxunmağa davam edir.</string>
+    <string name="security_block_audio">Səs yazılmasını blokla</string>
+    <string name="security_block_audio_desc">Ekran yazıcıları və digər tətbiqlər musiqiniz əvəzinə səssizlik alır. Canlı altyazılar yenə işləyir.</string>
+    <string name="security_allow_http">HTTP-yə icazə ver</string>
+    <string name="security_allow_http_desc">Modullara bu telefondakı (məsələn Termux-dakı), ev şəbəkənizdəki və ya Tailscale-dəki serverlə adi http işlətməyə icazə verir. İnternet həmişə https qalır, bu telefondakı modul isə yalnız əlavə edildiyi bir porta çatır.</string>
+</resources>

@@ -138,6 +138,13 @@ internal fun Modifier.fadeBottom(part: Float): Modifier = graphicsLayer { compos
         drawRect(Brush.verticalGradient(1f - part to Color.Black, 1f to Color.Transparent), blendMode = BlendMode.DstIn)
     }
 
+/** the first [part] of the width melts away */
+internal fun Modifier.fadeStart(part: Float): Modifier = graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
+    .drawWithContent {
+        drawContent()
+        drawRect(Brush.horizontalGradient(0f to Color.Transparent, part to Color.Black), blendMode = BlendMode.DstIn)
+    }
+
 /** the big graffiti name, painted in [tint] */
 @Composable
 internal fun DjGraffiti(tint: () -> Color, alpha: Float, modifier: Modifier = Modifier) {
@@ -247,7 +254,7 @@ internal fun DjColumn(
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val top = WindowInsets.stableStatusBars.asPaddingValues().calculateTopPadding()
-    val bottom = LocalPlayerAwareWindowInsets.current.asPaddingValues().calculateBottomPadding()
+    val bottom = com.mochyy.mochymusic.ui.component.barsBottomPadding()
     Column(
         modifier = modifier
             .fillMaxSize()
@@ -295,9 +302,16 @@ internal fun DjIconButton(
 
 /** previous, play or pause, next through the player */
 @Composable
-internal fun DjTransport(pc: PlayerConnection, isPlaying: Boolean, playColor: Color, modifier: Modifier = Modifier, bigPlay: Boolean = true) {
+internal fun DjTransport(
+    pc: PlayerConnection,
+    isPlaying: Boolean,
+    playColor: Color,
+    modifier: Modifier = Modifier,
+    bigPlay: Boolean = true,
+    showSkips: Boolean = true,
+) {
     Row(modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly, verticalAlignment = Alignment.CenterVertically) {
-        DjIconButton(R.drawable.skip_previous, stringResource(R.string.previous), pc::seekToPrevious, size = 56.dp)
+        if (showSkips) DjIconButton(R.drawable.skip_previous, stringResource(R.string.previous), pc::seekToPrevious, size = 56.dp)
         DjIconButton(
             if (isPlaying) R.drawable.pause else R.drawable.play,
             stringResource(if (isPlaying) R.string.pause else R.string.play),
@@ -306,7 +320,7 @@ internal fun DjTransport(pc: PlayerConnection, isPlaying: Boolean, playColor: Co
             size = if (bigPlay) 76.dp else 56.dp,
             container = playColor,
         )
-        DjIconButton(R.drawable.skip_next, stringResource(R.string.next), pc::seekToNext, size = 56.dp)
+        if (showSkips) DjIconButton(R.drawable.skip_next, stringResource(R.string.next), pc::seekToNext, size = 56.dp)
     }
 }
 
@@ -455,6 +469,8 @@ internal fun DjScript(
     lineHeight: TextUnit = 37.sp,
     /** shows this many words at a time, the batch holding the word being said; the whole script by default */
     pageWords: Int = Int.MAX_VALUE,
+    ink: Color = Color.White,
+    faint: Color = DjTints.Faint,
 ) {
     val words = remember(script) { script.trim().split(Regex("\\s+")) }
     val ends = remember(words) {
@@ -483,11 +499,11 @@ internal fun DjScript(
         }
     }
     val from = (lit.coerceAtLeast(0) / pageWords) * pageWords
-    val text = remember(words, lit, from) {
+    val text = remember(words, lit, from, ink, faint) {
         buildAnnotatedString {
             val to = if (pageWords == Int.MAX_VALUE) words.size else minOf(words.size, from + pageWords)
             for (i in from until to) {
-                withStyle(SpanStyle(color = if (i <= lit) Color.White else DjTints.Faint)) { append(words[i]) }
+                withStyle(SpanStyle(color = if (i <= lit) ink else faint)) { append(words[i]) }
                 if (i < to - 1) append(" ")
             }
         }

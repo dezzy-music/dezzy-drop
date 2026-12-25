@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="atmosphere_original">الأصلي</string>
+    <string name="rebound_title">ارتداد</string>
+    <string name="atmosphere_cathedral">كاتدرائية</string>
+    <string name="rebound_streak">سلسلة x%d</string>
+    <string name="rebound_escaped">هربت!</string>
+    <string name="rebound_again">مرة أخرى</string>
+    <string name="atmosphere_title">الأجواء</string>
+    <string name="atmosphere_underwater">تحت الماء</string>
+    <string name="atmosphere_next_room">الغرفة التالية</string>
+    <string name="atmosphere_ethereal">قطرة أثيرية</string>
+    <string name="atmosphere_muffled">مكتوم</string>
+</resources>

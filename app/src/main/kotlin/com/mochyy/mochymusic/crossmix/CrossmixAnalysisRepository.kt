@@ -62,7 +62,10 @@ class CrossmixAnalysisRepository(
     private val scope = CoroutineScope(SupervisorJob() + dispatcher)
     private val editorsWaitingOnQuiet = AtomicInteger(0)
 
-    private class Pending(val job: Deferred<TrackAnalysis?>, val forEditor: Boolean, val partial: MutableStateFlow<TrackAnalysis?>)
+    private class Pending(val job: Deferred<TrackAnalysis?>, val forEditor: Boolean, val partial: MutableStateFlow<TrackAnalysis?>) {
+        /** someone needs the beats of what's been heard so far, not only the wave */
+        @Volatile var wantsBeats = false
+    }
 
     // stops the background analysis thread when the service destroys
     fun release() {
@@ -86,13 +89,15 @@ class CrossmixAnalysisRepository(
         wholeTrack: Boolean,
         forEditor: Boolean = false,
         onPartial: ((TrackAnalysis) -> Unit)? = null,
-    ): TrackAnalysis? = analyze(item, wholeTrack, forEditor, onPartial, retryAsEditor = true)
+        beatsSoFar: Boolean = false,
+    ): TrackAnalysis? = analyze(item, wholeTrack, forEditor, onPartial, beatsSoFar, retryAsEditor = true)
 
     private suspend fun analyze(
         item: MediaItem,
         wholeTrack: Boolean,
         forEditor: Boolean,
         onPartial: ((TrackAnalysis) -> Unit)?,
+        beatsSoFar: Boolean,
         retryAsEditor: Boolean,
     ): TrackAnalysis? {
         val uri = item.localConfiguration?.uri ?: return null
@@ -114,7 +119,7 @@ class CrossmixAnalysisRepository(
                 try {
                     usable(read(mediaId), wholeTrack)?.also { memory.put(mediaId, it); failures.remove(mediaId) }
                         ?: (
-                            withTimeoutOrNull(timeoutMs) { decodeAndAnalyze(uri, cacheKey, wholeTrack, progress, partial) }
+                            withTimeoutOrNull(timeoutMs) { decodeAndAnalyze(uri, cacheKey, wholeTrack, progress, partial) { inFlight[key]?.wantsBeats == true } }
                                 ?: null.also {
                                     failures[mediaId] = "timed out after ${timeoutMs / 1_000} s with " +
                                         "${progress.decodedUs / 1_000_000} s of audio decoded"
@@ -138,6 +143,7 @@ class CrossmixAnalysisRepository(
             }
             Pending(job, forEditor, partial)
         }
+        if (beatsSoFar) pending.wantsBeats = true
         pending.job.start()
         // the editor joined crossmix's quiet read of the same song: lift that thread out of the background group until it's done
         val lifted = forEditor && !pending.forEditor
@@ -153,7 +159,7 @@ class CrossmixAnalysisRepository(
             }
         }
         // the quiet read gave up on its shorter clock; the editor's own read gets the song's whole length to try
-        if (result == null && lifted && retryAsEditor) return analyze(item, wholeTrack, forEditor = true, onPartial, retryAsEditor = false)
+        if (result == null && lifted && retryAsEditor) return analyze(item, wholeTrack, forEditor = true, onPartial, beatsSoFar, retryAsEditor = false)
         return result
     }
 
@@ -220,6 +226,7 @@ class CrossmixAnalysisRepository(
         val startedAt = System.currentTimeMillis()
         @Volatile var decodedUs = 0L
         var lastPreviewAt = 0L
+        var nextBeatsUs = FirstBeatsUs
     }
 
     private fun usable(analysis: TrackAnalysis?, wholeTrack: Boolean): TrackAnalysis? =
@@ -231,6 +238,7 @@ class CrossmixAnalysisRepository(
         wholeTrack: Boolean,
         progress: Progress,
         partial: MutableStateFlow<TrackAnalysis?>,
+        wantsBeats: () -> Boolean,
     ): TrackAnalysis {
         val analyzer = StreamingTrackAnalyzer()
         val limitUs = if (wholeTrack) MaxTrackMs * 1_000L else HeadMs * 1_000L
@@ -242,9 +250,13 @@ class CrossmixAnalysisRepository(
         ) { pcm, channels, sampleRate, presentationUs ->
             resampler.push(pcm, channels, sampleRate, analyzer)
             progress.decodedUs = presentationUs
+            if (presentationUs >= progress.nextBeatsUs && wantsBeats()) {
+                progress.nextBeatsUs = presentationUs + BeatsEveryUs
+                analyzer.finish(complete = false)?.let { partial.value = it }
+            }
             // the wave so far, only while the editor is watching it fill in
             val now = android.os.SystemClock.uptimeMillis()
-            if (partial.subscriptionCount.value > 0 && now - progress.lastPreviewAt >= PreviewEveryMs) {
+            if (!wantsBeats() && partial.subscriptionCount.value > 0 && now - progress.lastPreviewAt >= PreviewEveryMs) {
                 progress.lastPreviewAt = now
                 analyzer.preview(totalMs)?.let { partial.value = it }
             }
@@ -366,8 +378,9 @@ class CrossmixAnalysisRepository(
     }
 
     private companion object {
+        // 8: beats no longer lost after one loud hit.
         // 3: one-chunk streams. 4: voice curve. 5: bars & sections. 6: 8 Hz waveform. 7: 32 Hz high-contrast waveform for Mix It
-        const val CacheVersion = 7
+        const val CacheVersion = 8
         const val MaxCachedArray = 200_000
         const val NoBpm = -1
         val HexChars = "0123456789abcdef".toCharArray()
@@ -379,6 +392,8 @@ class CrossmixAnalysisRepository(
         // a long song over a slow connection can take minutes to come down whole
         const val EditorTimeoutMs = 4 * 60_000L
         const val PreviewEveryMs = 700L
+        const val FirstBeatsUs = 12_000_000L
+        const val BeatsEveryUs = 20_000_000L
     }
 }
 

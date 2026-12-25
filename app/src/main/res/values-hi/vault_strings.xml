@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vault_cancel">रद्द करें</string>
+    <string name="vault_title">वॉल्ट</string>
+    <string name="vault_unlock_title">वॉल्ट अनलॉक करें</string>
+    <string name="vault_unlock_subtitle">अपने निजी वीडियो देखने के लिए पक्का करें कि आप ही हैं।</string>
+    <string name="vault_unlock_button">अनलॉक करें</string>
+    <string name="vault_unlock_failed">वॉल्ट अनलॉक नहीं हो सका।</string>
+    <string name="vault_locked_hint">वॉल्ट बंद है। अनलॉक करने के बाद ही सिर्फ़ Dezzy इसे खोल सकता है।</string>
+    <string name="vault_empty_title">आपका वॉल्ट खाली है</string>
+    <string name="vault_empty_body">यहाँ वे वीडियो रखें जो कोई फ़ाइल मैनेजर, गैलरी या दूसरा ऐप न देख सके। किसी वीडियो के मेनू में \"वॉल्ट में ले जाएँ\" इस्तेमाल करें।</string>
+    <string name="vault_data_warning">अगर आप Dezzy का डेटा साफ़ करते हैं या ऐप अनइंस्टॉल करते हैं, तो वॉल्ट के वीडियो खो जाएँगे। वे बैकअप में शामिल नहीं होते।</string>
+    <string name="vault_pin_create_title">वॉल्ट के लिए PIN बनाएँ</string>
+    <string name="vault_pin_create_body">आपके फ़ोन पर स्क्रीन लॉक नहीं है, इसलिए वॉल्ट अपना PIN इस्तेमाल करेगा (कम से कम 4 अंक)।</string>
+    <string name="vault_pin_enter_title">वॉल्ट PIN</string>
+    <string name="vault_pin_label">PIN</string>
+    <string name="vault_pin_confirm_label">PIN फिर से लिखें</string>
+    <string name="vault_pin_wrong">गलत PIN।</string>
+    <string name="vault_pin_mismatch">PIN मेल नहीं खाते या बहुत छोटे हैं।</string>
+    <string name="vault_take_out">वॉल्ट से बाहर निकालें</string>
+    <string name="vault_delete_title">यह वीडियो हटाएँ?</string>
+    <string name="vault_delete_body">यह वॉल्ट से हमेशा के लिए हट जाएगा। इसे वापस नहीं पाया जा सकता।</string>
+    <string name="vault_taken_out">हो गया: वीडियो Movies/Dezzy में है।</string>
+    <string name="vault_take_out_failed">वीडियो बाहर नहीं निकाला जा सका। यह अब भी वॉल्ट में है।</string>
+    <string name="vault_deleted">वॉल्ट से वीडियो हटाया गया।</string>
+    <string name="vault_play_failed">यह वीडियो नहीं चल सका।</string>
+    <string name="vault_move_to">वॉल्ट में ले जाएँ</string>
+    <string name="vault_move_supporting">यह एन्क्रिप्ट होकर गैलरी से हट जाता है</string>
+    <string name="vault_moved">वीडियो वॉल्ट में ले जाया गया।</string>
+    <string name="vault_moved_original_kept">वीडियो वॉल्ट में है, पर मूल फ़ाइल हटाई नहीं जा सकी।</string>
+    <string name="vault_move_failed">वॉल्ट में नहीं ले जा सके। मूल फ़ाइल जहाँ थी वहीं है।</string>
+    <string name="vault_moved_count">वॉल्ट में ले जाए गए वीडियो: %1$d।</string>
+    <string name="vault_save_downloads_title">डाउनलोड सीधे वॉल्ट में सेव करें</string>
+    <string name="vault_save_downloads_body">डाउनलोड किए गए वीडियो एन्क्रिप्ट होते हैं और गैलरी में नहीं दिखते।</string>
+</resources>

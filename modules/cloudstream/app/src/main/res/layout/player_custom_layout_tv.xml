@@ -451,6 +451,23 @@
                         app:layout_constraintRight_toRightOf="parent"
                         app:layout_constraintTop_toTopOf="parent" />-->
 
+        <!-- Dezzy: cast button, only shown when the host app sets CloudStreamPlayback.castBridge -->
+        <ImageView
+            android:id="@+id/player_cast_btt"
+            android:layout_width="70dp"
+            android:layout_height="70dp"
+            android:layout_gravity="top|end"
+            android:layout_margin="5dp"
+            android:background="@drawable/video_tap_button_always_white"
+            android:clickable="true"
+            android:contentDescription="@string/player_cast_to_device"
+            android:focusable="true"
+            android:padding="20dp"
+            android:src="@drawable/cast"
+            android:tag="@string/tv_no_focus_tag"
+            android:visibility="gone"
+            app:tint="@android:color/white" />
+
                 <LinearLayout
                     android:id="@+id/player_go_back_holder"
                     android:layout_width="wrap_content"
@@ -785,6 +802,7 @@
 
             <!--use for thinner app:trackThickness="3dp" com.google.android.material.progressindicator.CircularProgressIndicator-->
             <ProgressBar
+                android:indeterminateDrawable="@drawable/skeleton_bar"
                 android:id="@+id/player_buffering"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -1131,11 +1149,23 @@
                             android:id="@+id/player_compressor_btt"
                             style="@style/VideoButtonTV"
                             android:nextFocusLeft="@id/player_tracks_btt"
+                            android:nextFocusRight="@id/player_enhance_btt"
+                            android:nextFocusUp="@id/player_pause_play"
+                            android:nextFocusDown="@id/player_enhance_btt"
+                            android:text="@string/compressor"
+                            app:icon="@drawable/ic_compressor_24" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/player_enhance_btt"
+                            style="@style/VideoButtonTV"
+                            android:nextFocusLeft="@id/player_compressor_btt"
                             android:nextFocusRight="@id/player_skip_op"
                             android:nextFocusUp="@id/player_pause_play"
                             android:nextFocusDown="@id/player_skip_op"
-                            android:text="@string/compressor"
-                            app:icon="@drawable/ic_compressor_24" />
+                            android:text="@string/video_enhance_title"
+                            android:visibility="gone"
+                            app:icon="@drawable/ic_baseline_tune_24"
+                            tools:visibility="visible" />
                     </LinearLayout>
                 </HorizontalScrollView>
             </LinearLayout>

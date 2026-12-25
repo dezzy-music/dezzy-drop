@@ -1,6 +1,8 @@
 // Adapted from Flow by A-EDev (https://github.com/Flow-Tube/Flow), GPL-3.0
 package com.mochyy.mochymusic.video.data.repository
 
+import com.mochyy.mochymusic.R
+import com.mochyy.mochymusic.i18n.appText
 import com.mochyy.mochymusic.video.data.model.Video
 import com.mochyy.mochymusic.video.innertube.models.response.PlayerResponse
 import com.mochyy.mochymusic.video.innertube.models.response.WatchMetadataResponse
@@ -34,13 +36,13 @@ internal object VideoSummaryMapper {
         val avatar = watch?.channelAvatarUrl()?.takeIf { it.isNotBlank() }
         return Video(
             id = videoId,
-            title = details.title?.takeIf { it.isNotBlank() } ?: "Unknown Title",
-            channelName = details.author?.takeIf { it.isNotBlank() } ?: "Unknown Channel",
+            title = details.title?.takeIf { it.isNotBlank() } ?: appText(R.string.txt_b_unknown_title),
+            channelName = details.author?.takeIf { it.isNotBlank() } ?: appText(R.string.txt_b_unknown_channel),
             channelId = details.channelId,
             thumbnailUrl = ThumbnailUrlResolver.normalizeVideoThumbnail(videoId, thumbnail),
             duration = details.lengthSeconds.toIntOrNull() ?: 0,
             viewCount = details.viewCount?.toLongOrNull() ?: microformat?.viewCount?.toLongOrNull() ?: -1L,
-            uploadDate = uploadDate ?: "Unknown",
+            uploadDate = uploadDate ?: "Unknown", // read back as "unknown" by the feed, translated by FormatUtils
             timestamp = isoMillis(uploadDate) ?: relativeTimestamp(uploadDate),
             channelThumbnailUrl = avatar.orEmpty(),
             channelThumbnailUrls = listOfNotNull(avatar),

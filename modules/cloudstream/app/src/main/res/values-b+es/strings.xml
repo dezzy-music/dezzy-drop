@@ -770,4 +770,12 @@
     <string name="edit_profile_image_default">Imágenes por defecto</string>
     <string name="installed_plugins">Complementos instalados</string>
     <string name="compressor_makeup_label">Ajuste obtenido: +%d dB</string>
+    <string name="error_file_drm_unsupported_toast">Este video usa cifrado protegido y no se puede descargar.</string>
+    <string name="video_enhance_title">Mejorar imagen</string>
+    <string name="video_enhance_summary">Nitidez ligera sin halos con sombras y contraste equilibrados (solo SDR)</string>
+    <string name="video_enhance_off">Apagado</string>
+    <string name="video_enhance_soft">Suave</string>
+    <string name="video_enhance_cinema">Cine</string>
+    <string name="video_enhance_strong">Fuerte</string>
+    <string name="video_enhance_failed_toast">Este video no admitió la mejora de imagen y se desactivó.</string>
 </resources>

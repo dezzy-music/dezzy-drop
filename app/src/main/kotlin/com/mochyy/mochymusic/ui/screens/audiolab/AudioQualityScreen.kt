@@ -121,7 +121,7 @@ fun AudioQualityScreen(
     val first = order.firstOrNull(usable)
     val effective = when (first) {
         null -> Effective(AudioQuality.LOW, stringResource(R.string.aq_nothing_on), stringResource(R.string.aq_turn_provider_on))
-        MonochromeModule.Id -> Effective(AudioQuality.LOSSLESS, "Monochrome", "FLAC · lossless")
+        MonochromeModule.Id -> Effective(AudioQuality.LOSSLESS, "Monochrome", stringResource(R.string.txt_b_flac_lossless))
         ServiceIds.APPLE_MUSIC -> {
             val pick = entries.firstOrNull { it.module.info.id == first }?.picks?.get("quality")
             if (pick == "he64") Effective(AudioQuality.MEDIUM, "Apple Music", "HE-AAC 64")
@@ -133,8 +133,8 @@ fun AudioQualityScreen(
                 "opus192" -> Effective(AudioQuality.HIGH, "Navidrome", "Opus 192")
                 "mp3_320" -> Effective(AudioQuality.HIGH, "Navidrome", "MP3 320")
                 "mp3_192" -> Effective(AudioQuality.MEDIUM, "Navidrome", "MP3 192")
-                "flac" -> Effective(AudioQuality.LOSSLESS, "Navidrome", "FLAC · lossless")
-                else -> Effective(AudioQuality.LOSSLESS, "Navidrome", "Original · lossless")
+                "flac" -> Effective(AudioQuality.LOSSLESS, "Navidrome", stringResource(R.string.txt_b_flac_lossless))
+                else -> Effective(AudioQuality.LOSSLESS, "Navidrome", stringResource(R.string.txt_b_original_lossless))
             }
         }
         JioSaavnModule.Id -> {

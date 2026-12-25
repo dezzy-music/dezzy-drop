@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="profiles_or">və ya</string>
+    <string name="edit_home_reorder_cd">Sıranı dəyişmək üçün sürükləyin</string>
+    <string name="profiles_whos_listening">Kim dinləyir?</string>
+    <string name="profiles_create_new">Yeni profil yarat</string>
+    <string name="profiles_unnamed">Hələ adı yoxdur</string>
+    <string name="profiles_locked_cd">Kodu var</string>
+    <string name="profiles_enter_passcode">Kodu daxil edin</string>
+    <string name="profiles_wait">Həddən çox cəhd. %1$s sonra yenidən cəhd edin.</string>
+    <string name="profiles_forgot">Kodu unutmusunuz?</string>
+    <string name="profiles_answer_hint">Cavabınız</string>
+    <string name="profiles_answer_wrong">Bu cavab uyğun gəlmir.</string>
+    <string name="profiles_answer_wait">Həddən çox cəhd. Bir az gözləyib yenidən cəhd edin.</string>
+    <string name="profiles_passcode_removed">Kod silindi. Profili redaktə et bölməsində yenisini təyin edə bilərsiniz.</string>
+    <string name="profiles_create_title">Yeni profil yarat</string>
+    <string name="profiles_username_hint">Sizi necə çağıraq?</string>
+    <string name="profiles_passcode">Kod</string>
+    <string name="profiles_passcode_optional">İstəyə bağlı, 6 rəqəm. İstəmirsinizsə, boş saxlayın.</string>
+    <string name="profiles_mochy_page">Dezzy səhifəsi</string>
+    <string name="profiles_edit_home">Əsas səhifəni redaktə et</string>
+    <string name="profiles_switch_to">keç:</string>
+    <string name="edit_home_subtitle">Sıralamaq üçün sürüşdürün, silmək üçün sola çəkin</string>
+    <string name="edit_home_hidden">Geri əlavə et</string>
+    <string name="edit_home_remove_cd">Kateqoriyanı sil</string>
+    <string name="edit_home_add_cd">Kateqoriyanı geri əlavə et</string>
+    <string name="home_section_recommendations">Sizin üçün seçilib</string>
+    <string name="home_section_discover_feed">Kəşf lenti</string>
+    <string name="profiles_exported">Profil ixrac edildi</string>
+    <string name="profiles_delete_body">Onun kitabxanası, tarixçəsi, ayarları, girişləri və endirmələri bu telefondan silinir. Bunu geri qaytarmaq olmaz.</string>
+    <string name="profiles_delete_last_body">Bu, son profildir. Hər şey silinir və Dezzy ilk quraşdırmadan başlayır. Bunu geri qaytarmaq olmaz.</string>
+    <string name="profiles_delete_passcode">Silmək üçün onun kodunu daxil edin</string>
+    <string name="profiles_set_passcode">Kod təyin et</string>
+    <string name="profiles_change_passcode">Kodu dəyiş</string>
+    <string name="profiles_remove_passcode">Kodu sil</string>
+    <string name="profiles_add_backup_question">Ehtiyat sual əlavə et</string>
+    <string name="profiles_change_backup_question">Ehtiyat sualı dəyiş</string>
+    <string name="profiles_passcode_current">Hazırkı kodunuzu daxil edin</string>
+    <string name="profiles_passcode_new">6 rəqəmli kod seçin</string>
+    <string name="profiles_passcode_repeat">Yenidən yazın</string>
+    <string name="profiles_passcode_mismatch">Uyğun gəlmədi. Yenidən cəhd edin.</string>
+    <string name="profiles_passcode_saved">Kod saxlandı</string>
+    <string name="profiles_passcode_removed_plain">Kod silindi</string>
+    <string name="profiles_backup_title">Ehtiyat sual</string>
+    <string name="profiles_backup_body">Kodu unutsanız, düzgün cavabla yenidən daxil ola bilərsiniz.</string>
+    <string name="profiles_backup_question_hint">Yalnız sizin cavablaya biləcəyiniz sual</string>
+    <string name="profiles_backup_saved">Ehtiyat sual saxlandı</string>
+    <plurals name="profiles_wrong_passcode">
+        <item quantity="one">Bu deyil. Qısa gözləmədən əvvəl daha %1$d cəhd.</item>
+        <item quantity="other">Bu deyil. Qısa gözləmədən əvvəl daha %1$d cəhd.</item>
+    </plurals>
+    <plurals name="profiles_seconds">
+        <item quantity="one">%1$d saniyə</item>
+        <item quantity="other">%1$d saniyə</item>
+    </plurals>
+</resources>

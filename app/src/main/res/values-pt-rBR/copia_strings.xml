@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="copia_toggle_title">Cópia de todo o celular</string>
+    <string name="copia_toggle_sub">Playlists, músicas salvas, álbuns, artistas, histórico, rádios, podcasts e audiolivros são copiados para o computador e, depois, apenas as mudanças. Nunca senhas ou chaves.</string>
+    <string name="copia_off">Desativado. Nada é copiado.</string>
+    <string name="copia_running">Copiando… %1$d de %2$d</string>
+    <string name="copia_failed">Foi interrompida. Retoma quando seu computador voltar.</string>
+    <string name="copia_never">Aguardando a primeira cópia</string>
+    <string name="copia_last">Última cópia: %1$s</string>
+    <string name="copia_counts">%1$d playlists, %2$d músicas</string>
+    <string name="copia_now">Copiar agora</string>
+    <string name="sigue_moved_title">Movido para o PC</string>
+    <string name="sigue_moved_sub">Toque para trazer de volta</string>
+</resources>

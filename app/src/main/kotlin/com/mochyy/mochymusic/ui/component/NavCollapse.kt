@@ -27,6 +27,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.dropShadow
 import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.unit.Dp
+import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
@@ -38,6 +41,29 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.lerp
 import com.mochyy.mochymusic.LocalGlassState
 import com.mochyy.mochymusic.ui.screens.Screens
+
+/** What the bars at the bottom are doing right now, so a page can leave them exactly the room they take. */
+internal object BottomBars {
+    /** The tabs are folded into two round buttons and the mini player sits in their row. */
+    var folded by mutableStateOf(false)
+
+    /** There is a mini player over the tabs (a song is loaded). */
+    var mini by mutableStateOf(false)
+
+    /** What this face's bars take on top of the usual height. */
+    var extra by mutableStateOf(0.dp)
+}
+
+/** The room the tabs and the mini player take right now: it grows when a song is playing and shrinks when they fold or hide. */
+@Composable
+internal fun barsBottomPadding(): Dp {
+    if (com.mochyy.mochymusic.LocalHideAppChrome.current.value) return WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
+    val usual = com.mochyy.mochymusic.LocalPlayerAwareWindowInsets.current.asPaddingValues().calculateBottomPadding()
+    // a page can put the mini player away and keep the tabs
+    if (BottomBars.mini && com.mochyy.mochymusic.LocalHideMusicMiniPlayer.current.value) return usual - com.mochyy.mochymusic.constants.MiniPlayerHeight
+    val whole = usual + BottomBars.extra
+    return if (BottomBars.folded) whole - NavCollapsedMiniDrop else whole
+}
 
 /** How far the finger has to travel, in one direction, before the bar folds or unfolds. */
 private val CollapseThreshold = 48.dp

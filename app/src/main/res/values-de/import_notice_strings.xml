@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="import_notice_channel">Musik-Import</string>
+    <string name="import_notice_finished">Import abgeschlossen</string>
+    <string name="import_notice_matched">%1$d von %2$d Songs gefunden</string>
+    <string name="import_notice_resync_failed">„%1$s“ konnte nicht erneut synchronisiert werden. %2$s</string>
+    <plurals name="import_notice_added_missing">
+        <item quantity="one">%1$d neuer Song zu „%2$s“ hinzugefügt. %3$d weiterer wurde auf YouTube Music nicht gefunden</item>
+        <item quantity="other">%1$d neue Songs zu „%2$s“ hinzugefügt. %3$d weitere wurden auf YouTube Music nicht gefunden</item>
+    </plurals>
+    <plurals name="import_notice_added">
+        <item quantity="one">%1$d neuer Song zu „%2$s“ hinzugefügt</item>
+        <item quantity="other">%1$d neue Songs zu „%2$s“ hinzugefügt</item>
+    </plurals>
+    <plurals name="import_notice_missing">
+        <item quantity="one">%1$d neuer Song wurde auf YouTube Music nicht gefunden</item>
+        <item quantity="other">%1$d neue Songs wurden auf YouTube Music nicht gefunden</item>
+    </plurals>
+    <string name="import_notice_up_to_date">„%1$s“ ist auf dem neuesten Stand</string>
+    <string name="import_notice_many_added">Neue Songs hinzugefügt: %1$d; Playlists aktualisiert: %2$d</string>
+    <plurals name="import_notice_many_current">
+        <item quantity="one">Deine %1$d importierte Playlist ist auf dem neuesten Stand</item>
+        <item quantity="other">Deine %1$d importierten Playlists sind auf dem neuesten Stand</item>
+    </plurals>
+    <string name="import_notice_many_failed">%1$s konnte nicht erneut synchronisiert werden</string>
+    <string name="media_info_copied">%1$s kopiert</string>
+    <string name="update_notice_available">Dezzy %1$s ist da</string>
+    <string name="update_notice_details">Tippen, um zu sehen, was neu ist.</string>
+</resources>

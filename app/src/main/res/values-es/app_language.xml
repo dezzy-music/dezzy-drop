@@ -52,4 +52,8 @@
     <string name="library_imported_albums_subtitle">Álbumes con canciones que importaste de %1$s.</string>
     <string name="search_top_result">Resultado principal</string>
     <string name="search_offline_no_matches">Modo sin conexión: nada en tu biblioteca coincide</string>
+    <string name="settings_lyrics_sources">Fuentes de letras</string>
+    <string name="settings_sync_lyrics_video_desc">Ajusta la letra a los subtítulos del propio video</string>
+    <string name="settings_sync_lyrics_video_detail">La letra suele estar sincronizada con la versión del álbum. En un video musical se ajusta a sus subtítulos en cuanto cargan</string>
+    <string name="settings_lyrics_order_override_desc">Gana la letra más completa, por ejemplo con duetos y tiempo por palabra</string>
 </resources>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="podcast_viaje_word_detective">侦探</string>
+    <string name="podcast_viaje_word_onair">直播中</string>
+    <string name="podcast_viaje_word_scene">场次</string>
+    <string name="podcast_viaje_word_take">镜头</string>
+    <string name="podcast_viaje_word_roll">开拍</string>
+    <string name="podcast_viaje_word_tape">禁止通行</string>
+    <string name="podcast_viaje_terror">午夜惊魂</string>
+    <string name="podcast_viaje_terror_sub">胆小勿入</string>
+    <string name="podcast_viaje_terror_query">恐怖</string>
+    <string name="podcast_viaje_wall">所有入口</string>
+    <string name="podcast_viaje_classic">经典列表</string>
+    <string name="podcast_viaje_doors">返回门廊</string>
+    <string name="podcast_viaje_hint">滑动切换门，点击打开</string>
+    <string name="podcast_viaje_wall_hint">点击一扇门选择，滑动查看更多</string>
+    <string name="podcast_viaje_door_desc">门：%1$s</string>
+</resources>

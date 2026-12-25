@@ -17,7 +17,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
@@ -49,14 +48,15 @@ import com.mochyy.mochymusic.R
 import com.mochyy.mochymusic.module.AccountState
 import com.mochyy.mochymusic.module.DiagnosticStep
 import com.mochyy.mochymusic.module.TrackQuery
-import com.mochyy.mochymusic.ui.theme.CircleShape
-import com.mochyy.mochymusic.ui.theme.RoundedCornerShape
-import com.mochyy.mochymusic.utils.youtubeIdOrNull
+import com.mochyy.mochymusic.module.catalog.WatchEndpoint
 import com.mochyy.mochymusic.modules.ModuleEntry
 import com.mochyy.mochymusic.playback.queues.YouTubeQueue
+import com.mochyy.mochymusic.ui.component.SkeletonMark
+import com.mochyy.mochymusic.ui.theme.CircleShape
 import com.mochyy.mochymusic.ui.theme.InterFontFamily
+import com.mochyy.mochymusic.ui.theme.RoundedCornerShape
+import com.mochyy.mochymusic.utils.youtubeIdOrNull
 import com.mochyy.mochymusic.viewmodels.ModulesViewModel
-import com.mochyy.mochymusic.module.catalog.WatchEndpoint
 
 /** a song the test can run with: what the module is asked for, and what the row shows */
 private class TestSong(val id: String?, val track: TrackQuery, val cover: String?, val subtitle: String)
@@ -166,7 +166,7 @@ private fun SearchPill(query: String, searching: Boolean, onChange: (String) -> 
                 modifier = Modifier.fillMaxWidth(),
             )
         }
-        if (searching) CircularProgressIndicator(color = Color.White, strokeWidth = 2.dp, modifier = Modifier.size(14.dp))
+        if (searching) SkeletonMark(modifier = Modifier.size(14.dp), color = Color.White)
     }
 }
 
@@ -191,7 +191,7 @@ private fun ResultRow(song: TestSong, running: Boolean, enabled: Boolean, onTest
             Text(song.subtitle, fontFamily = InterFontFamily, fontSize = 12.sp, color = PageSoftText, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
         if (running) {
-            CircularProgressIndicator(color = Color.White, strokeWidth = 2.dp, modifier = Modifier.size(16.dp))
+            SkeletonMark(modifier = Modifier.size(16.dp), color = Color.White)
             Spacer(Modifier.width(10.dp))
         }
         Box {
@@ -229,14 +229,23 @@ private fun StepRow(step: DiagnosticStep) {
     Row(Modifier.fillMaxWidth().padding(vertical = 6.dp), verticalAlignment = Alignment.Top) {
         Box(Modifier.size(20.dp), contentAlignment = Alignment.Center) {
             when (step.ok) {
-                null -> CircularProgressIndicator(color = Color.White, strokeWidth = 2.dp, modifier = Modifier.size(15.dp))
+                null -> SkeletonMark(modifier = Modifier.size(15.dp), color = Color.White)
                 true -> Icon(painterResource(R.drawable.check), null, tint = StatusOn, modifier = Modifier.size(18.dp))
                 false -> Icon(painterResource(R.drawable.close), null, tint = Color(0xFFFF8A80), modifier = Modifier.size(18.dp))
             }
         }
         Spacer(Modifier.width(10.dp))
         Column {
-            Text(step.name, fontFamily = InterFontFamily, fontWeight = FontWeight.SemiBold, fontSize = 14.sp, color = Color.White)
+            Text(when (step.name) {
+                "Find the song" -> stringResource(R.string.txt_c_find_the_song)
+                "Stream" -> stringResource(R.string.builtin_module_stream)
+                "License" -> stringResource(R.string.about_license)
+                "Play" -> stringResource(R.string.book_play)
+                "Error" -> stringResource(R.string.error_title)
+                "Lyrics" -> stringResource(R.string.car_lyrics)
+                "Song info" -> stringResource(R.string.video_mode_song_info)
+                else -> step.name
+            }, fontFamily = InterFontFamily, fontWeight = FontWeight.SemiBold, fontSize = 14.sp, color = Color.White)
             Text(step.detail, fontFamily = InterFontFamily, fontSize = 12.sp, lineHeight = 16.sp, color = PageSoftText)
         }
     }

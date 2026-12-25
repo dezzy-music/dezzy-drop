@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="radio_viaje_enter">Enter %1$s</string>
+    <string name="radio_viaje_tap_country">Spin the world and tap a country</string>
+    <string name="radio_viaje_spin_hint">Drag to spin the planet. When you let go, the country in the center is marked.</string>
+    <string name="radio_viaje_antenna_hint">Swipe to move between antennas, tap one to listen</string>
+    <string name="radio_viaje_city">Explore %1$s</string>
+    <string name="radio_viaje_all">Full list</string>
+    <string name="radio_viaje_map">Map</string>
+    <string name="radio_viaje_menu">Menu</string>
+    <string name="radio_viaje_player">Open the player</string>
+    <plurals name="radio_viaje_stations">
+        <item quantity="one">%1$s station</item>
+        <item quantity="other">%1$s stations</item>
+    </plurals>
+</resources>

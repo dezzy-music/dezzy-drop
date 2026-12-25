@@ -9,6 +9,8 @@ import kotlinx.serialization.Serializable
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 import java.io.File
+import com.mochyy.mochymusic.R
+import com.mochyy.mochymusic.i18n.appText
 
 /**
  * Durable per-service all-time listening history archive stored cleanly on disk
@@ -91,7 +93,7 @@ object ServiceHistoryArchive {
             key = key,
             track = track.copy(playedAtMs = playedAtMs),
             playedAtMs = playedAtMs,
-            contextName = "Played in Dezzy",
+            contextName = appText(R.string.txt_played_in_dezzy),
             contextUrl = track.shareUrl,
             origin = "mochy",
             mirroredToRoom = true,

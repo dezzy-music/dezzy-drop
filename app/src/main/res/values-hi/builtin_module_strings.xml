@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="builtin_module_apple_description">आपकी Apple Music सदस्यता Dezzy में AAC 256 में चलाता है, हर ऑडियो लैब इफ़ेक्ट के साथ</string>
+    <string name="builtin_module_monochrome_description">Monochrome के हर गाने का लॉसलेस FLAC, बिना खाते के, हर ऑडियो लैब इफ़ेक्ट के साथ</string>
+    <string name="builtin_module_jiosaavn_description">JioSaavn का कैटलॉग AAC में 320 kbps तक, बिना खाते के। भारतीय संगीत पर सबसे मज़बूत</string>
+    <string name="builtin_module_stream">स्ट्रीम</string>
+    <string name="builtin_module_apple_aac_description">Apple Music की मानक स्टीरियो स्ट्रीम</string>
+    <string name="builtin_module_apple_he_description">डेटा का एक चौथाई, धीमे या मीटर वाले नेटवर्क के लिए</string>
+    <string name="builtin_module_saavn_320_description">JioSaavn का सबसे अच्छा, जिन गानों में वह नहीं है उनके लिए 160</string>
+    <string name="builtin_module_saavn_160_description">आधा डेटा, फिर भी साफ़</string>
+    <string name="builtin_module_saavn_96_description">धीमे या मीटर वाले नेटवर्क के लिए</string>
+    <string name="builtin_module_region">क्षेत्र</string>
+    <string name="builtin_module_account_region">आपके खाते का</string>
+    <string name="builtin_module_account_region_description">आपके Apple खाते के देश के कैटलॉग में खोजता है</string>
+    <string name="builtin_module_region_description">%1$s कैटलॉग में खोजता है। जिन गानों का लाइसेंस आपके खाते के देश में नहीं है, वे फिर भी मना हो सकते हैं</string>
+    <string name="builtin_module_spotify_description">प्लेलिस्ट, सहेजे एल्बम, सुनने का इतिहास, लिंक कॉपी और Canvas के लिए आपका Spotify खाता जोड़ता है</string>
+</resources>

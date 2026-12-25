@@ -1,16 +1,27 @@
 // Adapted from Flow by A-EDev (https://github.com/Flow-Tube/Flow), GPL-3.0
 package com.mochyy.mochymusic.video.service
 
+import android.app.Notification
+import android.content.Context
 import android.content.Intent
 import android.os.Build
+import android.os.Handler
+import android.os.Looper
 import android.util.Log
 import androidx.media3.common.Player
 import androidx.media3.common.util.UnstableApi
+import androidx.media3.session.CommandButton
 import androidx.media3.session.DefaultMediaNotificationProvider
+import androidx.media3.session.MediaNotification
 import androidx.media3.session.MediaSession
 import androidx.media3.session.MediaSessionService
+import com.google.common.collect.ImmutableList
 import dagger.hilt.android.EntryPointAccessors
 import com.mochyy.mochymusic.R
+import com.mochyy.mochymusic.cast.CastHub
+import com.mochyy.mochymusic.utils.AppIcons
+import com.mochyy.mochymusic.video.data.localmedia.LocalMediaIds
+import com.mochyy.mochymusic.video.data.model.Video
 import com.mochyy.mochymusic.video.notification.NotificationHelper
 import com.mochyy.mochymusic.video.player.EnhancedPlayerManager
 import com.mochyy.mochymusic.video.player.GlobalPlayerState
@@ -21,8 +32,12 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.distinctUntilChangedBy
+import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.filter
+import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 
@@ -75,8 +90,19 @@ class VideoPlayerService : MediaSessionService() {
                 .setChannelName(R.string.vid_notification_channel_video_playback)
                 .setNotificationId(NotificationHelper.NOTIFICATION_PLAYBACK)
                 .build()
-                .apply { setSmallIcon(com.mochyy.mochymusic.utils.AppIcons.smallIconRes(this@VideoPlayerService)) }
-        setMediaNotificationProvider(notificationProvider)
+                .apply { setSmallIcon(AppIcons.brandMark(this@VideoPlayerService).resId) }
+        setMediaNotificationProvider(DynamicBrandMarkNotificationProvider(this, notificationProvider))
+        serviceScope.launch {
+            AppIcons.markChangeFlow(this@VideoPlayerService)
+                .drop(1)
+                .collect {
+                    val mark = AppIcons.brandMark(this@VideoPlayerService)
+                    notificationProvider.setSmallIcon(mark.resId)
+                    EnhancedPlayerManager.getInstance().getVideoMediaSession()?.let { session ->
+                        runCatching { onUpdateNotification(session, session.player.playWhenReady) }
+                    }
+                }
+        }
         recordForegroundStartFailures("video-service")
 
         FlowCrashHandler.recordPhase("video-service", "onCreate")
@@ -93,6 +119,43 @@ class VideoPlayerService : MediaSessionService() {
                 .filter { it }
                 .collect { com.mochyy.mochymusic.playback.MusicService.pauseFromVideo() }
         }
+
+        // a video that begins here while a tv is connected goes to the tv, like a song does
+        serviceScope.launch {
+            combine(
+                EnhancedPlayerManager.getInstance().playerState,
+                GlobalPlayerState.currentVideo,
+                EnhancedPlayerManager.getInstance().withheldForTv,
+            ) { state, video, withheld ->
+                // also the video the phone never started because the tv takes it
+                video?.takeIf { (state.isPlaying || withheld == it.id) && state.currentVideoId == it.id && !it.isLive }
+            }.distinctUntilChangedBy { it?.id }
+                .filterNotNull()
+                .collect(::sendToTv)
+        }
+        serviceScope.launch {
+            GlobalPlayerState.currentVideo
+                .filter { it == null }
+                .collect { CastHub.videoClosed() }
+        }
+    }
+
+    private fun sendToTv(video: Video) {
+        val player = EnhancedPlayerManager.getInstance()
+        val localUri = LocalMediaIds.videoUri(video.id)?.toString()
+        CastHub.videoStarted(
+            videoId = video.id,
+            localUri = localUri,
+            audioOrdinal = if (localUri != null) player.selectedLocalAudioOrdinal() else null,
+            title = video.title,
+            author = video.channelName,
+            thumbnailUrl = video.thumbnailUrl.takeIf { it.isNotBlank() },
+            durationMs = video.duration * 1000L,
+            // until the new video is loaded here the player still stands where the one before was left
+            startMs = if (player.playerState.value.isPrepared) player.getCurrentPosition() else 0L,
+            onStarted = { Handler(Looper.getMainLooper()).post { player.pauseOnPhone() } },
+            onEnded = { player.finishedOnTv(video.id) },
+        )
     }
 
     override fun onGetSession(controllerInfo: MediaSession.ControllerInfo): MediaSession? {
@@ -171,5 +234,45 @@ class VideoPlayerService : MediaSessionService() {
                 }
         }
         popupPlayerWindow?.show(player)
+    }
+
+    private class DynamicBrandMarkNotificationProvider(
+        private val context: Context,
+        private val delegate: DefaultMediaNotificationProvider,
+    ) : MediaNotification.Provider by delegate {
+        override fun createNotification(
+            mediaSession: MediaSession,
+            customLayout: ImmutableList<CommandButton>,
+            actionFactory: MediaNotification.ActionFactory,
+            onNotificationChangedCallback: MediaNotification.Provider.Callback,
+        ): MediaNotification {
+            val mediaNotification = delegate.createNotification(
+                mediaSession,
+                customLayout,
+                actionFactory,
+                onNotificationChangedCallback,
+            )
+            val mark = AppIcons.brandMark(context)
+            val customBmp = mark.bitmap ?: return mediaNotification
+            val updated = Notification.Builder.recoverBuilder(context, mediaNotification.notification)
+                .setSmallIcon(android.graphics.drawable.Icon.createWithBitmap(customBmp))
+                .build()
+            if (Build.VERSION.SDK_INT >= 33) {
+                mediaNotification.notification.extras.getParcelable(
+                    Notification.EXTRA_MEDIA_SESSION,
+                    android.media.session.MediaSession.Token::class.java,
+                )?.let {
+                    updated.extras.putParcelable(Notification.EXTRA_MEDIA_SESSION, it)
+                }
+            } else {
+                @Suppress("DEPRECATION")
+                mediaNotification.notification.extras.getParcelable<android.media.session.MediaSession.Token>(
+                    Notification.EXTRA_MEDIA_SESSION,
+                )?.let {
+                    updated.extras.putParcelable(Notification.EXTRA_MEDIA_SESSION, it)
+                }
+            }
+            return MediaNotification(mediaNotification.notificationId, updated)
+        }
     }
 }

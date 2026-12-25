@@ -27,6 +27,8 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import javax.inject.Inject
+import com.mochyy.mochymusic.R
+import com.mochyy.mochymusic.i18n.appText
 
 @HiltViewModel
 class OnlinePlaylistViewModel @Inject constructor(
@@ -79,7 +81,7 @@ class OnlinePlaylistViewModel @Inject constructor(
                         startProactiveBackgroundLoading()
                     }
                 }.onFailure { throwable ->
-                    _error.value = throwable.message ?: "Failed to load playlist"
+                    _error.value = throwable.message ?: appText(R.string.vid_error_failed_to_load_playlist)
                     _isLoading.value = false
                     reportException(throwable)
                 }

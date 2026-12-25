@@ -11,27 +11,25 @@ import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.RangeSlider
-import androidx.compose.material3.Slider
-import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -44,6 +42,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
@@ -60,19 +59,20 @@ import androidx.compose.ui.window.DialogProperties
 import coil3.compose.AsyncImage
 import com.mochyy.mochymusic.R
 import com.mochyy.mochymusic.ui.component.AppSwitch
+import com.mochyy.mochymusic.ui.component.SkeletonMark
 import com.mochyy.mochymusic.ui.screens.audiolab.LabColors
+import com.mochyy.mochymusic.ui.theme.AppThemeState
 import com.mochyy.mochymusic.ui.theme.CustomBackgroundStore
 import com.mochyy.mochymusic.ui.theme.CustomBgMediaType
 import com.mochyy.mochymusic.ui.theme.CustomBgSource
 import com.mochyy.mochymusic.ui.theme.HorizontalMediaException
-import kotlinx.coroutines.launch
 import java.io.File
 import kotlin.math.roundToInt
+import kotlinx.coroutines.launch
 
 @Composable
 internal fun CustomBackgroundSection(
     modifier: Modifier = Modifier,
-    embedded: Boolean = false,
 ) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
@@ -105,215 +105,128 @@ internal fun CustomBackgroundSection(
         }
     }
 
-    val cardShape = RoundedCornerShape(18.dp)
+    val palette = AppThemeState.palette
+    val colors = BgPanelColors(
+        tile = LabColors.Row,
+        text = LabColors.Primary,
+        sub = LabColors.Secondary,
+        accent = palette.accent,
+        pickedBg = palette.pillActiveBg,
+        pickedText = palette.pillActiveText,
+    )
+    val file = remember(cfg.localFilePath) { cfg.localFilePath?.let { File(it) }?.takeIf { it.exists() } }
+    fun pickMedia() {
+        errorMessage = null
+        mediaPicker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageAndVideo))
+    }
+
     Column(
-        modifier = modifier
-            .fillMaxWidth()
-            .then(
-                if (embedded) {
-                    Modifier.padding(horizontal = 16.dp, vertical = 8.dp)
-                } else {
-                    Modifier
-                        .clip(cardShape)
-                        .background(LabColors.Card)
-                        .then(
-                            if (LabColors.CardBorder.alpha > 0f) Modifier.border(1.dp, LabColors.CardBorder, cardShape)
-                            else Modifier
-                        )
-                        .padding(16.dp)
-                }
-            ),
+        verticalArrangement = Arrangement.spacedBy(14.dp),
+        modifier = modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
     ) {
-        if (!embedded) {
-            Text(
-                text = stringResource(R.string.cbg_section_title),
-                color = LabColors.Primary,
-                fontSize = 15.sp,
-                fontWeight = FontWeight.Bold,
-            )
-            Spacer(Modifier.height(12.dp))
-
-            // Main toggle: Fondo detrás de la app
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Column(modifier = Modifier.weight(1f)) {
-                    Text(
-                        text = stringResource(R.string.cbg_enable_title),
-                        color = LabColors.Primary,
-                        fontSize = 14.5.sp,
-                        fontWeight = FontWeight.SemiBold,
-                    )
-                    Text(
-                        text = stringResource(R.string.cbg_enable_desc),
-                        color = LabColors.Secondary,
-                        fontSize = 12.sp,
-                    )
-                }
-                AppSwitch(
-                    checked = cfg.enabled,
-                    onCheckedChange = { checked ->
-                        CustomBackgroundStore.update(context) { it.copy(enabled = checked) }
-                    },
-                )
-            }
-
-            Spacer(Modifier.height(14.dp))
-            HorizontalDivider(color = Color.White.copy(alpha = 0.06f))
-            Spacer(Modifier.height(14.dp))
-        }
-
-        // 3-pill selector: Galería | Pinterest | Clip
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .clip(RoundedCornerShape(14.dp))
-                .background(Color(0xFF1C1C1E))
-                .padding(3.dp),
-            horizontalArrangement = Arrangement.spacedBy(3.dp),
+        BgHeroPreview(
+            model = file,
+            focal = Offset(cfg.focalX, cfg.focalY),
+            scrim = cfg.scrimStrength.coerceIn(0f, 0.85f),
+            glass = cfg.glassStrength,
+            onFocal = { f -> CustomBackgroundStore.update(context) { it.copy(focalX = f.x, focalY = f.y) } },
         ) {
-            val tabs = listOf(
-                CustomBgSource.GALLERY to R.string.cbg_source_gallery,
-                CustomBgSource.PINTEREST to R.string.cbg_source_pinterest,
-                CustomBgSource.CLIP to R.string.cbg_source_clip,
-            )
-            tabs.forEach { (src, labelRes) ->
-                val active = selectedTab == src
-                Box(
-                    modifier = Modifier
-                        .weight(1f)
-                        .height(32.dp)
-                        .clip(RoundedCornerShape(11.dp))
-                        .background(if (active) Color(0xFF34343A) else Color.Transparent)
-                        .clickable {
-                            selectedTab = src
-                            errorMessage = null
-                        },
-                    contentAlignment = Alignment.Center,
-                ) {
-                    Text(
-                        text = stringResource(labelRes),
-                        color = if (active) Color.White else Color(0xFF9A9AA0),
-                        fontSize = 12.5.sp,
-                        fontWeight = FontWeight.SemiBold,
+            BgHeroActions {
+                BgHeroButton(
+                    label = stringResource(if (file != null) R.string.cbg_change else R.string.cbg_pick_media),
+                    icon = R.drawable.insert_photo,
+                    primary = true,
+                    onClick = ::pickMedia,
+                )
+                if (file != null) {
+                    BgHeroButton(
+                        label = stringResource(R.string.cbg_frame),
+                        icon = R.drawable.crop,
+                        primary = false,
+                        onClick = { showFrameDialog = true },
                     )
                 }
             }
         }
 
-        Spacer(Modifier.height(14.dp))
+        BgPanelLabel(stringResource(R.string.cbg_from), colors)
+        Row(
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            modifier = Modifier.fillMaxWidth().height(IntrinsicSize.Max),
+        ) {
+            BgIconTile(
+                label = stringResource(R.string.cbg_source_gallery),
+                icon = R.drawable.image,
+                selected = selectedTab == CustomBgSource.GALLERY,
+                colors = colors,
+                onClick = {
+                    selectedTab = CustomBgSource.GALLERY
+                    pickMedia()
+                },
+                modifier = Modifier.weight(1f).fillMaxHeight(),
+            )
+            BgIconTile(
+                label = stringResource(R.string.cbg_source_pinterest),
+                icon = R.drawable.saved_pin,
+                selected = selectedTab == CustomBgSource.PINTEREST,
+                colors = colors,
+                onClick = {
+                    selectedTab = CustomBgSource.PINTEREST
+                    errorMessage = null
+                },
+                modifier = Modifier.weight(1f).fillMaxHeight(),
+            )
+            // short clips and song canvases as background are still to come: the tile keeps their place
+            BgIconTile(
+                label = stringResource(R.string.cbg_source_canvas),
+                icon = R.drawable.slow_motion_video,
+                selected = selectedTab == CustomBgSource.CLIP,
+                colors = colors,
+                onClick = {
+                    selectedTab = CustomBgSource.CLIP
+                    errorMessage = null
+                },
+                modifier = Modifier.weight(1f).fillMaxHeight(),
+                badge = stringResource(R.string.cbg_clip_coming_soon),
+            )
+        }
 
         when (selectedTab) {
-            CustomBgSource.GALLERY -> {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(12.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Box(
-                        modifier = Modifier
-                            .width(62.dp)
-                            .aspectRatio(9f / 16f)
-                            .clip(RoundedCornerShape(12.dp))
-                            .background(Color(0xFF1C1C1E))
-                            .border(1.dp, Color.White.copy(alpha = 0.16f), RoundedCornerShape(12.dp)),
-                        contentAlignment = Alignment.Center,
-                    ) {
-                        val file = cfg.localFilePath?.let { File(it) }?.takeIf { it.exists() }
-                        if (file != null) {
-                            AsyncImage(
-                                model = file,
-                                contentDescription = null,
-                                contentScale = ContentScale.Crop,
-                                modifier = Modifier.fillMaxSize(),
-                            )
-                        } else {
-                            Text(text = "9:16", color = Color(0xFF9A9AA0), fontSize = 11.sp, fontWeight = FontWeight.Bold)
-                        }
-                    }
+            CustomBgSource.GALLERY -> BgHint(stringResource(R.string.cbg_vertical_only_hint), colors)
 
-                    Column(modifier = Modifier.weight(1f)) {
-                        Text(
-                            text = stringResource(R.string.cbg_vertical_only_hint),
-                            color = LabColors.Secondary,
-                            fontSize = 12.sp,
-                            lineHeight = 16.sp,
-                        )
-                        Spacer(Modifier.height(10.dp))
-                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                            Box(
-                                modifier = Modifier
-                                    .clip(RoundedCornerShape(14.dp))
-                                    .background(Color.White)
-                                    .clickable {
-                                        mediaPicker.launch(
-                                            PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageAndVideo)
-                                        )
-                                    }
-                                    .padding(horizontal = 12.dp, vertical = 7.dp),
-                            ) {
-                                Text(
-                                    text = if (cfg.localFilePath != null) {
-                                        stringResource(R.string.cbg_change)
-                                    } else {
-                                        stringResource(R.string.cbg_pick_media)
-                                    },
-                                    color = Color.Black,
-                                    fontSize = 12.sp,
-                                    fontWeight = FontWeight.SemiBold,
-                                )
-                            }
-                            if (cfg.localFilePath != null) {
-                                Box(
-                                    modifier = Modifier
-                                        .clip(RoundedCornerShape(14.dp))
-                                        .background(Color(0xFF26262A))
-                                        .clickable { showFrameDialog = true }
-                                        .padding(horizontal = 12.dp, vertical = 7.dp),
-                                ) {
-                                    Text(
-                                        text = stringResource(R.string.cbg_frame),
-                                        color = Color.White,
-                                        fontSize = 12.sp,
-                                        fontWeight = FontWeight.SemiBold,
-                                    )
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-
-            CustomBgSource.PINTEREST -> {
-                Text(
-                    text = stringResource(R.string.cbg_pinterest_hint),
-                    color = LabColors.Secondary,
-                    fontSize = 12.sp,
-                )
-                Spacer(Modifier.height(8.dp))
+            CustomBgSource.PINTEREST -> Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                BgHint(stringResource(R.string.cbg_pinterest_hint), colors)
                 OutlinedTextField(
                     value = pinInput,
                     onValueChange = { pinInput = it },
-                    placeholder = { Text(stringResource(R.string.cbg_pinterest_placeholder)) },
+                    placeholder = { Text(stringResource(R.string.cbg_pinterest_placeholder), color = colors.sub) },
                     singleLine = true,
+                    shape = RoundedCornerShape(18.dp),
+                    colors = OutlinedTextFieldDefaults.colors(
+                        focusedTextColor = colors.text,
+                        unfocusedTextColor = colors.text,
+                        cursorColor = colors.text,
+                        focusedBorderColor = colors.accent,
+                        unfocusedBorderColor = colors.text.copy(alpha = 0.2f),
+                    ),
                     modifier = Modifier.fillMaxWidth(),
                 )
-                Spacer(Modifier.height(8.dp))
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.End,
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     if (isFetchingPin) {
-                        CircularProgressIndicator(modifier = Modifier.size(20.dp), strokeWidth = 2.dp)
+                        SkeletonMark(modifier = Modifier.size(20.dp))
                         Spacer(Modifier.width(10.dp))
                     }
+                    val ready = !isFetchingPin && pinInput.isNotBlank()
                     Box(
+                        contentAlignment = Alignment.Center,
                         modifier = Modifier
-                            .clip(RoundedCornerShape(16.dp))
-                            .background(Color.White)
-                            .clickable(enabled = !isFetchingPin && pinInput.isNotBlank()) {
+                            .clip(CircleShape)
+                            .background(if (ready) colors.pickedBg else colors.tile)
+                            .clickable(enabled = ready) {
                                 scope.launch {
                                     isFetchingPin = true
                                     errorMessage = null
@@ -328,129 +241,70 @@ internal fun CustomBackgroundSection(
                                     }
                                 }
                             }
-                            .padding(horizontal = 16.dp, vertical = 8.dp),
+                            .heightIn(min = 42.dp)
+                            .padding(horizontal = 18.dp, vertical = 8.dp),
                     ) {
                         Text(
                             text = stringResource(R.string.cbg_pinterest_apply),
-                            color = Color.Black,
-                            fontSize = 12.5.sp,
+                            color = if (ready) colors.pickedText else colors.sub,
+                            fontSize = 13.sp,
                             fontWeight = FontWeight.SemiBold,
                         )
                     }
                 }
             }
 
-            CustomBgSource.CLIP -> {
-                Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .clip(RoundedCornerShape(14.dp))
-                        .background(Color(0xFF1A1A1E))
-                        .padding(16.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                ) {
-                    Text(
-                        text = stringResource(R.string.cbg_clip_coming_soon),
-                        color = LabColors.Primary,
-                        fontSize = 14.sp,
-                        fontWeight = FontWeight.Bold,
-                    )
-                    Spacer(Modifier.height(4.dp))
-                    Text(
-                        text = stringResource(R.string.cbg_clip_coming_soon_desc),
-                        color = LabColors.Secondary,
-                        fontSize = 12.sp,
-                    )
-                }
-            }
+            CustomBgSource.CLIP -> BgHint(stringResource(R.string.cbg_clip_coming_soon_desc), colors)
         }
 
-        if (errorMessage != null) {
-            Spacer(Modifier.height(8.dp))
-            Text(
-                text = errorMessage!!,
-                color = Color(0xFFFF6B7A),
-                fontSize = 12.sp,
-                fontWeight = FontWeight.Medium,
-            )
+        errorMessage?.let { message ->
+            Text(text = message, color = Color(0xFFFF6B7A), fontSize = 12.5.sp, fontWeight = FontWeight.Medium)
         }
 
-        Spacer(Modifier.height(14.dp))
-        HorizontalDivider(color = Color.White.copy(alpha = 0.06f))
-        Spacer(Modifier.height(12.dp))
-
-        // Sliders: Scrim & Glass
-        BgSliderRow(
-            title = stringResource(R.string.cbg_scrim_title),
-            value = cfg.scrimStrength,
-            valueLabel = "${(cfg.scrimStrength * 100).roundToInt()}%",
-            onValueChange = { v -> CustomBackgroundStore.update(context) { it.copy(scrimStrength = v) } },
-        )
-        Spacer(Modifier.height(8.dp))
-        BgSliderRow(
-            title = stringResource(R.string.cbg_glass_title),
-            value = cfg.glassStrength,
-            valueLabel = "${(cfg.glassStrength * 100).roundToInt()}%",
-            onValueChange = { v -> CustomBackgroundStore.update(context) { it.copy(glassStrength = v) } },
+        BgPanelLabel(stringResource(R.string.cbg_mood), colors)
+        BgMoodPills(
+            labels = listOf(
+                stringResource(R.string.cbg_mood_crisp),
+                stringResource(R.string.cbg_mood_balanced),
+                stringResource(R.string.cbg_mood_cinema),
+                stringResource(R.string.cbg_mood_glass),
+            ),
+            selectedIndex = Moods.indexOfFirst { nearly(it.first, cfg.scrimStrength) && nearly(it.second, cfg.glassStrength) },
+            colors = colors,
+            onSelect = { i ->
+                CustomBackgroundStore.update(context) { it.copy(scrimStrength = Moods[i].first, glassStrength = Moods[i].second) }
+            },
         )
 
-        Spacer(Modifier.height(10.dp))
-        HorizontalDivider(color = Color.White.copy(alpha = 0.06f))
-        Spacer(Modifier.height(10.dp))
-
-        // Colors from background
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            verticalAlignment = Alignment.CenterVertically,
+        BgFineTune(
+            summary = stringResource(
+                R.string.cbg_fine_tune_summary,
+                (cfg.scrimStrength * 100).roundToInt(),
+                (cfg.glassStrength * 100).roundToInt(),
+            ),
+            colors = colors,
         ) {
-            Column(modifier = Modifier.weight(1f)) {
-                Text(
-                    text = stringResource(R.string.cbg_colors_title),
-                    color = LabColors.Primary,
-                    fontSize = 14.5.sp,
-                    fontWeight = FontWeight.SemiBold,
-                )
-                Text(
-                    text = stringResource(R.string.cbg_colors_desc),
-                    color = LabColors.Secondary,
-                    fontSize = 12.sp,
-                )
+            BgSlider(stringResource(R.string.cbg_scrim_title), cfg.scrimStrength, 0f..0.85f, colors) { v ->
+                CustomBackgroundStore.update(context) { it.copy(scrimStrength = v) }
             }
-            AppSwitch(
-                checked = cfg.useBgColors,
-                onCheckedChange = { checked ->
-                    CustomBackgroundStore.update(context) { it.copy(useBgColors = checked) }
-                },
-            )
+            BgSlider(stringResource(R.string.cbg_glass_title), cfg.glassStrength, 0f..1f, colors) { v ->
+                CustomBackgroundStore.update(context) { it.copy(glassStrength = v) }
+            }
         }
 
-        Spacer(Modifier.height(10.dp))
-
-        // Music breathing
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Column(modifier = Modifier.weight(1f)) {
-                Text(
-                    text = stringResource(R.string.cbg_breathing_title),
-                    color = LabColors.Primary,
-                    fontSize = 14.5.sp,
-                    fontWeight = FontWeight.SemiBold,
-                )
-                Text(
-                    text = stringResource(R.string.cbg_breathing_desc),
-                    color = LabColors.Secondary,
-                    fontSize = 12.sp,
-                )
-            }
-            AppSwitch(
-                checked = cfg.musicBreathing,
-                onCheckedChange = { checked ->
-                    CustomBackgroundStore.update(context) { it.copy(musicBreathing = checked) }
-                },
-            )
-        }
+        BgToggleRow(
+            title = stringResource(R.string.cbg_colors_title),
+            subtitle = stringResource(R.string.cbg_colors_desc),
+            checked = cfg.useBgColors,
+            colors = colors,
+            swatch = cfg.extractedAccentArgb?.let { Color(it) },
+        ) { checked -> CustomBackgroundStore.update(context) { it.copy(useBgColors = checked) } }
+        BgToggleRow(
+            title = stringResource(R.string.cbg_breathing_title),
+            subtitle = stringResource(R.string.cbg_breathing_desc),
+            checked = cfg.musicBreathing,
+            colors = colors,
+        ) { checked -> CustomBackgroundStore.update(context) { it.copy(musicBreathing = checked) } }
     }
 
     if (showFrameDialog && cfg.localFilePath != null) {
@@ -473,27 +327,39 @@ internal fun CustomBackgroundSection(
     }
 }
 
+// darkness behind the text and glass of the cards, set together with one touch; "balanced" is the factory setting
+private val Moods = listOf(0.12f to 0.30f, 0.42f to 0.75f, 0.68f to 0.55f, 0.30f to 1f)
+
 @Composable
-private fun BgSliderRow(
+private fun BgHint(text: String, colors: BgPanelColors) {
+    Text(text = text, color = colors.sub, fontSize = 12.5.sp, lineHeight = 17.sp)
+}
+
+@Composable
+private fun BgToggleRow(
     title: String,
-    value: Float,
-    valueLabel: String,
-    onValueChange: (Float) -> Unit,
+    subtitle: String,
+    checked: Boolean,
+    colors: BgPanelColors,
+    swatch: Color? = null,
+    onCheckedChange: (Boolean) -> Unit,
 ) {
-    Column(modifier = Modifier.fillMaxWidth()) {
-        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-            Text(text = title, color = LabColors.Primary, fontSize = 13.5.sp, fontWeight = FontWeight.SemiBold)
-            Text(text = valueLabel, color = LabColors.Secondary, fontSize = 12.5.sp, fontWeight = FontWeight.Bold)
+    Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
+        Column(modifier = Modifier.weight(1f).padding(end = 12.dp)) {
+            BgPanelLabel(title, colors)
+            BgHint(subtitle, colors)
         }
-        Slider(
-            value = value,
-            onValueChange = onValueChange,
-            colors = SliderDefaults.colors(
-                thumbColor = Color.White,
-                activeTrackColor = Color.White,
-                inactiveTrackColor = Color(0xFF2E2E32),
-            ),
-        )
+        if (swatch != null) {
+            Box(
+                Modifier
+                    .size(20.dp)
+                    .clip(CircleShape)
+                    .background(swatch)
+                    .border(1.dp, colors.text.copy(alpha = 0.3f), CircleShape),
+            )
+            Spacer(Modifier.width(10.dp))
+        }
+        AppSwitch(checked = checked, onCheckedChange = onCheckedChange)
     }
 }
 

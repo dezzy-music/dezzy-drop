@@ -2,6 +2,9 @@
 
 package com.mochyy.mochymusic.viewmodels
 
+import com.mochyy.mochymusic.R
+import com.mochyy.mochymusic.i18n.appPlural
+import com.mochyy.mochymusic.i18n.appText
 import android.media.MediaDrm
 import android.media.NotProvisionedException
 import android.os.Build
@@ -54,6 +57,7 @@ class ModulesViewModel @Inject constructor(
     private val moduleCatalog: ModuleCatalog,
     private val packModules: PackModules,
 ) : ViewModel() {
+    internal val moduleAudioOutput get() = registry.audioOutput
 
     val entries = modules.entries
 
@@ -349,7 +353,7 @@ class ModulesViewModel @Inject constructor(
         legacyAuth: Boolean,
     ): AccountState {
         val id = com.mochyy.mochymusic.module.ServiceIds.NAVIDROME
-        val module = registry.module(id) ?: return AccountState.Expired("Navidrome pack is not installed.")
+        val module = registry.module(id) ?: return AccountState.Expired(appText(R.string.txt_b_navidrome_not_installed))
         val payload = JSONObject().apply {
             put("url", serverUrl.trim())
             put("username", username.trim())
@@ -365,7 +369,7 @@ class ModulesViewModel @Inject constructor(
                 )
                 module.verifyAccount()
             }.getOrElse { e ->
-                AccountState.Expired(e.message ?: "Failed to reach Navidrome server.")
+                AccountState.Expired(e.message ?: appText(R.string.txt_b_navidrome_unreachable))
             }
         }
         if (state is AccountState.SignedIn) {
@@ -479,7 +483,7 @@ class ModulesViewModel @Inject constructor(
             val drm = stream?.drm as? StreamDrm.Widevine
             var licensed = stream != null && drm == null
             if (drm != null) {
-                report(DiagnosticStep("License", null, "Asking for a license on this phone…"))
+                report(DiagnosticStep("License", null, appText(R.string.txt_b_asking_license)))
                 val outcome = withContext(Dispatchers.IO) { runCatching { checkWidevine(drm) } }
                 licensed = outcome.isSuccess
                 report(
@@ -491,7 +495,7 @@ class ModulesViewModel @Inject constructor(
             }
             // a license alone isn't proof since apple's enhanced streams licensed fine and then decrypted nothing, so the test ends by really decoding the start of the song
             if (stream != null && licensed) {
-                report(DiagnosticStep("Play", null, "Decoding the start of the song, muted…"))
+                report(DiagnosticStep("Play", null, appText(R.string.txt_b_decoding_start)))
                 val outcome = runCatching { checkPlayback(id, stream) }
                 report(
                     outcome.fold(
@@ -506,15 +510,15 @@ class ModulesViewModel @Inject constructor(
     }
 
     private suspend fun testLyrics(module: LyricsModule, track: TrackQuery) {
-        report(DiagnosticStep(StepLyrics, null, "Asking ${module.info.name} for the lyrics…"))
+        report(DiagnosticStep(StepLyrics, null, appText(R.string.txt_b_asking_lyrics, module.info.name)))
         val lyrics = withContext(Dispatchers.IO) { runCatching { module.lyrics(track) } }
         report(
             lyrics.fold(
                 onSuccess = { text ->
                     val lines = text?.lines()?.map { it.replace(LrcTime, "").trim() }?.filter { it.isNotEmpty() }.orEmpty()
                     val timed = text?.let { LrcTime.containsMatchIn(it) } == true
-                    if (lines.isEmpty()) DiagnosticStep(StepLyrics, false, "No lyrics for “${track.title}”")
-                    else DiagnosticStep(StepLyrics, true, "${lines.size} ${if (timed) "timed" else "plain"} lines · “${lines.first()}”")
+                    if (lines.isEmpty()) DiagnosticStep(StepLyrics, false, appText(R.string.txt_b_no_lyrics_for, track.title))
+                    else DiagnosticStep(StepLyrics, true, appPlural(if (timed) R.plurals.txt_b_timed_lines else R.plurals.txt_b_plain_lines, lines.size, lines.size, lines.first()))
                 },
                 onFailure = { DiagnosticStep(StepLyrics, false, it.message ?: it.javaClass.simpleName) },
             )
@@ -522,21 +526,21 @@ class ModulesViewModel @Inject constructor(
     }
 
     private suspend fun testMetadata(module: MetadataModule, track: TrackQuery) {
-        report(DiagnosticStep(StepInfo, null, "Asking ${module.info.name} about the song…"))
+        report(DiagnosticStep(StepInfo, null, appText(R.string.txt_b_asking_about_song, module.info.name)))
         val found = withContext(Dispatchers.IO) { runCatching { module.metadata(track) } }
         report(
             found.fold(
                 onSuccess = { info ->
-                    if (info == null) return@fold DiagnosticStep(StepInfo, false, "Nothing about “${track.title}”")
+                    if (info == null) return@fold DiagnosticStep(StepInfo, false, appText(R.string.txt_b_nothing_about, track.title))
                     val facts = listOfNotNull(
                         info.genres.firstOrNull(),
                         info.releaseDate,
                         info.album,
-                        info.writers.takeIf { it.isNotEmpty() }?.let { "written by ${it.joinToString(", ")}" },
+                        info.writers.takeIf { it.isNotEmpty() }?.let { appText(R.string.txt_b_written_by, it.joinToString(", ")) },
                         info.label,
-                        info.about?.let { "says what it's about" },
+                        info.about?.let { appText(R.string.txt_b_says_about) },
                     )
-                    DiagnosticStep(StepInfo, true, facts.joinToString(" · ").ifBlank { "An answer with nothing in it" })
+                    DiagnosticStep(StepInfo, true, facts.joinToString(" · ").ifBlank { appText(R.string.txt_b_empty_answer) })
                 },
                 onFailure = { DiagnosticStep(StepInfo, false, it.message ?: it.javaClass.simpleName) },
             )
@@ -619,7 +623,7 @@ class ModulesViewModel @Inject constructor(
                 val request = mediaDrm.getKeyRequest(session, pssh, "audio/mp4", MediaDrm.KEY_TYPE_STREAMING, null)
                 mediaDrm.provideKeyResponse(session, drm.license.acquire(request.data))
             }
-            return "Licensed on this phone (Widevine ${level ?: "?"}, ${drm.initData.size} keys)"
+            return appPlural(R.plurals.txt_b_licensed, drm.initData.size, level ?: "?", drm.initData.size)
         } finally {
             session?.let { runCatching { mediaDrm.closeSession(it) } }
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) mediaDrm.close() else @Suppress("DEPRECATION") mediaDrm.release()

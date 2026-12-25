@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="profiles_cancel">रद्द करें</string>
+    <string name="profiles_or">या</string>
+    <string name="edit_home_reorder_cd">क्रम बदलने के लिए खींचें</string>
+    <string name="profiles_whos_listening">कौन सुन रहा है?</string>
+    <string name="profiles_create_new">नई प्रोफ़ाइल बनाएँ</string>
+    <string name="profiles_unnamed">अभी कोई नाम नहीं</string>
+    <string name="profiles_locked_cd">पासकोड है</string>
+    <string name="profiles_enter_passcode">पासकोड दर्ज करें</string>
+    <string name="profiles_wait">बहुत ज़्यादा कोशिशें। %1$s में फिर कोशिश करें।</string>
+    <string name="profiles_forgot">पासकोड भूल गए?</string>
+    <string name="profiles_answer_hint">आपका जवाब</string>
+    <string name="profiles_answer_wrong">वह जवाब मेल नहीं खाता।</string>
+    <string name="profiles_answer_wait">बहुत ज़्यादा कोशिशें। थोड़ी देर रुकें, फिर कोशिश करें।</string>
+    <string name="profiles_passcode_removed">पासकोड हटा दिया गया। आप प्रोफ़ाइल संपादित करें में नया सेट कर सकते हैं।</string>
+    <string name="profiles_create_title">नई प्रोफ़ाइल बनाएँ</string>
+    <string name="profiles_passcode">पासकोड</string>
+    <string name="profiles_passcode_optional">वैकल्पिक, 6 अंक। न चाहें तो खाली छोड़ें।</string>
+    <string name="profiles_mochy_page">Dezzy पेज</string>
+    <string name="profiles_edit_home">होम संपादित करें</string>
+    <string name="profiles_switch_to">इसमें बदलें</string>
+    <string name="edit_home_subtitle">क्रम बदलने के लिए खींचें, हटाने के लिए बाएँ स्वाइप करें</string>
+    <string name="edit_home_hidden">फिर से जोड़ें</string>
+    <string name="edit_home_remove_cd">श्रेणी हटाएँ</string>
+    <string name="edit_home_add_cd">श्रेणी फिर से जोड़ें</string>
+    <string name="home_section_recommendations">आपके लिए चुना गया</string>
+    <string name="home_section_discover_feed">खोज फ़ीड</string>
+    <string name="profiles_exported">प्रोफ़ाइल निर्यात हुई</string>
+    <string name="profiles_delete_body">उनकी लाइब्रेरी, इतिहास, सेटिंग, लॉगिन और डाउनलोड इस फ़ोन से हटा दिए जाएँगे। यह वापस नहीं हो सकता।</string>
+    <string name="profiles_delete_last_body">यह आखिरी प्रोफ़ाइल है। सब कुछ हटा दिया जाएगा और Dezzy सेटअप के साथ नए सिरे से शुरू होगा। यह वापस नहीं हो सकता।</string>
+    <string name="profiles_delete_passcode">हटाने के लिए उनका पासकोड दर्ज करें</string>
+    <string name="profiles_set_passcode">पासकोड सेट करें</string>
+    <string name="profiles_change_passcode">पासकोड बदलें</string>
+    <string name="profiles_remove_passcode">पासकोड हटाएँ</string>
+    <string name="profiles_add_backup_question">बैकअप सवाल जोड़ें</string>
+    <string name="profiles_change_backup_question">बैकअप सवाल बदलें</string>
+    <string name="profiles_passcode_current">अपना मौजूदा पासकोड दर्ज करें</string>
+    <string name="profiles_passcode_new">6 अंकों का पासकोड चुनें</string>
+    <string name="profiles_passcode_repeat">इसे दोबारा लिखें</string>
+    <string name="profiles_passcode_mismatch">वे मेल नहीं खाए। फिर कोशिश करें।</string>
+    <string name="profiles_passcode_saved">पासकोड सेव हुआ</string>
+    <string name="profiles_passcode_removed_plain">पासकोड हटाया गया</string>
+    <string name="profiles_backup_title">बैकअप सवाल</string>
+    <string name="profiles_backup_body">अगर आप पासकोड भूल जाएँ, तो सही जवाब आपको वापस अंदर आने देता है।</string>
+    <string name="profiles_backup_question_hint">एक ऐसा सवाल जिसका जवाब केवल आप दे सकें</string>
+    <string name="profiles_backup_saved">बैकअप सवाल सेव हुआ</string>
+    <plurals name="profiles_wrong_passcode">
+        <item quantity="one">सही नहीं है। थोड़े इंतज़ार से पहले %1$d और कोशिश।</item>
+        <item quantity="other">सही नहीं है। थोड़े इंतज़ार से पहले %1$d और कोशिशें।</item>
+    </plurals>
+    <plurals name="profiles_seconds">
+        <item quantity="one">%1$d सेकंड</item>
+        <item quantity="other">%1$d सेकंड</item>
+    </plurals>
+</resources>

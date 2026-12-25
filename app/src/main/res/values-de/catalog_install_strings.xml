@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tv_channels">TV-Sender</string>
+    <string name="ext_paste">Einfügen</string>
+    <string name="ext_install_all">Ganzen Katalog installieren (%1$d)</string>
+    <string name="ext_installing">%1$d von %2$d werden installiert</string>
+    <string name="ext_installing_body">Danach öffnen sich Filme und Serien von selbst.</string>
+    <string name="ext_install_some">%1$d von %2$d wurden installiert. Du kannst es mit den restlichen noch einmal versuchen.</string>
+    <string name="ext_install_failed">Es konnte nichts installiert werden. Prüfe deine Verbindung und versuche es noch einmal.</string>
+    <string name="ext_watch">Filme und Serien ansehen</string>
+    <string name="ext_catalog_empty">Dieser Katalog hat keine Erweiterungen zum Installieren.</string>
+    <string name="ext_adult_left_out">Erweiterungen mit Inhalten für Erwachsene sind nicht dabei.</string>
+    <string name="ext_not_installed">Katalog noch nicht installiert</string>
+</resources>

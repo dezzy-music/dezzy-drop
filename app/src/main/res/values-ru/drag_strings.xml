@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="drag_add_title">Добавить в «%1$s»</string>
+    <string name="drag_add">Добавить</string>
+    <string name="drag_add_failed">Не удалось добавить песни</string>
+</resources>

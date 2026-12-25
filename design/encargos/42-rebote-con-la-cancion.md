@@ -73,3 +73,10 @@ Lo que cambia respecto al boceto está abajo.
 - Nuevos: `res/drawable/ic_rebound_back.xml` y `ic_rebound_restart.xml`.
 - Compilación: `:app:compileArm64FossDebugKotlin` BUILD SUCCESSFUL. Prueba `ReboundPlanTest`: NO se pudo ejecutar, `:app:compileArm64FossDebugUnitTestKotlin` falla por errores que ya existían en `app/src/test/.../musicmap/ExperiencesAndMapTest.kt` (referencias sin resolver a `innertube`, `SongItem`, `Artist`); no es de este encargo y no se tocó.
 - Sin probar en teléfono: la física, el sonido y el aspecto no se han visto corriendo. Diferencia con el boceto: el brillo del anillo actual usa un halo ancho en lugar de `shadowBlur`, y el destello usa círculos concéntricos en lugar de degradado radial.
+
+## Cambio del 2026-12-12: pegado a la canción (manda sobre lo anterior)
+- Causa del desfase: en canciones densas el detector perdía casi todos los golpes (1 de unos 580 en la que falló), el análisis tardaba 94 s y la pantalla solo esperaba 7, y la bola se movía por su cuenta.
+- `CrossmixAnalysis.kt`: los golpes se miden contra la variación de la propia canción, no contra su golpe más fuerte. Prueba `BeatTrackingTest`: falla con el código viejo (18 golpes) y pasa con el nuevo.
+- `CrossmixAnalysisRepository.kt`: entrega los golpes por partes (a los 12 s de audio y luego cada 20 s). Versión del caché 8: cada canción se vuelve a analizar una vez.
+- `ReboundPlan.kt`: la posición de la bola es una fórmula del segundo de la canción; cada viaje toca la pared justo en su golpe. No puede acumular desfase.
+- `ReboundDialog.kt`: arranca cuando lleva 4 s de ventaja, dibuja menos por cuadro y no redibuja en pausa.

@@ -202,7 +202,8 @@ class IslandLyrics(
     // the island shows the short text, the shade shows the line over the song and its artists
     private fun post(song: MediaMetadata, line: String?, force: Boolean = false) {
         if (broken) return
-        val iconTag = (AppIcons.smallIconRes(context).toLong() shl 32) xor AppIcons.customSvgInfo(context).version
+        val mark = AppIcons.brandMark(context)
+        val iconTag = mark.version
         val last = shown
         if (!force && last != null && last.mediaId == song.id && last.line == line && last.iconTag == iconTag) return
         // hyperos re-inflates the island on every focus update and chokes if they come too fast, so pieces of one line wait their turn;
@@ -281,7 +282,11 @@ class IslandLyrics(
             .put("chatInfo", JSONObject().put("picProfile", PicArt).put("title", line).put("content", songText).put("appIconPkg", context.packageName))
             .put("param_island", island)
         val pics = Bundle().apply {
-            putParcelable(PicArt, art ?: Icon.createWithResource(context, R.mipmap.ic_launcher))
+            val fallbackIcon = AppIcons.brandMark(context).let { mark ->
+                val bmp = mark.bitmap
+                if (bmp != null) Icon.createWithBitmap(bmp) else Icon.createWithResource(context, mark.resId)
+            }
+            putParcelable(PicArt, art ?: fallbackIcon)
         }
         return Bundle().apply {
             putString("miui.focus.param", JSONObject().put("param_v2", param).toString())

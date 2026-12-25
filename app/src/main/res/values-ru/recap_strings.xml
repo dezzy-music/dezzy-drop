@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="rc_stats_fact_songs">
+        <item quantity="one">%1$d трек</item>
+        <item quantity="few">%1$d трека</item>
+        <item quantity="many">%1$d треков</item>
+        <item quantity="other">%1$d трека</item>
+    </plurals>
+    <plurals name="rc_stats_fact_artists">
+        <item quantity="one">%1$d исполнитель</item>
+        <item quantity="few">%1$d исполнителя</item>
+        <item quantity="many">%1$d исполнителей</item>
+        <item quantity="other">%1$d исполнителя</item>
+    </plurals>
+    <plurals name="rc_stats_fact_albums">
+        <item quantity="one">%1$d альбом</item>
+        <item quantity="few">%1$d альбома</item>
+        <item quantity="many">%1$d альбомов</item>
+        <item quantity="other">%1$d альбома</item>
+    </plurals>
+    <plurals name="rc_stats_fact_plays">
+        <item quantity="one">%1$d прослушивание</item>
+        <item quantity="few">%1$d прослушивания</item>
+        <item quantity="many">%1$d прослушиваний</item>
+        <item quantity="other">%1$d прослушивания</item>
+    </plurals>
+    <plurals name="rc_stats_artist_row">
+        <item quantity="one">%1$s · %2$d просл.</item>
+        <item quantity="few">%1$s · %2$d просл.</item>
+        <item quantity="many">%1$s · %2$d просл.</item>
+        <item quantity="other">%1$s · %2$d просл.</item>
+    </plurals>
+    <plurals name="rc_stats_artist_summary">
+        <item quantity="one">%1$s звучания и %2$d прослушивание у %3$s</item>
+        <item quantity="few">%1$s звучания и %2$d прослушивания у %3$s</item>
+        <item quantity="many">%1$s звучания и %2$d прослушиваний у %3$s</item>
+        <item quantity="other">%1$s звучания и %2$d прослушивания у %3$s</item>
+    </plurals>
+    <plurals name="rc_stats_song_row">
+        <item quantity="one">%1$s · %2$d просл. · %3$s</item>
+        <item quantity="few">%1$s · %2$d просл. · %3$s</item>
+        <item quantity="many">%1$s · %2$d просл. · %3$s</item>
+        <item quantity="other">%1$s · %2$d просл. · %3$s</item>
+    </plurals>
+    <plurals name="rc_stats_song_summary">
+        <item quantity="one">%1$s звучания и %2$d прослушивание</item>
+        <item quantity="few">%1$s звучания и %2$d прослушивания</item>
+        <item quantity="many">%1$s звучания и %2$d прослушиваний</item>
+        <item quantity="other">%1$s звучания и %2$d прослушивания</item>
+    </plurals>
+    <plurals name="rc_stats_repeat_times">
+        <item quantity="one">%1$d раз %2$s</item>
+        <item quantity="few">%1$d раза %2$s</item>
+        <item quantity="many">%1$d раз %2$s</item>
+        <item quantity="other">%1$d раза %2$s</item>
+    </plurals>
+    <plurals name="rc_stats_new_songs">
+        <item quantity="one">%1$d новый трек</item>
+        <item quantity="few">%1$d новых трека</item>
+        <item quantity="many">%1$d новых треков</item>
+        <item quantity="other">%1$d нового трека</item>
+    </plurals>
+    <plurals name="rc_stats_habit_streak_value">
+        <item quantity="one">%1$d день</item>
+        <item quantity="few">%1$d дня</item>
+        <item quantity="many">%1$d дней</item>
+        <item quantity="other">%1$d дня</item>
+    </plurals>
+    <string name="rc_story_journey_started">%1$s — начало твоего пути в Dezzy</string>
+    <plurals name="rc_story_hours">
+        <item quantity="one">час</item>
+        <item quantity="few">часа</item>
+        <item quantity="many">часов</item>
+        <item quantity="other">часа</item>
+    </plurals>
+    <plurals name="rc_story_minutes">
+        <item quantity="one">минута</item>
+        <item quantity="few">минуты</item>
+        <item quantity="many">минут</item>
+        <item quantity="other">минуты</item>
+    </plurals>
+    <plurals name="rc_new_plays_word">
+        <item quantity="one">Прослушивание</item>
+        <item quantity="few">Прослушивания</item>
+        <item quantity="many">Прослушиваний</item>
+        <item quantity="other">Прослушивания</item>
+    </plurals>
+    <string name="rc_new_share_chooser">Поделиться итогами Dezzy</string>
+    <string name="rw_brand_name">Rewrap</string>
+    <plurals name="rw_plays_this_year">
+        <item quantity="one">%1$s прослушивание в этом году</item>
+        <item quantity="few">%1$s прослушивания в этом году</item>
+        <item quantity="many">%1$s прослушиваний в этом году</item>
+        <item quantity="other">%1$s прослушивания в этом году</item>
+    </plurals>
+    <plurals name="rw_minutes_count">
+        <item quantity="one">%1$s минута</item>
+        <item quantity="few">%1$s минуты</item>
+        <item quantity="many">%1$s минут</item>
+        <item quantity="other">%1$s минуты</item>
+    </plurals>
+    <plurals name="rw_songs_this_year">
+        <item quantity="one">трек в этом году</item>
+        <item quantity="few">трека в этом году</item>
+        <item quantity="many">треков в этом году</item>
+        <item quantity="other">трека в этом году</item>
+    </plurals>
+    <plurals name="rw_song_plays">
+        <item quantity="one">%1$s просл.</item>
+        <item quantity="few">%1$s просл.</item>
+        <item quantity="many">%1$s просл.</item>
+        <item quantity="other">%1$s просл.</item>
+    </plurals>
+    <plurals name="rw_album_plays">
+        <item quantity="one">%1$s просл.</item>
+        <item quantity="few">%1$s просл.</item>
+        <item quantity="many">%1$s просл.</item>
+        <item quantity="other">%1$s просл.</item>
+    </plurals>
+    <string name="rw_card_brand">rewrap</string>
+</resources>

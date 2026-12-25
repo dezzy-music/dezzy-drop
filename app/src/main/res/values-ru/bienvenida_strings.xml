@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="intro_lang_title">На каком языке говорим?</string>
+    <string name="intro_lang_sub">Это можно изменить в любой момент.</string>
+    <string name="intro_lang_phone">Язык вашего телефона</string>
+    <string name="intro_lang_en">Английский</string>
+    <string name="intro_lang_es">Испанский</string>
+    <string name="intro_lang_ru">Русский</string>
+    <string name="intro_lang_de">Немецкий</string>
+    <string name="intro_lang_az">Азербайджанский</string>
+    <string name="intro_continue">Продолжить</string>
+    <string name="intro_face_title">Как вы хотите её видеть?</string>
+    <string name="intro_face_sub">То же приложение и та же музыка. Меняется только оформление. Оба вида работают с фоновым изображением.</string>
+    <string name="intro_face_mochy_desc">Чёрный, стеклянный, с плавающей панелью</string>
+    <string name="intro_face_dezzy_desc">Тёплый, в цветах вашей музыки</string>
+    <string name="intro_face_use_mochy">Выбрать Mochy</string>
+    <string name="intro_face_use_dezzy">Выбрать Dezzy</string>
+    <string name="intro_face_full_hint">Нажмите, чтобы открыть на весь экран</string>
+    <string name="intro_face_swipe">Проведите, чтобы увидеть другой.</string>
+    <string name="intro_face_close">Закрыть</string>
+    <string name="intro_look_title">Сделайте под себя</string>
+    <string name="intro_look_sub">Фон и цвет. Или пропустите и продолжайте.</string>
+    <string name="intro_look_light">Светлая</string>
+    <string name="intro_look_dark">Тёмная</string>
+    <string name="intro_look_image">Ваша картинка</string>
+    <string name="intro_look_color">Цвет</string>
+    <string name="intro_color_song">Песня</string>
+    <string name="intro_color_neutral">Нейтральный</string>
+    <string name="intro_color_ocean">Океан</string>
+    <string name="intro_color_forest">Лес</string>
+    <string name="intro_color_sunset">Закат</string>
+    <string name="intro_look_image_failed">Не удалось использовать это изображение. Попробуйте другое.</string>
+    <string name="intro_skip">Пропустить</string>
+</resources>

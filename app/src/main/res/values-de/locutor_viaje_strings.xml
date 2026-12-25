@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="locutor_aire">%1$s auf Sendung</string>
+    <string name="locutor_ahora_viene">Gleich kommt</string>
+    <string name="locutor_siguiente">Nächster Titel</string>
+</resources>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="car_pair_steps">На другом телефоне открой Dezzy, перейди в Настройки › Интеграция устройств › Добавить устройство и введи этот код. Оба телефона должны быть в одной сети Wi-Fi.</string>
+    <plurals name="car_pair_connected_more">
+        <item quantity="one">Подключено к %1$s и ещё %2$d телефону</item>
+        <item quantity="few">Подключено к %1$s и ещё %2$d телефонам</item>
+        <item quantity="many">Подключено к %1$s и ещё %2$d телефонам</item>
+        <item quantity="other">Подключено к %1$s и ещё %2$d телефонам</item>
+    </plurals>
+</resources>

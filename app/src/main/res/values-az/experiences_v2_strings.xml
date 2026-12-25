@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="expv2_duration">%1$d saat %2$d dəq</string>
+    <string name="expv2_resume">DINLƏMƏYƏ DAVAM ET</string>
+    <string name="mapv2_today">BU GÜN DÜNYADA</string>
+    <string name="mapv2_number_ones">1 nömrələr</string>
+    <string name="mapv2_your_music">Musiqiniz · %1$d</string>
+    <string name="mapv2_country_rank">%1$s · № %2$d</string>
+    <string name="mapv2_country_top">TOP %1$d · BU GÜN</string>
+    <string name="expv2_top_song">%1$s üzrə 1 nömrə: %2$s</string>
+    <string name="expv2_one_year">1 il əvvəl</string>
+    <string name="expv2_no_past">Bir il əvvəl dinlədikləriniz burada görünəcək.</string>
+    <string name="expv2_no_week">Həftənizi burada görmək üçün bir az dinləyin.</string>
+    <string name="expv2_no_book">Kitaba başlayın və dinləməyə davam etmək üçün bura qayıdın.</string>
+    <string name="expv2_today_experience">BU GÜN · %1$s</string>
+    <string name="expv2_world_headline">%1$d ölkədə\nnə oxunur</string>
+</resources>

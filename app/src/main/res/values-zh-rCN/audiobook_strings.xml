@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ab_tab_audiobooks">有声书</string>
+    <string name="ab_search_podcasts">搜索播客</string>
+    <string name="ab_search_audiobooks">搜索有声书</string>
+    <string name="ab_podcasts_coming_soon">即将推出</string>
+    <string name="ab_continue_reading">继续阅读</string>
+    <string name="ab_chapter_of">第 %1$d / %2$d 章 · 剩余 %3$s</string>
+    <string name="ab_your_shelf">你的书架</string>
+    <string name="ab_free_librivox">LibriVox 免费资源</string>
+    <string name="ab_in_english">英语</string>
+    <string name="ab_add_from_files">从文件添加</string>
+    <string name="ab_import_file">导入 EPUB / 音频</string>
+    <string name="ab_shelf_empty">导入带音频的 EPUB 3 或 .m4b/.mp3 文件</string>
+    <string name="ab_offline_empty">无法加载 LibriVox，请检查网络连接。</string>
+    <string name="ab_narrated_by">%1$s · 演播：%2$s</string>
+    <string name="ab_stat_chapters">章</string>
+    <string name="ab_stat_hours">总计</string>
+    <string name="ab_stat_pages">页</string>
+    <string name="ab_listen_and_read">听读同步</string>
+    <string name="ab_chapter_short">第 %1$d 章</string>
+    <string name="ab_footer_page_cap_speed">第 %1$d 页 · 第 %2$d 章 · %3$s</string>
+    <string name="ab_footer_sleep_in">%1$d 分钟后定时关闭</string>
+    <string name="ab_footer_sleep_chapter">本章结束后关闭</string>
+    <string name="ab_index">目录</string>
+    <string name="ab_sleep_end_chapter">本章结束</string>
+    <string name="ab_approx_sync_notice">近似同步</string>
+    <string name="ab_voice_is_here">声音在此</string>
+    <string name="ab_voice_is_here_hint">点击你此刻听到的句子</string>
+    <string name="ab_reading_light">阅读灯</string>
+    <string name="ab_reading_light_always">常亮</string>
+    <string name="ab_hours_fmt">%1$d 小时</string>
+    <string name="ab_mini_remaining">第 %1$d 章 · 剩余 %2$s</string>
+    <string name="ab_import_success">已添加到书架</string>
+    <string name="ab_import_error">无法打开文件</string>
+</resources>

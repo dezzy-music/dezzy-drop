@@ -2,6 +2,8 @@
 
 package com.mochyy.mochymusic.ui.player.styles
 
+import com.mochyy.mochymusic.ui.component.queuePick
+import com.mochyy.mochymusic.ui.component.CoverSpot
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -166,6 +168,7 @@ private fun QueueRow(
         verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier
             .fillMaxWidth()
+            .queuePick(item, CoverSpot(if (block.covers) block.coverSize else 40.dp, if (block.numbers) 22.dp else 0.dp))
             .clip(shape)
             .then(if (onTap != null) Modifier.clickable(onClick = onTap) else Modifier),
     ) {
@@ -266,7 +269,7 @@ private fun SkinQueueTree(
             if (history.isNotEmpty()) {
                 item(key = "branch_history", contentType = "branch") {
                     Text(
-                        text = "├─ [${if (historyOpen) "-" else "+"}] HISTORY [${history.size}]/",
+                        text = "├─ [${if (historyOpen) "-" else "+"}] ${stringResource(R.string.tree_history)} [${history.size}]/",
                         color = artistColor,
                         fontSize = textSize * 0.9f,
                         fontWeight = androidx.compose.ui.text.font.FontWeight.Bold,
@@ -303,7 +306,7 @@ private fun SkinQueueTree(
             if (current != null) {
                 item(key = "branch_now", contentType = "branch") {
                     Text(
-                        text = "${if (upNext.isNotEmpty()) "├─" else "└─"} [*] NOW_PLAYING/",
+                        text = "${if (upNext.isNotEmpty()) "├─" else "└─"} [*] ${stringResource(R.string.tree_now_playing)}/",
                         color = accentColor,
                         fontSize = textSize * 0.9f,
                         fontWeight = androidx.compose.ui.text.font.FontWeight.Bold,
@@ -332,7 +335,7 @@ private fun SkinQueueTree(
             }
             item(key = "branch_upnext", contentType = "branch") {
                 Text(
-                    text = "└─ [${if (upNextOpen) "-" else "+"}] UP_NEXT [${upNext.size}]/",
+                    text = "└─ [${if (upNextOpen) "-" else "+"}] ${stringResource(R.string.tree_up_next)} [${upNext.size}]/",
                     color = titleColor,
                     fontSize = textSize * 0.9f,
                     fontWeight = androidx.compose.ui.text.font.FontWeight.Bold,
@@ -345,7 +348,7 @@ private fun SkinQueueTree(
             if (upNextOpen) {
                 if (upNext.isEmpty()) {
                     item(key = "empty_upnext", contentType = "empty") {
-                        val note = block.empty ?: "(EMPTY)"
+                        val note = block.empty ?: stringResource(R.string.tree_empty)
                         Text("   └─ $note", color = artistColor, fontSize = textSize * 0.88f)
                     }
                 } else {
@@ -398,7 +401,7 @@ private fun SkinQueueTree(
     ) {
         if (history.isNotEmpty()) {
             Text(
-                text = "├─ [${if (historyOpen) "-" else "+"}] HISTORY [${history.size}]/",
+                text = "├─ [${if (historyOpen) "-" else "+"}] ${stringResource(R.string.tree_history)} [${history.size}]/",
                 color = artistColor,
                 fontSize = textSize * 0.9f,
                 fontWeight = androidx.compose.ui.text.font.FontWeight.Bold,
@@ -433,7 +436,7 @@ private fun SkinQueueTree(
         }
         if (current != null) {
             Text(
-                text = "${if (upNext.isNotEmpty()) "├─" else "└─"} [*] NOW_PLAYING/",
+                text = "${if (upNext.isNotEmpty()) "├─" else "└─"} [*] ${stringResource(R.string.tree_now_playing)}/",
                 color = accentColor,
                 fontSize = textSize * 0.9f,
                 fontWeight = androidx.compose.ui.text.font.FontWeight.Bold,
@@ -458,7 +461,7 @@ private fun SkinQueueTree(
             )
         }
         Text(
-            text = "└─ [${if (upNextOpen) "-" else "+"}] UP_NEXT [${upNext.size}]/",
+            text = "└─ [${if (upNextOpen) "-" else "+"}] ${stringResource(R.string.tree_up_next)} [${upNext.size}]/",
             color = titleColor,
             fontSize = textSize * 0.9f,
             fontWeight = androidx.compose.ui.text.font.FontWeight.Bold,
@@ -469,7 +472,7 @@ private fun SkinQueueTree(
         )
         if (upNextOpen) {
             if (upNext.isEmpty()) {
-                val note = block.empty ?: "(EMPTY)"
+                val note = block.empty ?: stringResource(R.string.tree_empty)
                 Text("   └─ $note", color = artistColor, fontSize = textSize * 0.88f)
             } else {
                 upNext.forEachIndexed { i, item ->
@@ -533,6 +536,7 @@ private fun SkinTreeTrackRow(
         horizontalArrangement = Arrangement.spacedBy(4.dp),
         modifier = Modifier
             .fillMaxWidth()
+            .queuePick(item, CoverSpot(40.dp))
             .background(if (active) accentColor else androidx.compose.ui.graphics.Color.Transparent)
             .clickable(enabled = !active && block.tap != QueueTap.None, onClick = onPlay)
             .padding(horizontal = 4.dp, vertical = 3.dp),

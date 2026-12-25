@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cbg_source_gallery">ギャラリー</string>
+    <string name="cbg_source_pinterest">Pinterest</string>
+    <string name="cbg_pick_media">写真または動画を選択</string>
+    <string name="cbg_frame">フレーム</string>
+    <string name="cbg_vertical_only_hint">縦向きのみ（9:16）。動画: 3〜8秒、無音、720p。</string>
+    <string name="cbg_horizontal_rejected">縦向きの画像・動画（9:16）のみ対応しています</string>
+    <string name="cbg_pinterest_hint">Pinterestのピンリンク（画像または縦動画）を貼り付け</string>
+    <string name="cbg_pinterest_placeholder">https://pin.it/…</string>
+    <string name="cbg_pinterest_apply">ピンを適用</string>
+    <string name="cbg_pinterest_error">そのピンから縦向きの画像・動画を読み込めませんでした</string>
+    <string name="cbg_clip_coming_soon">近日公開</string>
+    <string name="cbg_clip_coming_soon_desc">まもなく短い縦クリップや曲のCanvasループをここでも使えるようになります。</string>
+    <string name="cbg_scrim_title">文字の後ろを暗くする</string>
+    <string name="cbg_glass_title">カードガラス</string>
+    <string name="cbg_colors_title">背景からカラー抽出</string>
+    <string name="cbg_colors_desc">ボタンやバーが写真の色調に合わせます</string>
+    <string name="cbg_breathing_title">音楽の呼吸</string>
+    <string name="cbg_breathing_desc">ビートに合わせてわずかに光が脈打ちます（視差効果低減時はオフ）</string>
+    <string name="cbg_frame_title">縦フレームとトリミング</string>
+    <string name="cbg_frame_tap_hint">隠したくない中心をタップしてください</string>
+    <string name="cbg_trim_label">動画トリミング（3〜8秒 · 無音）</string>
+    <string name="cbg_apply">背景を適用</string>
+    <string name="cbg_vertical_badge">縦向きのみ · 9:16</string>
+    <string name="cbg_mode_image">マイ画像</string>
+    <string name="cbg_from">どこから選びますか？</string>
+    <string name="cbg_source_canvas">曲のCanvas</string>
+    <string name="cbg_photo">写真</string>
+    <string name="cbg_video">動画</string>
+    <string name="cbg_mood">雰囲気</string>
+    <string name="cbg_mood_crisp">くっきり</string>
+    <string name="cbg_mood_balanced">バランス</string>
+    <string name="cbg_mood_cinema">シネマ</string>
+    <string name="cbg_mood_glass">ガラス</string>
+    <string name="cbg_mood_soft">やわらか</string>
+    <string name="cbg_mood_vivid">鮮やか</string>
+    <string name="cbg_mood_full">フル</string>
+    <string name="cbg_fine_tune">微調整</string>
+    <string name="cbg_fine_tune_summary">文字の背景の暗さ %1$d%%、ガラス %2$d%%</string>
+</resources>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="txt_b_flac_lossless">FLAC · 无损</string>
+    <string name="txt_b_original_lossless">原始 · 无损</string>
+    <string name="txt_b_kbps">%1$d kbps</string>
+    <string name="txt_b_not_available">无</string>
+    <string name="txt_b_starting">正在启动…</string>
+    <string name="txt_b_resample_failed">音频重采样失败：%1$s</string>
+    <string name="txt_b_fingerprint_failed">生成音频指纹失败：%1$s</string>
+    <string name="txt_b_shader_missing">模块中没有 %1$s</string>
+    <string name="txt_b_shader_too_big">%1$s 超过 %2$d KB</string>
+    <string name="txt_b_shader_convert_failed">%1$s：无法为此 Android 版本转换着色器</string>
+    <string name="txt_b_shader_nested">%1$s：嵌套着色器输入需要 Android 13</string>
+    <string name="txt_b_engine_error">引擎错误</string>
+    <string name="txt_b_listenbrainz_answered">ListenBrainz 返回了 %1$d</string>
+    <string name="txt_b_navidrome_not_installed">未安装 Navidrome 扩展包。</string>
+    <string name="txt_b_navidrome_unreachable">无法连接到 Navidrome 服务器。</string>
+    <string name="txt_b_asking_license">正在本机请求许可证…</string>
+    <string name="txt_b_decoding_start">正在静音解码歌曲开头…</string>
+    <string name="txt_b_asking_lyrics">正在向 %1$s 请求歌词…</string>
+    <string name="txt_b_no_lyrics_for">未找到“%1$s”的歌词</string>
+    <string name="txt_b_asking_about_song">正在向 %1$s 查询歌曲信息…</string>
+    <string name="txt_b_nothing_about">没有关于“%1$s”的信息</string>
+    <string name="txt_b_written_by">作者：%1$s</string>
+    <string name="txt_b_says_about">介绍了歌曲主题</string>
+    <string name="txt_b_empty_answer">返回了空响应</string>
+    <plurals name="txt_b_timed_lines">
+        <item quantity="other">%1$d 行同步歌词 · “%2$s”</item>
+    </plurals>
+    <plurals name="txt_b_plain_lines">
+        <item quantity="other">%1$d 行纯文本歌词 · “%2$s”</item>
+    </plurals>
+    <plurals name="txt_b_licensed">
+        <item quantity="other">已在本机授权（Widevine %1$s，%2$d 个密钥）</item>
+    </plurals>
+</resources>

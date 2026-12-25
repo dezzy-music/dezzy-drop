@@ -4,6 +4,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -11,16 +12,19 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
-import com.mochyy.mochymusic.LocalAppBarHeight
+import com.mochyy.mochymusic.ui.screens.songdna.dnaBottomPadding
 import com.mochyy.mochymusic.R
 import com.mochyy.mochymusic.audiobook.*
 import com.mochyy.mochymusic.podcast.PodcastDirectory
@@ -32,7 +36,18 @@ import com.mochyy.mochymusic.radio.RadioCard
 import com.mochyy.mochymusic.radio.RadioIconButton
 import com.mochyy.mochymusic.radio.RadioPill
 import com.mochyy.mochymusic.radio.radioOffline
+import com.mochyy.mochymusic.ui.component.viaje.Viaje3d
+import com.mochyy.mochymusic.ui.component.viaje.ViajeBone
+import com.mochyy.mochymusic.ui.component.viaje.ViajePhase
+import com.mochyy.mochymusic.ui.component.viaje.ViajePill
+import com.mochyy.mochymusic.ui.component.viaje.ViajeShade
+import com.mochyy.mochymusic.ui.component.viaje.ViajeText
+import com.mochyy.mochymusic.ui.component.viaje.ViajeTitle
+import com.mochyy.mochymusic.ui.component.viaje.rememberViaje3d
+import com.mochyy.mochymusic.ui.component.viaje.viajeLook
+import com.mochyy.mochymusic.ui.screens.experiences.rememberReduceMotion
 import kotlinx.coroutines.launch
+import org.json.JSONObject
 import java.text.NumberFormat
 
 @Composable
@@ -42,7 +57,7 @@ internal fun AudiobookDetailScreen(bookId: String, navController: NavController)
     val scope = rememberCoroutineScope()
     val launcher = bookLauncher(repository)
     val downloads = rememberBookDownloads()
-    val bottom = LocalAppBarHeight.current
+    val bottom = dnaBottomPadding()
     val favorites by repository.favorites.collectAsState()
     val locale = LocalConfiguration.current.locales[0]
     var book by remember(bookId) { mutableStateOf(repository.knownBook(bookId)) }
@@ -66,8 +81,31 @@ internal fun AudiobookDetailScreen(bookId: String, navController: NavController)
     }
 
     val selected = book
+    // the 3D open book: the story rises from the pages; the cover, the title and the chapters are the book's real ones
+    val viaje = rememberViaje3d()
+    val ready = viaje.phase == ViajePhase.Ready
+    val book3d = viaje.phase != ViajePhase.Failed
+    val reduceMotion = rememberReduceMotion()
+    val listState = rememberLazyListState()
+    val progress by repository.progressMap.collectAsState()
+    val heroVisible by remember { derivedStateOf { listState.firstVisibleItemIndex == 0 } }
+    LaunchedEffect(ready, selected?.id) {
+        if (!ready) return@LaunchedEffect
+        val open = selected ?: return@LaunchedEffect
+        open.coverUrl?.let { viaje.covers[open.id] = it }
+        viaje.call("va('abierto',${JSONObject().put("id", open.id)})")
+        viaje.call("cancion(${JSONObject.quote(open.id)})")
+    }
+    LaunchedEffect(ready, heroVisible) { if (ready) viaje.call("pausa(${!heroVisible})") }
     RadioBackdrop(station = null, modifier = Modifier.fillMaxSize(), artwork = selected?.coverUrl, title = selected?.title) {
         val colors = LocalRadioColors.current
+        if (book3d) Viaje3d(
+            "audiolibro", viaje, viajeLook(), reduceMotion,
+            Modifier.fillMaxSize().graphicsLayer {
+                if (listState.firstVisibleItemIndex > 0) alpha = 0f
+                else translationY = -listState.firstVisibleItemScrollOffset.toFloat()
+            },
+        )
         Column(Modifier.fillMaxSize().statusBarsPadding()) {
             BookHeader(if (selected == null) stringResource(R.string.ab_tab_audiobooks) else "", navController) {
                 Box {
@@ -91,11 +129,20 @@ internal fun AudiobookDetailScreen(bookId: String, navController: NavController)
             }
             LazyColumn(
                 Modifier.fillMaxSize(),
+                state = listState,
                 contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 12.dp, bottom = bottom + 16.dp),
             ) {
+                if (book3d) item(key = "hero") {
+                    BookHero(
+                        height = (LocalConfiguration.current.screenHeightDp.dp - 80.dp - bottom - 120.dp).coerceAtLeast(400.dp),
+                        book = selected,
+                        progress = selected?.let { progress[it.id] },
+                        onPlay = { selected?.let { launcher.play(it) } },
+                    )
+                }
                 if (selected != null) {
                     item {
-                        Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
+                        if (!book3d) Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
                             BookCover(selected.title, selected.author, selected.coverUrl, width = 140.dp)
                             Text(selected.title, Modifier.padding(top = 14.dp), fontSize = 23.sp, fontWeight = FontWeight.Bold,
                                 textAlign = TextAlign.Center, maxLines = 3, overflow = TextOverflow.Ellipsis)
@@ -121,7 +168,7 @@ internal fun AudiobookDetailScreen(bookId: String, navController: NavController)
                         }
                         Row(Modifier.fillMaxWidth().padding(top = 12.dp), verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                            Button(
+                            if (!book3d) Button(
                                 onClick = { launcher.play(selected) }, enabled = selected.chapters.isNotEmpty(),
                                 modifier = Modifier.weight(1f).height(46.dp),
                                 colors = ButtonDefaults.buttonColors(containerColor = colors.text,
@@ -131,13 +178,17 @@ internal fun AudiobookDetailScreen(bookId: String, navController: NavController)
                             ) { Text(stringResource(R.string.ab_listen_only), fontWeight = FontWeight.Bold, maxLines = 1) }
                             if (selected.chapters.isNotEmpty()) BookDownloadButton(selected, repository, downloads)
                             val favorite = selected.id in favorites
+                            val likeTarget = com.mochyy.mochymusic.ui.player.rememberLikeTarget()
                             RadioIconButton(
-                                if (favorite) R.drawable.favorite else R.drawable.favorite_border,
-                                if (favorite) R.string.book_favorite_remove else R.string.book_favorite_add,
+                                icon = if (favorite) R.drawable.favorite else R.drawable.favorite_border,
+                                description = if (favorite) R.string.book_favorite_remove else R.string.book_favorite_add,
+                                modifier = likeTarget.modifier,
                             ) {
-                                scope.launch {
-                                    if (PodcastDirectory.available { repository.toggleFavorite(selected) }.isFailure) {
-                                        context.bookToast(R.string.book_play_error)
+                                likeTarget.like(favorite) {
+                                    scope.launch {
+                                        if (PodcastDirectory.available { repository.toggleFavorite(selected) }.isFailure) {
+                                            context.bookToast(R.string.book_play_error)
+                                        }
                                     }
                                 }
                             }
@@ -176,6 +227,41 @@ internal fun AudiobookDetailScreen(bookId: String, navController: NavController)
             }
         }
         if (remove && selected != null) RemoveBookDownload(selected) { remove = false }
+    }
+}
+
+/** The first screen of the detail over the 3D open book: title, who wrote it, how long it is, and one button to listen. */
+@Composable
+private fun BookHero(height: Dp, book: Audiobook?, progress: AudiobookProgress?, onPlay: () -> Unit) {
+    val colors = LocalRadioColors.current
+    Box(Modifier.fillMaxWidth().height(height)) {
+        ViajeShade(300.dp, Modifier.align(Alignment.BottomCenter))
+        Column(Modifier.align(Alignment.BottomStart).fillMaxWidth().padding(bottom = 8.dp)) {
+            if (book == null) {
+                ViajeBone(Modifier.fillMaxWidth(0.6f).height(40.dp))
+                ViajeBone(Modifier.padding(top = 12.dp).fillMaxWidth(0.8f).height(14.dp))
+                ViajeBone(Modifier.padding(top = 18.dp).fillMaxWidth().height(56.dp))
+            } else {
+                ViajeTitle(book.title, size = 44)
+                val byline = when {
+                    book.narrator.isBlank() -> book.author
+                    book.author.isBlank() -> book.narrator
+                    else -> stringResource(R.string.ab_narrated_by, book.author, book.narrator)
+                }
+                val count = book.chapters.size.takeIf { it > 0 } ?: book.catalogChapterCount ?: 0
+                val line = listOfNotNull(
+                    byline.takeIf { it.isNotBlank() },
+                    count.takeIf { it > 0 }?.let { pluralStringResource(R.plurals.audiolibro_viaje_chapters, it, it) },
+                    book.totalDurationMs.takeIf { it > 0L }?.let { podcastLength(it) },
+                ).joinToString(" · ")
+                if (line.isNotBlank()) ViajeText(line, Modifier.padding(top = 6.dp), size = 15, color = colors.secondary, maxLines = 3)
+                val chapter = progress?.takeIf { !it.finished }?.chapterIn(book)?.takeIf { it > 0 }
+                ViajePill(
+                    if (chapter != null) stringResource(R.string.audiolibro_viaje_resume, chapter + 1) else stringResource(R.string.ab_listen_only),
+                    onPlay, Modifier.padding(top = 16.dp).fillMaxWidth(), icon = R.drawable.play, main = true, enabled = book.chapters.isNotEmpty(),
+                )
+            }
+        }
     }
 }
 

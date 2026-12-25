@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fcast_drm">This film is protected, so it can\'t be sent to the TV. It keeps playing on your phone.</string>
+    <string name="fcast_torrent">This link is a torrent, and Dezzy can\'t send those to the TV. It keeps playing on your phone.</string>
+    <string name="fcast_torrent_preparing">Preparing the torrent…</string>
+    <string name="fcast_torrent_status">Preparing the torrent · %1$s · %2$d peers</string>
+    <string name="fcast_torrent_no_seeds">Nobody is sharing this torrent right now. Try another source or keep watching on your phone.</string>
+    <string name="fcast_torrent_failed">Dezzy couldn\'t load this torrent for the TV. Try another source or keep watching on your phone.</string>
+    <string name="fcast_cancel">Cancel</string>
+    <string name="fcast_no_link">There is no video link to send to the TV. It keeps playing on your phone.</string>
+    <string name="fcast_no_address">Dezzy can\'t reach the TV from this Wi-Fi network. It keeps playing on your phone.</string>
+    <string name="fcast_trying_other">That source didn\'t work on the TV. Trying another one.</string>
+    <string name="fcast_fail_video_format">Dezzy couldn’t prepare the picture for your TV. Try another source or keep watching on your phone.</string>
+    <string name="fcast_fail_video_big">Dezzy couldn’t prepare this picture for your TV. Try a smaller copy or keep watching on your phone.</string>
+    <string name="fcast_fail_audio">Dezzy couldn’t prepare the sound for your TV. Try another source or keep watching on your phone.</string>
+    <string name="fcast_fail_source">The TV couldn\'t open this film, and the other sources failed too. It goes back to your phone.</string>
+    <string name="fcast_video_local_format">Dezzy couldn’t prepare this video for your TV. Try opening it on your phone or downloading it again.</string>
+    <string name="fcast_video_none">Dezzy couldn\'t get a version of this video that the TV can play. It stays on your phone.</string>
+    <string name="fcast_video_ended">The video ended on the TV.</string>
+    <string name="fcast_video_preparing">Getting the video ready for your TV…</string>
+    <string name="fcast_video_lower_quality">Dezzy lowered the quality so the video keeps playing on the TV.</string>
+    <string name="fcast_video_slow">Your phone is slow to prepare the video. Dezzy will save a few more seconds before starting.</string>
+    <string name="fcast_video_missing_start">The download is missing its beginning. Download the video again with Dezzy.</string>
+    <string name="fcast_video_prepare_failed">Dezzy couldn\'t prepare this video for your TV. Try opening it on the phone or downloading it again.</string>
+    <string name="fcast_video_picture_failed">Dezzy couldn\'t prepare the picture for your TV. Try another source or keep watching on the phone.</string>
+    <string name="fcast_video_size_failed">Dezzy couldn\'t prepare the picture for your TV. Try a smaller copy or keep watching on the phone.</string>
+    <string name="fcast_video_sound_failed">Dezzy couldn\'t prepare the sound for your TV. Try another source or keep watching on the phone.</string>
+</resources>

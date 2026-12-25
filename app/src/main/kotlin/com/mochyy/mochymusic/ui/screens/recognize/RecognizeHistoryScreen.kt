@@ -96,7 +96,7 @@ fun RecognizeHistoryScreen(
     // back from the system screen where the permission is given
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { canOverlay = RecognizeBubble.canShow(context) }
 
-    val bottom = LocalPlayerAwareWindowInsets.current.asPaddingValues().calculateBottomPadding()
+    val bottom = com.mochyy.mochymusic.ui.component.barsBottomPadding()
     val today = remember { LocalDate.now() }
     val dateFormat = remember { DateTimeFormatter.ofPattern("dd/MMM/yyyy", Locale.getDefault()) }
     val timeFormat = remember { DateTimeFormatter.ofPattern("h:mm a", Locale.getDefault()) }

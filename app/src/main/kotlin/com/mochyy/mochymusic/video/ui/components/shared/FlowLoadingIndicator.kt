@@ -11,50 +11,36 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
-import androidx.compose.material3.LoadingIndicator
-import androidx.compose.material3.LoadingIndicatorDefaults
-import androidx.compose.material3.ProgressIndicatorDefaults
+import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.takeOrElse
 import androidx.compose.ui.unit.dp
+import com.mochyy.mochymusic.ui.component.SkeletonMark
+import com.mochyy.mochymusic.ui.component.SkeletonRows
 
-/** The Appearance switch that swaps the M3 Expressive loading indicator for the circular one. */
-val LocalClassicLoadingIndicator = staticCompositionLocalOf { false }
-
-/**
- * The app's indeterminate loading mark: the M3 Expressive [LoadingIndicator], or the circular
- * progress indicator while [LocalClassicLoadingIndicator] is on.
- */
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
+/** The small loading mark for buttons and gaps: a bar with a shine, never a turning circle. */
 @Composable
 fun FlowSpinner(
-    modifier: Modifier = Modifier,
+    modifier: Modifier = Modifier.size(width = 72.dp, height = 24.dp),
     color: Color = Color.Unspecified,
 ) {
-    if (LocalClassicLoadingIndicator.current) {
-        CircularProgressIndicator(modifier = modifier, color = color.takeOrElse { ProgressIndicatorDefaults.circularColor })
-    } else {
-        LoadingIndicator(modifier = modifier, color = color.takeOrElse { LoadingIndicatorDefaults.indicatorColor })
-    }
+    SkeletonMark(modifier = modifier, color = color)
 }
 
 /**
- * Full-surface loading state. Only ever composed while a surface has nothing else to show, so the
- * indicator runs while it is on screen and leaves the tree with it.
+ * Full-surface loading state: the skeleton of the rows on their way. Only ever composed while a surface has
+ * nothing else to show, so its shine runs while it is on screen and leaves the tree with it.
  */
 @Composable
 fun FlowLoadingIndicator(modifier: Modifier = Modifier) {
     Box(
-        modifier = modifier.fillMaxSize(),
-        contentAlignment = Alignment.Center,
+        modifier = modifier.fillMaxSize().clipToBounds(),
+        contentAlignment = Alignment.TopCenter,
     ) {
-        FlowSpinner()
+        SkeletonRows(modifier = Modifier.padding(top = 16.dp), count = 5)
     }
 }
 
@@ -63,13 +49,7 @@ fun FlowLoadingIndicator(modifier: Modifier = Modifier) {
  */
 @Composable
 fun FlowFeedProgress(modifier: Modifier = Modifier) {
-    Box(
-        modifier =
-            modifier
-                .fillMaxWidth()
-                .padding(vertical = 24.dp),
-        contentAlignment = Alignment.Center,
-    ) {
-        FlowSpinner()
+    Box(modifier = modifier.fillMaxWidth().padding(vertical = 16.dp), contentAlignment = Alignment.Center) {
+        SkeletonRows(count = 2)
     }
 }

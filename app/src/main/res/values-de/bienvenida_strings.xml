@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="intro_lang_title">Welche Sprache sprechen wir?</string>
+    <string name="intro_lang_sub">Du kannst sie jederzeit ändern.</string>
+    <string name="intro_lang_phone">Die Sprache deines Handys</string>
+    <string name="intro_lang_en">Englisch</string>
+    <string name="intro_lang_es">Spanisch</string>
+    <string name="intro_lang_ru">Russisch</string>
+    <string name="intro_lang_de">Deutsch</string>
+    <string name="intro_lang_az">Aserbaidschanisch</string>
+    <string name="intro_continue">Weiter</string>
+    <string name="intro_face_title">Wie soll sie aussehen?</string>
+    <string name="intro_face_sub">Dieselbe App, dieselbe Musik. Nur das Design ändert sich. Beide Looks funktionieren mit einem Bildhintergrund.</string>
+    <string name="intro_face_mochy_desc">Schwarz, gläsern, mit schwebender Leiste</string>
+    <string name="intro_face_dezzy_desc">Warm, in den Farben deiner Musik</string>
+    <string name="intro_face_use_mochy">Mochy verwenden</string>
+    <string name="intro_face_use_dezzy">Dezzy verwenden</string>
+    <string name="intro_face_full_hint">Tippe auf eine, um sie im Vollbild zu sehen</string>
+    <string name="intro_face_swipe">Wische, um die andere zu sehen.</string>
+    <string name="intro_face_close">Schließen</string>
+    <string name="intro_look_title">Mach es zu deinem</string>
+    <string name="intro_look_sub">Hintergrund und Farbe. Oder überspringen und weitermachen.</string>
+    <string name="intro_look_light">Hell</string>
+    <string name="intro_look_dark">Dunkel</string>
+    <string name="intro_look_image">Dein Bild</string>
+    <string name="intro_look_color">Farbe</string>
+    <string name="intro_color_song">Song</string>
+    <string name="intro_color_neutral">Neutral</string>
+    <string name="intro_color_ocean">Ozean</string>
+    <string name="intro_color_forest">Wald</string>
+    <string name="intro_color_sunset">Sonnenuntergang</string>
+    <string name="intro_look_image_failed">Dieses Bild konnte nicht verwendet werden. Versuche ein anderes.</string>
+    <string name="intro_skip">Überspringen</string>
+</resources>

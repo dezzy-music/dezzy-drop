@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tv_channels">قنوات التلفزيون</string>
+    <string name="ext_paste">لصق</string>
+    <string name="ext_install_all">تثبيت الكتالوج كاملًا (%1$d)</string>
+    <string name="ext_installing">جارٍ التثبيت: %1$d من %2$d</string>
+    <string name="ext_installing_body">عند الانتهاء ستُفتح الأفلام والمسلسلات تلقائيًا.</string>
+    <string name="ext_install_some">تم تثبيت %1$d من %2$d. يمكنك إعادة المحاولة مع الباقي.</string>
+    <string name="ext_install_failed">تعذّر تثبيت أي شيء. تحقق من اتصالك وحاول مرة أخرى.</string>
+    <string name="ext_watch">شاهد الأفلام والمسلسلات</string>
+    <string name="ext_catalog_empty">لا توجد في هذا الكتالوج إضافات للتثبيت.</string>
+    <string name="ext_adult_left_out">لا تشمل الإضافات ذات المحتوى المخصص للبالغين.</string>
+    <string name="ext_not_installed">لم يُثبَّت الكتالوج بعد</string>
+</resources>

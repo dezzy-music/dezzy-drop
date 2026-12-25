@@ -2,6 +2,8 @@
 
 package com.mochyy.mochymusic.ui.component.detail
 
+import com.mochyy.mochymusic.ui.component.songRow
+import com.mochyy.mochymusic.ui.component.CoverSpot
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedContentTransitionScope
 import androidx.compose.animation.ContentTransform
@@ -985,6 +987,9 @@ fun PlaylistHeader(
     onSearchClick: (() -> Unit)? = null,
     // sits at the far end of the button row, like the library pages' grid and list switch
     actionsEnd: (@Composable () -> Unit)? = null,
+    /** smart shuffle is on: its sparkle sits on the shuffle button */
+    shuffleSmart: Boolean = false,
+    onShuffleLongClick: (() -> Unit)? = null,
 ) {
     val playlistStyle by rememberEnumPreference(PlaylistStyleKey, defaultValue = PlaylistStyle.FLOW)
     val framedCover = LocalPlaylistFramedCover.current
@@ -1108,6 +1113,8 @@ fun PlaylistHeader(
                     contentDescription = stringResource(R.string.shuffle),
                     onClick = onShuffleClick,
                     spinOnClick = true,
+                    onLongClick = onShuffleLongClick,
+                    sparkle = shuffleSmart,
                 )
                 if (onSearchClick != null) {
                     Spacer(Modifier.width(4.dp))
@@ -1261,11 +1268,14 @@ internal fun CircleAction(
     contentDescription: String,
     onClick: () -> Unit,
     spinOnClick: Boolean = false,
+    onLongClick: (() -> Unit)? = null,
+    sparkle: Boolean = false,
 ) {
     val interaction = remember { MutableInteractionSource() }
     val spin = remember { Animatable(0f) }
     val scope = rememberCoroutineScope()
     val contentTint = if (LookTheme.pureOutline) LookTheme.ink ?: Color.White else PillContent
+    Box {
     Box(
         contentAlignment = Alignment.Center,
         modifier = Modifier
@@ -1273,7 +1283,7 @@ internal fun CircleAction(
             .size(33.dp)
             .clip(CircleShape)
             .lookFill(PillFill, CircleShape)
-            .clickable(interactionSource = interaction, indication = RemoteFocus) {
+            .combinedClickable(interactionSource = interaction, indication = RemoteFocus, onLongClick = onLongClick) {
                 if (spinOnClick) {
                     scope.launch {
                         spin.snapTo(0f)
@@ -1297,6 +1307,9 @@ internal fun CircleAction(
                     .graphicsLayer { rotationZ = spin.value * 360f },
             )
         }
+    }
+    // outside the round clip, on the rim
+    if (sparkle) com.mochyy.mochymusic.ui.component.SmartSparkle(12.dp, Modifier.align(Alignment.TopEnd).offset(x = 1.dp, y = (-1).dp))
     }
 }
 
@@ -1484,6 +1497,8 @@ fun PlaylistTrackRow(
     /** Optional like action; hidden when a selection-mode trailing control is present. */
     liked: Boolean? = null,
     onLikeClick: (() -> Unit)? = null,
+    /** drawn before the subtitle, like the sparkle of a suggested song */
+    subtitleMark: (@Composable () -> Unit)? = null,
 ) {
     // starts only when picking begins, so the rows of a long playlist mount without a coroutine each
     val band by com.mochyy.mochymusic.ui.utils.animateFloatOnChange(if (selected) 1f else 0f, tween(180))
@@ -1493,6 +1508,7 @@ fun PlaylistTrackRow(
         verticalAlignment = Alignment.CenterVertically,
         modifier = modifier
             .fillMaxWidth()
+            .songRow(songId, title, subtitle, thumbnailUrl, CoverSpot(39.dp, PlaylistInset))
             .selectedRowBand { band }
             .combinedClickable(
                 interactionSource = null,
@@ -1528,21 +1544,28 @@ fun PlaylistTrackRow(
                 style = TrackTitleStyle,
                 color = Color.White.copy(alpha = if (isActive) 1f else 0.94f),
             )
-            Text(
-                text = subtitle,
-                style = TrackSubtitleStyle,
-                color = Color.White.copy(alpha = 0.55f),
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-            )
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                if (subtitleMark != null) {
+                    subtitleMark()
+                    Spacer(Modifier.width(4.dp))
+                }
+                Text(
+                    text = subtitle,
+                    style = TrackSubtitleStyle,
+                    color = Color.White.copy(alpha = 0.55f),
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
         }
         if (trailing == null && liked != null && onLikeClick != null) {
+            val likeTarget = com.mochyy.mochymusic.ui.player.rememberLikeTarget()
             Box(
                 contentAlignment = Alignment.Center,
-                modifier = Modifier
+                modifier = likeTarget.modifier
                     .size(48.dp)
                     .clip(CircleShape)
-                    .clickable(role = Role.Button, onClick = onLikeClick),
+                    .clickable(role = Role.Button, onClick = { likeTarget.like(liked, onLikeClick) }),
             ) {
                 Icon(
                     painter = painterResource(if (liked) R.drawable.favorite else R.drawable.favorite_border),

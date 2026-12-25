@@ -47,6 +47,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.paging.compose.collectAsLazyPagingItems
 import com.mochyy.mochymusic.R
 import com.mochyy.mochymusic.video.data.local.HomeFeedColumns
 import com.mochyy.mochymusic.video.data.local.PlayerPreferences
@@ -128,6 +129,8 @@ fun SubscriptionsScreen(
     val sortedChannels = channels.sorted
     val topChannels = channels.quickAccess
     val videos = uiState.recentVideos
+    val olderVideos = viewModel.groupBacklog.videos.collectAsLazyPagingItems()
+    val servesOlderVideos = !uiState.isLoading && viewModel.groupBacklog.servesSelection(uiState)
     SubscriptionsFeedEffects(
         viewModel = viewModel,
         feedGridState = feedGridState,
@@ -312,6 +315,8 @@ fun SubscriptionsScreen(
                                 onTogglePin = { viewModel.togglePin(it.id) },
                                 topPadding = topPadding,
                                 onShowNewVideos = viewModel::showNewVideos,
+                                olderVideos = olderVideos.takeIf { servesOlderVideos },
+                                onReachedEnd = viewModel.groupBacklog::reachedEnd.takeIf { servesOlderVideos },
                             )
                         }
                     }

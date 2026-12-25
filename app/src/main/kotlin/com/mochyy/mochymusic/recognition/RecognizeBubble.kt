@@ -63,6 +63,7 @@ import coil3.compose.AsyncImage
 import com.mochyy.mochymusic.R
 import com.mochyy.mochymusic.floating.overlayType
 import kotlin.math.hypot
+import com.mochyy.mochymusic.i18n.appText
 
 sealed interface BubbleUi {
     data object Listening : BubbleUi
@@ -136,7 +137,7 @@ private class BubbleHost(private val context: Context) {
         gravity = Gravity.TOP or Gravity.START
         x = (16 * density).toInt()
         y = screenHeight / 4
-        title = "Recognize bubble"
+        title = appText(R.string.txt_recognize_bubble)
     }
 
     private val targetParams = WindowManager.LayoutParams(
@@ -150,7 +151,7 @@ private class BubbleHost(private val context: Context) {
     ).apply {
         gravity = Gravity.BOTTOM or Gravity.CENTER_HORIZONTAL
         y = (48 * density).toInt()
-        title = "Recognize bubble close"
+        title = appText(R.string.txt_recognize_bubble_close)
     }
 
     // the touch is taken here, not by the compose content, so a drag and a tap are told apart in one place

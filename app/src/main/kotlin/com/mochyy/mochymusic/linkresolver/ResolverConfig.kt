@@ -7,6 +7,8 @@ import kotlinx.serialization.decodeFromString
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 import java.util.UUID
+import com.mochyy.mochymusic.R
+import com.mochyy.mochymusic.i18n.appText
 
 /** One entry in the user's resolver list; list order is priority. Every entry is a Kurl-compatible endpoint. */
 @Serializable
@@ -40,7 +42,7 @@ object ResolverConfigs {
     /** A new custom resolver, or null when [endpoint] isn't a usable https address. */
     fun custom(endpoint: String): ResolverConfig? {
         val normalized = KurlResolver.normalizeEndpoint(endpoint) ?: return null
-        val name = runCatching { java.net.URI(normalized).host }.getOrNull() ?: "Custom"
+        val name = runCatching { java.net.URI(normalized).host }.getOrNull() ?: appText(R.string.ap_pbg_custom)
         return ResolverConfig("custom-${UUID.randomUUID()}", name, normalized)
     }
 

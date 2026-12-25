@@ -117,7 +117,7 @@
 
     <!-- Recap story -->
     <string name="rc_story_hey">salut, %1$s !</string>
-    <string name="rc_story_journey_started">%1$s, vous avez commencé votre aventure sur Mochy le</string>
+    <string name="rc_story_journey_started">%1$s, vous avez commencé votre aventure sur Dezzy le</string>
     <string name="rc_story_journey_listening">et vous avez écouté de la musique pendant un total de</string>
     <string name="rc_story_journey_bye">salut, partenaires !</string>
     <string name="rc_story_month_is">%1$s est à</string>
@@ -197,7 +197,7 @@
     <string name="rc_new_export_saved">Enregistré dans la galerie</string>
     <string name="rc_new_export_failed">Impossible de générer ce média. Réessayez dans un instant.</string>
     <string name="rc_new_export_cancel">Annuler</string>
-    <string name="rc_new_share_chooser">Partager votre récap Mochy</string>
+    <string name="rc_new_share_chooser">Partager votre récap Dezzy</string>
 
     <!-- Yearly Rewrap story -->
     <string name="rw_brand_name">Rewrap</string>
@@ -255,4 +255,13 @@
     <string name="rw_hero_share">Partager</string>
     <string name="rw_outro_title">À l\'année\nprochaine</string>
     <string name="rw_outro_hint">maintenez pour partager\net découvrir des surprises !</string>
+    <string name="rw_card_times_listened">écoutes</string>
+    <string name="rw_card_greeting">salut, c\'est moi, %1$s !</string>
+    <string name="rw_card_greeting_anon">salut, c\'est moi !</string>
+    <string name="rw_card_minutes_sentence">minutes que %1$s a écouté de la\nmusique cette année !</string>
+    <string name="rw_card_minutes_sentence_anon">minutes de musique\ncette année !</string>
+    <string name="rw_card_times_sentence">fois que %1$s a écouté de la\nmusique cette année !</string>
+    <string name="rw_card_times_sentence_anon">fois de musique\ncette année !</string>
+    <string name="rw_card_and_also">et aussi</string>
+    <string name="rw_rotate_prompt">Tournez votre téléphone pour voir Rewrap</string>
 </resources>

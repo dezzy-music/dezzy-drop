@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cast_tv_no_video">Ce titre n\'a pas de clip officiel</string>
+    <string name="cast_tv_no_sync">Impossible de synchroniser les paroles avec cette vidéo</string>
+    <string name="cast_tv_unsupported">La TV ne peut pas lire ce fichier ; il a été ignoré</string>
+    <string name="cast_tv_radio_codec">La TV ne peut pas lire cette station ; elle continue ici</string>
+    <string name="cast_tv_radio_dropped">La station s\'est arrêtée sur la TV ; elle continue ici</string>
+    <string name="cast_tv_external_failed">%1$s n\'a pas pu lire ceci</string>
+    <string name="cast_roku_open_channel">Votre Roku est en mode limité. Ouvrez la chaîne Dezzy sur la TV pour vous connecter.</string>
+    <string name="cast_roku_not_installed">La chaîne Dezzy n\'est pas installée sur ce Roku.</string>
+</resources>

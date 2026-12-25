@@ -532,6 +532,7 @@ internal fun rememberPageActionRunner(page: PageContext): (ActionTarget) -> Unit
     val zoomSheets = LocalZoomOutOverlayState.current
     val devices = rememberDevicesLink()
     val scope = rememberCoroutineScope()
+    val likeBurst = com.mochyy.mochymusic.ui.player.LocalLikeBurst.current
 
     val openRoute: (String) -> Unit = { route ->
         page.onOpenRouteOverride?.invoke(route) ?: page.navController.navigate(route)
@@ -595,7 +596,14 @@ internal fun rememberPageActionRunner(page: PageContext): (ActionTarget) -> Unit
                     ButtonKind.Pause -> connection?.player?.pause()
                     ButtonKind.Previous -> connection?.seekToPrevious()
                     ButtonKind.Next -> connection?.seekToNext()
-                    ButtonKind.Like -> connection?.toggleLike()
+                    ButtonKind.Like -> {
+                        val liked = connection?.uiState?.trackInfo?.value?.liked == true
+                        if (likeBurst != null && connection != null) {
+                            likeBurst.likeFromButton(com.mochyy.mochymusic.ui.player.LikeSlot.PLAYER, liked, connection::toggleLike)
+                        } else {
+                            connection?.toggleLike()
+                        }
+                    }
                     ButtonKind.Shuffle -> connection?.toggleShuffle()
                     ButtonKind.Repeat -> connection?.toggleRepeat()
                     ButtonKind.Forward -> connection?.let { it.seekTo((it.player.currentPosition + 10_000L).coerceAtLeast(0L)) }
@@ -774,7 +782,7 @@ private fun PageBlockView(block: PageBlock, page: PageContext) {
     when (block) {
         is PageBlock.Heading -> Text(
             page.subject.fill(block.text, page.entry.values, playing), fontFamily = InterFontFamily, fontWeight = FontWeight.Bold, fontSize = 22.sp, color = Color.White,
-            modifier = Modifier.padding(top = 8.dp, start = 4.dp),
+            modifier = Modifier.padding(top = 8.dp),
         )
         is PageBlock.Paragraph -> Text(
             page.subject.fill(block.text, page.entry.values, playing), fontFamily = InterFontFamily, fontSize = 14.sp, lineHeight = 20.sp, color = LabColors.Secondary,

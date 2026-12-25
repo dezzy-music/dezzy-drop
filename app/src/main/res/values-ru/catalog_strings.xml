@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="catalog_kind_theme">Темы</string>
+    <string name="catalog_unavailable">Временно недоступно</string>
+    <string name="catalog_unavailable_short">НЕДОСТУПНО</string>
+    <string name="catalog_from">Каталог: %1$s</string>
+    <string name="catalog_sources_title">Источники каталогов</string>
+    <string name="catalog_sources_body">Магазин объединяет модули из этих каталогов GitHub без повторов. Встроенный каталог можно отключить, но нельзя удалить.</string>
+    <string name="catalog_factory">Встроенный каталог</string>
+    <string name="catalog_add_hint">Адрес другого catalog.json</string>
+    <string name="catalog_add_rejected">Этот адрес не работает, уже добавлен или достигнут лимит каталогов.</string>
+    <string name="catalog_add">Добавить каталог</string>
+</resources>

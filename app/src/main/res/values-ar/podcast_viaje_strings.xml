@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="podcast_viaje_word_roll">لفّة</string>
+    <string name="podcast_viaje_word_onair">على الهواء</string>
+    <string name="podcast_viaje_word_detective">المحقق</string>
+    <string name="podcast_viaje_word_scene">المشهد</string>
+    <string name="podcast_viaje_word_take">اللقطة</string>
+    <string name="podcast_viaje_word_tape">ممنوع العبور</string>
+    <string name="podcast_viaje_terror">رعب منتصف الليل</string>
+    <string name="podcast_viaje_terror_sub">للشجعان فقط</string>
+    <string name="podcast_viaje_terror_query">رعب</string>
+    <string name="podcast_viaje_wall">كل الأبواب</string>
+    <string name="podcast_viaje_classic">القائمة الكلاسيكية</string>
+    <string name="podcast_viaje_doors">العودة إلى الأبواب</string>
+    <string name="podcast_viaje_hint">مرّر لتغيير الباب، واضغط لفتحه</string>
+    <string name="podcast_viaje_wall_hint">اضغط على باب لاختياره، ومرّر لرؤية المزيد</string>
+    <string name="podcast_viaje_menu">القائمة</string>
+    <string name="podcast_viaje_door_desc">الباب: %1$s</string>
+</resources>

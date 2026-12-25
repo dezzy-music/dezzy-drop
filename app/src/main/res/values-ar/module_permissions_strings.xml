@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="module_streaming_only">بث فقط</string>
+    <string name="module_lossless_required">يحتاج إلى سماعات سلكية أو USB أو بلوتوث LDAC</string>
+    <string name="module_lossless_codec">ترميز البلوتوث الحالي (%1$s)</string>
+    <string name="module_lossless_codec_unknown">ترميز بلوتوث غير معروف</string>
+    <string name="module_nearby_permission">اسمح بإذن الأجهزة القريبة</string>
+    <string name="module_only_bitchord">تعمل هذه الوحدة فقط في BitChord</string>
+    <string name="module_download_source_changed">يجب أن يبدأ التنزيل من جديد لأن مصدره تغيّر.</string>
+</resources>

@@ -631,8 +631,10 @@ class ListenTogetherClient @Inject constructor(
 
         val content = context.getString(R.string.listen_together_join_request_notification, payload.username)
 
-        val builder = NotificationCompat.Builder(context, NOTIFICATION_CHANNEL_ID)
-            .setSmallIcon(R.drawable.share)
+        val builder = com.mochyy.mochymusic.utils.AppIcons.applySmallIcon(
+            NotificationCompat.Builder(context, NOTIFICATION_CHANNEL_ID),
+            context,
+        )
             .setContentTitle(context.getString(R.string.listen_together))
             .setContentText(content)
             .setPriority(NotificationCompat.PRIORITY_HIGH)
@@ -666,8 +668,10 @@ class ListenTogetherClient @Inject constructor(
 
         val content = context.getString(R.string.listen_together_suggestion_received, payload.fromUsername, payload.trackInfo.title)
 
-        val builder = NotificationCompat.Builder(context, NOTIFICATION_CHANNEL_ID)
-            .setSmallIcon(R.drawable.share)
+        val builder = com.mochyy.mochymusic.utils.AppIcons.applySmallIcon(
+            NotificationCompat.Builder(context, NOTIFICATION_CHANNEL_ID),
+            context,
+        )
             .setContentTitle(context.getString(R.string.listen_together))
             .setContentText(content)
             .setPriority(NotificationCompat.PRIORITY_HIGH)
@@ -692,8 +696,10 @@ class ListenTogetherClient @Inject constructor(
         
         val pi = PendingIntent.getActivity(context, 0, intent, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
 
-        val builder = NotificationCompat.Builder(context, NOTIFICATION_CHANNEL_ID)
-            .setSmallIcon(R.drawable.share)
+        val builder = com.mochyy.mochymusic.utils.AppIcons.applySmallIcon(
+            NotificationCompat.Builder(context, NOTIFICATION_CHANNEL_ID),
+            context,
+        )
             .setContentTitle(payload.username)
             .setContentText(payload.message)
             .setPriority(NotificationCompat.PRIORITY_HIGH)

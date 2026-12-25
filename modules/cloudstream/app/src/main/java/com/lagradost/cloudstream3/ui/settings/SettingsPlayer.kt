@@ -9,6 +9,8 @@ import com.lagradost.cloudstream3.R
 import com.lagradost.cloudstream3.actions.VideoClickActionHolder
 import com.lagradost.cloudstream3.mvvm.logError
 import com.lagradost.cloudstream3.ui.BasePreferenceFragmentCompat
+import com.lagradost.cloudstream3.ui.player.CloudStreamPlayback
+import com.lagradost.cloudstream3.ui.player.VideoEnhancePreset
 import com.lagradost.cloudstream3.ui.player.source_priority.QualityProfileDialog
 import com.lagradost.cloudstream3.ui.settings.Globals.EMULATOR
 import com.lagradost.cloudstream3.ui.settings.Globals.PHONE
@@ -55,6 +57,40 @@ class SettingsPlayer : BasePreferenceFragmentCompat() {
 
         getPref(R.string.preview_seekbar_key)?.hideOn(TV)
         getPref(R.string.pref_category_android_tv_key)?.hideOn(PHONE)
+
+        getPref(R.string.video_enhance_key)?.let { enhancePref ->
+            val supported = context?.let { CloudStreamPlayback.videoEnhancerBridge?.isSupported(it) } == true
+            enhancePref.isVisible = supported
+            if (supported) {
+                enhancePref.setOnPreferenceClickListener {
+                    val names = listOf(
+                        getString(R.string.video_enhance_off),
+                        getString(R.string.video_enhance_soft),
+                        getString(R.string.video_enhance_cinema),
+                        getString(R.string.video_enhance_strong),
+                    )
+                    val presets = listOf(
+                        VideoEnhancePreset.OFF.id,
+                        VideoEnhancePreset.SOFT.id,
+                        VideoEnhancePreset.CINEMA.id,
+                        VideoEnhancePreset.STRONG.id,
+                    )
+                    val current = settingsManager.getInt(getString(R.string.video_enhance_key), VideoEnhancePreset.OFF.id)
+                    activity?.showBottomDialog(
+                        names,
+                        presets.indexOf(current).coerceAtLeast(0),
+                        getString(R.string.video_enhance_title),
+                        true,
+                        {}
+                    ) {
+                        settingsManager.edit {
+                            putInt(getString(R.string.video_enhance_key), presets[it])
+                        }
+                    }
+                    true
+                }
+            }
+        }
 
         getPref(R.string.video_buffer_length_key)?.setOnPreferenceClickListener {
             val prefNames = resources.getStringArray(R.array.video_buffer_length_names)

@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="extras_back">Назад</string>
+    <string name="extras_nothing_playing">Сначала включите песню</string>
+    <string name="extras_nothing_playing_hint">Запустите песню и вернитесь сюда.</string>
+    <string name="extras_reading">Слушаю песню…</string>
+    <string name="extras_no_beats">Не удалось найти ритм этой песни. Отрезок всё равно можно выбрать вручную.</string>
+    <string name="extras_unavailable_here">Эту песню здесь прочитать нельзя. Нужна песня, которая играет с телефона или из интернета.</string>
+
+    <string name="exp_loop_title">Бесконечная песня</string>
+    <string name="exp_loop_subtitle">Любимая часть по кругу, без заметного шва</string>
+    <string name="exp_radio_edit_title">Радио-версия</string>
+    <string name="exp_radio_edit_subtitle">Более короткая версия песни</string>
+    <string name="exp_practice_title">Разучивание песни</string>
+    <string name="exp_practice_subtitle">Повтор отрезка, медленнее, в той же тональности</string>
+    <string name="exp_blind_title">Слепая дегустация</string>
+    <string name="exp_blind_subtitle">Оценивайте песни, не зная, какая это</string>
+    <string name="exp_diary_title">Дневник прослушивания</string>
+    <string name="exp_diary_subtitle">Каждый день, записанный для вас</string>
+    <string name="exp_capsule_title">Капсула дня</string>
+    <string name="exp_capsule_subtitle">Ваш день в обложках</string>
+    <string name="exp_dig_title">Археология</string>
+    <string name="exp_dig_subtitle">Что вы слушали в это время, год за годом</string>
+
+    <string name="part_intro">Интро</string>
+    <string name="part_chorus">Припев</string>
+    <string name="part_bridge">Бридж</string>
+    <string name="part_final">Финал</string>
+    <string name="part_numbered">Часть %1$d</string>
+
+    <string name="loop_lap">Круг %1$d</string>
+    <string name="loop_running_sub">%1$s, %2$d сек.</string>
+    <string name="loop_pick_hint">Потяните за ручки, чтобы выбрать отрезок</string>
+    <string name="loop_parts_title">Части без шва</string>
+    <string name="loop_blend">Сводить круг</string>
+    <string name="loop_blend_sub">Смягчает стык конца и начала</string>
+    <string name="loop_stop_after">Остановить через</string>
+    <string name="loop_never">Никогда</string>
+    <string name="loop_hear_join">Стык</string>
+    <string name="loop_start">Начать</string>
+    <string name="loop_continue">Продолжить песню</string>
+    <string name="loop_continue_hint">После этого круга, без паузы</string>
+    <string name="loop_leaving">Песня пойдёт дальше после этого круга</string>
+    <string name="loop_stop">Стоп</string>
+    <string name="loop_part_range">%1$s – %2$s</string>
+    <plurals name="loop_bars">
+        <item quantity="one">%d такт</item>
+        <item quantity="few">%d такта</item>
+        <item quantity="many">%d тактов</item>
+        <item quantity="other">%d такта</item>
+    </plurals>
+    <plurals name="loop_laps">
+        <item quantity="one">%d круг</item>
+        <item quantity="few">%d круга</item>
+        <item quantity="many">%d кругов</item>
+        <item quantity="other">%d круга</item>
+    </plurals>
+
+    <string name="radio_less">На %1$s короче оригинала</string>
+    <string name="radio_already_short">Эта песня уже короткая</string>
+    <string name="radio_tap_hint">Нажмите на кусок, чтобы убрать его или вернуть</string>
+    <string name="radio_no_bars">В этой песне не нашлось чистых мест для склейки.</string>
+    <string name="radio_hear_cuts">Стыки</string>
+    <string name="radio_stop_cuts">Стоп</string>
+    <string name="radio_save">Сохранить</string>
+    <string name="radio_saved">Сохранено</string>
+    <string name="radio_reset">Вернуть автоматическую нарезку</string>
+    <string name="radio_your_version">Ваша версия %1$s</string>
+    <string name="radio_original">Оригинал %1$s</string>
+    <string name="radio_auto_title">Играть мою версию автоматически</string>
+    <string name="radio_auto_on">Сохранённые вырезки применяются при воспроизведении</string>
+    <string name="radio_auto_off">Играет оригинал</string>
+
+    <string name="practice_speed">Скорость</string>
+    <string name="practice_pitch">Тон</string>
+    <string name="practice_original">Оригинал</string>
+    <string name="practice_key_shift">Тон %1$+d</string>
+    <string name="practice_mark_hint">Потяните за ручки, чтобы отметить нужный кусок</string>
+    <string name="practice_no_lyrics">У этой песни нет текста</string>
+    <string name="practice_loop_range">%1$s – %2$s</string>
+    <string name="practice_loop_off">Кусок не отмечен: играет вся песня</string>
+    <string name="practice_pitch_down">Ниже</string>
+    <string name="practice_pitch_up">Выше</string>
+
+    <string name="blind_step">%1$d из %2$d</string>
+    <string name="blind_how_much">Как вам песня?</string>
+    <string name="blind_stars">%1$d из 5</string>
+    <string name="blind_not_for_me">Не моё</string>
+    <string name="blind_love">Обожаю</string>
+    <string name="blind_i_know">Я знаю её</string>
+    <string name="blind_next">Дальше</string>
+    <string name="blind_finish">Смотреть итог</string>
+    <string name="blind_wrapped">Песня в обёртке</string>
+    <string name="blind_need_songs">Для этого нужно хотя бы 6 песен в медиатеке.</string>
+    <string name="blind_surprise_title">%1$s была вашей любимой</string>
+    <string name="blind_surprise_body">Вы слушаете её реже, но вслепую она на первом месте.</string>
+    <string name="blind_match_title">Уши согласны с вами</string>
+    <string name="blind_match_body">%1$s, ваша любимая вслепую, вы ещё и часто слушаете.</string>
+    <string name="blind_not_enough">Вы узнали слишком много песен для сравнения. Попробуйте другую дегустацию.</string>
+    <string name="blind_most_played">Чаще всего</string>
+    <string name="blind_blind">Вслепую</string>
+    <string name="blind_save_favs">Сохранить лучшие</string>
+    <string name="blind_another">Ещё раз</string>
+    <string name="blind_saved">Сохранено как плейлист</string>
+    <string name="blind_playlist_name">Любимые вслепую</string>
+    <string name="blind_volume_note">У каждой песни своя громкость, поэтому более громкая запись может звучать лучше.</string>
+
+    <plurals name="diary_summary">
+        <item quantity="one">%1$d момент, %2$s музыки</item>
+        <item quantity="few">%1$d момента, %2$s музыки</item>
+        <item quantity="many">%1$d моментов, %2$s музыки</item>
+        <item quantity="other">%1$d момента, %2$s музыки</item>
+    </plurals>
+    <string name="diary_empty">В этот день музыки ещё нет.</string>
+    <string name="diary_only_here">Только на этом телефоне</string>
+    <string name="diary_prev_day">Предыдущий день</string>
+    <string name="diary_next_day">Следующий день</string>
+    <string name="diary_note_plain">Вы её слушали.</string>
+    <string name="diary_note_temp">Звучала при %1$d градусах.</string>
+    <string name="diary_note_cond">Звучала, когда было так: %1$s.</string>
+    <string name="diary_note_both">Звучала, когда было так: %1$s, при %2$d градусах.</string>
+    <plurals name="diary_note_repeat">
+        <item quantity="one">Вы послушали её один раз.</item>
+        <item quantity="few">Вы послушали её %d раза.</item>
+        <item quantity="many">Вы послушали её %d раз.</item>
+        <item quantity="other">Вы послушали её %d раза.</item>
+    </plurals>
+    <string name="diary_when">Когда</string>
+    <string name="diary_where">Где</string>
+    <string name="diary_listen">Слушать</string>
+    <string name="diary_edit">Исправить</string>
+    <string name="diary_edit_title">Исправить заметку</string>
+    <string name="diary_save">Сохранить</string>
+    <string name="diary_cancel">Отмена</string>
+    <string name="cond_sol">солнечно</string>
+    <string name="cond_nubes">облачно</string>
+    <string name="cond_niebla">туман</string>
+    <string name="cond_lluvia">дождь</string>
+    <string name="cond_tormenta">гроза</string>
+    <string name="cond_nieve">снег</string>
+    <string name="cond_viento">ветрено</string>
+
+    <string name="capsule_your_day">Ваш день (%1$s) звучал как</string>
+    <string name="capsule_from">От %1$s</string>
+    <string name="capsule_to">до %1$s</string>
+    <string name="capsule_all_in">Всё: %1$s</string>
+    <string name="tod_morning">утра</string>
+    <string name="tod_afternoon">дня</string>
+    <string name="tod_night">ночи</string>
+    <plurals name="capsule_minutes">
+        <item quantity="one">%d минута</item>
+        <item quantity="few">%d минуты</item>
+        <item quantity="many">%d минут</item>
+        <item quantity="other">%d минуты</item>
+    </plurals>
+    <plurals name="capsule_new_songs">
+        <item quantity="one">%d новая песня</item>
+        <item quantity="few">%d новые песни</item>
+        <item quantity="many">%d новых песен</item>
+        <item quantity="other">%d новой песни</item>
+    </plurals>
+    <string name="capsule_share">Поделиться</string>
+    <string name="capsule_save">Сохранить</string>
+    <string name="capsule_saved">Сохранено в изображениях</string>
+    <string name="capsule_save_failed">Не удалось сохранить картинку</string>
+    <string name="capsule_empty">Послушайте что-нибудь сегодня, и здесь появится капсула.</string>
+    <string name="capsule_share_title">Поделиться капсулой</string>
+
+    <string name="dig_your_date">Ваши %1$s</string>
+    <string name="dig_discovered">День, когда вы её нашли</string>
+    <string name="dig_empty">Здесь пока ничего не зарыто. Прошлые годы в эту дату появятся по мере роста истории.</string>
+    <plurals name="dig_times">
+        <item quantity="one">Один раз</item>
+        <item quantity="few">%d раза</item>
+        <item quantity="many">%d раз</item>
+        <item quantity="other">%d раза</item>
+    </plurals>
+    <plurals name="dig_play_all">
+        <item quantity="one">Слушать этот год</item>
+        <item quantity="few">Слушать все %d года</item>
+        <item quantity="many">Слушать все %d лет</item>
+        <item quantity="other">Слушать все %d года</item>
+    </plurals>
+</resources>

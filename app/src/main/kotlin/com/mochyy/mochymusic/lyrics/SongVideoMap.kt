@@ -65,6 +65,22 @@ class SongVideoMap(val runs: List<Run>) {
 
     fun videoMsAt(songMs: Long): Long = songMs + deltaAt(songMs)
 
+    // the song time that sits at a video time, the other way round: where the video has an intro, a skit or a cut the song has no moment of its own, so it goes to where the song picks up next
+    fun songMsAt(videoMs: Long): Long {
+        if (videoMs <= videoMsAt(0L)) return 0L
+        var low = 0L
+        var high = maxOf(runs.last().toSongMs, videoMs) + MaxReachMs
+        // the video is never more than a stretch's shift behind the song, so a bound twice that far is enough
+        var guard = 0
+        while (videoMsAt(high) < videoMs && guard++ < 8) high *= 2
+        if (videoMsAt(high) < videoMs) return (videoMs - deltaAt(videoMs)).coerceAtLeast(0L)
+        while (high - low > 1L) {
+            val middle = (low + high) / 2
+            if (videoMsAt(middle) >= videoMs) high = middle else low = middle
+        }
+        return high
+    }
+
     override fun toString(): String =
         runs.joinToString { "${it.fromSongMs}..${it.toSongMs}:${it.deltaMs}" + if (it.points.size > 1) "(${it.firstDeltaMs}->${it.lastDeltaMs})" else "" }
 

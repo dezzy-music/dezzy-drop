@@ -23,6 +23,7 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.async
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -39,6 +40,7 @@ class SourceModules @Inject constructor(
     private val registry: ModuleRegistry,
 ) {
     private val prefs = context.getSharedPreferences("source_modules", Context.MODE_PRIVATE)
+    internal val audioOutput get() = registry.audioOutput
 
     // where modules look songs up, apart from whoever asked, so a call that won't stop never keeps a song waiting
     private val resolveScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
@@ -103,13 +105,24 @@ class SourceModules @Inject constructor(
 
     /** whether [id] can play anything now: catalog backend when a pack is active, a module when on and signed in, and a module that can't even answer is passed over */
     fun isUsable(id: String): Boolean = isEnabled(id) &&
-        ((id == YouTubeId && CatalogBackend.isAvailable.value) || runCatching { module(id)?.accountState() }.getOrNull() is AccountState.SignedIn)
+        ((id == YouTubeId && CatalogBackend.isAvailable.value) || module(id)?.let { source ->
+            source.moduleAccess?.waitingForOutput != true &&
+                runCatching { source.accountState() }.getOrNull() is AccountState.SignedIn
+        } == true)
 
     /** whether [id] can play now and isn't paused in the app graph's stream stack */
     fun isUsableForStream(id: String): Boolean = isUsable(id) && !AppRoutes.isPaused(Slot.Stream, id)
 
     /** whether [id] can give a download: active catalog pack when available, or a module when on and signed in */
-    fun isUsableForDownload(id: String): Boolean = (id == YouTubeId && CatalogBackend.isAvailable.value) || isUsable(id)
+    fun isUsableForDownload(id: String): Boolean = (id == YouTubeId && CatalogBackend.isAvailable.value) ||
+        (permitsSaving(id) && isUsable(id))
+
+    internal fun permitsSaving(id: String): Boolean = registry.module(id)?.permitsSavingAudio() != false
+
+    internal fun permitsAudioCache(id: String): Boolean = module(id)?.moduleAccess?.current?.allowDownloads != false
+
+    internal fun invalidateStream(id: String, url: String): Boolean =
+        (module(id) as? PermissionedModule)?.invalidateStream(url) == true
 
     fun nameOf(id: String): String = if (id == YouTubeId) {
         CatalogBackend.activeProviderName.value ?: "Catalog source"
@@ -175,14 +188,14 @@ class SourceModules @Inject constructor(
         }
         // every module ahead of youtube is asked at once, so a slow one up front no longer holds up the rest; answers are still taken in order
         val startedAt = System.currentTimeMillis()
-        val answers = if (track == null) emptyMap() else asked.mapNotNull { id ->
-            val module = module(id) ?: return@mapNotNull null
-            id to resolveScope.async {
+        val answers = if (track == null) emptyMap() else resolveScope.launchOrderedLookups(asked) { id ->
+            val module = module(id) ?: return@launchOrderedLookups null
+            suspend {
                 runCatching { module.resolve(track, picksFor(id, module)) }
                     .onFailure { if (it !is CancellationException) android.util.Log.w(Tag, "$id failed for ${track.title}", it) }
                     .getOrNull()
             }
-        }.toMap()
+        }
         try {
             for (id in asked) {
                 if (id == YouTubeId) return@withContext Route.YouTube
@@ -193,9 +206,12 @@ class SourceModules @Inject constructor(
                 val result = withTimeoutOrNull(left.coerceAtLeast(1L)) { answer.await() }
                 if (result == null && answer.isActive) android.util.Log.i(Tag, "$id took longer than ${ModuleTimeoutMs / 1000} s for ${track?.title}, moving on")
                 // what the slot's smart sort learns from: who had the song and who didn't
-                ProviderStats.record(slot, id, result is ResolveResult.Found)
+                if (module.moduleAccess?.waitingForOutput != true &&
+                    (result as? ResolveResult.Unavailable)?.reason != ModuleAccess.OutputBlocked
+                ) ProviderStats.record(slot, id, result is ResolveResult.Found)
                 when (result) {
                     is ResolveResult.Found -> {
+                        if (module.moduleAccess?.waitingForOutput == true || (slot == Slot.Download && !module.permitsSavingAudio())) continue
                         val safe = ModuleUrlGuard.sanitizeStream(result.stream, registry.reachOf(id)) ?: continue
                         if (!accept(id, safe)) continue
                         android.util.Log.i(Tag, "$id: ${track?.title} -> ${safe.matched.title} (${safe.qualityLabel})")
@@ -288,3 +304,12 @@ class SourceModules @Inject constructor(
         private val KnownOrder = listOf(MonochromeModule.Id, ServiceIds.NAVIDROME, ServiceIds.APPLE_MUSIC, YouTubeId)
     }
 }
+
+/** Starts all chosen lookups immediately. Their caller consumes the answers in provider order. */
+internal fun <T> CoroutineScope.launchOrderedLookups(
+    asked: List<String>,
+    lookup: (String) -> (suspend () -> T)?,
+): Map<String, Deferred<T>> = asked.mapNotNull { id ->
+    val resolve = lookup(id) ?: return@mapNotNull null
+    id to async { resolve() }
+}.toMap()

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="platform_generated_empty">「%1$s」に一致する項目はありません</string>
+    <string name="platform_duration_hours_minutes">%1$d時間%2$d分</string>
+    <string name="platform_duration_minutes">%1$d分</string>
+    <string name="platform_stats_pair">%1$s · %2$s</string>
+    <string name="platform_artist_monthly_listeners">月間リスナー %1$s 人</string>
+    <string name="platform_stats_ruler_description">%1$s を表示中。ドラッグして変更できます。</string>
+    <string name="platform_volume_level">音量レベル</string>
+    <string name="platform_audio_available">利用可能</string>
+    <string name="platform_external_speaker">外部スピーカー</string>
+    <string name="platform_audio_load_failed">デバイスの読み込みに失敗しました: %1$s</string>
+    <string name="platform_cast_play_first">キャストするにはまず曲を再生してください</string>
+    <string name="platform_cast_target">キャスト先</string>
+    <string name="platform_cast_none">Castデバイスが見つかりません</string>
+    <string name="platform_cast_same_wifi">デバイスが同じWi-Fiネットワークにあることを確認してください</string>
+</resources>

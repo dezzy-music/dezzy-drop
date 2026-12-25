@@ -21,5 +21,50 @@ CloudStream
 -----------
 
 Dezzy includes Android code from the recloudstream project (GPL-3.0),
-based on commit 4e4ab08. Its license and source are in modules/cloudstream.
+based on commit e873fe0. Its license and source are in modules/cloudstream.
 https://github.com/recloudstream/cloudstream
+
+Translations
+------------
+
+Many of the texts in other languages (values-*/reused_strings.xml) were
+translated by the communities of Mochy Music, Flow, OpenTune, CloudStream and
+Echo Music (all GPL-3.0):
+https://github.com/iad1tya/Echo-Music
+
+Bundled open-source fonts (copied from OpenTune, GPL-3.0)
+----------------------------------------------------------
+
+Outfit, Poppins, Montserrat, Nunito, Rubik, Space Grotesk, Syne, Comfortaa,
+Kanit, Oswald, Lora, Merriweather, Playfair Display, Cinzel, Caveat,
+Dancing Script, Pacifico, Lobster, and Great Vibes are licensed under the
+SIL Open Font License 1.1 (OFL-1.1). Roboto is licensed under the Apache
+License 2.0. Proprietary fonts (SF Pro Display and Ndot Matrix) are not
+included.
+
+DJ 3D screen
+------------
+
+three.js 0.180.0 (MIT) and three-vrm 3.5.5 (MIT, pixiv Inc.) draw the 3D DJ.
+MediaPipe Tasks Audio 0.10.21 and the YAMNet model (Apache-2.0, Google) listen
+to the music. The DJ is "Skull" by Polygonal Mind (CC0); the other character
+is "VRM1_Constraint_Twist_Sample", (c) 2022 pixiv Inc.
+
+The DJ models that can be downloaded are all CC0: 100Avatars (series 1, 2 and
+3), Halloween Rising and Xmas Chibis by Polygonal Mind, and the collections by
+ToxSam and NeonGlitch86. The list comes from Open Source Avatars:
+https://github.com/PolygonalMind/100Avatars
+https://github.com/ToxSam/open-source-avatars
+
+Link downloader (Seal)
+----------------------
+
+The link downloader is adapted from Seal (GPL-3.0), based on commit 5a4f5fb,
+and changed to fit Dezzy's own screens and library:
+https://github.com/JunkFood02/Seal
+
+Some of its improvements (several links at once, retry all, a queue that survives
+closing the app, video thumbnails and download fixes) are adapted from Seal Plus
+(GPL-3.0): https://github.com/MaheshTechnicals/Sealplus
+It runs yt-dlp and FFmpeg through youtubedl-android 0.18.1 (GPL-3.0):
+https://github.com/yausername/youtubedl-android

@@ -16,8 +16,8 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -34,7 +34,6 @@ import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.Language
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
@@ -67,13 +66,14 @@ import com.mochyy.mochymusic.clips.loops.LoopsApi
 import com.mochyy.mochymusic.clips.loops.LoopsAuth
 import com.mochyy.mochymusic.clips.loops.LoopsCallback
 import com.mochyy.mochymusic.clips.loops.LoopsLoginResult
+import com.mochyy.mochymusic.ui.component.SkeletonMark
 import com.mochyy.mochymusic.ui.screens.recognize.PillButton
 import dagger.hilt.android.lifecycle.HiltViewModel
+import javax.inject.Inject
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
-import javax.inject.Inject
 
 @HiltViewModel
 class LoopsLoginViewModel @Inject constructor(
@@ -209,7 +209,7 @@ fun LoopsLoginScreen(navController: NavController, viewModel: LoopsLoginViewMode
             }
             Spacer(Modifier.height(24.dp))
             if (busy) {
-                Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) { CircularProgressIndicator(color = Color(0xFFFFC2A3)) }
+                Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) { SkeletonMark(modifier = Modifier.size(width = 72.dp, height = 24.dp), color = Color(0xFFFFC2A3)) }
             } else if (session != null) {
                 PillButton(stringResource(R.string.clips_login_logout), { viewModel.logout() }, Modifier.fillMaxWidth(), container = Color.White, content = Color.Black)
             } else {

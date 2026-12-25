@@ -66,8 +66,8 @@
     <string name="stage_speakers_off">Desactivado</string>
     <string name="stage_speakers_stereo">Estéreo simple</string>
     <string name="stage_speakers_3d">Mantener 3D</string>
-    <string name="stage_speakers_note">El sonido 3D está pensado para dos oídos.</string>
+    <string name="stage_speakers_note">El sonido 3D está hecho para dos oídos. En un altavoz, el estéreo normal conserva tu distribución a izquierda y derecha, y la sala se mantiene.</string>
     <string name="stage_surround_note">Las canciones envolventes y Atmos usan sus propios canales.</string>
     <string name="stage_credit">Mediciones binaurales por MIT Media Lab KEMAR (Bill Gardner y Keith Martin).</string>
-    <string name="stage_spatial_note">Simulación 3D activa.</string>
+    <string name="stage_spatial_note">3D Sims está activado, así que es quien ubica el sonido.</string>
 </resources>

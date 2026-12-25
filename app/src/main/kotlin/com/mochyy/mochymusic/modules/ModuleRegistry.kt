@@ -62,6 +62,7 @@ import com.mochyy.mochymusic.modules.web.FieldRanges
 import com.mochyy.mochymusic.modules.web.ModuleLinks
 import com.mochyy.mochymusic.modules.web.WebModule
 import com.mochyy.mochymusic.modules.web.WebModuleManifest
+import com.mochyy.mochymusic.modules.web.WebModuleRequests
 import com.mochyy.mochymusic.utils.SecretVault
 import com.mochyy.mochymusic.utils.dataStore
 import com.mochyy.mochymusic.utils.get
@@ -80,6 +81,7 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import okhttp3.OkHttpClient
+import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 import org.json.JSONArray
 import org.json.JSONObject
 import timber.log.Timber
@@ -149,6 +151,7 @@ data class ModuleEntry(
             val path = runCatching { File(value).canonicalPath }.getOrNull() ?: return null
             return path.takeIf { "/module_files/" in it || "/module_data/" in it }
         }
+        if (module.moduleAccess?.waitingForOutput == true || (module as? WebModule)?.canRequest(value) == false) return null
         return value.takeIf(ModuleUrlGuard::isSafeRemoteUrl)
     }
 
@@ -170,6 +173,7 @@ class ModuleRegistry @Inject constructor(
     private val prefs = context.getSharedPreferences("source_modules", Context.MODE_PRIVATE)
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private val looks = ModuleLooks(context)
+    internal val audioOutput = ModuleAudioOutput(context)
     private val updates by lazy { ModuleUpdates(prefs, sandboxClient, ::clientFor) }
 
     private val client by lazy {
@@ -304,6 +308,21 @@ class ModuleRegistry @Inject constructor(
 
     fun all(): List<MochyModule> = modules.map { it.first }
 
+    internal fun permitsSectionMedia(id: String, saving: Boolean): Boolean {
+        val web = module(id) as? WebModule ?: return false
+        return web.canRequest() && (!saving || web.access.current.allowDownloads)
+    }
+
+    /** A podcast directory can point to an independent RSS feed. Check module-owned addresses here. */
+    internal fun permitsPodcastAddress(address: String, saving: Boolean): Boolean {
+        val target = address.toHttpUrlOrNull() ?: return true
+        return all().filterIsInstance<WebModule>().none { web ->
+            val base = web.base.toHttpUrlOrNull()
+            base != null && target.host == base.host && target.port == base.port &&
+                (!web.canRequest(address) || saving && !web.access.current.allowDownloads)
+        }
+    }
+
     fun isEnabled(id: String): Boolean = prefs.getBoolean("enabled_$id", id == SourceModules.YouTubeId)
 
     fun hasAcknowledgedScriptWarning(id: String): Boolean = prefs.getBoolean("script_warn_ack_$id", false)
@@ -392,6 +411,7 @@ class ModuleRegistry @Inject constructor(
                 ranges = (module as? FieldRanges)?.ranges.orEmpty(),
             )
         }.sortedBy { entry -> order.indexOf(entry.id).let { if (it < 0) Int.MAX_VALUE else it } }
+        audioOutput.watch(list.any { it.enabled && it.module.moduleAccess?.current?.checkValidLossless == true })
         // new modules take their places in the graph first, so what they add works without opening it
         val installed = SlotCandidates.installed(list)
         graphStore.placeNew(installed)
@@ -529,7 +549,9 @@ class ModuleRegistry @Inject constructor(
         data object NoModuleInRelease : LinkCheck
     }
 
-    suspend fun check(link: String): LinkCheck = withContext(Dispatchers.IO) {
+    suspend fun check(link: String): LinkCheck = checkLink(link, null)
+
+    private suspend fun checkLink(link: String, installed: WebModule?): LinkCheck = withContext(Dispatchers.IO) {
         GitHubReleases.parse(link)?.let { return@withContext checkGitHub(it) }
         val address = ModuleLinks.normalize(link)
         val base = WebModuleManifest.baseOf(address) ?: return@withContext LinkCheck.NotALink
@@ -548,7 +570,7 @@ class ModuleRegistry @Inject constructor(
         var exactKind: ModuleLinks.Kind? = null
         val exact = ModuleLinks.exactFile(address, base)?.takeIf { it != "$base/manifest.json" && ModuleUrlGuard.isSafeRemoteUrl(it, reach = reach) }
         if (exact != null) {
-            val exactText = runCatching { ModuleUrlGuard.fetchCappedText(clientFor(reach), exact, MaxManifestBytes, reach) }.getOrNull()
+            val exactText = runCatching { fetchManifest(exact, reach, installed) }.getOrNull()
             if (exactText != null) {
                 when (val kind = ModuleLinks.classify(exactText)) {
                     is ModuleLinks.Kind.Links -> return@withContext LinkCheck.LinkList(kind.links)
@@ -557,7 +579,7 @@ class ModuleRegistry @Inject constructor(
                         val service = kind.manifest.url?.let { WebModuleManifest.baseOf(it) ?: return@withContext LinkCheck.NotALink } ?: base
                         val sameHost = service == base
                         if (!sameHost && !ModuleUrlGuard.isSafeRemoteUrl(service)) return@withContext LinkCheck.NotALink
-                        val found = WebModule(service, kind.manifest, context.resources)
+                        val found = WebModule(service, kind.manifest, context.resources::getString)
                         if (found.adds.isNotEmpty()) {
                             return@withContext LinkCheck.Ready(
                                 service, exactText, found.info.name, found.adds, alreadyAdded = module(found.info.id) != null, from = service.substringAfter("://"),
@@ -572,11 +594,11 @@ class ModuleRegistry @Inject constructor(
             }
         }
         val text = runCatching {
-            ModuleUrlGuard.fetchCappedText(clientFor(reach), "$base/manifest.json", MaxManifestBytes, reach) ?: throw IOException("blocked")
+            fetchManifest("$base/manifest.json", reach, installed) ?: throw IOException("blocked")
         }.getOrElse { return@withContext whyExactFailed(exactKind, LinkCheck.Unreachable) }
         if (WebModuleManifest.isWebsite(text)) return@withContext LinkCheck.Website
         val manifest = WebModuleManifest.parse(text) ?: return@withContext whyExactFailed(exactKind, LinkCheck.NotAModule)
-        val found = WebModule(base, manifest, context.resources)
+        val found = WebModule(base, manifest, context.resources::getString)
         if (found.adds.isEmpty()) return@withContext LinkCheck.NotAModule
         LinkCheck.Ready(
             base, text, found.info.name, found.adds, alreadyAdded = module(found.info.id) != null, from = base.substringAfter("://"),
@@ -630,7 +652,7 @@ class ModuleRegistry @Inject constructor(
     private fun readyFromManifest(text: String, manifest: WebModuleManifest, zip: Uri?, root: String, fileName: String = ""): LinkCheck {
         val service = manifest.url?.let { WebModuleManifest.baseOf(it) ?: return LinkCheck.NotALink }
         if (service != null) {
-            val found = WebModule(service, manifest, context.resources)
+            val found = WebModule(service, manifest, context.resources::getString)
             if (found.adds.isEmpty()) return LinkCheck.NotAModule
             return LinkCheck.Ready(service, text, found.info.name, found.adds, module(found.info.id) != null, service.substringAfter("://"), zip, root)
         }
@@ -739,7 +761,7 @@ class ModuleRegistry @Inject constructor(
         val files = ready.zip?.let { SkinFiles.unpack(context, it, newId, ready.zipRoot) }
         if (ready.zip == null) SkinFiles.delete(context, newId)
         val (module, origin) = if (base != null) {
-            WebModule(base, manifest, context.resources, files) to ModuleOrigin.Web(base)
+            WebModule(base, manifest, context.resources::getString, files, audioOutput::current) to ModuleOrigin.Web(base)
         } else {
             LocalModule(manifest, files) to ModuleOrigin.File(ready.from)
         }
@@ -773,7 +795,10 @@ class ModuleRegistry @Inject constructor(
         val id = installed.module.info.id
         // unpack pictures, fonts, shaders and surface data files sitting beside module.apk in the zip
         val files = ready.zip?.let { SkinFiles.unpack(context, it, id, ready.zipRoot) }
-        val fresh = CodeSkinModule.wrap(installed.module, manifest, files, CodeModules.nativeDir(context, installed.folder))
+        val fresh = CodeSkinModule.wrap(
+            installed.module, manifest, files, CodeModules.nativeDir(context, installed.folder),
+            audioOutput = audioOutput::current,
+        )
         synchronized(this) {
             val saved = savedCodeModules().filter { it.optString("id") != id }
             val entry = JSONObject()
@@ -872,20 +897,32 @@ class ModuleRegistry @Inject constructor(
 
     suspend fun checkUpdates(force: Boolean, only: String? = null) = withContext(Dispatchers.IO) {
         modules.map { it.first }.filter { only == null || it.info.id == only }.forEach { module ->
-            runCatching { updates.check(module.info.id, module.info.version, force, preferDebug = PreferDebugZips) }
+            if (module.moduleAccess?.waitingForOutput == true) return@forEach
+            runCatching { updates.check(module.info.id, module.info.version, force, preferDebug = PreferDebugZips, web = module as? WebModule) }
         }
         refresh()
     }
 
     suspend fun update(id: String): LinkCheck {
+        val installed = module(id)
+        if (installed?.moduleAccess?.waitingForOutput == true || (installed as? WebModule)?.canRequest() == false) return LinkCheck.NotALink
         val source = updates.source(id) ?: return LinkCheck.NotALink
-        val check = check(source.link)
+        val check = checkLink(source.link, installed as? WebModule)
         if (check !is LinkCheck.Ready) return check
         // an update can't hijack another module's id, even for code zips
         if (check.code == null && idOf(check) != id) return LinkCheck.NotAModule
         withContext(Dispatchers.IO) { install(check, expectedId = id) } ?: return LinkCheck.NotAModule
         return check
     }
+
+    private fun fetchManifest(url: String, reach: ModuleUrlGuard.Reach, installed: WebModule?): String? =
+        ModuleUrlGuard.fetchCappedText(
+            clientFor(reach), url, MaxManifestBytes, reach,
+            allow = { installed?.canRequest(it) ?: WebModuleRequests.serverAllowed(it) },
+            onResponse = { address, response ->
+                if (installed == null) WebModuleRequests.observeRateLimit(address, response) else installed.requests.observe(address, response)
+            },
+        )
 
     // the id a checked link or zip turns into once it's added
     /** the id a checked module will have once it's added */
@@ -955,7 +992,10 @@ class ModuleRegistry @Inject constructor(
         val code = savedCode.mapNotNull { saved ->
             CodeModules.load(context, saved.optString("folder"))?.let { loadedCode ->
                 val manifest = saved.optString("manifest").takeIf { it.isNotBlank() }?.let(WebModuleManifest::parse)
-                val wrapped = CodeSkinModule.wrap(loadedCode.module, manifest, filesFor(loadedCode.module.info.id), CodeModules.nativeDir(context, loadedCode.folder))
+                val wrapped = CodeSkinModule.wrap(
+                    loadedCode.module, manifest, filesFor(loadedCode.module.info.id), CodeModules.nativeDir(context, loadedCode.folder),
+                    audioOutput = audioOutput::current,
+                )
                 wrapped to ModuleOrigin.Code(saved.optString("file"))
             }
         }
@@ -970,7 +1010,9 @@ class ModuleRegistry @Inject constructor(
             ModuleNetworkAccess.setPhonePort(id, phonePort)
             // one on this phone stays in the list while the switch is off, it just can't reach its server until it's back on
             if (phonePort == null && !ModuleUrlGuard.isSafeRemoteUrl(base, reach = ModuleNetworkAccess.reachOf(id))) return@mapNotNull null
-            WebModule(base, manifest, context.resources, filesFor(id)) to ModuleOrigin.Web(base)
+            WebModule(base, manifest, context.resources::getString, filesFor(id), audioOutput::current).apply {
+                updates.savedPermissions(id)?.let { access.current = it }
+            } to ModuleOrigin.Web(base)
         }
         val local = savedLocalModules().mapNotNull { saved ->
             val manifest = WebModuleManifest.parse(saved.optString("manifest")) ?: return@mapNotNull null
@@ -1057,7 +1099,12 @@ class ModuleRegistry @Inject constructor(
         // read on every call, so turning local network access off takes effect straight away
         override fun http(request: HttpRequest): HttpResponse {
             val reach = ModuleNetworkAccess.reachOf(id)
-            return ModuleUrlGuard.executeSandboxed(clientFor(reach), id, request, reach)
+            val web = module as? WebModule
+            return ModuleUrlGuard.executeSandboxed(
+                clientFor(reach), id, request, reach,
+                allow = { url -> module.moduleAccess?.waitingForOutput != true && web?.canRequest(url) != false },
+                onResponse = { url, response -> web?.requests?.observe(url, response) },
+            )
         }
 
         override fun log(message: String) {

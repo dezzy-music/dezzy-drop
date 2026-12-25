@@ -90,7 +90,7 @@ internal fun SkinButton(block: SkinBlock.Button, context: SkinContext, modifier:
     val tint = block.color?.let(context::color) ?: context.tones.ink
     val tones = remember(context.tones, fill, tint) { context.tones.copy(chip = fill, ink = tint) }
     StyleCircle(
-        icon = iconFor(block.target, on),
+        icon = if (isDevicesTarget(block.target)) com.mochyy.mochymusic.ui.component.devicesIconRes() else iconFor(block.target, on),
         tones = tones,
         size = block.size,
         onClick = { run(block.target) },
@@ -157,7 +157,7 @@ internal fun rememberSkinMenuExtras(context: SkinContext): List<StyleMenuExtra> 
             (item.target as? SkinTarget.Action)?.target is ActionTarget.SetAppSetting
         StyleMenuExtra(
             label = item.title,
-            icon = iconFor(item.target, on = on),
+            icon = if (isDevicesTarget(item.target)) com.mochyy.mochymusic.ui.component.devicesIconRes() else iconFor(item.target, on = on),
             picture = context.skin.resolve(item.icon),
             active = on,
             keepsOpen = toggles,
@@ -212,6 +212,17 @@ private fun rememberTargetOn(target: SkinTarget, context: SkinContext): Boolean 
 /** the phone's music volume as a draggable line, reading its level in draw so drags never recompose the bar */
 @Composable
 internal fun SkinVolume(block: SkinBlock.Volume, context: SkinContext, modifier: Modifier) {
+    val cast = LocalPlayerConnection.current?.service?.castConnectionHandler
+    val isCasting by remember(cast) { cast?.isCasting ?: kotlinx.coroutines.flow.MutableStateFlow(false) }.collectAsState()
+    val isRelativeVolume by remember(cast) { cast?.isRelativeVolume ?: kotlinx.coroutines.flow.MutableStateFlow(false) }.collectAsState()
+    if (!context.preview && isCasting && isRelativeVolume && cast != null) {
+        com.mochyy.mochymusic.ui.player.RelativeCastVolumeButtons(
+            cast = cast,
+            tint = context.color(block.color),
+            modifier = modifier,
+        )
+        return
+    }
     val volume = rememberMusicVolume(listening = !context.preview)
     val interactive = LocalStyleInteractive.current
     val filled = context.color(block.color)
@@ -292,14 +303,15 @@ internal fun rememberTargetRunner(context: SkinContext): (SkinTarget) -> Unit {
     val android = LocalContext.current
     val menuState = LocalMenuState.current
     val scope = rememberCoroutineScope()
+    val likeBurst = com.mochyy.mochymusic.ui.player.LocalLikeBurst.current
     val registry = remember(android) {
         EntryPointAccessors.fromApplication(android.applicationContext, ModulesEntryPoint::class.java).moduleRegistry()
     }
-    return remember(connection, database, downloadUtil, android, menuState, context.actions, context.skin, registry) {
+    return remember(connection, database, downloadUtil, android, menuState, context.actions, context.skin, registry, likeBurst) {
         { target ->
             if (ModuleActionGuard.allowTrigger(context.skin.moduleId)) {
                 val runBtn: (ButtonKind) -> Unit = { kind ->
-                    runControl(kind, connection, database, downloadUtil, android, scope, context)
+                    runControl(kind, connection, database, downloadUtil, android, scope, context, likeBurst)
                 }
                 val openSheet: (SheetKind, String?) -> Unit = { kind, pageId ->
                     if (kind == SheetKind.ModulePage && pageId != null) {
@@ -413,6 +425,7 @@ private fun runControl(
     android: Context,
     scope: CoroutineScope,
     context: SkinContext,
+    likeBurst: com.mochyy.mochymusic.ui.player.LikeBurstState? = null,
 ) {
     if (context.lockScreen && kind !in SafeLockScreenButtons) return
     when (kind) {
@@ -421,7 +434,14 @@ private fun runControl(
         ButtonKind.Pause -> connection?.player?.pause()
         ButtonKind.Previous -> connection?.seekToPrevious()
         ButtonKind.Next -> connection?.seekToNext()
-        ButtonKind.Like -> connection?.toggleLike()
+        ButtonKind.Like -> {
+            val liked = connection?.uiState?.trackInfo?.value?.liked == true
+            if (likeBurst != null && connection != null) {
+                likeBurst.likeFromButton(com.mochyy.mochymusic.ui.player.LikeSlot.PLAYER, liked, connection::toggleLike)
+            } else {
+                connection?.toggleLike()
+            }
+        }
         ButtonKind.Shuffle -> connection?.toggleShuffle()
         ButtonKind.Repeat -> connection?.toggleRepeat()
         ButtonKind.Lyrics -> context.actions.onLyrics?.invoke()
@@ -566,6 +586,16 @@ internal fun iconForButton(kind: ButtonKind, on: Boolean = false): Int = when (k
     ButtonKind.Home -> R.drawable.home_filled
     ButtonKind.Back -> R.drawable.arrow_back
     ButtonKind.Unlock -> R.drawable.lock_open
+}
+
+// the one button that shows where the song sounds: its icon follows the connection instead of staying fixed
+private fun isDevicesTarget(target: SkinTarget): Boolean = when (target) {
+    is SkinTarget.Control -> target.kind == ButtonKind.Output || target.kind == ButtonKind.Devices
+    is SkinTarget.Action -> when (val a = target.target) {
+        is ActionTarget.Control -> a.kind == ButtonKind.Output || a.kind == ButtonKind.Devices
+        is ActionTarget.Sheet -> a.kind == SheetKind.Output || a.kind == SheetKind.Devices
+        else -> false
+    }
 }
 
 @DrawableRes

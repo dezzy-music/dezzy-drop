@@ -2,6 +2,16 @@
 
 package com.mochyy.mochymusic.ui.screens.playlist
 
+import com.mochyy.mochymusic.ui.component.playlistDrop
+import com.mochyy.mochymusic.ui.component.rememberShuffleSheet
+import com.mochyy.mochymusic.ui.component.SmartSparkle
+import com.mochyy.mochymusic.ui.component.SmartRowButtons
+import com.mochyy.mochymusic.ui.component.SmartRoundButton
+import com.mochyy.mochymusic.playback.smart.toSmartSong
+import com.mochyy.mochymusic.playback.smart.SmartShuffleStore
+import com.mochyy.mochymusic.playback.smart.SmartPool
+import com.mochyy.mochymusic.playback.smart.SmartPicker
+import com.mochyy.mochymusic.extensions.withSmart
 import android.annotation.SuppressLint
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.ExperimentalFoundationApi
@@ -452,18 +462,55 @@ fun LocalPlaylistScreen(
         items: List<com.mochyy.mochymusic.db.entities.PlaylistSong>,
         startIndex: Int = 0,
         shuffled: Boolean = false,
+        // a suggested song to start on, played after the song at startIndex
+        suggested: androidx.media3.common.MediaItem? = null,
     ) {
         val current = playlist ?: return
+        val own = items.map { it.song.toMediaItem() }
         playerConnection.playQueue(
             ListQueue(
                 title = current.playlist.name,
-                items = items.map { it.song.toMediaItem() },
-                startIndex = startIndex,
+                items = if (suggested == null) own else own.toMutableList().apply { add(startIndex + 1, suggested.withSmart(true)) },
+                startIndex = if (suggested == null) startIndex else startIndex + 1,
                 playlistId = if (shuffled) null else current.id,
+                smartListId = current.id,
                 disableShuffle = !shuffled && current.playlist.mixItEnabled,
             )
         )
         database.query { insert(PlaylistEvent(playlistId = current.id, timestamp = LocalDateTime.now())) }
+    }
+
+    // the new songs smart shuffle has for this list, each after the song of yours it follows
+    val smartOn by playerConnection.smartShuffle.collectAsState()
+    val smartAmount by SmartShuffleStore.amount.collectAsState()
+    val smartReady by SmartPool.ready.collectAsState()
+    val smartRows = remember(smartOn, smartAmount, smartReady[viewModel.playlistId], songs) {
+        val ready = smartReady[viewModel.playlistId].orEmpty()
+        if (!smartOn || ready.isEmpty()) return@remember emptyMap<Int, androidx.media3.common.MediaItem>()
+        val own = songs.mapTo(HashSet()) { it.song.id }
+        val fresh = ready.filter { it.mediaId !in own }
+        val shown = songs.take(SmartRowsWithin)
+        val plan = SmartPicker.weave(
+            shown.map { SmartPicker.Slot(it.song.artists.firstOrNull()?.name.orEmpty().trim().lowercase()) },
+            fresh.map { it.toSmartSong().artist },
+            smartAmount.every,
+        )
+        var last = -1
+        buildMap {
+            for (place in plan) if (place >= 0) last = place else if (last >= 0) put(shown[last].map.id, fresh[-1 - place])
+        }
+    }
+    LaunchedEffect(smartOn, smartAmount, songs.size) {
+        if (!smartOn || songs.isEmpty()) return@LaunchedEffect
+        // a few songs added in a row ask once
+        kotlinx.coroutines.delay(500)
+        runCatching {
+            playerConnection.service.findSmart(
+                viewModel.playlistId,
+                songs.map { it.song.toMediaItem() },
+                want = (songs.size.coerceAtMost(SmartRowsWithin) / smartAmount.every).coerceIn(1, 20),
+            )
+        }.onFailure { if (it is kotlinx.coroutines.CancellationException) throw it }
     }
 
     val openPlaylistMenu: (() -> Unit)? = playlist?.let { currentPlaylist ->
@@ -637,6 +684,7 @@ fun LocalPlaylistScreen(
                     .align(Alignment.BottomCenter),
             )
         },
+        modifier = Modifier.playlistDrop(playlist, wholePage = true),
     ) {
         val currentPlaylist = playlist
         if (currentPlaylist == null) {
@@ -654,7 +702,7 @@ fun LocalPlaylistScreen(
                 EmptyPlaceholder(
                     icon = R.drawable.music_note,
                     text = stringResource(R.string.playlist_is_empty),
-                    modifier = Modifier.animateItem()
+                    modifier = Modifier.animateItem().padding(top = com.mochyy.mochymusic.ui.screens.songdna.dnaTopPadding() + 160.dp)
                 )
             }
         } else if (!isSearching) {
@@ -680,7 +728,17 @@ fun LocalPlaylistScreen(
                                 play(songs)
                             }
                         },
-                        onShuffleClick = { play(songs.shuffled(), shuffled = true) },
+                        // while this list plays the button goes round its three modes, like the player's; otherwise it starts the list shuffled
+                        onShuffleClick = {
+                            if (isThisQueue && isPlaying) {
+                                playerConnection.toggleShuffle()
+                            } else if (songs.isNotEmpty()) {
+                                play(songs, startIndex = songs.indices.random(), shuffled = true)
+                                playerConnection.player.shuffleModeEnabled = true
+                            }
+                        },
+                        shuffleSmart = smartOn,
+                        onShuffleLongClick = rememberShuffleSheet(),
                         isSaved = if (savedRemote) currentPlaylist.playlist.bookmarkedAt != null else null,
                         onSaveClick = {
                             database.query { update(currentPlaylist.playlist.toggleLike()) }
@@ -877,6 +935,37 @@ fun LocalPlaylistScreen(
                         queue = { queueSwipeAction { song.song.toMediaItem() } },
                     ) {
                         content()
+                    }
+                    val suggestion = smartRows[song.map.id]?.takeIf { !isSearching && !inSelectMode && !isMixItMode && !isEditingOrder }
+                    if (suggestion != null) {
+                        val playing = suggestion.mediaId == mediaMetadata?.id
+                        PlaylistTrackRow(
+                            thumbnailUrl = suggestion.mediaMetadata.artworkUri?.toString(),
+                            title = suggestion.mediaMetadata.title?.toString().orEmpty(),
+                            subtitle = stringResource(R.string.smart_shuffle_for_list) + " · " + suggestion.mediaMetadata.artist?.toString().orEmpty(),
+                            isActive = playing,
+                            isPlaying = playing && isPlaying,
+                            onClick = {
+                                if (playing) {
+                                    playerConnection.togglePlayPause()
+                                } else {
+                                    play(songs, startIndex = songs.indexOfFirst { it.map.id == song.map.id }, suggested = suggestion)
+                                }
+                            },
+                            onLongClick = {},
+                            onMenuClick = {},
+                            subtitleMark = { SmartSparkle(11.dp) },
+                            trailing = {
+                                if (editable) {
+                                    SmartRowButtons(
+                                        onRemove = { playerConnection.rejectSmart(viewModel.playlistId, suggestion) },
+                                        onAdd = { playerConnection.keepSmart(viewModel.playlistId, suggestion) },
+                                    )
+                                } else {
+                                    SmartRoundButton(add = false) { playerConnection.rejectSmart(viewModel.playlistId, suggestion) }
+                                }
+                            },
+                        )
                     }
                     if (isMixItMode && nextSong != null) {
                         val existing = transitions[song.song.id to nextSong.song.id]
@@ -1092,6 +1181,9 @@ private fun queueMatchesPlaylistOrder(
     }
     return true
 }
+
+/** suggestions are drawn between the first songs of a list; the queue brings the rest as it plays */
+private const val SmartRowsWithin = 60
 
 private fun playlistSortLabel(type: PlaylistSongSortType): Int = when (type) {
     PlaylistSongSortType.CUSTOM -> R.string.sort_by_custom

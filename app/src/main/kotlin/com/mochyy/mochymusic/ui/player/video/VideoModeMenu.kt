@@ -145,11 +145,13 @@ internal fun VideoModeMenu(
                         )
                     }
                     Spacer(modifier = Modifier.width(10.dp))
+                    val likeTarget = com.mochyy.mochymusic.ui.player.rememberLikeTarget()
                     PressScaleActionButton(
                         icon = if (track.liked) R.drawable.ic_untitled_heart else R.drawable.ic_untitled_heart_unfill,
                         tint = Color.White,
                         containerColor = Color.White.copy(alpha = if (track.liked) 0.3f else 0.15f),
-                        onClick = connection::toggleLike,
+                        modifier = likeTarget.modifier,
+                        onClick = { likeTarget.like(track.liked, connection::toggleLike) },
                     )
                 }
 

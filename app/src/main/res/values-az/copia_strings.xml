@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Phone copy on the computer and "Sigue en la PC" -->
+    <string name="copia_toggle_title">Bütün telefonumun surəti</string>
+    <string name="copia_toggle_sub">Pleylistlər, saxlanmış mahnılar, albomlar, ifaçılar, tarixçə, radio, podkast və audiokitablar kompüterə köçürülür, sonra yalnız dəyişikliklər. Heç vaxt parol və ya açar.</string>
+    <string name="copia_off">Söndürülüb. Heç nə köçürülmür.</string>
+    <string name="copia_running">Köçürülür… %1$d / %2$d</string>
+    <string name="copia_failed">Kəsildi. Kompüter qayıdanda davam edəcək.</string>
+    <string name="copia_never">İlk surət gözlənilir</string>
+    <string name="copia_last">Son surət: %1$s</string>
+    <string name="copia_counts">%1$d pleylist, %2$d mahnı</string>
+    <string name="copia_now">İndi köçür</string>
+    <string name="sigue_moved_title">Kompüterinə keçdi</string>
+    <string name="sigue_moved_sub">Geri qaytarmaq üçün toxun</string>
+</resources>

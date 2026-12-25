@@ -109,6 +109,9 @@ constructor(
                 .add(MediaSessionConstants.CommandToggleLibrary)
                 .add(MediaSessionConstants.CommandToggleShuffle)
                 .add(MediaSessionConstants.CommandToggleRepeatMode)
+                .add(MediaSessionConstants.CommandCastVolumeDown)
+                .add(MediaSessionConstants.CommandCastToggleMute)
+                .add(MediaSessionConstants.CommandCastVolumeUp)
                 .add(OriginCard.PlayModeCommand)
                 .build(),
             connectionResult.availablePlayerCommands,
@@ -125,10 +128,12 @@ constructor(
             MediaSessionConstants.ACTION_TOGGLE_LIKE -> toggleLike()
             MediaSessionConstants.ACTION_TOGGLE_START_RADIO -> toggleStartRadio()
             MediaSessionConstants.ACTION_TOGGLE_LIBRARY -> toggleLibrary()
-            MediaSessionConstants.ACTION_TOGGLE_SHUFFLE -> session.player.shuffleModeEnabled =
-                !session.player.shuffleModeEnabled
+            MediaSessionConstants.ACTION_TOGGLE_SHUFFLE -> service.cycleShuffle()
 
             MediaSessionConstants.ACTION_TOGGLE_REPEAT_MODE -> session.player.toggleRepeatMode()
+            MediaSessionConstants.ACTION_CAST_VOLUME_DOWN -> service.castConnectionHandler?.volumeStep(up = false)
+            MediaSessionConstants.ACTION_CAST_TOGGLE_MUTE -> service.castConnectionHandler?.toggleMute()
+            MediaSessionConstants.ACTION_CAST_VOLUME_UP -> service.castConnectionHandler?.volumeStep(up = true)
             OriginCard.PlayModeCommand.customAction -> OriginCard.setLoopMode(session.player, OriginCard.loopModeAsked(args))
         }
         return Futures.immediateFuture(SessionResult(SessionResult.RESULT_SUCCESS))

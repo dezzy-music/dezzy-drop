@@ -85,7 +85,7 @@ class TvActivity : ComponentActivity() {
         setContent {
             MochyTheme(darkTheme = true, pureBlack = true) {
                 CompositionLocalProvider(LocalTvLink provides remember { TvLink(phoneSync, pairing) }) {
-                    TvRoot(
+                    com.mochyy.mochymusic.ui.player.LikeBurstHost { TvRoot(
                         player = playerConnection,
                         database = database,
                         downloadUtil = downloadUtil,
@@ -96,7 +96,7 @@ class TvActivity : ComponentActivity() {
                             profileOpen = false
                             phoneSync.pause()
                         },
-                    )
+                    ) }
                 }
             }
         }

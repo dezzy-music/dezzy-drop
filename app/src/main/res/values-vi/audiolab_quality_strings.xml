@@ -28,5 +28,4 @@
     <string name="aq_status_sign_in_again">Đăng nhập lại</string>
     <string name="aq_status_on">Đang bật</string>
     <string name="aq_status_off_tap">Đang tắt, chạm để bật</string>
-    <string name="aq_status_not_installed">Chưa cài đặt</string>
 </resources>

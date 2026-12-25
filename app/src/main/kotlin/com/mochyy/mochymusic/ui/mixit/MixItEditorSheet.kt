@@ -20,7 +20,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -62,17 +61,18 @@ import com.mochyy.mochymusic.mixit.MixItPlanner
 import com.mochyy.mochymusic.ui.component.PopupSheetHandle
 import com.mochyy.mochymusic.ui.component.PopupSheetState
 import com.mochyy.mochymusic.ui.component.SheetPillButton
+import com.mochyy.mochymusic.ui.component.SkeletonMark
 import com.mochyy.mochymusic.ui.component.TopToaster
 import com.mochyy.mochymusic.ui.component.pressBounce
 import com.mochyy.mochymusic.ui.theme.CircleShape
 import com.mochyy.mochymusic.ui.theme.InterFontFamily
 import com.mochyy.mochymusic.ui.theme.RoundedCornerShape
 import com.mochyy.mochymusic.ui.utils.resize
+import kotlin.math.roundToInt
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import kotlin.math.roundToInt
 
 // opens the mix it transition editor bottom sheet for one consecutive song pair
 internal fun PopupSheetState.showMixItTransitionEditor(
@@ -351,7 +351,7 @@ private fun MixItEditorContent(
                     }
                     if (!draft.presetName.isNullOrBlank()) {
                         Text(
-                            text = draft.presetName!!,
+                            text = com.mochyy.mochymusic.mixit.MixItPreset.displayName(draft.presetName) ?: draft.presetName!!,
                             fontFamily = InterFontFamily,
                             fontWeight = FontWeight.Medium,
                             fontSize = 11.5.sp,
@@ -748,11 +748,7 @@ private fun BpmOrLoadingChip(bpm: Float?, analyzing: Boolean) {
                 .background(Color.White.copy(alpha = 0.08f))
                 .padding(horizontal = 6.dp, vertical = 2.dp),
         ) {
-            CircularProgressIndicator(
-                color = MixItColors.Gold,
-                strokeWidth = 1.4.dp,
-                modifier = Modifier.size(9.dp),
-            )
+            SkeletonMark(modifier = Modifier.size(9.dp), color = MixItColors.Gold)
             Spacer(Modifier.width(4.dp))
             Text(
                 text = stringResource(R.string.mixit_reading_audio),
@@ -782,11 +778,7 @@ private fun MixItPreviewPlayButton(
             .clickable(interactionSource = playInteraction, indication = null, onClick = onClick),
     ) {
         when {
-            isBuffering -> CircularProgressIndicator(
-                color = MixItColors.OnGold,
-                strokeWidth = 2.dp,
-                modifier = Modifier.size(18.dp),
-            )
+            isBuffering -> SkeletonMark(modifier = Modifier.size(18.dp), color = MixItColors.OnGold)
             isPlaying -> Box(
                 modifier = Modifier
                     .size(12.dp)

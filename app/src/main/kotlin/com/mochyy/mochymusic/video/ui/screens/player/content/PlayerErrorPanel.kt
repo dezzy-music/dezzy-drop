@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.AccountCircle
 import androidx.compose.material.icons.rounded.ContentCopy
 import androidx.compose.material.icons.rounded.OpenInBrowser
 import androidx.compose.material.icons.rounded.Refresh
@@ -45,7 +46,9 @@ internal fun PlayerErrorPanel(
     context: Context,
     onRetryClick: () -> Unit,
     onResetSession: (() -> Unit)? = null,
+    onSignInClick: (() -> Unit)? = null,
 ) {
+    val hasPrimaryAction = onResetSession != null || onSignInClick != null
     Surface(
         modifier =
             Modifier
@@ -66,6 +69,17 @@ internal fun PlayerErrorPanel(
                     color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.78f),
                 )
             }
+            if (onSignInClick != null) {
+                Button(
+                    onClick = onSignInClick,
+                    colors = errorButtonColors(),
+                    shape = MaterialTheme.shapes.small,
+                    contentPadding = ButtonPadding,
+                    modifier = Modifier.fillMaxWidth(),
+                ) {
+                    PanelButtonContent(Icons.Rounded.AccountCircle, stringResource(R.string.vid_error_sign_in_button), FontWeight.SemiBold)
+                }
+            }
             if (onResetSession != null) {
                 Button(
                     onClick = onResetSession,
@@ -82,7 +96,7 @@ internal fun PlayerErrorPanel(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                 modifier = Modifier.fillMaxWidth(),
             ) {
-                if (onResetSession == null) {
+                if (!hasPrimaryAction) {
                     Button(
                         onClick = onRetryClick,
                         colors = errorButtonColors(),

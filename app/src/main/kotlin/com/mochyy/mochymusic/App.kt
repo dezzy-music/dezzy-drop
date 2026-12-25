@@ -29,6 +29,7 @@ import com.mochyy.mochymusic.module.catalog.normalizeDataSyncId
 import com.mochyy.mochymusic.constants.*
 import com.mochyy.mochymusic.di.ApplicationScope
 import com.mochyy.mochymusic.i18n.AppLanguage
+import com.mochyy.mochymusic.i18n.contentLanguageFor
 import com.mochyy.mochymusic.extensions.toEnum
 import com.mochyy.mochymusic.ui.theme.AppFonts
 import com.mochyy.mochymusic.utils.CrashHandler
@@ -41,6 +42,7 @@ import dagger.hilt.android.HiltAndroidApp
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.collectIndexed
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
@@ -104,10 +106,20 @@ class App : Application(), SingletonImageLoader.Factory {
 
         if (BuildConfig.DEBUG || BuildConfig.BUILD_TYPE == "fast") {
             Timber.plant(Timber.DebugTree())
+        } else {
+            // the app people install keeps only the tv's log, with no links or names in it, so a fault there can be read from the phone
+            Timber.plant(object : Timber.Tree() {
+                override fun isLoggable(tag: String?, priority: Int) = tag == "DezzyCast"
+                override fun log(priority: Int, tag: String?, message: String, t: Throwable?) {
+                    android.util.Log.w("DezzyCast", message)
+                }
+            })
         }
 
         PreferencesCache.start(this, applicationScope)
         com.mochyy.mochymusic.profiles.ProfileIdentity.start(this, applicationScope)
+        // the extensions that come with Dezzy for movies and series, each added once (nothing happens while the list is empty)
+        applicationScope.launch(kotlinx.coroutines.Dispatchers.IO) { runCatching { com.mochyy.mochymusic.movies.IncludedExtensions.seedOnce(this@App) } }
         if (!isTelevision() && isMainProcess(this)) AppFonts.start(this, applicationScope)
         if (isMainProcess(this)) {
             if (!SocialFeatures.Enabled) {
@@ -120,6 +132,7 @@ class App : Application(), SingletonImageLoader.Factory {
         applicationScope.launch(kotlinx.coroutines.Dispatchers.IO) { (dataStore as? com.mochyy.mochymusic.utils.SecretPreferences)?.sealLeftovers() }
         if (isMainProcess(this)) {
             applicationScope.launch(Dispatchers.IO) {
+                com.mochyy.mochymusic.cast.clearOldLocalVideoPieces(this@App)
                 runCatching {
                     dagger.hilt.android.EntryPointAccessors
                         .fromApplication(this@App, com.mochyy.mochymusic.di.CloudBackupEntryPoint::class.java)
@@ -130,7 +143,17 @@ class App : Application(), SingletonImageLoader.Factory {
                 }
             }
         }
+        if (isMainProcess(this) && !isTelevision()) {
+            applicationScope.launch(Dispatchers.IO) {
+                // the recognizer's own fingerprints of the downloaded songs, made little by little, and the sounds still waiting to be searched
+                runCatching {
+                    com.mochyy.mochymusic.recognition.SongPrintsWorker.schedule(this@App, delayMinutes = 2)
+                    com.mochyy.mochymusic.recognition.WaitingSounds.files(this@App)
+                }
+            }
+        }
         com.mochyy.mochymusic.utils.NotRecommended.init(this)
+        com.mochyy.mochymusic.playback.smart.SmartShuffleStore.init(this)
         com.mochyy.mochymusic.utils.AiMusicFilter.init(this)
 
         applicationScope.launch(Dispatchers.IO) {
@@ -175,6 +198,7 @@ class App : Application(), SingletonImageLoader.Factory {
         applicationScope.launch {
             initializeSettings()
             observeSettingsChanges()
+            observeLanguage()
         }
 
         // potoken webview and innertubex both boot on demand when a song actually needs them, keeping ~80 mb of chromium and quackjs out of startup and background ram
@@ -207,24 +231,55 @@ class App : Application(), SingletonImageLoader.Factory {
     override fun onConfigurationChanged(newConfig: Configuration) {
         super.onConfigurationChanged(newConfig)
         AppLanguage.refreshApplicationResources(this)
+        registerUpdateChannel()
+    }
+
+    private fun registerUpdateChannel() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            val channel = NotificationChannel(
+                "updates",
+                getString(R.string.update_channel_name),
+                NotificationManager.IMPORTANCE_DEFAULT
+            ).apply {
+                description = getString(R.string.update_channel_desc)
+            }
+            getSystemService(NotificationManager::class.java)?.createNotificationChannel(channel)
+        }
+    }
+
+    // the country is the phone's, the language the one the app is shown in, unless the person chose either apart
+    private fun contentLocale(country: String?, language: String?, uiTag: String) = CatalogLocale(
+        gl = country?.takeIf { it != SYSTEM_DEFAULT }
+            ?: AppLanguage.systemLocale(this).country.takeIf { it in CountryCodeToName }
+            ?: "US",
+        hl = language?.takeIf { it != SYSTEM_DEFAULT }
+            ?: contentLanguageFor(java.util.Locale.forLanguageTag(uiTag), LanguageCodeToName.keys),
+    )
+
+    // titles from youtube come in the language on screen, so a change of language asks for them again
+    private fun observeLanguage() {
+        applicationScope.launch(Dispatchers.IO) {
+            combine(
+                AppLanguage.current,
+                dataStore.data.map { it[ContentCountryKey] to it[ContentLanguageKey] }.distinctUntilChanged(),
+            ) { tag, (country, language) -> contentLocale(country, language, tag) }
+                .distinctUntilChanged()
+                .collect { if (CatalogBackend.locale != it || CatalogBackend.contentLanguage.value == null) CatalogBackend.locale = it }
+        }
+        applicationScope.launch(Dispatchers.IO) {
+            val videoPrefs = com.mochyy.mochymusic.video.data.local.PlayerPreferences(this@App)
+            combine(AppLanguage.current, videoPrefs.contentLanguage) { tag, language ->
+                val phone = AppLanguage.systemLocale(this@App)
+                com.mochyy.mochymusic.video.utils.contentYouTubeLocale(tag, language, phone.country, phone)
+            }.distinctUntilChanged().collect(com.mochyy.mochymusic.video.VideoInit::applyLocale)
+        }
     }
 
     private suspend fun initializeSettings() {
         val settings = dataStore.data.first()
         com.mochyy.mochymusic.utils.OfflineMode.set(settings[OfflineModeKey] ?: false)
         com.mochyy.mochymusic.utils.DataSaver.attach(this)
-        val locale = AppLanguage.systemLocale(this)
-        val languageTag = locale.language
-
-        CatalogBackend.locale = CatalogLocale(
-            gl = settings[ContentCountryKey]?.takeIf { it != SYSTEM_DEFAULT }
-                ?: locale.country.takeIf { it in CountryCodeToName }
-                ?: "US",
-            hl = settings[ContentLanguageKey]?.takeIf { it != SYSTEM_DEFAULT }
-                ?: locale.language.takeIf { it in LanguageCodeToName }
-                ?: languageTag.takeIf { it in LanguageCodeToName }
-                ?: "en"
-        )
+        CatalogBackend.locale = contentLocale(settings[ContentCountryKey], settings[ContentLanguageKey], AppLanguage.current.value)
 
         AppProxy.apply(AppProxy.configFrom(settings))
         // share mochy's pooled okhttp client so last.fm scrobbling doesn't spin a second connection pool and dispatcher
@@ -241,21 +296,24 @@ class App : Application(), SingletonImageLoader.Factory {
             }
         }
 
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            val channel = NotificationChannel(
-                "updates",
-                getString(R.string.update_channel_name),
-                NotificationManager.IMPORTANCE_DEFAULT
-            ).apply {
-                description = getString(R.string.update_channel_desc)
-            }
-            val nm = getSystemService(NotificationManager::class.java)
-            nm.createNotificationChannel(channel)
-        }
+        registerUpdateChannel()
     }
 
     // one shared datastore collector replaces nine separate background coroutines watching the same preferences flow
     private fun observeSettingsChanges() {
+        applicationScope.launch(Dispatchers.IO) {
+            val videoPrefs = com.mochyy.mochymusic.video.data.local.PlayerPreferences(this@App)
+            var initializedToggle = false
+            var lastUseAccount = true
+            videoPrefs.useYouTubeAccount.collect { enabled ->
+                if (!initializedToggle || enabled != lastUseAccount) {
+                    initializedToggle = true
+                    lastUseAccount = enabled
+                    com.mochyy.mochymusic.video.innertube.VideoAccountSession.setEnabled(enabled)
+                    com.mochyy.mochymusic.video.player.stream.InnerTubeVideoStreamExtractor.clearAccountSession()
+                }
+            }
+        }
         applicationScope.launch(Dispatchers.IO) {
             var initialized = false
             var lastOffline: Boolean? = null
@@ -265,8 +323,8 @@ class App : Application(), SingletonImageLoader.Factory {
             var lastPageId: String? = null
             var lastUseLoginForBrowse: Boolean? = null
             var lastCookie: String? = null
+            var lastAccountSnapshot: Triple<String?, String?, Triple<String?, String?, String?>>? = null
             var lastPremium: Boolean? = null
-            var lastLocaleKey: Pair<String?, String?>? = null
             var lastProxy: Any? = null
             var lastIpVersion: String? = null
             var lastStreamBackend: StreamBackend? = null
@@ -321,26 +379,33 @@ class App : Application(), SingletonImageLoader.Factory {
                     }
                 }
 
+                val cleanedCookie = cookie?.takeIf { it.isNotBlank() }
+                val resolvedPageIdForVideo = extractBrandPageId(rawPageId, dataSyncId)
+                val normalizedSyncForVideo = resolvedPageIdForVideo ?: normalizeDataSyncId(dataSyncId)
+                val normalizedAuthUserForVideo = authUser?.trim()?.takeIf { it.isNotEmpty() && it.all(Char::isDigit) }
+                val cleanedVisitorForVideo = visitorData?.takeIf { it != "null" && it.isNotBlank() }
+                val accountSnapshot =
+                    Triple(
+                        cleanedCookie,
+                        cleanedVisitorForVideo,
+                        Triple(normalizedSyncForVideo, resolvedPageIdForVideo, normalizedAuthUserForVideo),
+                    )
+                if (!initialized || accountSnapshot != lastAccountSnapshot) {
+                    lastAccountSnapshot = accountSnapshot
+                    com.mochyy.mochymusic.video.innertube.VideoAccountSession.updateCredentials(
+                        cookie = cleanedCookie,
+                        visitorData = cleanedVisitorForVideo,
+                        dataSyncId = normalizedSyncForVideo,
+                        pageId = resolvedPageIdForVideo,
+                        authUser = normalizedAuthUserForVideo,
+                    )
+                    com.mochyy.mochymusic.video.player.stream.InnerTubeVideoStreamExtractor.clearAccountSession()
+                }
+
                 val isPremium = prefs[YtAccountIsPremiumKey]
                 if (!initialized || isPremium != lastPremium) {
                     lastPremium = isPremium
                     CatalogBackend.accountIsPremium = isPremium
-                }
-
-                val localeKey = prefs[ContentCountryKey] to prefs[ContentLanguageKey]
-                if (!initialized || localeKey != lastLocaleKey) {
-                    lastLocaleKey = localeKey
-                    val (contentCountry, contentLanguage) = localeKey
-                    val systemLocale = AppLanguage.systemLocale(this@App)
-                    CatalogBackend.locale = CatalogLocale(
-                        gl = contentCountry?.takeIf { it != SYSTEM_DEFAULT }
-                            ?: systemLocale.country.takeIf { it in CountryCodeToName }
-                            ?: "US",
-                        hl = contentLanguage?.takeIf { it != SYSTEM_DEFAULT }
-                            ?: systemLocale.toLanguageTag().takeIf { it in LanguageCodeToName }
-                            ?: systemLocale.language.takeIf { it in LanguageCodeToName }
-                            ?: "en"
-                    )
                 }
 
                 val proxyConfig = AppProxy.configFrom(prefs)
@@ -451,6 +516,8 @@ class App : Application(), SingletonImageLoader.Factory {
             Timber.d("forgetAccount: DataStore preferences cleared")
 
             Timber.d("forgetAccount: Clearing YouTube object auth state")
+            com.mochyy.mochymusic.video.innertube.VideoAccountSession.clear()
+            com.mochyy.mochymusic.video.player.stream.InnerTubeVideoStreamExtractor.clearAccountSession()
             CatalogBackend.cookie = null
             CatalogBackend.visitorData = null
             CatalogBackend.dataSyncId = null

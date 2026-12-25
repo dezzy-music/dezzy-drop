@@ -161,6 +161,7 @@ import kotlin.math.PI
 import kotlin.math.exp
 import kotlin.math.floor
 import kotlin.math.sin
+import com.mochyy.mochymusic.i18n.appText
 
 /** the hero takes this share of the screen height (527 of 874 in the Figma frame) */
 const val HeroHeightFraction = 0.6f
@@ -460,7 +461,7 @@ private fun <T> interleave(a: List<T>, b: List<T>): List<T> = buildList(a.size +
 /** the "Gacha here! / Random plays" card (Figma 25:1508): roll a reel of covers for a random song */
 data object GachaItem : HeroCarouselItem {
     override fun label(isPlaying: Boolean): HeroLabel = HeroLabel("Gacha here!", textRes = R.string.pc_hero_gacha_here)
-    override val mainText: String = "Random plays"
+    override val mainText: String get() = appText(R.string.pc_hero_random_plays)
     override val subText: String = ""
     override val thumbnailUrl: String? = null
     override val mediaId: String? = null

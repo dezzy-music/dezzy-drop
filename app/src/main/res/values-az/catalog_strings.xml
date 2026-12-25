@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="catalog_kind_source">Mənbələr</string>
+    <string name="catalog_kind_theme">Mövzular</string>
+    <string name="catalog_unavailable">Hələlik əlçatan deyil</string>
+    <string name="catalog_unavailable_short">ƏLÇATMAZ</string>
+    <string name="catalog_from">Kataloq: %1$s</string>
+    <string name="catalog_sources_title">Kataloq mənbələri</string>
+    <string name="catalog_sources_body">Mağaza bu GitHub kataloqlarındakı modulları təkrarsız bir yerə toplayır. Daxili kataloqu söndürmək olar, silmək isə olmaz.</string>
+    <string name="catalog_factory">Daxili kataloq</string>
+    <string name="catalog_add_hint">Başqa catalog.json ünvanı</string>
+    <string name="catalog_add_rejected">Bu ünvan işləmir, artıq siyahıdadır və ya icazə verilən ən çox kataloq sayına çatmısınız.</string>
+    <string name="catalog_add">Kataloq əlavə et</string>
+</resources>

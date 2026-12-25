@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="txt_b_flac_lossless">FLAC · sin pérdida</string>
+    <string name="txt_b_original_lossless">Original · sin pérdida</string>
+    <string name="txt_b_kbps">%1$d Kbps</string>
+    <string name="txt_b_not_available">N/D</string>
+    <string name="txt_b_starting">Iniciando…</string>
+    <string name="txt_b_resample_failed">No se pudo remuestrear el audio: %1$s</string>
+    <string name="txt_b_fingerprint_failed">No se pudo generar la huella: %1$s</string>
+    <string name="txt_b_unknown_error">Error desconocido</string>
+    <string name="txt_b_unknown_title">Título desconocido</string>
+    <string name="txt_b_unknown_channel">Canal desconocido</string>
+    <string name="txt_b_shader_missing">%1$s no está en el módulo</string>
+    <string name="txt_b_shader_too_big">%1$s pesa más de %2$d KB</string>
+    <string name="txt_b_shader_convert_failed">%1$s: no se pudo convertir el sombreador para esta versión de Android</string>
+    <string name="txt_b_shader_nested">%1$s: las entradas de sombreador anidadas necesitan Android 13</string>
+    <string name="txt_b_engine_error">error del motor</string>
+    <string name="txt_b_listenbrainz_answered">ListenBrainz respondió %1$d</string>
+    <string name="txt_b_streamed">Transmitido</string>
+    <string name="txt_b_premiered">Estrenado</string>
+    <string name="txt_b_navidrome_not_installed">El paquete de Navidrome no está instalado.</string>
+    <string name="txt_b_navidrome_unreachable">No se pudo conectar con el servidor de Navidrome.</string>
+    <string name="txt_b_asking_license">Pidiendo una licencia en este teléfono…</string>
+    <string name="txt_b_decoding_start">Decodificando el inicio de la canción, en silencio…</string>
+    <string name="txt_b_asking_lyrics">Pidiendo la letra a %1$s…</string>
+    <string name="txt_b_no_lyrics_for">No hay letra para “%1$s”</string>
+    <string name="txt_b_asking_about_song">Preguntando a %1$s sobre la canción…</string>
+    <string name="txt_b_nothing_about">Nada sobre “%1$s”</string>
+    <string name="txt_b_written_by">escrita por %1$s</string>
+    <string name="txt_b_says_about">dice de qué trata</string>
+    <string name="txt_b_empty_answer">Una respuesta sin nada</string>
+    <plurals name="txt_b_timed_lines">
+        <item quantity="one">%1$d línea con tiempo · “%2$s”</item>
+        <item quantity="many">%1$d líneas con tiempo · “%2$s”</item>
+        <item quantity="other">%1$d líneas con tiempo · “%2$s”</item>
+    </plurals>
+    <plurals name="txt_b_plain_lines">
+        <item quantity="one">%1$d línea simple · “%2$s”</item>
+        <item quantity="many">%1$d líneas simples · “%2$s”</item>
+        <item quantity="other">%1$d líneas simples · “%2$s”</item>
+    </plurals>
+    <plurals name="txt_b_licensed">
+        <item quantity="one">Con licencia en este teléfono (Widevine %1$s, %2$d clave)</item>
+        <item quantity="many">Con licencia en este teléfono (Widevine %1$s, %2$d claves)</item>
+        <item quantity="other">Con licencia en este teléfono (Widevine %1$s, %2$d claves)</item>
+    </plurals>
+</resources>

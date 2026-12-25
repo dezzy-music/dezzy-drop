@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="intro_look_dark">غامق</string>
+    <string name="intro_lang_es">الإسبانية</string>
+    <string name="intro_lang_en">الإنجليزية</string>
+    <string name="intro_lang_title">بأي لغة نتحدث؟</string>
+    <string name="intro_lang_sub">يمكنك تغييرها في أي وقت.</string>
+    <string name="intro_lang_phone">لغة هاتفك</string>
+    <string name="intro_lang_ru">الروسية</string>
+    <string name="intro_lang_de">الألمانية</string>
+    <string name="intro_lang_az">الأذربيجانية</string>
+    <string name="intro_face_title">كيف تريد أن ترى التطبيق؟</string>
+    <string name="intro_face_sub">التطبيق نفسه، والموسيقى نفسها. يتغيّر التصميم فقط. يعمل الوجهان مع خلفية صورة.</string>
+    <string name="intro_face_mochy_desc">أسود وزجاجي، مع شريط عائم</string>
+    <string name="intro_face_dezzy_desc">دافئ، بألوان موسيقاك</string>
+    <string name="intro_face_use_mochy">استخدام Mochy</string>
+    <string name="intro_face_use_dezzy">استخدام Dezzy</string>
+    <string name="intro_face_full_hint">اضغط على واحد لرؤيته بملء الشاشة</string>
+    <string name="intro_face_swipe">اسحب لرؤية الآخر.</string>
+    <string name="intro_look_title">اجعله لك</string>
+    <string name="intro_look_sub">الخلفية واللون. أو تخطَّ ذلك وتابع.</string>
+    <string name="intro_look_image">صورتك</string>
+    <string name="intro_look_image_failed">تعذّر استخدام تلك الصورة. جرّب صورة أخرى.</string>
+</resources>

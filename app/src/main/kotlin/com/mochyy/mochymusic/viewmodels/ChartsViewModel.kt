@@ -11,6 +11,8 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import javax.inject.Inject
+import com.mochyy.mochymusic.R
+import com.mochyy.mochymusic.i18n.appText
 
 @HiltViewModel
 class ChartsViewModel @Inject constructor() : ViewModel() {
@@ -23,6 +25,15 @@ class ChartsViewModel @Inject constructor() : ViewModel() {
     private val _error = MutableStateFlow<String?>(null)
     val error = _error.asStateFlow()
 
+    private var loadedIn: String? = null
+
+    /** Loads the charts once for each language, so going back to the screen asks for nothing. */
+    fun loadChartsIn(language: String?) {
+        if (_chartsPage.value != null && loadedIn == language) return
+        loadedIn = language
+        loadCharts()
+    }
+
     fun loadCharts() {
         viewModelScope.launch {
             _isLoading.value = true
@@ -33,7 +44,7 @@ class ChartsViewModel @Inject constructor() : ViewModel() {
                     _chartsPage.value = page
                 }
                 .onFailure { e ->
-                    _error.value = "Failed to load charts: ${e.message}"
+                    _error.value = appText(R.string.txt_failed_to_load_charts, e.message)
                 }
 
             _isLoading.value = false
@@ -52,7 +63,7 @@ class ChartsViewModel @Inject constructor() : ViewModel() {
                         )
                     }
                     .onFailure { e ->
-                        _error.value = "Failed to load more: ${e.message}"
+                        _error.value = appText(R.string.txt_failed_to_load_more, e.message)
                     }
                 _isLoading.value = false
             }

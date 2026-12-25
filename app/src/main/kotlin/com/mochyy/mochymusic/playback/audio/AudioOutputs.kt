@@ -145,10 +145,7 @@ class AudioOutputs(private val context: Context) {
 
     /** where the sound is actually going right now */
     fun activeDevice(): AudioDeviceInfo? {
-        preferredDevice()?.let { return it }
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            runCatching { audioManager.getAudioDevicesForAttributes(MediaAttributes).firstOrNull() }.getOrNull()?.let { return it }
-        }
+        confirmedActiveDevice()?.let { return it }
         // android's own order, the same answer it would give: a headset beats a cable beats the speaker
         val outputs = outputs()
         return outputs.firstOrNull { kindOf(it.type) == Kind.BLUETOOTH }
@@ -156,6 +153,13 @@ class AudioOutputs(private val context: Context) {
             ?: outputs.firstOrNull { kindOf(it.type) == Kind.USB }
             ?: outputs.firstOrNull { kindOf(it.type) == Kind.HDMI }
             ?: outputs.firstOrNull { it.type == AudioDeviceInfo.TYPE_BUILTIN_SPEAKER }
+    }
+
+    /** The permissions gate must not use the old Android fallback that guesses from connected devices. */
+    internal fun confirmedActiveDevice(): AudioDeviceInfo? {
+        preferredDevice()?.let { return it }
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) return null
+        return runCatching { audioManager.getAudioDevicesForAttributes(MediaAttributes).singleOrNull() }.getOrNull()
     }
 
     /** sets the usb dac's mixer to the song's rate (bit-perfect when it takes exactly our format) just before a track opens */
@@ -236,6 +240,8 @@ class AudioOutputs(private val context: Context) {
             AudioDeviceInfo.TYPE_LINE_ANALOG,
             AudioDeviceInfo.TYPE_LINE_DIGITAL,
             AudioDeviceInfo.TYPE_AUX_LINE,
+            AudioDeviceInfo.TYPE_DOCK,
+            AudioDeviceInfo.TYPE_DOCK_ANALOG,
             -> Kind.WIRED
             AudioDeviceInfo.TYPE_USB_DEVICE,
             AudioDeviceInfo.TYPE_USB_HEADSET,

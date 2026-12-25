@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dj_card_tagline">Seu DJ · %1$s</string>
+    <string name="dj_card_today">Hoje vou colocar %1$s.</string>
+    <string name="dj_card_join3">%1$s, %2$s e %3$s</string>
+    <string name="dj_card_today_none">Eu monto sua sessão com base no que você ouve.</string>
+    <string name="dj_card_today_short">Hoje: %1$s e mais %2$d</string>
+    <string name="dj_card_today_short_one">Hoje: %1$s</string>
+    <string name="dj_card_mood_cd">Escolha um clima, agora %1$s</string>
+    <string name="dj_card_open_cd">Seu DJ, abrir a cabine</string>
+    <string name="dj_card_on_air">No ar · %1$s</string>
+    <string name="dj_card_open">Abrir cabine</string>
+    <string name="dj_card_follows">A seguir: %1$s.</string>
+    <string name="dj_card_end_title">Encerrar a sessão?</string>
+    <string name="dj_card_end_body">A música continua tocando, o DJ apenas para de falar.</string>
+    <string name="dj_card_keep">Continuar</string>
+    <string name="dj_card_first_label">Conheça seu DJ</string>
+    <string name="dj_card_first_title">Oi, eu sou\nseu DJ</string>
+    <string name="dj_card_first_body">Eu monto sessões com o que você ouve e falo entre as músicas. Você usa suas próprias chaves.</string>
+    <string name="dj_card_first_short">Com suas próprias chaves</string>
+    <string name="dj_card_meet">Me conheça</string>
+    <string name="dj_card_offline_tag">Seu DJ · %1$s · offline</string>
+    <string name="dj_card_offline_title">Sem conexão</string>
+    <string name="dj_card_offline_body">Toco suas músicas salvas e volto com a voz quando houver internet.</string>
+    <string name="dj_card_offline_start">Começar com músicas salvas</string>
+    <string name="dj_card_offline_none">Conecte-se para o DJ montar sua sessão</string>
+    <string name="dj_card_offline_short">Suas músicas salvas continuam tocando</string>
+    <plurals name="dj_card_talk_in">
+        <item quantity="one">Falo de novo em %1$d música.</item>
+        <item quantity="other">Falo de novo em %1$d músicas.</item>
+    </plurals>
+</resources>

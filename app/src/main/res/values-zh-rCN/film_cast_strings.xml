@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fcast_drm">此影片受保护，无法投放到电视，将继续在手机上播放。</string>
+    <string name="fcast_torrent">此链接为种子文件，Dezzy 无法投放到电视，将继续在手机上播放。</string>
+    <string name="fcast_torrent_preparing">正在准备种子…</string>
+    <string name="fcast_torrent_status">正在准备种子 · %1$s · %2$d 个节点</string>
+    <string name="fcast_torrent_no_seeds">目前无人在分享此种子。请尝试其他来源或在手机上继续观看。</string>
+    <string name="fcast_torrent_failed">Dezzy 无法为电视加载此种子。请尝试其他来源或在手机上继续观看。</string>
+    <string name="fcast_no_link">没有可发送到电视的视频链接，将继续在手机上播放。</string>
+    <string name="fcast_no_address">Dezzy 无法从当前 Wi-Fi 连接到电视，将继续在手机上播放。</string>
+    <string name="fcast_trying_other">该来源在电视上无法播放，正在尝试其他来源。</string>
+    <string name="fcast_fail_video_format">Dezzy 无法为电视准备画面。请尝试其他来源或在手机上继续观看。</string>
+    <string name="fcast_fail_video_big">Dezzy 无法为电视准备此画面。请尝试更小的版本或在手机上继续观看。</string>
+    <string name="fcast_fail_audio">Dezzy 无法为电视准备音频。请尝试其他来源或在手机上继续观看。</string>
+    <string name="fcast_fail_source">电视无法打开此影片，其他来源也失败了，已切回手机。</string>
+    <string name="fcast_video_local_format">Dezzy 无法为电视准备此视频。请在手机上打开或重新下载。</string>
+    <string name="fcast_video_none">Dezzy 无法获取电视可播放的视频版本，已保留在手机上。</string>
+    <string name="fcast_video_ended">视频已在电视上播放完毕。</string>
+    <string name="fcast_video_preparing">正在为电视准备视频…</string>
+    <string name="fcast_video_lower_quality">Dezzy 已降低画质以便在电视上流畅播放。</string>
+    <string name="fcast_video_slow">手机准备视频较慢，Dezzy 将多缓冲几秒再开始。</string>
+    <string name="fcast_video_missing_start">下载文件缺少开头部分，请用 Dezzy 重新下载。</string>
+    <string name="fcast_video_prepare_failed">Dezzy 无法为电视准备此视频。请在手机上打开或重新下载。</string>
+    <string name="fcast_video_picture_failed">Dezzy 无法为电视准备画面。请尝试其他来源或在手机上继续观看。</string>
+    <string name="fcast_video_size_failed">Dezzy 无法为电视准备此画面。请尝试更小的版本或在手机上继续观看。</string>
+    <string name="fcast_video_sound_failed">Dezzy 无法为电视准备音频。请尝试其他来源或在手机上继续观看。</string>
+</resources>

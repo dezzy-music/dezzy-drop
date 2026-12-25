@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cbg_clip_coming_soon">قريباً</string>
+    <string name="cbg_source_gallery">المعرض</string>
+    <string name="cbg_source_pinterest">Pinterest</string>
+    <string name="cbg_pick_media">اختر صورة أو فيديو</string>
+    <string name="cbg_frame">الإطار</string>
+    <string name="cbg_vertical_only_hint">عمودي فقط (9:16). الفيديوهات: قص بين 3 و8 ثوانٍ، بلا صوت، 720p.</string>
+    <string name="cbg_horizontal_rejected">تُقبل الصور والفيديوهات العمودية (9:16) فقط</string>
+    <string name="cbg_pinterest_hint">الصق رابط دبوس Pinterest (صورة أو فيديو عمودي)</string>
+    <string name="cbg_pinterest_placeholder">https://pin.it/…</string>
+    <string name="cbg_pinterest_apply">تطبيق الدبوس</string>
+    <string name="cbg_pinterest_error">تعذّر تحميل صورة أو فيديو عمودي من هذا الدبوس</string>
+    <string name="cbg_clip_coming_soon_desc">قريباً ستتمكن من استخدام مقاطع عمودية قصيرة أو حلقات Canvas للأغاني هنا.</string>
+    <string name="cbg_scrim_title">تعتيم الخلف خلف النص</string>
+    <string name="cbg_glass_title">زجاج البطاقة</string>
+    <string name="cbg_colors_title">الألوان من الخلفية</string>
+    <string name="cbg_colors_desc">تأخذ الأزرار والأشرطة درجة لون الصورة</string>
+    <string name="cbg_breathing_title">تنفّس الموسيقى</string>
+    <string name="cbg_breathing_desc">نبضة ضوء خفيفة مع الإيقاع (متوقفة عند تقليل الحركة)</string>
+    <string name="cbg_frame_title">الإطار العمودي &amp; القص</string>
+    <string name="cbg_frame_tap_hint">اضغط نقطة التركيز حتى لا تُغطّى أبداً</string>
+    <string name="cbg_trim_label">قص الفيديو (3 إلى 8 ثوانٍ · بلا صوت)</string>
+    <string name="cbg_apply">تطبيق الخلفية</string>
+    <string name="cbg_vertical_badge">عمودي فقط · 9:16</string>
+    <string name="cbg_mode_image">صورتي</string>
+    <string name="cbg_from">من أين نأخذها؟</string>
+    <string name="cbg_source_canvas">Canvas الأغنية</string>
+    <string name="cbg_photo">صورة</string>
+    <string name="cbg_video">فيديو</string>
+    <string name="cbg_mood">الأجواء</string>
+    <string name="cbg_mood_crisp">واضح</string>
+    <string name="cbg_mood_balanced">متوازن</string>
+    <string name="cbg_mood_cinema">سينما</string>
+    <string name="cbg_mood_glass">زجاج</string>
+    <string name="cbg_mood_soft">ناعم</string>
+    <string name="cbg_mood_vivid">حيوي</string>
+    <string name="cbg_mood_full">كامل</string>
+    <string name="cbg_fine_tune">ضبط دقيق</string>
+    <string name="cbg_fine_tune_summary">تعتيم خلف النص %1$d%%، الزجاج %2$d%%</string>
+</resources>

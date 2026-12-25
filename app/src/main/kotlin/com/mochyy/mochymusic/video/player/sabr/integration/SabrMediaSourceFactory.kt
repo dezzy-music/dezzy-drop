@@ -78,7 +78,7 @@ object SabrMediaSourceFactory {
         val sessionCpn = sessionState.cpn
         val reloadClient = SabrClientIdentity.sabrClientFor(info.clientNameId)
         val orchestrator =
-            SabrOrchestrator(controller) { event ->
+            SabrOrchestrator(controller, authenticated = info.authenticated) { event ->
                 InnerTubeVideoStreamExtractor.resolveSabrDownload(
                     videoId = videoId,
                     targetHeight = reloadHeight,
@@ -86,6 +86,7 @@ object SabrMediaSourceFactory {
                     reloadToken = event.reloadToken,
                     cpn = sessionCpn.ifEmpty(SabrCpn::generate),
                     client = reloadClient,
+                    useAccount = info.authenticated,
                 )
             }
 

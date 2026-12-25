@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="import_notice_channel">संगीत इंपोर्ट</string>
+    <string name="import_notice_finished">इंपोर्ट पूरा हुआ</string>
+    <string name="import_notice_matched">%2$d में से %1$d गाने मिले</string>
+    <string name="import_notice_resync_failed">“%1$s” फिर से सिंक नहीं हो सका। %2$s</string>
+    <string name="import_notice_up_to_date">“%1$s” अप टू डेट है</string>
+    <string name="import_notice_many_added">नए गाने जुड़े: %1$d; प्लेलिस्ट अपडेट हुईं: %2$d</string>
+    <string name="import_notice_many_failed">%1$s फिर से सिंक नहीं हो सका</string>
+    <string name="import_notice_preview_failed">CSV फ़ाइल का पूर्वावलोकन नहीं हो सका</string>
+    <string name="media_info_copied">%1$s कॉपी हो गया</string>
+    <string name="update_notice_available">Dezzy %1$s आ गया है</string>
+    <string name="update_notice_details">देखने के लिए टैप करें कि नया क्या है।</string>
+    <plurals name="import_notice_added_missing">
+        <item quantity="one">“%2$s” में %1$d नया गाना जोड़ा गया। %3$d और YouTube Music पर नहीं मिल सके।</item>
+        <item quantity="other">“%2$s” में %1$d नए गाने जोड़े गए। %3$d और YouTube Music पर नहीं मिल सके।</item>
+    </plurals>
+    <plurals name="import_notice_added">
+        <item quantity="one">“%2$s” में %1$d नया गाना जोड़ा गया</item>
+        <item quantity="other">“%2$s” में %1$d नए गाने जोड़े गए</item>
+    </plurals>
+    <plurals name="import_notice_missing">
+        <item quantity="one">YouTube Music पर %1$d नया गाना नहीं मिला</item>
+        <item quantity="other">YouTube Music पर %1$d नए गाने नहीं मिले</item>
+    </plurals>
+    <plurals name="import_notice_many_current">
+        <item quantity="one">आपकी %1$d इंपोर्ट की गई प्लेलिस्ट अप टू डेट है</item>
+        <item quantity="other">आपकी %1$d इंपोर्ट की गई प्लेलिस्ट अप टू डेट हैं</item>
+    </plurals>
+</resources>

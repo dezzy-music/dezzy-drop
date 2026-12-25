@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="larp_sheet_button">67</string>
+    <string name="larp_card_format">.Flac</string>
+    <string name="larp_card_dsp">DSP</string>
+    <string name="larp_skibidi_dac">FiiO KA17</string>
+    <string name="larp_skibidi_decoder">libFLAC</string>
+    <string name="larp_sixty_seven_dac">Chord Mojo 2</string>
+    <string name="larp_sixty_seven_lead">Портативный ЦАП, напрямую из Dezzy</string>
+    <string name="larp_sixty_seven_route">Из Dezzy на ЦАП по асинхронному USB</string>
+    <string name="larp_brainrot_dac">Chord Hugo TT2</string>
+    <string name="larp_brainrot_decoder">Нет, Dezzy читает FLAC напрямую</string>
+    <string name="larp_brainrot_route">Из Dezzy на ЦАП по серебряному кабелю</string>
+    <string name="larp_maxxing_dac">Wadax Atlantis Reference</string>
+    <string name="larp_maxxing_lead">Напрямую из Dezzy, без декодера</string>
+    <string name="larp_maxxing_decoder">Нет, Dezzy передаёт поток напрямую</string>
+    <string name="larp_maxxing_route">Из Dezzy на ЦАП без декодера между ними</string>
+</resources>

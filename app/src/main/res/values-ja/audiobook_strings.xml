@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ab_tab_audiobooks">オーディオブック</string>
+    <string name="ab_search_podcasts">ポッドキャストを検索</string>
+    <string name="ab_search_audiobooks">オーディオブックを検索</string>
+    <string name="ab_podcasts_coming_soon">近日公開</string>
+    <string name="ab_continue_reading">続きを読む</string>
+    <string name="ab_chapter_of">第 %1$d 章 / %2$d · 残り %3$s</string>
+    <string name="ab_your_shelf">あなたの本棚</string>
+    <string name="ab_free_librivox">LibriVoxで無料</string>
+    <string name="ab_in_english">英語</string>
+    <string name="ab_add_from_files">ファイルから追加</string>
+    <string name="ab_import_file">EPUB / 音声をインポート</string>
+    <string name="ab_shelf_empty">音声付きEPUB 3または .m4b/.mp3 ファイルをインポート</string>
+    <string name="ab_offline_empty">LibriVoxを読み込めませんでした。接続を確認してください。</string>
+    <string name="ab_narrated_by">%1$s · ナレーション: %2$s</string>
+    <string name="ab_stat_chapters">章</string>
+    <string name="ab_stat_hours">合計</string>
+    <string name="ab_stat_pages">ページ</string>
+    <string name="ab_listen_and_read">聴きながら読む</string>
+    <string name="ab_chapter_short">第%1$d章</string>
+    <string name="ab_footer_page_cap_speed">p.%1$d · 第%2$d章 · %3$s</string>
+    <string name="ab_footer_sleep_in">あと %1$d 分でスリープ</string>
+    <string name="ab_footer_sleep_chapter">この章の終わりでスリープ</string>
+    <string name="ab_index">目次</string>
+    <string name="ab_sleep_end_chapter">章の終わり</string>
+    <string name="ab_approx_sync_notice">おおよその同期</string>
+    <string name="ab_voice_is_here">音声の位置</string>
+    <string name="ab_voice_is_here_hint">今聞こえている文をタップしてください</string>
+    <string name="ab_reading_light">読書ライト</string>
+    <string name="ab_reading_light_always">常にオン</string>
+    <string name="ab_hours_fmt">%1$d 時間</string>
+    <string name="ab_mini_remaining">第%1$d章 · 残り %2$s</string>
+    <string name="ab_import_success">本棚に追加しました</string>
+    <string name="ab_import_error">ファイルを開けませんでした</string>
+</resources>

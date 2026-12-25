@@ -14,6 +14,8 @@ class ListQueue(
     val playlistId: String? = null,
     /** When true (sequential play of a Mix It playlist), turns off persistent shuffle so authored track pairs play in order. */
     val disableShuffle: Boolean = false,
+    /** the list smart shuffle suggests for, when it is not [playlistId]: a playlist played shuffled has no Mix It id. */
+    val smartListId: String? = playlistId,
 ) : Queue {
     override val preloadItem: MediaMetadata? = null
 

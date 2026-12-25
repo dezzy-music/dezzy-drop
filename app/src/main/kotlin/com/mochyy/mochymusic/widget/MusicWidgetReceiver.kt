@@ -23,7 +23,7 @@ class MusicWidgetReceiver : AppWidgetProvider() {
                 action = ACTION_UPDATE_WIDGET
             }
             try {
-                androidx.core.content.ContextCompat.startForegroundService(context, intent)
+                context.startService(intent)
             } catch (e: Exception) {
 
             }
@@ -44,7 +44,7 @@ class MusicWidgetReceiver : AppWidgetProvider() {
                 action = ACTION_UPDATE_WIDGET
             }
             try {
-                androidx.core.content.ContextCompat.startForegroundService(context, intent)
+                context.startService(intent)
             } catch (e: Exception) {
 
             }
@@ -76,6 +76,9 @@ class MusicWidgetReceiver : AppWidgetProvider() {
         const val ACTION_NEXT = "com.mochyy.mochymusic.widget.NEXT"
         const val ACTION_PREVIOUS = "com.mochyy.mochymusic.widget.PREVIOUS"
         const val ACTION_UPDATE_WIDGET = "com.mochyy.mochymusic.widget.UPDATE_WIDGET"
+        const val ACTION_SHUFFLE = "com.mochyy.mochymusic.widget.SHUFFLE"
+        const val ACTION_PLAY_SONG = "com.mochyy.mochymusic.widget.PLAY_SONG"
+        const val EXTRA_SONG_ID = "widgetSongId"
         const val ACTION_REPEAT = "com.mochyy.mochymusic.widget.REPEAT"
     }
 }

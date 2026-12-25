@@ -47,8 +47,8 @@ class DjHomeTest {
 
     @Test
     fun theVoiceAndTheSessionComeFirst() {
-        fun screen(phase: DjPhase, brain: Boolean? = true, noKey: Boolean = false, hidden: Boolean = false, offline: Boolean = false) =
-            DjHomeRules.screenFor(phase, brain, noKey, hidden, offline)
+        fun screen(phase: DjPhase, brain: Boolean? = true, hidden: Boolean = false, offline: Boolean = false) =
+            DjHomeRules.screenFor(phase, brain, hidden, offline)
         assertEquals(DjHomeScreen.SPEAKING, screen(DjPhase.SPEAKING, offline = true))
         assertEquals(DjHomeScreen.SESSION, screen(DjPhase.PLAYING, brain = false, offline = true))
         assertEquals(DjHomeScreen.REST, screen(DjPhase.GENERATING, brain = false, offline = true))
@@ -56,12 +56,11 @@ class DjHomeTest {
 
     @Test
     fun restFirstUseAndOffline() {
-        fun screen(brain: Boolean?, noKey: Boolean = false, hidden: Boolean = false, offline: Boolean = false) =
-            DjHomeRules.screenFor(DjPhase.IDLE, brain, noKey, hidden, offline)
+        fun screen(brain: Boolean?, hidden: Boolean = false, offline: Boolean = false) =
+            DjHomeRules.screenFor(DjPhase.IDLE, brain, hidden, offline)
         assertEquals(DjHomeScreen.REST, screen(true))
         assertEquals(DjHomeScreen.FIRST_USE, screen(false))
         assertEquals(DjHomeScreen.REST, screen(false, hidden = true))
-        assertEquals(DjHomeScreen.REST, screen(false, noKey = true))
         // not read yet is not a first use
         assertEquals(DjHomeScreen.REST, screen(null))
         assertEquals(DjHomeScreen.OFFLINE, screen(true, offline = true))

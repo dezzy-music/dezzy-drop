@@ -11,13 +11,11 @@ import androidx.appcompat.app.AlertDialog
 import androidx.core.content.edit
 import androidx.core.net.toUri
 import androidx.preference.PreferenceManager
-import com.lagradost.cloudstream3.BuildConfig
 import com.lagradost.cloudstream3.CommonActivity.showToast
 import com.lagradost.cloudstream3.R
 import com.lagradost.cloudstream3.ui.settings.Globals.PHONE
 import com.lagradost.cloudstream3.ui.settings.Globals.isLayout
 
-private const val PACKAGE_NAME = BuildConfig.APPLICATION_ID
 private const val TAG = "PowerManagerAPI"
 
 object BatteryOptimizationChecker {
@@ -67,7 +65,7 @@ object BatteryOptimizationChecker {
         try {
             val intent = Intent().apply {
                 action =  Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS
-                data = "package:$PACKAGE_NAME".toUri()
+                data = "package:$packageName".toUri()
             }
             startActivity(intent)
         } catch (t: Throwable) {

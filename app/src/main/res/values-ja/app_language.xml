@@ -39,4 +39,21 @@
     <string name="library_recently_added">最近追加した項目</string>
     <string name="search_top_result">トップ結果</string>
     <string name="search_offline_no_matches">オフラインモード:ライブラリに一致する項目はありません</string>
+    <string name="settings_data_saver">データセーバー</string>
+    <string name="settings_data_saver_mobile">モバイルデータ通信時のみ</string>
+    <string name="settings_sync_lyrics_video_desc">動画の字幕に合わせて歌詞のタイミングを揃えます</string>
+    <string name="settings_sync_lyrics_video_detail">通常、歌詞はアルバム版に合わせてタイミングが調整されています。ミュージックビデオの場合は、読み込み後に字幕と一致するように調整されます</string>
+    <string name="settings_lyrics_order_override">歌詞の並び順を上書き</string>
+    <string name="settings_lyrics_order_override_desc">デュエットや単語単位のタイミングなど、最も多機能な歌詞が優先されます</string>
+    <string name="settings_lyrics_order_override_on">カスタム順を使用中（%1$s を優先）</string>
+    <string name="settings_lyrics_order_override_detail">Dezzyは曲の言語の歌詞を探し、デュエット、単語ごとのタイミング、バックボーカルの順で機能が豊富なものを選びます。オンにすると独自のプロバイダー順を使用します。言語違いやタイミングなしの歌詞は引き続き除外されます。すでに取得済みの歌詞は再取得するまで維持されます。</string>
+    <string name="lyrics_sort_title">プロバイダーを並び替え</string>
+    <string name="lyrics_sort_done">完了</string>
+    <string name="settings_youtube_plays_desc">聴いた曲をYouTubeの再生回数として記録します</string>
+    <string name="settings_youtube_plays_detail">曲が履歴に残る長さまで再生されると、YouTube Musicアプリと同様にDezzyがYouTubeへ通知します。ログイン中はYouTubeの履歴にも表示されます。スキップした曲、ローカルファイル、オフライン再生は送信されません</string>
+    <string name="settings_pane_hint">左側から設定を選んでここに開きます。</string>
+    <string name="library_albums_subtitle">保存したアルバムと、追加した曲が含まれるアルバムです。</string>
+    <string name="library_albums_search">ここにあるアルバムを検索</string>
+    <string name="library_imported_albums_subtitle">%1$s からインポートした曲を含むアルバムです。</string>
+    <string name="settings_lyrics_sources">歌詞の取得元</string>
 </resources>

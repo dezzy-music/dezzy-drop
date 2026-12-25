@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="voice_nothing_found">تعذّر العثور على شيء لـ“%1$s”. جرّب قولها بطريقة أخرى.</string>
+    <string name="voice_nothing_to_play">لا يوجد ما يُشغَّل بعد. اطلب أغنية أو فنانًا أو قائمة تشغيل.</string>
+    <string name="voice_offline">تعذّر الوصول إلى YouTube Music. تحقّق من اتصالك وحاول مرة أخرى.</string>
+</resources>

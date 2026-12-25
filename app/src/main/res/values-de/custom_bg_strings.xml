@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cbg_source_gallery">Galerie</string>
+    <string name="cbg_source_pinterest">Pinterest</string>
+    <string name="cbg_pick_media">Foto oder Video wählen</string>
+    <string name="cbg_frame">Bildausschnitt</string>
+    <string name="cbg_vertical_only_hint">Nur Hochformat (9:16). Videos: 3–8 s, stumm, 720p.</string>
+    <string name="cbg_horizontal_rejected">Es werden nur Hochformat-Bilder und -Videos (9:16) akzeptiert</string>
+    <string name="cbg_pinterest_hint">Pinterest-Pin-Link einfügen (Bild oder Hochformat-Video)</string>
+    <string name="cbg_pinterest_placeholder">https://pin.it/…</string>
+    <string name="cbg_pinterest_apply">Pin anwenden</string>
+    <string name="cbg_pinterest_error">Aus diesem Pin konnte kein Hochformat-Bild oder -Video geladen werden</string>
+    <string name="cbg_clip_coming_soon">Bald verfügbar</string>
+    <string name="cbg_clip_coming_soon_desc">Nutze hier bald kurze Hochformat-Clips oder Song-Canvas-Loops.</string>
+    <string name="cbg_scrim_title">Hinter Text abdunkeln</string>
+    <string name="cbg_glass_title">Karten-Glas</string>
+    <string name="cbg_colors_title">Farben vom Hintergrund</string>
+    <string name="cbg_colors_desc">Tasten und Leisten übernehmen den Farbton des Fotos</string>
+    <string name="cbg_breathing_title">Mit der Musik atmen</string>
+    <string name="cbg_breathing_desc">Dezenter Lichtpuls im Takt (aus bei reduzierter Bewegung)</string>
+    <string name="cbg_frame_title">Hochformat-Rahmen &amp; Zuschnitt</string>
+    <string name="cbg_frame_tap_hint">Tippe auf den Fokus-Punkt, damit er nie verdeckt wird</string>
+    <string name="cbg_trim_label">Videoschnitt (3–8 s · stumm)</string>
+    <string name="cbg_apply">Hintergrund anwenden</string>
+    <string name="cbg_vertical_badge">Nur Hochformat · 9:16</string>
+    <string name="cbg_mode_image">Mein Bild</string>
+    <string name="cbg_from">Woher soll es kommen?</string>
+    <string name="cbg_source_canvas">Song-Canvas</string>
+    <string name="cbg_photo">Foto</string>
+    <string name="cbg_video">Video</string>
+    <string name="cbg_mood">Stimmung</string>
+    <string name="cbg_mood_crisp">Klar</string>
+    <string name="cbg_mood_balanced">Ausgewogen</string>
+    <string name="cbg_mood_cinema">Kino</string>
+    <string name="cbg_mood_glass">Glas</string>
+    <string name="cbg_mood_soft">Sanft</string>
+    <string name="cbg_mood_vivid">Lebendig</string>
+    <string name="cbg_mood_full">Voll</string>
+    <string name="cbg_fine_tune">Feinabstimmung</string>
+    <string name="cbg_fine_tune_summary">Text-Abdunklung %1$d%%, Glas %2$d%%</string>
+</resources>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dezzy_author_of">Dezzyの制作者</string>
+    <string name="dezzy_author_role">制作者・リード開発者</string>
+    <string name="dezzy_support_dezzy">Dezzyを支援</string>
+    <string name="dezzy_support_paypal">PayPalで支援</string>
+    <string name="dezzy_support_creators">Mochy Musicの制作者を支援</string>
+    <string name="library_card_saved_videos">保存した動画</string>
+    <string name="library_card_audiobooks">オーディオブック</string>
+    <string name="library_card_radios">お気に入りラジオ</string>
+</resources>

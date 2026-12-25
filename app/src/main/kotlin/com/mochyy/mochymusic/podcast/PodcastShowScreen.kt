@@ -12,6 +12,8 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -20,13 +22,23 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
-import com.mochyy.mochymusic.LocalAppBarHeight
+import com.mochyy.mochymusic.ui.screens.songdna.dnaBottomPadding
 import com.mochyy.mochymusic.R
 import com.mochyy.mochymusic.radio.LocalRadioColors
 import com.mochyy.mochymusic.radio.RadioBackdrop
 import com.mochyy.mochymusic.radio.RadioIconButton
 import com.mochyy.mochymusic.radio.RadioPill
 import com.mochyy.mochymusic.radio.radioOffline
+import com.mochyy.mochymusic.ui.component.viaje.Viaje3d
+import com.mochyy.mochymusic.ui.component.viaje.ViajeLook
+import com.mochyy.mochymusic.ui.component.viaje.ViajePhase
+import com.mochyy.mochymusic.ui.component.viaje.ViajeShade
+import com.mochyy.mochymusic.ui.component.viaje.rememberViaje3d
+import com.mochyy.mochymusic.ui.component.viaje.viajeLook
+import com.mochyy.mochymusic.ui.component.viaje.viajeShade
+import com.mochyy.mochymusic.ui.screens.experiences.rememberReduceMotion
+import org.json.JSONArray
+import org.json.JSONObject
 import kotlinx.coroutines.launch
 import kotlin.math.roundToInt
 
@@ -37,7 +49,7 @@ internal fun PodcastShowScreen(navController: NavController, url: String) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val library by PodcastLibrary.library.collectAsState()
-    val bottom = LocalAppBarHeight.current
+    val bottom = dnaBottomPadding()
     val work = rememberPodcastWork()
     val play = rememberPodcastPlay()
     val feed = podcastLink(url)
@@ -62,7 +74,7 @@ internal fun PodcastShowScreen(navController: NavController, url: String) {
         } else if (id == null || id !in cached.index.shows || retry > 0) {
             error = 0
             loading = true
-            val result = PodcastDirectory.available { PodcastLibrary.saveFeed(context, PodcastNetwork.feed(feed)) }
+            val result = PodcastDirectory.available { PodcastLibrary.saveFeed(context, PodcastNetwork.feed(context, feed)) }
             if (result.isFailure) error = if (radioOffline(context)) R.string.podcast_offline else R.string.podcast_feed_error
         }
         loading = false
@@ -74,8 +86,40 @@ internal fun PodcastShowScreen(navController: NavController, url: String) {
             ShowFilter.Downloaded -> episode.id in library.downloads
         }) && (query.isBlank() || episode.title.contains(query.trim(), true) || episode.description.contains(query.trim(), true))
     }
+    // the stairs of episodes in 3D behind the page; if it fails the old artwork comes back
+    val viaje = rememberViaje3d()
+    val viajeUp = viaje.phase != ViajePhase.Failed
+    val look = viajeLook()
+    val stairs = remember(episodes, library.index.progress, library.index.inbox) {
+        val shown = episodes.take(8)
+        val longest = shown.maxOfOrNull { it.durationMs }?.coerceAtLeast(1L) ?: 1L
+        JSONArray().also { rows ->
+            shown.forEach { e ->
+                val p = library.index.progress[e.id]
+                val row = JSONObject().put("n", e.id in library.index.inbox).put("w", if (e.durationMs > 0) (e.durationMs.toDouble() / longest).coerceIn(0.25, 1.0) else 0.6)
+                if (p != null) row.put("p", if (p.finished) 1.0 else if (p.durationMs > 0) (p.positionMs.toDouble() / p.durationMs).coerceIn(0.0, 1.0) else 0.0)
+                rows.put(row)
+            }
+        }.toString()
+    }
+    LaunchedEffect(viaje.phase, show?.id, show?.image, stairs) {
+        if (viaje.phase != ViajePhase.Ready || show == null) return@LaunchedEffect
+        show.image?.let { viaje.covers["show"] = it }
+        viaje.call("cancion('show')")
+        viaje.call("va('escalera',{eps:$stairs})")
+    }
     RadioBackdrop(station = null, modifier = Modifier.fillMaxSize(), artwork = show?.image, title = show?.title) {
         val colors = LocalRadioColors.current
+        if (viajeUp) {
+            Box(Modifier.fillMaxWidth().fillMaxHeight(0.52f).align(Alignment.TopCenter)) {
+                Viaje3d("podcast", viaje, look, rememberReduceMotion(), Modifier.fillMaxSize())
+                ViajeShade(140.dp, Modifier.align(Alignment.BottomCenter), color = when (look) {
+                    ViajeLook.Dark -> Color.Black
+                    ViajeLook.Light -> Color(0xFFF4F2F3)
+                    ViajeLook.Clear -> viajeShade()
+                })
+            }
+        }
         Column(Modifier.fillMaxSize().statusBarsPadding()) {
             PodcastHeader(if (show == null) stringResource(R.string.podcast_title) else "", { navController.popBackStack() }) {
                 RadioIconButton(R.drawable.search_outline, R.string.podcast_search_show) {
@@ -102,7 +146,7 @@ internal fun PodcastShowScreen(navController: NavController, url: String) {
                 }
                 if (show != null) item {
                     Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
-                        PodcastArtwork(show.image, show.title, Modifier.size(176.dp)
+                        if (viajeUp) Spacer(Modifier.height((LocalConfiguration.current.screenHeightDp * 0.3f).dp)) else PodcastArtwork(show.image, show.title, Modifier.size(176.dp)
                             .shadow(18.dp, RoundedCornerShape(26.dp)), 26.dp)
                         Text(show.title, Modifier.padding(top = 14.dp), fontSize = 24.sp, fontWeight = FontWeight.Bold,
                             textAlign = TextAlign.Center, maxLines = 3, overflow = TextOverflow.Ellipsis)

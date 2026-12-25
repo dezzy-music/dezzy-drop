@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="podcast_viaje_word_detective">Детектив</string>
+    <string name="podcast_viaje_word_today">Сегодня</string>
+    <string name="podcast_viaje_word_onair">В эфире</string>
+    <string name="podcast_viaje_word_play">Играть</string>
+    <string name="podcast_viaje_word_scene">Сцена</string>
+    <string name="podcast_viaje_word_take">Дубль</string>
+    <string name="podcast_viaje_word_roll">Плёнка</string>
+    <string name="podcast_viaje_word_tape">Не входить</string>
+    <string name="podcast_viaje_terror">Ужас в полночь</string>
+    <string name="podcast_viaje_terror_sub">Только для смелых</string>
+    <string name="podcast_viaje_terror_query">ужасы</string>
+    <string name="podcast_viaje_enter">Открыть</string>
+    <string name="podcast_viaje_wall">Все двери</string>
+    <string name="podcast_viaje_classic">Обычный список</string>
+    <string name="podcast_viaje_doors">Назад к дверям</string>
+    <string name="podcast_viaje_hint">Смахните, чтобы сменить дверь, коснитесь, чтобы открыть</string>
+    <string name="podcast_viaje_wall_hint">Коснитесь двери, чтобы выбрать, смахните для остальных</string>
+    <string name="podcast_viaje_menu">Меню</string>
+    <string name="podcast_viaje_door_desc">Дверь: %1$s</string>
+    <string name="podcast_viaje_page_desc">Страница %1$d из %2$d</string>
+</resources>

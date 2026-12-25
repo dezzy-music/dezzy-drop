@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="intro_lang_title">どの言語を使いますか？</string>
+    <string name="intro_lang_sub">いつでも変更できます。</string>
+    <string name="intro_lang_phone">端末の言語</string>
+    <string name="intro_lang_ru">ロシア語</string>
+    <string name="intro_lang_de">ドイツ語</string>
+    <string name="intro_lang_az">アゼルバイジャン語</string>
+    <string name="intro_face_title">どのデザインにしますか？</string>
+    <string name="intro_face_sub">アプリも音楽も同じで、デザインだけ変わります。どちらも画像背景が使えます。</string>
+    <string name="intro_face_mochy_desc">黒を基調としたグラス調とフローティングバー</string>
+    <string name="intro_face_dezzy_desc">音楽の色になじむ温かみのあるデザイン</string>
+    <string name="intro_face_use_mochy">Mochyを使う</string>
+    <string name="intro_face_use_dezzy">Dezzyを使う</string>
+    <string name="intro_face_full_hint">タップすると全画面で確認できます</string>
+    <string name="intro_face_swipe">スワイプしてもう一方も見てみましょう。</string>
+    <string name="intro_look_title">自分好みに</string>
+    <string name="intro_look_sub">背景とカラーを選べます。スキップしても構いません。</string>
+    <string name="intro_look_image">あなたの画像</string>
+    <string name="intro_look_image_failed">その画像は使用できませんでした。別の画像をお試しください。</string>
+</resources>

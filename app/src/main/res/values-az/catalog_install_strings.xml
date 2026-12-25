@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tv_channels">TV kanalları</string>
+    <string name="ext_paste">Yapışdır</string>
+    <string name="ext_install_all">Bütün kataloqu quraşdır (%1$d)</string>
+    <string name="ext_installing">Quraşdırılır: %1$d / %2$d</string>
+    <string name="ext_installing_body">Bitəndə filmlər və seriallar özü açılacaq.</string>
+    <string name="ext_install_some">%2$d genişlənmədən %1$d quraşdırıldı. Qalanları üçün yenidən cəhd edə bilərsiniz.</string>
+    <string name="ext_install_failed">Heç nə quraşdırılmadı. Bağlantınızı yoxlayın və yenidən cəhd edin.</string>
+    <string name="ext_watch">Filmlərə və seriallara baxın</string>
+    <string name="ext_catalog_empty">Bu kataloqda quraşdırılacaq genişlənmə yoxdur.</string>
+    <string name="ext_adult_left_out">Böyüklər üçün məzmunlu genişlənmələr daxil edilmir.</string>
+    <string name="ext_not_installed">Kataloqu hələ quraşdırılmayıb</string>
+</resources>

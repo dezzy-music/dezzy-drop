@@ -739,6 +739,8 @@ fun HomeScreen(
 
     val startListeningGridState = rememberTrackGridState()
     val quickPicksLazyGridState = rememberTrackGridState()
+    val historyGridState = rememberTrackGridState()
+    val accountPlaylistsRowState = rememberCardRowState()
     val recommendedForYouGridState = rememberTrackGridState()
     val forgottenFavoritesLazyGridState = rememberTrackGridState()
     val homeStyle by rememberEnumPreference(HomeStyleKey, defaultValue = HomeStyle.MOCHYY)
@@ -814,8 +816,17 @@ fun HomeScreen(
     val heroScrollProgressProvider = remember { { heroScrollProgress } }
     // the compact tops' cover glow fades out as the list scrolls up under the top bar
     val topGlowVisibility = remember { { 1f - heroScrollProgress } }
-    // the glass layer only switches on or off once, so reading the raw progress would redraw the list on every scroll frame
-    val heroGlassActive = remember { derivedStateOf { heroScrollProgress > 0f } }
+    // the glass layer only switches on or off once, so reading the raw progress would redraw the list on every scroll frame; paused when obscured or blur is off
+    val disableBlurState = rememberPreference(com.mochyy.mochymusic.constants.DisableBlurKey, defaultValue = false)
+    val obscuredState = com.mochyy.mochymusic.LocalAppContentObscured.current
+    val heroGlassActive = remember(obscuredState) {
+        derivedStateOf {
+            heroScrollProgress > 0f &&
+                !obscuredState.value &&
+                !com.mochyy.mochymusic.ui.theme.LookTheme.noBlur &&
+                !disableBlurState.value
+        }
+    }
 
     // home's own entry, the one a tap on its tab flags, following the current entry recomposed all of home on every navigation in the heavy first frame of a page opening
     val backStackEntry = androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner.current
@@ -1013,6 +1024,7 @@ fun HomeScreen(
     }
 
     val ytItemCard: @Composable (CatalogItem) -> Unit = { item ->
+        val activeMeta = mediaMetadataState.value
         HomeCoverCard(
             title = item.title,
             subtitle = when (item) {
@@ -1023,7 +1035,7 @@ fun HomeScreen(
             },
             thumbnailUrl = item.thumbnail,
             circular = item is ArtistItem,
-            isActive = item.id in listOf(mediaMetadataState.value?.album?.id, mediaMetadataState.value?.id),
+            isActive = item.id == activeMeta?.album?.id || item.id == activeMeta?.id,
             isPlaying = isPlayingNow,
             sharedElementKey = when (item) {
                 is AlbumItem -> "album-${item.id}"
@@ -1543,7 +1555,7 @@ fun HomeScreen(
                                 homeItem("history_list", revealSeen, "trackGrid") {
                                     HomeTrackGrid(
                                         items = history,
-                                        state = rememberTrackGridState(),
+                                        state = historyGridState,
                                         rowSpacing = 6.dp,
                                         columnWidth = trackColumnWidth,
                                         key = { index, song -> "history_${index}_${song.id}" },
@@ -1689,7 +1701,7 @@ fun HomeScreen(
 
                                 homeItem("account_playlists_list", revealSeen, "cardRow") {
                                     LazyRow(
-                                        state = rememberCardRowState(),
+                                        state = accountPlaylistsRowState,
                                         contentPadding = PaddingValues(horizontal = HomeContentInset),
                                         horizontalArrangement = Arrangement.spacedBy(HomeCardSpacing)
                                     ) {
@@ -1897,9 +1909,10 @@ fun HomeScreen(
                             .drawWithCache {
                                 val fade = if (progressiveBar) {
                                     Brush.verticalGradient(
-                                        0f to scrimBase.copy(alpha = 0.9f),
-                                        0.3f to scrimBase.copy(alpha = 0.6f),
-                                        0.6f to scrimBase.copy(alpha = 0.3f),
+                                        // dense down to under the title, so the song names passing behind it do not mix with it
+                                        0f to scrimBase.copy(alpha = 0.94f),
+                                        0.45f to scrimBase.copy(alpha = 0.88f),
+                                        0.8f to scrimBase.copy(alpha = 0.7f),
                                         1f to Color.Transparent
                                     )
                                 } else {

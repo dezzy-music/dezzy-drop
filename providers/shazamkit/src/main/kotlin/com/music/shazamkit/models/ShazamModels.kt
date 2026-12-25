@@ -304,7 +304,10 @@ data class RecognitionResult(
     val appleMusicUrl: String?,
     val spotifyUrl: String?,
     val isrc: String?,
-    val youtubeVideoId: String? = null
+    val youtubeVideoId: String? = null,
+    // where in the song the sample starts, in seconds, and how much faster than the original it plays (0.02 = 2% faster)
+    val offsetSeconds: Double? = null,
+    val timeSkew: Double? = null,
 )
 
 sealed class RecognitionStatus {

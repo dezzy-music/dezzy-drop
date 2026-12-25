@@ -22,6 +22,7 @@ import androidx.core.view.doOnLayout
 import androidx.core.view.isGone
 import androidx.core.view.isInvisible
 import androidx.core.view.isVisible
+import androidx.core.view.updateLayoutParams
 import androidx.fragment.app.activityViewModels
 import androidx.preference.PreferenceManager
 import androidx.recyclerview.widget.RecyclerView
@@ -688,6 +689,8 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(
                 showToast(R.string.action_reload, Toast.LENGTH_SHORT)
                 true
             }
+            liftOverNavigationBar(homeApiFab)
+            liftOverNavigationBar(homeRandom)
             homeChangeApi.setOnClickListener(apiChangeClickListener)
             homeSwitchAccount.setOnClickListener {
                 activity?.showAccountSelectLinear()
@@ -807,6 +810,8 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(
             homeMasterRecycler.doOnLayout { updateTvRailFocus() }
 
         }
+
+        showExtensionsHeader(binding)
 
         //Load value for toggling Random button. Hide at startup
         context?.let {
@@ -977,6 +982,94 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(
                 break
             }
         }*/
+    }
+
+    /** the page runs under the navigation bar in portrait, so its floating buttons are raised by the bar's height */
+    private fun liftOverNavigationBar(button: View) {
+        val margins = button.layoutParams as? ViewGroup.MarginLayoutParams ?: return
+        val base = margins.bottomMargin
+        button.rootView.post {
+            val bar = androidx.core.view.ViewCompat.getRootWindowInsets(button)
+                ?.getInsets(androidx.core.view.WindowInsetsCompat.Type.navigationBars())?.bottom ?: 0
+            if (isLandscape() || bar == 0) return@post
+            button.updateLayoutParams<ViewGroup.MarginLayoutParams> { bottomMargin = base + bar }
+        }
+    }
+
+    /**
+     * Chips for the included extensions that are on, a first-time card and a warning for one that does
+     * not answer. With no bridge or no included extension turned on nothing is added.
+     */
+    private fun showExtensionsHeader(binding: FragmentHomeBinding) {
+        val ctx = context?.applicationContext ?: return
+        val bridge = HomeExtensions.bridge ?: return
+        ioSafe {
+            val chips = runCatching { bridge.chips(ctx) }.getOrDefault(emptyList())
+            if (chips.isEmpty()) return@ioSafe
+            val texts = bridge.texts(ctx)
+            val showCard = bridge.cardPending(ctx)
+            activity?.runOnUiThread {
+                val host = view ?: return@runOnUiThread
+                val density = host.resources.displayMetrics.density
+                fun dp(v: Int) = (v * density).toInt()
+                val column = android.widget.LinearLayout(host.context).apply {
+                    orientation = android.widget.LinearLayout.VERTICAL
+                    val status = androidx.core.view.ViewCompat.getRootWindowInsets(host)
+                        ?.getInsets(androidx.core.view.WindowInsetsCompat.Type.statusBars())?.top ?: 0
+                    setPadding(dp(16), dp(8) + status, dp(16), dp(4))
+                }
+                val row = android.widget.LinearLayout(host.context).apply { orientation = android.widget.LinearLayout.HORIZONTAL }
+                fun chip(label: String, onTap: () -> Unit) = Chip(host.context).apply {
+                    text = label
+                    isCheckable = false
+                    setOnClickListener { onTap() }
+                    row.addView(this)
+                }
+                chip(texts.all) { homeViewModel.loadAndCancel(homeViewModel.apiName.value ?: noneApi.name, forceReload = false, fromUI = true) }
+                chips.forEach { c ->
+                    // a chip with no installed provider yet does nothing rather than opening an empty page
+                    chip(c.name) { c.apiNames.firstOrNull()?.let { homeViewModel.loadAndCancel(it, forceReload = false, fromUI = true) } }
+                }
+                column.addView(
+                    android.widget.HorizontalScrollView(host.context).apply { isHorizontalScrollBarEnabled = false; addView(row) },
+                )
+                fun note(line: String) = TextView(host.context).apply {
+                    text = line
+                    setPadding(dp(12), dp(10), dp(12), dp(10))
+                    column.addView(this)
+                }
+                chips.filter { it.failed }.forEach { note(texts.down(it.name)) }
+                if (showCard) {
+                    val card = android.widget.LinearLayout(host.context).apply {
+                        orientation = android.widget.LinearLayout.VERTICAL
+                        setPadding(dp(12), dp(10), dp(12), dp(10))
+                    }
+                    card.addView(TextView(host.context).apply { text = texts.cardTitle + "\n" + texts.cardBody })
+                    card.addView(
+                        com.google.android.material.button.MaterialButton(host.context).apply {
+                            text = texts.cardOk
+                            setOnClickListener {
+                                bridge.markCardSeen(ctx)
+                                column.removeView(card)
+                            }
+                        },
+                    )
+                    column.addView(card)
+                }
+                // the chips belong to the top of the page, so they leave with it when the list scrolls
+                val list = binding.homeMasterRecycler
+                column.translationY = -list.computeVerticalScrollOffset().toFloat()
+                list.addOnScrollListener(object : RecyclerView.OnScrollListener() {
+                    override fun onScrolled(recyclerView: RecyclerView, dx: Int, dy: Int) {
+                        column.translationY = -recyclerView.computeVerticalScrollOffset().toFloat()
+                    }
+                })
+                (host as? ViewGroup)?.addView(
+                    column,
+                    android.widget.FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT, android.view.Gravity.TOP),
+                )
+            }
+        }
     }
 
     private fun updateTvRailFocus() {

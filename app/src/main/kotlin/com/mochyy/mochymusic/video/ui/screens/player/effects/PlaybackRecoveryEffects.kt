@@ -7,6 +7,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.media3.common.Player
+import com.mochyy.mochymusic.cast.VideoOnTv
 import com.mochyy.mochymusic.video.player.EnhancedPlayerManager
 import com.mochyy.mochymusic.video.player.error.PlayerDiagnostics
 import com.mochyy.mochymusic.video.ui.screens.player.VideoPlayerViewModel
@@ -84,6 +85,8 @@ internal fun PlaybackRefocusEffect(
     LaunchedEffect(resumeTrigger) {
         if (resumeTrigger == 0) return@LaunchedEffect
         val mgr = EnhancedPlayerManager.getInstance()
+        // it is playing on the tv: coming back to the app must not start the phone's copy too
+        if (VideoOnTv.of(mgr.playerState.value.currentVideoId) != null) return@LaunchedEffect
         val player = mgr.getPlayer() ?: return@LaunchedEffect
         if (mgr.isInAudioOnlyMode() || mgr.isVideoSurfaceRestorePending()) {
             mgr.restoreVideoOutput()
@@ -185,6 +188,7 @@ internal fun PlaybackStartupRecoveryEffect(
         delay(STARTUP_RECOVERY_DELAY_MS)
 
         val manager = EnhancedPlayerManager.getInstance()
+        if (VideoOnTv.of(videoId) != null) return@LaunchedEffect
         if (manager.hasAbandonedPlayback()) {
             Log.w(TAG, "Startup recovery: playback abandoned for $videoId — not re-preparing")
             return@LaunchedEffect

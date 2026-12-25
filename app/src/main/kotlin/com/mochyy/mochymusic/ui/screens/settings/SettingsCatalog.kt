@@ -9,6 +9,7 @@ import com.mochyy.mochymusic.R
 import com.mochyy.mochymusic.scrobble.ScrobbleSite
 import com.mochyy.mochymusic.ui.screens.devices.DeviceIntegrationRoute
 import com.mochyy.mochymusic.ui.screens.gesture.FontHighlightKey
+import com.mochyy.mochymusic.ui.screens.gesture.TvStylesHighlightKey
 import com.mochyy.mochymusic.ui.screens.settings.importsync.YouTubeSyncRoute
 import com.mochyy.mochymusic.ui.screens.settings.integrations.IntegrationsRoute
 import com.mochyy.mochymusic.ui.screens.settings.integrations.discord.DiscordRoute
@@ -22,8 +23,15 @@ internal data class SettingsEntry(
     val keywords: String = "",
     val titleRes: Int? = null,
     val pageRes: Int? = null,
+    val face: com.mochyy.mochymusic.ui.screens.gesture.CustomiseFace = com.mochyy.mochymusic.ui.screens.gesture.CustomiseFace.AMBAS,
 ) {
     val highlightKey: String get() = title
+
+    fun visibleFor(isFirma: Boolean): Boolean = when (face) {
+        com.mochyy.mochymusic.ui.screens.gesture.CustomiseFace.AMBAS -> true
+        com.mochyy.mochymusic.ui.screens.gesture.CustomiseFace.FIRMA -> isFirma
+        com.mochyy.mochymusic.ui.screens.gesture.CustomiseFace.MOCHY -> !isFirma
+    }
 }
 
 internal data class SettingsCategoryDef(
@@ -139,15 +147,21 @@ internal val SettingsIndex = listOf(
     // Customisation
     SettingsEntry(FontHighlightKey, "Customisation", "customisation_settings", "font typeface ttf otf import system heading subheading global bold italic light customizer 폰트 글꼴", R.string.customise_font),
     SettingsEntry("Customisation", "Customisation", "customisation_settings", "customize cover rounding playlist player home styles gesture swipe blur animation lyrics"),
-    SettingsEntry("Cover rounding", "Customisation", "customisation_settings", "square rounded corner radius px thumbnail art"),
-    SettingsEntry("Playlist styles", "Customisation", "customisation_settings", "flow classic minimal header layout"),
+    SettingsEntry("Cover rounding", "Customisation", "customisation_settings", "square rounded corner radius px thumbnail art", face = com.mochyy.mochymusic.ui.screens.gesture.CustomiseFace.MOCHY),
+    SettingsEntry("Playlist styles", "Customisation", "customisation_settings", "flow classic minimal header layout", face = com.mochyy.mochymusic.ui.screens.gesture.CustomiseFace.MOCHY),
     SettingsEntry("Player styles", "Customisation", "customisation_settings", "flagship turntable ipod poster timeline lyrics studio customize player cover"),
-    SettingsEntry("Home styles", "Customisation", "customisation_settings", "mochyy listen now hop in hero layout grid"),
-    SettingsEntry("Blur", "Customisation", "customisation_settings", "blur glass frosted performance lag"),
-    SettingsEntry("Progressive blur", "Customisation", "customisation_settings", "gradient fade top bar hairline flat"),
-    SettingsEntry("Blur quality", "Customisation", "customisation_settings", "low high glass performance"),
-    SettingsEntry("Blur strength", "Customisation", "customisation_settings", "radius px glass amount"),
-    SettingsEntry("Element blur", "Customisation", "customisation_settings", "lyrics line blur cover zoom title morph menu page wipe"),
+    SettingsEntry("Home styles", "Customisation", "customisation_settings", "mochyy listen now hop in hero layout grid", face = com.mochyy.mochymusic.ui.screens.gesture.CustomiseFace.MOCHY),
+    SettingsEntry("Widgets", "Customisation", "customisation_settings", "widget widgets home screen launcher style vinyl disc cover lyrics polaroid bar controls recent", R.string.customise_widgets),
+    SettingsEntry(TvStylesHighlightKey, "Customisation", "customisation_settings", "tv television chromecast cast screen lyrics cover polaroid video subtitles subtitled normal estilo tele pantalla", R.string.customise_tv_styles),
+    SettingsEntry("Blur", "Customisation", "customisation_settings", "blur glass frosted performance lag", face = com.mochyy.mochymusic.ui.screens.gesture.CustomiseFace.MOCHY),
+    SettingsEntry("Progressive blur", "Customisation", "customisation_settings", "gradient fade top bar hairline flat", face = com.mochyy.mochymusic.ui.screens.gesture.CustomiseFace.MOCHY),
+    SettingsEntry("Blur quality", "Customisation", "customisation_settings", "low high glass performance", face = com.mochyy.mochymusic.ui.screens.gesture.CustomiseFace.MOCHY),
+    SettingsEntry("Blur strength", "Customisation", "customisation_settings", "radius px glass amount", face = com.mochyy.mochymusic.ui.screens.gesture.CustomiseFace.MOCHY),
+    SettingsEntry("Element blur", "Customisation", "customisation_settings", "lyrics line blur cover zoom title morph menu page wipe", face = com.mochyy.mochymusic.ui.screens.gesture.CustomiseFace.MOCHY),
+    SettingsEntry("Firma color", "Customisation", "customisation_settings", "firma dynamic cover random palette theme creator", R.string.ap_section_color, face = com.mochyy.mochymusic.ui.screens.gesture.CustomiseFace.FIRMA),
+    SettingsEntry("Firma dark mode", "Customisation", "customisation_settings", "firma dark light system pure black oled", R.string.ap_section_dark, face = com.mochyy.mochymusic.ui.screens.gesture.CustomiseFace.FIRMA),
+    SettingsEntry("Firma wallpaper", "Customisation", "customisation_settings", "firma wallpaper image video gallery opacity", R.string.ap_section_wallpaper, face = com.mochyy.mochymusic.ui.screens.gesture.CustomiseFace.FIRMA),
+    SettingsEntry("Firma mini player", "Customisation", "customisation_settings", "firma mini player pill card glass compact glow", R.string.ap_section_mini, face = com.mochyy.mochymusic.ui.screens.gesture.CustomiseFace.FIRMA),
     SettingsEntry("Animation", "Customisation", "customisation_settings", "transition motion off reduce disable"),
     SettingsEntry("Animation speed", "Customisation", "customisation_settings", "faster slower duration scale motion"),
     SettingsEntry("Lyrics animation", "Customisation", "customisation_settings", "lyrics style 1 2 boring plain shader glow wave agsl letters"),
@@ -165,6 +179,7 @@ internal val SettingsIndex = listOf(
     SettingsEntry("Disable App Updates notice", "App behaviour", "general_settings", "update popup notification updater"),
     SettingsEntry("Offline mode", "App behaviour", "general_settings", "play downloaded cache offline"),
     SettingsEntry("Data saver", "App behaviour", "general_settings", "data saver mobile metered cellular bandwidth lower quality canvas video"),
+    SettingsEntry("App updates", "App behaviour", AppUpdatesRoute, "update updates version new check wifi data notice releases news changelog novedades actualizar", R.string.upc_settings_title),
     SettingsEntry("Proxy", "App behaviour", ProxySettingsRoute, "proxy socks http server vpn network region country blocked bot sign in"),
     SettingsEntry("Albums from liked songs", "App behaviour", "general_settings", "albums library liked songs old way apple music"),
     SettingsEntry("Local song auto metadata", "App behaviour", "general_settings", "match tags id3 covers lyrics"),
@@ -278,14 +293,16 @@ internal val SettingsIndex = listOf(
     SettingsEntry("Force playback", "Experimental", "experimental_settings", "fallback skip error stream failed youtube"),
 )
 
-internal fun searchSettings(context: Context, query: String): List<SettingsEntry> {
+internal fun searchSettings(context: Context, query: String, isFirma: Boolean? = null): List<SettingsEntry> {
     val q = query.trim()
     if (q.isBlank()) return emptyList()
     return SettingsIndex.filter {
+        (isFirma == null || it.visibleFor(isFirma)) && (
         it.title.contains(q, ignoreCase = true) ||
             (it.titleRes ?: LocalizedSettingsTitles[it.title])?.let { id -> context.getString(id).contains(q, ignoreCase = true) } == true ||
             (it.pageRes ?: LocalizedSettingsPages[it.page])?.let { id -> context.getString(id).contains(q, ignoreCase = true) } == true ||
             it.keywords.contains(q, ignoreCase = true) ||
             it.page.contains(q, ignoreCase = true)
+        )
     }
 }

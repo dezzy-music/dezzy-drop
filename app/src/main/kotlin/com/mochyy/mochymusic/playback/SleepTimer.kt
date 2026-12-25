@@ -19,6 +19,15 @@ class SleepTimer(
     var player: Player,
 ) : Player.Listener {
     private var sleepTimerJob: Job? = null
+
+    /** also called when the timer stops the sound: a tv being cast to is paused too, the phone's own player is already paused */
+    var onSleep: () -> Unit = {}
+
+    private fun pauseEverywhere() {
+        player.pause()
+        onSleep()
+    }
+
     var triggerTime by mutableLongStateOf(-1L)
         private set
     var totalDurationMillis by mutableLongStateOf(0L)
@@ -105,7 +114,7 @@ class SleepTimer(
             val left = (triggerTime - System.currentTimeMillis()) + deltaMillis
             if (left <= 0L) {
                 clear()
-                player.pause()
+                pauseEverywhere()
             } else {
                 cancelJob()
                 totalDurationMillis = maxOf(totalDurationMillis, left)
@@ -128,7 +137,7 @@ class SleepTimer(
     private fun scheduleJob(millis: Long) {
         sleepTimerJob = scope.launch {
             delay(millis)
-            player.pause()
+            pauseEverywhere()
             clear()
         }
     }
@@ -141,7 +150,7 @@ class SleepTimer(
     fun notifySongTransition() {
         if (pauseWhenSongEnd && !chapterEndOnly) {
             pauseWhenSongEnd = false
-            player.pause()
+            pauseEverywhere()
         }
     }
 
@@ -157,7 +166,7 @@ class SleepTimer(
         if (pauseWhenSongEnd) {
             chapterEndOnly = false
             pauseWhenSongEnd = false
-            player.pause()
+            pauseEverywhere()
         }
     }
 
@@ -167,7 +176,7 @@ class SleepTimer(
         if (playbackState == Player.STATE_ENDED && pauseWhenSongEnd) {
             chapterEndOnly = false
             pauseWhenSongEnd = false
-            player.pause()
+            pauseEverywhere()
         }
     }
 }

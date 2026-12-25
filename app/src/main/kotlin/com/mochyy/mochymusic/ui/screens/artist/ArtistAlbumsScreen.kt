@@ -43,6 +43,8 @@ import com.mochyy.mochymusic.ui.screens.library.indexSections
 import com.mochyy.mochymusic.ui.screens.library.rememberIndexGlide
 import com.mochyy.mochymusic.ui.utils.backToMain
 import com.mochyy.mochymusic.viewmodels.ArtistAlbumsViewModel
+import com.mochyy.mochymusic.R
+import androidx.compose.ui.res.stringResource
 
 /** the artist's albums in your library: big squares two up, or an A-Z list with the rail */
 @OptIn(ExperimentalMaterial3Api::class)
@@ -108,8 +110,8 @@ fun ArtistAlbumsScreen(
     ) {
         item(key = "header", contentType = "header") {
             ArtistSubpageHeader(
-                title = if (name.isNotBlank()) "$name albums" else "Albums",
-                subtitle = "${albums.size} in your library",
+                title = if (name.isNotBlank()) stringResource(R.string.firma_lib_count_albums, name) else stringResource(R.string.car_albums),
+                subtitle = stringResource(R.string.account_import_in_library_count, albums.size),
                 isGrid = isGrid,
                 onGridChange = { isGrid = it },
             )

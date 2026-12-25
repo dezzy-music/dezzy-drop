@@ -22,6 +22,8 @@ import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.contentOrNull
 import java.util.Base64
+import com.mochyy.mochymusic.R
+import com.mochyy.mochymusic.i18n.appText
 
 enum class LinkSource(val label: String, val example: String) {
     SPOTIFY("Spotify", "https://open.spotify.com/playlist/…"),
@@ -253,7 +255,7 @@ object LinkImporter {
 
         val warnings = buildList {
             if (type == "playlist" && tracks.size >= SPOTIFY_EMBED_LIMIT) {
-                add("Public Spotify links only share the first $SPOTIFY_EMBED_LIMIT songs. Sign in under Settings → Integrations → Spotify to copy the full playlist.")
+                add(appText(R.string.txt_public_spotify_links_only_share, SPOTIFY_EMBED_LIMIT))
             }
         }
         return ParsedImport(
@@ -368,7 +370,7 @@ object LinkImporter {
 
         val warnings = buildList {
             if (declaredCount != null && declaredCount > tracks.size) {
-                add("Apple Music's web page only listed ${tracks.size} of $declaredCount songs. Sign in under Integrations → Apple Music for the full list.")
+                add(appText(R.string.txt_apple_music_s_web_page, tracks.size, declaredCount))
             }
         }
         val cover = (header?.path("artwork", "dictionary", "url") as? JsonPrimitive)?.contentOrNull
@@ -416,7 +418,7 @@ object LinkImporter {
         val metaResp = get("https://api.tidal.com/v1/playlists/$id?countryCode=$country", headers)
         if (metaResp.status.value !in 200..299) return null
         val meta = runCatching { json.parseToJsonElement(metaResp.bodyAsText()) as? JsonObject }.getOrNull() ?: return null
-        val name = meta.string("title") ?: "Tidal playlist"
+        val name = meta.string("title") ?: appText(R.string.txt_tidal_playlist)
         val cover = (meta.string("squareImage") ?: meta.string("image"))?.let(::tidalImageUrl)
         val creator = meta["creator"].obj()?.string("name")
 
@@ -451,7 +453,7 @@ object LinkImporter {
         val metaResp = get("https://api.tidal.com/v1/albums/$id?countryCode=$country", headers)
         if (metaResp.status.value !in 200..299) return null
         val meta = runCatching { json.parseToJsonElement(metaResp.bodyAsText()) as? JsonObject }.getOrNull() ?: return null
-        val name = meta.string("title") ?: "Tidal album"
+        val name = meta.string("title") ?: appText(R.string.txt_tidal_album)
         val cover = meta.string("cover")?.let(::tidalImageUrl)
         val artist = meta["artists"].array().mapNotNull { it.obj()?.string("name") }.joinToString(", ")
             .ifBlank { meta["artist"].obj()?.string("name").orEmpty() }
@@ -582,7 +584,7 @@ object LinkImporter {
         }
 
         val info = deezerJson("https://api.deezer.com/$type/$id")
-        val name = info.string("title") ?: "Deezer $type"
+        val name = info.string("title") ?: appText(R.string.txt_a_deezer, type)
         val albumName = if (type == "album") name else null
 
         val tracks = mutableListOf<ImportedTrack>()
@@ -676,7 +678,7 @@ object LinkImporter {
         val author = page.playlist.author?.let { youTubeAuthor(it) }
         val warnings = buildList {
             if (page.songsContinuation != null) {
-                add("YouTube only returned the first ${tracks.size} songs of this playlist right now.")
+                add(appText(R.string.txt_youtube_only_returned_the_first, tracks.size))
             }
         }
         return ParsedImport(
@@ -707,7 +709,7 @@ object LinkImporter {
         val queue = CatalogBackend.queue(videoIds = listOf(videoId)).getOrNull().orEmpty()
         val song = queue.firstOrNull()
         val track = song?.toImportedTrack() ?: ImportedTrack(
-            title = "YouTube track $videoId",
+            title = appText(R.string.txt_a_youtube_track, videoId),
             artist = "",
             album = null,
             videoId = videoId,

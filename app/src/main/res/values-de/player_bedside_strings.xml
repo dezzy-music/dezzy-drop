@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bedside_close">Player schließen</string>
+    <string name="bedside_unlock_to_close">Entsperren, um den Player zu schließen</string>
+    <string name="bedside_like">Gefällt mir</string>
+    <string name="bedside_lock_ask_title">Uhr auf dem Sperrbildschirm lassen?</string>
+    <string name="bedside_lock_ask_body">Dein Handy hält Apps vom Sperrbildschirm fern, bis du es erlaubst. Aktiviere auf dem nächsten Bildschirm „Auf Sperrbildschirm anzeigen“.</string>
+    <string name="bedside_sheet_title">Nachttisch</string>
+    <string name="bedside_rest_caption">Wenn du es liegen lässt</string>
+    <string name="bedside_tint_off">Weiß bleiben</string>
+    <string name="bedside_tint_off_caption">Die Farben ändern sich nicht</string>
+    <string name="bedside_tint_orange">Warmes Orange</string>
+    <string name="bedside_tint_orange_caption">Alles wird sanft orange – angenehm für müde Augen</string>
+    <string name="bedside_tint_cover">Cover-Farbe</string>
+    <string name="bedside_tint_cover_caption">Alles übernimmt die Farbe des Song-Covers</string>
+    <string name="bedside_saver">Bildschirmschoner</string>
+    <string name="bedside_saver_caption">Dimmt und verschiebt sich ab und zu leicht, damit nichts einbrennt</string>
+    <string name="bedside_keep_awake">Bildschirm anlassen</string>
+    <string name="bedside_keep_awake_caption">Das Handy geht nicht aus, solange dies offen ist</string>
+    <string name="bedside_lock_screen">Auf dem Sperrbildschirm zeigen</string>
+    <string name="bedside_lock_screen_caption">Sperrst du das Handy mit geöffneter Ansicht, bleibt sie beim Aufwachen da</string>
+    <string name="bedside_lock_blocked">Dein Handy blockiert das</string>
+    <string name="bedside_lock_blocked_caption">Tippen, um „Auf Sperrbildschirm anzeigen“ für Dezzy zu aktivieren</string>
+    <string name="bedside_lock_blocked_tag">BEHEBEN</string>
+</resources>

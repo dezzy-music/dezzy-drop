@@ -197,6 +197,13 @@ class CrossmixTransitionAudioProcessor : AudioProcessor {
     fun canBypass(): Boolean = armedScript == null || sampleRate <= 0
 
     // keeps the track clock in step without copying audio buffers while no transition is armed
+    /** where in the song the next sound handed over is, in ms; only for the thread that hands it over */
+    fun nextInputMs(): Double {
+        val timestamp = pendingTimestampUs
+        if (timestamp != Long.MIN_VALUE) return (timestamp - streamOffsetUs) / 1000.0
+        return if (sampleRate > 0) mediaFrame * 1000.0 / sampleRate else 0.0
+    }
+
     fun advanceIdleClock(bytes: Int) {
         if (bytes <= 0 || channels <= 0) return
         val timestamp = pendingTimestampUs

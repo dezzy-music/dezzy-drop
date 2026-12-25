@@ -54,6 +54,8 @@ import com.mochyy.mochymusic.R
 import com.mochyy.mochymusic.ui.component.rememberDeviceTilt
 import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter
+import java.time.format.FormatStyle
+import java.util.Locale
 import kotlin.math.roundToInt
 
 /** Fades only the top edge of what it wraps into whatever is behind, once the user starts scrolling. */
@@ -240,8 +242,8 @@ internal fun RecapReceiptPaper(
         ReceiptCenterLine(
             stringResource(
                 R.string.rc_story_receipt_printed,
-                now.format(DateTimeFormatter.ofPattern("dd/MM/yyyy")),
-                now.format(DateTimeFormatter.ofPattern("HH:mm")),
+                now.format(DateTimeFormatter.ofLocalizedDate(FormatStyle.SHORT).withLocale(Locale.getDefault())),
+                now.format(DateTimeFormatter.ofLocalizedTime(FormatStyle.SHORT).withLocale(Locale.getDefault())),
             ),
         )
         ReceiptCenterLine(dashes)
@@ -307,11 +309,11 @@ internal fun RecapReceiptPaper(
         Spacer(Modifier.height(8.dp))
         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
             Text(
-                text = "TOTAL",
+                text = stringResource(R.string.recap_receipt_total),
                 style = ReceiptMonoStyle.copy(textAlign = TextAlign.Start, fontWeight = FontWeight.Bold),
             )
             Text(
-                text = "${formatNumber(totalMinutes)} MIN · ${formatHoursMinutes(data.stats.totalMs)}",
+                text = "${stringResource(R.string.recap_receipt_minutes, formatNumber(totalMinutes))} · ${formatHoursMinutes(data.stats.totalMs)}",
                 style = ReceiptMonoStyle.copy(textAlign = TextAlign.End, fontWeight = FontWeight.Bold),
             )
         }

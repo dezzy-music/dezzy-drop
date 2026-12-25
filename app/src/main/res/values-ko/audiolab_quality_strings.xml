@@ -33,5 +33,4 @@
     <string name="aq_status_sign_in_again">다시 로그인</string>
     <string name="aq_status_on">켜짐</string>
     <string name="aq_status_off_tap">꺼짐 · 눌러서 켜기</string>
-    <string name="aq_status_not_installed">설치되지 않음</string>
 </resources>

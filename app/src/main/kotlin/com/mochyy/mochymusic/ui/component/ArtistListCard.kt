@@ -74,6 +74,8 @@ fun ArtistListCard(
                         .clip(CircleShape)
                         .background(MaterialTheme.colorScheme.surfaceVariant),
                 ) {
+                    // under the photo: a photo that does not load leaves these colours and not a black circle
+                    AlbumGradient(thumbnailUrl = group.items.firstOrNull()?.thumbnail, modifier = Modifier.size(52.dp).clip(CircleShape))
                     if (group.artistThumbnailUrl != null) {
                         AsyncImage(
                             model = group.artistThumbnailUrl,
@@ -81,8 +83,6 @@ fun ArtistListCard(
                             contentScale = ContentScale.Crop,
                             modifier = Modifier.lookCover().size(52.dp).clip(CircleShape),
                         )
-                    } else {
-                        AlbumGradient(thumbnailUrl = null, modifier = Modifier.size(52.dp).clip(CircleShape))
                     }
                 }
                 Spacer(modifier = Modifier.width(16.dp))
@@ -106,6 +106,9 @@ fun ArtistListCard(
 
             Spacer(modifier = Modifier.height(24.dp))
 
+            // with nothing for the second row the covers grow, or half the card stays empty
+            val coverSize = if (group.items.size <= 3) 208.dp else 96.dp
+
             Row(
                 horizontalArrangement = Arrangement.spacedBy(16.dp),
                 modifier = Modifier
@@ -115,7 +118,7 @@ fun ArtistListCard(
                 group.items.take(3).forEach { item ->
                     Box(
                         modifier = Modifier
-                            .requiredSize(96.dp)
+                            .requiredSize(coverSize)
                             .clip(RoundedCornerShape(16.dp))
                     ) {
                         AlbumGradient(thumbnailUrl = item.thumbnail, modifier = Modifier.fillMaxSize())

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="module_streaming_only">Yalnız yayım</string>
+    <string name="module_lossless_required">Simli, USB və ya LDAC Bluetooth qulaqlıq lazımdır</string>
+    <string name="module_lossless_codec">Cari Bluetooth kodeki (%1$s)</string>
+    <string name="module_lossless_codec_unknown">Naməlum Bluetooth kodeki</string>
+    <string name="module_nearby_permission">Yaxındakı cihazlar icazəsini verin</string>
+    <string name="module_only_bitchord">Bu modul yalnız BitChord-da işləyir</string>
+    <string name="module_download_source_changed">Mənbəsi dəyişdiyi üçün endirmə yenidən başlamalıdır.</string>
+</resources>

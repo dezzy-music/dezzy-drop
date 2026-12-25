@@ -430,24 +430,28 @@ private fun LazyListScope.libraryAllTab(
     item(key = "stream_cards") { LibraryStreamCards(navController) }
 
     item(key = "link_downloads") {
-        androidx.compose.material3.TextButton(onClick = { navController.navigate(com.mochyy.mochymusic.downloader.LinkDownloadsRoute) }) {
-            androidx.compose.material3.Text(stringResource(R.string.link_downloads))
-        }
+        LibraryLinkCard(
+            title = stringResource(R.string.link_downloads),
+            icon = R.drawable.download,
+            onClick = { navController.navigate(com.mochyy.mochymusic.downloader.LinkDownloadsRoute) },
+            modifier = Modifier.padding(horizontal = SearchHorizontalPadding),
+        )
     }
     item(key = "local_videos") {
-        androidx.compose.material3.TextButton(onClick = {
-            com.mochyy.mochymusic.ui.screens.video.VideoLaunchBridge.requestLocalLibrary()
-            navController.navigate(com.mochyy.mochymusic.ui.screens.Screens.Videos.route) { launchSingleTop = true }
-        }) {
-            androidx.compose.material3.Text(stringResource(R.string.link_download_your_videos))
-        }
+        LibraryLinkCard(
+            title = stringResource(R.string.link_download_your_videos),
+            icon = R.drawable.slow_motion_video,
+            onClick = {
+                com.mochyy.mochymusic.ui.screens.video.VideoLaunchBridge.requestLocalLibrary()
+                navController.navigate(com.mochyy.mochymusic.ui.screens.Screens.Videos.route) { launchSingleTop = true }
+            },
+            modifier = Modifier.padding(horizontal = SearchHorizontalPadding),
+        )
     }
 
     if (downloadedVideos.isNotEmpty()) {
         item(key = "downloaded_videos") {
-            if (likedSongs.isNotEmpty()) {
-                Spacer(modifier = Modifier.height(10.dp))
-            }
+            Spacer(modifier = Modifier.height(10.dp))
             LibraryWideCard(
                 title = stringResource(R.string.library_downloaded_videos),
                 count = downloadedVideos.size,

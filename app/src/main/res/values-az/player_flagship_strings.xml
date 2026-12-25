@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="flagship_output_wired">Simli qulaqlıq</string>
+    <string name="flagship_output_usb">USB audio</string>
+    <string name="flagship_output_bluetooth">Bluetooth</string>
+    <string name="flagship_output_hdmi">HDMI</string>
+    <string name="flagship_pause">Dayandır</string>
+    <string name="flagship_output_speaker">Daxili dinamik</string>
+    <string name="flagship_output_change">Musiqinin harada səsləndiyini dəyiş</string>
+    <string name="flagship_previous">Əvvəlki mahnı</string>
+    <string name="flagship_layout_three">Geri, oxut, növbəti</string>
+    <string name="flagship_layout_three_caption">Üç böyük düymə, ətrafında heç nə yoxdur</string>
+    <string name="flagship_layout_ten">10 saniyəlik keçidlərlə</string>
+    <string name="flagship_layout_ten_caption">Hər iki tərəfə 10 saniyə keçid, oxut düyməsi dairədə</string>
+    <string name="flagship_layout_queue_repeat">Növbə və təkrarla</string>
+    <string name="flagship_layout_queue_repeat_caption">Növbə və təkrar kənarlarda, oxut düyməsi dairədə</string>
+</resources>

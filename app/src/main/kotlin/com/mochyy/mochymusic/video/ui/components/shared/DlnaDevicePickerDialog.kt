@@ -14,7 +14,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.PlayArrow
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -26,6 +25,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.mochyy.mochymusic.R
+import com.mochyy.mochymusic.ui.component.SkeletonMark
 import com.mochyy.mochymusic.video.player.dlna.DlnaDevice
 
 /** The DLNA / UPnP renderers to cast [title] to, or the one it plays on with Stop while [isCasting]. */
@@ -51,7 +51,7 @@ fun DlnaDevicePickerDialog(
                 )
                 if (isDiscovering) {
                     Spacer(Modifier.width(8.dp))
-                    CircularProgressIndicator(Modifier.size(16.dp), strokeWidth = 2.dp)
+                    SkeletonMark(modifier = Modifier.size(16.dp))
                 }
             }
         },

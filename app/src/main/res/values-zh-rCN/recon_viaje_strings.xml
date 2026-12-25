@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="recon_about_song">关于此歌曲</string>
+    <string name="recon_attempt_body">第 %1$d / %2$d 次尝试，你无需进行任何操作。</string>
+    <string name="recon_blocked">该应用不允许被听取</string>
+    <string name="recon_blocked_body">或当前没有播放任何声音。若开启手机外放，麦克风可以听到它。</string>
+    <string name="recon_by_words">按歌词搜索</string>
+    <string name="recon_go_on">在 Dezzy 中继续</string>
+    <string name="recon_go_on_from">从 %1$s 继续</string>
+    <string name="recon_keep">继续等待</string>
+    <string name="recon_listen_other">识别另一首</string>
+    <string name="recon_listening_body">正在为你查找，如果声音清晰只需几秒钟。</string>
+    <string name="recon_match_most">几乎完全匹配</string>
+    <string name="recon_match_part">部分匹配</string>
+    <string name="recon_no_lyrics">未能找到这首歌的歌词</string>
+    <string name="recon_noisy_title">环境较嘈杂，正在降噪</string>
+    <string name="recon_none_title">这次没有识别出来</string>
+    <string name="recon_none_body">已收听 %1$d 秒并尝试 %2$d 次。请靠近扬声器、调大音量并避开人声噪音。</string>
+    <string name="recon_offline_body">无网络连接，且此歌曲不在你的下载中。</string>
+    <string name="recon_party_discard">丢弃</string>
+    <string name="recon_party_empty">尚未听到音乐。你可以锁屏，我会继续收听。</string>
+    <string name="recon_party_finish">结束并保存歌单</string>
+    <string name="recon_party_go_on">继续收听</string>
+    <string name="recon_party_hours_short">%1$d 小时</string>
+    <string name="recon_party_intro">我会按时间记下听到的每首歌，并在结束时生成歌单。监听期间通知会一直显示，且会使用麦克风和少量电量。</string>
+    <string name="recon_party_list">派对 %1$s</string>
+    <string name="recon_party_not_saved">无法保存歌单。歌曲仍在列表里，请联网后重试。</string>
+    <string name="recon_party_notice">派对模式正在聆听</string>
+    <string name="recon_party_over">派对结束了</string>
+    <string name="recon_party_since">自 %1$s 起聆听 · 将于 %2$s 关闭</string>
+    <string name="recon_party_start">开启派对模式</string>
+    <string name="recon_party_title">派对模式</string>
+    <string name="recon_party_turns_off">将在以下时间后自动关闭</string>
+    <string name="recon_party_until">将于 %1$s 关闭</string>
+    <string name="recon_phone_body">无需麦克风即可识别。部分应用可能禁止内录。</string>
+    <string name="recon_phone_title">正在其他应用中播放</string>
+    <string name="recon_source_around">周围环境</string>
+    <string name="recon_to_dj">交给 DJ</string>
+    <string name="recon_use_mic">使用麦克风</string>
+    <string name="recon_waiting_found">%1$s · 来自你待识别的声音</string>
+    <string name="recon_waiting_title">已留待稍后识别</string>
+    <string name="recon_words_again">再说一次</string>
+    <string name="recon_words_body">只需几个歌词词语即可，不完全准确也没关系。</string>
+    <string name="recon_words_example">告诉我你记得的歌词</string>
+    <string name="recon_words_failed">无法搜索，请检查网络后重试。</string>
+    <string name="recon_words_found">是这几首之一吗？</string>
+    <string name="recon_words_none">没有找到包含这些词的歌曲</string>
+    <string name="recon_words_say">说出来</string>
+    <string name="recon_words_title">告诉我几句词</string>
+    <string name="recon_words_write">打字输入</string>
+    <plurals name="recon_found_in">
+        <item quantity="other">用时 %d 秒找到</item>
+    </plurals>
+    <plurals name="recon_party_more_hours">
+        <item quantity="other">再听 %d 小时</item>
+    </plurals>
+    <plurals name="recon_party_saved">
+        <item quantity="other">已将 %1$d 首歌曲保存到 %2$s</item>
+    </plurals>
+    <plurals name="recon_party_songs">
+        <item quantity="other">%d 首歌曲</item>
+    </plurals>
+    <plurals name="recon_waiting_count">
+        <item quantity="other">有 %d 段声音待识别，联网后我会自动搜索。</item>
+    </plurals>
+</resources>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="catalog_kind_source">Sources</string>
+    <string name="catalog_kind_theme">Thèmes</string>
+    <string name="catalog_unavailable">Indisponible pour le moment</string>
+    <string name="catalog_unavailable_short">INDISPONIBLE</string>
+    <string name="catalog_from">Catalogue : %1$s</string>
+    <string name="catalog_sources_title">Sources du catalogue</string>
+    <string name="catalog_sources_body">La boutique regroupe les modules de ces catalogues GitHub sans doublons. Le catalogue intégré peut être désactivé mais pas supprimé.</string>
+    <string name="catalog_factory">Catalogue intégré</string>
+    <string name="catalog_add_hint">Adresse d\'un autre catalog.json</string>
+    <string name="catalog_add_rejected">Cette adresse ne fonctionne pas, existe déjà ou la limite est atteinte.</string>
+    <string name="catalog_add">Ajouter un catalogue</string>
+</resources>

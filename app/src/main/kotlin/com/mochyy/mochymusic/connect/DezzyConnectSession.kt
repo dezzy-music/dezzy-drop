@@ -245,14 +245,27 @@ object DezzyConnectSession {
         if (started) return
         started = true
         appContext = context.applicationContext
+        DezzyConnectStore.ensureLoaded(appContext)
         _controlAll.value = prefs().getBoolean("control_all", true)
         DezzyConnect.init(appContext)
+        DezzyBackup.init(appContext)
         scope.launch { DezzyConnect.messages.collect { onMessage(it) } }
         scope.launch {
             var before = emptyMap<String, DezzyConnect.Peer>()
             DezzyConnect.peers.collect { list ->
                 val current = list.associateBy { it.id }
-                for ((id, peer) in before) if (id !in current) onPeerLost(peer)
+                for ((id, peer) in before) if (id !in current) {
+                    onPeerLost(peer)
+                    launch { DezzyListens.forget(id) }
+                }
+                for (id in current.keys) if (id !in before) {
+                    val saved = DezzyConnectStore.resume.value
+                    if (saved.isNotEmpty()) DezzyConnect.send(DezzyProtocol.buildResumeMessage(saved), to = id)
+                    if (current.getValue(id).kind == "pc") {
+                        shareListens(id)
+                        DezzyBackup.onPeer(id)
+                    }
+                }
                 before = current
                 emitMembers()
             }
@@ -266,6 +279,19 @@ object DezzyConnectSession {
                 if (r == Role.LEADER || (r == Role.HOST && tick % 2 == 0)) broadcast(force = true)
             }
         }
+    }
+
+    private fun shareListens(id: String) {
+        scope.launch {
+            runCatching { DezzyListens.sendTo(appContext, id) }
+                .onFailure { timber.log.Timber.tag("DezzyConnect").w(it, "Could not share listens") }
+        }
+    }
+
+    /** Terminó de escucharse una canción: las computadoras conectadas lo saben al momento. */
+    fun onListened() {
+        if (!started) return
+        DezzyConnect.peers.value.filter { it.kind == "pc" }.forEach { shareListens(it.id) }
     }
 
     /** Se llama al conectar (o perder) el servicio de música. */
@@ -306,7 +332,7 @@ object DezzyConnectSession {
             DezzyConnect.setNow(null)
             DezzyConnect.setPlaying(false)
         } else {
-            DezzyConnect.setNow(DezzyConnect.Now(track.id, track.title, track.artists, pb.playing))
+            DezzyConnect.setNow(DezzyConnect.Now(track.id, track.title, track.artists, pb.playing, pos = pb.pos, at = now()))
             DezzyConnect.setPlaying(pb.playing)
         }
     }
@@ -965,11 +991,28 @@ object DezzyConnectSession {
         val r = _role.value
         val hub = _hub.value
         // En una sala de Escuchar juntos Connect no toma el control: se le dice al otro que no.
-        if (_roomActive.value && message.str("t", 10) in ROOM_BLOCKED) {
+        val msgType = message.str("t", 32)
+        if (_roomActive.value && msgType in ROOM_BLOCKED) {
             DezzyConnect.send(buildJsonObject { put("t", "stop") }, to = from)
             return
         }
-        when (message.str("t", 10)) {
+        when (msgType) {
+            "resume" -> {
+                val items = DezzyProtocol.parseResumeMessage(message)
+                DezzyConnectStore.mergeResume(appContext, items)
+            }
+            "sync" -> {
+                // Respuestas de la computadora a la copia del celular (DezzyBackup).
+                if (message.str("part", 32) == DezzyBackupProtocol.PART_ACK) {
+                    DezzyBackup.onMessage(from, message)
+                    return
+                }
+                val lib = DezzyProtocol.parseSyncMessage(message) ?: return
+                scope.launch { DezzyConnectStore.applySync(appContext, lib) }
+            }
+            "stream.exts", "stream.home", "stream.search", "stream.load", "stream.links" -> {
+                DezzyStreamResolver.handle(appContext, from, message)
+            }
             "take" -> onTake(from, incoming.name, message)
             "state" -> {
                 val pb = parsePlayback(message["pb"]) ?: return
@@ -1064,7 +1107,40 @@ object DezzyConnectSession {
                 }
             }
             "handoff" -> {
-                val pb = parsePlayback(message["pb"]) ?: return
+                val pb = parsePlayback(message["pb"])
+                if (pb == null) {
+                    val item = DezzyProtocol.parseConnectItem(message["item"]) ?: return
+                    if (item.kind == "local") return
+                    if (item.kind == "song" && item.id != null) {
+                        val synthetic = Playback(
+                            queue = listOf(Track(item.id, item.title.ifEmpty { item.id }, item.sub.orEmpty(), null, item.art, item.dur)),
+                            index = 0,
+                            pos = item.pos ?: 0.0,
+                            playing = true,
+                            at = now().toDouble(),
+                            vol = systemVolume(),
+                        )
+                        if (isCenter(r)) {
+                            if (r == Role.REMOTE) leaveRemote(resume = false)
+                            releaseMembers(except = from)
+                            memberInfo.clear()
+                            controllerIds.clear()
+                            hostId = null
+                            emitMembers()
+                        }
+                        if (hub != null && hub.id != from) leaveHub()
+                        becomeMember(from, incoming.name, Role.HOST, controlAll = true)
+                        _drift.value = null
+                        setRateNudge(1f)
+                        playFrom(synthetic)
+                        broadcast(force = true)
+                        publishNow()
+                    } else {
+                        DezzyConnectStore.recordLocalResume(appContext, item)
+                        DezzyConnectStore.emitHandoff(item)
+                    }
+                    return
+                }
                 if (isCenter(r)) {
                     if (r == Role.REMOTE) leaveRemote(resume = false)
                     releaseMembers(except = from)

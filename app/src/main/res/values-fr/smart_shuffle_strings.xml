@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="smart_shuffle_off">Désactivé</string>
+    <string name="smart_shuffle_off_text">Titres dans l\'ordre de la liste.</string>
+    <string name="smart_shuffle_normal_text">Mélange uniquement vos titres.</string>
+    <string name="smart_shuffle_smart">Intelligent</string>
+    <string name="smart_shuffle_smart_text">Mélange vos titres avec des nouveautés assorties à la liste.</string>
+    <string name="smart_shuffle_offline">Nécessite internet. Revient automatiquement une fois connecté.</string>
+    <string name="smart_shuffle_amount">Nouveaux titres</string>
+    <string name="smart_shuffle_amount_text">1 tous les %1$d de vos titres</string>
+    <string name="smart_shuffle_few">Peu</string>
+    <string name="smart_shuffle_on_toast">Lecture aléatoire intelligente activée</string>
+    <string name="smart_shuffle_for_list">Pour cette liste</string>
+    <string name="smart_shuffle_mixing">Mélange avec votre liste</string>
+    <string name="smart_shuffle_add">Ajouter à la liste</string>
+    <string name="smart_shuffle_remove">Ne plus suggérer pour cette liste</string>
+    <string name="smart_shuffle_added">Ajouté à %1$s</string>
+    <string name="smart_shuffle_removed">Ne sera plus suggéré pour cette liste</string>
+</resources>

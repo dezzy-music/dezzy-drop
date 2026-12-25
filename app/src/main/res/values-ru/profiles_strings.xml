@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="profiles_wrong_passcode">
+        <item quantity="one">Неверно. Осталась %1$d попытка до паузы.</item>
+        <item quantity="few">Неверно. Осталось %1$d попытки до паузы.</item>
+        <item quantity="many">Неверно. Осталось %1$d попыток до паузы.</item>
+        <item quantity="other">Неверно. Осталось %1$d попытки до паузы.</item>
+    </plurals>
+    <plurals name="profiles_seconds">
+        <item quantity="one">%1$d секунда</item>
+        <item quantity="few">%1$d секунды</item>
+        <item quantity="many">%1$d секунд</item>
+        <item quantity="other">%1$d секунды</item>
+    </plurals>
+    <string name="profiles_mochy_page">Страница Dezzy</string>
+    <string name="profiles_delete_last_body">Это последний профиль. Всё будет удалено, и Dezzy запустит настройку заново. Это действие нельзя отменить.</string>
+</resources>

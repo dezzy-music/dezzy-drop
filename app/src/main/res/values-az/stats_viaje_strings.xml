@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="stats_viaje_tab_days">Günlər</string>
+    <string name="stats_viaje_tab_months">Aylar</string>
+    <string name="stats_viaje_tab_artists">İfaçılar</string>
+    <string name="stats_viaje_tab_hours">Saatlar</string>
+    <string name="stats_viaje_tab_genres">Janrlar</string>
+    <string name="stats_viaje_best_day">ən yaxşı gün</string>
+    <string name="stats_viaje_best_month">ən yaxşı ay</string>
+    <string name="stats_viaje_streak">ən uzun seriya</string>
+    <plurals name="stats_viaje_days">
+        <item quantity="one">%1$s gün</item>
+        <item quantity="other">%1$s gün</item>
+    </plurals>
+    <string name="stats_viaje_vs">%1$s ilə müqayisədə</string>
+    <string name="stats_viaje_vs_so_far">%1$s ilə bu günə qədər müqayisədə</string>
+    <string name="stats_viaje_night">gecə dinlənilir</string>
+    <string name="stats_viaje_other_hour">digər saatın</string>
+    <string name="stats_viaje_rare">demək olar ki, heç vaxt</string>
+    <string name="stats_viaje_marbles">Musiqin, kürəcik-kürəcik</string>
+    <string name="stats_viaje_open_artist">%1$s aç</string>
+</resources>

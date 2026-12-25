@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vault_password_button">Mit Tresor-Passwort entsperren</string>
+    <string name="vault_password_locked">Der Tresor ist gesperrt. Nutze das Passwort oder deine hinterlegte Biometrie, falls aktiviert.</string>
+    <string name="vault_password_create">Tresor-Passwort erstellen</string>
+    <string name="vault_password_change">Passwort ändern</string>
+    <string name="vault_password_help">Wähle eine PIN oder ein Passwort nur für deinen Tresor. Mindestens 4 Zeichen.</string>
+    <string name="vault_password_current">Aktuelles Passwort</string>
+    <string name="vault_password_label">Tresor-PIN oder Passwort</string>
+    <string name="vault_password_repeat">Passwort wiederholen</string>
+    <string name="vault_password_invalid">Gib mindestens 4 Zeichen ein und zweimal dasselbe Passwort.</string>
+    <string name="vault_password_wrong">Das Tresor-Passwort ist falsch.</string>
+    <string name="vault_password_save_error">Die Tresor-Änderung konnte nicht gespeichert werden. Versuche es erneut.</string>
+    <string name="vault_password_forgot">Passwort vergessen?</string>
+    <string name="vault_reset_title">Tresor löschen</string>
+    <string name="vault_reset_body">Dein Passwort kann nicht wiederhergestellt werden. Beim Löschen werden alle Videos im Tresor dauerhaft entfernt. Danach kannst du ein neues Passwort setzen.</string>
+    <string name="vault_biometric">Mit Biometrie entsperren</string>
+    <string name="vault_biometric_enable">Starke Biometrie erlauben</string>
+    <string name="open_map_unavailable">Karte nicht verfügbar</string>
+</resources>

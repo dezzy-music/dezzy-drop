@@ -405,11 +405,14 @@ internal fun ArtistActions(
             PlayPill(isPlaying = isPlaying, onClick = onPlay)
         }
         Spacer(Modifier.width(if (showSubscribe) 4.dp else 9.dp))
-        CircleAction(
-            icon = if (liked) R.drawable.ic_untitled_heart else R.drawable.ic_untitled_heart_unfill,
-            contentDescription = stringResource(if (liked) R.string.liked else R.string.like),
-            onClick = onLike,
-        )
+        val likeTarget = com.mochyy.mochymusic.ui.player.rememberLikeTarget()
+        Box(modifier = likeTarget.modifier) {
+            CircleAction(
+                icon = if (liked) R.drawable.ic_untitled_heart else R.drawable.ic_untitled_heart_unfill,
+                contentDescription = stringResource(if (liked) R.string.liked else R.string.like),
+                onClick = { likeTarget.like(liked, onLike) },
+            )
+        }
         AnimatedVisibility(
             visible = showSubscribe,
             enter = expandHorizontally(spring(dampingRatio = 0.8f, stiffness = 420f)) + fadeIn(tween(160)),
@@ -454,7 +457,7 @@ private fun SubscribePill(
             .border(1.dp, Color.White.copy(alpha = if (subscribed) 0.22f else 0f), RoundedCornerShape(50))
             .clickable(interactionSource = interaction, indication = RemoteFocus, onClick = onClick)
             .animateContentSize(spring(dampingRatio = 0.7f, stiffness = 500f))
-            .padding(start = 14.dp, end = 17.dp)
+            .padding(start = 12.dp, end = 13.dp)
     ) {
         Icon(
             painter = painterResource(
@@ -473,6 +476,9 @@ private fun SubscribePill(
             text = label ?: stringResource(if (subscribed) R.string.subscribed else R.string.subscribe),
             style = TrackTitleStyle.copy(fontSize = 15.sp, fontWeight = FontWeight.Bold),
             color = content,
+            maxLines = 1,
+            softWrap = false,
+            autoSize = androidx.compose.foundation.text.TextAutoSize.StepBased(minFontSize = 11.sp, maxFontSize = 15.sp, stepSize = 0.5.sp),
         )
     }
 }

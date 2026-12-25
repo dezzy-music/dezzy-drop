@@ -14,6 +14,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
@@ -50,10 +51,17 @@ import com.mochyy.mochymusic.ui.component.CollapsedSwipe
 import com.mochyy.mochymusic.ui.component.GlassState
 import com.mochyy.mochymusic.ui.component.LocalMiniPillFrame
 import com.mochyy.mochymusic.ui.component.glassRoot
+import com.mochyy.mochymusic.ui.component.viaje.Viaje3d
+import com.mochyy.mochymusic.ui.component.viaje.ViajePhase
+import com.mochyy.mochymusic.ui.component.viaje.ViajeShade
+import com.mochyy.mochymusic.ui.component.viaje.rememberViaje3d
+import com.mochyy.mochymusic.ui.component.viaje.viajeLook
+import com.mochyy.mochymusic.ui.screens.experiences.rememberReduceMotion
 import com.mochyy.mochymusic.ui.player.menu.SleepTimerSheet
 import com.mochyy.mochymusic.ui.theme.LocalAppPalette
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import org.json.JSONObject
 
 private object BookMiniSwipe : CollapsedSwipe {
     override fun onStart() = Unit
@@ -195,11 +203,33 @@ private fun BookPlayerContent(
         chaptersOpen = false
     }
 
+    // the 3D night: a moon whose ring fills with the chapter, over hills painted with the cover's colours
+    val viaje = rememberViaje3d()
+    val ready = viaje.phase == ViajePhase.Ready
+    val night3d = viaje.phase != ViajePhase.Failed
+    val reduceMotion = rememberReduceMotion()
+    val fill = if (duration > 0L) (position.toFloat() / duration).coerceIn(0f, 1f) else 0f
+    val fillStep = (fill * 500f).toInt()
+    LaunchedEffect(ready, book.id) {
+        if (!ready) return@LaunchedEffect
+        book.coverUrl?.let { viaje.covers[book.id] = it }
+        viaje.call("va('noche',${JSONObject().put("pct", fill.toDouble())})")
+        viaje.call("cancion(${JSONObject.quote(book.id)})")
+    }
+    LaunchedEffect(ready, fillStep) { if (ready) viaje.call("prog(${fillStep / 500f})") }
+    LaunchedEffect(ready, playing) { if (ready) viaje.call("suena($playing)") }
+
     BackHandler(enabled = chaptersOpen) { chaptersOpen = false }
     Box(Modifier.fillMaxSize()) {
         RadioBackdrop(station = null, modifier = Modifier.fillMaxSize().glassRoot(glass), expanded = true,
             playing = playing, artwork = book.coverUrl, title = book.title) {
             val colors = LocalRadioColors.current
+            if (night3d) {
+                androidx.compose.runtime.CompositionLocalProvider(
+                    com.mochyy.mochymusic.ui.component.LocalSceneGlass provides remember(glass) { listOf(glass) },
+                ) { Viaje3d("audiolibro", viaje, viajeLook(), reduceMotion, Modifier.fillMaxSize()) }
+                ViajeShade(380.dp, Modifier.align(Alignment.BottomCenter))
+            }
             Column(Modifier.fillMaxSize().statusBarsPadding()) {
                 Box(Modifier.fillMaxWidth().height(54.dp).padding(horizontal = 8.dp)) {
                     RadioIconButton(R.drawable.expand_more, R.string.book_close, Modifier.align(Alignment.CenterStart), onClick = collapse)
@@ -223,7 +253,8 @@ private fun BookPlayerContent(
                 }
                 LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 14.dp, bottom = 28.dp)) {
                     item {
-                        Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+                        if (night3d) Spacer(Modifier.height((LocalConfiguration.current.screenHeightDp.dp - 80.dp - 340.dp).coerceAtLeast(160.dp)))
+                        else Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
                             BookCover(book.title, book.author, book.coverUrl, width = 210.dp)
                         }
                         Text(stringResource(R.string.book_chapter_number, part.index + 1, book.chapters.size),

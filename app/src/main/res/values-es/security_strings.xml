@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="security_settings">Seguridad y privacidad</string>
+    <string name="security_section_lock">Bloqueo</string>
+    <string name="security_passcode_lock">Bloqueo con código</string>
+    <string name="security_section_privacy">Privacidad</string>
+    <string name="security_block_audio">Bloquear grabación de audio</string>
+    <string name="security_section_network">Red</string>
+    <string name="security_allow_http">Permitir HTTP</string>
+    <string name="security_passcode_lock_desc">Pide el código de tu perfil cada vez que se abre Dezzy. La música sigue sonando desde la notificación.</string>
+    <string name="security_block_audio_desc">Las grabadoras de pantalla y otras apps reciben silencio en vez de tu música. Los subtítulos en vivo siguen funcionando.</string>
+    <string name="security_allow_http_desc">Permite que los módulos usen http simple con un servidor en este celular, como uno en Termux, o en tu red de casa y Tailscale. Internet siempre usa https, y un módulo en este celular solo alcanza el puerto con el que se agregó.</string>
+</resources>

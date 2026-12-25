@@ -4,110 +4,117 @@ package com.mochyy.mochymusic.mixit
 
 import androidx.compose.runtime.Immutable
 import com.mochyy.mochymusic.db.entities.PlaylistTransition
+import com.mochyy.mochymusic.R
+import com.mochyy.mochymusic.i18n.appText
+import androidx.annotation.StringRes
 
 // audio effects a user can put on the outgoing track song 1 or incoming track song 2 inside the mix it transition editor, every entry maps directly onto the crossmix transition audio processor
 enum class MixItEffect(
-    val label: String,
-    val shortLabel: String,
-    val description: String,
+    @StringRes private val labelRes: Int,
+    @StringRes private val shortLabelRes: Int,
+    @StringRes private val descriptionRes: Int,
     val forOutgoing: Boolean = true,
     val forIncoming: Boolean = true,
     /** Beats the outgoing effect keeps ringing after the window ends (echo/reverb tails). */
     val tailBeats: Int = 0,
 ) {
     NONE(
-        label = "None",
-        shortLabel = "Off",
-        description = "Clean volume curve only, no extra audio effect",
+        labelRes = R.string.xmix_effect_none,
+        shortLabelRes = R.string.ap_canvas_none,
+        descriptionRes = R.string.txt_clean_volume_curve_only_no,
     ),
     CROSSFADE(
-        label = "Crossfade",
-        shortLabel = "Fade",
-        description = "Smooth, natural blend with gentle top-end softening",
+        labelRes = R.string.xmix_title,
+        shortLabelRes = R.string.fade,
+        descriptionRes = R.string.txt_smooth_natural_blend_with_gentle,
     ),
     ECHO(
-        label = "Echo",
-        shortLabel = "Echo",
-        description = "Beat-synced echo repeats that trail smoothly into the next track",
+        labelRes = R.string.xmix_effect_echo,
+        shortLabelRes = R.string.xmix_effect_echo,
+        descriptionRes = R.string.txt_beat_synced_echo_repeats_that,
         tailBeats = 10,
     ),
     DUB_ECHO(
-        label = "Dub Echo",
-        shortLabel = "Dub",
-        description = "Bouncing left-right stereo echo with warm dark repeats",
+        labelRes = R.string.txt_dub_echo,
+        shortLabelRes = R.string.txt_dub,
+        descriptionRes = R.string.txt_bouncing_left_right_stereo_echo,
         forIncoming = false,
         tailBeats = 12,
     ),
     REVERB(
-        label = "Reverb Wash",
-        shortLabel = "Reverb",
-        description = "Spacious hall tail that melts the track into the atmosphere",
+        labelRes = R.string.txt_reverb_wash,
+        shortLabelRes = R.string.lab_effect_reverb,
+        descriptionRes = R.string.txt_spacious_hall_tail_that_melts,
         tailBeats = 12,
     ),
     LOW_PASS(
-        label = "Low-Pass Sweep",
-        shortLabel = "LPF",
-        description = "Warm muffled sweep like music playing from behind a club wall",
+        labelRes = R.string.txt_low_pass_sweep,
+        shortLabelRes = R.string.txt_lpf,
+        descriptionRes = R.string.txt_warm_muffled_sweep_like_music,
     ),
     HIGH_PASS(
-        label = "High-Pass Lift",
-        shortLabel = "HPF",
-        description = "Airy sweep that lifts the bass out so the next drop hits hard",
+        labelRes = R.string.txt_high_pass_lift_2,
+        shortLabelRes = R.string.txt_hpf,
+        descriptionRes = R.string.txt_airy_sweep_that_lifts_the,
     ),
     BACKSPIN(
-        label = "Vinyl Backspin",
-        shortLabel = "Spin",
-        description = "Classic DJ turntable pull-back right before the next song hits",
+        labelRes = R.string.txt_vinyl_backspin,
+        shortLabelRes = R.string.fx_knob_spin,
+        descriptionRes = R.string.txt_classic_dj_turntable_pull_back,
         forIncoming = false,
     ),
     TAPE_STOP(
-        label = "Tape Stop",
-        shortLabel = "Stop",
-        description = "Slows the track down to a stop like turning off a vinyl deck",
+        labelRes = R.string.txt_tape_stop,
+        shortLabelRes = R.string.account_import_stop,
+        descriptionRes = R.string.txt_slows_the_track_down_to,
         forIncoming = false,
     ),
     LOOP_ROLL(
-        label = "Loop Roll",
-        shortLabel = "Roll",
-        description = "Beat repeats faster and faster (1 → 1/2 → 1/4 → 1/8) into the drop",
+        labelRes = R.string.txt_loop_roll_2,
+        shortLabelRes = R.string.txt_roll,
+        descriptionRes = R.string.txt_beat_repeats_faster_and_faster,
         forIncoming = false,
     ),
     STUTTER_GATE(
-        label = "Stutter Gate",
-        shortLabel = "Gate",
-        description = "Rhythmic beat-synced chopper pulsing in time with the groove",
+        labelRes = R.string.txt_stutter_gate_2,
+        shortLabelRes = R.string.fx_kind_gate,
+        descriptionRes = R.string.txt_rhythmic_beat_synced_chopper_pulsing,
         forIncoming = false,
     ),
     RISER(
-        label = "Energy Riser",
-        shortLabel = "Riser",
-        description = "Sweeping white-noise swell that builds hype into the next track",
+        labelRes = R.string.txt_energy_riser,
+        shortLabelRes = R.string.txt_riser,
+        descriptionRes = R.string.txt_sweeping_white_noise_swell_that,
         forIncoming = false,
         tailBeats = 4,
     ),
     PHASER(
-        label = "Phaser Glide",
-        shortLabel = "Phase",
-        description = "Swooshing jet-plane stereo swirl across the transition",
+        labelRes = R.string.txt_phaser_glide_2,
+        shortLabelRes = R.string.txt_phase,
+        descriptionRes = R.string.txt_swooshing_jet_plane_stereo_swirl,
     ),
     LOFI_MELT(
-        label = "Lo-Fi Melt",
-        shortLabel = "Lo-Fi",
-        description = "Warm retro bit-crushed texture that dissolves across the mix",
+        labelRes = R.string.txt_lo_fi_melt_2,
+        shortLabelRes = R.string.txt_lo_fi,
+        descriptionRes = R.string.txt_warm_retro_bit_crushed_texture,
     ),
     ORBIT(
-        label = "3D Orbit",
-        shortLabel = "Orbit",
-        description = "Circling spatial stereo movement wrapping around your ears",
+        labelRes = R.string.txt_3d_orbit,
+        shortLabelRes = R.string.txt_orbit,
+        descriptionRes = R.string.txt_circling_spatial_stereo_movement_wrapping,
         tailBeats = 6,
     ),
     DAMPEN(
-        label = "Fade to Far",
-        shortLabel = "Far",
-        description = "Softly pulls the song into the distance behind the incoming track",
+        labelRes = R.string.txt_fade_to_far,
+        shortLabelRes = R.string.txt_far,
+        descriptionRes = R.string.txt_softly_pulls_the_song_into,
         forIncoming = false,
         tailBeats = 6,
     );
+
+    val label: String get() = appText(labelRes)
+    val shortLabel: String get() = appText(shortLabelRes)
+    val description: String get() = appText(descriptionRes)
 
     companion object {
         fun fromName(name: String?): MixItEffect =
@@ -120,25 +127,28 @@ enum class MixItEffect(
 
 /** How tempos align across a Mix It transition — plain English, no DJ jargon. */
 enum class MixItBeatMatchMode(
-    val label: String,
-    val subtitle: String,
+    @StringRes private val labelRes: Int,
+    @StringRes private val subtitleRes: Int,
 ) {
     AUTO(
-        label = "Smart Auto",
-        subtitle = "Automatically locks beats when tempos are close",
+        labelRes = R.string.txt_smart_auto,
+        subtitleRes = R.string.txt_automatically_locks_beats_when_tempos,
     ),
     MATCH_OUT(
-        label = "Match Song 1",
-        subtitle = "Adjusts Song 2 to match Song 1's beat during the mix",
+        labelRes = R.string.txt_match_song_1,
+        subtitleRes = R.string.txt_adjusts_song_2_to_match,
     ),
     MATCH_IN(
-        label = "Match Song 2",
-        subtitle = "Gently ramps Song 1 up to Song 2's beat before mixing",
+        labelRes = R.string.txt_match_song_2,
+        subtitleRes = R.string.txt_gently_ramps_song_1_up,
     ),
     OFF(
-        label = "Original Speeds",
-        subtitle = "Never changes either song's playback speed",
+        labelRes = R.string.txt_original_speeds,
+        subtitleRes = R.string.txt_never_changes_either_song_s,
     );
+
+    val label: String get() = appText(labelRes)
+    val subtitle: String get() = appText(subtitleRes)
 
     companion object {
         fun fromName(name: String?): MixItBeatMatchMode =
@@ -148,25 +158,28 @@ enum class MixItBeatMatchMode(
 
 /** What unconfigured pairs in a Mix It playlist do. */
 enum class MixItFallbackMode(
-    val label: String,
-    val description: String,
+    @StringRes private val labelRes: Int,
+    @StringRes private val descriptionRes: Int,
 ) {
     APP_DEFAULT(
-        label = "Your Transition Setting",
-        description = "Follows whatever you chose in Settings → Transitions (CrossMix by default)",
+        labelRes = R.string.txt_your_transition_setting,
+        descriptionRes = R.string.txt_follows_whatever_you_chose_in,
     ),
     CROSSMIX(
-        label = "CrossMix",
-        description = "Smart automatic DJ transitions for unconfigured songs",
+        labelRes = R.string.lab_transition_crossmix,
+        descriptionRes = R.string.txt_smart_automatic_dj_transitions_for,
     ),
     AUTO_CROSSFADE(
-        label = "Auto Crossfade",
-        description = "Simple 5-second smooth fade between unconfigured songs",
+        labelRes = R.string.xmix_auto,
+        descriptionRes = R.string.txt_simple_5_second_smooth_fade,
     ),
     OFF(
-        label = "No Transition",
-        description = "Play unconfigured songs straight through with no overlap",
+        labelRes = R.string.txt_no_transition,
+        descriptionRes = R.string.txt_play_unconfigured_songs_straight_through,
     );
+
+    val label: String get() = appText(labelRes)
+    val description: String get() = appText(descriptionRes)
 
     companion object {
         fun fromName(name: String?): MixItFallbackMode =
@@ -176,8 +189,8 @@ enum class MixItFallbackMode(
 
 /** One-tap curated DJ presets so anyone can sound like a pro instantly and tweak from there. */
 enum class MixItPreset(
-    val title: String,
-    val subtitle: String,
+    @StringRes private val titleRes: Int,
+    @StringRes private val subtitleRes: Int,
     val durationBeats: Int,
     val outEffect: MixItEffect,
     val inEffect: MixItEffect,
@@ -190,8 +203,8 @@ enum class MixItPreset(
     val beatMatchMode: MixItBeatMatchMode = MixItBeatMatchMode.AUTO,
 ) {
     SMOOTH_BLEND(
-        title = "Smooth Blend",
-        subtitle = "Effortless, balanced fade with clean bass hand-off",
+        titleRes = R.string.txt_smooth_blend,
+        subtitleRes = R.string.txt_effortless_balanced_fade_with_clean,
         durationBeats = 12,
         outEffect = MixItEffect.CROSSFADE,
         inEffect = MixItEffect.CROSSFADE,
@@ -203,8 +216,8 @@ enum class MixItPreset(
         swapFrac = 0.50f,
     ),
     CLUB_BASS_SWAP(
-        title = "Club Bass Swap",
-        subtitle = "Both tracks ride together, then the kick swaps dead on the beat",
+        titleRes = R.string.txt_club_bass_swap,
+        subtitleRes = R.string.txt_both_tracks_ride_together_then,
         durationBeats = 16,
         outEffect = MixItEffect.CROSSFADE,
         inEffect = MixItEffect.HIGH_PASS,
@@ -216,8 +229,8 @@ enum class MixItPreset(
         swapFrac = 0.50f,
     ),
     ECHO_DROP(
-        title = "Echo Drop",
-        subtitle = "Song 1 echoes out on the beat as Song 2 hits clean",
+        titleRes = R.string.txt_echo_drop,
+        subtitleRes = R.string.txt_song_1_echoes_out_on,
         durationBeats = 8,
         outEffect = MixItEffect.ECHO,
         inEffect = MixItEffect.NONE,
@@ -229,8 +242,8 @@ enum class MixItPreset(
         swapFrac = 0.78f,
     ),
     FILTER_RIDE(
-        title = "Filter Ride",
-        subtitle = "Warm low-pass melt out while Song 2 opens up bright",
+        titleRes = R.string.txt_filter_ride,
+        subtitleRes = R.string.txt_warm_low_pass_melt_out,
         durationBeats = 16,
         outEffect = MixItEffect.LOW_PASS,
         inEffect = MixItEffect.HIGH_PASS,
@@ -242,8 +255,8 @@ enum class MixItPreset(
         swapFrac = 0.50f,
     ),
     DREAMY_REVERB(
-        title = "Dreamy Reverb",
-        subtitle = "Floating hall wash that melts two vibes together",
+        titleRes = R.string.txt_dreamy_reverb,
+        subtitleRes = R.string.txt_floating_hall_wash_that_melts,
         durationBeats = 16,
         outEffect = MixItEffect.REVERB,
         inEffect = MixItEffect.REVERB,
@@ -255,8 +268,8 @@ enum class MixItPreset(
         swapFrac = 0.55f,
     ),
     VINYL_BACKSPIN(
-        title = "Vinyl Backspin",
-        subtitle = "Quick DJ turntable spin-back straight into the next track",
+        titleRes = R.string.txt_vinyl_backspin,
+        subtitleRes = R.string.txt_quick_dj_turntable_spin_back,
         durationBeats = 6,
         outEffect = MixItEffect.BACKSPIN,
         inEffect = MixItEffect.NONE,
@@ -268,8 +281,8 @@ enum class MixItPreset(
         swapFrac = 0.85f,
     ),
     TAPE_STOP_DROP(
-        title = "Tape Stop",
-        subtitle = "Deck powers down to a halt, then Song 2 drops in hard",
+        titleRes = R.string.txt_tape_stop,
+        subtitleRes = R.string.txt_deck_powers_down_to_a,
         durationBeats = 6,
         outEffect = MixItEffect.TAPE_STOP,
         inEffect = MixItEffect.NONE,
@@ -281,8 +294,8 @@ enum class MixItPreset(
         swapFrac = 0.86f,
     ),
     HYPE_LOOP_ROLL(
-        title = "Hype Loop Roll",
-        subtitle = "Rapid-fire beat roll build-up straight into the drop",
+        titleRes = R.string.txt_hype_loop_roll,
+        subtitleRes = R.string.txt_rapid_fire_beat_roll_build,
         durationBeats = 8,
         outEffect = MixItEffect.LOOP_ROLL,
         inEffect = MixItEffect.NONE,
@@ -294,8 +307,8 @@ enum class MixItPreset(
         swapFrac = 0.90f,
     ),
     LOFI_MELT(
-        title = "Lo-Fi Melt",
-        subtitle = "Retro crushed shimmer dissolving into the next song",
+        titleRes = R.string.txt_lo_fi_melt_2,
+        subtitleRes = R.string.txt_retro_crushed_shimmer_dissolving_into,
         durationBeats = 12,
         outEffect = MixItEffect.LOFI_MELT,
         inEffect = MixItEffect.LOFI_MELT,
@@ -307,8 +320,8 @@ enum class MixItPreset(
         swapFrac = 0.50f,
     ),
     SPATIAL_ORBIT(
-        title = "3D Orbit",
-        subtitle = "Songs swirl around your head as they trade places",
+        titleRes = R.string.txt_3d_orbit,
+        subtitleRes = R.string.txt_songs_swirl_around_your_head,
         durationBeats = 16,
         outEffect = MixItEffect.ORBIT,
         inEffect = MixItEffect.ORBIT,
@@ -319,6 +332,9 @@ enum class MixItPreset(
         bassSwap = true,
         swapFrac = 0.50f,
     );
+
+    val title: String get() = appText(titleRes)
+    val subtitle: String get() = appText(subtitleRes)
 
     fun applyTo(base: PlaylistTransition, beatMs: Double): PlaylistTransition {
         val targetDuration = (durationBeats * beatMs).toLong().coerceIn(MixItLimits.MinDurationMs, MixItLimits.MaxDurationMs)
@@ -333,8 +349,15 @@ enum class MixItPreset(
             bassSwap = bassSwap,
             swapFrac = swapFrac,
             beatMatchMode = beatMatchMode.name,
-            presetName = title,
+            // the stable id is saved; the name is translated when it is shown
+            presetName = name,
         )
+    }
+
+    companion object {
+        /** The shown name of a saved preset: its id translated, or the old text saved before ids (kept as it was) */
+        fun displayName(saved: String?): String? =
+            saved?.takeIf { it.isNotBlank() }?.let { s -> entries.firstOrNull { it.name == s }?.title ?: s }
     }
 }
 
@@ -379,7 +402,7 @@ data class MixItSpec(
                 inFadeEnd = iEnd,
                 bassSwap = t.bassSwap,
                 swapFrac = t.swapFrac.finiteIn(0.1f, 0.95f, 0.5f),
-                label = t.presetName?.takeIf { it.isNotBlank() } ?: outFx.label,
+                label = MixItPreset.displayName(t.presetName) ?: outFx.label,
                 outVoiceLevel = t.outVoiceLevel.finiteIn(0f, 1f, 1f),
                 outBassLevel = t.outBassLevel.finiteIn(0f, 1f, 1f),
                 outInstrumentLevel = t.outInstrumentLevel.finiteIn(0f, 1f, 1f),

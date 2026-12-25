@@ -101,4 +101,48 @@
     <string name="songdna_posted">Posted</string>
     <string name="songdna_image_saved">Image saved</string>
     <string name="songdna_share_text">%1$s, Song DNA on Dezzy</string>
+    <string name="songdna_family_body">By %1$s, by related artists and from the same genre.</string>
+    <string name="songdna_first_body">The first time you listened to it, at %1$s.</string>
+    <string name="songdna_hear_family">Play the family</string>
+    <string name="songdna_hear_mix">Play the mix</string>
+    <string name="songdna_listened_with_you">with you</string>
+    <string name="songdna_moment_dawn">It belongs to the small hours</string>
+    <string name="songdna_moment_morning">It belongs to the morning</string>
+    <string name="songdna_moment_afternoon">It belongs to the afternoon</string>
+    <string name="songdna_moment_night">It belongs to the night</string>
+    <string name="songdna_moment_body">%1$s at %2$s is its favourite time.</string>
+    <string name="songdna_month_yours">%1$s was all about it</string>
+    <string name="songdna_number">Your number %1$d</string>
+    <string name="songdna_number_two_body">Of everything by %1$s, only %2$s beats it.</string>
+    <string name="songdna_number_body">Among the ones by %1$s. In first place is %2$s.</string>
+    <string name="songdna_other_artist">Another artist</string>
+    <string name="songdna_partner_body">Sounds like %1$s.</string>
+    <string name="songdna_save_photo">Save photo</string>
+    <string name="songdna_shuffle">Shuffle</string>
+    <string name="songdna_week_of">Week of %1$s</string>
+    <string name="songdna_week_one_day">All of them on the same day: %1$s.</string>
+    <plurals name="songdna_family_count">
+        <item quantity="one">%d relative</item>
+        <item quantity="other">%d relatives</item>
+    </plurals>
+    <plurals name="songdna_month_body">
+        <item quantity="one">%d time that month. The thicker the rung, the more it played that week.</item>
+        <item quantity="other">%d times that month. The thicker the rung, the more it played that week.</item>
+    </plurals>
+    <plurals name="songdna_partner_yours">
+        <item quantity="one">You already have %d song by them.</item>
+        <item quantity="other">You already have %d songs by them.</item>
+    </plurals>
+    <plurals name="songdna_times_word">
+        <item quantity="one">time</item>
+        <item quantity="other">times</item>
+    </plurals>
+    <plurals name="songdna_week_best">
+        <item quantity="one">%1$d of them on %2$s.</item>
+        <item quantity="other">%1$d of them on %2$s.</item>
+    </plurals>
+    <plurals name="songdna_with_you">
+        <item quantity="one">%d time with you</item>
+        <item quantity="other">%d times with you</item>
+    </plurals>
 </resources>

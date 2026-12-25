@@ -54,6 +54,14 @@ import com.mochyy.mochymusic.ui.component.GlassPillBackground
 import com.mochyy.mochymusic.ui.component.GlassState
 import com.mochyy.mochymusic.ui.component.LocalMiniPillFrame
 import com.mochyy.mochymusic.ui.component.glassRoot
+import com.mochyy.mochymusic.ui.component.viaje.Viaje3d
+import com.mochyy.mochymusic.ui.component.viaje.ViajeLook
+import com.mochyy.mochymusic.ui.component.viaje.ViajePhase
+import com.mochyy.mochymusic.ui.component.viaje.ViajeShade
+import com.mochyy.mochymusic.ui.component.viaje.rememberViaje3d
+import com.mochyy.mochymusic.ui.component.viaje.viajeLook
+import com.mochyy.mochymusic.ui.component.viaje.viajeShade
+import com.mochyy.mochymusic.ui.screens.experiences.rememberReduceMotion
 import com.mochyy.mochymusic.ui.player.menu.SleepTimerSheet
 import com.mochyy.mochymusic.ui.theme.LocalAppPalette
 import kotlinx.coroutines.delay
@@ -194,6 +202,20 @@ private fun PodcastPlayerContent(
     }
     fun skip(delta: Long) { seek(currentTime + delta) }
 
+    // the talk scene in 3D behind the controls; if it fails the cover art comes back
+    val viaje = rememberViaje3d()
+    val viajeUp = viaje.phase != ViajePhase.Failed
+    val look = viajeLook()
+    val chapterCount = chapters.size
+    val fraction = if (duration > 0L) (currentTime.toFloat() / duration).coerceIn(0f, 1f) else 0f
+    LaunchedEffect(viaje.phase, episode.id, episode.image, chapterCount, chapterIndex) {
+        if (viaje.phase != ViajePhase.Ready) return@LaunchedEffect
+        episode.image?.let { viaje.covers["ep"] = it }
+        viaje.call("cancion('ep')")
+        viaje.call("va('charla',{n:$chapterCount,i:${chapterIndex.coerceAtLeast(0)}})")
+    }
+    LaunchedEffect(viaje.phase, playing) { viaje.call("suena($playing)") }
+    LaunchedEffect(viaje.phase, (fraction * 200).toInt()) { viaje.call("adelanta($fraction)") }
     BackHandler(enabled = chaptersOpen || transcriptOpen) {
         if (chaptersOpen) chaptersOpen = false else transcriptOpen = false
     }
@@ -205,6 +227,18 @@ private fun PodcastPlayerContent(
                 PodcastTranscriptView(episode, transcript, transcriptLoading, transcriptError, currentTime, duration,
                     playing, { transcriptOpen = false }, ::seek, ::skip, toggle)
             } else {
+                if (viajeUp) {
+                    Box(Modifier.fillMaxWidth().height(430.dp).align(Alignment.TopCenter)) {
+                        androidx.compose.runtime.CompositionLocalProvider(
+                            com.mochyy.mochymusic.ui.component.LocalSceneGlass provides remember(glass) { listOf(glass) },
+                        ) { Viaje3d("podcast", viaje, look, rememberReduceMotion(), Modifier.fillMaxSize()) }
+                        ViajeShade(130.dp, Modifier.align(Alignment.BottomCenter), color = when (look) {
+                            ViajeLook.Dark -> Color.Black
+                            ViajeLook.Light -> Color(0xFFF4F2F3)
+                            ViajeLook.Clear -> viajeShade()
+                        })
+                    }
+                }
                 Column(Modifier.fillMaxSize().statusBarsPadding()) {
                     Box(Modifier.fillMaxWidth().height(54.dp).padding(horizontal = 8.dp)) {
                         RadioIconButton(R.drawable.expand_more, R.string.podcast_close, Modifier.align(Alignment.CenterStart), onClick = collapse)
@@ -230,7 +264,7 @@ private fun PodcastPlayerContent(
                     LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 16.dp, bottom = 28.dp)) {
                         item {
                             Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
-                                PodcastArtwork(episode.image, episode.title, Modifier.widthIn(max = 300.dp).fillMaxWidth()
+                                if (viajeUp) Spacer(Modifier.widthIn(max = 300.dp).fillMaxWidth().aspectRatio(1f)) else PodcastArtwork(episode.image, episode.title, Modifier.widthIn(max = 300.dp).fillMaxWidth()
                                     .aspectRatio(1f).shadow(24.dp, RoundedCornerShape(28.dp)), 28.dp)
                             }
                             Spacer(Modifier.height(20.dp))

@@ -29,7 +29,6 @@ import androidx.compose.material.icons.rounded.Remove
 import androidx.compose.material.icons.rounded.Videocam
 import androidx.compose.material.icons.rounded.Visibility
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ModalBottomSheet
@@ -63,6 +62,8 @@ import com.mochyy.mochymusic.clips.loops.LoopsVideo
 import com.mochyy.mochymusic.constants.ClipsHideSensitiveKey
 import com.mochyy.mochymusic.constants.ClipsMusicOnlyKey
 import com.mochyy.mochymusic.constants.ClipsWifiOnlyKey
+import com.mochyy.mochymusic.ui.component.SkeletonLines
+import com.mochyy.mochymusic.ui.component.SkeletonMark
 import com.mochyy.mochymusic.ui.screens.recognize.PillButton
 import com.mochyy.mochymusic.utils.rememberPreference
 
@@ -83,7 +84,7 @@ internal fun CompleteSheet(
         Column(Modifier.fillMaxWidth().navigationBarsPadding().padding(horizontal = 20.dp, vertical = 8.dp)) {
             when (state) {
                 is CompleteUi.Working -> Row(Modifier.fillMaxWidth().padding(vertical = 24.dp), verticalAlignment = Alignment.CenterVertically) {
-                    CircularProgressIndicator(color = Peach, modifier = Modifier.size(28.dp))
+                    SkeletonMark(modifier = Modifier.size(28.dp), color = Peach)
                     Spacer(Modifier.width(16.dp))
                     Text(stringResource(R.string.clips_complete_listening), color = Color.White, fontSize = 17.sp)
                 }
@@ -208,7 +209,7 @@ internal fun DecideSheet(
             text = {
                 val items = list
                 when {
-                    items == null -> CircularProgressIndicator(color = Peach)
+                    items == null -> SkeletonLines(color = Peach)
                     items.isEmpty() -> Text(stringResource(R.string.clips_report_failed), color = Color.White)
                     else -> Column(Modifier.verticalScroll(rememberScrollState())) {
                         items.forEach { (key, title) ->

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="supplemental_support_title">Поддержи развитие Mochy!</string>
+    <string name="supplemental_support_body">Спасибо, что пробуешь приложение! Кстати, Mochy Music всегда будет бесплатным и твоим навсегда! &lt;3\n\nНам очень поможет любая твоя поддержка разработчика!! &lt;3\nДаже звезда репозиторию Mochy уже многое значит. И ещё раз спасибо!</string>
+    <string name="supplemental_install_permission">Разреши «Установку неизвестных приложений» для Dezzy, а затем снова нажми «Установить здесь».</string>
+    <plurals name="supplemental_add_song_count">
+        <item quantity="one">Добавить %1$d трек</item>
+        <item quantity="few">Добавить %1$d трека</item>
+        <item quantity="many">Добавить %1$d треков</item>
+        <item quantity="other">Добавить %1$d трека</item>
+    </plurals>
+    <plurals name="supplemental_song_count">
+        <item quantity="one">%1$d трек</item>
+        <item quantity="few">%1$d трека</item>
+        <item quantity="many">%1$d треков</item>
+        <item quantity="other">%1$d трека</item>
+    </plurals>
+</resources>

@@ -44,7 +44,7 @@ internal fun Modifier.videoStageKeyboardShortcuts(
         val manager = EnhancedPlayerManager.getInstance()
         val player = manager.getPlayer()
         val step = session.prefs.doubleTapSeekSeconds * 1000L
-        val position = player?.currentPosition ?: screenState.currentPosition
+        val position = if (player != null) manager.getCurrentPosition() else screenState.currentPosition
         val target = if (forward) (position + step).coerceAtMost(screenState.duration) else (position - step).coerceAtLeast(0L)
         if (playerState.isLive || player?.isCurrentMediaItemLive == true) manager.seekToLiveTimeline(target) else manager.seekTo(target)
         val stepSeconds = session.prefs.doubleTapSeekSeconds

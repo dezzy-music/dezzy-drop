@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="platform_generated_empty">Burada \"%1$s\" ilə uyğun heç nə yoxdur</string>
+    <string name="platform_stats_pair">%1$s · %2$s</string>
+    <string name="platform_artist_monthly_listeners">Ayda %1$s dinləyici</string>
+    <string name="platform_stats_ruler_description">%1$s göstərilir. Başqasını seçmək üçün sürüşdürün.</string>
+    <string name="platform_volume_level">Səs səviyyəsi</string>
+    <string name="platform_audio_available">Əlçatandır</string>
+    <string name="platform_external_speaker">Xarici dinamik</string>
+    <string name="platform_audio_load_failed">Cihazları yükləmək olmadı: %1$s</string>
+    <string name="platform_cast_play_first">Ötürmək üçün əvvəlcə mahnı oxudun</string>
+    <string name="platform_cast_stop">Ötürməni dayandır</string>
+    <string name="platform_cast_target">Bura ötür</string>
+    <string name="platform_cast_none">Cast cihazı tapılmadı</string>
+    <string name="platform_cast_same_wifi">Cihazınızın eyni Wi-Fi şəbəkəsində olduğuna əmin olun</string>
+</resources>

@@ -41,7 +41,7 @@
 
     <string name="profiles_delete_title">Supprimer %1$s ?</string>
     <string name="profiles_delete_body">Sa bibliothèque, son historique, ses paramètres, ses connexions et ses téléchargements sont supprimés de ce téléphone. Cette action est irréversible.</string>
-    <string name="profiles_delete_last_body">C\'est le dernier profil. Tout est supprimé et Mochy repart de zéro avec la configuration. Cette action est irréversible.</string>
+    <string name="profiles_delete_last_body">C\'est le dernier profil. Tout est supprimé et Dezzy repart de zéro avec la configuration. Cette action est irréversible.</string>
     <string name="profiles_delete_passcode">Saisissez son code d\'accès pour supprimer</string>
     <string name="profiles_delete_confirm">Supprimer</string>
 
@@ -62,4 +62,14 @@
     <string name="profiles_backup_question_hint">Une question à laquelle vous seul(e) pouvez répondre</string>
     <string name="profiles_backup_saved">Question de secours enregistrée</string>
     <string name="profiles_save">Enregistrer</string>
+    <string name="profiles_mochy_page">Page Dezzy</string>
+    <string name="profiles_edit_home">Modifier l\'accueil</string>
+    <string name="profiles_switch_to">passer à</string>
+    <string name="edit_home_subtitle">Faites glisser pour réorganiser, balayez à gauche pour retirer</string>
+    <string name="edit_home_hidden">Rajouter</string>
+    <string name="edit_home_remove_cd">Retirer la catégorie</string>
+    <string name="edit_home_add_cd">Rajouter la catégorie</string>
+    <string name="edit_home_reorder_cd">Glisser pour réorganiser</string>
+    <string name="home_section_recommendations">Sélectionné pour vous</string>
+    <string name="home_section_discover_feed">Fil Découverte</string>
 </resources>

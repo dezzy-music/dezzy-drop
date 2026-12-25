@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="extras_back">Zurück</string>
+    <string name="extras_nothing_playing">Spiele zuerst einen Song ab</string>
+    <string name="extras_nothing_playing_hint">Starte einen Song und komm dann hierher zurück.</string>
+    <string name="extras_reading">Der Song wird angehört…</string>
+    <string name="extras_no_beats">Ich konnte den Takt dieses Songs nicht finden. Du kannst trotzdem von Hand einen Abschnitt wählen.</string>
+    <string name="extras_unavailable_here">Dieser Song kann hier nicht gelesen werden. Er muss von deinem Handy oder aus dem Internet laufen.</string>
+
+    <string name="exp_loop_title">Endloser Song</string>
+    <string name="exp_loop_subtitle">Dein Lieblingsteil in Dauerschleife, ohne hörbare Naht</string>
+    <string name="exp_radio_edit_title">Radio-Edit</string>
+    <string name="exp_radio_edit_subtitle">Eine kürzere Version des Songs</string>
+    <string name="exp_practice_title">Song üben</string>
+    <string name="exp_practice_subtitle">Ein Stück wiederholen, langsamer, gleiche Tonhöhe</string>
+    <string name="exp_blind_title">Blindverkostung</string>
+    <string name="exp_blind_subtitle">Songs bewerten, ohne zu wissen, welcher es ist</string>
+    <string name="exp_diary_title">Hörtagebuch</string>
+    <string name="exp_diary_subtitle">Jeder Tag, für dich aufgeschrieben</string>
+    <string name="exp_capsule_title">Tageskapsel</string>
+    <string name="exp_capsule_subtitle">Dein Tag in Covern</string>
+    <string name="exp_dig_title">Archäologie</string>
+    <string name="exp_dig_subtitle">Was du um diese Zeit gehört hast, Jahr für Jahr</string>
+
+    <string name="part_intro">Intro</string>
+    <string name="part_chorus">Refrain</string>
+    <string name="part_bridge">Bridge</string>
+    <string name="part_final">Ende</string>
+    <string name="part_numbered">Teil %1$d</string>
+
+    <string name="loop_lap">Runde %1$d</string>
+    <string name="loop_running_sub">%1$s, %2$d Sekunden</string>
+    <string name="loop_pick_hint">Ziehe an den Griffen, um den Abschnitt zu wählen</string>
+    <string name="loop_parts_title">Teile, die nahtlos passen</string>
+    <string name="loop_blend">Übergang mischen</string>
+    <string name="loop_blend_sub">Glättet die Verbindung zwischen Ende und Anfang</string>
+    <string name="loop_stop_after">Stoppen nach</string>
+    <string name="loop_never">Nie</string>
+    <string name="loop_hear_join">Übergang hören</string>
+    <string name="loop_start">Starten</string>
+    <string name="loop_continue">Song weiterlaufen lassen</string>
+    <string name="loop_continue_hint">Nach dieser Runde, ohne Unterbrechung</string>
+    <string name="loop_leaving">Geht nach dieser Runde weiter</string>
+    <string name="loop_stop">Stopp</string>
+    <string name="loop_part_range">%1$s bis %2$s</string>
+    <plurals name="loop_bars">
+        <item quantity="one">%d Takt</item>
+        <item quantity="other">%d Takte</item>
+    </plurals>
+    <plurals name="loop_laps">
+        <item quantity="one">%d Runde</item>
+        <item quantity="other">%d Runden</item>
+    </plurals>
+
+    <string name="radio_less">%1$s kürzer als das Original</string>
+    <string name="radio_already_short">Dieser Song ist schon kurz</string>
+    <string name="radio_tap_hint">Tippe auf ein Stück, um es zu entfernen oder zurückzuholen</string>
+    <string name="radio_no_bars">Ich habe in diesem Song keine sauberen Schnittpunkte gefunden.</string>
+    <string name="radio_hear_cuts">Schnitte hören</string>
+    <string name="radio_stop_cuts">Stopp</string>
+    <string name="radio_save">Speichern</string>
+    <string name="radio_saved">Gespeichert</string>
+    <string name="radio_reset">Zurück zum automatischen Schnitt</string>
+    <string name="radio_your_version">Deine Version %1$s</string>
+    <string name="radio_original">Original %1$s</string>
+    <string name="radio_auto_title">Meine Version automatisch abspielen</string>
+    <string name="radio_auto_on">Deine gespeicherten Schnitte werden beim Abspielen angewendet</string>
+    <string name="radio_auto_off">Das Original wird gespielt</string>
+
+    <string name="practice_speed">Tempo</string>
+    <string name="practice_pitch">Tonhöhe</string>
+    <string name="practice_original">Original</string>
+    <string name="practice_key_shift">Tonart %1$+d</string>
+    <string name="practice_mark_hint">Ziehe an den Griffen, um das Stück zu markieren</string>
+    <string name="practice_no_lyrics">Für diesen Song gibt es keinen Text</string>
+    <string name="practice_loop_range">%1$s bis %2$s</string>
+    <string name="practice_loop_off">Nichts markiert: der ganze Song läuft</string>
+    <string name="practice_pitch_down">Tiefer</string>
+    <string name="practice_pitch_up">Höher</string>
+
+    <string name="blind_step">%1$d von %2$d</string>
+    <string name="blind_how_much">Wie gefällt es dir?</string>
+    <string name="blind_stars">%1$d von 5</string>
+    <string name="blind_not_for_me">Nicht meins</string>
+    <string name="blind_love">Liebe ich</string>
+    <string name="blind_i_know">Ich kenne es</string>
+    <string name="blind_next">Weiter</string>
+    <string name="blind_finish">Ergebnis ansehen</string>
+    <string name="blind_wrapped">Ein eingepackter Song</string>
+    <string name="blind_need_songs">Du brauchst mindestens 6 Songs in deiner Bibliothek, um das zu probieren.</string>
+    <string name="blind_surprise_title">%1$s war dein Favorit</string>
+    <string name="blind_surprise_body">Du spielst ihn seltener, blind kam er auf Platz eins.</string>
+    <string name="blind_match_title">Deine Ohren stimmen mit dir überein</string>
+    <string name="blind_match_body">%1$s, dein Blind-Favorit, spielst du auch oft.</string>
+    <string name="blind_not_enough">Du hast zu viele Songs erkannt, um zu vergleichen. Probiere eine neue Runde.</string>
+    <string name="blind_most_played">Meistgespielt</string>
+    <string name="blind_blind">Blind</string>
+    <string name="blind_save_favs">Favoriten sichern</string>
+    <string name="blind_another">Nochmal</string>
+    <string name="blind_saved">Als Playlist gespeichert</string>
+    <string name="blind_playlist_name">Blind-Favoriten</string>
+    <string name="blind_volume_note">Jeder Song behält seine eigene Lautstärke, ein lauterer Master kann also besser klingen.</string>
+
+    <plurals name="diary_summary">
+        <item quantity="one">%1$d Moment, %2$s Musik</item>
+        <item quantity="other">%1$d Momente, %2$s Musik</item>
+    </plurals>
+    <string name="diary_empty">An diesem Tag gibt es noch keine Musik.</string>
+    <string name="diary_only_here">Nur auf diesem Telefon</string>
+    <string name="diary_prev_day">Vorheriger Tag</string>
+    <string name="diary_next_day">Nächster Tag</string>
+    <string name="diary_note_plain">Du hast ihn gehört.</string>
+    <string name="diary_note_temp">Lief bei %1$d Grad.</string>
+    <string name="diary_note_cond">Lief, als es %1$s war.</string>
+    <string name="diary_note_both">Lief, als es %1$s war, bei %2$d Grad.</string>
+    <plurals name="diary_note_repeat">
+        <item quantity="one">Du hast ihn einmal gehört.</item>
+        <item quantity="other">Du hast ihn %d-mal gespielt.</item>
+    </plurals>
+    <string name="diary_when">Wann</string>
+    <string name="diary_where">Wo</string>
+    <string name="diary_listen">Anhören</string>
+    <string name="diary_edit">Korrigieren</string>
+    <string name="diary_edit_title">Notiz korrigieren</string>
+    <string name="diary_save">Speichern</string>
+    <string name="diary_cancel">Abbrechen</string>
+    <string name="cond_sol">sonnig</string>
+    <string name="cond_nubes">bewölkt</string>
+    <string name="cond_niebla">neblig</string>
+    <string name="cond_lluvia">regnerisch</string>
+    <string name="cond_tormenta">stürmisch</string>
+    <string name="cond_nieve">schneeig</string>
+    <string name="cond_viento">windig</string>
+
+    <string name="capsule_your_day">Dein %1$s klang nach</string>
+    <string name="capsule_from">Vom %1$s</string>
+    <string name="capsule_to">bis zum %1$s</string>
+    <string name="capsule_all_in">Alles am %1$s</string>
+    <string name="tod_morning">Morgen</string>
+    <string name="tod_afternoon">Nachmittag</string>
+    <string name="tod_night">Abend</string>
+    <plurals name="capsule_minutes">
+        <item quantity="one">%d Minute</item>
+        <item quantity="other">%d Minuten</item>
+    </plurals>
+    <plurals name="capsule_new_songs">
+        <item quantity="one">%d neuer Song</item>
+        <item quantity="other">%d neue Songs</item>
+    </plurals>
+    <string name="capsule_share">Teilen</string>
+    <string name="capsule_save">Speichern</string>
+    <string name="capsule_saved">In deinen Bildern gespeichert</string>
+    <string name="capsule_save_failed">Das Bild konnte nicht gespeichert werden</string>
+    <string name="capsule_empty">Höre heute etwas, dann erscheint hier deine Kapsel.</string>
+    <string name="capsule_share_title">Kapsel teilen</string>
+
+    <string name="dig_your_date">Dein %1$s</string>
+    <string name="dig_discovered">Der Tag der Entdeckung</string>
+    <string name="dig_empty">Hier ist noch nichts vergraben. Frühere Jahre an diesem Datum erscheinen, wenn dein Verlauf wächst.</string>
+    <plurals name="dig_times">
+        <item quantity="one">Einmal</item>
+        <item quantity="other">%d-mal</item>
+    </plurals>
+    <plurals name="dig_play_all">
+        <item quantity="one">Dieses Jahr hören</item>
+        <item quantity="other">Alle %d Jahre hören</item>
+    </plurals>
+</resources>

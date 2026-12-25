@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="videos_coming_soon">Bientôt</string>
+    <string name="videos_credit_flow">Videos based on Flow by A-EDev</string>
+    <string name="videos_drawer_menu">Menu</string>
+    <string name="videos_drawer_shorts">Shorts</string>
+    <string name="videos_drawer_channels">Vos chaînes</string>
+    <string name="videos_drawer_playlists">Playlists</string>
+    <string name="videos_drawer_notes">Notes</string>
+    <string name="videos_drawer_settings">Paramètres vidéo</string>
+    <string name="watch_in_videos">Regarder dans Vidéos</string>
+    <string name="watch_in_videos_not_found">Aucune vidéo trouvée pour ce titre</string>
+    <string name="artist_view_channel">Voir la chaîne</string>
+    <string name="channel_open_in_music">Ouvrir dans Musique</string>
+    <string name="search_see_more_in_videos">Voir plus dans Vidéos</string>
+    <string name="library_downloaded_videos">Vidéos téléchargées</string>
+    <string name="library_downloaded_videos_search">Rechercher dans les vidéos téléchargées</string>
+    <string name="vid_import_youtube_account_header">Compte YouTube</string>
+    <string name="vid_import_youtube_account_title">Importer depuis mon compte YouTube</string>
+    <string name="vid_import_youtube_account_summary">Copier abonnements, playlists, J\'aime, À regarder plus tard et historique (optionnel)</string>
+    <string name="vid_import_youtube_account_not_signed_in">Connectez-vous d\'abord à votre compte YouTube dans Paramètres → Compte.</string>
+    <string name="vid_import_youtube_account_history">Historique YouTube</string>
+    <string name="vid_import_youtube_account_importing">Importation depuis YouTube…</string>
+    <string name="vid_import_youtube_account_done">Importé : %1$s</string>
+</resources>

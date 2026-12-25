@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fcast_drm">Esta película está protegida y no se puede mandar a la tele. Sigue en tu teléfono.</string>
+    <string name="fcast_torrent">Este enlace es un torrent y Dezzy no puede mandarlos a la tele. Sigue en tu teléfono.</string>
+    <string name="fcast_torrent_preparing">Preparando el torrent…</string>
+    <string name="fcast_torrent_status">Preparando el torrent · %1$s · %2$d personas</string>
+    <string name="fcast_torrent_no_seeds">Nadie está compartiendo este torrent ahora. Prueba otra fuente o sigue en tu teléfono.</string>
+    <string name="fcast_torrent_failed">No se pudo abrir este torrent para la tele. Prueba otra fuente o sigue en tu teléfono.</string>
+    <string name="fcast_cancel">Cancelar</string>
+    <string name="fcast_no_link">No hay enlace de video para mandar a la tele. Sigue en tu teléfono.</string>
+    <string name="fcast_no_address">Dezzy no llega a la tele desde esta red Wi-Fi. Sigue en tu teléfono.</string>
+    <string name="fcast_trying_other">Esa fuente no funcionó en la tele. Probando otra.</string>
+    <string name="fcast_fail_video_format">Esta tele no puede reproducir la imagen de esta película (es HEVC, 4K o un formato parecido). Vuelve a tu teléfono.</string>
+    <string name="fcast_fail_video_big">La imagen es más grande o más rápida de lo que acepta esta tele (más de 1080p, más de 30 cuadros o 10 bits). Vuelve a tu teléfono.</string>
+    <string name="fcast_fail_audio">El sonido de esta película saldría en silencio en la tele y este teléfono no puede convertirlo. Vuelve a tu teléfono.</string>
+    <string name="fcast_fail_source">La tele no pudo abrir esta película y las otras fuentes también fallaron. Vuelve a tu teléfono.</string>
+    <string name="fcast_video_local_format">Este video no se puede mandar a la tele. Necesita H.264 hasta 1080p a 30 cuadros, con sonido AAC o MP3. Se queda en tu teléfono.</string>
+    <string name="fcast_video_none">Dezzy no consiguió una versión de este video que la tele pueda reproducir. Se queda en tu teléfono.</string>
+    <string name="fcast_video_ended">El video terminó en la tele.</string>
+    <string name="fcast_video_preparing">Preparando el video para tu tele…</string>
+    <string name="fcast_video_lower_quality">Dezzy bajó la calidad para que el video siga en la tele.</string>
+    <string name="fcast_video_slow">Tu teléfono tarda en preparar el video. Dezzy guardará unos segundos más antes de empezar.</string>
+    <string name="fcast_video_missing_start">A la descarga le falta el inicio. Descarga el video otra vez con Dezzy.</string>
+    <string name="fcast_video_prepare_failed">Dezzy no pudo preparar este video para tu tele. Intenta abrirlo en el teléfono o descargarlo otra vez.</string>
+    <string name="fcast_video_picture_failed">Dezzy no pudo preparar la imagen para tu tele. Prueba otra fuente o sigue en el teléfono.</string>
+    <string name="fcast_video_size_failed">Dezzy no pudo preparar la imagen para tu tele. Prueba una copia más pequeña o sigue en el teléfono.</string>
+    <string name="fcast_video_sound_failed">Dezzy no pudo preparar el sonido para tu tele. Prueba otra fuente o sigue en el teléfono.</string>
+</resources>

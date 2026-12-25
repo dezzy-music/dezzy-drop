@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dj_card_tagline">आपका DJ · %1$s</string>
+    <string name="dj_card_today">आज मैं %1$s चला रहा हूँ।</string>
+    <string name="dj_card_join3">%1$s, %2$s और %3$s</string>
+    <string name="dj_card_today_none">मैं आपका सेशन उसी से बनाता हूँ जो आप सुनते हैं।</string>
+    <string name="dj_card_today_short">आज: %1$s और %2$d अन्य</string>
+    <string name="dj_card_today_short_one">आज: %1$s</string>
+    <string name="dj_card_mood_cd">मूड चुनें, अभी %1$s</string>
+    <string name="dj_card_open_cd">आपका DJ, बूथ खोलें</string>
+    <string name="dj_card_on_air">ऑन एयर · %1$s</string>
+    <string name="dj_card_open">बूथ खोलें</string>
+    <string name="dj_card_follows">अगला: %1$s।</string>
+    <string name="dj_card_end_title">सेशन खत्म करें?</string>
+    <string name="dj_card_end_body">संगीत चलता रहेगा, DJ बस बोलना बंद करेगा।</string>
+    <string name="dj_card_keep">जारी रखें</string>
+    <string name="dj_card_first_label">अपने DJ से मिलें</string>
+    <string name="dj_card_first_title">नमस्ते, मैं\nआपका DJ हूँ</string>
+    <string name="dj_card_first_body">मैं आपके सुने गानों से सेशन बनाता हूँ और गानों के बीच बोलता हूँ। अपनी keys आप लाते हैं।</string>
+    <string name="dj_card_first_short">अपनी keys के साथ</string>
+    <string name="dj_card_meet">मुझसे मिलें</string>
+    <string name="dj_card_offline_tag">आपका DJ · %1$s · ऑफ़लाइन</string>
+    <string name="dj_card_offline_title">कोई कनेक्शन नहीं</string>
+    <string name="dj_card_offline_body">मैं आपका सहेजा संगीत चलाता हूँ, और नेटवर्क होने पर अपनी आवाज़ के साथ लौटता हूँ।</string>
+    <string name="dj_card_offline_start">सहेजे संगीत से शुरू करें</string>
+    <string name="dj_card_offline_none">कनेक्ट करें ताकि DJ आपका सेशन बना सके</string>
+    <string name="dj_card_offline_short">आपका सहेजा संगीत चलता रहता है</string>
+    <plurals name="dj_card_talk_in">
+        <item quantity="one">%1$d गाने में मैं फिर बात करूँगा।</item>
+        <item quantity="other">%1$d गानों में मैं फिर बात करूँगा।</item>
+    </plurals>
+</resources>

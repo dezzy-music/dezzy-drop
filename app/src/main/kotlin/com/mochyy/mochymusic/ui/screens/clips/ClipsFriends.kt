@@ -3,6 +3,7 @@
 
 package com.mochyy.mochymusic.ui.screens.clips
 
+import com.mochyy.mochymusic.ui.component.SkeletonMark
 import com.mochyy.mochymusic.social.SocialFeatures
 
 import android.content.Context
@@ -38,7 +39,6 @@ import androidx.compose.material.icons.rounded.Lock
 import androidx.compose.material.icons.rounded.MoreVert
 import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -126,7 +126,7 @@ internal fun FriendsClipsContent(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center,
         ) {
-            CircularProgressIndicator(color = FriendAccent)
+            SkeletonMark(modifier = Modifier.size(width = 72.dp, height = 24.dp), color = FriendAccent)
             Spacer(Modifier.height(16.dp))
             Text(stringResource(R.string.clips_loading), color = Color.White, fontSize = 16.sp)
         }
@@ -383,7 +383,7 @@ private fun FriendClipPage(
             Icon(Icons.Rounded.PlayArrow, null, tint = Color.White.copy(alpha = 0.9f), modifier = Modifier.align(Alignment.Center).size(72.dp))
         }
         if (isCurrent && canPlay && !ready && !failed) {
-            CircularProgressIndicator(color = FriendAccent, modifier = Modifier.align(Alignment.Center))
+            SkeletonMark(modifier = Modifier.align(Alignment.Center).size(width = 72.dp, height = 24.dp), color = FriendAccent)
         }
         if (isCurrent && failed) {
             Text(

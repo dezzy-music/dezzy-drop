@@ -10,14 +10,21 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.ClickableText
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.rounded.CheckCircle
@@ -25,8 +32,10 @@ import androidx.compose.material.icons.rounded.Error
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
+import androidx.compose.material3.LargeTopAppBar
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBarDefaults
@@ -39,12 +48,23 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextDecoration
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.compose.ui.graphics.Color
 import androidx.core.content.ContextCompat
 import androidx.core.content.FileProvider
 import androidx.navigation.NavHostController
@@ -53,51 +73,32 @@ import androidx.work.OneTimeWorkRequestBuilder
 import androidx.work.WorkInfo
 import androidx.work.WorkManager
 import androidx.work.workDataOf
+import coil3.compose.AsyncImage
 import com.mochyy.mochymusic.BuildConfig
 import com.mochyy.mochymusic.R
-import coil3.compose.AsyncImage
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.layout.ContentScale
-import com.mochyy.mochymusic.core.updater.downloadmanager.UpdateDownloadWorker
 import com.mochyy.mochymusic.core.updater.downloadmanager.DownloadNotificationManager
+import com.mochyy.mochymusic.core.updater.downloadmanager.UpdateDownloadWorker
+import com.mochyy.mochymusic.i18n.appText
+import com.mochyy.mochymusic.ui.component.AnimatedActionButton
+import com.mochyy.mochymusic.ui.component.ChangelogItem
+import com.mochyy.mochymusic.ui.component.ErrorSnackbar
+import com.mochyy.mochymusic.ui.component.ExpressiveIconButton
+import com.mochyy.mochymusic.ui.component.SkeletonMark
+import com.mochyy.mochymusic.ui.component.detachedItemShape
+import com.mochyy.mochymusic.ui.component.endItemShape
+import com.mochyy.mochymusic.ui.component.leadingItemShape
+import com.mochyy.mochymusic.ui.component.middleItemShape
+import java.io.File
+import java.net.URL
+import java.time.LocalDateTime
+import java.time.format.DateTimeFormatter
+import java.util.regex.Pattern
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.json.JSONArray
 import org.json.JSONObject
-import java.io.File
-import java.net.URL
-import java.time.LocalDateTime
-import java.time.format.DateTimeFormatter
-import java.util.regex.Pattern
-import com.mochyy.mochymusic.ui.component.ChangelogItem
-import com.mochyy.mochymusic.ui.component.leadingItemShape
-import com.mochyy.mochymusic.ui.component.middleItemShape
-import com.mochyy.mochymusic.ui.component.endItemShape
-import com.mochyy.mochymusic.ui.component.detachedItemShape
-import com.mochyy.mochymusic.ui.component.AnimatedActionButton
-import com.mochyy.mochymusic.ui.component.ExpressiveIconButton
-import com.mochyy.mochymusic.ui.component.ErrorSnackbar
-import androidx.compose.ui.text.AnnotatedString
-import androidx.compose.ui.text.SpanStyle
-import androidx.compose.ui.text.buildAnnotatedString
-import androidx.compose.ui.text.withStyle
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.asPaddingValues
-import androidx.compose.foundation.layout.navigationBars
-import androidx.compose.foundation.layout.widthIn
-import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.LargeTopAppBar
-import androidx.compose.material3.SnackbarHostState
-import androidx.compose.ui.input.nestedscroll.nestedScroll
-import androidx.compose.ui.input.nestedscroll.nestedScroll
-import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.res.painterResource
-import androidx.compose.foundation.text.ClickableText
-import androidx.compose.ui.text.style.TextDecoration
 
 data class ChangelogSection(val title: String, val items: List<String>)
 
@@ -313,7 +314,7 @@ fun UpdateScreen(navController: NavHostController) {
                                                         downloadedFile = null
                                                         downloadProgress = 0f
                                                         scope.launch {
-                                                            snackbarHostState.showSnackbar("Update signature verification failed")
+                                                            snackbarHostState.showSnackbar(appText(R.string.txt_update_signature_verification_failed))
                                                         }
                                                     }
                                                 }
@@ -367,9 +368,7 @@ fun UpdateScreen(navController: NavHostController) {
                     ) {
                         when (val currentStatus = status) {
                             is MochyUpdateStatus.Checking -> {
-                                androidx.compose.material3.ContainedLoadingIndicator(
-                                    modifier = Modifier.size(64.dp)
-                                )
+                                SkeletonMark(modifier = Modifier.size(64.dp))
                             }
 
                             is MochyUpdateStatus.NoUpdate -> {
@@ -634,6 +633,9 @@ fun isNewerVersion(latestVersion: String, currentVersion: String): Boolean {
     return false
 }
 
+internal fun canUseMochyRepoUpdater(packageName: String): Boolean =
+    packageName == "com.mochyy.mochymusic"
+
 suspend fun checkForUpdate(
     context: Context,
     onSuccess: (tag: String, isAvailable: Boolean, changelog: List<ChangelogSection>, size: String, date: String, description: String?, imageUrl: String?, apkUrl: String?) -> Unit,
@@ -641,11 +643,16 @@ suspend fun checkForUpdate(
 ) {
     withContext(Dispatchers.IO) {
         try {
+            val currentVersion = BuildConfig.VERSION_NAME
+            if (!canUseMochyRepoUpdater(context.packageName)) {
+                withContext(Dispatchers.Main) {
+                    onSuccess(currentVersion, false, emptyList(), "", "", null, null, null)
+                }
+                return@withContext
+            }
             val url = URL("https://api.github.com/repos/realidkroo/Mochy-Music/releases")
             val json = url.openStream().bufferedReader().use { it.readText() }
             val releases = JSONArray(json)
-
-            val currentVersion = BuildConfig.VERSION_NAME
             val betaEnabled = getBetaUpdatesSetting(context)
 
             var isNightlyUpdate = false
@@ -699,7 +706,7 @@ suspend fun checkForUpdate(
 
                 val changelogList = mutableListOf<ChangelogSection>()
                 val headCommit = nightlyRunObject.optJSONObject("head_commit")
-                val commitMessage = headCommit?.optString("message") ?: "New features and bug fixes"
+                val commitMessage = headCommit?.optString("message") ?: appText(R.string.txt_new_features_and_bug_fixes)
 
                 val subjectLine = commitMessage.lineSequence().firstOrNull { it.isNotBlank() } ?: commitMessage
                 changelogList.add(ChangelogSection(context.getString(R.string.changelog), listOf(subjectLine)))
@@ -708,7 +715,7 @@ suspend fun checkForUpdate(
                 val apkDownloadUrl = "https://nightly.link/realidkroo/Mochy-Music/workflows/nightly.yml/main/mochy-gms-nightly.zip"
 
                 withContext(Dispatchers.Main) {
-                    onSuccess(displayTag, true, changelogList, "~30", formattedReleaseDate, "Bleeding-edge nightly build from main branch.", null, apkDownloadUrl)
+                    onSuccess(displayTag, true, changelogList, "~30", formattedReleaseDate, appText(R.string.txt_bleeding_edge_nightly_build_from), null, apkDownloadUrl)
                 }
                 return@withContext
             }

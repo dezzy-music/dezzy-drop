@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="voice_nothing_found">“%1$s” üçün heç nə tapılmadı. Başqa cür deyin.</string>
+    <string name="voice_nothing_to_play">Hələ oxutmağa heç nə yoxdur. Mahnı, ifaçı və ya pleylist istəyin.</string>
+    <string name="voice_offline">YouTube Music-ə çatmaq olmadı. Bağlantını yoxlayıb yenidən cəhd edin.</string>
+</resources>

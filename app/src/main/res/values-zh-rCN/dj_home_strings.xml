@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dj_card_tagline">你的 DJ · %1$s</string>
+    <string name="dj_card_today">今天为你播放 %1$s。</string>
+    <string name="dj_card_join3">%1$s、%2$s 和 %3$s</string>
+    <string name="dj_card_today_none">我根据你的听歌喜好来编排本次播放。</string>
+    <string name="dj_card_today_short">今日：%1$s 等 %2$d 项</string>
+    <string name="dj_card_today_short_one">今日：%1$s</string>
+    <string name="dj_card_mood_cd">选择心情，当前为 %1$s</string>
+    <string name="dj_card_open_cd">你的 DJ，打开播音室</string>
+    <string name="dj_card_on_air">直播中 · %1$s</string>
+    <string name="dj_card_open">打开播音室</string>
+    <string name="dj_card_follows">接下来：%1$s。</string>
+    <plurals name="dj_card_talk_in">
+        <item quantity="other">将在 %1$d 首歌后再次开口。</item>
+    </plurals>
+    <string name="dj_card_end_title">结束本次播放？</string>
+    <string name="dj_card_end_body">音乐会继续播放，只是 DJ 停止播报。</string>
+    <string name="dj_card_keep">继续</string>
+    <string name="dj_card_first_label">认识你的 DJ</string>
+    <string name="dj_card_first_title">嗨，我是\n你的 DJ</string>
+    <string name="dj_card_first_body">我根据你平时的听歌习惯编排歌单，并在歌曲之间为你串场。你需要自备 API 密钥。</string>
+    <string name="dj_card_first_short">使用你自己的密钥</string>
+    <string name="dj_card_meet">打个招呼</string>
+    <string name="dj_card_offline_tag">你的 DJ · %1$s · 离线</string>
+    <string name="dj_card_offline_title">无网络连接</string>
+    <string name="dj_card_offline_body">先播放你保存的音乐，联网后我会用声音回来。</string>
+    <string name="dj_card_offline_start">播放已保存的音乐</string>
+    <string name="dj_card_offline_none">请联网以便 DJ 为你编排播放列表</string>
+    <string name="dj_card_offline_short">已保存的音乐将继续播放</string>
+</resources>

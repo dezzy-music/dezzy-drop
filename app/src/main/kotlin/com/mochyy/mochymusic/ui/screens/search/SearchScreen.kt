@@ -37,6 +37,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import coil3.imageLoader
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
@@ -251,11 +252,18 @@ fun SearchScreen(
 
     val showBrowse by remember { derivedStateOf { activeProgress.value < 0.995f } }
     val showActive by remember { derivedStateOf { activeProgress.value > 0.005f } }
+    val appFace by com.mochyy.mochymusic.utils.rememberEnumPreference(
+        com.mochyy.mochymusic.constants.AppFaceKey,
+        com.mochyy.mochymusic.constants.AppFace.DEZZY,
+    )
+    val isFirma = appFace == com.mochyy.mochymusic.constants.AppFace.FIRMA
+    // the filters under the bar and what each one searches (videos, podcasts, audiobooks, radio), for both faces
+    val universal = rememberUniversalSearch(navController, query.text, active)
 
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(SearchColors.page(pureBlack))
+            .background(if (isFirma) MaterialTheme.colorScheme.background else SearchColors.page(pureBlack))
     ) {
 
         Box(
@@ -297,6 +305,7 @@ fun SearchScreen(
                             }
                         },
                         navController = navController,
+                        universal = universal,
                     )
                 }
             }
@@ -334,25 +343,12 @@ fun SearchScreen(
                     stringResource(R.string.search_tracks_placeholder)
                 },
                 focused = active,
-                leading = if (active) {
-                    {
-                        Icon(
-                            painter = painterResource(R.drawable.arrow_back),
-                            contentDescription = null,
-                            tint = SearchColors.Secondary,
-                            modifier = Modifier
-                                .size(20.dp)
-                                .clickable(
-                                    interactionSource = remember { MutableInteractionSource() },
-                                    indication = RemoteFocus,
-                                ) {
-                                    active = false
-                                    focusManager.clearFocus()
-                                },
-                        )
+                // always there at 24 dp, outside any size animation: the magnifier fades into the back arrow instead of stretching
+                leading = {
+                    SearchLeadingIcon(active = active) {
+                        active = false
+                        focusManager.clearFocus()
                     }
-                } else {
-                    null
                 },
                 trailing = if (query.text.isNotEmpty()) {
                     {
@@ -391,6 +387,40 @@ fun SearchScreen(
     }
 }
 
+/** the field's left icon: a fixed 24 dp box, the magnifier cross-fades to the back arrow when the field is active */
+@Composable
+private fun SearchLeadingIcon(active: Boolean, onBack: () -> Unit) {
+    Box(
+        modifier = Modifier
+            .size(24.dp)
+            .then(
+                if (active) {
+                    Modifier.clickable(
+                        interactionSource = remember { MutableInteractionSource() },
+                        indication = RemoteFocus,
+                        onClick = onBack,
+                    )
+                } else {
+                    Modifier
+                }
+            ),
+        contentAlignment = Alignment.Center,
+    ) {
+        androidx.compose.animation.Crossfade(
+            targetState = active,
+            animationSpec = tween(durationMillis = 160),
+            label = "searchLeadingIcon",
+        ) { isBack ->
+            Icon(
+                painter = painterResource(if (isBack) R.drawable.arrow_back else R.drawable.search_outline),
+                contentDescription = null,
+                tint = SearchColors.Secondary,
+                modifier = Modifier.size(24.dp),
+            )
+        }
+    }
+}
+
 @Composable
 private fun SearchBrowseContent(
     listState: LazyListState,
@@ -404,8 +434,19 @@ private fun SearchBrowseContent(
 ) {
     val sections by viewModel.moodAndGenres.collectAsState()
     val catalogAvailable by com.mochyy.mochymusic.backend.CatalogBackend.isAvailable.collectAsState()
-    val genreCovers by viewModel.genreCovers.collectAsState()
-    val genreCutouts by viewModel.genreCutouts.collectAsState()
+    // kept as State and read per card (below): a picture arriving redraws only its own card, not all of them
+    val genreCovers = viewModel.genreCovers.collectAsState()
+    // short preload: each photo that arrives is fetched into the cache right away, ahead of its card being drawn
+    val preloadContext = androidx.compose.ui.platform.LocalContext.current
+    LaunchedEffect(viewModel) {
+        var done = emptySet<String>()
+        viewModel.genreCovers.collect { covers ->
+            covers.values.filter { it !in done }.take(12).forEach { url ->
+                done = done + url
+                preloadContext.imageLoader.enqueue(genreCoverRequest(preloadContext, url))
+            }
+        }
+    }
     val mixes by viewModel.mixes.collectAsState()
     val historyMixes by viewModel.historyMixes.collectAsState()
     val playerConnection = LocalPlayerConnection.current
@@ -413,6 +454,21 @@ private fun SearchBrowseContent(
     val bottomInset = LocalPlayerAwareWindowInsets.current
         .asPaddingValues()
         .calculateBottomPadding()
+    // Firma face: the cards of encargo 72 and the mix's preview sheet; the Dezzy face keeps what it had
+    val isFirma = rememberIsFirma()
+    val extras = rememberSearchExtras(navController, isFirma, historyMixes)
+    var previewMix by remember { mutableStateOf<PlaylistItem?>(null) }
+    previewMix?.let { mix -> MixPreviewSheet(mix, navController) { previewMix = null } }
+    val playMix: (PlaylistItem) -> Unit = { mix ->
+        playerConnection?.playQueue(YouTubeQueue(mix.playEndpoint ?: mix.radioEndpoint ?: WatchEndpoint(playlistId = mix.id)))
+    }
+    val moodContent = MoodContent(
+        covers = viewModel.genreCoverLists.collectAsState(),
+        playlists = viewModel.genrePlaylists.collectAsState(),
+        request = viewModel::requestCovers,
+        onPreviewPlaylist = { previewMix = it },
+        onPlayPlaylist = playMix,
+    )
 
     LazyColumn(
         state = listState,
@@ -431,12 +487,10 @@ private fun SearchBrowseContent(
                 )
             }
         }
-        radioItems(
-            mixes,
-            historyMixes,
-            onPlayHistory = { song -> playerConnection?.playQueue(YouTubeQueue.radio(song.toMediaMetadata())) },
-        ) { mix ->
-            playerConnection?.playQueue(YouTubeQueue(mix.playEndpoint ?: mix.radioEndpoint ?: WatchEndpoint(playlistId = mix.id)))
+        if (isFirma) {
+            firmaRadioAndMixItems(navController, mixes, onPreviewMix = { previewMix = it }, onPlayMix = playMix)
+        } else {
+            mochyRadioAndMixItems(navController, mixes, onPreviewMix = { previewMix = it }, onPlayMix = playMix)
         }
         val list = sections
         if (!catalogAvailable && activeServiceName == null) {
@@ -448,21 +502,24 @@ private fun SearchBrowseContent(
                     modifier = Modifier.padding(horizontal = SearchHorizontalPadding, vertical = 16.dp),
                 )
             }
+            searchForYouExtras(extras)
+            searchListenExtras(extras)
         } else if (list == null) {
             item(key = "loading") {
-                // empty cards of the real sizes that shine softly, never a made-up picture
-                Row(
+                // empty cards of the real size that shine softly, never a made-up picture
+                Column(
                     modifier = Modifier.fillMaxWidth().padding(horizontal = SearchHorizontalPadding),
-                    horizontalArrangement = Arrangement.spacedBy(10.dp),
+                    verticalArrangement = Arrangement.spacedBy(10.dp),
                 ) {
-                    listOf(listOf(200, 80, 166), listOf(166, 200, 80)).forEach { heights ->
-                        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                            heights.forEach { h ->
+                    repeat(4) {
+                        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                            repeat(columns) {
                                 GenreTile(
                                     title = "",
-                                    art = GenreArt(R.drawable.genre_other_1, h, SearchColors.TileHigh),
+                                    art = GenreArt(R.drawable.genre_other_1, 166, SearchColors.TileHigh),
                                     onClick = {},
-                                    modifier = Modifier.fillMaxWidth(),
+                                    modifier = Modifier.weight(1f),
+                                    firma = isFirma,
                                 )
                             }
                         }
@@ -482,8 +539,19 @@ private fun SearchBrowseContent(
                     )
                 }
             }
+            searchForYouExtras(extras)
+            searchListenExtras(extras)
         } else {
+            // Both faces turn the first group (moods) into "For you" and "Moods" while keeping all other genre sections
+            val firstMoods = list.firstOrNull()?.items?.takeIf { it.size >= 4 }
+            if (firstMoods != null) {
+                forYouMoodItems(firstMoods, list.getOrNull(1)?.items.orEmpty(), moodContent, extras)
+            } else {
+                searchForYouExtras(extras)
+            }
+            searchListenExtras(extras)
             list.forEachIndexed { sectionIndex, section ->
+                if (firstMoods != null && sectionIndex == 0) return@forEachIndexed
                 item(key = "header_${sectionIndex}_${section.title}") {
                     SearchSectionHeader(
                         title = section.title,
@@ -491,12 +559,10 @@ private fun SearchBrowseContent(
                         ruleBelow = true,
                     )
                 }
-                val arts = section.items.map { genreArt(it.endpoint.params, it.title) }
-                val blocks = genreBlocks(arts.map { it.height }, columns)
-                blocks.forEachIndexed { blockIndex, block ->
+                section.items.chunked(columns).forEachIndexed { rowIndex, row ->
                     item(
-                        key = "mosaic_${sectionIndex}_$blockIndex",
-                        contentType = "genreBlock",
+                        key = "genres_${sectionIndex}_$rowIndex",
+                        contentType = "genreRow",
                     ) {
                         Row(
                             modifier = Modifier
@@ -504,33 +570,26 @@ private fun SearchBrowseContent(
                                 .padding(horizontal = SearchHorizontalPadding, vertical = 5.dp),
                             horizontalArrangement = Arrangement.spacedBy(10.dp),
                         ) {
-                            block.forEach { column ->
-                                Column(
-                                    modifier = Modifier.weight(1f),
-                                    verticalArrangement = Arrangement.spacedBy(10.dp),
-                                ) {
-                                    column.forEach { slot ->
-                                        val genre = section.items[slot.index]
-                                        val coverKey = "${genre.endpoint.browseId}|${genre.endpoint.params.orEmpty()}"
-                                        androidx.compose.runtime.LaunchedEffect(coverKey) {
-                                            viewModel.requestCovers(genre.endpoint.browseId, genre.endpoint.params)
-                                        }
-                                        GenreTile(
-                                            title = genre.title,
-                                            art = arts[slot.index],
-                                            height = slot.height,
-                                            coverUrl = genreCovers[coverKey],
-                                            cutoutPath = genreCutouts[coverKey],
-                                            onClick = {
-                                                navController.navigate(
-                                                    "genre/${genre.endpoint.browseId}?params=${genre.endpoint.params}"
-                                                )
-                                            },
-                                            modifier = Modifier.fillMaxWidth(),
-                                        )
-                                    }
+                            row.forEach { genre ->
+                                val coverKey = "${genre.endpoint.browseId}|${genre.endpoint.params.orEmpty()}"
+                                LaunchedEffect(coverKey) {
+                                    viewModel.requestCovers(genre.endpoint.browseId, genre.endpoint.params)
                                 }
+                                val coverUrl by remember(coverKey) { derivedStateOf { genreCovers.value[coverKey] } }
+                                GenreTile(
+                                    title = genre.title,
+                                    art = remember(genre) { genreArt(genre.endpoint.params, genre.title) },
+                                    coverUrl = coverUrl,
+                                    onClick = {
+                                        navController.navigate(
+                                            "genre/${genre.endpoint.browseId}?params=${genre.endpoint.params}"
+                                        )
+                                    },
+                                    modifier = Modifier.weight(1f),
+                                    firma = isFirma,
+                                )
                             }
+                            repeat(columns - row.size) { Spacer(Modifier.weight(1f)) }
                         }
                     }
                 }
@@ -550,7 +609,10 @@ internal fun SearchActiveContent(
     onDeleteHistory: (SearchHistory) -> Unit,
     navController: NavController,
     topPadding: Dp = searchTopBarHeight(withTitle = false),
+    // null on the side pane: no filters there, only songs as before
+    universal: UniversalSearchUi? = null,
 ) {
+    val isFirma = rememberIsFirma()
     val playerConnection = LocalPlayerConnection.current
     val database = LocalDatabase.current
     val context = LocalContext.current
@@ -586,7 +648,11 @@ internal fun SearchActiveContent(
             bottom = bottomInset + 24.dp,
         ),
     ) {
-        if (query.isEmpty()) {
+        if (universal != null) universalFilterItems(universal)
+        if (query.isEmpty() && universal != null && universal.kind == SearchKind.Radio) {
+            // radio with nothing typed: the most listened live stations of the chosen country
+            universalResultItems(universal, query, songsHaveResults = false)
+        } else if (query.isEmpty()) {
             if (state.history.isNotEmpty()) {
                 item(key = "history_header") {
                     SearchSectionHeader(title = stringResource(R.string.search_history))
@@ -633,6 +699,21 @@ internal fun SearchActiveContent(
                 }
             }
         } else {
+            val songBlock = universal == null || universal.kind == SearchKind.All || universal.kind == SearchKind.Songs
+            val best: CatalogItem? = state.topMatches.firstOrNull() ?: state.items.firstOrNull() ?: state.recommendedSongs.firstOrNull()
+            if (universal != null && universal.kind == SearchKind.All && best != null) {
+                item(key = "best_result") {
+                    BestResultCard(best, isFirma) {
+                        when (best) {
+                            is SongItem -> if (offlineMode) playFromLibrary(best) else playerConnection?.playQueue(YouTubeQueue.radio(best.toMediaMetadata()))
+                            is AlbumItem -> navController.navigate("album/${best.id}")
+                            is ArtistItem -> navController.navigate("artist/${best.id}")
+                            is PlaylistItem -> navController.navigate("online_playlist/${best.id}")
+                        }
+                    }
+                }
+            }
+            if (songBlock) {
             if (state.topMatches.isNotEmpty()) {
                 item(key = "top_matches_header") {
                     SearchSectionHeader(title = stringResource(R.string.search_top_matches))
@@ -728,7 +809,9 @@ internal fun SearchActiveContent(
                 }
             }
 
-            if (state.suggestions.isEmpty() && state.items.isEmpty() && state.topMatches.isEmpty() && state.recommendedSongs.isEmpty()) {
+            if (state.suggestions.isEmpty() && state.items.isEmpty() && state.topMatches.isEmpty() && state.recommendedSongs.isEmpty() &&
+                !(universal != null && universal.state.hasResults)
+            ) {
                 item(key = "suggest_loading") {
                     Box(
                         modifier = Modifier.fillMaxWidth().height(180.dp),
@@ -746,6 +829,14 @@ internal fun SearchActiveContent(
                         }
                     }
                 }
+            }
+            }
+            if (universal != null) {
+                universalResultItems(
+                    universal,
+                    query,
+                    songsHaveResults = state.items.isNotEmpty() || state.topMatches.isNotEmpty() || state.recommendedSongs.isNotEmpty(),
+                )
             }
         }
     }
@@ -837,11 +928,11 @@ private fun SuggestionResultRow(
 ) {
     val subtitle = when (item) {
         is SongItem -> item.artists.joinToString { it.name }
-        is AlbumItem -> "Album" + (item.artists?.takeIf { it.isNotEmpty() }
+        is AlbumItem -> stringResource(R.string.fx_rg_album) + (item.artists?.takeIf { it.isNotEmpty() }
             ?.let { " • " + it.joinToString { a -> a.name } } ?: "")
 
-        is ArtistItem -> "Artist"
-        is PlaylistItem -> "Playlist" + (item.author?.name?.let { " • $it" } ?: "")
+        is ArtistItem -> stringResource(R.string.item_kind_artist)
+        is PlaylistItem -> stringResource(R.string.item_kind_playlist) + (item.author?.name?.let { " • $it" } ?: "")
     }
 
     Row(

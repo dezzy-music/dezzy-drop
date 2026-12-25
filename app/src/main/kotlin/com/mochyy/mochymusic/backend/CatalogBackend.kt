@@ -12,6 +12,7 @@ import com.mochyy.mochymusic.module.catalog.ArtistItemsPage
 import com.mochyy.mochymusic.module.catalog.ArtistPage
 import com.mochyy.mochymusic.module.catalog.BackendAudioStream
 import com.mochyy.mochymusic.module.catalog.BackendVideoStreams
+import com.mochyy.mochymusic.utils.toVideoStreams
 import com.mochyy.mochymusic.module.catalog.ReplayMarker
 import com.mochyy.mochymusic.module.catalog.BrowseEndpoint
 import com.mochyy.mochymusic.module.catalog.BrowseResult
@@ -93,7 +94,13 @@ object CatalogBackend {
         set(value) {
             field = value
             pushConfig()
+            _contentLanguage.value = value.hl
         }
+
+    private val _contentLanguage = MutableStateFlow<String?>(null)
+
+    /** The language the catalog answers in, null until it is known. A screen holding its titles loads again when this changes. */
+    val contentLanguage: StateFlow<String?> = _contentLanguage.asStateFlow()
 
     @Volatile
     var cookie: String? = null
@@ -334,6 +341,71 @@ object CatalogBackend {
         preferVideo: Boolean = false,
         preferStudio: Boolean = false,
         preferMp4: Boolean = false,
+    ): Result<BackendAudioStream> {
+        // every route was turned down a moment ago: more requests only keep the wall up
+        if (!offline && youTubeWall.leftMs() > 0L) return Result.failure(YouTubeWallException())
+        // the pack was taken for a bot a moment ago: asking it again only wastes half a minute per song
+        val packWalled = System.currentTimeMillis() < packWalledUntil
+        if (packWalled && !offline) {
+            VideosStreams.resolveAudio(videoId, quality, preferMp4)?.let {
+                youTubeWall.lifted()
+                return Result.success(it)
+            }
+        }
+        val pack = packAudioStream(videoId, playlistId, quality, networkMetered, preferVideo, preferStudio, preferMp4)
+        val error = pack.exceptionOrNull()
+        if (error == null) {
+            packWalledUntil = 0L
+            youTubeWall.lifted()
+            return pack
+        }
+        val bot = isBotRejection(error)
+        if (bot) packWalledUntil = System.currentTimeMillis() + PackWallMs
+        if (offline || !(bot || error is NoPackAnswerException)) return pack
+        if (packWalled) return if (VideosStreams.isWalled(videoId, bot)) walled(error) else pack
+        android.util.Log.w("DezzyCast", "pack audio refused (bot=$bot), asking the Videos route")
+        val second = VideosStreams.resolveAudio(videoId, quality, preferMp4)
+        android.util.Log.w("DezzyCast", "Videos route for audio: ${second?.clientName ?: "nothing"}")
+        if (second != null) {
+            youTubeWall.lifted()
+            return Result.success(second)
+        }
+        return if (VideosStreams.isWalled(videoId, bot)) walled(error) else pack
+    }
+
+    /** The pause YouTube is given once it asks both routes for a bot check. */
+    internal val youTubeWall = YouTubeWall()
+
+    private fun walled(error: Throwable): Result<BackendAudioStream> {
+        youTubeWall.walled()
+        android.util.Log.w("DezzyCast", "both routes want a bot check, leaving YouTube alone for ${youTubeWall.leftMs() / 1000}s")
+        return Result.failure(YouTubeWallException(error))
+    }
+
+    private const val PackWallMs = 10 * 60 * 1000L
+
+    // until when songs go to the Videos section's route first, because YouTube asked the pack to prove it isn't a bot
+    @Volatile
+    private var packWalledUntil = 0L
+
+    private val BotWord = Regex("\\bbot\\b", RegexOption.IGNORE_CASE)
+
+    /** Whether YouTube turned the request down with its "confirm you're not a bot" page, whatever wraps the error. */
+    fun isBotRejection(error: Throwable): Boolean =
+        generateSequence(error) { it.cause }.take(8).any { cause ->
+            val text = cause.message.orEmpty()
+            BotWord.containsMatchIn(text) &&
+                (text.contains("confirm", ignoreCase = true) || text.contains("sign in", ignoreCase = true))
+        }
+
+    private suspend fun packAudioStream(
+        videoId: String,
+        playlistId: String?,
+        quality: String,
+        networkMetered: Boolean,
+        preferVideo: Boolean,
+        preferStudio: Boolean,
+        preferMp4: Boolean,
     ): Result<BackendAudioStream> = withBackendNonNull {
         it.resolveAudioStream(videoId, playlistId, quality, networkMetered, preferVideo, preferStudio, preferMp4)
     }.onSuccess { stream ->
@@ -343,7 +415,15 @@ object CatalogBackend {
         }
     }
 
-    suspend fun resolveVideoStreams(videoId: String): Result<BackendVideoStreams> =
+    /** The pack's answer, or the Videos section's when the pack has no picture a phone could show. */
+    suspend fun resolveVideoStreams(videoId: String): Result<BackendVideoStreams> {
+        val pack = packVideoStreams(videoId)
+        if (pack.getOrNull()?.toVideoStreams() != null) return pack
+        android.util.Log.w("DezzyCast", "pack video: ${pack.exceptionOrNull()?.javaClass?.simpleName ?: "${pack.getOrNull()?.formats?.size} formats, none usable"}")
+        return VideosStreams.resolve(videoId)?.let { Result.success(it) } ?: pack
+    }
+
+    suspend fun packVideoStreams(videoId: String): Result<BackendVideoStreams> =
         withBackendNonNull { it.resolveVideoStreams(videoId) }
 
     // ---- captions and transcripts ----

@@ -1,9 +1,7 @@
 // Adapted from Flow by A-EDev (https://github.com/Flow-Tube/Flow), GPL-3.0
 package com.mochyy.mochymusic.video.ui.screens.settings.region
 
-import android.content.Context
 import dagger.hilt.android.lifecycle.HiltViewModel
-import dagger.hilt.android.qualifiers.ApplicationContext
 import com.mochyy.mochymusic.video.data.local.CONTENT_LANGUAGE_FOLLOW_APP
 import com.mochyy.mochymusic.video.data.local.PlayerPreferences
 import com.mochyy.mochymusic.video.data.translation.TranslationServer
@@ -11,7 +9,6 @@ import com.mochyy.mochymusic.video.data.translation.TranslationServerType
 import com.mochyy.mochymusic.video.data.translation.TranslationSettings
 import com.mochyy.mochymusic.video.innertube.models.YouTubeContentLanguages
 import com.mochyy.mochymusic.video.ui.screens.settings.SettingsViewModel
-import com.mochyy.mochymusic.video.utils.AppLanguageManager
 import java.util.Locale
 import javax.inject.Inject
 
@@ -26,10 +23,8 @@ data class LanguageOption(
 class LanguageRegionViewModel
     @Inject
     constructor(
-        @ApplicationContext private val context: Context,
         private val preferences: PlayerPreferences,
     ) : SettingsViewModel() {
-        val appLanguage = preferences.appLanguage.asState(AppLanguageManager.SYSTEM_DEFAULT)
         val contentLanguage = preferences.contentLanguage.asState(CONTENT_LANGUAGE_FOLLOW_APP)
         val contentCountry = preferences.trendingRegion.asState(DEFAULT_COUNTRY)
         val originalTitles = preferences.originalTitles.asState(false)
@@ -49,16 +44,6 @@ class LanguageRegionViewModel
                     )
                 }.sortedBy { it.nativeName.lowercase(displayLocale) }
         }
-
-        /**
-         * Saves the app language. Below Android 13 the screen recreates the activity to apply it;
-         * from 13 the system does that itself.
-         */
-        fun setAppLanguage(tag: String) =
-            write {
-                preferences.setAppLanguage(tag)
-                AppLanguageManager.applyLanguageTag(context, tag)
-            }
 
         fun setContentLanguage(tag: String) = write { preferences.setContentLanguage(tag) }
 

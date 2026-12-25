@@ -205,6 +205,9 @@ internal fun IconsSection() {
                 CustomSvgSection(
                     svgInfo = svgInfo,
                     svgBitmap = svgBitmap,
+                    svgNotifBitmap = remember(markChangeTick, svgInfo.exists) {
+                        if (svgInfo.exists) AppIcons.customSvgMonoBitmap(context, sizePx = 72) else null
+                    },
                     customizing = customizingSvg,
                     onPickSvg = { pickSvg(svgInfo.color) },
                     onImportSvg = { svgPicker.launch(arrayOf("image/svg+xml", "text/xml", "*/*")) },
@@ -356,6 +359,7 @@ private fun FamilyIcons(
 private fun CustomSvgSection(
     svgInfo: CustomSvgIconInfo,
     svgBitmap: android.graphics.Bitmap?,
+    svgNotifBitmap: android.graphics.Bitmap?,
     customizing: Boolean,
     onPickSvg: () -> Unit,
     onImportSvg: () -> Unit,
@@ -371,6 +375,33 @@ private fun CustomSvgSection(
         modifier = Modifier.padding(horizontal = CardTextInset),
     )
     Spacer(Modifier.height(10.dp))
+    if (svgInfo.exists && svgNotifBitmap != null) {
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
+            modifier = Modifier
+                .padding(horizontal = CardTextInset, vertical = 6.dp),
+        ) {
+            Box(
+                contentAlignment = Alignment.Center,
+                modifier = Modifier
+                    .size(34.dp)
+                    .clip(RoundedCornerShape(8.dp))
+                    .background(Color(0xFF3A3A40)),
+            ) {
+                androidx.compose.foundation.Image(
+                    bitmap = svgNotifBitmap.asImageBitmap(),
+                    contentDescription = stringResource(R.string.app_icon_svg_notif_preview),
+                    modifier = Modifier.size(24.dp),
+                )
+            }
+            Text(
+                text = stringResource(R.string.app_icon_svg_notif_preview),
+                style = CaptionStyle,
+                color = LabColors.Secondary,
+            )
+        }
+    }
     Row(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp),

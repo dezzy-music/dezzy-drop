@@ -26,6 +26,12 @@ import com.mochyy.mochymusic.extensions.getCurrentQueueIndex
 import com.mochyy.mochymusic.extensions.getQueueWindows
 import com.mochyy.mochymusic.extensions.isAutoplay
 import com.mochyy.mochymusic.extensions.isManualQueued
+import com.mochyy.mochymusic.extensions.isSmart
+import com.mochyy.mochymusic.extensions.withSmart
+import com.mochyy.mochymusic.playback.smart.SmartAmount
+import com.mochyy.mochymusic.playback.smart.SmartPool
+import com.mochyy.mochymusic.playback.smart.SmartShuffleStore
+import com.mochyy.mochymusic.playback.smart.toSmartSong
 import com.mochyy.mochymusic.extensions.withAutoplay
 import com.mochyy.mochymusic.extensions.metadata
 import com.mochyy.mochymusic.models.MediaMetadata
@@ -61,6 +67,8 @@ import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import timber.log.Timber
+import com.mochyy.mochymusic.i18n.appText
+import com.mochyy.mochymusic.i18n.appPlural
 
 @Stable
 @OptIn(ExperimentalCoroutinesApi::class)
@@ -239,7 +247,15 @@ class PlayerConnection(
         get() {
             if (steerTarget.value != null) return 1f
             val cast = service.castConnectionHandler
-            if (cast?.isCasting?.value == true) return 1f
+            if (cast?.isCasting?.value == true) {
+                // books and podcasts play on the tv at the person's speed (the tv is told it); everything else plays at 1
+                val source = com.mochyy.mochymusic.cast.CastSource.decide(
+                    com.mochyy.mochymusic.cast.CastSourceInput(attachedPlayer?.currentMediaItem?.mediaId),
+                )
+                val spoken = source is com.mochyy.mochymusic.cast.CastSource.Audiobook ||
+                    source is com.mochyy.mochymusic.cast.CastSource.Podcast
+                return if (spoken) attachedPlayer?.playbackParameters?.speed ?: 1f else 1f
+            }
             return attachedPlayer?.playbackParameters?.speed ?: 1f
         }
 
@@ -250,6 +266,7 @@ class PlayerConnection(
     init {
         // a song edited while it's already in the queue shows the edit straight away
         scope.launch { SongEdits.all.collect { publishMetadata() } }
+        scope.launch { com.mochyy.mochymusic.extras.BlindMask.label.collect { publishMetadata() } }
     }
 
     // this phone's own song, as it shows when nothing is steered, for a paired device that asks what plays here
@@ -267,7 +284,7 @@ class PlayerConnection(
             // still asking the device, so the player keeps what it shows until it answers
             else -> (steerNow.value ?: return).song
         }
-        mediaMetadata.value = shown?.let(SongEdits::applyTo)
+        mediaMetadata.value = shown?.let(SongEdits::applyTo)?.let(com.mochyy.mochymusic.extras.BlindMask::apply)
     }
 
     val currentSong =
@@ -361,6 +378,7 @@ class PlayerConnection(
             duration = window.durationMs,
             isAutoplay = mediaItem.isAutoplay,
             isManual = mediaItem.isManualQueued,
+            isSmart = mediaItem.isSmart,
         )
     }
 
@@ -442,6 +460,12 @@ class PlayerConnection(
         )
 
     val shuffleModeEnabled = MutableStateFlow(false)
+    /** shuffle with new songs mixed in; off by itself without internet, and back when it returns */
+    val smartShuffle: kotlinx.coroutines.flow.StateFlow<Boolean> by lazy {
+        kotlinx.coroutines.flow.combine(shuffleModeEnabled, SmartShuffleStore.on, service.online, steerTarget) { shuffle, smart, _, steered ->
+            shuffle && smart && steered == null && service.smartAvailable
+        }.stateIn(scope, SharingStarted.Eagerly, false)
+    }
     val repeatMode = MutableStateFlow(REPEAT_MODE_OFF)
 
     val canSkipPrevious = MutableStateFlow(true)
@@ -697,7 +721,7 @@ class PlayerConnection(
         }
         val first = items.firstOrNull() ?: return
         TopToaster.show(
-            text = if (items.size == 1) "Added ${first.mediaMetadata.title ?: "song"} to Queue" else "Added ${items.size} songs to Queue",
+            text = if (items.size == 1) appText(R.string.txt_added_to_queue, first.mediaMetadata.title ?: appText(R.string.pc_song_fallback)) else appPlural(R.plurals.txt_added_songs_to_queue, items.size, items.size),
             thumbnail = first.mediaMetadata.artworkUri?.toString(),
             iconRes = R.drawable.queue_music,
         )
@@ -813,10 +837,10 @@ class PlayerConnection(
         }
         val first = removed.first().second
         TopToaster.show(
-            text = if (removed.size == 1) "Removed ${first.mediaMetadata.title ?: "song"} from queue" else "Removed ${removed.size} songs from queue",
+            text = if (removed.size == 1) appText(R.string.txt_removed_from_queue, first.mediaMetadata.title ?: appText(R.string.pc_song_fallback)) else appPlural(R.plurals.txt_removed_songs_from_queue, removed.size, removed.size),
             thumbnail = first.mediaMetadata.artworkUri?.toString(),
             iconRes = R.drawable.queue_music,
-            actionLabel = "Undo",
+            actionLabel = appText(R.string.graph_undo),
             onAction = {
                 // ascending, so each lands at its old index once the ones before it are back
                 removed.forEach { (index, item) -> player.addMediaItem(index.coerceAtMost(player.mediaItemCount), item) }
@@ -880,8 +904,76 @@ class PlayerConnection(
 
     fun toggleShuffle() {
         steering()?.let { it.shuffle(!shuffleModeEnabled.value); return }
-        player.shuffleModeEnabled = !player.shuffleModeEnabled
+        service.cycleShuffle()
+        if (player.shuffleModeEnabled && SmartShuffleStore.on.value) smartOnToast()
     }
+
+    /** the three choices of the shuffle sheet */
+    fun setShuffle(on: Boolean, smart: Boolean) {
+        steering()?.let { it.shuffle(on); return }
+        service.setShuffle(on, smart)
+        if (smart) smartOnToast()
+    }
+
+    private fun smartOnToast() =
+        TopToaster.show(text = context.getString(R.string.smart_shuffle_on_toast), iconRes = R.drawable.smart_sparkle)
+
+    /** how many new songs go between yours; what's coming up is mixed again */
+    fun setSmartAmount(amount: SmartAmount) {
+        SmartShuffleStore.setAmount(amount)
+        service.remixSmart()
+    }
+
+    /** a song [listId] should never be offered again; [uid] takes it out of the queue as well */
+    fun rejectSmart(listId: String, item: MediaItem) {
+        SmartShuffleStore.remove(listId, item.toSmartSong())
+        SmartPool.drop(listId, item.mediaId)
+        smartIndices(item.mediaId).filter { it != player.currentMediaItemIndex }.sortedDescending().forEach(player::removeMediaItem)
+        TopToaster.show(text = context.getString(R.string.smart_shuffle_removed), iconRes = R.drawable.smart_sparkle)
+    }
+
+    /** keeps a suggested song: into the playlist it was suggested for, or your liked songs when the queue isn't one you can add to */
+    fun keepSmart(listId: String, item: MediaItem) {
+        val metadata = item.metadata ?: return
+        SmartPool.drop(listId, item.mediaId)
+        smartIndices(item.mediaId).forEach { player.replaceMediaItem(it, player.getMediaItemAt(it).withSmart(false)) }
+        scope.launch {
+            val name = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+                val playlist = database.playlist(listId).first()?.takeIf { it.playlist.isEditable }
+                val stored = database.getSongByIdBlocking(item.mediaId)?.song
+                if (playlist != null) {
+                    database.withTransaction {
+                        if (stored == null) insert(metadata)
+                        addSongToPlaylist(playlist, listOf(item.mediaId))
+                    }
+                    service.syncUtils.addSongsToSyncedPlaylist(playlist.id, playlist.playlist.browseId, listOf(item.mediaId))
+                    playlist.playlist.name
+                } else {
+                    if (stored?.liked != true) {
+                        val liked = (stored ?: metadata.toSongEntity()).toggleLike()
+                        database.withTransaction { if (stored == null) insert(metadata) { liked } else update(liked) }
+                        service.syncUtils.likeSong(liked)
+                    }
+                    context.getString(R.string.liked_songs)
+                }
+            }
+            TopToaster.show(
+                text = context.getString(R.string.smart_shuffle_added, name),
+                thumbnail = metadata.thumbnailUrl,
+                iconRes = R.drawable.playlist_add,
+            )
+        }
+    }
+
+    fun rejectSmart(uid: Int) = smartItem(uid)?.let { rejectSmart(service.smartListId(), it) }
+
+    fun keepSmart(uid: Int) = smartItem(uid)?.let { keepSmart(service.smartListId(), it) }
+
+    private fun smartItem(uid: Int): MediaItem? =
+        mediaIndexOf(uid).takeIf { it != C.INDEX_UNSET }?.let(player::getMediaItemAt)
+
+    private fun smartIndices(mediaId: String): List<Int> =
+        (0 until player.mediaItemCount).filter { player.getMediaItemAt(it).run { this.mediaId == mediaId && isSmart } }
 
     fun toggleRepeat() {
         steering()?.let { it.repeat(com.mochyy.mochymusic.link.remote.nextRepeat(repeatMode.value)); return }

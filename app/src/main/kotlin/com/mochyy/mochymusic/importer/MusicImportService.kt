@@ -24,6 +24,8 @@ import timber.log.Timber
 import java.time.LocalDateTime
 import javax.inject.Inject
 import javax.inject.Singleton
+import com.mochyy.mochymusic.R
+import com.mochyy.mochymusic.i18n.appText
 
 @Singleton
 class MusicImportService @Inject constructor(
@@ -121,7 +123,7 @@ class MusicImportService @Inject constructor(
         _progress.update {
             it.copy(
                 source = request.source,
-                currentLabel = "Reading \"${request.playlistName}\" on ${request.source.label}",
+                currentLabel = appText(R.string.txt_reading_on, request.playlistName, request.source.label),
                 resync = it.resync?.copy(playlistName = request.playlistName),
             )
         }
@@ -157,7 +159,7 @@ class MusicImportService @Inject constructor(
             val reason = when (e) {
                 is LinkImportException, is AccountImportException -> e.message
                 else -> null
-            } ?: "Check your connection and try again."
+            } ?: appText(R.string.txt_check_your_connection_and_try)
             _progress.update { progress ->
                 progress.copy(
                     error = reason,

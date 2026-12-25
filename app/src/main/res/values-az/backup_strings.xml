@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="integration_backup_name">Ehtiyat nüsxə</string>
+    <string name="backup_finishing_sign_in">Daxil olunur…</string>
+    <string name="backup_disconnect">Əlaqəni kəs</string>
+    <string name="backup_downloading">Endirilir… %1$d%%</string>
+    <string name="backup_restore_item">%1$s · %2$s</string>
+    <string name="webdav_connecting">Yoxlanılır…</string>
+    <string name="integration_backup_desc">Kitabxananızı və statistikanızı öz buludunuzda qoruyun</string>
+    <string name="backup_page_subtitle">Pleylistləriniz, bəyəndikləriniz, dinləmə statistikanız, icmalınız, profiliniz, ayarlarınız və videolarınız şəxsi buludunuzda.</string>
+    <string name="backup_group_where">Nüsxələmə yeri</string>
+    <string name="backup_not_set_up">Bu buraxılışda qurulmayıb</string>
+    <string name="backup_webdav_connected">%1$s üzərinə nüsxələnir</string>
+    <string name="backup_waiting_browser">Girişi brauzerinizdə tamamlayın</string>
+    <string name="backup_no_browser">Bu telefonda daxil olmaq üçün brauzer yoxdur.</string>
+    <string name="backup_dropbox_notice">Dropbox nüsxələməsi hələ sınaqdadır. Yalnız ilk 500 nəfər qoşula bilər və Dropbox Dezzy-ni təsdiqləyənədək yeni girişləri daha tez dayandıra bilər. Dropbox sizi buraxmasa, WebDAV-da məhdudiyyət yoxdur.</string>
+    <string name="backup_connected_toast">Qoşuldu. Ehtiyat nüsxələriniz indi %1$s üzərinə gedir.</string>
+    <string name="backup_group_backups">Ehtiyat nüsxələri</string>
+    <string name="backup_now">İndi nüsxələ</string>
+    <string name="backup_last">Son nüsxə %1$s · %2$s</string>
+    <string name="backup_connect_first">Əvvəlcə yuxarıdan bir bulud qoşun</string>
+    <string name="backup_packing">Paketlənir… %1$d%%</string>
+    <string name="backup_uploading">Yüklənir… %1$d%%</string>
+    <string name="backup_unpacking">Açılır… %1$d%%</string>
+    <string name="backup_restored">Bərpa edildi. Dezzy yenidən başlayır…</string>
+    <string name="backup_done_toast">%1$s üzərinə nüsxələndi</string>
+    <string name="backup_last_failed">Son avtomatik nüsxələmə alınmadı. %1$s</string>
+    <string name="backup_auto_title">Avtomatik nüsxələ</string>
+    <string name="backup_auto_desc">Bağlantı olanda arxa fonda işləyir, heç nə dəyişməyibsə növbəsini ötürür</string>
+    <string name="backup_every">Nə qədər tez-tez</string>
+    <string name="backup_keep">Buludda saxla</string>
+    <string name="backup_keep_note">Hər nüsxələmədən sonra bu telefonun ən köhnə nüsxələri silinir ki, yalnız bu qədəri qalsın. Digər telefonların nüsxələrinə toxunulmur.</string>
+    <string name="backup_restore_body">Birini seçin. Kitabxananız, statistikanız və ayarlarınız ondakılarla əvəz olunur, sonra Dezzy yenidən başlayır. Endirilmiş mahnılar olduğu kimi qalır.</string>
+    <string name="backup_restore_loading">Buludunuza baxılır…</string>
+    <string name="backup_restore_empty">Orada hələ ehtiyat nüsxəsi yoxdur.</string>
+    <string name="backup_restore_this">Bərpa et və yenidən başlat</string>
+    <string name="webdav_title">WebDAV serveri qoş</string>
+    <string name="webdav_body">Nüsxələr bu ünvandakı Dezzy Backups qovluğuna yazılır. Parolunuz bu telefonda qalır və heç vaxt nüsxəyə daxil edilmir.</string>
+    <string name="webdav_address_hint">https://cloud.example.com/remote.php/dav/files/you/</string>
+    <string name="webdav_username_hint">İstifadəçi adınız</string>
+    <string name="webdav_password_hint">Parolunuz və ya tətbiq parolu</string>
+    <string name="cloud_problem_offline">Buluda qoşulmaq olmadı. Bağlantını yoxlayıb yenidən cəhd edin.</string>
+    <string name="cloud_problem_signed_out">Dezzy artıq orada hesaba daxil deyil. Nüsxələməyə davam etmək üçün yenidən daxil olun.</string>
+    <string name="cloud_problem_wrong_login">Server bu istifadəçi adını və ya parolu qəbul etmədi.</string>
+    <string name="cloud_problem_bad_address">Bu, server ünvanına oxşamır.</string>
+    <string name="cloud_problem_not_found">Serverdə həmin qovluq tapılmadı. Ünvanı yoxlayın.</string>
+    <string name="cloud_problem_not_webdav">Bu ünvan WebDAV serveri kimi cavab vermir. Yoxlayıb yenidən cəhd edin.</string>
+    <string name="cloud_problem_full">Buludunuz doludur. Orada yer açıb yenidən cəhd edin.</string>
+    <string name="cloud_problem_no_room">Nüsxəni paketləmək olmadı. Telefonda boş yer olduğundan əmin olub yenidən cəhd edin.</string>
+    <string name="cloud_problem_busy">Buludda müvəqqəti problem var. Bir azdan yenidən cəhd edin.</string>
+    <string name="cloud_problem_denied">Giriş səhifəsində imtina etdiniz, ona görə heç nə qoşulmadı.</string>
+    <string name="cloud_problem_expired">Giriş linkinin vaxtı bitib. Yenidən daxil olmağa cəhd edin.</string>
+    <string name="backup_what_title">Nələr nüsxələnsin</string>
+    <string name="backup_what_data_music">Musiqi: pleylistlər, bəyənilənlər, statistika, profil və ayarlar</string>
+    <string name="backup_what_data_videos">Videolar: abunəliklər, bəyənilənlər, tarixçə, pleylistlər və qeydlər</string>
+    <string name="backup_what_downloads_title">Endirilənləri daxil et</string>
+    <string name="backup_what_downloads_sizes">Mahnılar %1$s · Videolar %2$s</string>
+    <string name="backup_what_downloads_webdav_only">Endirilənlər yalnız WebDAV-a (öz serveriniz və ya NAS) nüsxələnir: pulsuz Dropbox və OneDrive-da kifayət qədər yer yoxdur.</string>
+    <string name="backup_wifi_charging_title">Yalnız Wi-Fi-da və enerji yığanda</string>
+    <string name="backup_wifi_charging_desc">Mobil datanıza və batareyanıza qənaət edir</string>
+    <string name="backup_uploading_downloads">Endirilənlər buluda yüklənir</string>
+    <string name="backup_downloading_downloads">Endirilənlər geri yüklənir</string>
+    <string name="backup_downloads_progress">%1$d / %2$d fayl · tətbiqi bağlasanız da davam edir</string>
+    <string name="backup_downloads_bytes">%1$s / %2$s</string>
+    <string name="backup_downloads_notif_channel">Buluddakı endirilənlər</string>
+    <string name="backup_downloads_notif_upload">Endirilənlər nüsxələnir</string>
+    <string name="backup_downloads_notif_download">Endirilənlər bərpa olunur</string>
+    <string name="backup_downloads_notif_restart">Endirilmiş mahnıların bərpasını bitirmək üçün Dezzy-ni yenidən başladın</string>
+    <string name="backup_downloads_restore_offer_title">WebDAV-da endirilənlər tapıldı</string>
+    <string name="backup_downloads_restore_offer_desc">Nüsxələnmiş mahnı və videolarınızı arxa fonda bu telefona qaytarın.</string>
+    <string name="backup_downloads_restore_offer_btn">Endirilənləri bərpa et</string>
+    <plurals name="backup_every_minutes">
+        <item quantity="one">Hər dəqiqə</item>
+        <item quantity="other">Hər %d dəqiqədə</item>
+    </plurals>
+    <plurals name="backup_every_hours">
+        <item quantity="one">Hər saat</item>
+        <item quantity="other">Hər %d saatda</item>
+    </plurals>
+    <plurals name="backup_every_days">
+        <item quantity="one">Hər gün</item>
+        <item quantity="other">Hər %d gündə</item>
+    </plurals>
+    <plurals name="backup_every_weeks">
+        <item quantity="one">Hər həftə</item>
+        <item quantity="other">Hər %d həftədə</item>
+    </plurals>
+    <plurals name="backup_keep_count">
+        <item quantity="one">%d ehtiyat nüsxə</item>
+        <item quantity="other">%d ehtiyat nüsxə</item>
+    </plurals>
+</resources>

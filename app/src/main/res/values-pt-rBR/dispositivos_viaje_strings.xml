@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dispositivos_btn_searching">Procurando dispositivos</string>
+    <string name="dispositivos_btn_lost">Conexão perdida. Toque para tentar de novo</string>
+    <string name="dispositivos_retry">Toque para tentar de novo</string>
+    <string name="dispositivos_switch_note">A música continua do mesmo segundo.</string>
+    <string name="dispositivos_failed">Não foi possível conectar a %1$s. Voltando para %2$s.</string>
+    <string name="dispositivos_notice_text">Seu celular é o controle remoto</string>
+</resources>

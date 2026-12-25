@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rebound_streak">SÉRIE x%d</string>
+    <string name="rebound_escaped">ÉCHAPPÉ !</string>
+    <string name="atmosphere_title">Atmosphère</string>
+    <string name="atmosphere_ethereal">Chute éthérée</string>
+    <string name="atmosphere_muffled">Étouffé</string>
+</resources>

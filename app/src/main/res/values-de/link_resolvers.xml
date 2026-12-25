@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="streaming_share_tile">Streaming-App</string>
+    <string name="streaming_share_tile_hint">Spotify, Apple Music und mehr</string>
+    <string name="streaming_share_title">In Streaming-App teilen</string>
+    <string name="streaming_share_subtitle">Diesen Titel bei einem anderen Musikdienst finden</string>
+    <string name="streaming_share_local_file">Streaming-Links gibt es nicht für lokale Dateien. Wähle einen Titel aus einer Online-Quelle.</string>
+    <string name="streaming_share_finding">Titel wird gesucht…</string>
+    <string name="streaming_share_another">Anderen Dienst wählen</string>
+    <string name="streaming_share_copied">%1$s-Link kopiert</string>
+    <string name="streaming_share_found_by">Gefunden von %1$s</string>
+    <string name="streaming_share_approximate">Ungefähr: öffnet eine Suche auf %1$s, nicht den exakten Titel</string>
+    <string name="streaming_share_no_resolver">Kein Link-Auflöser ist aktiviert. Aktiviere einen in den Einstellungen unter „In Streaming-Apps teilen“.</string>
+    <string name="streaming_share_offline">Link-Auflöser nicht erreichbar. Prüfe deine Verbindung und versuche es erneut.</string>
+    <string name="streaming_share_not_found">Dieser Titel wurde auf %1$s nicht gefunden.</string>
+    <string name="settings_share_streaming_title">In Streaming-Apps teilen</string>
+    <string name="settings_share_streaming_desc">Fügt im Teilen-Menü eine Zeile hinzu. Sendet den Link des Titels an die unten gewählten Auflöser.</string>
+    <string name="settings_link_resolvers_title">Link-Auflöser</string>
+    <string name="settings_link_resolvers_desc">%1$d von %2$d aktiv, von oben nach unten versucht</string>
+    <string name="link_resolvers_sheet_title">Link-Auflöser</string>
+    <string name="link_resolvers_sheet_hint">Werden von oben nach unten probiert, bis einer den Titel findet. Zum Sortieren gedrückt halten und ziehen.</string>
+    <string name="link_resolvers_add">Auflöser hinzufügen</string>
+    <string name="link_resolvers_restore">Standard wiederherstellen</string>
+    <string name="link_resolvers_testing">Wird getestet…</string>
+    <string name="link_resolvers_works">Funktioniert</string>
+    <string name="link_resolvers_failed">Fehlgeschlagen, erneut testen</string>
+    <string name="link_resolvers_kurl_public">Öffentliche Kurl-Instanz</string>
+    <string name="link_resolvers_self_host">Eigenes Kurl hosten (GitHub)</string>
+    <string name="link_resolvers_custom_title">Kurl-kompatibler Auflöser</string>
+    <string name="link_resolvers_custom_endpoint">Adresse, z. B. https://kurl.example.workers.dev</string>
+</resources>

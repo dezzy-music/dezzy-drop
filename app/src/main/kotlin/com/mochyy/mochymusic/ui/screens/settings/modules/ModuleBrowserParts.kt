@@ -18,7 +18,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -44,13 +43,14 @@ import com.mochyy.mochymusic.R
 import com.mochyy.mochymusic.modules.ModuleFlairs
 import com.mochyy.mochymusic.modules.browser.FeedModule
 import com.mochyy.mochymusic.modules.browser.FeedPerson
+import com.mochyy.mochymusic.modules.browser.FeedResult
+import com.mochyy.mochymusic.modules.browser.StoreChart
+import com.mochyy.mochymusic.ui.component.SkeletonMark
 import com.mochyy.mochymusic.ui.component.containerTransformSource
 import com.mochyy.mochymusic.ui.theme.CircleShape
 import com.mochyy.mochymusic.ui.theme.InterFontFamily
 import com.mochyy.mochymusic.ui.theme.RoundedCornerShape
 import com.mochyy.mochymusic.ui.theme.squarable
-import com.mochyy.mochymusic.modules.browser.FeedResult
-import com.mochyy.mochymusic.modules.browser.StoreChart
 
 internal val BrowserCard: Color get() = com.mochyy.mochymusic.ui.theme.AppThemeState.palette.card
 internal val BrowserChipOn: Color get() = com.mochyy.mochymusic.ui.theme.AppThemeState.palette.rowSelected
@@ -111,6 +111,7 @@ internal fun BrowserSectionTitle(text: String, modifier: Modifier = Modifier) {
         letterSpacing = (-0.8).sp,
         maxLines = 1,
         overflow = TextOverflow.Ellipsis,
+        autoSize = androidx.compose.foundation.text.TextAutoSize.StepBased(minFontSize = 20.sp, maxFontSize = 30.sp),
         modifier = modifier,
     )
 }
@@ -236,7 +237,7 @@ private fun CardPill(action: BrowserAction, fetching: Boolean, getLabel: Boolean
             contentAlignment = Alignment.Center,
         ) {
             if (fetching) {
-                CircularProgressIndicator(color = ink, strokeWidth = 1.5.dp, modifier = Modifier.size(11.dp))
+                SkeletonMark(modifier = Modifier.size(11.dp), color = ink)
             } else {
                 Text(stringResource(label), color = ink, fontFamily = InterFontFamily, fontWeight = FontWeight.Bold, fontSize = 10.sp, maxLines = 1)
             }
@@ -347,7 +348,7 @@ internal fun ActionPill(action: BrowserAction, fetching: Boolean, getLabel: Bool
         contentAlignment = Alignment.Center,
     ) {
         if (fetching) {
-            CircularProgressIndicator(color = Color.Black, strokeWidth = 2.dp, modifier = Modifier.size(16.dp))
+            SkeletonMark(modifier = Modifier.size(16.dp), color = Color.Black)
         } else {
             val ink = if (action.isBright) Color.Black else Color.White.copy(alpha = 0.8f)
             Text(stringResource(label), color = ink, fontFamily = InterFontFamily, fontWeight = FontWeight.Bold, fontSize = 13.sp)
@@ -402,6 +403,7 @@ private fun SearchByTile(label: String, tint: Color, modules: List<FeedModule>, 
             textAlign = TextAlign.End,
             maxLines = 2,
             overflow = TextOverflow.Ellipsis,
+            style = androidx.compose.material3.LocalTextStyle.current.copy(hyphens = androidx.compose.ui.text.style.Hyphens.Auto),
         )
     }
 }

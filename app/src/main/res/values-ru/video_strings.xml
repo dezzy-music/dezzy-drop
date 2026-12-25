@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="videos_coming_soon">Скоро</string>
+    <string name="videos_credit_flow">Видео на основе Flow от A-EDev</string>
+    <string name="videos_drawer_shorts">Shorts</string>
+    <string name="videos_drawer_channels">Твои каналы</string>
+    <string name="videos_drawer_notes">Заметки</string>
+    <string name="videos_drawer_settings">Настройки видео</string>
+    <string name="watch_in_videos">Смотреть в «Видео»</string>
+    <string name="watch_in_videos_not_found">Для этого трека видео не найдено</string>
+    <string name="artist_view_channel">Открыть канал</string>
+    <string name="channel_open_in_music">Открыть в «Музыке»</string>
+    <string name="search_see_more_in_videos">Ещё в «Видео»</string>
+    <string name="library_downloaded_videos">Скачанные видео</string>
+    <string name="library_downloaded_videos_search">Поиск скачанных видео</string>
+    <string name="vid_import_youtube_account_header">Аккаунт YouTube</string>
+    <string name="vid_import_youtube_account_title">Перенести из моего аккаунта YouTube</string>
+    <string name="vid_import_youtube_account_summary">Копировать подписки, плейлисты, лайки, «Смотреть позже» и историю по желанию</string>
+    <string name="vid_import_youtube_account_not_signed_in">Сначала войди в аккаунт YouTube в Настройки → Аккаунт.</string>
+    <string name="vid_import_youtube_account_history">История YouTube</string>
+    <string name="vid_import_youtube_account_importing">Импорт из YouTube…</string>
+    <string name="vid_import_youtube_account_done">Импортировано: %1$s</string>
+</resources>

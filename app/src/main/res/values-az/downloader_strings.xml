@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="link_download_paste">Link yapışdırın</string>
+    <string name="link_download_waiting">Endirmə gözlənilir</string>
+    <string name="link_download_m4a">M4A</string>
+    <string name="link_download_opus">Opus</string>
+    <string name="link_download_scan">Yenidən skan et</string>
+    <string name="link_download_pick_folder">Qovluq seçin</string>
+    <string name="link_download_detect">Buferdəki linkləri təklif et</string>
+    <string name="link_download_link">Açıq link</string>
+    <string name="link_download_inspect">Seçimlərə bax</string>
+    <string name="link_download_private">Bu link gizlidir</string>
+    <string name="link_download_unsupported">Bu link üçün su nişansız, dəstəklənən endirmə yoxdur</string>
+    <string name="link_download_network">Bağlantı yoxdur. Qayıdanda endirmə davam edəcək.</string>
+    <string name="link_download_no_space">Kifayət qədər yer yoxdur</string>
+    <string name="link_download_storage">Faylı saxlamaq üçün yaddaşa icazə verin</string>
+    <string name="link_download_progress">Endirmələr: %1$d · %2$d %%</string>
+    <string name="link_download_mp3">MP3 320</string>
+    <string name="link_download_photos">Şəkillər</string>
+    <string name="link_download_remember">Seçimimi yadda saxla</string>
+    <string name="link_download_save_song">Mahnı kimi saxla</string>
+    <string name="link_download_flow">Video endirmələri</string>
+    <string name="link_download_wallpaper">Divar kağızı et</string>
+    <string name="link_download_wallpaper_ok">Divar kağızı tətbiq edildi</string>
+    <string name="link_download_your_videos">Videolarınız</string>
+    <string name="link_download_import">Fayl idxal et</string>
+    <string name="link_download_pick_files">Fayl seç</string>
+    <string name="link_download_import_video">Video idxal et</string>
+    <string name="link_download_import_music">Musiqi idxal et</string>
+    <string name="link_download_copied">Videolar idxal edildi</string>
+</resources>

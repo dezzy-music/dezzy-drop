@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="module_streaming_only">सिर्फ़ स्ट्रीमिंग</string>
+    <string name="module_lossless_required">वायर्ड, USB या LDAC Bluetooth हेडफ़ोन चाहिए</string>
+    <string name="module_lossless_codec">मौजूदा Bluetooth कोडेक (%1$s)</string>
+    <string name="module_lossless_codec_unknown">अज्ञात Bluetooth कोडेक</string>
+    <string name="module_nearby_permission">नज़दीकी डिवाइस अनुमति दें</string>
+    <string name="module_only_bitchord">यह मॉड्यूल सिर्फ़ BitChord में काम करता है</string>
+    <string name="module_download_source_changed">डाउनलोड फिर से शुरू करना होगा क्योंकि उसका स्रोत बदल गया है।</string>
+</resources>

@@ -58,6 +58,7 @@ import kotlinx.coroutines.sync.withPermit
 import kotlinx.coroutines.withContext
 import timber.log.Timber
 import javax.inject.Inject
+import com.mochyy.mochymusic.i18n.appText
 
 enum class IntegrationTab {
     Playlists,
@@ -382,7 +383,7 @@ class ServiceIntegrationViewModel @Inject constructor(
                 _state.update {
                     it.copy(
                         loadingTab = false,
-                        tabError = e.message ?: "Couldn't load from ${mod.info.name}.",
+                        tabError = e.message ?: appText(R.string.txt_couldn_t_load_from, mod.info.name),
                         accountState = mod.accountState(),
                     )
                 }
@@ -447,12 +448,12 @@ class ServiceIntegrationViewModel @Inject constructor(
                     withContext(Dispatchers.Main) {
                         playerConnection.playQueue(
                             ListQueue(
-                                title = "${seed.title} Radio",
+                                title = appText(R.string.radio_queue_title, seed.title),
                                 items = items.map { it.toMediaItem() },
                             ),
                         )
                     }
-                    TopToaster.show(text = "Started ${mod.info.name} Radio (${items.size} songs)", thumbnail = seed.artworkUrl)
+                    TopToaster.show(text = appText(R.string.txt_started_radio_songs, mod.info.name, items.size), thumbnail = seed.artworkUrl)
                 }
             } finally {
                 _state.update { if (it.busyTrackKey == key) it.copy(busyTrackKey = null) else it }
@@ -493,7 +494,7 @@ class ServiceIntegrationViewModel @Inject constructor(
                 Timber.w(e, "Failed reading playlist %s", playlist.id)
                 _state.update { s ->
                     val current = s.preview ?: return@update s
-                    s.copy(preview = current.copy(loading = false, error = e.message ?: "Couldn't read tracks."))
+                    s.copy(preview = current.copy(loading = false, error = e.message ?: appText(R.string.txt_couldn_t_read_tracks)))
                 }
             }
         }
@@ -531,7 +532,7 @@ class ServiceIntegrationViewModel @Inject constructor(
                 Timber.w(e, "Failed reading album %s", album.id)
                 _state.update { s ->
                     val current = s.preview ?: return@update s
-                    s.copy(preview = current.copy(loading = false, error = e.message ?: "Couldn't read tracks."))
+                    s.copy(preview = current.copy(loading = false, error = e.message ?: appText(R.string.txt_couldn_t_read_tracks)))
                 }
             }
         }
@@ -650,7 +651,7 @@ class ServiceIntegrationViewModel @Inject constructor(
         val tracksFromArchive = _state.value.archivedHistory.take(100).map { it.track }
         val rawTracks = tracksFromArchive.ifEmpty { _state.value.history.map { it.track } }
         if (rawTracks.isEmpty()) return
-        val name = "${_state.value.serviceName} All-Time History"
+        val name = appText(R.string.txt_all_time_history, _state.value.serviceName)
         val tracks = rawTracks.map { it.toImportedTrack() }
         val cover = rawTracks.firstNotNullOfOrNull { it.artworkUrl }
         val parsed = ParsedImport(
@@ -680,7 +681,7 @@ class ServiceIntegrationViewModel @Inject constructor(
             } catch (e: CancellationException) {
                 throw e
             } catch (e: LinkImportException) {
-                _state.update { it.copy(linkResolving = false, linkError = e.message ?: "Couldn't read that link.") }
+                _state.update { it.copy(linkResolving = false, linkError = e.message ?: appText(R.string.txt_couldn_t_read_that_link)) }
             } catch (e: Exception) {
                 Timber.w(e, "Integration link import failed")
                 _state.update { it.copy(linkResolving = false, linkError = "Couldn't read that link.") }

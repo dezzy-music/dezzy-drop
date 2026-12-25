@@ -21,6 +21,7 @@ import com.google.android.gms.cast.framework.SessionManager
 import com.google.android.gms.cast.framework.SessionManagerListener
 import com.google.android.gms.cast.framework.media.RemoteMediaClient
 import com.google.android.gms.common.images.WebImage
+import com.mochyy.mochymusic.cast.CastNow
 import com.mochyy.mochymusic.extensions.metadata
 import com.mochyy.mochymusic.models.MediaMetadata as AppMediaMetadata
 import com.mochyy.mochymusic.ui.utils.resize
@@ -69,9 +70,22 @@ class CastConnectionHandler(
 
     private val _castIsBuffering = MutableStateFlow(false)
     val castIsBuffering: StateFlow<Boolean> = _castIsBuffering.asStateFlow()
+    val castFailed: StateFlow<Boolean> = MutableStateFlow(false)
+    val isReconnecting: StateFlow<Boolean> = MutableStateFlow(false)
+    val newCastEngineEnabled: Boolean = false
+
+    // the tv screens only exist with Dezzy's own receiver, which the Google build doesn't use
+    val tvScreens: StateFlow<Boolean> = MutableStateFlow(false)
+
+    val castNow: StateFlow<CastNow?> = MutableStateFlow(null)
 
     private val _castVolume = MutableStateFlow(1.0f)
     val castVolume: StateFlow<Float> = _castVolume.asStateFlow()
+    val canControlVolume: StateFlow<Boolean> = MutableStateFlow(true)
+    val isRelativeVolume: StateFlow<Boolean> = MutableStateFlow(false)
+
+    fun volumeStep(up: Boolean) = Unit
+    fun toggleMute() = Unit
 
     private var positionUpdateJob: Job? = null
     private var currentMediaId: String? = null
@@ -455,7 +469,9 @@ class CastConnectionHandler(
         mediaRouter?.selectRoute(route)
     }
 
-    fun disconnect() {
+    // keepPlaying is kept for the same call as the other build; the phone's player is left as the session end leaves it
+    @Suppress("UNUSED_PARAMETER")
+    fun disconnect(keepPlaying: Boolean = false) {
         sessionManager?.endCurrentSession(true)
     }
 
@@ -467,6 +483,18 @@ class CastConnectionHandler(
     fun loadMedia(metadata: AppMediaMetadata) {
         loadMediaWithQueue(metadata)
     }
+
+    /** the Google build only casts songs (its receiver keeps a queue); anything else stays on the phone as before */
+    fun loadItem(item: androidx.media3.common.MediaItem) {
+        item.metadata?.let(::loadMedia)
+    }
+
+    /** books and podcasts only reach Dezzy's own receiver, so nothing to do here */
+    @Suppress("UNUSED_PARAMETER")
+    fun onSpokenSpeedChanged(speed: Float) = Unit
+
+    // films and videos from outside the queue go only through Dezzy's own receiver, so here it is never on
+    val externalActive: StateFlow<Boolean> = MutableStateFlow(false)
 
     private suspend fun buildMediaInfo(metadata: AppMediaMetadata): MediaInfo? {
         val stream = musicService.getCastStream(metadata.id, preferMp4 = true) ?: return null
@@ -745,6 +773,8 @@ class CastConnectionHandler(
         positionUpdateJob?.cancel()
         positionUpdateJob = null
     }
+
+    fun onQueueOrModeChanged() = Unit
 
     fun release() {
         stopPositionUpdates()

@@ -28,6 +28,7 @@ internal object CustomSvgRenderer {
     private val XmlPrologRegex = Regex("""^<\?xml[^>]*\?>""", RegexOption.IGNORE_CASE)
     private val XmlEncodingRegex = Regex("""encoding\s*=\s*["']([^"']+)["']""", RegexOption.IGNORE_CASE)
     private const val MaxSvgBytes = 5 * 1024 * 1024
+    private const val MonoMasterPx = 512
     private val CssVarDeclRegex = Regex("(--[A-Za-z0-9_-]+)\\s*:\\s*([^;}\\n]+)")
     private val CssVarUseRegex = Regex("var\\(\\s*(--[A-Za-z0-9_-]+)\\s*(?:,\\s*([^)]+))?\\)")
     private val DarkMediaRegex = Regex("@media\\s*\\([^)]*prefers-color-scheme\\s*:\\s*dark[^)]*\\)\\s*\\{(?:[^{}]|\\{[^{}]*\\})*\\}", RegexOption.IGNORE_CASE)
@@ -251,21 +252,34 @@ internal object CustomSvgRenderer {
         return fitted
     }
 
-    /** Renders a monochrome white silhouette bitmap for navbar icons, launch splash, and notification icons. */
-    fun renderMonoBitmap(
-        sanitizedSvg: String,
-        sizePx: Int,
-        paddingFraction: Float,
-    ): Bitmap {
-        val hiSize = max(sizePx, 256)
-        val colorBmp = renderColorBitmap(sanitizedSvg, hiSize, paddingFraction = 0.02f, tintDarkMonoWhite = false)
-        val monoHi = extractMonoMask(colorBmp)
+    /**
+     * The white mark at full quality, with nothing left over around it: a silhouette for simple logos, light and shade
+     * for detailed art. Every size is made from this one with [fitMono].
+     */
+    fun renderMonoMaster(sanitizedSvg: String): Bitmap {
+        val colorBmp = renderColorBitmap(sanitizedSvg, MonoMasterPx, paddingFraction = 0f, tintDarkMonoWhite = false)
+        val mono = extractMonoMask(colorBmp)
         colorBmp.recycle()
-        val cropped = cropToOpaqueBounds(monoHi)
-        if (cropped !== monoHi) monoHi.recycle()
-        val fitted = fitIntoSquare(cropped, sizePx, paddingFraction)
-        if (cropped !== fitted) cropped.recycle()
-        return fitted
+        val cropped = cropToOpaqueBounds(mono)
+        if (cropped !== mono) mono.recycle()
+        return cropped
+    }
+
+    /** [master] at [sizePx], for navbar icons, launch splash, notification icons and TVs. */
+    fun fitMono(master: Bitmap, sizePx: Int, paddingFraction: Float): Bitmap {
+        val avail = max(1f, sizePx * (1f - 2f * paddingFraction))
+        val scale = min(avail / master.width, avail / master.height)
+        if (scale >= 1f) return fitIntoSquare(master, sizePx, paddingFraction)
+        val w = (master.width * scale).roundToInt().coerceIn(1, sizePx)
+        val h = (master.height * scale).roundToInt().coerceIn(1, sizePx)
+        val pixels = IntArray(master.width * master.height)
+        master.getPixels(pixels, 0, master.width, 0, 0, master.width, master.height)
+        for (i in pixels.indices) pixels[i] = pixels[i] ushr 24
+        val small = MonoMark.sharpen(MonoMark.shrink(pixels, master.width, master.height, w, h), w, h, 0.5f)
+        for (i in small.indices) small[i] = (small[i] shl 24) or 0x00FFFFFF
+        val out = Bitmap.createBitmap(sizePx, sizePx, Bitmap.Config.ARGB_8888)
+        out.setPixels(small, 0, w, (sizePx - w) / 2, (sizePx - h) / 2, w, h)
+        return out
     }
 
     private fun drawSvgRaw(svg: SVG, sizePx: Int): Bitmap {
@@ -369,45 +383,124 @@ internal object CustomSvgRenderer {
         val pixels = IntArray(w * h)
         src.getPixels(pixels, 0, w, 0, 0, w, h)
 
-        var edgeOpaque = 0
-        var edgeTotal = 0
-        var edgeLumSum = 0L
-        for (x in 0 until w) {
-            for (y in listOf(1, h - 2)) {
-                if (y !in 0 until h) continue
-                edgeTotal++
-                val p = pixels[y * w + x]
-                val a = (p ushr 24) and 0xFF
-                if (a > 200) {
-                    edgeOpaque++
-                    edgeLumSum += pixelLuma(p)
+        // Find the opaque bounding box so aspect-ratio letterbox margins never fool edge sampling
+        // or get inverted into solid white borders.
+        var minX = w
+        var minY = h
+        var maxX = -1
+        var maxY = -1
+        for (y in 0 until h) {
+            val row = y * w
+            for (x in 0 until w) {
+                if (((pixels[row + x] ushr 24) and 0xFF) > 24) {
+                    if (x < minX) minX = x
+                    if (x > maxX) maxX = x
+                    if (y < minY) minY = y
+                    if (y > maxY) maxY = y
                 }
             }
         }
-        // Standard transparent-background SVG -> keep alpha silhouette in solid white.
-        if (edgeTotal == 0 || edgeOpaque.toFloat() / edgeTotal < 0.65f) {
-            for (i in pixels.indices) {
-                val a = (pixels[i] ushr 24) and 0xFF
-                pixels[i] = (a shl 24) or 0x00FFFFFF
-            }
+        if (maxX < minX || maxY < minY) {
             out.setPixels(pixels, 0, w, 0, 0, w, h)
             return out
         }
 
-        // Opaque-background SVG card -> knock out background luma (or convert transparent cutouts) so navbar shows the inner symbol.
-        val bgLum = (edgeLumSum / max(1, edgeOpaque)).toInt()
-        for (i in pixels.indices) {
-            val p = pixels[i]
+        var edgeOpaque = 0
+        var edgeTotal = 0
+        var rSum = 0L
+        var gSum = 0L
+        var bSum = 0L
+        fun sampleEdge(x: Int, y: Int) {
+            if (x !in minX..maxX || y !in minY..maxY) return
+            edgeTotal++
+            val p = pixels[y * w + x]
             val a = (p ushr 24) and 0xFF
-            val cutoutAlpha = if (a < 200) 255 - a else 0
-            val lumaAlpha = if (a >= 16) {
-                val diff = abs(pixelLuma(p) - bgLum)
-                ((diff - 22) * 255 / 110).coerceIn(0, 255) * a / 255
-            } else {
-                0
+            if (a > 200) {
+                edgeOpaque++
+                rSum += (p ushr 16) and 0xFF
+                gSum += (p ushr 8) and 0xFF
+                bSum += p and 0xFF
             }
-            val newAlpha = max(cutoutAlpha, lumaAlpha)
-            pixels[i] = (newAlpha shl 24) or 0x00FFFFFF
+        }
+        val boxW = maxX - minX + 1
+        val boxH = maxY - minY + 1
+        val topY = if (boxH > 2) minY + 1 else minY
+        val botY = if (boxH > 2) maxY - 1 else maxY
+        val leftX = if (boxW > 2) minX + 1 else minX
+        val rightX = if (boxW > 2) maxX - 1 else maxX
+        for (x in minX..maxX) {
+            sampleEdge(x, topY)
+            if (botY != topY) sampleEdge(x, botY)
+        }
+        for (y in minY..maxY) {
+            sampleEdge(leftX, y)
+            if (rightX != leftX) sampleEdge(rightX, y)
+        }
+        // Standard transparent-background SVG -> keep alpha silhouette in solid white.
+        if (edgeTotal == 0 || edgeOpaque.toFloat() / edgeTotal < 0.65f) {
+            val flat = IntArray(pixels.size) { pixels[it] ushr 24 }
+            val alpha = MonoMark.tonal(pixels, flat, w, h, background = false) ?: flat
+            for (i in pixels.indices) pixels[i] = (alpha[i] shl 24) or 0x00FFFFFF
+            out.setPixels(pixels, 0, w, 0, 0, w, h)
+            return out
+        }
+
+        // Opaque-background SVG card (any color, not just dark/black): estimate perimeter RGB
+        // background color, knock it out by RGB distance while preserving transparent cutouts (fill-rule)
+        // strictly inside the card bounds.
+        val bgR = (rSum / max(1, edgeOpaque)).toInt()
+        val bgG = (gSum / max(1, edgeOpaque)).toInt()
+        val bgB = (bSum / max(1, edgeOpaque)).toInt()
+        val bgArgb = (0xFF shl 24) or (bgR shl 16) or (bgG shl 8) or bgB
+        val bgLuma = pixelLuma(bgArgb)
+        var edgeNear = 0
+        fun countNear(x: Int, y: Int) {
+            val p = pixels[y * w + x]
+            if ((p ushr 24) <= 200) return
+            val away = max(abs(((p ushr 16) and 0xFF) - bgR), max(abs(((p ushr 8) and 0xFF) - bgG), abs((p and 0xFF) - bgB)))
+            if (away < 40) edgeNear++
+        }
+        for (x in minX..maxX) {
+            countNear(x, topY)
+            if (botY != topY) countNear(x, botY)
+        }
+        for (y in minY..maxY) {
+            countNear(leftX, y)
+            if (rightX != leftX) countNear(rightX, y)
+        }
+        val art = pixels.copyOf()
+        for (y in 0 until h) {
+            val row = y * w
+            val inY = y in minY..maxY
+            for (x in 0 until w) {
+                val i = row + x
+                if (!inY || x !in minX..maxX) {
+                    pixels[i] = 0
+                    continue
+                }
+                val p = pixels[i]
+                val a = (p ushr 24) and 0xFF
+                val cutoutAlpha = if (a < 200) 255 - a else 0
+                val colorAlpha = if (a >= 16) {
+                    val dr = abs(((p ushr 16) and 0xFF) - bgR)
+                    val dg = abs(((p ushr 8) and 0xFF) - bgG)
+                    val db = abs((p and 0xFF) - bgB)
+                    val dist = max(dr, max(dg, db))
+                    val lumDiff = abs(pixelLuma(p) - bgLuma)
+                    val delta = max(dist, lumDiff)
+                    ((delta - 24) * 255 / 96).coerceIn(0, 255) * a / 255
+                } else {
+                    0
+                }
+                val newAlpha = max(cutoutAlpha, colorAlpha)
+                pixels[i] = (newAlpha shl 24) or 0x00FFFFFF
+            }
+        }
+        // a picture that fills the card has no single colour behind it, so nothing is knocked out of it
+        val plainBackdrop = edgeNear.toFloat() / max(1, edgeOpaque) > 0.7f
+        val flat = IntArray(pixels.size) { pixels[it] ushr 24 }
+        MonoMark.tonal(art, flat, w, h, background = plainBackdrop)?.let { alpha ->
+            for (i in pixels.indices) pixels[i] = (alpha[i] shl 24) or 0x00FFFFFF
         }
         out.setPixels(pixels, 0, w, 0, 0, w, h)
         return out

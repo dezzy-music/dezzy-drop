@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rebound_title">Sıçrayış</string>
+    <string name="atmosphere_cathedral">Katedral</string>
+    <string name="rebound_streak">SERİYA x%d</string>
+    <string name="rebound_escaped">QAÇDI!</string>
+    <string name="rebound_again">Yenidən</string>
+    <string name="atmosphere_title">Atmosfer</string>
+    <string name="atmosphere_underwater">Sualtı</string>
+    <string name="atmosphere_next_room">Qonşu otaq</string>
+    <string name="atmosphere_ethereal">Efir enişi</string>
+    <string name="atmosphere_muffled">Boğuq</string>
+</resources>

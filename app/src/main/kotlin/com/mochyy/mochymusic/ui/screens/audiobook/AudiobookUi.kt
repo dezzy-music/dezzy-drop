@@ -23,6 +23,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
 import androidx.media3.exoplayer.offline.Download
 import androidx.navigation.NavController
 import androidx.work.WorkInfo
@@ -31,6 +32,7 @@ import com.mochyy.mochymusic.LocalDownloadUtil
 import com.mochyy.mochymusic.LocalPlayerConnection
 import com.mochyy.mochymusic.R
 import com.mochyy.mochymusic.audiobook.*
+import com.mochyy.mochymusic.modules.web.SectionSource
 import com.mochyy.mochymusic.podcast.PodcastBar
 import com.mochyy.mochymusic.podcast.PodcastDirectory
 import com.mochyy.mochymusic.podcast.PodcastHeader
@@ -41,17 +43,68 @@ import com.mochyy.mochymusic.radio.RadioIconButton
 import com.mochyy.mochymusic.radio.RadioPill
 import com.mochyy.mochymusic.radio.radioOffline
 import com.mochyy.mochymusic.ui.component.LocalPlayerBottomSheetState
+import com.mochyy.mochymusic.ui.component.PagedCatalogController
 import dagger.hilt.android.lifecycle.HiltViewModel
+import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import java.util.Locale
 import javax.inject.Inject
 
 @HiltViewModel
-class AudiobooksViewModel @Inject constructor(val repository: AudiobookRepository) : ViewModel()
+class AudiobooksViewModel @Inject constructor(
+    @ApplicationContext private val context: Context,
+    val repository: AudiobookRepository,
+) : ViewModel() {
+    private val prefs = context.getSharedPreferences("audiobooks_ui", Context.MODE_PRIVATE)
+
+    internal val hubCatalog = PagedCatalogController<Audiobook, Int>(
+        scope = viewModelScope,
+        itemId = { it.id },
+    )
+    internal val searchCatalog = PagedCatalogController<Audiobook, Int>(
+        scope = viewModelScope,
+        itemId = { it.id },
+    )
+
+    private val _localeHighlights = MutableStateFlow<List<Audiobook>>(emptyList())
+    internal val localeHighlights = _localeHighlights.asStateFlow()
+    private var highlightsKey: Pair<ArchiveLanguage, List<String>>? = null
+    private var highlightsJob: Job? = null
+
+    internal fun savedLanguage(): ArchiveLanguage {
+        val raw = prefs.getString("last_language", null)
+        return ArchiveLanguage.entries.firstOrNull { it.name == raw } ?: ArchiveLanguage.All
+    }
+
+    internal fun saveLanguage(language: ArchiveLanguage) {
+        prefs.edit().putString("last_language", language.name).apply()
+    }
+
+    internal fun ensureLocaleHighlights(language: ArchiveLanguage, sources: List<SectionSource>) {
+        val key = language to sources.map { it.id }
+        if (highlightsKey == key && _localeHighlights.value.isNotEmpty()) return
+        highlightsKey = key
+        highlightsJob?.cancel()
+        highlightsJob = viewModelScope.launch {
+            val reply = PodcastDirectory.available {
+                repository.search("", language, null, alphabetical = false, page = 1, sources = sources)
+            }.getOrNull()
+            if (reply != null) {
+                _localeHighlights.value = reply.books.distinctBy { it.id }
+            }
+        }
+    }
+}
 
 @Composable
-internal fun audiobookRepository(): AudiobookRepository = hiltViewModel<AudiobooksViewModel>().repository
+internal fun audiobookViewModel(): AudiobooksViewModel = hiltViewModel()
+
+@Composable
+internal fun audiobookRepository(): AudiobookRepository = audiobookViewModel().repository
 
 internal fun NavController.openBook(book: Audiobook) =
     navigate("audiobook/${Uri.encode(book.id)}") { launchSingleTop = true }

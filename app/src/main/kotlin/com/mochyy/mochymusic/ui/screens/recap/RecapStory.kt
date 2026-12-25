@@ -483,7 +483,7 @@ private fun RecapStory(
                             screenWidthDp = w / density.density,
                             cardLeftFraction = headerCard.left / w,
                             cardWidthFraction = startCard.width / w,
-                            songSource = songSource,
+                            songSource = playerConnection?.service?.shareDataSourceFactory(savingAudio = true),
                             database = database,
                         )
                         exportState.job = scope.launch {

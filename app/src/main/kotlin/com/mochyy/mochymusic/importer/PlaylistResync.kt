@@ -16,6 +16,8 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withContext
 import javax.inject.Inject
 import javax.inject.Singleton
+import com.mochyy.mochymusic.R
+import com.mochyy.mochymusic.i18n.appText
 
 /** the service an imported playlist re-syncs with, null for one made here, from a file or youtube's own (a playlist with a browseId follows youtube through sync, and so does one sync brought in) */
 fun resyncSourceOf(imported: ImportedPlaylist?, browseId: String?): ImportSource? {
@@ -85,9 +87,9 @@ class PlaylistResync @Inject constructor(
     suspend fun startFromLink(playlistId: String, link: String): ResyncStart = withContext(Dispatchers.IO) {
         val found = lookUp(playlistId) ?: return@withContext ResyncStart.Failed(NOT_IMPORTED)
         val linkSource = LinkImporter.detect(link)?.importSource()
-            ?: return@withContext ResyncStart.Failed("Paste a link to the playlist on ${found.source.label}.")
+            ?: return@withContext ResyncStart.Failed(appText(R.string.txt_paste_a_link_to_the, found.source.label))
         if (linkSource != found.source) {
-            return@withContext ResyncStart.Failed("That's a ${linkSource.label} link, but this playlist came from ${found.source.label}.")
+            return@withContext ResyncStart.Failed(appText(R.string.txt_that_s_a_link_but, linkSource.label, found.source.label))
         }
         launch(listOf(request(found) { readLink(link, found.source) }))
     }
@@ -154,7 +156,7 @@ class PlaylistResync @Inject constructor(
         val parsed = LinkImporter.fetch(link)
         val tracks = parsed.playlists.values.firstOrNull().orEmpty()
         val note = if (source == ImportSource.SPOTIFY && tracks.size >= LinkImporter.SPOTIFY_EMBED_LIMIT) {
-            "Spotify only shares a playlist's first ${LinkImporter.SPOTIFY_EMBED_LIMIT} songs by link. Re-sync again to sign in and check the rest."
+            appText(R.string.txt_spotify_only_shares_a_playlist, LinkImporter.SPOTIFY_EMBED_LIMIT)
         } else {
             parsed.warnings.firstOrNull()
         }
@@ -196,7 +198,7 @@ class PlaylistResync @Inject constructor(
     }
 
     private companion object {
-        const val NOT_IMPORTED = "This playlist didn't come from a music service, so there's nothing to re-sync."
-        const val BUSY = "An import is still running. Try again once it's done."
+        val NOT_IMPORTED: String get() = appText(R.string.txt_this_playlist_didn_t_come)
+        val BUSY: String get() = appText(R.string.lib_import_still_running)
     }
 }

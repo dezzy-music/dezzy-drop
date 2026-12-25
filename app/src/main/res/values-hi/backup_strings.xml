@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="backup_restore_item">%1$s · %2$s</string>
+    <string name="integration_backup_desc">अपनी लाइब्रेरी और आँकड़े अपने क्लाउड में सुरक्षित रखें</string>
+    <string name="backup_page_subtitle">आपकी प्लेलिस्ट, पसंद, सुनने के आँकड़े, रीकैप, प्रोफ़ाइल, सेटिंग और आपके वीडियो आपके निजी क्लाउड में।</string>
+    <string name="backup_group_where">बैकअप लें:</string>
+    <string name="backup_not_set_up">इस बिल्ड में सेट नहीं है</string>
+    <string name="backup_webdav_connected">%1$s पर बैकअप लिया जा रहा है</string>
+    <string name="backup_waiting_browser">अपने ब्राउज़र में साइन इन पूरा करें</string>
+    <string name="backup_finishing_sign_in">साइन इन हो रहा है…</string>
+    <string name="backup_no_browser">इस फ़ोन पर साइन इन करने के लिए कोई ब्राउज़र नहीं है।</string>
+    <string name="backup_dropbox_notice">Dropbox बैकअप अभी टेस्टिंग में है। सिर्फ़ पहले 500 लोग जुड़ सकते हैं, और Dropbox Dezzy को मंज़ूरी देने तक नए साइन-इन पहले रोक सकता है। अगर Dropbox आपको अंदर न आने दे, तो WebDAV की कोई सीमा नहीं है।</string>
+    <string name="backup_disconnect">डिस्कनेक्ट करें</string>
+    <string name="backup_connected_toast">जुड़ गया। आपके बैकअप अब %1$s पर जाते हैं।</string>
+    <string name="backup_group_backups">बैकअप</string>
+    <string name="backup_now">अभी बैकअप लें</string>
+    <string name="backup_last">आखिरी बैकअप %1$s · %2$s</string>
+    <string name="backup_connect_first">पहले ऊपर कोई क्लाउड जोड़ें</string>
+    <string name="backup_packing">पैक हो रहा है… %1$d%%</string>
+    <string name="backup_uploading">अपलोड हो रहा है… %1$d%%</string>
+    <string name="backup_downloading">डाउनलोड हो रहा है… %1$d%%</string>
+    <string name="backup_unpacking">खोला जा रहा है… %1$d%%</string>
+    <string name="backup_restored">वापस आ गया। Dezzy फिर से शुरू हो रहा है…</string>
+    <string name="backup_done_toast">%1$s पर बैकअप लिया गया</string>
+    <string name="backup_last_failed">आखिरी अपने-आप वाला बैकअप नहीं हो पाया। %1$s</string>
+    <string name="backup_auto_title">अपने-आप बैकअप लें</string>
+    <string name="backup_auto_desc">जब भी कनेक्शन हो, पीछे चलता है, और कुछ बदला न हो तो यह बारी छोड़ देता है</string>
+    <string name="backup_every">कितनी बार</string>
+    <string name="backup_keep">क्लाउड में रखें</string>
+    <string name="backup_keep_note">हर बैकअप के बाद इस फ़ोन के सबसे पुराने बैकअप हटाए जाते हैं, ताकि बस इतने ही रहें। दूसरे फ़ोन के बैकअप को नहीं छुआ जाता।</string>
+    <string name="backup_restore_body">एक चुनें। आपकी लाइब्रेरी, आँकड़े और सेटिंग उसके वाले से बदल दी जाती हैं, फिर Dezzy फिर से शुरू होता है। डाउनलोड किए गाने जैसे हैं वैसे रहते हैं।</string>
+    <string name="backup_restore_loading">आपके क्लाउड में खोजा जा रहा है…</string>
+    <string name="backup_restore_empty">वहाँ अभी कोई बैकअप नहीं है।</string>
+    <string name="backup_restore_this">वापस लाएँ और फिर शुरू करें</string>
+    <string name="webdav_title">WebDAV सर्वर जोड़ें</string>
+    <string name="webdav_body">बैकअप इस पते पर Dezzy Backups फ़ोल्डर में जाते हैं। आपका पासवर्ड इसी फ़ोन पर रहता है और कभी बैकअप में नहीं जाता।</string>
+    <string name="webdav_address_hint">https://cloud.example.com/remote.php/dav/files/you/</string>
+    <string name="webdav_username_hint">आपका यूज़रनेम</string>
+    <string name="webdav_password_hint">आपका पासवर्ड, या ऐप पासवर्ड</string>
+    <string name="cloud_problem_offline">क्लाउड तक नहीं पहुँच सके। अपना कनेक्शन जाँचें और फिर कोशिश करें।</string>
+    <string name="cloud_problem_signed_out">Dezzy अब वहाँ साइन इन नहीं है। बैकअप जारी रखने के लिए फिर से साइन इन करें।</string>
+    <string name="cloud_problem_wrong_login">सर्वर ने वह यूज़रनेम या पासवर्ड नहीं माना।</string>
+    <string name="cloud_problem_bad_address">यह सर्वर का पता नहीं लगता।</string>
+    <string name="cloud_problem_not_found">सर्वर पर वह फ़ोल्डर नहीं मिला। पता जाँचें।</string>
+    <string name="cloud_problem_not_webdav">वह पता WebDAV सर्वर की तरह जवाब नहीं देता। जाँचें और फिर कोशिश करें।</string>
+    <string name="cloud_problem_full">आपका क्लाउड भरा हुआ है। वहाँ कुछ जगह खाली करें और फिर कोशिश करें।</string>
+    <string name="cloud_problem_no_room">बैकअप पैक नहीं हो सका। पक्का करें कि इस फ़ोन में कुछ खाली जगह है, और फिर कोशिश करें।</string>
+    <string name="cloud_problem_busy">क्लाउड अभी व्यस्त है। थोड़ी देर बाद फिर कोशिश करें।</string>
+    <string name="cloud_problem_denied">आपने साइन-इन पेज पर मना किया, इसलिए कुछ भी जुड़ा नहीं है।</string>
+    <string name="cloud_problem_expired">वह साइन-इन लिंक समाप्त हो चुका था। फिर से साइन इन करें।</string>
+    <string name="backup_what_title">क्या बैकअप लेना है</string>
+    <string name="backup_what_data_music">संगीत: प्लेलिस्ट, पसंद, आँकड़े, प्रोफ़ाइल और सेटिंग</string>
+    <string name="backup_what_data_videos">वीडियो: सब्सक्रिप्शन, पसंद, इतिहास, प्लेलिस्ट और नोट्स</string>
+    <string name="backup_what_downloads_title">डाउनलोड भी शामिल करें</string>
+    <string name="backup_what_downloads_sizes">गाने %1$s · वीडियो %2$s</string>
+    <string name="backup_what_downloads_webdav_only">डाउनलोड सिर्फ़ WebDAV (आपके सर्वर या NAS) पर बैकअप होते हैं: मुफ़्त Dropbox और OneDrive में पर्याप्त जगह नहीं है।</string>
+    <string name="backup_wifi_charging_title">सिर्फ़ Wi-Fi पर और चार्ज होते समय</string>
+    <string name="backup_wifi_charging_desc">आपका मोबाइल डेटा और बैटरी बचाता है</string>
+    <string name="backup_uploading_downloads">डाउनलोड अपलोड हो रहे हैं</string>
+    <string name="backup_downloading_downloads">डाउनलोड डाउनलोड हो रहे हैं</string>
+    <string name="backup_downloads_progress">%2$d में से %1$d फ़ाइलें · ऐप बंद करने पर भी जारी रहता है</string>
+    <string name="backup_downloads_bytes">%1$s / %2$s</string>
+    <string name="backup_downloads_notif_channel">क्लाउड डाउनलोड</string>
+    <string name="backup_downloads_notif_upload">डाउनलोड का बैकअप लिया जा रहा है</string>
+    <string name="backup_downloads_notif_download">डाउनलोड वापस लाए जा रहे हैं</string>
+    <string name="backup_downloads_notif_restart">अपने डाउनलोड किए गाने वापस लाना पूरा करने के लिए Dezzy फिर से शुरू करें</string>
+    <string name="backup_downloads_restore_offer_title">WebDAV पर मिले डाउनलोड</string>
+    <string name="backup_downloads_restore_offer_desc">आपके बैकअप किए गाने और वीडियो पीछे चलते हुए इस फ़ोन पर वापस लाएँ।</string>
+    <string name="backup_downloads_restore_offer_btn">डाउनलोड वापस लाएँ</string>
+    <plurals name="backup_every_minutes">
+        <item quantity="one">हर %d मिनट</item>
+        <item quantity="other">हर %d मिनट</item>
+    </plurals>
+    <plurals name="backup_every_hours">
+        <item quantity="one">हर %d घंटे</item>
+        <item quantity="other">हर %d घंटे</item>
+    </plurals>
+    <plurals name="backup_every_days">
+        <item quantity="one">हर %d दिन</item>
+        <item quantity="other">हर %d दिन</item>
+    </plurals>
+    <plurals name="backup_every_weeks">
+        <item quantity="one">हर %d हफ़्ते</item>
+        <item quantity="other">हर %d हफ़्ते</item>
+    </plurals>
+    <plurals name="backup_keep_count">
+        <item quantity="one">%d बैकअप</item>
+        <item quantity="other">%d बैकअप</item>
+    </plurals>
+</resources>

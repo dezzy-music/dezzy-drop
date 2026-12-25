@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="exp_ot_head_music">Deine Musik</string>
+    <string name="exp_ot_head_world">Die Welt</string>
+    <string name="exp_ot_head_stories">Geschichten</string>
+</resources>

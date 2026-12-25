@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="voice_nothing_found">“%1$s” के लिए कुछ नहीं मिला। कोई और तरीके से कहकर देखें।</string>
+    <string name="voice_nothing_to_play">अभी चलाने को कुछ नहीं है। कोई गाना, कलाकार या प्लेलिस्ट माँगें।</string>
+    <string name="voice_offline">YouTube Music तक नहीं पहुँच सके। कनेक्शन जाँचें और फिर से कोशिश करें।</string>
+</resources>

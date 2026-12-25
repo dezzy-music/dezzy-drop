@@ -90,7 +90,7 @@
     <string name="pc_force_fetching">Obteniendo desde %1$s…</string>
     <string name="pc_force_try_of">Intento %1$d de %2$d, hasta un minuto</string>
     <string name="pc_force_unavailable">Fuente no disponible</string>
-    <string name="pc_force_failed">%1$s no respondió tras %2$d intentos.</string>
+    <string name="pc_force_failed">%1$s no respondió tras %2$d intentos, así que la canción siguió sonando desde donde estaba. Prueba con otro.</string>
     <string name="pc_force_now_playing">Reproduciendo ahora desde %1$s</string>
     <string name="pc_force_playing_here">Reproduciendo desde aquí ahora</string>
     <string name="pc_force_tap_here">Toca para reproducir desde aquí</string>
@@ -110,7 +110,7 @@
     <string name="pc_version_on">%1$s en %2$s</string>
     <string name="pc_version_looking">Buscando otras versiones…</string>
     <string name="pc_version_none">No se encontraron otras versiones.</string>
-    <string name="pc_version_switched">Cambiado a %1$s.</string>
+    <string name="pc_version_switched">Cambiado a %1$s. Las próximas importaciones también usarán esta versión.</string>
     <string name="pc_version_song">Canción</string>
     <string name="pc_version_video">Video musical</string>
     <string name="pc_version_upload">Subida</string>
@@ -123,7 +123,7 @@
     <string name="pc_resync_open_playlist">Abre la lista de reproducción para resincronizarla.</string>
     <string name="pc_resync_busy">Una importación aún está en curso.</string>
     <string name="pc_resync_nothing">Ninguna lista proviene de un servicio de música.</string>
-    <string name="pc_resync_link_hint">Su enlace es cómo Re-sincronizar la encuentra.</string>
+    <string name="pc_resync_link_hint">Esta lista se importó antes de que Dezzy guardara de dónde venía. Con su enlace, Resincronizar puede volver a encontrarla.</string>
     <string name="pc_search_playlist_songs">Buscar cualquier canción en la lista</string>
     <string name="pc_search_songs_here">Buscar cualquier canción aquí</string>
     <string name="pc_lock_order">Bloquear orden</string>
@@ -270,4 +270,14 @@
         <item quantity="many">%1$d importaciones previas requieren sus enlaces.</item>
         <item quantity="other">%1$d importaciones previas requieren sus enlaces.</item>
     </plurals>
+    <string name="pc_provider_search_title">Buscar en una fuente</string>
+    <string name="pc_provider_search_hint">Encuentra la canción exacta en una fuente y fuerza la reproducción desde el inicio.</string>
+    <string name="pc_provider_search_placeholder">Busca canción o artista…</string>
+    <string name="pc_provider_search_direct">Forzar coincidencia “%1$s” en %2$s</string>
+    <string name="pc_provider_search_direct_sub">Envía esta búsqueda exacta directo a la fuente y reproduce desde 0:00</string>
+    <string name="pc_provider_search_empty">No se encontraron coincidencias. Edita el título o prueba otra fuente.</string>
+    <string name="pc_provider_search_no_providers">Activa una fuente en Módulos para buscar aquí.</string>
+    <string name="pc_lyrics_reading_source">Pronunciación</string>
+    <string name="pc_lyrics_reading_in_hangul">%1$s, en hangul</string>
+    <string name="pc_lyrics_reading_note">La pronunciación se calcula automáticamente, así que algunas palabras pueden no coincidir con cómo se cantan realmente.</string>
 </resources>

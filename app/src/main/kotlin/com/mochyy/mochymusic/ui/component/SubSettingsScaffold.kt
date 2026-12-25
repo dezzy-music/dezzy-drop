@@ -36,6 +36,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -139,7 +140,11 @@ fun SubSettingsScaffold(
         snapshotFlow { collapse.value < 0.5f }.collect { opened -> if (opened) searchOverlayVisible = false }
     }
 
-    Box(modifier = modifier.fillMaxSize()) {
+    // over a wallpaper the plain text and the greyed out options need a dark (or light) veil to be read
+    val wallpaper by com.mochyy.mochymusic.ui.theme.CustomBackgroundStore.config.collectAsState()
+    val veil = if (wallpaper.enabled && !wallpaper.localFilePath.isNullOrBlank()) headerFoundationColor.copy(alpha = 0.66f) else Color.Transparent
+
+    Box(modifier = modifier.fillMaxSize().background(veil)) {
         Column(
             modifier = Modifier
                 .fillMaxSize()
@@ -187,10 +192,11 @@ fun SubSettingsScaffold(
                             .drawWithCache {
                                 val gradient = if (progressive) {
                                     Brush.verticalGradient(
-                                        0f to headerFoundationColor.copy(alpha = 0.90f),
-                                        0.20f to headerFoundationColor.copy(alpha = 0.50f),
-                                        0.45f to headerFoundationColor.copy(alpha = 0.18f),
-                                        0.75f to Color.Transparent,
+                                        // dense down to the title, so the rows passing behind it do not mix with it
+                                        0f to headerFoundationColor.copy(alpha = 0.96f),
+                                        0.5f to headerFoundationColor.copy(alpha = 0.90f),
+                                        0.82f to headerFoundationColor.copy(alpha = 0.68f),
+                                        1f to Color.Transparent,
                                     )
                                 } else {
                                     SolidColor(headerFoundationColor.copy(alpha = FlatBarScrimAlpha))
@@ -270,12 +276,15 @@ fun SubSettingsScaffold(
                         }
                     },
             ) {
+                // a long title shrinks to fit instead of being cut
+                val titleStyle = MaterialTheme.typography.headlineLarge
                 Text(
                     text = title,
-                    style = MaterialTheme.typography.headlineLarge,
+                    style = titleStyle,
                     fontWeight = FontWeight.Bold,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
+                    autoSize = androidx.compose.foundation.text.TextAutoSize.StepBased(minFontSize = 20.sp, maxFontSize = titleStyle.fontSize),
                     modifier = Modifier.weight(1f, fill = false),
                 )
                 if (titleBadge != null) {

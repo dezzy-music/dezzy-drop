@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vault_title">Сейф</string>
+    <string name="vault_unlock_title">Открыть сейф</string>
+    <string name="vault_unlock_subtitle">Подтверди личность, чтобы увидеть личные видео.</string>
+    <string name="vault_unlock_button">Открыть</string>
+    <string name="vault_unlock_failed">Не удалось открыть сейф.</string>
+    <string name="vault_locked_hint">Сейф заблокирован. Открыть его может только Dezzy после разблокировки.</string>
+    <string name="vault_empty_title">Сейф пуст</string>
+    <string name="vault_empty_body">Храни здесь видео, которые не увидит ни файловый менеджер, ни галерея, ни другие приложения. Выбери «Перенести в сейф» в меню видео.</string>
+    <string name="vault_data_warning">Если очистить данные Dezzy или удалить приложение, видео в сейфе пропадут. Они не входят в резервные копии.</string>
+    <string name="vault_pin_create_title">Придумай ПИН для сейфа</string>
+    <string name="vault_pin_create_body">На телефоне нет блокировки экрана, поэтому у сейфа будет свой ПИН (минимум 4 цифры).</string>
+    <string name="vault_pin_enter_title">ПИН сейфа</string>
+    <string name="vault_pin_label">ПИН</string>
+    <string name="vault_pin_confirm_label">Повтори ПИН</string>
+    <string name="vault_pin_wrong">Неверный ПИН.</string>
+    <string name="vault_pin_mismatch">ПИН-коды не совпадают или слишком короткие.</string>
+    <string name="vault_ok">ОК</string>
+    <string name="vault_take_out">Убрать из сейфа</string>
+    <string name="vault_delete_title">Удалить это видео?</string>
+    <string name="vault_delete_body">Оно будет удалено из сейфа навсегда. Восстановить его невозможно.</string>
+    <string name="vault_taken_out">Готово: видео сохранено в Movies/Dezzy.</string>
+    <string name="vault_take_out_failed">Не удалось достать видео. Оно осталось в сейфе.</string>
+    <string name="vault_deleted">Видео удалено из сейфа.</string>
+    <string name="vault_play_failed">Не удалось воспроизвести это видео.</string>
+    <string name="vault_move_to">Перенести в сейф</string>
+    <string name="vault_move_supporting">Оно шифруется и скрывается из галереи</string>
+    <string name="vault_moved">Видео перенесено в сейф.</string>
+    <string name="vault_moved_original_kept">Видео в сейфе, но оригинал не удалось удалить.</string>
+    <string name="vault_move_failed">Не удалось перенести в сейф. Оригинал остался на месте.</string>
+    <string name="vault_moved_count">Перенесено видео в сейф: %1$d.</string>
+    <string name="vault_save_downloads_title">Сохранять загрузки сразу в сейф</string>
+    <string name="vault_save_downloads_body">Скачанные видео шифруются и не отображаются в галерее.</string>
+</resources>

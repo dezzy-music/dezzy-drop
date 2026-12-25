@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="import_notice_preview_failed">CSV faylına önbaxış alınmadı</string>
+    <string name="import_notice_channel">Musiqi idxalı</string>
+    <string name="import_notice_finished">İdxal bitdi</string>
+    <string name="import_notice_matched">%2$d mahnıdan %1$d uyğunlaşdı</string>
+    <string name="import_notice_resync_failed">“%1$s” yenidən sinxronlaşmadı. %2$s</string>
+    <string name="import_notice_up_to_date">“%1$s” yenilənmiş vəziyyətdədir</string>
+    <string name="import_notice_many_added">Yeni mahnılar: %1$d; yenilənən pleylistlər: %2$d</string>
+    <string name="import_notice_many_failed">%1$s yenidən sinxronlaşmadı</string>
+    <string name="media_info_copied">%1$s kopyalandı</string>
+    <string name="update_notice_available">Dezzy %1$s çıxdı</string>
+    <string name="update_notice_details">Yeniliklərə baxmaq üçün toxunun.</string>
+    <plurals name="import_notice_added_missing">
+        <item quantity="one">“%2$s” pleylistinə %1$d yeni mahnı əlavə edildi. Daha %3$d mahnı YouTube Music-də tapılmadı</item>
+        <item quantity="other">“%2$s” pleylistinə %1$d yeni mahnı əlavə edildi. Daha %3$d mahnı YouTube Music-də tapılmadı</item>
+    </plurals>
+    <plurals name="import_notice_added">
+        <item quantity="one">“%2$s” pleylistinə %1$d yeni mahnı əlavə edildi</item>
+        <item quantity="other">“%2$s” pleylistinə %1$d yeni mahnı əlavə edildi</item>
+    </plurals>
+    <plurals name="import_notice_missing">
+        <item quantity="one">%1$d yeni mahnı YouTube Music-də tapılmadı</item>
+        <item quantity="other">%1$d yeni mahnı YouTube Music-də tapılmadı</item>
+    </plurals>
+    <plurals name="import_notice_many_current">
+        <item quantity="one">İdxal edilmiş %1$d pleylistiniz yenidir</item>
+        <item quantity="other">İdxal edilmiş %1$d pleylistiniz yenidir</item>
+    </plurals>
+</resources>

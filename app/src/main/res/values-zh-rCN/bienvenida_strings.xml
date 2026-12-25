@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="intro_lang_title">想用哪种语言？</string>
+    <string name="intro_lang_sub">你随时可以更改。</string>
+    <string name="intro_lang_phone">跟随手机语言</string>
+    <string name="intro_face_title">你想看到哪一种界面？</string>
+    <string name="intro_face_sub">同样的应用，同样的音乐，只是设计不同。两种界面都支持图片背景。</string>
+    <string name="intro_face_mochy_desc">深色玻璃质感，配悬浮导航栏</string>
+    <string name="intro_face_dezzy_desc">温暖风格，随你的音乐变换配色</string>
+    <string name="intro_face_use_mochy">使用 Mochy</string>
+    <string name="intro_face_use_dezzy">使用 Dezzy</string>
+    <string name="intro_face_full_hint">点击即可全屏预览</string>
+    <string name="intro_face_swipe">滑动查看另一种。</string>
+    <string name="intro_look_title">打造专属外观</string>
+    <string name="intro_look_sub">背景与配色，也可以跳过继续。</string>
+    <string name="intro_look_image">你的图片</string>
+    <string name="intro_look_image_failed">无法使用该图片，请换一张试试。</string>
+</resources>

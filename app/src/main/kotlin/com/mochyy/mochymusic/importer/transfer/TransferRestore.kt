@@ -20,6 +20,9 @@ import kotlinx.coroutines.runBlocking
 import org.json.JSONObject
 import java.io.File
 import kotlin.system.exitProcess
+import com.mochyy.mochymusic.R
+import com.mochyy.mochymusic.i18n.appText
+import com.mochyy.mochymusic.i18n.appPlural
 
 /** finishes an import on the first start after it was unpacked, before room, media3 or the settings open anything */
 object TransferRestore {
@@ -68,9 +71,9 @@ object TransferRestore {
         note ?: return null
         val missing = note.optInt("missingLocal")
         return if (missing > 0) {
-            "Welcome back! Your library is here, but $missing local ${if (missing == 1) "song wasn't" else "songs weren't"} found on this phone."
+            appPlural(R.plurals.txt_welcome_back_missing_songs, missing, missing)
         } else {
-            "Welcome back! Your whole library is here."
+            appText(R.string.txt_welcome_back_your_whole_library)
         }
     }
 

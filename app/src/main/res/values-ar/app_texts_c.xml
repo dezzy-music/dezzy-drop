@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="txt_c_answered">ردّ %1$s بالرمز %2$d</string>
+    <string name="txt_c_asking_for_the_stream">جارٍ طلب البث…</string>
+    <string name="txt_c_didn_t_answer">لم يردّ %1$s</string>
+    <string name="txt_c_find_the_song">ابحث عن الأغنية</string>
+    <string name="txt_c_lol_nice_try">ههه، محاولة جيدة</string>
+    <string name="txt_c_no_matching_recording_of">لا يوجد تسجيل مطابق لـ “%1$s”</string>
+    <string name="txt_c_no_matching_recording_on">لا يوجد تسجيل مطابق على %1$s</string>
+    <string name="txt_c_not_on">غير موجود على %1$s</string>
+    <string name="txt_c_searching">جارٍ البحث في %1$s…</string>
+</resources>

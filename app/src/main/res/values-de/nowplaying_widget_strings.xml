@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_np_2x2">Läuft gerade 2×2</string>
+    <string name="widget_np_4x1">Läuft gerade 4×1</string>
+    <string name="widget_np_4x2">Läuft gerade 4×2</string>
+    <string name="widget_np_description">Wiedergabe-Karte mit Zurück, Abspielen und Weiter</string>
+    <string name="widget_np_pill_description">Schmale Wiedergabe-Pille mit Gefällt mir, Steuerung und Wiederholen</string>
+    <string name="widget_np_preview_title_artist">Songtitel - Künstler</string>
+    <string name="widget_np_lyrics_loading">Songtext wird gesucht…</string>
+    <string name="widget_np_lyrics_not_synced">Songtext ist für diesen Song nicht synchronisiert</string>
+    <string name="widget_np_time_zero">00:00</string>
+</resources>

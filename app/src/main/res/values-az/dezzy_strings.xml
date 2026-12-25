@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="library_card_video_playlists">Video izləmə siyahıları</string>
+    <string name="library_card_audiobooks">Audiokitablar</string>
+    <string name="dezzy_author_of">Dezzy-nin müəllifi</string>
+    <string name="dezzy_author_role">Müəllif və baş tərtibatçı</string>
+    <string name="dezzy_support_dezzy">Dezzy-yə dəstək ol</string>
+    <string name="dezzy_support_paypal">PayPal ilə bizə dəstək olun</string>
+    <string name="dezzy_support_creators">Mochy Music-in yaradıcılarına dəstək olun</string>
+    <string name="dezzy_welcome">Xoş gəlmisiniz</string>
+    <string name="library_card_saved_videos">Saxlanmış videolar</string>
+    <string name="library_card_radios">Sevimli radiolar</string>
+</resources>

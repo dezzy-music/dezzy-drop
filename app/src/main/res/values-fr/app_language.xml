@@ -49,4 +49,11 @@
     <string name="library_imported_albums_subtitle">Albums contenant des titres importés depuis %1$s.</string>
     <string name="search_top_result">Meilleur résultat</string>
     <string name="search_offline_no_matches">Mode hors ligne : rien ne correspond dans votre bibliothèque</string>
+    <string name="settings_sync_lyrics_video_desc">Aligner les paroles sur les sous-titres de la vidéo</string>
+    <string name="settings_sync_lyrics_video_detail">Les paroles suivent généralement la version album. Pour un clip, elles sont recalées sur ses sous-titres une fois chargées</string>
+    <string name="settings_lyrics_order_override_desc">Les paroles les plus complètes gagnent (duos, mot à mot)</string>
+    <string name="settings_lyrics_order_override_detail">Dezzy cherche les paroles dans la langue du titre, puis choisit les plus complètes : duos, synchronisation mot à mot, chœurs. Activez cette option pour imposer votre ordre. Les titres déjà chargés gardent leurs paroles jusqu\'à une nouvelle recherche.</string>
+    <string name="settings_youtube_plays_desc">Vos écoutes comptent comme des lectures sur YouTube</string>
+    <string name="settings_youtube_plays_detail">Dès qu\'un titre a joué assez longtemps pour entrer dans l\'historique, Dezzy en informe YouTube, comme l\'app YouTube Music. Si vous êtes connecté, il apparaît aussi dans votre historique YouTube. Les titres passés, locaux ou hors ligne ne sont jamais envoyés</string>
+    <string name="settings_lyrics_sources">Sources de paroles</string>
 </resources>

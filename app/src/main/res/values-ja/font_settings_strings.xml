@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="customise_font_open_customizer">フォントカスタマイザーを開く</string>
+    <string name="customise_font_sample">再生中 · あいう ABC 123</string>
+    <string name="customise_font_import">フォントをインポート</string>
+    <string name="customise_font_file_help">32 MB以下の .ttf または .otf ファイルを選択してください。</string>
+    <string name="customise_font_missing">インポートしたフォントがこの端末で見つかりません。再度インポートしてください。</string>
+    <string name="customise_font_invalid">対応していないフォントファイルです。.ttf または .otf ファイルを選んでください。</string>
+    <string name="customise_font_too_large">フォントが32 MBの上限を超えています。</string>
+    <string name="customise_font_storage_error">ファイルピッカーを開くかフォント設定を保存できませんでした。</string>
+    <string name="customise_font_role_heading">見出し</string>
+    <string name="customise_font_role_subheading">小見出し</string>
+    <string name="customise_font_role_global">全体</string>
+    <string name="customise_font_follow_global">全体と同じ</string>
+    <string name="customise_font_following_value">%1$s · 全体</string>
+    <string name="customise_font_picker_title">%1$s フォント</string>
+    <string name="customise_font_reset_role">%1$s フォントをリセット</string>
+    <string name="customise_font_style_bold">太字</string>
+    <string name="customise_font_style_italic">斜体</string>
+    <string name="customise_font_kind_variable">バリアブル</string>
+    <string name="customise_font_single_style">標準のみ</string>
+    <string name="customise_font_meta_pair">%1$s · %2$s</string>
+    <string name="customise_font_summary_custom">%1$s · カスタム割り当て</string>
+    <string name="customise_font_preview_heading">こんにちは</string>
+    <string name="customise_font_preview_track_1">Midnight Echoes</string>
+    <string name="customise_font_preview_artist_1">Dezzy Mix</string>
+    <string name="customise_font_preview_track_2">Velvet Horizon</string>
+    <string name="customise_font_preview_artist_2">Night Drive</string>
+    <string name="customise_font_preview_track_3">Soft Static</string>
+    <string name="customise_font_preview_artist_3">Lo-Fi Sessions</string>
+</resources>

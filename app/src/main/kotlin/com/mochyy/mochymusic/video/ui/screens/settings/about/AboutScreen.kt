@@ -139,7 +139,7 @@ private fun AboutHeader() {
         verticalArrangement = Arrangement.spacedBy(HeaderSpacing),
     ) {
         Icon(
-            painter = painterResource(R.drawable.nav_d_filled),
+            painter = com.mochyy.mochymusic.ui.component.rememberAppMarkPainter(),
             contentDescription = null,
             modifier = Modifier.size(LogoSize),
             tint = MaterialTheme.colorScheme.onSurface,

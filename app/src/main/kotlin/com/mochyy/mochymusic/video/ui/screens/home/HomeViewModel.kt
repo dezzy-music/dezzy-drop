@@ -46,6 +46,8 @@ import java.util.concurrent.ConcurrentHashMap
 import javax.inject.Inject
 
 @HiltViewModel
+// @Stable: without it the compiler walks this whole object graph again for every lambda (hours in a full build)
+@androidx.compose.runtime.Stable
 class HomeViewModel
     @Inject
     constructor(
@@ -309,6 +311,18 @@ class HomeViewModel
                             }
                         }
                     }
+                }
+            }
+
+            viewModelScope.launch {
+                // another language: the feed on screen and the one saved are titled in the language before
+                var shown: String? = null
+                com.mochyy.mochymusic.video.VideoInit.locale.collect { locale ->
+                    val before = shown
+                    shown = locale?.hl ?: return@collect
+                    if (before == null || before == shown) return@collect
+                    kotlinx.coroutines.withContext(PerformanceDispatcher.diskIO) { persistentHomeFeedCache.clearAll() }
+                    reloadFeed()
                 }
             }
 

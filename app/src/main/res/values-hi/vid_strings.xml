@@ -1,0 +1,1406 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vid_lyrics_background">पृष्ठभूमि</string>
+    <string name="vid_player_appearance_mini_background_title">पृष्ठभूमि</string>
+    <string name="vid_hz">हर्ट्ज</string>
+    <string name="vid_stats_device">डिवाइस</string>
+    <string name="vid_sb_skip_style_compact">सघन</string>
+    <string name="vid_onboarding_import_source_youtube">YouTube</string>
+    <string name="vid_player_appearance_animated_artwork_source_canvas">Spotify</string>
+    <string-array name="vid_settings_block_suggestions">
+        <item>ASMR</item>
+        <item>अनबॉक्सिंग</item>
+        <item>रिएक्शन</item>
+        <item>व्लॉग</item>
+        <item>समाचार</item>
+        <item>राजनीति</item>
+        <item>गेमिंग</item>
+        <item>क्लिकबेट</item>
+        <item>ड्रामा</item>
+        <item>गपशप</item>
+        <item>चैलेंज</item>
+        <item>पारिवारिक व्लॉग</item>
+    </string-array>
+    <string name="vid_settings_topics_tab_interests">रुचियाँ</string>
+    <string name="vid_download_progress_percent">%1$d%%</string>
+    <string name="vid_player_gesture_level_percent">%1$d%%</string>
+    <string name="vid_subscriptions_pinned_section">पिन किया गया</string>
+    <string name="vid_app_name">Dezzy</string>
+    <string name="vid_notifications_meta">%1$s · %2$s</string>
+    <string name="vid_eq_band_line">%1$s · %2$s</string>
+    <string name="vid_linked_device_name_with_id">%1$s · %2$s</string>
+    <string name="vid_settings_value_pair">%1$s · %2$s</string>
+    <string name="vid_translation_server_value">%1$s · %2$s</string>
+    <string name="vid_recap_format_share">%1$s · %2$s</string>
+    <string name="vid_stats_bandwidth">बैंडविड्थ</string>
+    <string name="vid_crossfade_curve_gentle">हल्का</string>
+    <string name="vid_audio_track_number_template">%1$s %2$d</string>
+    <string name="vid_lyrics_glow_soft">नरम</string>
+    <string name="vid_lyrics_animation_calm">शांत</string>
+    <string name="vid_player_chapter_number">अध्याय %1$d</string>
+    <string name="vid_lyrics_provider_youtube_music">YouTube Music</string>
+    <string name="vid_error_sign_in_button">YouTube में साइन इन करें</string>
+    <string name="vid_stats_decoder">डिकोडर</string>
+    <string name="vid_crossfade_chart_incoming">अगला गाना</string>
+    <string name="vid_channel_post_poll_votes">%1$s</string>
+    <string name="vid_lyrics_background_solid">ठोस</string>
+    <string name="vid_player_appearance_animated_artwork_source_apple">Apple Music</string>
+    <string name="vid_stream_client_android_vr">Android VR</string>
+    <string name="vid_player_appearance_mini_buttons_title">बटन</string>
+    <string name="vid_github_label">GitHub</string>
+    <string name="vid_search_feature_4k">4K</string>
+    <string name="vid_filter_4k">4K</string>
+    <string name="vid_local_filter_quality_4k">4K</string>
+    <string name="vid_sync_expires_seconds">%1$ds</string>
+    <string name="vid_sb_skip_style_full">पूरा</string>
+    <string name="vid_update_version_change">%1$s → %2$s</string>
+    <string name="vid_stream_client_web">वेब</string>
+    <string name="vid_mini_button_close">प्लेयर बंद करें</string>
+    <string name="vid_subscriptions_unpin_channel">अनपिन करें</string>
+    <string name="vid_mini_button_back_10">10 सेकंड पीछे</string>
+    <string name="vid_settings_translate_to">इसमें अनुवाद करें</string>
+    <string name="vid_mini_background_black">काला</string>
+    <string name="vid_repeat_mode_one">एक दोहराएँ</string>
+    <string name="vid_channel_post_image_count">%1$d / %2$d</string>
+    <string name="vid_queue_position_template">%1$d / %2$d</string>
+    <string name="vid_sync_progress_fraction">%1$d / %2$d</string>
+    <string name="vid_linked_group">समूह</string>
+    <string name="vid_stats_line">%1$s: %2$s</string>
+    <string name="vid_next_up_template">%1$s: %2$s</string>
+    <string name="vid_lyrics_share_save_image">इमेज सेव करें</string>
+    <string name="vid_lyrics_share_image_saved">इमेज सेव हो गई</string>
+    <string name="vid_loading_animation_pulse">पल्स</string>
+    <string name="vid_play_on_control_device">%1$s नियंत्रित करें</string>
+    <string name="vid_channel_auto_download_check_now">अभी जाँचें</string>
+    <string name="vid_app_lock_unlock">अनलॉक करें</string>
+    <string name="vid_subscriptions_pin_channel">शुरुआत में पिन करें</string>
+    <string name="vid_subscriptions_open_channel">चैनल खोलें</string>
+    <string name="vid_music_refresh_failed">संगीत ताज़ा नहीं हो सका</string>
+    <string name="vid_shorts">Shorts</string>
+    <string name="vid_history_tab_shorts">Shorts</string>
+    <string name="vid_nav_shorts">Shorts</string>
+    <string name="vid_tab_shorts">Shorts</string>
+    <string name="vid_notif_type_shorts">Shorts</string>
+    <string name="vid_content_settings_header_shorts">Shorts</string>
+    <string name="vid_settings_quality_tab_shorts">Shorts</string>
+    <string name="vid_recap_format_shorts">Shorts</string>
+    <string name="vid_premiered_date_template">%1$s को प्रीमियर हुआ</string>
+    <string name="vid_lyrics_repeat_count">(×%1$d)</string>
+    <string name="vid_lyrics_romanization_only">सिर्फ़ रोमनाइज़ेशन</string>
+    <string name="vid_lyrics_romanization_only_summary">मूल लिपि की जगह लैटिन अक्षर दिखाएँ</string>
+    <string name="vid_lyrics_background_solid_detail">कवर का एक रंग</string>
+    <string name="vid_lyrics_background_colorful">रंगीन</string>
+    <string name="vid_lyrics_background_colorful_detail">कवर के नरम रंग</string>
+    <string name="vid_lyrics_background_moving">चलता हुआ</string>
+    <string name="vid_lyrics_background_moving_detail">गाना चलते समय बहते नरम रंग</string>
+    <string name="vid_lyrics_blur_other_lines">बाकी लाइनें धुंधली करें</string>
+    <string name="vid_lyrics_blur_other_lines_summary">हर लाइन साफ़ पढ़ने के लिए बंद करें</string>
+    <string name="vid_lyrics_animation_summary">गाए जाते समय सिंक्ड लाइनें कैसे चलें</string>
+    <string name="vid_lyrics_animation_cadence">लय</string>
+    <string name="vid_lyrics_animation_cadence_detail">गाते समय अक्षर ऊपर उठते हैं</string>
+    <string name="vid_lyrics_animation_classic_detail">भरते समय शब्द ऊपर उठते हैं</string>
+    <string name="vid_lyrics_animation_calm_detail">सिर्फ़ भरना, कोई हलचल नहीं</string>
+    <string name="vid_lyrics_glow">लंबे सुर की चमक</string>
+    <string name="vid_lyrics_glow_summary">गाते समय लंबे सुर कितनी चमक से चमकें</string>
+    <string name="vid_lyrics_glow_bright">तेज़</string>
+    <string name="vid_lyrics_on_lock_screen">लॉक स्क्रीन पर बोल</string>
+    <string name="vid_lyrics_on_lock_screen_summary">मौजूदा लाइन को गाने के शीर्षक की तरह दिखाता है, दूसरे ऐप्स को भी</string>
+    <string name="vid_lyrics_on_lock_screen_timing">लॉक स्क्रीन बोल का समय</string>
+    <string name="vid_lyrics_on_lock_screen_timing_summary">अगर देर से लगें तो लाइनें पहले ले जाएँ</string>
+    <string name="vid_lyrics_in_mini_player">मिनी प्लेयर में बोल</string>
+    <string name="vid_player_appearance_lyrics_on_cover_title">कवर पर बोल</string>
+    <string name="vid_player_appearance_lyrics_on_cover_subtitle">बोल बटन शीट की जगह प्लेयर में बोल दिखाता है</string>
+    <string name="vid_lyrics_in_mini_player_summary">कलाकार की जगह गाई जा रही लाइन दिखाएँ</string>
+    <string name="vid_lyrics_sponsorblock_timing">म्यूज़िक वीडियो के साथ बोल मिलाएँ</string>
+    <string name="vid_lyrics_sponsorblock_timing_summary">SponsorBlock से बिना संगीत वाले हिस्से छोड़ता है</string>
+    <string name="vid_lyrics_on_demand">बोल सिर्फ़ खोलने पर लोड करें</string>
+    <string name="vid_lyrics_on_demand_summary">प्लेयर या उसके बोल खोलने पर इन्हें ढूँढता है</string>
+    <string name="vid_settings_keywords_lyrics_on_demand">गोपनीयता, नेटवर्क, बैकग्राउंड, डेटा</string>
+    <string name="vid_lyrics_timing_on_time">कोई बदलाव नहीं</string>
+    <string name="vid_player_appearance_video_artwork_colors_title">थंबनेल के रंग</string>
+    <string name="vid_player_appearance_video_artwork_colors_subtitle">विवरण और टिप्पणियों को रंग दें</string>
+    <string name="vid_player_appearance_split_transport_title">अलग-अलग बटन</string>
+    <string name="vid_player_appearance_split_transport_subtitle">पिछला और अगला चलाएँ/रोकें के साथ सीधे बैठते हैं</string>
+    <string name="vid_player_appearance_sleep_timer_button_title">स्लीप टाइमर बटन</string>
+    <string name="vid_player_appearance_sleep_timer_button_subtitle">इसे कतार बटन के बगल में दिखाएँ</string>
+    <string name="vid_settings_section_music_mini_player">संगीत मिनी प्लेयर</string>
+    <string name="vid_player_appearance_mini_cover_title">मिनी प्लेयर कवर</string>
+    <string name="vid_player_appearance_mini_cover_subtitle">मिनी प्लेयर में कवर का आकार</string>
+    <string name="vid_player_appearance_mini_cover_morphing">आकार बदलना</string>
+    <string name="vid_player_appearance_mini_cover_motion_title">कवर की गति</string>
+    <string name="vid_player_appearance_mini_cover_motion_on_play">चलने पर</string>
+    <string name="vid_player_appearance_mini_cover_motion_still">स्थिर</string>
+    <string name="vid_cover_shape_slanted">तिरछा</string>
+    <string name="vid_cover_shape_fan">पंखा</string>
+    <string name="vid_cover_shape_arrow">तीर</string>
+    <string name="vid_cover_shape_semi_circle">अर्धवृत्त</string>
+    <string name="vid_cover_shape_triangle">त्रिकोण</string>
+    <string name="vid_cover_shape_clam_shell">सीप</string>
+    <string name="vid_cover_shape_pentagon">पंचभुज</string>
+    <string name="vid_cover_shape_gem">रत्न</string>
+    <string name="vid_cover_shape_sunny">सनी</string>
+    <string name="vid_cover_shape_very_sunny">बहुत सनी</string>
+    <string name="vid_cover_shape_cookie_4">कुकी 4</string>
+    <string name="vid_cover_shape_cookie_6">कुकी 6</string>
+    <string name="vid_cover_shape_cookie_7">कुकी 7</string>
+    <string name="vid_cover_shape_cookie_9">कुकी 9</string>
+    <string name="vid_cover_shape_cookie_12">कुकी 12</string>
+    <string name="vid_cover_shape_clover_4">क्लोवर 4</string>
+    <string name="vid_cover_shape_clover_8">क्लोवर 8</string>
+    <string name="vid_cover_shape_burst">बर्स्ट</string>
+    <string name="vid_cover_shape_soft_burst">नरम बर्स्ट</string>
+    <string name="vid_cover_shape_boom">बूम</string>
+    <string name="vid_cover_shape_soft_boom">नरम बूम</string>
+    <string name="vid_cover_shape_puffy">फूला हुआ</string>
+    <string name="vid_cover_shape_puffy_diamond">फूला हुआ हीरा</string>
+    <string name="vid_cover_shape_pixel_circle">पिक्सेल वृत्त</string>
+    <string name="vid_cover_shape_pixel_triangle">पिक्सेल त्रिकोण</string>
+    <string name="vid_cover_shape_bun">बन</string>
+    <string name="vid_cover_shape_heart">दिल</string>
+    <string name="vid_player_appearance_cover_shapes_title">कवर के आकार</string>
+    <string name="vid_player_appearance_cover_shapes_subtitle">हर गाना चलते समय इनमें से एक लेता है</string>
+    <string name="vid_player_appearance_bar_progress_title">बार की प्रगति</string>
+    <string name="vid_player_appearance_bar_progress_subtitle">बार दिखाता है कि गाना कहाँ है</string>
+    <string name="vid_player_appearance_bar_progress_edge">किनारा</string>
+    <string name="vid_player_appearance_bar_progress_line">लाइन</string>
+    <string name="vid_player_appearance_bar_progress_wavy">लहरदार लाइन</string>
+    <string name="vid_player_appearance_cover_ring_title">कवर के चारों ओर रिंग</string>
+    <string name="vid_player_appearance_cover_ring_subtitle">प्रगति कवर के चारों ओर भी दिखाएँ</string>
+    <string name="vid_player_background_style_color">ठोस रंग</string>
+    <string name="vid_player_background_style_cover_colours">कवर के रंग</string>
+    <string name="vid_player_background_style_moving_colours">चलते रंग</string>
+    <string name="vid_player_background_style_shapes">कवर के आकार</string>
+    <string name="vid_player_appearance_mini_background_subtitle">मिनी प्लेयर किस चीज़ से रंगा जाए</string>
+    <string name="vid_mini_background_tinted">टिंट वाला</string>
+    <string name="vid_mini_background_vivid">चटक</string>
+    <string name="vid_mini_background_cover_colours">कवर के रंग</string>
+    <string name="vid_mini_button_queue">कतार खोलें</string>
+    <string name="vid_mini_button_lyrics">बोल खोलें</string>
+    <string name="vid_player_appearance_mini_buttons_subtitle">अधिकतम तीन, आपके सेट किए क्रम में; बड़ी स्क्रीन पर पिछला भी जुड़ता है</string>
+    <string name="vid_player_appearance_mini_buttons_none">कोई बटन नहीं</string>
+    <string name="vid_player_appearance_mini_cover_tap_title">कवर पर टैप करें</string>
+    <string name="vid_player_appearance_mini_long_press_title">लंबा दबाएँ</string>
+    <string name="vid_player_appearance_cover_paused_title">रुकने पर</string>
+    <string name="vid_player_appearance_cover_paused_subtitle">वह आकार जिसमें कवर बैठा रहता है</string>
+    <string name="vid_player_appearance_cover_paused_keep">गाने का आकार रखें</string>
+    <string name="vid_repeat_mode_off">दोहराना बंद</string>
+    <string name="vid_repeat_mode_all">सभी दोहराएँ</string>
+    <string name="vid_lyrics_share_selected">%1$d / %2$d लाइनें चुनी गईं</string>
+    <string name="vid_lyrics_share_frame_backdrop">फ़्रेम वाला</string>
+    <string name="vid_lyrics_share_size_square">1:1</string>
+    <string name="vid_lyrics_share_size_story">स्टोरी</string>
+    <string name="vid_lyrics_share_layout_poster">पोस्टर</string>
+    <string name="vid_lyrics_share_layout_shape">आकार</string>
+    <string name="vid_lyrics_share_image_failed">इमेज नहीं बन सकी</string>
+    <string name="vid_lyrics_align_short_center">केंद्र</string>
+    <string name="vid_lyrics_sync_offset_value">%1$s सेकंड</string>
+    <string name="vid_kbps">kbps</string>
+    <string name="vid_share_link_only_template">https://youtube.com/watch?v=%1$s</string>
+    <string name="vid_quality_auto_with_resolution">ऑटो (%1$s)</string>
+    <string name="vid_video_metadata_template">%1$s • %2$s • %3$s</string>
+    <string name="vid_video_metadata_short_template">%1$s • %2$s</string>
+    <string name="vid_year_artist_template">%1$s • %2$s</string>
+    <string name="vid_chat_replay">चैट रीप्ले</string>
+    <string name="vid_comments_load_more">और टिप्पणियाँ लोड करें</string>
+    <string name="vid_comments_timed_follow">वीडियो के साथ चलें</string>
+    <string name="vid_comments_timed_waiting">आप जो देख रहे हैं उस पर टिप्पणियाँ वीडियो चलते समय यहाँ दिखती हैं। अगली %1$s पर है।</string>
+    <string name="vid_comments_timed_next">अगली टिप्पणी %1$s पर</string>
+    <string name="vid_comments_timed_end">इस वीडियो में अब समय वाली टिप्पणियाँ नहीं हैं</string>
+    <string name="vid_comments_turned_off">टिप्पणियाँ बंद हैं</string>
+    <string name="vid_comment_time_edited_template">%1$s (%2$s)</string>
+    <string name="vid_subtitle_auto_generated_template">%1$s (%2$s)</string>
+    <string name="vid_translate_with">इससे अनुवाद करें</string>
+    <string name="vid_settings_translate_with">इससे अनुवाद करें</string>
+    <string name="vid_translate_no_app">कोई अनुवाद ऐप नहीं मिला। आप सेटिंग › भाषा &amp; क्षेत्र में अपना सर्वर जोड़ सकते हैं।</string>
+    <string name="vid_translation_by_host">%1$s द्वारा अनुवादित</string>
+    <string name="vid_translation_failed">%1$s यह अनुवाद नहीं कर सका</string>
+    <string name="vid_comment_creator_replied">%1$s ने जवाब दिया</string>
+    <string name="vid_comment_creator_replied_unnamed">निर्माता ने जवाब दिया</string>
+    <string name="vid_description_how_this_was_made">यह कैसे बना</string>
+    <string name="vid_channel_badge_artist">आधिकारिक कलाकार चैनल</string>
+    <string name="vid_translate_description">शीर्षक और विवरण का अनुवाद करें</string>
+    <string name="vid_download_already_running">यह वीडियो पहले से डाउनलोड हो रहा है</string>
+    <string name="vid_download_replaces_existing">आपकी पहले से डाउनलोड की गई कॉपी की जगह लेता है</string>
+    <string name="vid_notification_download_other_audio_track">आपका ऑडियो ट्रैक उपलब्ध नहीं था। इसके बजाय %1$s सेव हुआ</string>
+    <string name="vid_notification_download_other_quality">%2$s उपलब्ध नहीं था। इसके बजाय %1$s सेव हुआ</string>
+    <string name="vid_transcript_actions">ट्रांस्क्रिप्ट विकल्प</string>
+    <string name="vid_transcript_copy_with_timestamps">टाइमस्टैम्प के साथ कॉपी करें</string>
+    <string name="vid_transcript_save_file">टेक्स्ट फ़ाइल के रूप में सेव करें</string>
+    <string name="vid_transcript_copied">ट्रांस्क्रिप्ट कॉपी हो गया</string>
+    <string name="vid_transcript_too_long_to_copy">कॉपी करने के लिए बहुत लंबा है। इसके बजाय फ़ाइल के रूप में सेव करें</string>
+    <string name="vid_transcript_saved">ट्रांस्क्रिप्ट सेव हुई</string>
+    <string name="vid_transcript_save_failed">ट्रांस्क्रिप्ट सेव नहीं हो सकी</string>
+    <string name="vid_app_name_uppercase">DEZZY</string>
+    <string name="vid_notification_badge_9_plus">9+</string>
+    <string name="vid_group_ungrouped">बिना समूह</string>
+    <string name="vid_group_hide">समूह छिपाएँ</string>
+    <string name="vid_group_unhide">समूह दिखाएँ</string>
+    <string name="vid_group_show_in_all">सभी में दिखाएँ</string>
+    <string name="vid_group_show_in_all_hidden">छिपे हुए समूह सभी में नहीं आते</string>
+    <string name="vid_metadata_separator">·</string>
+    <string name="vid_player_time_separator">/</string>
+    <string name="vid_downloads_folder_lost_title">अपना डाउनलोड फ़ोल्डर फिर से चुनें</string>
+    <string name="vid_downloads_folder_lost_body">Dezzy ने डाउनलोड के लिए चुने फ़ोल्डर की पहुँच खो दी, जो दोबारा इंस्टॉल करने के बाद होता है। पुराने डाउनलोड पाने और वहीं सेव करते रहने के लिए इसे फिर से चुनें।</string>
+    <string name="vid_downloads_folder_lost_choose">फ़ोल्डर चुनें</string>
+    <string name="vid_recent_searches_show_all">सब दिखाएँ</string>
+    <string name="vid_channel_watch_filter_show_all">सब दिखाएँ</string>
+    <string name="vid_search_feature_hdr">HDR</string>
+    <string name="vid_download_quality_hdr">HDR</string>
+    <string name="vid_device_info_hdr">HDR</string>
+    <string name="vid_search_feature_360">360°</string>
+    <string name="vid_quality_badge_2k">2K</string>
+    <string name="vid_subscription_posts_empty">पिछले 30 दिनों में कोई पोस्ट नहीं</string>
+    <string name="vid_post_load_failed">यह पोस्ट लोड नहीं हो सकी</string>
+    <string name="vid_channel_all_watched_title">आपने यहाँ सब कुछ देख लिया है</string>
+    <string name="vid_channel_all_watched_body">नए वीडियो तब तक यहाँ दिखते हैं जब तक आप उन्हें देख न लें।</string>
+    <string name="vid_channel_none_watched_body">जो वीडियो आप पूरा देखते हैं, वे यहाँ दिखते हैं।</string>
+    <string name="vid_notifications_channel_open">वीडियो दिखाए गए</string>
+    <string name="vid_notifications_channel_closed">वीडियो छिपाए गए</string>
+    <string name="vid_notif_inbox_title">इनबॉक्स</string>
+    <string name="vid_notif_inbox_all">सभी सदस्यताएँ</string>
+    <string name="vid_notif_inbox_belled">घंटी चालू वाले चैनल</string>
+    <string name="vid_notif_inbox_dialog_body">फ़ोन की सूचनाएँ अब भी हर चैनल की घंटी के हिसाब से आती हैं।</string>
+    <string name="vid_appearance_variant_amoled">AMOLED</string>
+    <string name="vid_icon_name_dynamic">Material You</string>
+    <string name="vid_theme_name_material_you">Material You</string>
+    <string name="vid_settings_haptics_ignore_system_title">सिस्टम सेटिंग को अनदेखा करें</string>
+    <string name="vid_settings_haptics_ignore_system_summary">टच फ़ीडबैक बंद होने पर भी वाइब्रेट करें</string>
+    <string name="vid_player_appearance_paid_promotion_title">पेड प्रमोशन का लेबल दिखाएँ</string>
+    <string name="vid_player_appearance_paid_promotion_subtitle">बताएँ कि निर्माता ने पेड प्रमोशन घोषित किया है</string>
+    <string name="vid_paid_promotion_label">पेड प्रमोशन शामिल है</string>
+    <string name="vid_stats_for_nerds">तकनीकी आँकड़े</string>
+    <string name="vid_stats_buffered">बफ़र किया गया</string>
+    <string name="vid_stats_viewport">व्यूपोर्ट</string>
+    <string name="vid_stats_dropped_frames">छूटे फ़्रेम</string>
+    <string name="vid_player_appearance_more_videos_gesture_title">और वीडियो के लिए ऊपर स्वाइप करें</string>
+    <string name="vid_player_appearance_more_videos_gesture_subtitle">मिलते-जुलते वीडियो देखने के लिए फ़ुलस्क्रीन में ऊपर स्वाइप करें</string>
+    <string name="vid_player_appearance_chapter_skip_gesture_title">चैप्टर के लिए दो-उंगली डबल टैप</string>
+    <string name="vid_player_appearance_chapter_skip_gesture_subtitle">अगले या पिछले चैप्टर पर जाने के लिए दो उंगलियों से डबल टैप करें</string>
+    <string name="vid_mini_player_action_larger">बड़ा करें</string>
+    <string name="vid_mini_player_action_smaller">छोटा करें</string>
+    <string name="vid_mini_player_action_next_corner">अगले कोने में ले जाएँ</string>
+    <string name="vid_mini_player_action_tuck">किनारे छिपाएँ</string>
+    <string name="vid_playlist_swipe_left">प्लेलिस्ट बाएँ स्वाइप</string>
+    <string name="vid_playlist_swipe_right">प्लेलिस्ट दाएँ स्वाइप</string>
+    <string name="vid_playlist_swipe_subtitle">आपकी प्लेलिस्ट के वीडियो के लिए</string>
+    <string name="vid_playlist_move_to_top">सबसे ऊपर ले जाएँ</string>
+    <string name="vid_playlist_move_to_bottom">सबसे नीचे ले जाएँ</string>
+    <string name="vid_player_fullscreen_zoom_to_fill_title">फ़ुलस्क्रीन में भरने के लिए ज़ूम करें</string>
+    <string name="vid_player_fullscreen_zoom_to_fill_subtitle">किनारे काटता है ताकि काली पट्टियाँ न दिखें</string>
+    <string name="vid_player_scroll_away_title">प्लेयर को स्क्रॉल करके हटाएँ</string>
+    <string name="vid_player_scroll_away_subtitle">वीडियो छिपाने के लिए ऊपर स्क्रॉल करें</string>
+    <string name="vid_player_side_panel_width_title">साइड पैनल की चौड़ाई</string>
+    <string name="vid_player_side_panel_width_summary">फ़ुलस्क्रीन में टिप्पणियों, चैट और चैप्टर के लिए</string>
+    <string name="vid_player_side_panel_width_wide">चौड़ा</string>
+    <string name="vid_lyrics_provider_lrclib">LrcLib</string>
+    <string name="vid_lyrics_provider_simpmusic">SimpMusic</string>
+    <string name="vid_lyrics_provider_lrc_red">lrc.red</string>
+    <string name="vid_lyrics_provider_paxsenix">Apple Music (Paxsenix)</string>
+    <string name="vid_lyrics_provider_netease">NetEase</string>
+    <string name="vid_lyrics_provider_amll">AMLL</string>
+    <string name="vid_lyrics_provider_netease_desc">लाइन सिंक · बड़ा संग्रह</string>
+    <string name="vid_lyrics_provider_amll_desc">शब्द सिंक · कम्युनिटी के बोल</string>
+    <string name="vid_settings_related_collections_title">मिलते-जुलते में प्लेलिस्ट और Shorts</string>
+    <string name="vid_settings_related_collections_subtitle">मिलते-जुलते वीडियो में प्लेलिस्ट, Mixes और Shorts दिखाएँ</string>
+    <string name="vid_settings_keywords_related_collections">मिक्स, मिक्सेज़, प्लेलिस्ट, shorts, शेल्फ़, अगला</string>
+    <string name="vid_content_settings_feed_autoplay_title">होम पर ऑटोप्ले</string>
+    <string name="vid_content_settings_feed_autoplay_dialog_body">जिस वीडियो पर आप रुकते हैं, वह फ़ीड में ही बिना आवाज़ के चलता है।</string>
+    <string name="vid_content_settings_feed_autoplay_keywords">ऑटोप्ले, प्रीव्यू, इनलाइन, म्यूट, फ़ीड में प्लेबैक</string>
+    <string name="vid_home_preview_mute">प्रीव्यू म्यूट करें</string>
+    <string name="vid_home_preview_unmute">प्रीव्यू अनम्यूट करें</string>
+    <string name="vid_content_settings_home_chips_title">होम चिप्स</string>
+    <string name="vid_content_settings_home_chips_subtitle">फ़ीड के ऊपर चिप्स की पंक्ति दिखाएँ</string>
+    <string name="vid_content_settings_home_new_videos_title">नए वीडियो का बटन</string>
+    <string name="vid_content_settings_home_new_videos_subtitle">ताज़ा फ़ीड तैयार होने पर बटन दिखाएँ</string>
+    <string name="vid_settings_watch_actions_title">एक्शन बटन</string>
+    <string name="vid_settings_watch_actions_summary">वीडियो के नीचे के बटन चुनें और उनका क्रम तय करें</string>
+    <string name="vid_settings_watch_actions_all_hidden">सारे बटन छिपे हैं</string>
+    <string name="vid_watch_action_like_dislike">पसंद और नापसंद</string>
+    <string name="vid_settings_top_bar_profile_title">ऊपरी बार में प्रोफ़ाइल</string>
+    <string name="vid_settings_top_bar_profile_summary">हर मुख्य टैब से प्रोफ़ाइल बदलें</string>
+    <string name="vid_settings_profile_menu_settings_title">प्रोफ़ाइल मेनू में सेटिंग</string>
+    <string name="vid_settings_profile_menu_settings_summary">सेटिंग आइकन छिपाएँ और अपनी प्रोफ़ाइल से सेटिंग खोलें</string>
+    <string name="vid_settings_top_bar_profile_keywords">प्रोफ़ाइल, अवतार, खाता, ऊपरी बार, सेटिंग आइकन, गियर</string>
+    <string name="vid_settings_top_bar_hide_on_scroll_title">स्क्रॉल पर ऊपरी बार छिपाएँ</string>
+    <string name="vid_settings_top_bar_hide_on_scroll_summary">होम, सदस्यताएँ और संगीत पर</string>
+    <string name="vid_settings_top_bar_hide_on_scroll_keywords">ऊपरी बार, हेडर, चिप्स, स्क्रॉल, छिपाएँ, स्टेटस बार</string>
+    <string name="vid_settings_video_card_style_title">कार्ड की शैली</string>
+    <string name="vid_settings_video_card_style_summary">पूरी चौड़ाई वीडियो थंबनेल के कोने हटा देती है</string>
+    <string name="vid_settings_video_card_style_keywords">कार्ड, थंबनेल, कोने, गोल, पूरी चौड़ाई, किनारे से किनारे, ब्लीड</string>
+    <string name="vid_content_settings_search_shorts_title">खोज में Shorts</string>
+    <string name="vid_content_settings_search_shorts_subtitle">Shorts छिपे होने पर भी खोज में Shorts चिप रखें</string>
+    <string name="vid_content_settings_channel_videos_tab_title">वीडियो टैब पर चैनल खोलें</string>
+    <string name="vid_content_settings_channel_videos_tab_subtitle">होम की जगह वीडियो से शुरू करें</string>
+    <string name="vid_content_settings_hide_watched_suggestions_title">देखे हुए वीडियो सुझावों से छिपाएँ</string>
+    <string name="vid_content_settings_hide_watched_suggestions_subtitle">इन्हें आगे और ऑटोप्ले से बाहर रखें</string>
+    <string name="vid_content_settings_count_imported_watched_title">इंपोर्ट किए गए इतिहास को देखा हुआ गिनें</string>
+    <string name="vid_content_settings_count_imported_watched_subtitle">YouTube इतिहास इंपोर्ट से आए वीडियो देखे हुए दिखते हैं</string>
+    <string name="vid_settings_keywords_count_imported_watched">takeout, इंपोर्ट, YouTube इतिहास, देखा गया</string>
+    <string name="vid_content_settings_navbar_show_on_search_title">खोज पर नेविगेशन बार दिखाएँ</string>
+    <string name="vid_content_settings_navbar_show_on_search_subtitle">खोज स्क्रीन पर बार रखें</string>
+    <string name="vid_content_settings_navbar_show_on_other_pages_title">बाकी पेज पर नेविगेशन बार दिखाएँ</string>
+    <string name="vid_content_settings_navbar_show_on_other_pages_subtitle">चैनल, प्लेलिस्ट और बाकी पेज पर बार रखें</string>
+    <string name="vid_content_settings_comment_gifs_title">टिप्पणियों में GIF</string>
+    <string name="vid_content_settings_comment_gifs_subtitle">लोग टिप्पणियों में जो GIF लगाते हैं, वे दिखाएँ</string>
+    <string name="vid_content_settings_comment_gifs_wifi_title">GIF सिर्फ़ वाई-फ़ाई पर</string>
+    <string name="vid_content_settings_comment_gifs_wifi_subtitle">मोबाइल डेटा पर लोड करने के लिए टैप करें</string>
+    <string name="vid_comment_gif_description">टिप्पणी में GIF</string>
+    <string name="vid_comment_gif_show">GIF दिखाएँ</string>
+    <string name="vid_content_settings_subs_search_global_title">पूरे YouTube में खोजें</string>
+    <string name="vid_content_settings_subs_search_global_subtitle">खोज बटन ऐप की खोज खोलता है</string>
+    <string name="vid_settings_nav_hide_top_search_title">ऊपरी बार में खोज बटन छिपाएँ</string>
+    <string name="vid_settings_nav_hide_top_search_summary">इसकी जगह खोज टैब आता है</string>
+    <string name="vid_content_settings_subs_show_upcoming_title">आने वाले वीडियो</string>
+    <string name="vid_content_settings_subs_show_upcoming_subtitle">प्रीमियर और शेड्यूल्ड स्ट्रीम दिखाएँ</string>
+    <string name="vid_content_settings_subs_posts_chip_title">पोस्ट चिप</string>
+    <string name="vid_content_settings_subs_posts_chip_subtitle">फ़ीड के ऊपर पोस्ट चिप दिखाएँ</string>
+    <string name="vid_content_settings_subs_all_chip_title">सभी चिप</string>
+    <string name="vid_content_settings_subs_all_chip_subtitle">बंद होने पर फ़ीड आपके पहले समूह पर खुलती है</string>
+    <string name="vid_content_settings_subs_ungrouped_title">बिना समूह वाला समूह</string>
+    <string name="vid_content_settings_subs_ungrouped_subtitle">किसी समूह में न होने वाले चैनलों के लिए चिप</string>
+    <string name="vid_settings_local_media_nav_tab_title">नेविगेशन में लोकल मीडिया टैब</string>
+    <string name="vid_settings_local_media_nav_tab_subtitle">नेविगेशन बार में लोकल मीडिया टैब जोड़ें</string>
+    <string name="vid_player_settings_minimize_to_audio_bar_title">ऑडियो बार में छोटा करें</string>
+    <string name="vid_player_settings_minimize_to_audio_bar_subtitle">छोटे किए गए वीडियो सिर्फ़ आवाज़ के रूप में चलते रहते हैं</string>
+    <string name="vid_autoplay_countdown_mini_label">%1$d में अगला</string>
+    <string name="vid_player_settings_rytd_title">Return YouTube Dislike</string>
+    <string name="vid_playback_speed_multiplier_precise">%1$.2f×</string>
+    <string name="vid_player_settings_stable_volume">स्थिर वॉल्यूम</string>
+    <string name="vid_player_settings_stable_volume_summary">तेज़ और धीमे हिस्सों को बराबर करें</string>
+    <string name="vid_player_settings_stable_volume_unavailable">इस वीडियो के लिए उपलब्ध नहीं</string>
+    <string name="vid_player_settings_spherical_view">360° व्यू</string>
+    <string name="vid_player_settings_spherical_view_summary">इस वीडियो में चारों ओर देखने के लिए खींचें</string>
+    <string name="vid_player_settings_spherical_motion">चारों ओर देखने के लिए फ़ोन घुमाएँ</string>
+    <string name="vid_player_settings_spherical_motion_summary">वीडियो को खींचना हमेशा काम करता है</string>
+    <string name="vid_player_settings_spherical_drag_speed">देखने की गति</string>
+    <string name="vid_player_settings_ambient_glow">एम्बिएंट चमक</string>
+    <string name="vid_player_settings_ambient_glow_subtitle">वीडियो के रंग प्लेयर के चारों ओर चमकते हैं</string>
+    <string name="vid_player_settings_ambient_motion">एम्बिएंट गति</string>
+    <string name="vid_player_settings_ambient_motion_subtitle">रंग वीडियो के साथ कितनी जल्दी बदलें</string>
+    <string name="vid_player_settings_ambient_motion_smooth">स्मूथ</string>
+    <string name="vid_crossfade_curve_s_curve">स्मूथ</string>
+    <string name="vid_player_settings_ambient_motion_responsive">तुरंत प्रतिक्रिया</string>
+    <string name="vid_player_settings_immersive_glow">इमर्सिव चमक</string>
+    <string name="vid_player_settings_immersive_glow_subtitle">पूरे वॉच पेज को रोशन करें</string>
+    <string name="vid_player_settings_immersive_scroll_dim">स्क्रॉल करते समय धीमा करें</string>
+    <string name="vid_player_settings_immersive_scroll_dim_subtitle">पेज चलते समय रोशनी नरम करें</string>
+    <string name="vid_player_settings_glow_battery_saver">बैटरी सेवर में चमक</string>
+    <string name="vid_player_settings_glow_battery_saver_subtitle">बैटरी बचाते समय चमक रखें</string>
+    <string name="vid_player_settings_sponsorblock">SponsorBlock</string>
+    <string name="vid_player_settings_dearrow">DeArrow</string>
+    <string name="vid_dearrow_badge">DeArrow</string>
+    <string name="vid_dearrow_thumbnails_only">सिर्फ़ DeArrow थंबनेल</string>
+    <string name="vid_dearrow_thumbnails_only_subtitle">अपलोड करने वाले का थंबनेल कभी न दिखाएँ</string>
+    <string name="vid_sb_category_hook">हुक / अभिवादन</string>
+    <string name="vid_sb_category_highlight">हाइलाइट</string>
+    <string name="vid_sb_action_skip_automatically">अपने-आप छोड़ें</string>
+    <string name="vid_sb_action_skip_once">एक बार अपने-आप छोड़ें</string>
+    <string name="vid_sb_action_skip_once_detail">अगर आप उसमें वापस जाएँ तो छोड़ने का बटन दिखाता है</string>
+    <string name="vid_sb_action_skip_button">छोड़ने का बटन दिखाएँ</string>
+    <string name="vid_sb_action_notify">सूचित करें</string>
+    <string name="vid_sb_action_with_button_detail">छोड़ने का बटन भी दिखाता है</string>
+    <string name="vid_sb_action_seek_bar_only">सीक बार में दिखाएँ</string>
+    <string name="vid_sb_action_jump_button">जंप बटन दिखाएँ</string>
+    <string name="vid_sb_action_jump_button_detail">वीडियो शुरू होते ही 10 सेकंड का जंप देता है</string>
+    <string name="vid_sb_jump_to_highlight">हाइलाइट पर जाएँ</string>
+    <string name="vid_sb_jump">जंप</string>
+    <string name="vid_sb_skip_notice_title">छोड़ने का संदेश दिखाएँ</string>
+    <string name="vid_sb_skip_notice_summary">किसी हिस्से को छोड़ने पर संदेश दिखाता है</string>
+    <string name="vid_sb_skip_style_title">छोड़ने वाले बटन की शैली</string>
+    <string name="vid_sb_skip_style_full_detail">हिस्से का नाम लिखता है</string>
+    <string name="vid_sb_skip_style_compact_detail">सिर्फ़ छोड़ें और एक आइकन</string>
+    <string name="vid_sb_skip_style_icon">सिर्फ़ आइकन</string>
+    <string name="vid_sb_skip_style_icon_detail">सबसे कम जगह लेता है</string>
+    <string name="vid_sb_color_custom_value">कस्टम रंग: %1$s</string>
+    <string name="vid_player_settings_seek_indicator">सीक संकेतक</string>
+    <string name="vid_player_settings_seek_indicator_summary">डबल-टैप से आगे-पीछे करना वीडियो पर कैसे दिखे</string>
+    <string name="vid_player_settings_two_finger_speed_swipe">गति के लिए दो-उंगली स्वाइप</string>
+    <string name="vid_player_settings_two_finger_speed_swipe_summary">फ़ुलस्क्रीन में दो उंगलियों से ऊपर या नीचे स्वाइप करें</string>
+    <string name="vid_player_settings_hold_speed_slide">दबाए रखते हुए सरकाएँ</string>
+    <string name="vid_player_settings_hold_speed_slide_summary">गति बदलने के लिए दबाए रखते हुए बगल में सरकाएँ</string>
+    <string name="vid_player_settings_seek_zone_back">−%1$d से</string>
+    <string name="vid_quality_144p">144p</string>
+    <string name="vid_quality_240p">240p</string>
+    <string name="vid_quality_720p_hd">720p HD</string>
+    <string name="vid_quality_1080p_full_hd">1080p Full HD</string>
+    <string name="vid_quality_1440p_qhd">1440p QHD</string>
+    <string name="vid_quality_2160p_4k">2160p 4K</string>
+    <string name="vid_disk_read_ahead_title">डिस्क पर आगे का बफ़र</string>
+    <string name="vid_disk_read_ahead_summary">वीडियो कैश में आगे आने वाला हिस्सा सेव करता है</string>
+    <string name="vid_disk_read_ahead_footer">कनेक्शन टूटने पर भी वीडियो चलता रहता है। लाइव स्ट्रीम के लिए इस्तेमाल नहीं होता।</string>
+    <string name="vid_disk_read_ahead_whole_video">पूरा वीडियो</string>
+    <string name="vid_disk_read_ahead_unmetered_only">सिर्फ़ वाई-फ़ाई पर</string>
+    <string name="vid_channel_auto_download_wifi_only">सिर्फ़ वाई-फ़ाई पर</string>
+    <string name="vid_disk_read_ahead_unmetered_only_summary">मोबाइल डेटा या मीटर वाले नेटवर्क पर नहीं</string>
+    <string name="vid_cache_size_custom">कस्टम…</string>
+    <string name="vid_cache_size_custom_range">50 MB से 50 GB तक</string>
+    <string name="vid_cache_size_unit_mb">MB</string>
+    <string name="vid_cache_size_unit_gb">GB</string>
+    <string name="vid_buffer_cache_size_link">कैश का आकार</string>
+    <string name="vid_buffer_cache_size_link_summary">Dezzy डिस्क पर कितना वीडियो और संगीत रखता है</string>
+    <string name="vid_daily_limit_title">रोज़ की सीमा</string>
+    <string name="vid_daily_limit_subtitle">हर दिन तय समय के बाद वीडियो रोकें</string>
+    <string name="vid_daily_limit_time_title">सीमा</string>
+    <string name="vid_daily_limit_time_description">हर दिन वीडियो कितनी देर चल सकते हैं</string>
+    <string name="vid_daily_limit_music_title">संगीत को भी गिनें</string>
+    <string name="vid_daily_limit_music_subtitle">संगीत भी सीमा में गिना जाता है और उसी के साथ रुकता है</string>
+    <string name="vid_daily_limit_footer">वीडियो का चलने का समय गिना जाता है, जिसमें Shorts, पिक्चर-इन-पिक्चर और बैकग्राउंड प्ले शामिल हैं। Android Auto जुड़ा हो तो कुछ नहीं रुकता।</string>
+    <string name="vid_playback_speed_multiplier">%1$s×</string>
+    <string name="vid_linked_add_scan_code">उसका कोड स्कैन करें</string>
+    <string name="vid_quality_360p">360p</string>
+    <string name="vid_quality_480p">480p</string>
+    <string name="vid_lyrics_animation">बोल का एनिमेशन</string>
+    <string name="vid_proxy_type_http">HTTP</string>
+    <string name="vid_proxy_type_socks5">SOCKS5</string>
+    <string name="vid_ai_music_block_title">AI संगीत छिपाएँ</string>
+    <string name="vid_device_info_android">Android</string>
+    <string name="vid_daily_limit_warning_title">आज 5 मिनट बाकी</string>
+    <string name="vid_daily_limit_warning_body">आपकी रोज़ की सीमा लगभग खत्म है।</string>
+    <string name="vid_daily_limit_reached_title">समय खत्म</string>
+    <string name="vid_daily_limit_reached_body">आपने रोज़ की सीमा पूरी कर ली है, इसलिए प्लेबैक रुका है।</string>
+    <string name="vid_daily_limit_wait_title">अपनी सीमा बदलें?</string>
+    <string name="vid_daily_limit_wait_body">आज की सीमा पहले ही खत्म हो चुकी है, इसलिए इसे बदलने में थोड़ा इंतज़ार लगेगा।</string>
+    <string name="vid_daily_limit_wait_countdown">%1$d सेकंड इंतज़ार करें</string>
+    <string name="vid_times_up_body">आपने आज %1$s देखा। आपकी रोज़ की सीमा %2$s है।</string>
+    <string name="vid_times_up_keep_watching">देखते रहें</string>
+    <string name="vid_times_up_keep_watching_wait">%1$d सेकंड में देखते रहें</string>
+    <string name="vid_times_up_keep_watching_note">देखते रहें से 15 मिनट जुड़ते हैं।</string>
+    <string name="vid_backup_no_file_picker">इस टीवी पर फ़ाइल चुनने की सुविधा नहीं है, इसलिए यहाँ बैकअप सेव या बहाल नहीं हो सकते।</string>
+    <string name="vid_location_manual_hint">/storage/emulated/0/…</string>
+    <string name="vid_donation_prompt_methods">Open Collective · Patreon · Bitcoin · Ethereum · Solana · USDT · Monero</string>
+    <string name="vid_about_creator_name">A-EDev</string>
+    <string name="vid_about_reddit_subtitle">r/Dezzy_Official</string>
+    <string name="vid_newpipe_extractor_title">NewPipe Extractor</string>
+    <string name="vid_newpipe_extractor_credit">जहाँ से Flow का YouTube एक्सट्रैक्शन शुरू हुआ</string>
+    <string name="vid_v_version_template">v%1$s (%2$s)</string>
+    <string name="vid_android_sdk_label">Android SDK: %1$s</string>
+    <string name="vid_os_label">OS: Android %1$s</string>
+    <string name="vid_chart_position_template">#%1$d</string>
+    <string name="vid_settings_lock_screen_player_title">लॉक स्क्रीन प्लेयर</string>
+    <string name="vid_settings_lock_screen_player_summary">संगीत चलते समय फ़ोन लॉक करने पर कवर और नियंत्रण दिखाता है</string>
+    <string name="vid_settings_lock_screen_player_permission">प्लेयर लॉक स्क्रीन पर खुल सके, इसके लिए दूसरे ऐप्स के ऊपर दिखाने (Display over other apps) की अनुमति दें</string>
+    <string name="vid_settings_keywords_lock_screen_player">एल्बम आर्ट, कवर, वॉलपेपर, keyguard, नियंत्रण</string>
+    <string name="vid_lock_screen_player_unlock">अनलॉक करने के लिए ऊपर स्वाइप करें</string>
+    <string name="vid_settings_pause_video_muted_title">म्यूट होने पर वीडियो रोकें</string>
+    <string name="vid_settings_music_speed_swipe_summary">प्लेयर के बाएँ हिस्से पर ऊपर या नीचे स्वाइप करें</string>
+    <string name="vid_settings_music_volume_swipe_title">वॉल्यूम स्वाइप</string>
+    <string name="vid_settings_music_volume_swipe_summary">प्लेयर के दाएँ हिस्से पर ऊपर या नीचे स्वाइप करें</string>
+    <string name="vid_player_appearance_animated_artwork_source_title">एनिमेटेड आर्टवर्क का स्रोत</string>
+    <string name="vid_player_appearance_animated_artwork_source_subtitle">दोनों: पहले Apple Music, फिर Spotify Canvas आज़माता है</string>
+    <string name="vid_player_appearance_animated_artwork_quality_title">एनिमेटेड आर्टवर्क की क्वालिटी</string>
+    <string name="vid_player_appearance_animated_artwork_quality_subtitle">ऑटो स्क्रीन पर आर्टवर्क के आकार से मेल खाता है</string>
+    <string name="vid_template_freq">%1$dHz</string>
+    <string name="vid_template_gain">%1$.1fdB</string>
+    <string name="vid_template_q">%1$.1f</string>
+    <string name="vid_eq_band_q">Q %1$s</string>
+    <string name="vid_eq_unit_khz">kHz</string>
+    <string name="vid_eq_spatial_sound">स्थानिक ध्वनि</string>
+    <string name="vid_eq_spatial_sound_summary">किसी भी हेडफ़ोन पर स्टीरियो को चौड़ा करता है</string>
+    <string name="vid_eq_spatial_sound_keywords">स्पेशियल ऑडियो, सराउंड, 3D ऑडियो, स्टीरियो</string>
+    <string name="vid_shorts_no_captions">इस Short में कैप्शन नहीं हैं</string>
+    <string name="vid_player_zoomed_to_fill">भरने के लिए ज़ूम किया गया</string>
+    <string name="vid_player_settings_zoom_to_fill">भरने के लिए ज़ूम करें</string>
+    <string name="vid_player_seek_release_to_cancel">रद्द करने के लिए छोड़ें</string>
+    <string name="vid_download_size_estimate">~%1$s</string>
+    <string name="vid_download_may_stutter">यहाँ अटक सकता है</string>
+    <string name="vid_download_status_paused_template">%1$d%% • %2$s</string>
+    <string name="vid_file_size_kb">%1$s KB</string>
+    <string name="vid_youtube_page_unavailable">YouTube कहता है कि यह पेज उपलब्ध नहीं है</string>
+    <string name="vid_playlist_loading_all_unknown">सारे वीडियो लोड हो रहे हैं</string>
+    <string name="vid_dlna_google_cast_unsupported">Chromecast और दूसरे Google Cast डिवाइस समर्थित नहीं हैं।</string>
+    <string name="vid_dlna_cast_no_stream">यह वीडियो कास्ट नहीं किया जा सकता</string>
+    <string name="vid_cast_to_tv_desc">कतार को टीवी या स्पीकर पर चलाएँ</string>
+    <string name="vid_cast_song_unavailable">%1$s कास्ट नहीं हो सकता, छोड़ दिया गया</string>
+    <string name="vid_cast_connection_lost">%1$s से कनेक्शन टूट गया</string>
+    <string name="vid_subtitle_fullscreen_position_top">फ़ुलस्क्रीन में स्थिति: ऊपर</string>
+    <string name="vid_play_on_paused_on">%1$s पर रुका हुआ</string>
+    <string name="vid_play_on_paused_here">यहाँ रुका हुआ</string>
+    <string name="vid_linked_webdav_url_hint">https://cloud.example.org/remote.php/dav/files/you/flow-sync/</string>
+    <string name="vid_linked_login_change_title">इस फ़ोल्डर का पासवर्ड बदलें</string>
+    <string name="vid_linked_login_change_due">जो डिवाइस आपने हटाया है वह पासवर्ड बदलने तक भी इस फ़ोल्डर तक पहुँच सकता है। यह काम उसी डिवाइस पर करें जिससे आपने उसे हटाया था।</string>
+    <string name="vid_linked_login_change_first">नया पासवर्ड यहाँ लिखें, अपने प्रदाता पर सेट करने से पहले, ताकि आपके बाकी डिवाइस उसे पहले पाएँ।</string>
+    <string name="vid_linked_login_change_send">मेरे डिवाइस पर भेजें</string>
+    <string name="vid_linked_login_change_waiting">इन डिवाइस के नया पासवर्ड पाने का इंतज़ार: %1$s। बिना इनके आगे बढ़ सकते हैं, पर इन पर पासवर्ड खुद लिखना होगा।</string>
+    <string name="vid_linked_login_change_everyone">आपके बाकी डिवाइस के पास नया पासवर्ड है।</string>
+    <string name="vid_linked_login_change_now">अब यह पासवर्ड अपने प्रदाता पर सेट करें। अगर वहाँ ऐप पासवर्ड हैं, तो नया बनाएँ, फिर पुराना रद्द करें।</string>
+    <string name="vid_linked_login_change_done">मैंने बदल दिया है</string>
+    <string name="vid_linked_server_url_hint">https://sync.example.org</string>
+    <string name="vid_linked_restore_choose_title">आपके पास अभी भी कौन-से डिवाइस हैं?</string>
+    <string name="vid_linked_restore_choose_body">बहाल करने पर हर वह डिवाइस साइन आउट हो जाएगा जिसे आप टिक नहीं करते। किसी डिवाइस को तभी टिक करें जब वह आपके पास हो, सिर्फ़ इसलिए नहीं कि उसका नाम सही लगता है। अगर आपके पास कोई चालू डिवाइस है, तो वापस जाकर उसी से यह डिवाइस लिंक करें।</string>
+    <string name="vid_linked_restore_unknown_device">अज्ञात डिवाइस (%1$s)</string>
+    <string name="vid_linked_device_online">%1$s, ऑनलाइन</string>
+    <string name="vid_linked_recovery_notice_title">आपकी रिकवरी कुंजी बदल दी गई</string>
+    <string name="vid_linked_recovery_notice_body">%1$s ने इसे बदला। इस डिवाइस ने %2$s देखा। आपके पास जो शब्द हैं वे काम करना बंद कर चुके होंगे।</string>
+    <string name="vid_linked_recovery_notice_unknown">एक डिवाइस जो अब समूह में नहीं है</string>
+    <string name="vid_linked_recovery_notice_mine">वह मैं था</string>
+    <string name="vid_linked_recovery_notice_not_mine">वह मैं नहीं था</string>
+    <string name="vid_linked_recovery_due_title">नए रिकवरी शब्द बनाएँ</string>
+    <string name="vid_linked_recovery_due_body">जिस डिवाइस ने आपकी रिकवरी कुंजी सेट की थी, वह समूह छोड़ चुका है। जब तक आप अपने किसी डिवाइस पर नए शब्द नहीं बनाते, यह डिवाइस बदलाव पाता है पर कोई नहीं भेजता।</string>
+    <string name="vid_linked_error_restore_unfinished">बहाली अभी पूरी नहीं हुई है। Dezzy इसे अगले सिंक में पूरा करेगा।</string>
+    <string name="vid_linked_error_recovery_due">पहले नए रिकवरी शब्द बनाएँ। जिस डिवाइस ने इन्हें सेट किया था, वह समूह छोड़ चुका है।</string>
+    <string name="vid_linked_leave_stops_others">इस डिवाइस ने आपके मौजूदा रिकवरी शब्द सेट किए थे, इसलिए जब तक आप इनमें से किसी पर नए शब्द नहीं बनाते, आपके बाकी डिवाइस बदलाव भेजना बंद कर देंगे।</string>
+    <string name="vid_linked_remove_also">%1$s ने ये डिवाइस जोड़े। जिन्हें आप नहीं पहचानते उन्हें भी हटाने के लिए टिक करें।</string>
+    <string name="vid_linked_intro_title">अपने डिवाइस सिंक में रखें</string>
+    <string name="vid_linked_intro_body">इतिहास, प्लेलिस्ट, पसंद और सेटिंग आपके फ़ोन, टीवी और कंप्यूटर पर एक जैसी रहती हैं। एंड-टू-एंड एन्क्रिप्टेड।</string>
+    <string name="vid_linked_other_ways">अंदर आने के दूसरे तरीके</string>
+    <string name="vid_linked_store_server">Flow सिंक सर्वर</string>
+    <string name="vid_linked_store_webdav">WebDAV फ़ोल्डर</string>
+    <string name="vid_linked_store_lan">यह नेटवर्क</string>
+    <string name="vid_linked_synced_at">%1$s सिंक हुआ</string>
+    <string name="vid_linked_where_it_syncs">कहाँ सिंक होता है</string>
+    <string name="vid_linked_add_device_hint">कोड दिखाएँ या कोई कोड स्कैन करें</string>
+    <string name="vid_linked_add_device_show_hint">नए डिवाइस के स्कैन करने के लिए कोड दिखाएँ</string>
+    <string name="vid_linked_add_show_code_hint">नया डिवाइस इसे स्कैन करता है</string>
+    <string name="vid_linked_add_scan_code_hint">कोड दिखाने वाले डिवाइस के लिए, जैसे टीवी</string>
+    <string name="vid_linked_join_request_hint">सिर्फ़ तभी स्वीकार करें जब यह आपका ही डिवाइस हो।</string>
+    <string name="vid_linked_remove_from_group">समूह से हटाएँ</string>
+    <string name="vid_linked_auto_sync">अपने-आप सिंक करें</string>
+    <string name="vid_linked_auto_sync_on">खोलने पर, बाहर निकलने पर, हर घंटे और जब आपके डिवाइस मिलते हैं</string>
+    <string name="vid_linked_auto_sync_off">सिर्फ़ तब जब आप अभी सिंक करें दबाएँ। जब तक यह डिवाइस सिंक नहीं करता, सर्वर आपके बाकी डिवाइस का भेजा सब कुछ रखता है।</string>
+    <string name="vid_linked_sync_choice">यह डिवाइस क्या सिंक करता है</string>
+    <string name="vid_linked_sync_choice_body">बंद: यह डिवाइस इसे भेजना बंद कर देता है और आपके बाकी डिवाइस से इसे अनदेखा करता है। वापस चालू करने पर यह समूह से तालमेल बिठा लेता है। सर्वर पुराना डेटा तभी साफ़ करता है जब कम से कम एक आपका डिवाइस सब कुछ सिंक करता हो।</string>
+    <string name="vid_linked_sync_choice_except">%1$s के अलावा सब कुछ</string>
+    <string name="vid_linked_replace_words">रिकवरी शब्द बदलें</string>
+    <string name="vid_linked_replace_words_hint">अगर पुराने शब्द खो गए हों या किसी और ने देख लिए हों, तो नए शब्द लें</string>
+    <string name="vid_linked_replace_words_title">अपने रिकवरी शब्द बदलें?</string>
+    <string name="vid_linked_replace_words_body">Dezzy आपके डिवाइस के लिए नए रिकवरी शब्द और नई एन्क्रिप्शन कुंजियाँ बनाता है। पुराने शब्द काम करना बंद कर देंगे: वे इस समूह को बहाल नहीं कर पाएँगे और इसके बाद सिंक हुई किसी चीज़ को नहीं पढ़ पाएँगे। नए शब्द दिखने पर उन्हें लिख लें।</string>
+    <string name="vid_linked_replace">बदलें</string>
+    <string name="vid_linked_error_connect_timeout">उस पते पर कोई जवाब नहीं आया। पता और पोर्ट जाँचें, और यह भी कि सर्वर इस डिवाइस से कनेक्शन स्वीकार करता है।</string>
+    <string name="vid_linked_error_connection_refused">सर्वर ने कनेक्शन मना कर दिया। पते में पोर्ट जाँचें।</string>
+    <string name="vid_linked_error_no_such_host">इस नेटवर्क पर वह सर्वर नाम या पता नहीं मिला।</string>
+    <string name="vid_linked_error_no_answer">सर्वर ने जवाब देना बंद कर दिया। थोड़ी देर बाद फिर से कोशिश करें।</string>
+    <string name="vid_linked_error_not_http">वह पता वेब सर्वर की तरह जवाब नहीं देता। http या https और पोर्ट जाँचें।</string>
+    <string name="vid_linked_error_folder_redirected">सर्वर उस पते को कहीं और भेज रहा है। WebDAV फ़ोल्डर का सटीक पता इस्तेमाल करें।</string>
+    <string name="vid_linked_error_folder_missing">सर्वर पर वह फ़ोल्डर नहीं है। फ़ोल्डर का पता जाँचें।</string>
+    <string name="vid_linked_error_folder_forbidden">सर्वर उस फ़ोल्डर में लिखने की अनुमति नहीं देता।</string>
+    <string name="vid_linked_error_removal_unconfirmed">यह डिवाइस अब समूह की डिवाइस सूची में नहीं है, पर उस सूची ने उन बदलावों की जगह ले ली जो यह पहले ही देख चुका था।</string>
+    <string name="vid_linked_error_contested">दो डिवाइसों ने एक-दूसरे को हटा दिया। चुनें कि किसे रखना है।</string>
+    <string name="vid_linked_error_rolled_back">सिंक स्टोरेज अब डिवाइस सूची का वह बदलाव नहीं दिखाता जो यह डिवाइस देख चुका है, इसलिए इसने लिखना बंद कर दिया।</string>
+    <string name="vid_linked_error_roster_changed">सिंक स्टोरेज ने डिवाइस सूची को गलत तरीके से बदल दिया, इसलिए इस डिवाइस ने लिखना बंद कर दिया।</string>
+    <string name="vid_linked_error_group_outdated">यह समूह एक पुराने टेस्ट वर्ज़न से बना था। यहाँ समूह भूलें और इसे फिर से बनाएँ।</string>
+    <string name="vid_linked_unconfirmed_title">यह डिवाइस शायद हटा दिया गया है</string>
+    <string name="vid_linked_unconfirmed_body">समूह की डिवाइस सूची में अब यह शामिल नहीं है, पर उस सूची ने वे बदलाव बदल दिए जो यह डिवाइस पहले देख चुका था, इसलिए कुछ नहीं मिटाया गया। अगर आपने यह उम्मीद नहीं की थी, तो यहाँ समूह भूलने से पहले अपने बाकी डिवाइस जाँच लें।</string>
+    <string name="vid_linked_contest_title">चुनें कि कौन-सा डिवाइस रखना है</string>
+    <string name="vid_linked_contest_body">इस समूह के दो डिवाइसों ने एक-दूसरे को हटा दिया, और यह डिवाइस नहीं बता सकता कि आप अब भी किस पर भरोसा करते हैं। सिंक रोका गया है और कुछ नहीं मिटाया गया। जो डिवाइस आपके पास अब भी है उसे रखें। आपके बाकी डिवाइस भी पूछेंगे।</string>
+    <string name="vid_linked_contest_keep">%1$s रखें</string>
+    <string name="vid_linked_contest_removes">%1$s हटाता है</string>
+    <string name="vid_sync_devices_summary">लाइब्रेरी, इतिहास &amp; प्रोफ़ाइल आपके सभी डिवाइस पर सिंक रखें, एंड-टू-एंड एन्क्रिप्टेड</string>
+    <string name="vid_sync_one_time_title">एक बार का ट्रांसफ़र</string>
+    <string name="vid_sync_bullet_item">• %1$s</string>
+    <string name="vid_error_members_only">सिर्फ़ सदस्यों के लिए वीडियो</string>
+    <string name="vid_error_members_only_hint">इसे देखने के लिए YouTube पर इस चैनल की सदस्यता लें।</string>
+    <string name="vid_error_copyright_removed">कॉपीराइट के कारण हटाया गया</string>
+    <string name="vid_error_copyright_removed_hint">%1$s ने YouTube से यह वीडियो हटाने को कहा।</string>
+    <string name="vid_error_copyright_removed_hint_unnamed">किसी कॉपीराइट मालिक ने YouTube से यह वीडियो हटाने को कहा।</string>
+    <string name="vid_error_removed_by_uploader">अपलोड करने वाले ने हटाया</string>
+    <string name="vid_error_removed_by_uploader_hint">अपलोड करने वाले ने यह वीडियो YouTube से हटा दिया।</string>
+    <string name="vid_error_policy_removed">YouTube ने हटाया</string>
+    <string name="vid_error_policy_removed_hint">YouTube ने नियम तोड़ने के कारण यह वीडियो हटाया।</string>
+    <string name="vid_error_recording_unavailable">रिकॉर्डिंग उपलब्ध नहीं</string>
+    <string name="vid_error_recording_unavailable_hint">यह लाइव स्ट्रीम YouTube पर बिना रिकॉर्डिंग के खत्म हुई।</string>
+    <string name="vid_error_bot_wall_mobile_data_hint">वाई-फ़ाई या VPN आज़माएँ, या थोड़ा रुकें। यह आमतौर पर अपने-आप ठीक हो जाता है।</string>
+    <string name="vid_player_seek_delta_forward">+%1$s</string>
+    <string name="vid_player_seek_delta_back">-%1$s</string>
+    <string name="vid_player_live_time_behind">-%1$s</string>
+    <string name="vid_player_seek_seconds_forward">+%1$d</string>
+    <string name="vid_player_seek_seconds_back">-%1$d</string>
+    <string name="vid_share_start_at">%1$s पर शुरू करें</string>
+    <string name="vid_share_more_apps">और ऐप्स</string>
+    <string name="vid_settings_combine_share_title">एक शेयर बटन</string>
+    <string name="vid_settings_combine_share_summary">शेयर करने पर लिंक भी कॉपी होता है</string>
+    <string name="vid_settings_icon_only_actions_title">सिर्फ़ आइकन वाले बटन</string>
+    <string name="vid_settings_icon_only_actions_summary">दबाकर रखने पर लेबल दिखते हैं</string>
+    <string name="vid_profiles_action_settings_description">प्रोफ़ाइल: %1$s। प्रोफ़ाइल बदलें या सेटिंग खोलें</string>
+    <string name="vid_profiles_settings_for">प्रोफ़ाइल सेटिंग, %1$s</string>
+    <string name="vid_profiles_delete_running">यह प्रोफ़ाइल हटाने के लिए किसी दूसरी प्रोफ़ाइल पर जाएँ</string>
+    <string name="vid_profiles_delete_main">मुख्य प्रोफ़ाइल हटाई नहीं जा सकती</string>
+    <string name="vid_export_playlists_desc">आपकी प्लेलिस्ट, बाद में देखें, पसंद और सेव किए Shorts एक फ़ाइल में, जिसे Dezzy इंपोर्ट कर सकता है</string>
+    <string name="vid_more_videos">और वीडियो</string>
+    <string name="vid_close_more_videos">और वीडियो बंद करें</string>
+    <string name="vid_discord_presence_title">Discord Rich Presence</string>
+    <string name="vid_tv_rail_now_playing_description">अभी चल रहा है: %1$s</string>
+    <string name="vid_tv_rail_playing_on_description">%1$s पर चल रहा है: %2$s</string>
+    <string name="vid_subtitle_unavailable_for_video">इस वीडियो के लिए %1$s सबटाइटल उपलब्ध नहीं हैं</string>
+    <string name="vid_notification_download_progress">%1$d%% • %2$s / %3$s</string>
+    <string name="vid_notification_download_yielding">%1$s · कुछ चलने तक इंतज़ार</string>
+    <string name="vid_notification_new_video_live">अभी लाइव: %1$s</string>
+    <string name="vid_notification_new_video_scheduled">%1$s पर लाइव: %2$s</string>
+    <string name="vid_notification_new_video_premiere">%1$s पर प्रीमियर: %2$s</string>
+    <string name="vid_update_dont_open_at_launch">शुरू होते समय न खोलें</string>
+    <string name="vid_update_page_launch_off_toast">सेटिंग › सूचनाएँ में इसे वापस चालू करें</string>
+    <string name="vid_update_page_on_launch">शुरू होते समय अपडेट पेज दिखाएँ</string>
+    <string name="vid_update_page_on_launch_summary">नया वर्ज़न आने पर</string>
+    <string name="vid_notification_channel_new_version">नए वर्ज़न</string>
+    <string name="vid_notification_channel_new_version_description">Dezzy का नया वर्ज़न आने पर बताता है</string>
+    <string name="vid_local_detail_resolution_value">%1$d × %2$d</string>
+    <string name="vid_device_info_resolution_value">%1$d × %2$d</string>
+    <string name="vid_download_waiting_network">नेटवर्क का इंतज़ार</string>
+    <string name="vid_notification_download_waiting_network">नेटवर्क का इंतज़ार। यह अपने-आप फिर शुरू होगा।</string>
+    <string name="vid_download_waiting_storage">स्टोरेज का इंतज़ार</string>
+    <string name="vid_download_waiting_storage_amount">%1$s और स्टोरेज चाहिए</string>
+    <string name="vid_notification_download_waiting_storage">स्टोरेज का इंतज़ार। जारी रखने के लिए जगह खाली करें।</string>
+    <string name="vid_notification_download_waiting_storage_amount">स्टोरेज का इंतज़ार। जारी रखने के लिए %1$s जगह खाली करें।</string>
+    <string name="vid_music_chip_load_failed">%1$s लोड नहीं हो सका</string>
+    <string name="vid_settings_skeleton_gradient_title">ग्रेडिएंट लोडिंग प्लेसहोल्डर</string>
+    <string name="vid_settings_skeleton_gradient_summary">प्लेसहोल्डर को आपकी थीम या वीडियो के रंगों से रंगें</string>
+    <string name="vid_settings_skeleton_gradient_keywords">ग्रेडिएंट, लोडिंग स्क्रीन, skeleton, shimmer</string>
+    <string name="vid_settings_loading_animation_title">लोडिंग एनिमेशन</string>
+    <string name="vid_settings_loading_animation_keywords">लोडिंग स्क्रीन, skeleton, प्लेसहोल्डर, shimmer, pulse</string>
+    <string name="vid_loading_animation_subtle_pulse">हल्की धड़कन</string>
+    <string name="vid_loading_animation_shimmer">शिमर</string>
+    <string name="vid_settings_marquee_title">स्क्रॉल होता टेक्स्ट</string>
+    <string name="vid_settings_marquee_summary">लंबे शीर्षक और नाम स्क्रॉल करें। धीमे डिवाइस पर बंद करें</string>
+    <string name="vid_settings_marquee_keywords">marquee, स्क्रॉलिंग शीर्षक, कलाकार नाम, कम क्षमता वाले, परफ़ॉर्मेंस</string>
+    <string name="vid_settings_classic_loader_title">पारंपरिक लोडिंग इंडिकेटर</string>
+    <string name="vid_settings_classic_loader_summary">आकार बदलने वाले इंडिकेटर की जगह घूमता गोला इस्तेमाल करें</string>
+    <string name="vid_settings_classic_loader_keywords">loader, spinner, प्रगति, गोला, लोडिंग एनिमेशन</string>
+    <string name="vid_settings_highlight_new_title">नई सेटिंग उजागर करें</string>
+    <string name="vid_settings_highlight_new_summary">अपडेट में जोड़ी गई सेटिंग पर एक बिंदु लगाएँ</string>
+    <string name="vid_settings_highlight_new_days_title">बिंदु कितने समय तक रखें</string>
+    <string name="vid_settings_keywords_nav_labels">लेबल, नाम, सिर्फ़ आइकन, टेक्स्ट</string>
+    <string name="vid_settings_nav_labels_title">टैब के लेबल</string>
+    <string name="vid_settings_nav_labels_summary">नीचे की बार में आइकन के नीचे नाम</string>
+    <string name="vid_settings_keywords_nav_style">फ़्लोटिंग, pill, शैली, नीचे की बार</string>
+    <string name="vid_settings_nav_style_title">बार की शैली</string>
+    <string name="vid_settings_nav_style_summary">पूरी चौड़ाई, या पेज के ऊपर तैरता हुआ</string>
+    <string name="vid_settings_nav_style_floating">तैरता हुआ</string>
+    <string name="vid_settings_nav_scroll_title">स्क्रॉल करने पर</string>
+    <string name="vid_settings_nav_scroll_summary">बार छिपाएँ, या खुले टैब तक छोटा करें</string>
+    <string name="vid_settings_nav_scroll_shrink">छोटा करें</string>
+    <string name="vid_settings_nav_mini_beside_title">बबल के बगल में मिनी प्लेयर</string>
+    <string name="vid_settings_nav_mini_beside_summary">बार छोटा होने पर मिनी प्लेयर उसकी पंक्ति में आ जाता है</string>
+    <string name="vid_settings_nav_scrub_title">टैब बदलने के लिए खींचें</string>
+    <string name="vid_settings_nav_scrub_summary">टैब के बीच जाने के लिए तैरती बार पर सरकाएँ</string>
+    <string name="vid_settings_nav_icon_pop_title">आइकन पॉप</string>
+    <string name="vid_settings_nav_icon_pop_summary">टैब खोलने पर आइकन उछलता है</string>
+    <string name="vid_translate_with_app">अनुवाद ऐप</string>
+    <string name="vid_translate_with_app_summary">टिप्पणियाँ और विवरण आपके अनुवाद ऐप को भेजता है</string>
+    <string name="vid_translate_with_server">आपका सर्वर</string>
+    <string name="vid_translate_with_server_summary">आपके दिए LibreTranslate या Lingva सर्वर से वहीं अनुवाद करता है</string>
+    <string name="vid_translation_server_title">अनुवाद सर्वर</string>
+    <string name="vid_translation_server_dialog_body">Dezzy अनुवाद का टेक्स्ट इस सर्वर को भेजता है। Dezzy का अपना कोई सर्वर नहीं है।</string>
+    <string name="vid_translation_server_libretranslate">LibreTranslate</string>
+    <string name="vid_translation_server_lingva">Lingva</string>
+    <string name="vid_translation_server_url_placeholder">https://translate.example.com</string>
+    <string name="vid_translation_server_url_help">https, या आपके लोकल नेटवर्क पर http</string>
+    <string name="vid_translation_server_invalid">https पता इस्तेमाल करें, या आपके लोकल नेटवर्क पर http</string>
+    <string name="vid_translation_server_key_hint">API कुंजी (वैकल्पिक)</string>
+    <string name="vid_settings_keywords_translation">translate, अनुवाद, translator, LibreTranslate, Lingva, सर्वर, टिप्पणियाँ, विवरण</string>
+    <string name="vid_settings_keywords_watch_actions">क्रम बदलें, छिपाएँ, पसंद, सेव, डाउनलोड, शेयर, लिंक कॉपी</string>
+    <string name="vid_settings_keywords_haptics">haptics, हैप्टिक फ़ीडबैक, वाइब्रेट, टच</string>
+    <string name="vid_settings_crossfade_summary">एक गाने का आखिरी हिस्सा अगले में मिलाएँ</string>
+    <string name="vid_settings_crossfade_albums_title">एल्बम बिना अंतराल के रखें</string>
+    <string name="vid_settings_crossfade_albums_summary">एक ही एल्बम के ट्रैक के बीच क्रॉसफ़ेड नहीं</string>
+    <string name="vid_settings_crossfade_auto_title">गाना खत्म होने पर फ़ेड</string>
+    <string name="vid_settings_crossfade_auto_summary">अपने-आप अगले गाने में मिल जाए</string>
+    <string name="vid_settings_crossfade_skip_title">छोड़ने पर फ़ेड</string>
+    <string name="vid_settings_crossfade_skip_summary">जिस गाने पर छोड़ें उसमें मिल जाए</string>
+    <string name="vid_settings_crossfade_curve_title">फ़ेड कर्व</string>
+    <string name="vid_crossfade_curve_equal_power">समान शक्ति</string>
+    <string name="vid_crossfade_curve_equal_power_detail">पूरे फ़ेड में स्थिर वॉल्यूम</string>
+    <string name="vid_crossfade_curve_s_curve_detail">धीरे शुरू होता और खत्म होता है, बीच में बदलता है</string>
+    <string name="vid_crossfade_curve_hold_detail">अगला गाना आते समय मौजूदा गाना ऊँचा रखता है</string>
+    <string name="vid_crossfade_curve_gentle_detail">मौजूदा गाना जल्दी जाता है, अगला धीरे-धीरे आता है</string>
+    <string name="vid_settings_keywords_crossfade">fade, ट्रांज़िशन, मिलाना, gapless, mix</string>
+    <string name="vid_settings_crossfade_duration_title">फ़ेड की लंबाई</string>
+    <string name="vid_settings_keywords_crossfade_duration">अवधि, सेकंड, मिलीसेकंड, क्रॉसफ़ेड</string>
+    <string name="vid_settings_milliseconds_value">%1$s ms</string>
+    <string name="vid_settings_track_gap_title">गानों के बीच विराम</string>
+    <string name="vid_settings_track_gap_crossfade_on">क्रॉसफ़ेड चालू होने पर बंद</string>
+    <string name="vid_settings_track_gap_albums_title">एल्बम के भीतर कोई विराम नहीं</string>
+    <string name="vid_settings_track_gap_albums_summary">एक ही एल्बम के गाने सीधे चलते हैं</string>
+    <string name="vid_settings_keywords_track_gap">gap, विराम, खामोशी, गानों के बीच, देरी, ब्रेक</string>
+    <string name="vid_settings_pause_fade_title">रोकने और चलाने पर फ़ेड</string>
+    <string name="vid_settings_pause_fade_summary">रोकने पर फ़ेड आउट, चलाने पर फ़ेड इन</string>
+    <string name="vid_settings_pause_fade_duration_title">रोकने पर फ़ेड की लंबाई</string>
+    <string name="vid_settings_keywords_pause_fade">fade, रोकना, फिर से चलाना, play, smooth, वॉल्यूम</string>
+    <string name="vid_crossfade_chart_outgoing">मौजूदा गाना</string>
+    <string name="vid_crossfade_pause">रोकने पर क्रॉसफ़ेड</string>
+    <string name="vid_crossfade_pause_desc">Dezzy रीस्टार्ट होने तक</string>
+    <string name="vid_crossfade_resume">फिर से चलाने पर क्रॉसफ़ेड</string>
+    <string name="vid_settings_quality_remember">वीडियो क्वालिटी याद रखें</string>
+    <string name="vid_settings_quality_remember_summary">प्लेयर में चुनी गई क्वालिटी डिफ़ॉल्ट बन जाती है</string>
+    <string name="vid_settings_quality_lower_when_small">मिनी प्लेयर और PiP में कम क्वालिटी</string>
+    <string name="vid_settings_quality_lower_when_small_summary">ऑटो छोटे वीडियो के समय 480p तक इस्तेमाल करता है</string>
+    <string name="vid_settings_quality_limit_frame_rate">30 fps तक सीमित करें</string>
+    <string name="vid_settings_quality_metered_wifi">मीटर वाले वाई-फ़ाई पर मोबाइल डेटा वाली क्वालिटी</string>
+    <string name="vid_settings_quality_metered_wifi_summary">Android में मीटर वाले चिह्नित हॉटस्पॉट और नेटवर्क</string>
+    <string name="vid_settings_quality_limit_frame_rate_summary">पुराने फ़ोन पर डेटा और बैटरी बचाता है</string>
+    <string name="vid_quality_high_frame_rate_hidden">60 fps वाली क्वालिटी छिपी हैं</string>
+    <string name="vid_quality_stream_online">ऑनलाइन स्ट्रीम करें</string>
+    <string name="vid_quality_stream_online_summary">डाउनलोड की जगह YouTube से चलाता है, हर क्वालिटी के साथ</string>
+    <string name="vid_content_settings_search_keyboard_title">खोज पर कीबोर्ड खोलें</string>
+    <string name="vid_content_settings_search_keyboard_subtitle">खोज खुलते ही खोज बॉक्स पर फ़ोकस करें</string>
+    <string name="vid_content_settings_explore_start_title">एक्सप्लोर इस पर खोलें</string>
+    <string name="vid_content_settings_explore_start_subtitle">एक्सप्लोर में पहले यह कैटेगरी दिखे</string>
+    <string name="vid_content_settings_explore_start_last">आखिरी कैटेगरी</string>
+    <string name="vid_settings_truncated">%1$s…</string>
+    <string name="vid_settings_backup_source_newpipe">NewPipe</string>
+    <string name="vid_settings_backup_source_libretube">LibreTube</string>
+    <string name="vid_settings_keywords_cache">कैश का आकार, कैश सीमा, मीडिया कैश, स्टोरेज, डिस्क जगह</string>
+    <string name="vid_settings_keywords_stream_client">stream client, player client, visionos, web, tv, android vr, बफ़रिंग, प्लेबैक</string>
+    <string name="vid_settings_section_stream_client">वीडियो स्ट्रीम</string>
+    <string name="vid_settings_stream_client">स्ट्रीम क्लाइंट</string>
+    <string name="vid_settings_stream_client_footer">अगर यह क्लाइंट विफल हो, तो Dezzy अपने सामान्य क्रम में बाकी आज़माता है</string>
+    <string name="vid_settings_stream_client_dialog_body">Dezzy वीडियो के लिए पहले इस क्लाइंट से पूछता है। Shorts, संगीत और डाउनलोड वेब क्लाइंट को छोड़ देते हैं, क्योंकि वे उन्हें नहीं चला सकते।</string>
+    <string name="vid_stream_client_automatic_desc">Dezzy का अपना क्रम, ज़्यादातर लोगों के लिए सबसे अच्छा</string>
+    <string name="vid_stream_client_visionos">visionOS</string>
+    <string name="vid_stream_client_visionos_desc">वह क्लाइंट जिससे Dezzy पहले पूछता है</string>
+    <string name="vid_stream_client_visionos_experimental">visionOS प्रायोगिक</string>
+    <string name="vid_stream_client_visionos_experimental_desc">एक नया visionOS बिल्ड</string>
+    <string name="vid_stream_client_mobile_web">मोबाइल वेब</string>
+    <string name="vid_stream_client_mobile_web_desc">हर ऑडियो ट्रैक, शुरू होने में धीमा</string>
+    <string name="vid_stream_client_web_desc">डेस्कटॉप वेब, शुरू होने में धीमा</string>
+    <string name="vid_stream_client_tv_desc">म्यूज़िक लेबल और बच्चों के वीडियो भी चलाता है</string>
+    <string name="vid_stream_client_tv_simply">TV Simply</string>
+    <string name="vid_stream_client_tv_simply_desc">गेमिंग कंसोल टीवी क्लाइंट</string>
+    <string name="vid_stream_client_android_vr_desc">अक्सर एक मिनट बाद रुक जाता है, फिर Dezzy क्लाइंट बदल देता है</string>
+    <string name="vid_settings_watch_time_average_and_week">रोज़ का औसत %1$s · इस हफ़्ते %2$s</string>
+    <string name="vid_playlists_export_failed">प्लेलिस्ट सेव नहीं हो सकीं</string>
+    <string name="vid_settings_auto_download_playlist_additions_title">डाउनलोड की गई प्लेलिस्ट में नई चीज़ें डाउनलोड करें</string>
+    <string name="vid_settings_auto_download_playlist_additions_summary">आप जोड़े गए गाने और वीडियो ऑफ़लाइन के लिए भी सेव होते हैं</string>
+    <string name="vid_channel_auto_download_title">चैनल से नए अपलोड</string>
+    <string name="vid_channel_auto_download_summary">आपके चुने चैनलों के नए वीडियो डाउनलोड करें</string>
+    <string name="vid_channel_auto_download_keywords">अपने-आप, ऑटो डाउनलोड, सदस्यताएँ, नए वीडियो, चैनल, अपलोड</string>
+    <string name="vid_channel_auto_download_enabled">नए अपलोड डाउनलोड करें</string>
+    <string name="vid_subscribe_menu_download_new_uploads">नए अपलोड डाउनलोड करें</string>
+    <string name="vid_channel_auto_download_enabled_summary">नीचे के चैनलों से, जैसे ही आएँ</string>
+    <string name="vid_channel_auto_download_quality_same">डाउनलोड क्वालिटी जैसा</string>
+    <string name="vid_channel_auto_download_shorts">Shorts शामिल करें</string>
+    <string name="vid_channel_auto_download_shorts_summary">नए Shorts भी डाउनलोड करें</string>
+    <string name="vid_channel_auto_download_wifi_only_summary">डाउनलोड से पहले वाई-फ़ाई का इंतज़ार करता है</string>
+    <string name="vid_channel_auto_download_interval">हर इतने समय में जाँचें</string>
+    <string name="vid_channel_auto_download_interval_summary">%1$s, नए वीडियो अलर्ट के साथ साझा</string>
+    <string name="vid_channel_auto_download_channels_count">चैनल, %1$d / %2$d</string>
+    <string name="vid_channel_auto_download_no_channels">यहाँ चुनने के लिए किसी चैनल की सदस्यता लें</string>
+    <string name="vid_scrobbling_lastfm">Last.fm</string>
+    <string name="vid_scrobbling_librefm">Libre.fm</string>
+    <string name="vid_scrobbling_listenbrainz">ListenBrainz</string>
+    <string name="vid_scrobbling_webhooks">Webhooks</string>
+    <string name="vid_scrobbling_webhooks_footer">हर सुनना Web Scrobbler के webhook फ़ॉर्मेट में JSON के रूप में भेजा जाता है। पते इसी डिवाइस पर रहते हैं।</string>
+    <string name="vid_scrobbling_webhook_add">webhook जोड़ें</string>
+    <string name="vid_scrobbling_webhook_add_summary">सुनना अपने सर्वर या ऐप पर भेजें</string>
+    <string name="vid_scrobbling_webhook_title">Webhook</string>
+    <string name="vid_scrobbling_webhook_url">URL</string>
+    <string name="vid_scrobbling_webhook_url_note">एक http:// या https:// पता</string>
+    <string name="vid_music_home_lastfm_discover">Last.fm से खोजें</string>
+    <string name="vid_music_home_lastfm_discover_subtitle">आपके ऑन रिपीट से Last.fm के श्रोताओं द्वारा चुने गए</string>
+    <string name="vid_keyboard_shortcut_related_videos">मिलते-जुलते वीडियो</string>
+    <string name="vid_keyboard_shortcut_back_to_player">प्लेयर पर वापस</string>
+    <string name="vid_session_lyric_repeated">%1$s (x%2$d)</string>
+    <string name="vid_settings_security_title">सुरक्षा</string>
+    <string name="vid_settings_security_summary">ऐप लॉक</string>
+    <string name="vid_app_lock_title">ऐप लॉक</string>
+    <string name="vid_settings_keywords_security">ऐप लॉक, गोपनीयता, पासवर्ड, PIN, पैटर्न, फ़िंगरप्रिंट, चेहरा, biometric, हाल के ऐप्स</string>
+    <string name="vid_app_lock_summary">Dezzy खोलने के लिए फ़ोन का अनलॉक माँगें</string>
+    <string name="vid_app_lock_needs_screen_lock">पहले अपने फ़ोन पर स्क्रीन लॉक सेट करें</string>
+    <string name="vid_app_lock_footer">Dezzy लॉक होने पर भी संगीत, मीडिया नियंत्रण और पिक्चर-इन-पिक्चर चलते रहते हैं।</string>
+    <string name="vid_app_lock_after_title">इसके बाद लॉक करें</string>
+    <string name="vid_app_lock_after_description">Dezzy स्क्रीन से कितनी देर हटा रहे तो फिर से पूछेगा</string>
+    <string name="vid_app_lock_after_immediately">तुरंत</string>
+    <string name="vid_app_lock_hide_in_recents_title">हाल के ऐप्स में छिपाएँ</string>
+    <string name="vid_app_lock_hide_in_recents_summary">हाल के ऐप्स में खाली प्रीव्यू दिखाता है</string>
+    <string name="vid_app_lock_hide_in_recents_summary_secure">हाल के ऐप्स में खाली प्रीव्यू दिखाता है और स्क्रीनशॉट रोकता है</string>
+    <string name="vid_app_lock_prompt_title">Dezzy अनलॉक करें</string>
+    <string name="vid_app_lock_screen_title">Dezzy लॉक है</string>
+    <string name="vid_app_lock_screen_body">इसे खोलने के लिए अपना फ़िंगरप्रिंट, चेहरा या स्क्रीन लॉक इस्तेमाल करें</string>
+    <string name="vid_ai_list_title">AI सामग्री</string>
+    <string name="vid_ai_list_block_title">AI चैनल छिपाएँ</string>
+    <string name="vid_ai_list_block_summary">कम्युनिटी सूची AiSList इस्तेमाल करता है</string>
+    <string name="vid_ai_list_warn_title">संदिग्ध AI चैनलों पर लेबल लगाएँ</string>
+    <string name="vid_ai_list_warn_summary">छिपाने की जगह उनके वीडियो पर निशान लगाता है</string>
+    <string name="vid_ai_list_status_count">%1$s चैनल, %2$s को अपडेट हुआ</string>
+    <string name="vid_ai_list_status_pending">अभी डाउनलोड नहीं हुआ</string>
+    <string name="vid_ai_list_attribution_title">AiSList की सूची</string>
+    <string name="vid_ai_list_attribution_summary">CC BY-NC 4.0</string>
+    <string name="vid_ai_list_footer">सार्वजनिक सूचियाँ रोज़ एक बार डाउनलोड होती हैं। कुछ भी भेजा नहीं जाता।</string>
+    <string name="vid_ai_list_label">संदिग्ध AI</string>
+    <string name="vid_ai_list_channel_blocked">यह चैनल AiSList की ब्लॉक सूची में है</string>
+    <string name="vid_ai_list_channel_warned">यह चैनल AiSList की चेतावनी सूची में है</string>
+    <string name="vid_ai_list_channel_show">इसके वीडियो दिखाएँ</string>
+    <string name="vid_ai_list_allowed_header">अनुमत AI चैनल</string>
+    <string name="vid_ai_list_hide_again">फिर से छिपाएँ</string>
+    <string name="vid_ai_list_hide_again_item">%1$s फिर से छिपाएँ</string>
+    <string name="vid_settings_keywords_ai_list">AI, slop, generated, AiSList, फ़िल्टर, ब्लॉक</string>
+    <string name="vid_ai_list_status_count_now">%1$s चैनल, अभी-अभी अपडेट हुए</string>
+    <string name="vid_ai_music_artist_listed">यह कलाकार AI संगीत सूची में है</string>
+    <string name="vid_ai_music_artist_show">उनका संगीत दिखाएँ</string>
+    <string name="vid_ai_music_block_summary">AI कलाकारों के गाने और एल्बम</string>
+    <string name="vid_ai_music_status_count">%1$s कलाकार, %2$s को अपडेट हुए</string>
+    <string name="vid_ai_music_status_count_now">%1$s कलाकार, अभी-अभी अपडेट हुए</string>
+    <string name="vid_ai_lists_status_count">%1$s चैनल और %2$s कलाकार, %3$s को अपडेट हुए</string>
+    <string name="vid_ai_lists_status_count_now">%1$s चैनल और %2$s कलाकार, अभी-अभी अपडेट हुए</string>
+    <string name="vid_ai_music_attribution_soul_title">Soul Over AI की संगीत सूची</string>
+    <string name="vid_ai_music_attribution_soul_summary">CC BY 4.0, Flow द्वारा बदला गया</string>
+    <string name="vid_ai_music_attribution_blocker_title">Spotify AI Blocker की संगीत सूची</string>
+    <string name="vid_ai_music_attribution_blocker_summary">MIT, © CennoxX</string>
+    <string name="vid_ai_list_source_title">सूची का स्रोत</string>
+    <string name="vid_ai_list_source_default">Flow</string>
+    <string name="vid_ai_list_source_dialog_body">सूची प्रकाशित करने वाला कोई दूसरा सर्वर इस्तेमाल करें, जैसे जो आप खुद चलाते हैं। Flow का इस्तेमाल करने के लिए URL खाली छोड़ें।</string>
+    <string name="vid_ai_list_source_key_hint">सार्वजनिक कुंजी (वैकल्पिक)</string>
+    <string name="vid_ai_list_source_key_help">सिर्फ़ तब चाहिए जब सर्वर सूची पर अपनी कुंजी से हस्ताक्षर करता है</string>
+    <string name="vid_ai_list_source_invalid">एक https URL लिखें और, अगर दी गई हो, तो एक मान्य Ed25519 सार्वजनिक कुंजी</string>
+    <string name="vid_ai_list_source_reset">Flow का इस्तेमाल करें</string>
+    <string name="vid_ai_hidden_title">आपके लिए छिपाया गया</string>
+    <string name="vid_ai_hidden_summary">कितने AI चैनल और कलाकार छिपाए गए</string>
+    <string name="vid_ai_hidden_none">अभी कुछ नहीं छिपाया गया</string>
+    <string name="vid_ai_hidden_counts_since">%2$s से %1$s</string>
+    <string name="vid_ai_hidden_both_since">%3$s से %1$s और %2$s</string>
+    <string name="vid_ai_hidden_since">%1$s से गिना गया</string>
+    <string name="vid_ai_report_header">AI चैनलों की रिपोर्ट करें</string>
+    <string name="vid_ai_report_enabled_title">वीडियो मेनू से रिपोर्ट करें</string>
+    <string name="vid_ai_report_enabled_summary">वीडियो मेनू और वीडियो पेज पर \"AI चैनल की रिपोर्ट करें\" जोड़ता है</string>
+    <string name="vid_ai_report_name_title">भेजने वाले का नाम</string>
+    <string name="vid_ai_report_name_dialog_body">AiSList अपनी सार्वजनिक लीडरबोर्ड पर आपकी रिपोर्ट के साथ यह नाम दिखाता है।</string>
+    <string name="vid_ai_report_footer">रिपोर्ट में चैनल, वीडियो और आपका नाम AiSList को भेजा जाता है। चैनल जोड़ने से पहले उनके समीक्षक इसे जाँचते हैं।</string>
+    <string name="vid_ai_report_action">AI चैनल की रिपोर्ट करें</string>
+    <string name="vid_player_action_report_ai">AI की रिपोर्ट करें</string>
+    <string name="vid_ai_report_looking_up">चैनल खोजा जा रहा है…</string>
+    <string name="vid_ai_report_confirm">इस वीडियो को सबूत बनाकर %1$s की AiSList पर रिपोर्ट करें?</string>
+    <string name="vid_ai_report_confirm_note">चैनल जोड़ने से पहले समीक्षक हर रिपोर्ट जाँचते हैं।</string>
+    <string name="vid_ai_report_already_blocked">यह चैनल पहले से AiSList की ब्लॉक सूची में है</string>
+    <string name="vid_ai_report_already_warned">यह चैनल पहले से AiSList की चेतावनी सूची में है</string>
+    <string name="vid_ai_report_no_name">पहले सेटिंग › इंटीग्रेशन में भेजने वाले का नाम सेट करें</string>
+    <string name="vid_ai_report_no_handle">इस चैनल का हैंडल नहीं मिल रहा</string>
+    <string name="vid_ai_report_lookup_failed">इस चैनल को खोजा नहीं जा सका, बाद में फिर से कोशिश करें</string>
+    <string name="vid_ai_report_sent">रिपोर्ट हो गई, समीक्षा का इंतज़ार</string>
+    <string name="vid_ai_report_busy">AiSList रिपोर्ट नहीं ले सका, बाद में फिर से कोशिश करें</string>
+    <string name="vid_ai_report_rate_limited">बहुत ज़्यादा रिपोर्ट भेजी गईं, बाद में फिर से कोशिश करें</string>
+    <string name="vid_ai_report_rejected">AiSList ने रिपोर्ट ठुकरा दी</string>
+    <string name="vid_ai_report_failed">रिपोर्ट विफल, अपना कनेक्शन जाँचें</string>
+    <string name="vid_load_error_offline_hint">ऑनलाइन होने पर फिर से लोड होगा</string>
+    <string name="vid_home_offline_downloads_hint">आपके डाउनलोड अब भी चलते हैं</string>
+    <string name="vid_home_back_online_refresh">फिर ऑनलाइन · ताज़ा करें</string>
+    <string name="vid_search_showing_results_for">%1$s के नतीजे दिखाए जा रहे हैं</string>
+    <string name="vid_search_instead_for">इसके बजाय %1$s खोजें</string>
+    <string name="vid_search_did_you_mean">क्या आपका मतलब %1$s था?</string>
+    <string name="vid_search_age_check_music_results">इस खोज के लिए YouTube साइन इन माँगता है। YouTube Music के नतीजे दिखाए जा रहे हैं।</string>
+    <string name="vid_settings_section_everywhere">हर जगह</string>
+    <string name="vid_content_settings_hide_members_only_title">सिर्फ़ सदस्यों वाले वीडियो छिपाएँ</string>
+    <string name="vid_content_settings_hide_members_only_subtitle">खोज, चैनल, होम और सुझावों में</string>
+    <string name="vid_content_settings_subs_refresh_when_opened_title">खोलने पर ताज़ा करें</string>
+    <string name="vid_content_settings_subs_refresh_when_opened_subtitle">बंद: सिर्फ़ खींचने या टैब टैप करने पर ताज़ा होता है</string>
+    <string name="vid_settings_hashtags_above_title">शीर्षक के ऊपर हैशटैग</string>
+    <string name="vid_settings_hashtags_above_title_summary">वीडियो शीर्षक के ऊपर दिखने वाले टैग या जगह</string>
+    <string name="vid_settings_keywords_hashtags_above_title">हैशटैग, टैग, स्थान, जगह, शीर्षक</string>
+    <string name="vid_upcoming_live_stream">आने वाला लाइव स्ट्रीम</string>
+    <string name="vid_notification_new_video_upcoming_stream">आने वाला लाइव स्ट्रीम: %1$s</string>
+    <string name="vid_dont_show_which_channel">चैनल का नाम न दिखाएँ?</string>
+    <string name="vid_sb_start_off_title">इसे बंद रखकर वीडियो शुरू करें</string>
+    <string name="vid_sb_start_off_summary">प्लेयर से किसी वीडियो के लिए इसे चालू करें</string>
+    <string name="vid_player_frame_save">फ़्रेम सेव करें</string>
+    <string name="vid_player_frame_saved">फ़्रेम Pictures/Flow में सेव हुआ</string>
+    <string name="vid_player_frame_save_failed">फ़्रेम सेव नहीं हो सका</string>
+    <string name="vid_player_frame_not_ready">अभी कैप्चर करने के लिए कोई फ़्रेम नहीं है</string>
+    <string name="vid_music_download_location_summary">गाने और सिर्फ़ ऑडियो डाउनलोड</string>
+    <string name="vid_quality_codec_av1_no_hardware">%1$s। यहाँ हार्डवेयर AV1 नहीं है, इसलिए कोई और कोडेक चलता है</string>
+    <string name="vid_download_batch_your_quality">आपकी क्वालिटी</string>
+    <string name="vid_player_action_mark_watched">देखा हुआ चिह्नित करें</string>
+    <string name="vid_error_sign_in_required_video">इस वीडियो के लिए YouTube पर साइन इन ज़रूरी है</string>
+    <string name="vid_error_sign_in_required_video_hint">उम्र, चैनल सदस्यता या पहुँच की पुष्टि के लिए अपने YouTube खाते से साइन इन करें।</string>
+    <string name="vid_error_session_expired">आपका YouTube सत्र खत्म हो गया</string>
+    <string name="vid_error_session_expired_hint">खाते की ज़रूरत वाले वीडियो चलाते रहने के लिए फिर से साइन इन करें।</string>
+    <string name="vid_error_account_rejected_note">आपके साइन-इन YouTube खाते से कोशिश की, फिर भी YouTube ने इसे मना कर दिया। आप इसे सीधे YouTube में खोल सकते हैं।</string>
+    <string name="vid_settings_use_youtube_account_title">मेरा YouTube खाता इस्तेमाल करें</string>
+    <string name="vid_settings_use_youtube_account_summary">सिर्फ़ तब जब कोई वीडियो साइन इन, उम्र की पुष्टि, सदस्यों या निजी पहुँच के लिए माँगे। यह वॉच हिस्ट्री नहीं बदलता और हर पेड या प्रतिबंधित वीडियो ठीक नहीं करता।</string>
+    <plurals name="vid_subscriptions_refresh_progress_template">
+        <item quantity="one">%1$d / %2$d चैनल ताज़ा हो रहा है</item>
+        <item quantity="other">%1$d / %2$d चैनल ताज़ा हो रहे हैं</item>
+    </plurals>
+    <plurals name="vid_subscriptions_refresh_checks_template">
+        <item quantity="one">Shorts और लाइव के लिए %1$d / %2$d चैनल जाँचा जा रहा है</item>
+        <item quantity="other">Shorts और लाइव के लिए %1$d / %2$d चैनल जाँचे जा रहे हैं</item>
+    </plurals>
+    <plurals name="vid_subscriptions_last_refreshed_template">
+        <item quantity="one">आखिरी बार ताज़ा: %1$s - %2$d वीडियो जाँचा गया</item>
+        <item quantity="other">आखिरी बार ताज़ा: %1$s - %2$d वीडियो जाँचे गए</item>
+    </plurals>
+    <plurals name="vid_subscriptions_failed_channels_title">
+        <item quantity="one">%d चैनल लोड नहीं हो सका</item>
+        <item quantity="other">%d चैनल लोड नहीं हो सके</item>
+    </plurals>
+    <plurals name="vid_download_all_confirmation">
+        <item quantity="one">%1$d वीडियो डाउनलोड करें? इसमें काफ़ी स्टोरेज लग सकता है।</item>
+        <item quantity="other">सभी %1$d वीडियो डाउनलोड करें? इसमें काफ़ी स्टोरेज लग सकता है।</item>
+    </plurals>
+    <plurals name="vid_player_appearance_cover_shapes_count">
+        <item quantity="one">%d आकार</item>
+        <item quantity="other">%d आकार</item>
+    </plurals>
+    <plurals name="vid_queue_track_count">
+        <item quantity="one">%1$d ट्रैक</item>
+        <item quantity="other">%1$d ट्रैक</item>
+    </plurals>
+    <plurals name="vid_channels_count">
+        <item quantity="one">%d चैनल</item>
+        <item quantity="other">%d चैनल</item>
+    </plurals>
+    <plurals name="vid_comments_oldest_capped">
+        <item quantity="one">नवीनतम %1$d टिप्पणी में सबसे पुरानी</item>
+        <item quantity="other">नवीनतम %1$d टिप्पणियों में सबसे पुरानी</item>
+    </plurals>
+    <plurals name="vid_view_replies_template">
+        <item quantity="one">%1$d जवाब देखें</item>
+        <item quantity="other">%1$d जवाब देखें</item>
+    </plurals>
+    <plurals name="vid_comment_folded_replies">
+        <item quantity="one">%1$d जवाब</item>
+        <item quantity="other">%1$d जवाब</item>
+    </plurals>
+    <plurals name="vid_videos_curated_template">
+        <item quantity="one">आपके लिए चुना गया %1$d वीडियो</item>
+        <item quantity="other">आपके लिए चुने गए %1$d वीडियो</item>
+    </plurals>
+    <plurals name="vid_course_lessons_count">
+        <item quantity="one">कोर्स · %d पाठ</item>
+        <item quantity="other">कोर्स · %d पाठ</item>
+    </plurals>
+    <plurals name="vid_videos_count_template">
+        <item quantity="one">%1$d वीडियो</item>
+        <item quantity="other">%1$d वीडियो</item>
+    </plurals>
+    <plurals name="vid_songs_count_template">
+        <item quantity="one">%1$d गाना</item>
+        <item quantity="other">%1$d गाने</item>
+    </plurals>
+    <plurals name="vid_playlists_count_template">
+        <item quantity="one">%1$d प्लेलिस्ट</item>
+        <item quantity="other">%1$d प्लेलिस्ट</item>
+    </plurals>
+    <plurals name="vid_shorts_count_template">
+        <item quantity="one">%1$d Short</item>
+        <item quantity="other">%1$d Shorts</item>
+    </plurals>
+    <plurals name="vid_library_items_count">
+        <item quantity="one">%1$d आइटम</item>
+        <item quantity="other">%1$d आइटम</item>
+    </plurals>
+    <plurals name="vid_downloads_recovered_count">
+        <item quantity="one">पिछले इंस्टॉल से %d डाउनलोड मिला</item>
+        <item quantity="other">पिछले इंस्टॉल से %d डाउनलोड मिले</item>
+    </plurals>
+    <plurals name="vid_notes_count">
+        <item quantity="one">%d नोट</item>
+        <item quantity="other">%d नोट</item>
+    </plurals>
+    <plurals name="vid_notes_deleted">
+        <item quantity="one">%d नोट हटाया गया</item>
+        <item quantity="other">%d नोट हटाए गए</item>
+    </plurals>
+    <plurals name="vid_notifications_removed_count">
+        <item quantity="one">%d सूचना हटाई गई</item>
+        <item quantity="other">%d सूचनाएँ हटाई गईं</item>
+    </plurals>
+    <plurals name="vid_notifications_channel_uploads">
+        <item quantity="one">%d वीडियो अपलोड हुआ</item>
+        <item quantity="other">%d वीडियो अपलोड हुए</item>
+    </plurals>
+    <plurals name="vid_notifications_clear_body">
+        <item quantity="one">इससे %d सूचना हटेगी। इसे वापस नहीं लिया जा सकता।</item>
+        <item quantity="other">इससे %d सूचनाएँ हटेंगी। इसे वापस नहीं लिया जा सकता।</item>
+    </plurals>
+    <plurals name="vid_deep_flow_duration_hours">
+        <item quantity="one">%1$d घंटा</item>
+        <item quantity="other">%1$d घंटे</item>
+    </plurals>
+    <plurals name="vid_appearance_themes_count_all">
+        <item quantity="one">%1$d थीम</item>
+        <item quantity="other">%1$d थीम</item>
+    </plurals>
+    <plurals name="vid_lyrics_providers_enabled">
+        <item quantity="one">%1$d / %2$d प्रदाता चालू</item>
+        <item quantity="other">%1$d / %2$d प्रदाता चालू</item>
+    </plurals>
+    <plurals name="vid_player_settings_shorts_playback_mode_auto_interval_summary">
+        <item quantity="one">हर %1$d सेकंड में अपने-आप स्क्रॉल</item>
+        <item quantity="other">हर %1$d सेकंड में अपने-आप स्क्रॉल</item>
+    </plurals>
+    <plurals name="vid_player_settings_shorts_auto_scroll_seconds_template">
+        <item quantity="one">%1$d सेकंड</item>
+        <item quantity="other">%1$d सेकंड</item>
+    </plurals>
+    <plurals name="vid_player_settings_autoplay_countdown_seconds_template">
+        <item quantity="one">%1$d सेकंड</item>
+        <item quantity="other">%1$d सेकंड</item>
+    </plurals>
+    <plurals name="vid_player_settings_double_tap_seek_subtitle">
+        <item quantity="one">हर तरफ़ डबल-टैप पर %1$d सेकंड</item>
+        <item quantity="other">हर तरफ़ डबल-टैप पर %1$d सेकंड</item>
+    </plurals>
+    <plurals name="vid_disk_read_ahead_minutes">
+        <item quantity="one">%1$d मिनट</item>
+        <item quantity="other">%1$d मिनट</item>
+    </plurals>
+    <plurals name="vid_topics_count_template">
+        <item quantity="one">%1$d विषय</item>
+        <item quantity="other">%1$d विषय</item>
+    </plurals>
+    <plurals name="vid_topics_blocked_count_plural">
+        <item quantity="one">%1$d विषय</item>
+        <item quantity="other">%1$d विषय</item>
+    </plurals>
+    <plurals name="vid_selected_count_template">
+        <item quantity="one">%1$d चुना गया</item>
+        <item quantity="other">%1$d चुना गया</item>
+    </plurals>
+    <plurals name="vid_every_min_template">
+        <item quantity="one">हर %1$d मिनट</item>
+        <item quantity="other">हर %1$d मिनट</item>
+    </plurals>
+    <plurals name="vid_every_minutes_template">
+        <item quantity="one">हर %1$d मिनट</item>
+        <item quantity="other">हर %1$d मिनट</item>
+    </plurals>
+    <plurals name="vid_sleep_timer_minutes">
+        <item quantity="one">%1$d मिनट</item>
+        <item quantity="other">%1$d मिनट</item>
+    </plurals>
+    <plurals name="vid_currently_searches_template">
+        <item quantity="one">अभी: %1$d खोज</item>
+        <item quantity="other">अभी: %1$d खोजें</item>
+    </plurals>
+    <plurals name="vid_delete_after_days_template">
+        <item quantity="one">%1$d दिन बाद हटाएँ</item>
+        <item quantity="other">%1$d दिन बाद हटाएँ</item>
+    </plurals>
+    <plurals name="vid_delete_older_than_template">
+        <item quantity="one">%1$d दिन से पुरानी खोजें हटाएँ</item>
+        <item quantity="other">%1$d दिन से पुरानी खोजें हटाएँ</item>
+    </plurals>
+    <plurals name="vid_searches_count_template">
+        <item quantity="one">%1$d खोज</item>
+        <item quantity="other">%1$d खोजें</item>
+    </plurals>
+    <plurals name="vid_days_count_template">
+        <item quantity="one">%1$d दिन</item>
+        <item quantity="other">%1$d दिन</item>
+    </plurals>
+    <plurals name="vid_import_takeout_part_subscriptions">
+        <item quantity="one">%d सदस्यता</item>
+        <item quantity="other">%d सदस्यताएँ</item>
+    </plurals>
+    <plurals name="vid_import_takeout_part_history">
+        <item quantity="one">%d इतिहास प्रविष्टि</item>
+        <item quantity="other">%d इतिहास प्रविष्टियाँ</item>
+    </plurals>
+    <plurals name="vid_import_takeout_part_playlists">
+        <item quantity="one">%1$d प्लेलिस्ट (%2$d वीडियो)</item>
+        <item quantity="other">%1$d प्लेलिस्ट (%2$d वीडियो)</item>
+    </plurals>
+    <plurals name="vid_import_takeout_part_music_playlists">
+        <item quantity="one">Music में %d प्लेलिस्ट</item>
+        <item quantity="other">Music में %d प्लेलिस्ट</item>
+    </plurals>
+    <plurals name="vid_import_takeout_part_music_library">
+        <item quantity="one">%d YouTube Music लाइब्रेरी गाना</item>
+        <item quantity="other">%d YouTube Music लाइब्रेरी गाने</item>
+    </plurals>
+    <plurals name="vid_import_takeout_part_searches">
+        <item quantity="one">%d खोज</item>
+        <item quantity="other">%d खोजें</item>
+    </plurals>
+    <plurals name="vid_import_takeout_part_ads_removed">
+        <item quantity="one">इतिहास से %d विज्ञापन हटाया गया</item>
+        <item quantity="other">इतिहास से %d विज्ञापन हटाए गए</item>
+    </plurals>
+    <plurals name="vid_import_yt_playlist_success_template">
+        <item quantity="one">प्लेलिस्ट “%1$s” इंपोर्ट हुई, %2$d वीडियो के साथ</item>
+        <item quantity="other">प्लेलिस्ट “%1$s” इंपोर्ट हुई, %2$d वीडियो के साथ</item>
+    </plurals>
+    <plurals name="vid_threads_per_download_template">
+        <item quantity="one">हर डाउनलोड के लिए %1$d थ्रेड</item>
+        <item quantity="other">हर डाउनलोड के लिए %1$d थ्रेड</item>
+    </plurals>
+    <plurals name="vid_threads_count_label">
+        <item quantity="one">%1$d थ्रेड</item>
+        <item quantity="other">%1$d थ्रेड</item>
+    </plurals>
+    <plurals name="vid_remove_selected_videos_title">
+        <item quantity="one">%1$d वीडियो हटाएँ?</item>
+        <item quantity="other">%1$d वीडियो हटाएँ?</item>
+    </plurals>
+    <plurals name="vid_onboarding_channels_added_count">
+        <item quantity="one">%1$d चैनल जोड़ा गया</item>
+        <item quantity="other">%1$d चैनल जोड़े गए</item>
+    </plurals>
+    <plurals name="vid_master_restore_waiting">
+        <item quantity="one">मास्टर बैकअप बहाल हुआ। %1$s अगली बार खोलने पर बहाल होगा।</item>
+        <item quantity="other">मास्टर बैकअप बहाल हुआ। %1$s अगली बार खोलने पर बहाल होंगे।</item>
+    </plurals>
+    <plurals name="vid_onboarding_import_count">
+        <item quantity="one">%d इंपोर्ट</item>
+        <item quantity="other">%d इंपोर्ट</item>
+    </plurals>
+    <plurals name="vid_onboarding_pick_more">
+        <item quantity="one">%d और चुनें</item>
+        <item quantity="other">%d और चुनें</item>
+    </plurals>
+    <plurals name="vid_onboarding_ready_interests">
+        <item quantity="one">%d रुचि</item>
+        <item quantity="other">%d रुचियाँ</item>
+    </plurals>
+    <plurals name="vid_onboarding_ready_channels">
+        <item quantity="one">%d चैनल</item>
+        <item quantity="other">%d चैनल</item>
+    </plurals>
+    <plurals name="vid_onboarding_ready_imports">
+        <item quantity="one">%d इंपोर्ट</item>
+        <item quantity="other">%d इंपोर्ट</item>
+    </plurals>
+    <plurals name="vid_eq_band_total">
+        <item quantity="one">%d बैंड</item>
+        <item quantity="other">%d बैंड</item>
+    </plurals>
+    <plurals name="vid_favorites_count_template">
+        <item quantity="one">%1$d पसंदीदा ट्रैक</item>
+        <item quantity="other">%1$d पसंदीदा ट्रैक</item>
+    </plurals>
+    <plurals name="vid_playlist_loading_all">
+        <item quantity="one">%1$d वीडियो लोड हो रहा है</item>
+        <item quantity="other">सभी %1$d वीडियो लोड हो रहे हैं</item>
+    </plurals>
+    <plurals name="vid_playlist_download_new">
+        <item quantity="one">%1$d नया वीडियो डाउनलोड करें</item>
+        <item quantity="other">%1$d नए वीडियो डाउनलोड करें</item>
+    </plurals>
+    <plurals name="vid_remove_incomplete_downloads_message">
+        <item quantity="one">रुके, विफल या अधूरे %1$d डाउनलोड हटाएँ? पूरे हो चुके डाउनलोड नहीं छुए जाएँगे।</item>
+        <item quantity="other">रुके, विफल या अधूरे %1$d डाउनलोड हटाएँ? पूरे हो चुके डाउनलोड नहीं छुए जाएँगे।</item>
+    </plurals>
+    <plurals name="vid_linked_received">
+        <item quantity="one">%2$s से %1$d बदलाव मिला</item>
+        <item quantity="other">%2$s से %1$d बदलाव मिले</item>
+    </plurals>
+    <plurals name="vid_sync_selected_count">
+        <item quantity="one">%1$d / %2$d चुने गए</item>
+        <item quantity="other">%1$d / %2$d चुने गए</item>
+    </plurals>
+    <plurals name="vid_export_newpipe_subs_skipped">
+        <item quantity="one">एक्सपोर्ट हुआ, पर बिना चैनल ID वाला %1$d चैनल छोड़ दिया गया</item>
+        <item quantity="other">एक्सपोर्ट हुआ, पर बिना चैनल ID वाले %1$d चैनल छोड़ दिए गए</item>
+    </plurals>
+    <plurals name="vid_merge_playlist_success">
+        <item quantity="one">“%2$s” में %1$d गाना जोड़ा गया</item>
+        <item quantity="other">“%2$s” में %1$d गाने जोड़े गए</item>
+    </plurals>
+    <plurals name="vid_taste_topic_breadth_detail">
+        <item quantity="one">ग्लोबल वेक्टर में %1$d विषय</item>
+        <item quantity="other">ग्लोबल वेक्टर में %1$d विषय</item>
+    </plurals>
+    <plurals name="vid_widget_minutes_left">
+        <item quantity="one">%d मिनट बाकी</item>
+        <item quantity="other">%d मिनट बाकी</item>
+    </plurals>
+    <plurals name="vid_widget_downloads_in_progress">
+        <item quantity="one">%d डाउनलोड हो रहा है</item>
+        <item quantity="other">%d डाउनलोड हो रहे हैं</item>
+    </plurals>
+    <plurals name="vid_widget_playlist_songs">
+        <item quantity="one">%d गाना</item>
+        <item quantity="other">%d गाने</item>
+    </plurals>
+    <plurals name="vid_widget_playlist_videos">
+        <item quantity="one">%d वीडियो</item>
+        <item quantity="other">%d वीडियो</item>
+    </plurals>
+    <plurals name="vid_ui_downloading_videos">
+        <item quantity="one">%1$d वीडियो डाउनलोड हो रहा है…</item>
+        <item quantity="other">%1$d वीडियो डाउनलोड हो रहे हैं…</item>
+    </plurals>
+    <plurals name="vid_sb_video_segments">
+        <item quantity="one">इस वीडियो में %d हिस्सा</item>
+        <item quantity="other">इस वीडियो में %d हिस्से</item>
+    </plurals>
+    <plurals name="vid_toast_downloaded_tracks_from_playlist">
+        <item quantity="one">%2$s से %1$d ट्रैक डाउनलोड हुआ</item>
+        <item quantity="other">%2$s से %1$d ट्रैक डाउनलोड हुए</item>
+    </plurals>
+    <plurals name="vid_toast_downloaded_tracks">
+        <item quantity="one">%1$d ट्रैक डाउनलोड हुआ</item>
+        <item quantity="other">%1$d ट्रैक डाउनलोड हुए</item>
+    </plurals>
+    <plurals name="vid_notification_downloads_active">
+        <item quantity="one">%1$d आइटम डाउनलोड हो रहा है</item>
+        <item quantity="other">%1$d आइटम डाउनलोड हो रहे हैं</item>
+    </plurals>
+    <plurals name="vid_notification_downloads_paused">
+        <item quantity="one">%1$d डाउनलोड रुका</item>
+        <item quantity="other">%1$d डाउनलोड रुके</item>
+    </plurals>
+    <plurals name="vid_notification_new_videos_from_subscriptions">
+        <item quantity="one">आपकी सदस्यताओं से %1$d नया वीडियो</item>
+        <item quantity="other">आपकी सदस्यताओं से %1$d नए वीडियो</item>
+    </plurals>
+    <plurals name="vid_local_hidden_count">
+        <item quantity="one">%1$d फ़ाइल छिपी</item>
+        <item quantity="other">%1$d फ़ाइलें छिपीं</item>
+    </plurals>
+    <plurals name="vid_local_videos_count">
+        <item quantity="one">%1$d वीडियो</item>
+        <item quantity="other">%1$d वीडियो</item>
+    </plurals>
+    <plurals name="vid_local_songs_count">
+        <item quantity="one">%1$d गाना</item>
+        <item quantity="other">%1$d गाने</item>
+    </plurals>
+    <plurals name="vid_local_files_trashed">
+        <item quantity="one">%1$d फ़ाइल ट्रैश में ले जाई गई</item>
+        <item quantity="other">%1$d फ़ाइलें ट्रैश में ले जाई गईं</item>
+    </plurals>
+    <plurals name="vid_local_files_deleted">
+        <item quantity="one">%1$d फ़ाइल हटाई गई</item>
+        <item quantity="other">%1$d फ़ाइलें हटाई गईं</item>
+    </plurals>
+    <plurals name="vid_local_setting_seconds">
+        <item quantity="one">%1$d सेकंड</item>
+        <item quantity="other">%1$d सेकंड</item>
+    </plurals>
+    <plurals name="vid_delete_downloads_dialog_text">
+        <item quantity="one">इस डिवाइस से %1$d डाउनलोड हटाएँ?</item>
+        <item quantity="other">इस डिवाइस से %1$d डाउनलोड हटाएँ?</item>
+    </plurals>
+    <plurals name="vid_downloads_deleted">
+        <item quantity="one">%1$d डाउनलोड हटाया गया</item>
+        <item quantity="other">%1$d डाउनलोड हटाए गए</item>
+    </plurals>
+    <plurals name="vid_playlist_videos_removed">
+        <item quantity="one">%1$d वीडियो हटाया गया</item>
+        <item quantity="other">%1$d वीडियो हटाए गए</item>
+    </plurals>
+    <plurals name="vid_duration_minutes">
+        <item quantity="one">%1$d मिनट</item>
+        <item quantity="other">%1$d मिनट</item>
+    </plurals>
+    <plurals name="vid_songs_removed_from_queue">
+        <item quantity="one">कतार से %d गाना हटाया गया</item>
+        <item quantity="other">कतार से %d गाने हटाए गए</item>
+    </plurals>
+    <plurals name="vid_add_songs_to_playlist_title">
+        <item quantity="one">प्लेलिस्ट में %d गाना जोड़ें</item>
+        <item quantity="other">प्लेलिस्ट में %d गाने जोड़ें</item>
+    </plurals>
+    <plurals name="vid_chapters_count_template">
+        <item quantity="one">%1$d चैप्टर</item>
+        <item quantity="other">%1$d चैप्टर</item>
+    </plurals>
+    <plurals name="vid_settings_highlight_new_days">
+        <item quantity="one">%d दिन</item>
+        <item quantity="other">%d दिन</item>
+    </plurals>
+    <plurals name="vid_settings_custom_theme_imported">
+        <item quantity="one">%1$d थीम इंपोर्ट हुई</item>
+        <item quantity="other">%1$d थीम इंपोर्ट हुईं</item>
+    </plurals>
+    <plurals name="vid_taste_hidden_count">
+        <item quantity="one">%d आइटम छिपा</item>
+        <item quantity="other">%d आइटम छिपे</item>
+    </plurals>
+    <plurals name="vid_recap_days">
+        <item quantity="one">%d दिन</item>
+        <item quantity="other">%d दिन</item>
+    </plurals>
+    <plurals name="vid_recap_views_count">
+        <item quantity="one">%d व्यू</item>
+        <item quantity="other">%d व्यू</item>
+    </plurals>
+    <plurals name="vid_recap_plays_count">
+        <item quantity="one">%d प्ले</item>
+        <item quantity="other">%d प्ले</item>
+    </plurals>
+    <plurals name="vid_recap_times_count">
+        <item quantity="one">%d बार</item>
+        <item quantity="other">%d बार</item>
+    </plurals>
+    <plurals name="vid_recap_new_channels">
+        <item quantity="one">%d नया चैनल</item>
+        <item quantity="other">%d नए चैनल</item>
+    </plurals>
+    <plurals name="vid_recap_new_artists">
+        <item quantity="one">%d नया कलाकार</item>
+        <item quantity="other">%d नए कलाकार</item>
+    </plurals>
+    <plurals name="vid_recap_videos_count">
+        <item quantity="one">%d वीडियो</item>
+        <item quantity="other">%d वीडियो</item>
+    </plurals>
+    <plurals name="vid_recap_story_intro_body">
+        <item quantity="one">%d दिन में फैला</item>
+        <item quantity="other">%d दिनों में फैला</item>
+    </plurals>
+    <plurals name="vid_playlists_exported">
+        <item quantity="one">%d प्लेलिस्ट सेव हुई</item>
+        <item quantity="other">%d प्लेलिस्ट सेव हुईं</item>
+    </plurals>
+    <plurals name="vid_playlists_imported">
+        <item quantity="one">%d प्लेलिस्ट इंपोर्ट हुई</item>
+        <item quantity="other">%d प्लेलिस्ट इंपोर्ट हुईं</item>
+    </plurals>
+    <plurals name="vid_playlist_imported">
+        <item quantity="one">%1$s इंपोर्ट हुआ, %2$d वीडियो</item>
+        <item quantity="other">%1$s इंपोर्ट हुआ, %2$d वीडियो</item>
+    </plurals>
+    <plurals name="vid_watch_later_watched_removed">
+        <item quantity="one">देखा हुआ %d वीडियो हटाया गया</item>
+        <item quantity="other">देखे हुए %d वीडियो हटाए गए</item>
+    </plurals>
+    <plurals name="vid_liked_videos_removed">
+        <item quantity="one">%d वीडियो से पसंद हटाई गई</item>
+        <item quantity="other">%d वीडियो से पसंद हटाई गई</item>
+    </plurals>
+    <plurals name="vid_songs_removed_from_playlist">
+        <item quantity="one">%d गाना हटाया गया</item>
+        <item quantity="other">%d गाने हटाए गए</item>
+    </plurals>
+    <plurals name="vid_songs_unliked">
+        <item quantity="one">%d गाने से पसंद हटाई गई</item>
+        <item quantity="other">%d गानों से पसंद हटाई गई</item>
+    </plurals>
+    <plurals name="vid_music_playlist_imported">
+        <item quantity="one">%1$s इंपोर्ट हुआ, %2$d गाना</item>
+        <item quantity="other">%1$s इंपोर्ट हुआ, %2$d गाने</item>
+    </plurals>
+    <plurals name="vid_songs_downloading">
+        <item quantity="one">%d गाना डाउनलोड हो रहा है</item>
+        <item quantity="other">%d गाने डाउनलोड हो रहे हैं</item>
+    </plurals>
+    <plurals name="vid_songs_download_queued">
+        <item quantity="one">%d गाना डाउनलोड के लिए कतार में</item>
+        <item quantity="other">%d गाने डाउनलोड के लिए कतार में</item>
+    </plurals>
+    <plurals name="vid_channel_auto_download_channel_count">
+        <item quantity="one">%d चैनल</item>
+        <item quantity="other">%d चैनल</item>
+    </plurals>
+    <plurals name="vid_onboarding_ready_artists">
+        <item quantity="one">%d कलाकार</item>
+        <item quantity="other">%d कलाकार</item>
+    </plurals>
+    <plurals name="vid_scrobbling_waiting">
+        <item quantity="one">%d इंतज़ार में</item>
+        <item quantity="other">%d इंतज़ार में</item>
+    </plurals>
+    <plurals name="vid_scrobbling_import_done">
+        <item quantity="one">%d कलाकार आपके पसंदीदा में जोड़ा गया</item>
+        <item quantity="other">%d कलाकार आपके पसंदीदा में जोड़े गए</item>
+    </plurals>
+    <plurals name="vid_app_lock_after_minutes">
+        <item quantity="one">%1$d मिनट बाद</item>
+        <item quantity="other">%1$d मिनट बाद</item>
+    </plurals>
+    <plurals name="vid_ai_hidden_channels">
+        <item quantity="one">%1$s चैनल</item>
+        <item quantity="other">%1$s चैनल</item>
+    </plurals>
+    <plurals name="vid_ai_hidden_artists">
+        <item quantity="one">%1$s कलाकार</item>
+        <item quantity="other">%1$s कलाकार</item>
+    </plurals>
+    <plurals name="vid_playlist_download_sheet_title">
+        <item quantity="one">%1$d वीडियो डाउनलोड करें</item>
+        <item quantity="other">%1$d वीडियो डाउनलोड करें</item>
+    </plurals>
+    <plurals name="vid_playlist_download_already_downloaded">
+        <item quantity="one">%1$d पहले से डाउनलोड, छोड़ा गया</item>
+        <item quantity="other">%1$d पहले से डाउनलोड, छोड़ा गया</item>
+    </plurals>
+</resources>

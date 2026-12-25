@@ -10,6 +10,7 @@ import androidx.work.WorkManager
 import androidx.work.WorkerParameters
 import androidx.work.workDataOf
 import com.mochyy.mochymusic.R
+import com.mochyy.mochymusic.modules.web.sectionRegistry
 import com.mochyy.mochymusic.playback.SpokenDownloadResult
 import com.mochyy.mochymusic.playback.downloadSpokenAudio
 import com.mochyy.mochymusic.playback.spokenAudioOnWifi
@@ -30,6 +31,7 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.withContext
 import timber.log.Timber
 import java.io.File
+import java.io.IOException
 import java.net.URI
 
 @EntryPoint
@@ -47,6 +49,7 @@ internal object AudiobookDownloads {
 
     suspend fun enqueue(context: Context, book: Audiobook, repository: AudiobookRepository) {
         if (book.chapters.none { it.audioUrl.startsWith("https://") || it.audioUrl.startsWith("http://") }) return
+        if (!permitsSaving(context, book.id)) throw IOException(context.getString(R.string.lib_transfer_failed_no_source))
         repository.keepBook(book)
         val wifi = PodcastLibrary.load(context).index.settings.wifiOnly
         val constraint = Constraints.Builder().setRequiredNetworkType(
@@ -85,6 +88,9 @@ internal object AudiobookDownloads {
 
     fun changed() { changes.update { it + 1 } }
 
+    fun permitsSaving(context: Context, bookId: String): Boolean =
+        audiobookModuleId(bookId)?.let { sectionRegistry(context).permitsSectionMedia(it, saving = true) } ?: true
+
     fun target(context: Context, bookId: String, chapterId: String): File =
         File(directory(context, bookId), podcastId(chapterId) + ".audio")
 
@@ -100,6 +106,7 @@ class AudiobookDownloadWorker(context: Context, parameters: WorkerParameters) : 
         repository.load()
         val book = repository.knownBook(id) ?: return@withContext Result.failure()
         if (book.chapters.isEmpty()) return@withContext Result.failure()
+        if (!AudiobookDownloads.permitsSaving(context, id)) return@withContext Result.failure()
         PodcastLibrary.load(context)
         fun canDownload() = !OfflineMode.isOn &&
             (!PodcastLibrary.library.value.index.settings.wifiOnly || context.spokenAudioOnWifi())
@@ -116,16 +123,18 @@ class AudiobookDownloadWorker(context: Context, parameters: WorkerParameters) : 
             for (chapter in book.chapters) {
                 coroutineContext.ensureActive()
                 if (AudiobookDownloads.localFile(context, book, chapter) != null) continue
+                if (!AudiobookDownloads.permitsSaving(context, id)) return@withContext Result.failure()
                 if (!canDownload()) return@withContext Result.retry()
                 val target = AudiobookDownloads.target(context, id, chapter.id)
                 val temp = File.createTempFile("chapter-", ".part", target.parentFile?.apply { mkdirs() })
                 try {
-                    when (downloadSpokenAudio(chapter.audioUrl, temp, ::canDownload)) {
-                        SpokenDownloadResult.Retry -> return@withContext Result.retry()
+                    when (downloadSpokenAudio(chapter.audioUrl, temp) { canDownload() && AudiobookDownloads.permitsSaving(context, id) }) {
+                        SpokenDownloadResult.Retry -> return@withContext if (AudiobookDownloads.permitsSaving(context, id)) Result.retry() else Result.failure()
                         SpokenDownloadResult.Unavailable -> return@withContext Result.failure()
                         SpokenDownloadResult.Complete -> Unit
                     }
                     coroutineContext.ensureActive()
+                    if (!AudiobookDownloads.permitsSaving(context, id)) return@withContext Result.failure()
                     if (temp.length() <= 0 || !temp.renameTo(target)) return@withContext Result.failure()
                     AudiobookDownloads.changed()
                 } finally {

@@ -41,7 +41,6 @@ import androidx.compose.foundation.text.input.clearText
 import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExtendedFloatingActionButton
@@ -96,6 +95,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.findNavController
 import coil3.compose.AsyncImage
 import com.fasterxml.jackson.core.JacksonException
+import com.lagradost.cloudstream3.ui.settings.SkeletonMark
 import com.lagradost.cloudstream3.BuildConfig
 import com.lagradost.cloudstream3.CloudStreamApp.Companion.openBrowser
 import com.lagradost.cloudstream3.CommonActivity.activity
@@ -1286,7 +1286,7 @@ object ExtensionsScreen : Screen {
                     is PluginStatus.Downloading -> {
                         val total = status.total
                         if (total != null) {
-                            CircularProgressIndicator(
+                            SkeletonMark(
                                 progress = {
                                     status.progress.toFloat() / total.toFloat()
                                 },
@@ -1296,7 +1296,7 @@ object ExtensionsScreen : Screen {
                                 color = MaterialTheme.colorScheme.onBackground,
                             )
                         } else {
-                            CircularProgressIndicator(
+                            SkeletonMark(
                                 modifier = Modifier
                                     .size(IconButtonDefaults.smallContainerSize())
                                     .padding(MaterialTheme.padding.small),
@@ -1874,7 +1874,7 @@ object ExtensionsScreen : Screen {
                                 painter = painterResource(R.drawable.delete_24px),
                                 contentDescription = null
                             )
-                            /*CircularProgressIndicator(
+                            /*SkeletonMark(
                                 modifier = Modifier
                                     .size(IconButtonDefaults.smallContainerSize())
                                     .padding(MaterialTheme.padding.small),

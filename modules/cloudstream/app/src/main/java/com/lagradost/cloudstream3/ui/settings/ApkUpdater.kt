@@ -261,7 +261,7 @@ object ApkUpdater : AppUpdater {
 
     fun openApk(context: Context, file: File) {
         val contentUri = FileProvider.getUriForFile(
-            context, BuildConfig.APPLICATION_ID + ".provider", file
+            context, context.packageName + ".provider", file
         )
         val installIntent = Intent(Intent.ACTION_VIEW).apply {
             addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)

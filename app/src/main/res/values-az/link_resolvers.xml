@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="link_resolvers_done">Hazırdır</string>
+    <string name="link_resolvers_test">Yoxla</string>
+    <string name="link_resolvers_testing">Yoxlanılır…</string>
+    <string name="streaming_share_copied">%1$s linki kopyalandı</string>
+    <string name="streaming_share_tile">Yayım tətbiqi</string>
+    <string name="streaming_share_tile_hint">Spotify, Apple Music və digərləri</string>
+    <string name="streaming_share_title">Yayım tətbiqinə paylaş</string>
+    <string name="streaming_share_subtitle">Bu treki başqa musiqi xidmətində tap</string>
+    <string name="streaming_share_local_file">Lokal fayllar üçün yayım linki yoxdur. Onlayn mənbəsi olan trek seçin.</string>
+    <string name="streaming_share_finding">Bu trek axtarılır…</string>
+    <string name="streaming_share_chooser">Linki paylaş</string>
+    <string name="streaming_share_another">Başqa xidmət seç</string>
+    <string name="streaming_share_found_by">Tapan: %1$s</string>
+    <string name="streaming_share_approximate">Təxmini: bu, dəqiq treki yox, %1$s-də axtarışı açır</string>
+    <string name="streaming_share_no_resolver">Heç bir link tapıcı yanılı deyil. Ayarlarda Yayım tətbiqlərinə paylaşma bölməsində birini yandırın.</string>
+    <string name="streaming_share_offline">Link tapıcılara qoşulmaq olmur. Bağlantını yoxlayıb yenidən cəhd edin.</string>
+    <string name="streaming_share_not_found">Bu trek %1$s-də tapılmadı.</string>
+    <string name="settings_share_streaming_title">Yayım tətbiqlərinə paylaşma</string>
+    <string name="settings_share_streaming_desc">Paylaşma pəncərəsinə sətir əlavə edir. Trekin linkini aşağıda seçdiyiniz tapıcılara göndərir.</string>
+    <string name="settings_link_resolvers_title">Link tapıcılar</string>
+    <string name="link_resolvers_sheet_title">Link tapıcılar</string>
+    <string name="settings_link_resolvers_desc">%2$d-dən %1$d-i yanılı, yuxarıdan aşağı sınanır</string>
+    <string name="link_resolvers_sheet_hint">Trek tapılana qədər yuxarıdan aşağı sınanır. Sıranı dəyişmək üçün basıb sürüşdürün.</string>
+    <string name="link_resolvers_add">Tapıcı əlavə et</string>
+    <string name="link_resolvers_restore">Standartları bərpa et</string>
+    <string name="link_resolvers_works">İşləyir</string>
+    <string name="link_resolvers_failed">Alınmadı, yenidən yoxla</string>
+    <string name="link_resolvers_kurl_public">Açıq Kurl serveri</string>
+    <string name="link_resolvers_self_host">Öz Kurl serverinizi qurun (GitHub)</string>
+    <string name="link_resolvers_custom_title">Kurl ilə uyğun tapıcı</string>
+    <string name="link_resolvers_custom_endpoint">Ünvan, məsələn https://kurl.example.workers.dev</string>
+</resources>

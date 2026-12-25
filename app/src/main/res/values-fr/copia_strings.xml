@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="copia_toggle_title">Copie de tout mon téléphone</string>
+    <string name="copia_toggle_sub">Playlists, titres enregistrés, albums, artistes, historique, radios, podcasts et livres audio sont copiés vers votre ordinateur, puis uniquement les changements. Jamais les mots de passe ni les clés.</string>
+    <string name="copia_off">Désactivé. Rien n\'est copié.</string>
+    <string name="copia_running">Copie… %1$d sur %2$d</string>
+    <string name="copia_failed">Interrompue. Reprend au retour de votre ordinateur.</string>
+    <string name="copia_never">En attente de la première copie</string>
+    <string name="copia_last">Dernière copie : %1$s</string>
+    <string name="copia_counts">%1$d playlists, %2$d titres</string>
+    <string name="copia_now">Copier maintenant</string>
+    <string name="sigue_moved_title">Déplacé vers votre PC</string>
+    <string name="sigue_moved_sub">Touchez pour le ramener</string>
+</resources>

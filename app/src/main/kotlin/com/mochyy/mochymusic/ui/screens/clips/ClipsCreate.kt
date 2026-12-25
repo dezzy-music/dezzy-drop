@@ -40,7 +40,6 @@ import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.Language
 import androidx.compose.material.icons.rounded.People
 import androidx.compose.material.icons.rounded.Videocam
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ModalBottomSheet
@@ -82,6 +81,8 @@ import coil3.compose.AsyncImage
 import com.mochyy.mochymusic.LocalPlayerConnection
 import com.mochyy.mochymusic.R
 import com.mochyy.mochymusic.social.ChatSong
+import com.mochyy.mochymusic.ui.component.SkeletonMark
+import com.mochyy.mochymusic.ui.component.SkeletonRows
 import com.mochyy.mochymusic.ui.screens.recognize.PillButton
 import com.mochyy.mochymusic.ui.screens.social.toChatSong
 
@@ -186,7 +187,7 @@ private fun EditStep(
         Spacer(Modifier.weight(1f))
         if (ui.preparing) {
             Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
-                CircularProgressIndicator(color = Peach)
+                SkeletonMark(modifier = Modifier.size(width = 72.dp, height = 24.dp), color = Peach)
                 Spacer(Modifier.height(12.dp))
                 Text(stringResource(R.string.clips_create_preparing), color = Color.White, fontSize = 16.sp)
             }
@@ -340,7 +341,7 @@ private fun PublishStep(
         Spacer(Modifier.height(12.dp))
         if (ui.publishing) {
             Row(Modifier.fillMaxWidth().heightIn(min = 52.dp), horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically) {
-                CircularProgressIndicator(color = Peach, modifier = Modifier.size(24.dp))
+                SkeletonMark(modifier = Modifier.size(24.dp), color = Peach)
                 Spacer(Modifier.width(12.dp))
                 Text(stringResource(R.string.clips_publish_working), color = Color.White, fontSize = 16.sp)
             }
@@ -416,7 +417,7 @@ private fun SongPickerSheet(
                 PillButton(stringResource(R.string.clips_create_no_song_button), onClear, modifier = Modifier.fillMaxWidth(), container = Color.White.copy(alpha = 0.12f), content = Color.White)
             }
             when {
-                search.searching -> Box(Modifier.fillMaxWidth().padding(24.dp), contentAlignment = Alignment.Center) { CircularProgressIndicator(color = Peach) }
+                search.searching -> Box(Modifier.fillMaxWidth().padding(24.dp), contentAlignment = Alignment.Center) { SkeletonRows(color = Peach) }
                 search.failed -> Text(stringResource(R.string.clips_failed), color = Color.White.copy(alpha = 0.75f), modifier = Modifier.padding(16.dp))
                 else -> LazyColumn(Modifier.heightIn(max = 360.dp)) {
                     items(search.results, key = { it.id }) { item ->

@@ -2,7 +2,10 @@
 
 package com.mochyy.mochymusic.ui.screens.settings.modules
 
+import android.Manifest
 import android.os.Build
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -16,10 +19,11 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -33,12 +37,15 @@ import com.mochyy.mochymusic.R
 import com.mochyy.mochymusic.module.AccountState
 import com.mochyy.mochymusic.module.ItemListModule
 import com.mochyy.mochymusic.module.ModuleFeature
+import com.mochyy.mochymusic.modules.ModuleAudioOutput
 import com.mochyy.mochymusic.modules.ModuleEntry
 import com.mochyy.mochymusic.modules.ModuleOrigin
 import com.mochyy.mochymusic.modules.SourceModules
+import com.mochyy.mochymusic.modules.moduleAccess
 import com.mochyy.mochymusic.modules.skin.ActiveSkin
 import com.mochyy.mochymusic.modules.skin.SkinSource
 import com.mochyy.mochymusic.ui.component.AppSwitch
+import com.mochyy.mochymusic.ui.component.SkeletonMark
 import com.mochyy.mochymusic.ui.theme.CircleShape
 import com.mochyy.mochymusic.ui.theme.InterFontFamily
 import com.mochyy.mochymusic.ui.theme.RoundedCornerShape
@@ -111,7 +118,7 @@ internal fun EnableCard(entry: ModuleEntry, onChange: (Boolean) -> Unit) {
 
 /** when it came in, from where, which version and who made it; [onRaise] puts a covered look back on top */
 @Composable
-internal fun InfoCard(entry: ModuleEntry, onRaise: () -> Unit) {
+internal fun InfoCard(entry: ModuleEntry, audio: ModuleAudioOutput, onRaise: () -> Unit) {
     val info = entry.module.info
     val added = entry.addedAt?.let { DateFormat.getDateInstance(DateFormat.MEDIUM).format(Date(it)) }
     val source = when (val origin = entry.origin) {
@@ -137,9 +144,42 @@ internal fun InfoCard(entry: ModuleEntry, onRaise: () -> Unit) {
         InfoLine(stringResource(R.string.module_info_version), info.version)
         info.author?.takeIf { it.isNotBlank() }?.let { InfoLine(stringResource(R.string.module_info_author), it) }
         InfoLine(stringResource(R.string.module_info_status), moduleStatus(entry))
+        ModulePermissionNotes(entry, audio)
         GlassNote(entry)
         CoveredNote(entry, onRaise)
     }
+}
+
+@Composable
+private fun ModulePermissionNotes(entry: ModuleEntry, audio: ModuleAudioOutput) {
+    val access = entry.module.moduleAccess ?: return
+    val permissions by access.permissions.collectAsState()
+    val onlyBitChord by access.onlyBitChord.collectAsState()
+    val output by audio.state.collectAsState()
+    val nearby = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { audio.refresh() }
+    if (!permissions.allowDownloads) PermissionNote(stringResource(R.string.module_streaming_only))
+    if (onlyBitChord) PermissionNote(stringResource(R.string.module_only_bitchord))
+    if (permissions.checkValidLossless && !output.qualifies) {
+        PermissionNote(stringResource(R.string.module_lossless_required))
+        val codec = output.codec
+        if (codec != null) {
+            PermissionNote(stringResource(R.string.module_lossless_codec, codec))
+        } else if (output.bluetoothConnected) {
+            PermissionNote(stringResource(R.string.module_lossless_codec_unknown))
+        }
+        if (output.needsPermission && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            Spacer(Modifier.height(8.dp))
+            PillButton(text = stringResource(R.string.module_nearby_permission), filled = true) {
+                nearby.launch(Manifest.permission.BLUETOOTH_CONNECT)
+            }
+        }
+    }
+}
+
+@Composable
+private fun PermissionNote(text: String) {
+    Spacer(Modifier.height(8.dp))
+    Text(text, fontFamily = InterFontFamily, fontSize = 12.sp, lineHeight = 17.sp, color = PageSoftText)
 }
 
 /** a look that's on but sits under another one bringing the same things says which, and can go back on top */
@@ -285,7 +325,7 @@ internal fun PillButton(
             else -> palette.primary
         }
         if (busy) {
-            CircularProgressIndicator(color = ink, strokeWidth = 2.dp, modifier = Modifier.size(15.dp))
+            SkeletonMark(modifier = Modifier.size(15.dp), color = ink)
             Spacer(Modifier.width(8.dp))
         } else if (icon != null) {
             Icon(painterResource(icon), null, tint = ink, modifier = Modifier.size(16.dp))

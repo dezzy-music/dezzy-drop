@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="upc_update">अद्यतन</string>
+    <string name="upc_section_new">नई</string>
+    <string name="upc_failed_text">अपने कनेक्शन की जांच करें और फिर से कोशिश करें।</string>
+    <string name="upc_retry">फिर से कोशिश करें</string>
+    <string name="upc_close">बंद करें</string>
+    <string name="upc_perm_grant">अनुमति</string>
+    <string name="upc_perm_not_now">अब नहीं</string>
+    <string name="upc_settings_title">ऐप अपडेट</string>
+    <string name="upc_wifi_only">केवल Wi-Fi पर डाउनलोड करें</string>
+    <string name="upc_later">बाद में</string>
+    <string name="upc_new_version">नया वर्ज़न</string>
+    <string name="upc_you_have">आपके पास %1$s है</string>
+    <string name="upc_you_now_have">अब आपके पास है</string>
+    <string name="upc_update_size">अपडेट · %1$s</string>
+    <string name="upc_use_data_size">मेरा डेटा इस्तेमाल करें · %1$s</string>
+    <string name="upc_metered_note">आप मोबाइल डेटा पर हैं। अनुमति न देने तक अपडेट सिर्फ़ वाई-फ़ाई पर डाउनलोड होंगे।</string>
+    <string name="upc_install">इंस्टॉल करें</string>
+    <string name="upc_section_improved">बेहतर किया गया</string>
+    <string name="upc_section_fixed">ठीक किया गया</string>
+    <string name="upc_expand">नई सभी चीज़ें देखें</string>
+    <string name="upc_collapse">कार्ड पर वापस</string>
+    <string name="upc_downloading">%1$s डाउनलोड हो रहा है</string>
+    <string name="upc_progress_of">%1$d / %2$d MB</string>
+    <string name="upc_ready_title">%1$s तैयार है</string>
+    <string name="upc_ready_text">आपका संगीत और प्लेलिस्ट वैसे ही रहेंगे</string>
+    <string name="upc_failed_title">डाउनलोड नहीं हो सका</string>
+    <string name="upc_cancel_download">डाउनलोड रद्द करें</string>
+    <string name="upc_perm_title">Dezzy को खुद अपडेट होने दें</string>
+    <string name="upc_perm_text">Android यह अनुमति एक बार माँगता है। इसे चालू करें, फिर इंस्टॉल करने के लिए यहीं वापस आएँ।</string>
+    <string name="upc_try_now">अभी आज़माएँ</string>
+    <string name="upc_status_latest">आपके पास नवीनतम वर्ज़न है</string>
+    <string name="upc_status_available">नया वर्ज़न आ गया है: %1$s</string>
+    <string name="upc_check_now">अभी जाँचें</string>
+    <string name="upc_see_news">नया क्या है देखें</string>
+    <string name="upc_notify_open">ऐप खोलने पर मुझे बताएँ</string>
+    <string name="upc_notify_open_desc">हर वर्ज़न पर एक बार</string>
+    <string name="upc_wifi_only_desc">आपका डेटा इस्तेमाल नहीं करता</string>
+    <string name="upc_this_version">इस वर्ज़न में क्या नया है</string>
+    <string name="upc_past_versions">पुराने वर्ज़न</string>
+    <string name="upc_past_versions_desc">हर एक में क्या आया</string>
+    <string name="upc_no_past">कोई पुराना वर्ज़न नहीं मिला</string>
+    <string name="upc_mark_desc">ऐप चिह्न</string>
+    <string name="upc_status_offline">कोई कनेक्शन नहीं</string>
+</resources>

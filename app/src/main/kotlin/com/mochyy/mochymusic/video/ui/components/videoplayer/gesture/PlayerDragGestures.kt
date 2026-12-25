@@ -388,7 +388,7 @@ internal fun Modifier.playerDragGestures(
 
         fun beginSeekDrag() {
             val manager = EnhancedPlayerManager.getInstance()
-            seekDragBaseMs = manager.getPlayer()?.currentPosition ?: currentPositionProvider()
+            seekDragBaseMs = if (manager.getPlayer() != null) manager.getCurrentPosition() else currentPositionProvider()
             seekDragTargetMs = seekDragBaseMs
             lastSeekHapticMs = seekDragBaseMs
             seekDragTravelPx = 0f

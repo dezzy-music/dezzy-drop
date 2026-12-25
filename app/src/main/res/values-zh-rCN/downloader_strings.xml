@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="link_download_detect">推荐剪贴板中的链接</string>
+    <string name="link_download_link">公开链接</string>
+    <string name="link_download_inspect">查看选项</string>
+    <string name="link_download_private">此链接为私密链接</string>
+    <string name="link_download_unsupported">此链接暂不支持无水印下载</string>
+    <string name="link_download_network">无网络连接，恢复后将自动继续下载。</string>
+    <string name="link_download_waiting">等待下载</string>
+    <string name="link_download_no_space">存储空间不足</string>
+    <string name="link_download_storage">请允许存储权限以保存文件</string>
+    <string name="link_download_progress">下载：%1$d · %2$d %%</string>
+    <string name="link_download_mp3">MP3 320</string>
+    <string name="link_download_m4a">M4A</string>
+    <string name="link_download_opus">Opus</string>
+    <string name="link_download_photos">照片</string>
+    <string name="link_download_remember">记住我的选择</string>
+    <string name="link_download_save_song">保存为歌曲</string>
+    <string name="link_download_flow">视频下载</string>
+    <string name="link_download_wallpaper">设为壁纸</string>
+    <string name="link_download_wallpaper_ok">壁纸已应用</string>
+    <string name="link_download_your_videos">你的视频</string>
+    <string name="link_download_import">导入文件</string>
+    <string name="link_download_scan">重新扫描</string>
+    <string name="link_download_pick_files">选择文件</string>
+    <string name="link_download_import_video">导入视频</string>
+    <string name="link_download_import_music">导入音乐</string>
+    <string name="link_download_copied">视频已导入</string>
+</resources>

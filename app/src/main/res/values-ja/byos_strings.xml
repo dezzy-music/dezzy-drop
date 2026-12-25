@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="module_adds_catalog">カタログと検索</string>
+    <string name="module_adds_cover">カバー</string>
+    <string name="byos_offline_badge">ローカルオフラインモード</string>
+    <string name="byos_no_pack_title">ソースパックが未インストールです</string>
+    <string name="byos_no_pack_body">ストリーミング、検索、カバー、歌詞用の .mochypck ソースパックを追加するまで、Dezzyはローカルオフラインで動作します。</string>
+    <string name="byos_import_pack">.mochypck をインポート</string>
+    <string name="byos_open_modules">モジュールとパックを管理</string>
+    <string name="modules_pack_verified">認証済み公式パック</string>
+    <string name="modules_pack_community">コミュニティパック</string>
+    <string name="modules_pack_preinstalled">プリインストール</string>
+    <string name="modules_pack_trust_title">コミュニティパックをインストールしますか？</string>
+    <string name="modules_pack_trust_body">この .mochypck はDezzyのキーで署名されていません。コードはファイル・ログイン情報・キーから隔離されたサンドボックスで実行されますが、検索した曲などDezzyから渡される内容は参照できます。信頼できる提供元のパックのみ追加してください。</string>
+    <string name="modules_pack_fingerprint">SHA-256: %1$s</string>
+    <string name="modules_pack_providers_count">%1$d 個のプロバイダーを同梱</string>
+    <string name="modules_pack_invalid">その .mochypck ファイルを検証できませんでした: %1$s</string>
+    <string name="modules_choose_pack_or_zip">.mochypck または .zip ファイルを選択</string>
+    <plurals name="modules_pack_brings">
+        <item quantity="other">さらに %d 個のモジュールを追加</item>
+    </plurals>
+    <string name="modules_pack_module_in_pack">パックに同梱</string>
+    <string name="modules_pack_module_from_store">モジュールストアから</string>
+    <plurals name="modules_pack_remove_modules">
+        <item quantity="other">追加された %d 個のモジュールも削除</item>
+    </plurals>
+    <string name="modules_pack_skipped">%1$s は追加されませんでした: %2$s</string>
+    <string name="pack_module_broken">追加中に問題が発生しました</string>
+    <string name="pack_module_store_failed">モジュールストアから取得できませんでした</string>
+    <string name="pack_module_store_signed_out">追加するにはモジュールストアにログインしてください</string>
+    <string name="pack_module_not_a_module">パックで追加できる形式ではありません</string>
+    <string name="pack_module_have_it">すでに追加済みです</string>
+    <string name="cipher_byos_status_pack">ソースパックで管理</string>
+    <string name="cipher_byos_status_none">ストリームパック未インストール</string>
+    <string name="cipher_byos_desc">ストリーム復号と再生スクリプトはDezzy本体ではなく、インストール済みの .mochypck バックエンドパックに含まれます。</string>
+    <string name="cipher_byos_refresh_done">有効なパックでストリームエンジンの再準備を要求しました。</string>
+    <string name="cipher_byos_cleared">有効なパック内のストリームエンジンキャッシュを消去しました。</string>
+</resources>

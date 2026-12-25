@@ -83,7 +83,6 @@ import com.lagradost.cloudstream3.ui.player.PlayerSubtitleHelper.Companion.toSub
 import com.lagradost.cloudstream3.ui.player.source_priority.LinkSource
 import com.lagradost.cloudstream3.ui.player.source_priority.ProfileSettings
 import com.lagradost.cloudstream3.ui.player.source_priority.QualityDataHelper
-import com.lagradost.cloudstream3.ui.player.source_priority.QualityDataHelper.getLinkPriority
 import com.lagradost.cloudstream3.ui.player.source_priority.QualityProfileDialog
 import com.lagradost.cloudstream3.ui.player.source_priority.SourceSpeedStats
 import com.lagradost.cloudstream3.ui.result.ACTION_CLICK_DEFAULT
@@ -147,7 +146,91 @@ import java.util.concurrent.atomic.AtomicBoolean
 import kotlin.time.Duration.Companion.milliseconds
 
 @OptIn(UnstableApi::class)
-class GeneratorPlayer : FullScreenPlayer() {
+class GeneratorPlayer : FullScreenPlayer(), CastPlayerHost {
+    // region Dezzy: casting the film to a TV (see CloudStreamPlayback)
+    private var castTickJob: Job? = null
+
+    override fun castFilm(): CastFilm? {
+        if (!::viewModel.isInitialized) return null
+        return CastFilm(
+            generator = viewModel.generator,
+            index = viewModel.episodeIndex,
+            state = viewModel.state,
+            profile = currentQualityProfile,
+            link = currentSelectedLink,
+            sub = currentSelectedSubtitles,
+            subOffset = player.getSubtitleOffset(),
+            positionMs = player.getPosition()?.coerceAtLeast(0L) ?: 0L,
+            durationMs = player.getDuration()?.takeIf { it > 0L } ?: 0L,
+        )
+    }
+
+    override fun castNextSource(): FilmSnapshot? {
+        if (!::viewModel.isInitialized) return null
+        val next = getNextLink() ?: return null
+        currentSelectedLink?.let { failed -> viewModel.modifyState { addError(failed) } }
+        loadLink(next.link, true)
+        return CloudStreamPlayback.snapshotOf(castFilm())
+    }
+
+    override fun castNextEpisode() = loadNextEpisodeLocal()
+
+    override fun castSetStatus(text: String?, cancelLabel: String?, onCancel: (() -> Unit)?) {
+        playerHostView?.setCastStatus(text, cancelLabel, onCancel)
+    }
+
+    override fun castSetActive(active: Boolean, positionMs: Long, play: Boolean) {
+        val cs = player as? CS3IPlayer
+        if (active) {
+            cs?.enterCast()
+            binding?.playerLoadingOverlay?.isVisible = false
+            refreshCastPoster()
+            startCastTicker()
+        } else {
+            castTickJob?.cancel()
+            castTickJob = null
+            playerHostView?.setCastPoster(null, false)
+            if (positionMs >= 0L) context?.let { cs?.leaveCast(it, positionMs, play) }
+        }
+    }
+
+    private fun refreshCastPoster() {
+        playerHostView?.setCastPoster(CloudStreamPlayback.snapshotOf(castFilm())?.posterUrl, true)
+    }
+
+    /** While on the TV: draws the TV's time on the bar and keeps "continue watching" up to date. */
+    private fun startCastTicker() {
+        castTickJob?.cancel()
+        val owner = view?.let { viewLifecycleOwner } ?: return
+        castTickJob = owner.lifecycleScope.launch {
+            var lastPlaying: Boolean? = null
+            while (isActive && CloudStreamPlayback.castActive) {
+                try {
+                    val position = CloudStreamPlayback.castPosition()
+                    val duration = CloudStreamPlayback.castDuration()
+                    val playing = CloudStreamPlayback.castIsPlaying()
+                    playerHostView?.showCastTime(position, duration)
+                    if (playing != lastPlaying) {
+                        lastPlaying = playing
+                        (player as? CS3IPlayer)?.event(
+                            StatusEvent(
+                                wasPlaying = if (playing) CSPlayerLoading.IsPaused else CSPlayerLoading.IsPlaying,
+                                isPlaying = if (playing) CSPlayerLoading.IsPlaying else CSPlayerLoading.IsPaused
+                            )
+                        )
+                    }
+                    if (duration > 0L) playerPositionChanged(position, duration)
+                } catch (e: kotlinx.coroutines.CancellationException) {
+                    throw e
+                } catch (t: Throwable) {
+                    logError(t)
+                }
+                delay(500)
+            }
+        }
+    }
+    // endregion
+
     companion object {
         const val NOTIFICATION_ID = 2326
         const val CHANNEL_ID = 7340
@@ -537,6 +620,11 @@ class GeneratorPlayer : FullScreenPlayer() {
         // uiReset() // Removed due to UX
 
         currentSelectedLink = link
+        // Dezzy: tell the host, detect "another film replaced the one on the TV", show the cast button
+        CloudStreamPlayback.linkLoading(this, viewModel.state.generatorState?.id)
+        if (CloudStreamPlayback.castActive) refreshCastPoster()
+        playerBinding?.playerCastBtt?.isVisible = CloudStreamPlayback.castBridge != null &&
+                !isLayout(TV or EMULATOR)
         linkSelectedAt = android.os.SystemClock.elapsedRealtime()
         linkStartRecorded = false
         //  setEpisodes(viewModel.getAllMeta() ?: emptyList())
@@ -1499,10 +1587,11 @@ class GeneratorPlayer : FullScreenPlayer() {
                     // selectTracksDialog = null
                 }
 
-                var audioIndexStart = currentAudioTracks.indexOfFirst { track ->
+                val audioIndexPlaying = currentAudioTracks.indexOfFirst { track ->
                     track.id == tracks.currentAudioTrack?.id &&
                             track.formatIndex == tracks.currentAudioTrack?.formatIndex
                 }.coerceAtLeast(0)
+                var audioIndexStart = audioIndexPlaying
 
                 val audioArrayAdapter =
                     ArrayAdapter<String>(ctx, R.layout.sort_bottom_single_choice)
@@ -1564,12 +1653,16 @@ class GeneratorPlayer : FullScreenPlayer() {
                 }
 
                 binding.applyBtt.setOnClickListener {
-                    val currentTrack = currentAudioTracks.getOrNull(audioIndexStart)
-                    player.setPreferredAudioTrack(
-                        currentTrack?.language,
-                        currentTrack?.id,
-                        currentTrack?.formatIndex,
-                    )
+                    // Apply is also for the video track alone: the audio track, and with it the
+                    // preferred audio language, is set only when another one was picked in the list
+                    if (audioIndexStart != audioIndexPlaying) {
+                        val currentTrack = currentAudioTracks.getOrNull(audioIndexStart)
+                        player.setPreferredAudioTrack(
+                            currentTrack?.language,
+                            currentTrack?.id,
+                            currentTrack?.formatIndex,
+                        )
+                    }
 
                     val currentVideo = currentVideoTracks.getOrNull(videoIndex)
                     val width = currentVideo?.width ?: NO_VALUE
@@ -1610,6 +1703,14 @@ class GeneratorPlayer : FullScreenPlayer() {
         )
 
         if (!hasNextMirror()) {
+            // Dezzy: playback starts before every source has answered, so if the first one fails
+            // wait for the rest instead of closing the player
+            if (viewModel.state.loading is Resource.Loading) {
+                player.release()
+                isPlayerActive.set(false)
+                binding?.playerLoadingOverlay?.isVisible = true
+                return
+            }
             viewModel.forceClearCache = true
         }
         super.playerError(exception)
@@ -1645,7 +1746,9 @@ class GeneratorPlayer : FullScreenPlayer() {
 
         val links = viewModel.state.sortLinks(currentQualityProfile)
 
-        val firstAvailableLink = links.firstOrNull { it.shouldUseLink }?.link
+        val firstAvailableLink = links.firstOrNull {
+            it.shouldUseLink && it.link !in viewModel.state.erroredLinks
+        }?.link
         if (firstAvailableLink == null) {
             noLinksFound()
             return
@@ -1706,6 +1809,15 @@ class GeneratorPlayer : FullScreenPlayer() {
     }
 
     override fun nextEpisode() {
+        if (CloudStreamPlayback.castActive) {
+            // The TV has the film: the host decides, then calls CloudStreamPlayback.nextEpisode
+            CloudStreamPlayback.castBridge?.onNextEpisodeRequested()
+            return
+        }
+        loadNextEpisodeLocal()
+    }
+
+    private fun loadNextEpisodeLocal() {
         if (viewModel.hasNextEpisode() == true) {
             isNextEpisode = true
             releasePlayer()
@@ -1714,6 +1826,7 @@ class GeneratorPlayer : FullScreenPlayer() {
     }
 
     override fun prevEpisode() {
+        if (CloudStreamPlayback.castActive) return
         if (viewModel.hasPrevEpisode() == true) {
             isNextEpisode = true
             releasePlayer()
@@ -1722,11 +1835,12 @@ class GeneratorPlayer : FullScreenPlayer() {
     }
 
     private fun getNextLink(): DisplayLink? {
-        val links = viewModel.state.sortLinks(currentQualityProfile)
-        val currentIndex = links.indexOfFirst { it.link == currentSelectedLink }
-        val nextPotentialLink =
-            links.withIndex().firstOrNull { it.index > currentIndex && it.value.shouldUseLink }
-        return nextPotentialLink?.value
+        // Dezzy: take the best link not tried yet. Its position cannot be used, because a failed
+        // source drops to the end of the list and faster ones may arrive later
+        val state = viewModel.state
+        return state.sortLinks(currentQualityProfile).firstOrNull {
+            it.shouldUseLink && it.link != currentSelectedLink && it.link !in state.erroredLinks
+        }
     }
 
     override fun hasNextMirror(): Boolean {
@@ -1744,6 +1858,9 @@ class GeneratorPlayer : FullScreenPlayer() {
     }
 
     override fun onDestroy() {
+        // Dezzy: keep the TV going; hand over a copy of the data (no Views) before the screen dies
+        CloudStreamPlayback.detach(this)
+        castTickJob?.cancel()
         ResultFragment.updateUI()
         currentVerifyLink?.cancel()
         super.onDestroy()
@@ -2445,6 +2562,7 @@ class GeneratorPlayer : FullScreenPlayer() {
             return
         }
         viewModel.attachGenerator(generator, index)
+        CloudStreamPlayback.attach(this)
 
         context?.let { ctx ->
             val settingsManager = PreferenceManager.getDefaultSharedPreferences(ctx)
@@ -2573,9 +2691,11 @@ class GeneratorPlayer : FullScreenPlayer() {
             }
 
             safe {
-                if (!isPlayerActive.get() && viewModel.state.links.any { link ->
-                        getLinkPriority(currentQualityProfile, link.first) >=
-                                QualityDataHelper.AUTO_SKIP_PRIORITY
+                val errored = viewModel.state.erroredLinks
+                if (!isPlayerActive.get() && sortedLinks.any {
+                        // After a failure any link not tried yet is good enough
+                        it.shouldUseLink && it.link !in errored && (errored.isNotEmpty() ||
+                                it.priority >= QualityDataHelper.AUTO_SKIP_PRIORITY)
                     }
                 ) {
                     startPlayer()

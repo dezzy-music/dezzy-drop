@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="radio_close">बंद करें</string>
+    <string name="radio_see_all">सभी देखें ›</string>
+    <string name="radio_offline">इंटरनेट कनेक्शन नहीं है।</string>
+    <string name="radio_experience_detail">दुनिया भर के लाइव स्टेशन</string>
+    <string name="radio_search">रेडियो खोजें</string>
+    <string name="radio_search_hint">नाम, शहर या शैली</string>
+    <string name="radio_favorites">आपके पसंदीदा</string>
+    <string name="radio_favorites_empty">किसी स्टेशन पर दिल का निशान टैप करें, ताकि वह यहाँ रहे।</string>
+    <string name="radio_popular">%1$s में लोकप्रिय</string>
+    <string name="radio_recent">हाल के स्टेशन</string>
+    <string name="radio_country">कोई देश चुनें</string>
+    <string name="radio_country_label">%1$s %2$s</string>
+    <string name="radio_stations">स्टेशन</string>
+    <string name="radio_stations_for">%1$s के स्टेशन</string>
+    <string name="radio_catalog_credit">radio-browser.info से 50,000 से ज़्यादा स्टेशन</string>
+    <string name="radio_vote_counts">%1$s ♥ · %2$s बार चला</string>
+    <string name="radio_catalog_error">रेडियो डायरेक्टरी लोड नहीं हो सकी।</string>
+    <string name="radio_station_down">यह स्टेशन उपलब्ध नहीं है। कोई और आज़माएँ।</string>
+    <string name="radio_empty">कोई स्टेशन नहीं मिला।</string>
+    <string name="radio_favorite">पसंदीदा</string>
+    <string name="radio_search_song">Dezzy में गाना खोजें</string>
+    <string name="radio_track_history">क्या चला</string>
+    <string name="radio_history_empty">जब स्टेशन अपने शीर्षक भेजता है, तब गाने यहाँ दिखते हैं।</string>
+    <string name="radio_save_song">+ सेव करें</string>
+    <string name="radio_song_saved">पसंद किए गानों में सेव हुआ</string>
+    <string name="radio_song_missing">Dezzy में कोई मेल खाता गाना नहीं।</string>
+    <string name="radio_song_error">गाना सेव नहीं हो सका। फिर कोशिश करें।</string>
+    <string name="radio_loading">स्टेशन लोड हो रहे हैं</string>
+    <string name="radio_genre_lofi">लो-फ़ाई</string>
+</resources>

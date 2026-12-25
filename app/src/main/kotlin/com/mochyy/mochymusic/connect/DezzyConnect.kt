@@ -42,6 +42,7 @@ import kotlinx.serialization.json.doubleOrNull
 import kotlinx.serialization.json.intOrNull
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.put
+import kotlinx.serialization.json.putJsonArray
 import java.io.BufferedInputStream
 import java.io.BufferedOutputStream
 import java.io.DataInputStream
@@ -136,13 +137,15 @@ object DezzyConnect {
     private val ID_RE = Regex("^[0-9a-f]{16}$")
     private val NONCE_RE = Regex("^[0-9a-f]{32}$")
     private val KEY_RE = Regex("^[0-9a-f]{64}$")
-    private val FORWARDED = setOf("take", "state", "cmd", "join", "handoff", "stop", "drift", "offset", "ctrl")
 
     data class Now(
         val id: String,
         val title: String,
         val artists: String,
         val playing: Boolean,
+        /** Segundo en que iba al anunciarse y la hora (ms) de ese momento: la PC lo usa para «Sigue aquí». */
+        val pos: Double? = null,
+        val at: Long = 0L,
     )
 
     data class Device(
@@ -155,6 +158,8 @@ object DezzyConnect {
         val now: Now? = null,
         val canWake: Boolean = false,
         val form: DeviceForm = DeviceForm.Desktop,
+        val app: String? = null,
+        val caps: List<String> = emptyList(),
     )
 
     data class Peer(
@@ -164,6 +169,8 @@ object DezzyConnect {
         val incoming: Boolean,
         val rtt: Int? = null,
         val form: DeviceForm = DeviceForm.Desktop,
+        val app: String? = null,
+        val caps: List<String> = emptyList(),
     )
 
     /** Mensaje de sesión con quién lo manda. */
@@ -240,6 +247,7 @@ object DezzyConnect {
     private var nowJob: Job? = null
     @Volatile private var radarOpen = false
     @Volatile private var playing = false
+    @Volatile private var foreground = false
     /** La red está abierta (servidor, UDP, lock y repaso corriendo). */
     private var running = false
     private var idleSince = 0L
@@ -374,9 +382,15 @@ object DezzyConnect {
         }
     }
 
+    /** La app está a la vista: así la computadora vinculada la encuentra sola. */
+    fun setForeground(on: Boolean) {
+        foreground = on
+        scope.launch { evaluate() }
+    }
+
     private fun wantsNetwork(): Boolean =
         disc != null &&
-            (radarOpen || playing || live().isNotEmpty() || wanted.isNotEmpty()) &&
+            (radarOpen || playing || foreground || live().isNotEmpty() || wanted.isNotEmpty()) &&
             (radarOpen || known.isNotEmpty()) &&
             LocalNetworkAccess.granted(appContext)
 
@@ -661,6 +675,8 @@ object DezzyConnect {
                 title = it.title.trim().take(80),
                 artists = it.artists.trim().take(80),
                 playing = it.playing,
+                pos = it.pos?.takeIf { p -> p.isFinite() && p >= 0.0 },
+                at = it.at,
             )
         }
         scope.launch {
@@ -689,8 +705,14 @@ object DezzyConnect {
         val artists = o.str("artists")?.trim()?.take(80).orEmpty()
         val id = o.str("id")?.trim()?.take(11).orEmpty()
         val playing = (o["playing"] as? JsonPrimitive)?.booleanOrNull == true
-        return Now(id = id, title = title, artists = artists, playing = playing)
+        return Now(id = id, title = title, artists = artists, playing = playing, pos = o.num("pos"), at = (o.num("at") ?: 0.0).toLong())
     }
+
+    /** Returns the remote LAN IP address for a connected or recently seen peer. */
+    fun peerHost(id: String): String? =
+        links[id]?.socket?.inetAddress?.hostAddress
+            ?: seen[id]?.ip?.hostAddress
+            ?: known.firstOrNull { it.id == id }?.ip
 
     private fun announce(t: String, to: Pair<InetAddress, Int>?) {
         val sock = udp ?: return
@@ -703,6 +725,8 @@ object DezzyConnect {
             put("name", deviceName())
             put("kind", "phone")
             put("form", selfForm().wire)
+            put("app", DezzyProtocol.APP_ANDROID)
+            putJsonArray("caps") { DezzyProtocol.PHONE_CAPS.forEach { add(JsonPrimitive(it)) } }
             put("port", tcpPort)
             if (t == "here") {
                 localNow?.let { n ->
@@ -713,6 +737,8 @@ object DezzyConnect {
                             put("title", n.title)
                             put("artists", n.artists)
                             put("playing", n.playing)
+                            n.pos?.let { put("pos", it) }
+                            if (n.at > 0L) put("at", n.at)
                         },
                     )
                 }
@@ -886,6 +912,8 @@ object DezzyConnect {
         put("name", deviceName())
         put("kind", "phone")
         put("form", selfForm().wire)
+        put("app", DezzyProtocol.APP_ANDROID)
+        putJsonArray("caps") { DezzyProtocol.PHONE_CAPS.forEach { add(JsonPrimitive(it)) } }
         put("n", l.nonce.toHexString())
         if (mac != null) put("mac", mac)
     }
@@ -1022,7 +1050,7 @@ object DezzyConnect {
                 close(l, bye = false)
             }
             else -> {
-                if (links[l.id] !== l || t == null || t !in FORWARDED) return
+                if (links[l.id] !== l || !DezzyProtocol.isForwardedConnectType(t)) return
                 // `pb.at` viaja en el reloj del otro: se pasa al nuestro.
                 val pb = msg["pb"] as? JsonObject
                 val at = pb?.num("at")
@@ -1222,20 +1250,20 @@ object DezzyConnect {
 
     /* ── Cifrado y utilidades ── */
 
-    private fun hmac(key: ByteArray, text: String): ByteArray =
+    internal fun hmac(key: ByteArray, text: String): ByteArray =
         Mac.getInstance("HmacSHA256").run {
             init(SecretKeySpec(key, "HmacSHA256"))
             doFinal(text.toByteArray(Charsets.UTF_8))
         }
 
     /** Devuelve texto cifrado + etiqueta, igual que en el ordenador. */
-    private fun gcmEncrypt(key: ByteArray, iv: ByteArray, data: ByteArray): ByteArray =
+    internal fun gcmEncrypt(key: ByteArray, iv: ByteArray, data: ByteArray): ByteArray =
         Cipher.getInstance("AES/GCM/NoPadding").run {
             init(Cipher.ENCRYPT_MODE, SecretKeySpec(key, "AES"), GCMParameterSpec(128, iv))
             doFinal(data)
         }
 
-    private fun gcmDecrypt(key: ByteArray, iv: ByteArray, body: ByteArray): ByteArray? {
+    internal fun gcmDecrypt(key: ByteArray, iv: ByteArray, body: ByteArray): ByteArray? {
         if (body.size < 16) return null
         return runCatching {
             Cipher.getInstance("AES/GCM/NoPadding").run {
@@ -1245,7 +1273,7 @@ object DezzyConnect {
         }.getOrNull()
     }
 
-    private fun ivFor(dir: Int, counter: Long): ByteArray =
+    internal fun ivFor(dir: Int, counter: Long): ByteArray =
         ByteBuffer.allocate(12).put(dir.toByte()).put(0.toByte()).put(0.toByte()).put(0.toByte()).putLong(counter).array()
 
     private fun sameHex(a: String?, b: String): Boolean {

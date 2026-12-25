@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="videos_coming_soon">近日公開</string>
+    <string name="videos_credit_flow">Videos based on Flow by A-EDev</string>
+    <string name="videos_drawer_shorts">Shorts</string>
+    <string name="videos_drawer_channels">あなたのチャンネル</string>
+    <string name="videos_drawer_settings">動画設定</string>
+    <string name="watch_in_videos">動画で見る</string>
+    <string name="watch_in_videos_not_found">この曲の動画は見つかりませんでした</string>
+    <string name="artist_view_channel">チャンネルを見る</string>
+    <string name="channel_open_in_music">音楽で開く</string>
+    <string name="search_see_more_in_videos">動画でもっと見る</string>
+    <string name="library_downloaded_videos">ダウンロードした動画</string>
+    <string name="library_downloaded_videos_search">ダウンロードした動画を検索</string>
+    <string name="vid_import_youtube_account_header">YouTubeアカウント</string>
+    <string name="vid_import_youtube_account_title">YouTubeアカウントから取り込む</string>
+    <string name="vid_import_youtube_account_summary">登録チャンネル、プレイリスト、高評価、後で見る、および任意の履歴をコピー</string>
+    <string name="vid_import_youtube_account_not_signed_in">先に 設定 → アカウント でYouTubeにログインしてください。</string>
+    <string name="vid_import_youtube_account_history">YouTubeの履歴</string>
+    <string name="vid_import_youtube_account_importing">YouTubeからインポート中…</string>
+    <string name="vid_import_youtube_account_done">インポート完了: %1$s</string>
+</resources>

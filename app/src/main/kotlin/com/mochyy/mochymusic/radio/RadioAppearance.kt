@@ -50,6 +50,7 @@ import com.mochyy.mochymusic.ui.theme.CustomBackgroundOverlay
 import com.mochyy.mochymusic.ui.theme.CustomBackgroundStore
 import com.mochyy.mochymusic.ui.theme.LocalAppPalette
 import com.mochyy.mochymusic.ui.theme.LookTheme
+import com.mochyy.mochymusic.utils.rememberEnumPreference
 
 internal data class RadioColors(
     val text: Color,
@@ -74,31 +75,36 @@ internal fun RadioBackdrop(
     content: @Composable BoxScope.() -> Unit,
 ) {
     val palette = LocalAppPalette.current
+    // Dezzy Firma wears these pages in its own colours: the Firma page, text and accent, with no cover tint behind
+    val (appFace) = rememberEnumPreference(com.mochyy.mochymusic.constants.AppFaceKey, com.mochyy.mochymusic.constants.AppFace.DEZZY)
+    val firma = appFace == com.mochyy.mochymusic.constants.AppFace.FIRMA
+    val firmaColors = MaterialTheme.colorScheme
     val wallpaper by CustomBackgroundStore.config.collectAsState()
     val userImage = wallpaper.enabled && !wallpaper.localFilePath.isNullOrBlank()
     val imageStyle = userImage || LocalExperienceWallpaper.current != null
     val light = !imageStyle && MaterialTheme.colorScheme.background.luminance() > 0.5f
-    val coverStyle = !imageStyle && !light && !palette.pureBlack && !LookTheme.noCoverTint && LookTheme.background == null
-    val page = LookTheme.background ?: if (light) Color(0xFFF4F2F3) else Color.Black
-    val foreground = LookTheme.ink ?: if (light) Color(0xFF111111) else Color.White
+    val coverStyle = !firma && !imageStyle && !light && !palette.pureBlack && !LookTheme.noCoverTint && LookTheme.background == null
+    val page = LookTheme.background ?: if (firma) firmaColors.background else if (light) Color(0xFFF4F2F3) else Color.Black
+    val foreground = LookTheme.ink ?: if (firma) firmaColors.onBackground else if (light) Color(0xFF111111) else Color.White
     val logo = artwork
-    val fallback = title?.let(::radioHue) ?: 340f
     val localGlass = remember { GlassState() }
     val glass = if (imageStyle) {
         if (expanded) localGlass else LocalExperienceWallpaper.current
     } else null
     var extracted by remember(logo) { mutableStateOf<Color?>(null) }
-    val accent = LookTheme.accent ?: extracted?.takeUnless { light && it.luminance() > 0.42f }
-        ?: Color.hsl(fallback, 0.78f, if (light) 0.41f else 0.65f)
+    val accent = LookTheme.accent ?: if (firma) firmaColors.primary else extracted?.takeUnless { light && it.luminance() > 0.42f }
+        // no logo to take a colour from: each name has its own; with nothing chosen yet, the app's accent
+        ?: title?.let { Color.hsl(radioHue(it), 0.78f, if (light) 0.41f else 0.65f) } ?: palette.accent
     val colors = RadioColors(
         text = foreground,
         secondary = foreground.copy(alpha = if (light) 0.68f else 0.72f),
         card = when {
+            firma && !imageStyle -> firmaColors.surfaceContainer
             light -> Color.White.copy(alpha = 0.72f)
             imageStyle || coverStyle -> Color.Black.copy(alpha = 0.34f)
             else -> Color.White.copy(alpha = 0.08f)
         },
-        pill = if (light) Color.Black.copy(alpha = 0.08f) else Color.White.copy(alpha = 0.12f),
+        pill = if (firma && !imageStyle) firmaColors.secondaryContainer else if (light) Color.Black.copy(alpha = 0.08f) else Color.White.copy(alpha = 0.12f),
         accent = accent,
         coverStyle = coverStyle,
         glass = glass,
@@ -106,7 +112,7 @@ internal fun RadioBackdrop(
 
     Box(modifier.then(if (!imageStyle || expanded) Modifier.background(page) else Modifier)) {
         if (userImage && expanded) {
-            CustomBackgroundOverlay(playing, { 0f }, Modifier.matchParentSize().glassRoot(localGlass))
+            CustomBackgroundOverlay({ playing }, Modifier.matchParentSize().glassRoot(localGlass))
         }
         if (imageStyle) {
             Box(Modifier.matchParentSize().background(Brush.verticalGradient(listOf(
@@ -170,7 +176,13 @@ internal fun RadioCard(
 }
 
 @Composable
-internal fun StationLogo(station: RadioStation, modifier: Modifier, shape: Shape = CircleShape, lettering: Int = 21) {
+internal fun StationLogo(
+    station: RadioStation,
+    modifier: Modifier,
+    shape: Shape = CircleShape,
+    lettering: Int = 21,
+    contentScale: ContentScale = ContentScale.Crop,
+) {
     val hue = remember(station.name) { radioHue(station.name) }
     Box(
         modifier.clip(shape).background(Brush.linearGradient(listOf(
@@ -187,7 +199,7 @@ internal fun StationLogo(station: RadioStation, modifier: Modifier, shape: Shape
             AsyncImage(
                 model = logo,
                 contentDescription = null,
-                contentScale = ContentScale.Crop,
+                contentScale = contentScale,
                 modifier = Modifier.fillMaxSize(),
                 onSuccess = { logoLoaded = true },
                 onError = { logoLoaded = false },
@@ -197,7 +209,7 @@ internal fun StationLogo(station: RadioStation, modifier: Modifier, shape: Shape
 }
 
 @Composable
-internal fun StationDisc(station: RadioStation, size: Dp, playing: Boolean) {
+internal fun StationDisc(station: RadioStation, size: Dp, playing: Boolean, logoScale: ContentScale = ContentScale.Crop) {
     val rotation = if (playing && !rememberReduceMotion()) {
         rememberInfiniteTransition(label = "radioDisc").animateFloat(
             initialValue = 0f,
@@ -217,11 +229,11 @@ internal fun StationDisc(station: RadioStation, size: Dp, playing: Boolean) {
         labelFraction = 0.526f,
         labelContent = {
             Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                StationLogo(station, Modifier.fillMaxSize(), lettering = (size.value * 0.22f).toInt())
+                StationLogo(station, Modifier.fillMaxSize(), lettering = (size.value * 0.22f).toInt(), contentScale = logoScale)
                 Box(Modifier.size((size.value / 28f).coerceAtLeast(6f).dp).background(Color(0xFF0B0B0D), CircleShape))
             }
         },
     )
 }
 
-private fun radioHue(name: String): Float = Math.floorMod(name.hashCode(), 360).toFloat()
+internal fun radioHue(name: String): Float = Math.floorMod(name.hashCode(), 360).toFloat()

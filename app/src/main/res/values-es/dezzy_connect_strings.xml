@@ -129,7 +129,7 @@
     <string name="connect_card_phone_sub">Otro Android con Dezzy</string>
     <string name="connect_scan_computer">Computadora</string>
     <string name="connect_scan_title">Apunta al QR</string>
-    <string name="connect_scan_body">En tu computadora abre Dezzy, Ajustes, Móvil vinculado.</string>
+    <string name="connect_scan_body">En tu computadora abre Dezzy, Ajustes, Celular vinculado.</string>
     <string name="connect_scan_foreign">Ese QR no es de Dezzy</string>
     <string name="connect_write_code">Escribir el código</string>
     <string name="connect_write_code_short">Escribir código</string>
@@ -166,4 +166,11 @@
     <string name="connect_see_radar">Ver en el radar</string>
     <string name="connect_link_another_computer">Vincular otra computadora</string>
     <string name="connect_link_another_phone">Vincular otro teléfono</string>
+    <string name="connect_link_device">Vincular dispositivo</string>
+    <string name="connect_scan_their_code">Escanear su código</string>
+    <string name="connect_other_phone">Otro teléfono</string>
+    <string name="connect_show_my_code">Mostrar mi código</string>
+    <string name="connect_show">Mostrar</string>
+    <string name="connect_status_label">Estado</string>
+    <string name="connect_linking_detail">Buscando el otro equipo. Deja Dezzy abierto en él.</string>
 </resources>

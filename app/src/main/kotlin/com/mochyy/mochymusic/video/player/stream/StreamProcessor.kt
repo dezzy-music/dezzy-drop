@@ -9,6 +9,8 @@ import com.mochyy.mochymusic.video.player.stream.model.AudioStream
 import com.mochyy.mochymusic.video.player.stream.model.AudioTrackType
 import com.mochyy.mochymusic.video.player.stream.model.VideoStream
 import java.util.Locale
+import com.mochyy.mochymusic.R
+import com.mochyy.mochymusic.i18n.appText
 
 /**
  * Manages stream data processing - deduplication, sorting, and conversion.
@@ -19,7 +21,7 @@ object StreamProcessor {
     /** Grouping key for audio carrying no track identity at all. */
     internal const val UNTAGGED_TRACK_KEY = "default"
 
-    private const val UNKNOWN_LANGUAGE = "Unknown"
+    private val UNKNOWN_LANGUAGE: String get() = appText(R.string.fx_state_unknown)
 
     /**
      * Process video streams - deduplicate and sort by height descending.

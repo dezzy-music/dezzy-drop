@@ -1,5 +1,6 @@
 package com.mochyy.mochymusic.ui.component
 
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
@@ -252,6 +253,7 @@ fun WideBarExtras(
     val connection = LocalPlayerConnection.current ?: return
     // the two flows themselves, not the transport state, so a play or pause leaves the toggles alone
     val shuffle by connection.shuffleModeEnabled.collectAsState()
+    val smart by connection.smartShuffle.collectAsState()
     val repeatMode by connection.repeatMode.collectAsState()
     Box(modifier = modifier) {
         Row(
@@ -268,6 +270,8 @@ fun WideBarExtras(
                 on = shuffle,
                 label = stringResource(R.string.shuffle),
                 onClick = connection::toggleShuffle,
+                onLongClick = rememberShuffleSheet(),
+                sparkle = smart,
             )
             WideBarToggle(
                 icon = if (repeatMode == Player.REPEAT_MODE_ONE) R.drawable.repeat_one else R.drawable.repeat,
@@ -281,7 +285,7 @@ fun WideBarExtras(
 
 // one of the pill's player toggles: bright with a dot under it while on, dim while off
 @Composable
-private fun RowScope.WideBarToggle(icon: Int, on: Boolean, label: String, onClick: () -> Unit) {
+private fun RowScope.WideBarToggle(icon: Int, on: Boolean, label: String, onLongClick: (() -> Unit)? = null, sparkle: Boolean = false, onClick: () -> Unit) {
     val interaction = remember { MutableInteractionSource() }
     val lit by animateFloatAsState(if (on) 1f else 0f, tween(200), label = "wideBarToggle")
     Box(
@@ -289,9 +293,10 @@ private fun RowScope.WideBarToggle(icon: Int, on: Boolean, label: String, onClic
             .weight(1f)
             .fillMaxHeight()
             .pressBounce(interaction, pressedScale = 0.85f)
-            .clickable(interactionSource = interaction, indication = RemoteFocus, onClick = onClick),
+            .combinedClickable(interactionSource = interaction, indication = RemoteFocus, onLongClick = onLongClick, onClick = onClick),
         contentAlignment = Alignment.Center,
     ) {
+        if (sparkle) SmartSparkle(9.dp, Modifier.offset(x = 12.dp, y = (-10).dp), smartAccent(onDark = com.mochyy.mochymusic.ui.theme.AppThemeState.palette.isDark))
         val barInk = com.mochyy.mochymusic.ui.theme.AppThemeState.palette.primary
         Icon(
             painter = painterResource(icon),

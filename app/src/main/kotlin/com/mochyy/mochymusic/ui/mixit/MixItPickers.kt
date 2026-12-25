@@ -44,6 +44,7 @@ import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
@@ -304,10 +305,10 @@ internal fun PopupSheetState.showMixItStemMixer(
             ) {
                 data class QuickStem(val label: String, val v: Float, val b: Float, val i: Float)
                 val chips = listOf(
-                    QuickStem("Full", 1f, 1f, 1f),
-                    QuickStem("No Voice", 0f, 1f, 1f),
-                    QuickStem("No Bass", 1f, 0f, 1f),
-                    QuickStem("Vocals", 1f, 0.1f, 0.12f),
+                    QuickStem(stringResource(R.string.crossmix_tempo_full), 1f, 1f, 1f),
+                    QuickStem(stringResource(R.string.txt_no_voice), 0f, 1f, 1f),
+                    QuickStem(stringResource(R.string.txt_no_bass), 1f, 0f, 1f),
+                    QuickStem(stringResource(R.string.txt_vocals), 1f, 0.1f, 0.12f),
                 )
                 chips.forEach { chip ->
                     val matches = abs(voice - chip.v) < 0.06f && abs(bass - chip.b) < 0.06f && abs(inst - chip.i) < 0.06f
@@ -510,7 +511,7 @@ internal fun PopupSheetState.showMixItPresetsPicker(
 
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 MixItPreset.entries.forEach { preset ->
-                    val isCurrent = currentPresetName == preset.title
+                    val isCurrent = currentPresetName == preset.name || currentPresetName == preset.title
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
                         modifier = Modifier
@@ -537,7 +538,7 @@ internal fun PopupSheetState.showMixItPresetsPicker(
                             modifier = Modifier.weight(1f),
                         )
                         Text(
-                            text = "${preset.durationBeats} beats",
+                            text = pluralStringResource(R.plurals.mixit_beats_count, preset.durationBeats, preset.durationBeats),
                             fontFamily = FontFamily.Monospace,
                             fontSize = 11.sp,
                             color = MixItColors.Gold.copy(alpha = 0.9f),
@@ -614,10 +615,10 @@ internal fun PopupSheetState.showMixItBeatMatchCustomizer(
                 modifier = Modifier.fillMaxWidth(),
             ) {
                 val modeLabels = listOf(
-                    MixItBeatMatchMode.AUTO to "Auto",
-                    MixItBeatMatchMode.MATCH_OUT to "Song 1",
-                    MixItBeatMatchMode.MATCH_IN to "Song 2",
-                    MixItBeatMatchMode.OFF to "Off",
+                    MixItBeatMatchMode.AUTO to stringResource(R.string.ab_reading_light_auto),
+                    MixItBeatMatchMode.MATCH_OUT to stringResource(R.string.txt_song_1),
+                    MixItBeatMatchMode.MATCH_IN to stringResource(R.string.txt_song_2),
+                    MixItBeatMatchMode.OFF to stringResource(R.string.ap_canvas_none),
                 )
                 modeLabels.forEach { (option, shortTitle) ->
                     val selected = mode == option && working.customSpeedRatio == 0f
@@ -829,7 +830,7 @@ internal fun PopupSheetState.showMixItBeatMatchCustomizer(
                         modifier = Modifier.weight(1f),
                     )
                     Text(
-                        text = if (working.customSpeedRatio == 0f) "Auto · ${(activeRatio * 100).roundToInt()}%"
+                        text = if (working.customSpeedRatio == 0f) stringResource(R.string.txt_auto, (activeRatio * 100).roundToInt())
                         else "${(working.customSpeedRatio * 100).roundToInt()}%",
                         fontFamily = FontFamily.Monospace,
                         fontSize = 12.sp,

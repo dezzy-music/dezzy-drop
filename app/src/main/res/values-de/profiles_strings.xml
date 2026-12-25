@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="profiles_whos_listening">Wer hört gerade?</string>
+    <string name="profiles_or">oder</string>
+    <string name="profiles_create_new">Neues Profil erstellen</string>
+    <string name="profiles_unnamed">Noch kein Name</string>
+    <string name="profiles_locked_cd">Hat einen Code</string>
+    <string name="profiles_enter_passcode">Code eingeben</string>
+    <plurals name="profiles_wrong_passcode">
+        <item quantity="one">Stimmt nicht. Noch %1$d Versuch vor einer kurzen Pause.</item>
+        <item quantity="other">Stimmt nicht. Noch %1$d Versuche vor einer kurzen Pause.</item>
+    </plurals>
+    <string name="profiles_wait">Zu viele Versuche. Versuche es in %1$s erneut.</string>
+    <plurals name="profiles_seconds">
+        <item quantity="one">%1$d Sekunde</item>
+        <item quantity="other">%1$d Sekunden</item>
+    </plurals>
+    <string name="profiles_forgot">Code vergessen?</string>
+    <string name="profiles_answer_hint">Deine Antwort</string>
+    <string name="profiles_answer_wrong">Diese Antwort stimmt nicht.</string>
+    <string name="profiles_answer_wait">Zu viele Versuche. Warte kurz und versuche es erneut.</string>
+    <string name="profiles_passcode_removed">Code entfernt. Du kannst unter „Profil bearbeiten“ einen neuen setzen.</string>
+    <string name="profiles_create_title">Neues Profil erstellen</string>
+    <string name="profiles_passcode">Code</string>
+    <string name="profiles_passcode_optional">Optional, 6 Ziffern. Leer lassen, wenn du keinen möchtest.</string>
+    <string name="profiles_mochy_page">Dezzy-Seite</string>
+    <string name="profiles_edit_home">Startseite bearbeiten</string>
+    <string name="profiles_switch_to">wechseln zu</string>
+    <string name="edit_home_subtitle">Zum Sortieren ziehen, nach links wischen zum Entfernen</string>
+    <string name="edit_home_hidden">Wieder hinzufügen</string>
+    <string name="edit_home_remove_cd">Kategorie entfernen</string>
+    <string name="edit_home_add_cd">Kategorie wieder hinzufügen</string>
+    <string name="edit_home_reorder_cd">Zum Sortieren ziehen</string>
+    <string name="home_section_recommendations">Für dich ausgewählt</string>
+    <string name="home_section_discover_feed">Entdecken-Feed</string>
+    <string name="profiles_exported">Profil exportiert</string>
+    <string name="profiles_delete_body">Mediathek, Verlauf, Einstellungen, Logins und Downloads werden von diesem Handy gelöscht. Das kann nicht rückgängig gemacht werden.</string>
+    <string name="profiles_delete_last_body">Das ist das letzte Profil. Alles wird gelöscht und Dezzy startet neu bei der Einrichtung. Das kann nicht rückgängig gemacht werden.</string>
+    <string name="profiles_delete_passcode">Code eingeben, um zu löschen</string>
+    <string name="profiles_set_passcode">Code festlegen</string>
+    <string name="profiles_change_passcode">Code ändern</string>
+    <string name="profiles_remove_passcode">Code entfernen</string>
+    <string name="profiles_add_backup_question">Sicherheitsfrage hinzufügen</string>
+    <string name="profiles_change_backup_question">Sicherheitsfrage ändern</string>
+    <string name="profiles_passcode_current">Aktuellen Code eingeben</string>
+    <string name="profiles_passcode_new">6-stelligen Code wählen</string>
+    <string name="profiles_passcode_repeat">Noch einmal eingeben</string>
+    <string name="profiles_passcode_mismatch">Stimmt nicht überein. Versuche es erneut.</string>
+    <string name="profiles_passcode_saved">Code gespeichert</string>
+    <string name="profiles_passcode_removed_plain">Code entfernt</string>
+    <string name="profiles_backup_title">Sicherheitsfrage</string>
+    <string name="profiles_backup_body">Falls du deinen Code vergisst, kommst du mit der richtigen Antwort wieder hinein.</string>
+    <string name="profiles_backup_question_hint">Eine Frage, die nur du beantworten kannst</string>
+    <string name="profiles_backup_saved">Sicherheitsfrage gespeichert</string>
+</resources>

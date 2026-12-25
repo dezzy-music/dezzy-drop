@@ -341,4 +341,37 @@
         <item quantity="many">%1$d líneas seleccionadas</item>
         <item quantity="other">%1$d líneas seleccionadas</item>
     </plurals>
+    <string name="ps_device_link_play_there">Dezzy · toca para reproducir allá</string>
+    <string name="ps_device_link_playing_there">Dezzy · reproduciendo allá ahora</string>
+    <string name="ps_remote_stream_from">Reproduciendo en %1$s desde %2$s</string>
+    <string name="ps_studio_lock_screen">Pantalla de bloqueo</string>
+    <string name="ps_lock_off_title">Apagado</string>
+    <string name="ps_lock_off_desc">Usa la pantalla de bloqueo predeterminada de tu teléfono</string>
+    <string name="ps_lock_exit">Salir</string>
+    <string name="ps_lock_allow_bg">Permitir sobre la pantalla de bloqueo</string>
+    <string name="ps_lock_mode_player">Estilos de reproductor</string>
+    <string name="ps_lock_mode_lock">Estilos de pantalla de bloqueo</string>
+    <string name="ps_lock_always_on">Siempre encendida</string>
+    <string name="ps_lock_always_on_desc">Mantiene la pantalla activa mientras se muestra el reproductor de la pantalla de bloqueo</string>
+    <string name="ps_lock_module_options">Opciones de estilo</string>
+    <string name="ps_lock_module_options_desc">Personaliza este estilo de pantalla de bloqueo</string>
+    <string name="settings_reading_in_hangul">Lecturas en hangul (japonés, chino)</string>
+    <string name="ps_translate_engine">Motor de traducción</string>
+    <string name="ps_translate_engine_google">Google Translate (gratis, sin clave)</string>
+    <string name="ps_translate_engine_ollama">Ollama (tu propia computadora)</string>
+    <string name="ps_translate_engine_custom">Personalizado (compatible con OpenAI)</string>
+    <string name="ps_translate_engine_google_hint">Funciona sin cuenta. Elige un motor de IA para letras más naturales, pronunciación con tus propias letras y tus propios deseos.</string>
+    <string name="ps_translate_key_missing_hint">Aún no hay clave, así que se usa Google Translate hasta que agregues una.</string>
+    <string name="ps_translate_api_key">Clave de API</string>
+    <string name="ps_translate_api_key_optional">Clave de API (si tu servidor la necesita)</string>
+    <string name="ps_translate_key_where">Obtén una clave en %1$s</string>
+    <string name="ps_translate_api_url">Dirección del servidor</string>
+    <string name="ps_translate_model">Modelo</string>
+    <string name="ps_translate_model_hint">El nombre del modelo que usa tu servidor</string>
+    <string name="ps_translate_mode">Cómo traducir</string>
+    <string name="ps_translate_mode_meaning">Significado (traducción)</string>
+    <string name="ps_translate_mode_sound">Pronunciación con las letras del idioma de destino</string>
+    <string name="ps_translate_mode_romanized">Romanización (letras latinas)</string>
+    <string name="ps_translate_wishes">Tus deseos para la IA</string>
+    <string name="ps_translate_wishes_hint">p. ej. tono casual, que se pueda cantar, dejar los nombres sin traducir</string>
 </resources>

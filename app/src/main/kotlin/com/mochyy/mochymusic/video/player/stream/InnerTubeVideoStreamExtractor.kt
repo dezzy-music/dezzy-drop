@@ -6,7 +6,9 @@ import android.os.SystemClock
 import android.util.Log
 import androidx.media3.common.util.UnstableApi
 import com.mochyy.mochymusic.video.data.local.StreamClient
+import com.mochyy.mochymusic.video.innertube.VideoAccountSession
 import com.mochyy.mochymusic.video.innertube.YouTube
+import com.mochyy.mochymusic.video.innertube.YouTubeAccountCredentials
 import com.mochyy.mochymusic.video.innertube.models.AttestationPlatform
 import com.mochyy.mochymusic.video.innertube.models.YouTubeClient
 import com.mochyy.mochymusic.video.innertube.models.YouTubeLocale
@@ -23,6 +25,9 @@ import com.mochyy.mochymusic.video.utils.potoken.PagePoToken
 import com.mochyy.mochymusic.video.utils.potoken.PlayerWallReroll
 import com.mochyy.mochymusic.video.utils.potoken.PoTokenResult
 import com.mochyy.mochymusic.video.utils.potoken.WebPoTokenSession
+import io.ktor.client.plugins.ResponseException
+import java.net.URLEncoder
+import java.nio.charset.StandardCharsets
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -60,12 +65,45 @@ object InnerTubeVideoStreamExtractor {
             CoroutineScope(SupervisorJob() + Dispatchers.IO),
         )
 
+    private fun logD(msg: String) {
+        runCatching { Log.d(TAG, msg) }
+    }
+
+    private fun logI(msg: String) {
+        runCatching { Log.i(TAG, msg) }
+    }
+
+    private fun logW(msg: String) {
+        runCatching { Log.w(TAG, msg) }
+    }
+
+    private fun logE(msg: String) {
+        runCatching { Log.e(TAG, msg) }
+    }
+
+    private fun safeNowMs(): Long = runCatching { SystemClock.elapsedRealtime() }.getOrElse { System.nanoTime() / 1_000_000L }
+
+    internal fun combinedIdentityGeneration(): Int = (WebPoTokenSession.identityGeneration * 31) + VideoAccountSession.generation.toInt()
+
     private data class ExtractionKey(
         val videoId: String,
         val forceSabr: Boolean,
         val audioOnly: Boolean,
+        val keepsSpareSession: Boolean,
         val preferred: PreferredStep?,
+        val sabrPlayable: Boolean = true,
+        val accountGeneration: Int = 0,
     )
+
+    private sealed interface AuthenticatedPlayerAttempt {
+        data class Playable(
+            val result: VideoExtractionResult,
+        ) : AuthenticatedPlayerAttempt
+
+        data object SessionExpired : AuthenticatedPlayerAttempt
+
+        data object Rejected : AuthenticatedPlayerAttempt
+    }
 
     // The token-free direct client. VISIONOS alone: it serves direct adaptive URLs with no PO Token
     // and no `n` parameter, so first frame costs neither an attestation nor an nsig decode. GVS
@@ -109,10 +147,10 @@ object InnerTubeVideoStreamExtractor {
 
     private val reusable =
         ReusableExtractions(
-            identity = { WebPoTokenSession.identityGeneration },
+            identity = ::combinedIdentityGeneration,
             choice = { StreamClientChoice.current.value },
             isGated = ClientGateTracker::isGated,
-            nowMs = SystemClock::elapsedRealtime,
+            nowMs = ::safeNowMs,
         )
 
     /**
@@ -122,7 +160,7 @@ object InnerTubeVideoStreamExtractor {
      */
     suspend fun extractForPage(videoId: String): VideoExtractionResult? {
         reusable.get(videoId)?.let { kept ->
-            Log.d(TAG, "Reusing the kept extraction for $videoId (${kept.usedClient.clientName}); no client ladder")
+            logD("Reusing the kept extraction for $videoId (${kept.usedClient.clientName}); no client ladder")
             return kept
         }
         return extract(videoId)?.also { reusable.store(videoId, it) }
@@ -145,10 +183,11 @@ object InnerTubeVideoStreamExtractor {
         sabrPlayable: Boolean = true,
     ): VideoExtractionResult? {
         val choice = StreamClientChoice.await()
-        val preferred = if (forceSabr) null else preferredStep(choice, sabrPlayable = sabrPlayable && !audioOnly)
-        val key = ExtractionKey(videoId, forceSabr, audioOnly, preferred)
+        val playsSession = sabrPlayable && !audioOnly && !forceSabr
+        val preferred = if (forceSabr) null else preferredStep(choice, sabrPlayable = playsSession)
+        val key = ExtractionKey(videoId, forceSabr, audioOnly, playsSession, preferred, sabrPlayable, VideoAccountSession.generation)
         return extractionCoalescer.run(key) {
-            selectStreams(videoId, forceSabr, audioOnly, choice, preferred)
+            selectStreams(videoId, forceSabr, audioOnly, choice, preferred, sabrPlayable, SpareWebSession().takeIf { playsSession })
         }
     }
 
@@ -158,23 +197,26 @@ object InnerTubeVideoStreamExtractor {
         audioOnly: Boolean,
         choice: StreamClient,
         preferred: PreferredStep?,
+        sabrPlayable: Boolean,
+        spareSession: SpareWebSession?,
     ): VideoExtractionResult? =
         withContext(Dispatchers.IO) {
-            Log.w(TAG, "Extraction start for $videoId (forceSabr=$forceSabr, client=${choice.key})")
-            PlayerDiagnostics.logWarning(TAG, "extract start $videoId forceSabr=$forceSabr client=${choice.key}")
+            logW("Extraction start for $videoId (forceSabr=$forceSabr, client=${choice.key})")
+            PlayerDiagnostics.logWarning(TAG, "extract start $videoId forceSabr=$forceSabr client=${choice.key} cuenta=no")
             dropGatesOnIdentityChange()
             blockedVideoIds.remove(videoId)
             goneVideoIds.remove(videoId)
             refusals.remove(videoId)
+            attemptedWithAccountVideos.remove(videoId)
             MovedCandidates.clear(videoId)
             if (forceSabr) {
                 val failureReasons = mutableListOf<String>()
                 trySabrClients(videoId, failureReasons, order = sabrClientOrder(choice))?.let {
-                    Log.w(TAG, "Extraction OK for $videoId via ${it.usedClient.clientName} (mode=SABR/forced)")
+                    logW("Extraction OK for $videoId via ${it.usedClient.clientName} (mode=SABR/forced)")
                     PlayerDiagnostics.logWarning(TAG, "extract OK $videoId mode=SABR/forced via ${it.usedClient.clientName}")
                     return@withContext it
                 }
-                Log.e(TAG, "Forced SABR extraction failed for $videoId. Reasons: ${failureReasons.joinToString(" | ")}")
+                logE("Forced SABR extraction failed for $videoId. Reasons: ${failureReasons.joinToString(" | ")}")
                 PlayerDiagnostics.logError(TAG, "forced SABR FAILED $videoId: ${failureReasons.joinToString(" | ")}")
                 recordBlock(videoId, failureReasons)
                 return@withContext null
@@ -182,7 +224,7 @@ object InnerTubeVideoStreamExtractor {
 
             var failureReasons = mutableListOf<String>()
             val walledGeneration = WebPoTokenSession.identityGeneration
-            walkLadder(videoId, audioOnly, failureReasons, choice, preferred)?.let { return@withContext it }
+            walkLadder(videoId, audioOnly, failureReasons, choice, preferred, spareSession)?.let { return@withContext it }
 
             // A wall at /player issues no stream URLs, so no 403 ever reaches the re-roll that GVS
             // refusals trigger, and a retry would ask again with the same walled visitor (#1354).
@@ -193,11 +235,49 @@ object InnerTubeVideoStreamExtractor {
                 PlayerDiagnostics.logWarning(TAG, "bot wall on $videoId, retrying once with a fresh visitor")
                 dropGatesOnIdentityChange()
                 failureReasons = mutableListOf()
-                walkLadder(videoId, audioOnly, failureReasons, choice, preferred)?.let { return@withContext it }
+                walkLadder(videoId, audioOnly, failureReasons, choice, preferred, spareSession)?.let { return@withContext it }
             }
             val freshVisitorWalled = reroll == PlayerWallReroll.REROLLED || reroll == PlayerWallReroll.FRESH_VISITOR_WALLED
 
-            Log.e(TAG, "All clients failed for $videoId (forceSabr=$forceSabr). Reasons: ${failureReasons.joinToString(" | ")}")
+            val accountGeneration = VideoAccountSession.generation
+            val account = VideoAccountSession.activeCredentialsIfGeneration(accountGeneration)
+            if (account != null && PlayabilityVerdict.requiresAccountAttempt(failureReasons)) {
+                attemptedWithAccountVideos += videoId
+                PlayerDiagnostics.logWarning(TAG, "retry $videoId cuenta=sí client=${YouTubeClient.WEB.clientName}")
+                when (
+                    val attempt =
+                        tryAuthenticatedWebPlayer(
+                            videoId = videoId,
+                            credentials = account,
+                            expectedGeneration = accountGeneration,
+                            failureReasons = failureReasons,
+                            allowSessionOnly = sabrPlayable,
+                        )
+                ) {
+                    is AuthenticatedPlayerAttempt.Playable -> {
+                        if (VideoAccountSession.generation == accountGeneration) {
+                            PlayerDiagnostics.logWarning(
+                                TAG,
+                                "extract OK $videoId cuenta=sí client=${attempt.result.usedClient.clientName} mode=${resultMode(attempt.result)}",
+                            )
+                            return@withContext attempt.result
+                        }
+                        PlayerDiagnostics.logWarning(TAG, "discarded $videoId cuenta=sí: account state changed mid-flight")
+                    }
+
+                    AuthenticatedPlayerAttempt.SessionExpired -> {
+                        blockedVideoIds[videoId] = PlaybackBlock.SESSION_EXPIRED
+                        PlayerDiagnostics.logWarning(TAG, "extract SESSION_EXPIRED $videoId cuenta=sí")
+                        return@withContext null
+                    }
+
+                    AuthenticatedPlayerAttempt.Rejected -> {
+                        PlayerDiagnostics.logError(TAG, "extract FAILED $videoId cuenta=sí")
+                    }
+                }
+            }
+
+            logE("All clients failed for $videoId (forceSabr=$forceSabr). Reasons: ${failureReasons.joinToString(" | ")}")
             PlayerDiagnostics.logError(TAG, "ALL clients failed $videoId: ${failureReasons.joinToString(" | ")}")
             if (PlayabilityVerdict.wallExplains(failureReasons)) {
                 PlayerDiagnostics.logError(TAG, "bot wall $videoId: ${WebPoTokenSession.identitySummary()} freshWalled=$freshVisitorWalled")
@@ -210,7 +290,8 @@ object InnerTubeVideoStreamExtractor {
 
     /**
      * Steps 1 to 5 of the ladder, from the fast token-free clients to the demoted retry, after the
-     * client the user chose ([preferred]). Null when every step failed, with why in [failureReasons].
+     * client the user chose ([preferred]). With none of them playable it falls back to the web session
+     * kept in [spareSession]. Null when every step failed, with why in [failureReasons].
      */
     private suspend fun walkLadder(
         videoId: String,
@@ -218,6 +299,7 @@ object InnerTubeVideoStreamExtractor {
         failureReasons: MutableList<String>,
         choice: StreamClient,
         preferred: PreferredStep?,
+        spareSession: SpareWebSession?,
     ): VideoExtractionResult? {
         val liveDetected = booleanArrayOf(false)
         val asked = mutableSetOf<YouTubeClient>()
@@ -274,7 +356,7 @@ object InnerTubeVideoStreamExtractor {
         // every single video, which is what "every video stops at a minute" looks like.
         val fastClients = FAST_CLIENTS.ungated()
         if (fastClients.isEmpty() && !tvAsked) {
-            Log.w(TAG, "Fast clients demoted for $videoId (gated: ${ClientGateTracker.gatedClients()}) — trying TV_TIZEN")
+            logW("Fast clients demoted for $videoId (gated: ${ClientGateTracker.gatedClients()}) — trying TV_TIZEN")
             PlayerDiagnostics.logWarning(
                 TAG,
                 "fast path SKIPPED $videoId — gated clients: ${ClientGateTracker.gatedClients().joinToString()}",
@@ -282,7 +364,7 @@ object InnerTubeVideoStreamExtractor {
             // The walled visitor's other app clients and token-backed web clients stop at the
             // same minute; TV_TIZEN is the measured way past it (#921).
             TizenStreamResolver.resolve(videoId, failureReasons, liveDetected)?.let {
-                Log.w(TAG, "Extraction OK for $videoId via TV_TIZEN (mode=DIRECT/walled)")
+                logW("Extraction OK for $videoId via TV_TIZEN (mode=DIRECT/walled)")
                 PlayerDiagnostics.logWarning(TAG, "extract OK $videoId via TV_TIZEN mode=DIRECT/walled")
                 return it
             }
@@ -297,7 +379,7 @@ object InnerTubeVideoStreamExtractor {
                 retryTimeoutOnce = true,
             )?.let { direct ->
                 val result = if (audioOnly) direct else maybeUpgradeToSabr(videoId, direct, failureReasons)
-                Log.w(TAG, "Extraction OK for $videoId via ${result.usedClient.clientName} (mode=${resultMode(result)})")
+                logW("Extraction OK for $videoId via ${result.usedClient.clientName} (mode=${resultMode(result)})")
                 PlayerDiagnostics.logWarning(TAG, "extract OK $videoId via ${result.usedClient.clientName} mode=${resultMode(result)}")
                 return result
             }
@@ -305,7 +387,7 @@ object InnerTubeVideoStreamExtractor {
 
         if (liveDetected[0]) {
             tryLiveClients(videoId, failureReasons)?.let {
-                Log.w(TAG, "Live manifest for $videoId via ${it.usedClient.clientName} (live-clients)")
+                logW("Live manifest for $videoId via ${it.usedClient.clientName} (live-clients)")
                 PlayerDiagnostics.logWarning(TAG, "extract OK $videoId via ${it.usedClient.clientName} mode=LIVE/live-clients")
                 return it
             }
@@ -314,7 +396,7 @@ object InnerTubeVideoStreamExtractor {
         // 2) Durable path: web client + BotGuard PoToken + SABR. Ranked above every remaining
         // direct client because it is the only other path whose token Flow can actually mint —
         // the clients below it are all served unattested and can be cut off mid-playback.
-        trySabrClients(videoId, failureReasons, order = sabrClientOrder(choice), exclude = asked)?.let {
+        trySabrClients(videoId, failureReasons, order = sabrClientOrder(choice), exclude = asked, spareSession = spareSession)?.let {
             return sabrOutcome(videoId, it, liveDetected, failureReasons)
         }
 
@@ -323,7 +405,7 @@ object InnerTubeVideoStreamExtractor {
         // swap to it mid-playback anyway. Skipped when step 1 already asked it.
         if (fastClients.isNotEmpty() && !liveDetected[0] && !tvAsked) {
             TizenStreamResolver.resolve(videoId, failureReasons)?.let {
-                Log.w(TAG, "Extraction OK for $videoId via TV_TIZEN (mode=DIRECT/web-fallback)")
+                logW("Extraction OK for $videoId via TV_TIZEN (mode=DIRECT/web-fallback)")
                 PlayerDiagnostics.logWarning(TAG, "extract OK $videoId via TV_TIZEN mode=DIRECT/web-fallback")
                 return it
             }
@@ -338,7 +420,7 @@ object InnerTubeVideoStreamExtractor {
             liveDetected = liveDetected,
         )?.let { direct ->
             val result = if (audioOnly) direct else maybeUpgradeToSabr(videoId, direct, failureReasons)
-            Log.w(TAG, "Extraction OK for $videoId via ${result.usedClient.clientName} (mode=${resultMode(result)}/gated)")
+            logW("Extraction OK for $videoId via ${result.usedClient.clientName} (mode=${resultMode(result)}/gated)")
             PlayerDiagnostics.logWarning(
                 TAG,
                 "extract OK $videoId via ${result.usedClient.clientName} mode=${resultMode(result)}/GATED — " +
@@ -355,7 +437,7 @@ object InnerTubeVideoStreamExtractor {
             allowUntransformedN = true,
             liveDetected = liveDetected,
         )?.let {
-            Log.w(TAG, "Extraction OK for $videoId via ${it.usedClient.clientName} (mode=DIRECT/last-resort)")
+            logW("Extraction OK for $videoId via ${it.usedClient.clientName} (mode=DIRECT/last-resort)")
             PlayerDiagnostics.logWarning(TAG, "extract OK $videoId via ${it.usedClient.clientName} mode=DIRECT/last-resort")
             return if (liveDetected[0] && !it.isLive) it.copy(isLive = true) else it
         }
@@ -365,7 +447,7 @@ object InnerTubeVideoStreamExtractor {
         // for one pass rather than returning a failure the user cannot act on.
         val demoted = (FAST_CLIENTS + ANDROID_VR_CLIENTS + LAST_RESORT_CLIENTS).filter { ClientGateTracker.isGated(it.clientName) }
         if (demoted.isNotEmpty()) {
-            Log.w(TAG, "Nothing playable for $videoId without the demoted clients — retrying them: ${demoted.map { it.clientName }}")
+            logW("Nothing playable for $videoId without the demoted clients — retrying them: ${demoted.map { it.clientName }}")
             PlayerDiagnostics.logWarning(TAG, "retrying DEMOTED clients for $videoId: ${demoted.joinToString { it.clientName }}")
             tryDirectClients(videoId, demoted, failureReasons, allowUntransformedN = true, liveDetected = liveDetected)?.let {
                 PlayerDiagnostics.logWarning(TAG, "extract OK $videoId via ${it.usedClient.clientName} mode=DIRECT/demoted-retry")
@@ -373,7 +455,10 @@ object InnerTubeVideoStreamExtractor {
             }
         }
 
-        return null
+        // 6) No client gave a playable URL, but a web client may have opened an attested session (#2973).
+        return spareSession?.takeUnless { liveDetected[0] }?.take()?.also {
+            PlayerDiagnostics.logWarning(TAG, "extract OK $videoId via ${it.usedClient.clientName} mode=SABR/session-last-resort")
+        }
     }
 
     /**
@@ -394,7 +479,7 @@ object InnerTubeVideoStreamExtractor {
                 return live
             }
         }
-        Log.w(TAG, "Extraction OK for $videoId via ${sabr.usedClient.clientName} (mode=SABR)")
+        logW("Extraction OK for $videoId via ${sabr.usedClient.clientName} (mode=SABR)")
         PlayerDiagnostics.logWarning(TAG, "extract OK $videoId mode=SABR (durable) via ${sabr.usedClient.clientName}")
         return if (liveDetected[0] && !sabr.isLive) sabr.copy(isLive = true) else sabr
     }
@@ -415,6 +500,22 @@ object InnerTubeVideoStreamExtractor {
 
     /** What YouTube said about [videoId] when its last extraction failed, in its own terms. */
     fun refusalOf(videoId: String): YouTubeRefusal? = refusals[videoId]
+
+    private val attemptedWithAccountVideos: MutableSet<String> =
+        java.util.concurrent.ConcurrentHashMap
+            .newKeySet()
+
+    /** Whether the last failed extraction of [videoId] already tried the signed-in YouTube account. */
+    fun attemptedWithAccount(videoId: String): Boolean = videoId in attemptedWithAccountVideos
+
+    /** Drops cached authenticated attestation and clears account-related blocks without touching anonymous visitor state. */
+    fun clearAccountSession() {
+        PagePoToken.discardAuthenticated()
+        attemptedWithAccountVideos.clear()
+        blockedVideoIds.entries.removeIf {
+            it.value == PlaybackBlock.SESSION_EXPIRED || it.value == PlaybackBlock.LOGIN_REQUIRED
+        }
+    }
 
     private val promotedHandoff = ExtractionHandoff { System.nanoTime() / 1_000_000 }
 
@@ -449,7 +550,7 @@ object InnerTubeVideoStreamExtractor {
         if (generation == lastSeenIdentityGeneration) return
         lastSeenIdentityGeneration = generation
         if (ClientGateTracker.gatedClients().isEmpty()) return
-        Log.w(TAG, "Visitor identity rotated — clearing client demotions")
+        logW("Visitor identity rotated — clearing client demotions")
         PlayerDiagnostics.logWarning(TAG, "visitor identity rotated — client demotions cleared")
         ClientGateTracker.clear()
     }
@@ -480,10 +581,7 @@ object InnerTubeVideoStreamExtractor {
         val directMaxHeight = direct.videoFormats.maxOfOrNull { it.height ?: 0 } ?: 0
         if (!SabrRoutingPolicy.shouldAttemptSabrUpgrade(directMaxHeight)) return direct
 
-        Log.w(
-            TAG,
-            "Direct ladder for $videoId capped at ${directMaxHeight}p (< ${SabrRoutingPolicy.QUALITY_UPGRADE_FLOOR}p); attempting SABR upgrade",
-        )
+        logW("Direct ladder for $videoId capped at ${directMaxHeight}p (< ${SabrRoutingPolicy.QUALITY_UPGRADE_FLOOR}p); attempting SABR upgrade")
         val sabr =
             withTimeoutOrNull(SabrRoutingPolicy.UPGRADE_BUDGET_MS) { trySabrClients(videoId, failureReasons) }
                 ?: return direct.also {
@@ -491,7 +589,7 @@ object InnerTubeVideoStreamExtractor {
                 }
         val sabrHeight = sabr.sabrInfo?.videoHeight
         return if (SabrRoutingPolicy.upgradeReplacesDirect(directMaxHeight, sabrHeight)) {
-            Log.w(TAG, "Upgraded $videoId: ${directMaxHeight}p direct → ${sabrHeight}p SABR")
+            logW("Upgraded $videoId: ${directMaxHeight}p direct → ${sabrHeight}p SABR")
             sabr
         } else {
             direct
@@ -511,9 +609,33 @@ object InnerTubeVideoStreamExtractor {
         reloadToken: String? = null,
         client: YouTubeClient = YouTubeClient.WEB,
         audioTrackId: String? = null,
+        useAccount: Boolean = false,
     ): SabrStreamInfo? =
         withContext(Dispatchers.IO) {
             val failureReasons = mutableListOf<String>()
+            if (useAccount) {
+                val accountGeneration = VideoAccountSession.generation
+                val account = VideoAccountSession.activeCredentialsIfGeneration(accountGeneration) ?: return@withContext null
+                val attempt =
+                    tryAuthenticatedWebPlayer(
+                        videoId = videoId,
+                        credentials = account,
+                        expectedGeneration = accountGeneration,
+                        failureReasons = failureReasons,
+                        targetHeight = targetHeight,
+                        preferredCodec = preferredCodec,
+                        cpn = cpn,
+                        reloadToken = reloadToken,
+                        client = client,
+                        audioTrackId = audioTrackId,
+                        allowSessionOnly = true,
+                    )
+                return@withContext (attempt as? AuthenticatedPlayerAttempt.Playable)?.result?.sabrInfo.also { sabrInfo ->
+                    if (sabrInfo == null) {
+                        logW("Authenticated SABR download resolve failed for $videoId: ${failureReasons.joinToString(" | ")}")
+                    }
+                }
+            }
             tryWebSabr(
                 videoId = videoId,
                 failureReasons = failureReasons,
@@ -525,7 +647,7 @@ object InnerTubeVideoStreamExtractor {
                 audioTrackId = audioTrackId,
             )?.sabrInfo.also { sabrInfo ->
                 if (sabrInfo == null) {
-                    Log.w(TAG, "SABR download resolve failed for $videoId: ${failureReasons.joinToString(" | ")}")
+                    logW("SABR download resolve failed for $videoId: ${failureReasons.joinToString(" | ")}")
                 }
             }
         }
@@ -542,7 +664,7 @@ object InnerTubeVideoStreamExtractor {
         coroutineScope {
             val sts: Int? =
                 if (clients.any { it.useSignatureTimestamp }) {
-                    CipherDeobfuscator.ensureSignatureTimestamp()
+                    runCatching { CipherDeobfuscator.ensureSignatureTimestamp() }.getOrNull()
                 } else {
                     null
                 }
@@ -560,7 +682,7 @@ object InnerTubeVideoStreamExtractor {
                 if (!mintLogged) {
                     mintLogged = true
                     if (result == null) {
-                        Log.w(TAG, "Direct clients for $videoId running without a PoToken (mint unavailable in time)")
+                        logW("Direct clients for $videoId running without a PoToken (mint unavailable in time)")
                         PlayerDiagnostics.logWarning(
                             TAG,
                             "fast-path UNATTESTED $videoId (no PoToken in time) — direct URLs typically 403 ~60s in",
@@ -578,7 +700,7 @@ object InnerTubeVideoStreamExtractor {
 
             for (client in clients) {
                 try {
-                    Log.d(TAG, "Trying ${client.clientName} v${client.clientVersion}")
+                    logD("Trying ${client.clientName} v${client.clientVersion}")
 
                     // Only web-family clients get the BotGuard token. Injecting it into an
                     // ANDROID_VR/IOS /player request makes YT reject it outright (non-OK / empty
@@ -607,7 +729,7 @@ object InnerTubeVideoStreamExtractor {
                     var attempt = requestPlayer()
                     if (retryTimeoutOnce && attempt.isTimeout()) {
                         currentCoroutineContext().ensureActive()
-                        Log.w(TAG, "${client.clientName} timed out for $videoId, retrying once")
+                        logW("${client.clientName} timed out for $videoId, retrying once")
                         PlayerDiagnostics.logWarning(TAG, "${client.clientName} timed out for $videoId, retrying once")
                         attempt = requestPlayer()
                     }
@@ -627,7 +749,7 @@ object InnerTubeVideoStreamExtractor {
                         val refusal = PlayabilityVerdict.refusal(playerResponse.playabilityStatus, playerResponse.videoDetails != null)
                         MovedCandidates.noteRefused(playerResponse.videoDetails)
                         failureReasons.add("${client.clientName}: $refusal")
-                        Log.w(TAG, "${client.clientName}: $refusal")
+                        logW("${client.clientName}: $refusal")
                         PlayerDiagnostics.logWarning(
                             TAG,
                             "skip ${client.clientName} v${client.clientVersion}: $refusal pot=${clientPoToken != null}",
@@ -701,8 +823,7 @@ object InnerTubeVideoStreamExtractor {
                     }
 
                     val heights = videoFormats.mapNotNull { it.height }.distinct().sorted()
-                    Log.i(
-                        TAG,
+                    logI(
                         "Success with ${client.clientName}: ${videoFormats.size} video (${heights.joinToString()}p), ${audioFormats.size} audio (direct URLs)",
                     )
 
@@ -733,7 +854,7 @@ object InnerTubeVideoStreamExtractor {
                     throw e
                 } catch (e: Exception) {
                     failureReasons.add("${client.clientName}: exception=${e.javaClass.simpleName}: ${e.message}")
-                    Log.w(TAG, "${client.clientName} failed: ${e.message}")
+                    logW("${client.clientName} failed: ${e.message}")
                     PlayerDiagnostics.logWarning(
                         TAG,
                         "skip ${client.clientName} v${client.clientVersion}: exception=${e.javaClass.simpleName}: ${e.message}",
@@ -757,6 +878,7 @@ object InnerTubeVideoStreamExtractor {
         reloadToken: String? = null,
         order: List<YouTubeClient> = sabrClientOrder(StreamClientChoice.current.value ?: StreamClient.AUTOMATIC),
         exclude: Set<YouTubeClient> = emptySet(),
+        spareSession: SpareWebSession? = null,
     ): VideoExtractionResult? {
         val clients = order.filterNot { it in exclude }.ungated()
         if (clients.isEmpty()) {
@@ -776,6 +898,7 @@ object InnerTubeVideoStreamExtractor {
                 cpn = cpn,
                 reloadToken = reloadToken,
                 client = client,
+                spareSession = spareSession,
             )?.let { return it }
         }
         return null
@@ -791,6 +914,7 @@ object InnerTubeVideoStreamExtractor {
      *
      * @param allowSessionOnly return a session with no direct formats, which only a page-attested
      *   session can play through: one on the jnn token is cut at a minute.
+     * @param spareSession keeps such a session when [allowSessionOnly] is off, for when nothing else plays.
      */
     private suspend fun tryWebSabr(
         videoId: String,
@@ -802,6 +926,7 @@ object InnerTubeVideoStreamExtractor {
         client: YouTubeClient = YouTubeClient.WEB,
         audioTrackId: String? = null,
         allowSessionOnly: Boolean = false,
+        spareSession: SpareWebSession? = null,
     ): VideoExtractionResult? {
         val label = client.clientName
         try {
@@ -809,7 +934,7 @@ object InnerTubeVideoStreamExtractor {
             val visitorData = pageToken?.visitorData ?: WebPoTokenSession.sessionVisitorData()
             if (visitorData.isNullOrEmpty()) {
                 failureReasons.add("$label: no visitorData")
-                Log.w(TAG, "$label+SABR: no visitorData available")
+                logW("$label+SABR: no visitorData available")
                 return null
             }
             val (poToken, liveClient) =
@@ -823,7 +948,7 @@ object InnerTubeVideoStreamExtractor {
                 }
             if (poToken == null) {
                 failureReasons.add("$label: PoToken unavailable (WebView missing/broken?)")
-                Log.w(TAG, "$label+SABR: PoToken mint returned null (WebView missing/broken?)")
+                logW("$label+SABR: PoToken mint returned null (WebView missing/broken?)")
                 return null
             }
             val sts = withTimeoutOrNull(SIGNATURE_TIMESTAMP_WAIT_MS) { CipherDeobfuscator.ensureSignatureTimestamp() }
@@ -844,7 +969,7 @@ object InnerTubeVideoStreamExtractor {
                 }
             if (playerResponse == null) {
                 failureReasons.add("$label: timeout or null response")
-                Log.w(TAG, "$label+SABR: player request timeout/null")
+                logW("$label+SABR: player request timeout/null")
                 return null
             }
 
@@ -853,7 +978,7 @@ object InnerTubeVideoStreamExtractor {
                 val refusal = PlayabilityVerdict.refusal(playerResponse.playabilityStatus, playerResponse.videoDetails != null)
                 MovedCandidates.noteRefused(playerResponse.videoDetails)
                 failureReasons.add("$label: $refusal")
-                Log.w(TAG, "$label: $refusal")
+                logW("$label: $refusal")
                 PlayerDiagnostics.logWarning(TAG, "skip $label v${liveClient.clientVersion}: $refusal pot=true")
                 return null
             }
@@ -888,7 +1013,7 @@ object InnerTubeVideoStreamExtractor {
                 }
             if (resolved == null) {
                 failureReasons.add("$label: SABR resolve failed (no serverAbrStreamingUrl / formats)")
-                Log.w(TAG, "$label+SABR: resolve failed — no serverAbrStreamingUrl/formats (pot/ustreamer present?)")
+                logW("$label+SABR: resolve failed — no serverAbrStreamingUrl/formats (pot/ustreamer present?)")
                 return null
             }
 
@@ -901,7 +1026,7 @@ object InnerTubeVideoStreamExtractor {
                             label = "SABR",
                         )
                     if (transformedUrl == null) {
-                        Log.w(TAG, "$label+SABR: n-transform unavailable; using the server SABR endpoint unchanged")
+                        logW("$label+SABR: n-transform unavailable; using the server SABR endpoint unchanged")
                         resolved.copy(cpn = cpn)
                     } else {
                         resolved.copy(streamingUrl = transformedUrl, cpn = cpn)
@@ -909,7 +1034,7 @@ object InnerTubeVideoStreamExtractor {
                 } catch (e: CancellationException) {
                     throw e
                 } catch (e: Exception) {
-                    Log.w(TAG, "$label+SABR: n-transform threw; using the server SABR endpoint unchanged: ${e.message}")
+                    logW("$label+SABR: n-transform threw; using the server SABR endpoint unchanged: ${e.message}")
                     resolved.copy(cpn = cpn)
                 }
 
@@ -942,8 +1067,7 @@ object InnerTubeVideoStreamExtractor {
             val audioFormats = playableFormats.filter { it.isAudio }
 
             val heights = videoFormats.mapNotNull { it.height }.distinct().sorted()
-            Log.w(
-                TAG,
+            logW(
                 "$label+PoToken (SABR) resolved: ${videoFormats.size} video (${heights.joinToString()}p), " +
                     "${audioFormats.size} audio, sabr=true, fallbackAttested=${streamingPot != null} " +
                     "(${playableFormats.size}/${rawFormats.size} formats playable)",
@@ -951,21 +1075,26 @@ object InnerTubeVideoStreamExtractor {
             PlayerDiagnostics.logWarning(
                 TAG,
                 "$label+SABR $videoId: session ready, direct fallback ${playableFormats.size}/${rawFormats.size} " +
-                    "formats pot=${streamingPot != null}",
+                    "formats pot=${streamingPot != null} token=${if (pageToken != null) "page" else "jnn"}",
             )
 
             // A session plays on its own once GVS attests it, which only a page token achieves;
             // one on the jnn token is cut at a minute, so the ladder is better off trying the next
             // client than returning a result that only looks playable.
-            if ((videoFormats.isEmpty() || audioFormats.isEmpty()) && allowSessionOnly && pageToken != null) {
-                PlayerDiagnostics.logWarning(TAG, "$label+SABR $videoId: playing the attested session alone")
-                return VideoExtractionResult(
-                    videoFormats = emptyList(),
-                    audioFormats = emptyList(),
-                    playerResponse = playerResponse,
-                    usedClient = liveClient,
-                    sabrInfo = sabrInfo.copy(videoFormats = rawFormats.filter { !it.isAudio && !it.isText }),
-                )
+            if ((videoFormats.isEmpty() || audioFormats.isEmpty()) && pageToken != null) {
+                val session =
+                    VideoExtractionResult(
+                        videoFormats = emptyList(),
+                        audioFormats = emptyList(),
+                        playerResponse = playerResponse,
+                        usedClient = liveClient,
+                        sabrInfo = sabrInfo.copy(videoFormats = rawFormats.filter { !it.isAudio && !it.isText }),
+                    )
+                if (allowSessionOnly) {
+                    PlayerDiagnostics.logWarning(TAG, "$label+SABR $videoId: playing the attested session alone")
+                    return session
+                }
+                spareSession?.keep(session)
             }
             if (videoFormats.isEmpty() || audioFormats.isEmpty()) {
                 failureReasons.add("$label: SABR resolved but no format survived decipher/n-transform")
@@ -987,8 +1116,187 @@ object InnerTubeVideoStreamExtractor {
             throw e
         } catch (e: Exception) {
             failureReasons.add("$label: exception=${e.javaClass.simpleName}: ${e.message}")
-            Log.w(TAG, "$label+SABR failed: ${e.message}")
+            logW("$label+SABR failed: ${e.message}")
             return null
+        }
+    }
+
+    private suspend fun tryAuthenticatedWebPlayer(
+        videoId: String,
+        credentials: YouTubeAccountCredentials,
+        expectedGeneration: Int,
+        failureReasons: MutableList<String>,
+        targetHeight: Int = 0,
+        preferredCodec: String? = null,
+        cpn: String = SabrCpn.generate(),
+        reloadToken: String? = null,
+        client: YouTubeClient = YouTubeClient.WEB,
+        audioTrackId: String? = null,
+        allowSessionOnly: Boolean = true,
+    ): AuthenticatedPlayerAttempt {
+        val label = "${client.clientName}(account)"
+        if (VideoAccountSession.generation != expectedGeneration) return AuthenticatedPlayerAttempt.Rejected
+        return try {
+            val pageToken =
+                runCatching {
+                    PagePoToken.forAuthenticatedClient(client.clientName)?.mint(videoId)
+                }.getOrNull()
+            val visitorData = pageToken?.visitorData ?: credentials.visitorData?.takeIf { it.isNotBlank() }
+            val (poToken, liveClient) =
+                if (pageToken != null) {
+                    PoTokenResult(pageToken.token, pageToken.token) to client.copy(clientVersion = pageToken.clientVersion)
+                } else {
+                    val minted =
+                        if (!visitorData.isNullOrBlank()) {
+                            runCatching { WebPoTokenSession.mintForVisitorData(videoId, visitorData) }.getOrNull()
+                        } else {
+                            null
+                        }
+                    val live = runCatching { YouTube.liveWebClient(client) }.getOrDefault(client)
+                    minted to live
+                }
+            val sts = withTimeoutOrNull(SIGNATURE_TIMESTAMP_WAIT_MS) { runCatching { CipherDeobfuscator.ensureSignatureTimestamp() }.getOrNull() }
+
+            val responseResult =
+                withTimeoutOrNull(WEB_PLAYER_TIMEOUT_MS) {
+                    YouTube.playerWeb(
+                        videoId = videoId,
+                        signatureTimestamp = sts,
+                        poToken = poToken?.playerRequestPoToken,
+                        visitorData = visitorData,
+                        locale = YouTubeLocale.EXTRACTION,
+                        cpn = cpn,
+                        reloadToken = reloadToken,
+                        client = liveClient,
+                        account = credentials,
+                    )
+                }
+            if (VideoAccountSession.generation != expectedGeneration) {
+                return AuthenticatedPlayerAttempt.Rejected
+            }
+            if (responseResult == null) {
+                failureReasons.add("$label: timeout or null response")
+                logW("$label: player request timeout/null")
+                return AuthenticatedPlayerAttempt.Rejected
+            }
+
+            val httpStatus = (responseResult.exceptionOrNull() as? ResponseException)?.response?.status?.value ?: 0
+            if (httpStatus == 401 || httpStatus == 403) {
+                failureReasons.add("$label: http=$httpStatus")
+                return AuthenticatedPlayerAttempt.SessionExpired
+            }
+
+            val playerResponse = responseResult.getOrNull()
+            if (playerResponse == null) {
+                failureReasons.add("$label: timeout or null response")
+                logW("$label: player request failed (${responseResult.exceptionOrNull()?.javaClass?.simpleName})")
+                return AuthenticatedPlayerAttempt.Rejected
+            }
+
+            val status = playerResponse.playabilityStatus.status
+            if (status != "OK") {
+                val tracking =
+                    playerResponse.responseContext.serviceTrackingParams
+                        .orEmpty()
+                        .flatMap { it.params }
+                        .map { it.key to it.value }
+                if (PlayabilityVerdict.isSessionExpired(200, status, playerResponse.playabilityStatus.reason, tracking)) {
+                    failureReasons.add("$label: session expired ($status)")
+                    return AuthenticatedPlayerAttempt.SessionExpired
+                }
+                val refusal = PlayabilityVerdict.refusal(playerResponse.playabilityStatus, playerResponse.videoDetails != null)
+                MovedCandidates.noteRefused(playerResponse.videoDetails)
+                failureReasons.add("$label: $refusal")
+                logW("$label: $refusal")
+                PlayerDiagnostics.logWarning(TAG, "skip $label cuenta=sí v${liveClient.clientVersion}: $refusal")
+                return AuthenticatedPlayerAttempt.Rejected
+            }
+
+            val resolvedSabr =
+                if (poToken != null && !visitorData.isNullOrEmpty()) {
+                    if (targetHeight > 0) {
+                        SabrUrlResolver.resolveForQuality(
+                            playerResponse,
+                            targetHeight = targetHeight,
+                            preferredCodec = preferredCodec,
+                            injectedPoToken = poToken.playerRequestPoToken,
+                            injectedVisitorData = visitorData,
+                            audioTrackId = audioTrackId,
+                        )
+                    } else {
+                        SabrUrlResolver.resolve(
+                            playerResponse,
+                            preferredCodec = preferredCodec,
+                            injectedPoToken = poToken.playerRequestPoToken,
+                            injectedVisitorData = visitorData,
+                            audioTrackId = audioTrackId,
+                        )
+                    }
+                } else {
+                    null
+                }
+
+            val withTransformedSabr =
+                resolvedSabr?.let { info ->
+                    val transformedUrl =
+                        runCatching {
+                            transformNParamInUrlOrNull(videoId = videoId, rawUrl = info.streamingUrl, label = "SABR-acct")
+                        }.getOrNull()
+                    val baseInfo =
+                        if (transformedUrl != null) info.copy(streamingUrl = transformedUrl, cpn = cpn) else info.copy(cpn = cpn)
+                    baseInfo.copy(
+                        clientNameId = SabrClientIdentity.clientNameId(liveClient),
+                        clientVersion = liveClient.clientVersion,
+                        clientUserAgent = liveClient.userAgent,
+                        authenticated = true,
+                    )
+                }
+
+            val rawFormats = playerResponse.streamingData?.adaptiveFormats.orEmpty()
+            val decipheredFormats = rawFormats.decipherWhilePossible(videoId)
+            runCatching { primeRemoteNsigIfNeeded(videoId, decipheredFormats) }
+            val streamingPot = poToken?.streamingDataPoToken?.takeIf { it.isNotEmpty() }
+            val playableFormats =
+                decipheredFormats
+                    .mapNotNull { it.withPlayableUrl(videoId, allowUntransformedN = false) }
+                    .let { formats ->
+                        if (streamingPot == null) formats else formats.map { it.withUrlPoToken(streamingPot) }
+                    }
+            val videoFormats = playableFormats.filter { !it.isAudio && it.height != null }
+            val audioFormats = playableFormats.filter { it.isAudio }
+
+            if ((videoFormats.isEmpty() || audioFormats.isEmpty()) && allowSessionOnly && withTransformedSabr != null && pageToken != null) {
+                PlayerDiagnostics.logWarning(TAG, "$label $videoId cuenta=sí: playing attested SABR session alone")
+                return AuthenticatedPlayerAttempt.Playable(
+                    VideoExtractionResult(
+                        videoFormats = emptyList(),
+                        audioFormats = emptyList(),
+                        playerResponse = playerResponse,
+                        usedClient = liveClient,
+                        sabrInfo = withTransformedSabr.copy(videoFormats = rawFormats.filter { !it.isAudio && !it.isText }),
+                    ),
+                )
+            }
+            if (videoFormats.isEmpty() || audioFormats.isEmpty()) {
+                failureReasons.add("$label: no playable formats")
+                return AuthenticatedPlayerAttempt.Rejected
+            }
+
+            AuthenticatedPlayerAttempt.Playable(
+                VideoExtractionResult(
+                    videoFormats = videoFormats,
+                    audioFormats = audioFormats,
+                    playerResponse = playerResponse,
+                    usedClient = liveClient,
+                    sabrInfo = withTransformedSabr,
+                ),
+            )
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            failureReasons.add("$label: exception=${e.javaClass.simpleName}: ${e.message}")
+            logW("$label failed: ${e.message}")
+            AuthenticatedPlayerAttempt.Rejected
         }
     }
 
@@ -1025,7 +1333,7 @@ object InnerTubeVideoStreamExtractor {
                     continue
                 }
                 playerResponse.toLiveResultOrNull(client)?.let {
-                    Log.w(TAG, "Live manifest via ${client.clientName} (hls=${it.liveHlsUrl != null}, dash=${it.liveDashUrl != null})")
+                    logW("Live manifest via ${client.clientName} (hls=${it.liveHlsUrl != null}, dash=${it.liveDashUrl != null})")
                     return it
                 }
                 failureReasons.add("${client.clientName}(live): no hls/dash manifest")
@@ -1123,10 +1431,10 @@ object InnerTubeVideoStreamExtractor {
         if (missing.isEmpty()) return solved
         val playerHash = CipherDeobfuscator.playerHash()
         if (playerHash == null) {
-            Log.w(TAG, "Signature deciphering unavailable for $videoId — no player script")
+            logW("Signature deciphering unavailable for $videoId — no player script")
             return solved
         }
-        Log.w(TAG, "Local signature function unavailable for $videoId; solving ${missing.size} remotely for $playerHash")
+        logW("Local signature function unavailable for $videoId; solving ${missing.size} remotely for $playerHash")
         PlayerDiagnostics.logWarning(TAG, "local signature FAILED for $videoId — remote decoder for player $playerHash")
         solved += PipePipeNsigDecoder.decodeSignatures(missing, playerId = playerHash)
         return solved
@@ -1141,7 +1449,8 @@ object InnerTubeVideoStreamExtractor {
         val rawUrl = url ?: return this
         if (POT_PARAM_REGEX.containsMatchIn(rawUrl)) return this
         val separator = if ("?" in rawUrl) "&" else "?"
-        return copy(url = "$rawUrl${separator}pot=${Uri.encode(pot)}")
+        val encoded = URLEncoder.encode(pot, StandardCharsets.UTF_8.name())
+        return copy(url = "$rawUrl${separator}pot=$encoded")
     }
 
     private suspend fun PlayerResponse.StreamingData.Format.withPlayableUrl(
@@ -1156,12 +1465,12 @@ object InnerTubeVideoStreamExtractor {
             }
 
             allowUntransformedN -> {
-                Log.w(TAG, "Using untransformed n URL as last-resort fallback for $videoId itag=$itag; playback may throttle")
+                logW("Using untransformed n URL as last-resort fallback for $videoId itag=$itag; playback may throttle")
                 this
             }
 
             else -> {
-                Log.w(TAG, "Rejecting untransformed n URL for $videoId itag=$itag; direct playback would likely throttle")
+                logW("Rejecting untransformed n URL for $videoId itag=$itag; direct playback would likely throttle")
                 null
             }
         }
@@ -1180,13 +1489,13 @@ object InnerTubeVideoStreamExtractor {
                         .deobfuscateUrl(rawUrl)
                         ?.takeIf { NParameter.isTransformed(rawN, it) }
             if (transformed != null) {
-                Log.d(TAG, "Applied n-transform for $videoId $label")
+                logD("Applied n-transform for $videoId $label")
             }
             transformed
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
-            Log.w(TAG, "n-transform failed for $videoId $label: ${e.message}")
+            logW("n-transform failed for $videoId $label: ${e.message}")
             null
         }
     }
@@ -1213,7 +1522,7 @@ object InnerTubeVideoStreamExtractor {
                 NParameter.extract(url)?.let { url to it }
             } ?: return
         if (NParameter.localTransformOrNull(sample.first, sample.second) != null) return
-        Log.w(TAG, "Local n-decoder failed for $videoId; priming remote decoder for ${urls.size} formats")
+        logW("Local n-decoder failed for $videoId; priming remote decoder for ${urls.size} formats")
         PlayerDiagnostics.logWarning(
             TAG,
             "local n-decoder FAILED for $videoId" +

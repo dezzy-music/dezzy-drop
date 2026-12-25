@@ -135,8 +135,13 @@ fun MochySettingsScreen(navController: NavController, pane: SettingsPane? = null
     val steeredSections = steeredDevice?.let { com.mochyy.mochymusic.ui.screens.devices.rememberSteeredSections(it) } ?: emptyList()
     // picked again each time the list opens, so a tip that was just followed stops showing
     val recommendations = remember(context) { pickRecommendations(context) }
-    val results = remember(query.text, context, steeredDevice) {
-        if (steeredDevice != null) emptyList() else searchSettings(context, query.text)
+    val appFace by com.mochyy.mochymusic.utils.rememberEnumPreference(
+        com.mochyy.mochymusic.constants.AppFaceKey,
+        defaultValue = com.mochyy.mochymusic.constants.AppFace.DEZZY,
+    )
+    val isFirmaFace = appFace == com.mochyy.mochymusic.constants.AppFace.FIRMA
+    val results = remember(query.text, context, steeredDevice, isFirmaFace) {
+        if (steeredDevice != null) emptyList() else searchSettings(context, query.text, isFirma = isFirmaFace)
     }
     val steeredResults = remember(query.text, steeredSections, steeredDevice) {
         val q = query.text.trim()
@@ -153,7 +158,7 @@ fun MochySettingsScreen(navController: NavController, pane: SettingsPane? = null
 
     // Animated fade for content when search bar is tapped
     val contentAlpha by animateFloatAsState(
-        targetValue = if (isSearching) 0f else 1f,
+        targetValue = if (query.text.isNotBlank()) 0f else 1f,
         animationSpec = tween(durationMillis = 180, easing = FastOutSlowInEasing),
         label = "contentAlpha"
     )

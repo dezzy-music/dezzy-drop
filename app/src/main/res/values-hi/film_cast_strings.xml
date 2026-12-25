@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fcast_cancel">रद्द करें</string>
+    <string name="fcast_drm">यह फ़िल्म सुरक्षित है, इसलिए इसे TV पर नहीं भेजा जा सकता। यह आपके फ़ोन पर चलती रहेगी।</string>
+    <string name="fcast_torrent">यह लिंक एक टॉरेंट है, और Dezzy ऐसे लिंक TV पर नहीं भेज सकता। यह आपके फ़ोन पर चलता रहेगा।</string>
+    <string name="fcast_torrent_preparing">टॉरेंट तैयार हो रहा है…</string>
+    <string name="fcast_torrent_status">टॉरेंट तैयार हो रहा है · %1$s · %2$d पीयर</string>
+    <string name="fcast_torrent_no_seeds">इस समय इस टॉरेंट को कोई साझा नहीं कर रहा। कोई और स्रोत आज़माएँ या अपने फ़ोन पर देखते रहें।</string>
+    <string name="fcast_torrent_failed">Dezzy इस टॉरेंट को TV के लिए लोड नहीं कर सका। कोई और स्रोत आज़माएँ या अपने फ़ोन पर देखते रहें।</string>
+    <string name="fcast_no_link">TV पर भेजने के लिए कोई वीडियो लिंक नहीं है। यह आपके फ़ोन पर चलता रहेगा।</string>
+    <string name="fcast_no_address">Dezzy इस Wi-Fi नेटवर्क से TV तक नहीं पहुँच सकता। यह आपके फ़ोन पर चलता रहेगा।</string>
+    <string name="fcast_trying_other">वह स्रोत TV पर काम नहीं किया। दूसरा आज़मा रहे हैं।</string>
+    <string name="fcast_fail_video_format">Dezzy आपके TV के लिए तस्वीर तैयार नहीं कर सका। कोई और स्रोत आज़माएँ या अपने फ़ोन पर देखते रहें।</string>
+    <string name="fcast_fail_video_big">Dezzy इस तस्वीर को आपके TV के लिए तैयार नहीं कर सका। छोटी कॉपी आज़माएँ या अपने फ़ोन पर देखते रहें।</string>
+    <string name="fcast_fail_audio">Dezzy आपके TV के लिए आवाज़ तैयार नहीं कर सका। कोई और स्रोत आज़माएँ या अपने फ़ोन पर देखते रहें।</string>
+    <string name="fcast_fail_source">TV यह फ़िल्म नहीं खोल सका, और बाकी स्रोत भी विफल रहे। यह आपके फ़ोन पर लौट जाती है।</string>
+    <string name="fcast_video_local_format">Dezzy इस वीडियो को आपके TV के लिए तैयार नहीं कर सका। इसे अपने फ़ोन पर खोलकर देखें या फिर से डाउनलोड करें।</string>
+    <string name="fcast_video_none">Dezzy को इस वीडियो का ऐसा संस्करण नहीं मिला जो TV चला सके। यह आपके फ़ोन पर ही रहता है।</string>
+    <string name="fcast_video_ended">वीडियो TV पर खत्म हो गया।</string>
+    <string name="fcast_video_preparing">वीडियो आपके TV के लिए तैयार हो रहा है…</string>
+    <string name="fcast_video_lower_quality">Dezzy ने क्वालिटी कम कर दी ताकि वीडियो TV पर चलता रहे।</string>
+    <string name="fcast_video_slow">आपके फ़ोन को वीडियो तैयार करने में देर लग रही है। Dezzy शुरू करने से पहले कुछ सेकंड और बचाएगा।</string>
+    <string name="fcast_video_missing_start">डाउनलोड की शुरुआत गायब है। Dezzy से वीडियो फिर से डाउनलोड करें।</string>
+    <string name="fcast_video_prepare_failed">Dezzy इस वीडियो को आपके TV के लिए तैयार नहीं कर सका। इसे फ़ोन पर खोलकर देखें या फिर से डाउनलोड करें।</string>
+    <string name="fcast_video_picture_failed">Dezzy तस्वीर आपके TV के लिए तैयार नहीं कर सका। कोई और स्रोत आज़माएँ या फ़ोन पर देखते रहें।</string>
+    <string name="fcast_video_size_failed">Dezzy तस्वीर आपके TV के लिए तैयार नहीं कर सका। छोटी कॉपी आज़माएँ या फ़ोन पर देखते रहें।</string>
+    <string name="fcast_video_sound_failed">Dezzy आवाज़ आपके TV के लिए तैयार नहीं कर सका। कोई और स्रोत आज़माएँ या फ़ोन पर देखते रहें।</string>
+</resources>

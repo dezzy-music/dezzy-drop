@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="xmix_back">Аудиолаборатория</string>
+    <string name="xmix_crossmix">CrossMix</string>
+    <string name="xmix_gapless_desc">Треки альбома, переходящие друг в друга без пауз, играют без смешивания</string>
+    <string name="xmix_art_transition">Переход обложки</string>
+    <string name="xmix_art_transition_desc">Обложка плавно сменяется во время сведения треков</string>
+    <string name="xmix_mini_art_transition">Переход обложки в мини-плеере</string>
+    <string name="xmix_mini_art_transition_desc">То же самое в мини-плеере</string>
+</resources>

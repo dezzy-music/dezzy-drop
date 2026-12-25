@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cast_tv_no_video">ليس لهذه الأغنية فيديو رسمي</string>
+    <string name="cast_tv_no_sync">تعذّرت مزامنة الكلمات مع هذا الفيديو</string>
+    <string name="cast_tv_unsupported">لا يستطيع التلفاز تشغيل هذا الملف، لذا تم تخطيه</string>
+    <string name="cast_tv_radio_codec">لا يستطيع التلفاز تشغيل هذه المحطة، لذا تستمر في التشغيل هنا</string>
+    <string name="cast_tv_radio_dropped">توقفت المحطة على التلفاز، فتستمر في التشغيل هنا</string>
+    <string name="cast_tv_external_failed">تعذّر على %1$s تشغيل هذا</string>
+    <string name="cast_roku_open_channel">جهاز Roku في الوضع المحدود. افتح قناة Dezzy على التلفاز للاتصال.</string>
+    <string name="cast_roku_not_installed">قناة Dezzy غير مثبّتة على جهاز Roku هذا.</string>
+</resources>

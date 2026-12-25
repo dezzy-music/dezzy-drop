@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="module_adds_catalog">المكتبة &amp; البحث</string>
+    <string name="module_adds_cover">الأغلفة</string>
+    <string name="module_adds_canvas">Canvas</string>
+    <string name="byos_offline_badge">وضع بلا اتصال محلي</string>
+    <string name="byos_no_pack_title">لا توجد حزمة مصدر مثبتة</string>
+    <string name="byos_no_pack_body">يعمل Dezzy محلياً بلا اتصال حتى تضيف حزمة مصدر .mochypck للبث أو البحث أو الأغلفة أو الكلمات.</string>
+    <string name="byos_import_pack">استيراد .mochypck</string>
+    <string name="byos_open_modules">إدارة الوحدات &amp; الحزم</string>
+    <string name="modules_pack_verified">حزمة رسمية موثّقة</string>
+    <string name="modules_pack_community">حزمة المجتمع</string>
+    <string name="modules_pack_preinstalled">مثبّتة مسبقاً</string>
+    <string name="modules_pack_trust_title">تثبيت حزمة المجتمع؟</string>
+    <string name="modules_pack_trust_body">ملف .mochypck هذا غير موقّع بمفتاح Dezzy. يعمل كوده داخل بيئة معزولة مقفلة، بعيداً عن ملفاتك وتسجيلات دخولك ومفاتيحك، لكنه يرى ما يطلبه منه Dezzy، مثل الأغاني التي تبحث عنها. أضف الحزم فقط من أشخاص تثق بهم.</string>
+    <string name="modules_pack_fingerprint">SHA-256: %1$s</string>
+    <string name="modules_pack_providers_count">%1$d مزوّداً مضمّناً</string>
+    <string name="modules_pack_invalid">تعذّر التحقق من ملف .mochypck هذا: %1$s</string>
+    <string name="modules_choose_pack_or_zip">اختر ملفات .mochypck أو .zip</string>
+    <string name="modules_pack_module_in_pack">مضمّن في الحزمة</string>
+    <string name="modules_pack_module_from_store">من متجر الوحدات</string>
+    <string name="modules_pack_skipped">لم تتم إضافة %1$s: %2$s</string>
+    <string name="pack_module_broken">حدث خطأ ما أثناء الإضافة</string>
+    <string name="pack_module_store_failed">تعذّر الحصول عليه من متجر الوحدات</string>
+    <string name="pack_module_store_signed_out">سجّل الدخول إلى متجر الوحدات لإضافته</string>
+    <string name="pack_module_not_a_module">لا تستطيع الحزمة إضافة هذا الشيء</string>
+    <string name="pack_module_have_it">لديك هذا بالفعل</string>
+    <string name="cipher_byos_status_pack">تديره حزمة المصدر</string>
+    <string name="cipher_byos_status_none">لا توجد حزمة بث مثبتة</string>
+    <string name="cipher_byos_desc">تقع وظائف فك تشفير البث وسكربتات المشغل داخل حزمة الخلفية .mochypck المثبتة لديك، لا في النواة الأساسية لـDezzy.</string>
+    <string name="cipher_byos_refresh_done">طُلب تسخين جديد لمحرك البث في الحزمة النشطة.</string>
+    <string name="cipher_byos_cleared">تم مسح ذاكرة التخزين المؤقت لمحرك البث في الحزمة النشطة.</string>
+    <plurals name="modules_pack_brings">
+        <item quantity="zero">لا تُضيف وحدات أخرى</item>
+        <item quantity="one">تُضيف وحدة واحدة أيضًا</item>
+        <item quantity="two">تُضيف وحدتين أيضًا</item>
+        <item quantity="few">تُضيف أيضًا %d وحدات</item>
+        <item quantity="many">تُضيف أيضًا %d وحدةً</item>
+        <item quantity="other">تُضيف أيضًا %d وحدة</item>
+    </plurals>
+    <plurals name="modules_pack_remove_modules">
+        <item quantity="zero">احذف أيضًا الوحدات التي أضافها</item>
+        <item quantity="one">احذف أيضًا الوحدة التي أضافها</item>
+        <item quantity="two">احذف أيضًا الوحدتين اللتين أضافهما</item>
+        <item quantity="few">احذف أيضًا %d وحدات أضافها</item>
+        <item quantity="many">احذف أيضًا %d وحدةً أضافها</item>
+        <item quantity="other">احذف أيضًا %d وحدة أضافها</item>
+    </plurals>
+</resources>

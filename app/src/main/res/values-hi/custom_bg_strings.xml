@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cbg_cancel">रद्द करें</string>
+    <string name="cbg_clip_coming_soon">जल्द आ रहा है</string>
+    <string name="cbg_source_gallery">गैलरी</string>
+    <string name="cbg_source_pinterest">Pinterest</string>
+    <string name="cbg_pick_media">फ़ोटो या वीडियो चुनें</string>
+    <string name="cbg_frame">फ़्रेम</string>
+    <string name="cbg_vertical_only_hint">सिर्फ़ ऊर्ध्वाधर (9:16)। वीडियो: 3–8 सेकंड का ट्रिम, म्यूट, 720p।</string>
+    <string name="cbg_horizontal_rejected">सिर्फ़ ऊर्ध्वाधर तस्वीरें और वीडियो (9:16) स्वीकार होते हैं</string>
+    <string name="cbg_pinterest_hint">Pinterest पिन का लिंक चिपकाएँ (तस्वीर या ऊर्ध्वाधर वीडियो)</string>
+    <string name="cbg_pinterest_placeholder">https://pin.it/…</string>
+    <string name="cbg_pinterest_apply">पिन लागू करें</string>
+    <string name="cbg_pinterest_error">उस पिन से ऊर्ध्वाधर तस्वीर या वीडियो लोड नहीं हो सका</string>
+    <string name="cbg_clip_coming_soon_desc">जल्द ही यहीं छोटी ऊर्ध्वाधर क्लिप या गाने के Canvas लूप इस्तेमाल कर सकेंगे।</string>
+    <string name="cbg_scrim_title">टेक्स्ट के पीछे अंधेरा करें</string>
+    <string name="cbg_glass_title">कार्ड ग्लास</string>
+    <string name="cbg_colors_title">बैकग्राउंड से रंग</string>
+    <string name="cbg_colors_desc">बटन और पट्टियाँ फ़ोटो का रंग अपनाते हैं</string>
+    <string name="cbg_breathing_title">संगीत की सांस</string>
+    <string name="cbg_breathing_desc">बीट के साथ हल्की रोशनी की धड़कन (रिड्यूस मोशन पर बंद)</string>
+    <string name="cbg_frame_title">ऊर्ध्वाधर फ़्रेम और ट्रिम</string>
+    <string name="cbg_frame_tap_hint">फ़ोकस बिंदु पर टैप करें ताकि वह कभी न ढके</string>
+    <string name="cbg_trim_label">वीडियो ट्रिम (3–8 सेकंड · म्यूट)</string>
+    <string name="cbg_apply">बैकग्राउंड लागू करें</string>
+    <string name="cbg_vertical_badge">सिर्फ़ ऊर्ध्वाधर · 9:16</string>
+    <string name="cbg_mode_image">मेरी तस्वीर</string>
+    <string name="cbg_from">इसे कहाँ से लें?</string>
+    <string name="cbg_source_canvas">गाने का Canvas</string>
+    <string name="cbg_photo">फ़ोटो</string>
+    <string name="cbg_video">वीडियो</string>
+    <string name="cbg_mood">माहौल</string>
+    <string name="cbg_mood_crisp">साफ़</string>
+    <string name="cbg_mood_balanced">संतुलित</string>
+    <string name="cbg_mood_cinema">सिनेमा</string>
+    <string name="cbg_mood_glass">काँच</string>
+    <string name="cbg_mood_soft">हल्का</string>
+    <string name="cbg_mood_vivid">जीवंत</string>
+    <string name="cbg_mood_full">पूरा</string>
+    <string name="cbg_fine_tune">बारीक समायोजन</string>
+    <string name="cbg_fine_tune_summary">टेक्स्ट के पीछे गहरापन %1$d%%, काँच %2$d%%</string>
+</resources>

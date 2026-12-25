@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="smart_shuffle_sheet_title">Aleatorio</string>
+    <string name="smart_shuffle_off">Apagado</string>
+    <string name="smart_shuffle_off_text">Las canciones en el orden de la lista.</string>
+    <string name="smart_shuffle_normal">Aleatorio</string>
+    <string name="smart_shuffle_normal_text">Revuelve solo tus canciones.</string>
+    <string name="smart_shuffle_smart">Inteligente</string>
+    <string name="smart_shuffle_smart_text">Mezcla las tuyas con canciones nuevas que van con la lista.</string>
+    <string name="smart_shuffle_offline">Necesita Internet. Vuelve solo cuando haya conexión.</string>
+    <string name="smart_shuffle_amount">Nuevas</string>
+    <string name="smart_shuffle_amount_text">1 por cada %1$d tuyas</string>
+    <string name="smart_shuffle_few">Pocas</string>
+    <string name="smart_shuffle_some">Normal</string>
+    <string name="smart_shuffle_more">Más</string>
+    <string name="smart_shuffle_on_toast">Aleatorio inteligente activado</string>
+    <string name="smart_shuffle_for_list">Para esta lista</string>
+    <string name="smart_shuffle_mixing">Mezclando con tu lista</string>
+    <string name="smart_shuffle_add">Agregar a la lista</string>
+    <string name="smart_shuffle_remove">No sugerir en esta lista</string>
+    <string name="smart_shuffle_added">Agregada a %1$s</string>
+    <string name="smart_shuffle_removed">Ya no se sugerirá en esta lista</string>
+</resources>

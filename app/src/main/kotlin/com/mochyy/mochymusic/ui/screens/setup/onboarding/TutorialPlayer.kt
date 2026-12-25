@@ -718,7 +718,12 @@ private fun TutorialActionMenuSheet(
                     SheetActionCard(icon = R.drawable.share, title = stringResource(R.string.share), onClick = {}, modifier = Modifier.weight(1f))
                 }
                 Spacer(Modifier.height(16.dp))
-                MenuRow(icon = R.drawable.cast, title = stringResource(R.string.menu_change_output), onClick = {})
+                MenuRow(
+                    icon = R.drawable.cast,
+                    title = stringResource(R.string.menu_change_output),
+                    onClick = {},
+                    trailing = { com.mochyy.mochymusic.ui.player.menu.DevicesButtonName(stringResource(R.string.ps_device_this_phone)) },
+                )
                 Spacer(Modifier.height(8.dp))
                 MenuRow(icon = R.drawable.sleep_timer, title = stringResource(R.string.ps_action_sleep_timer), onClick = {})
                 Spacer(Modifier.height(8.dp))

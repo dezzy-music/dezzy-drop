@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="podcast_viaje_word_roll">रोल</string>
+    <string name="podcast_viaje_word_onair">ऑन एयर</string>
+    <string name="podcast_viaje_word_detective">जासूसी</string>
+    <string name="podcast_viaje_word_scene">दृश्य</string>
+    <string name="podcast_viaje_word_take">टेक</string>
+    <string name="podcast_viaje_word_tape">पार न करें</string>
+    <string name="podcast_viaje_terror">आधी रात का आतंक</string>
+    <string name="podcast_viaje_terror_sub">केवल बहादुरों के लिए</string>
+    <string name="podcast_viaje_terror_query">हॉरर</string>
+    <string name="podcast_viaje_wall">सारे दरवाज़े</string>
+    <string name="podcast_viaje_classic">क्लासिक सूची</string>
+    <string name="podcast_viaje_doors">दरवाज़ों पर वापस</string>
+    <string name="podcast_viaje_hint">दरवाज़ा बदलने के लिए स्वाइप करें, खोलने के लिए टैप करें</string>
+    <string name="podcast_viaje_wall_hint">चुनने के लिए दरवाज़े पर टैप करें, और के लिए स्वाइप करें</string>
+    <string name="podcast_viaje_door_desc">दरवाज़ा: %1$s</string>
+</resources>

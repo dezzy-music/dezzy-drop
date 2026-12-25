@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="xmix_back">Audio laboratoriya</string>
+    <string name="xmix_off">Qeyri-aktiv</string>
+    <string name="xmix_auto">Avto krossfeyd</string>
+    <string name="xmix_manual">Əl ilə krossfeyd</string>
+    <string name="xmix_crossmix">CrossMix</string>
+    <string name="xmix_fade_enable">Sönməni aktiv et</string>
+    <string name="xmix_off_desc">Darıxdırıcı, darıxdırıcı, darıxdırıcı</string>
+    <string name="xmix_auto_desc">Hər mahnıdan növbətiyə %1$d saniyəlik axıcı keçid</string>
+    <string name="xmix_manual_desc">Öz keçidini qur</string>
+    <string name="xmix_crossmix_desc">DJ üslubunda: hər mahnının tempini, vuruşlarını, tonallığını, enerjisini və səsin harada olduğunu oxuyur, sonra 27 keçiddən uyğununu seçir ki, iki səs heç vaxt üst-üstə düşməsin</string>
+    <string name="xmix_crossmix_desc_unavailable">Hələ tənzimlənir, ona görə yandırmaq olmur. Hər mahnının tempini, vuruşlarını, tonallığını və səsini oxuyan DJ üslublu mikslər</string>
+    <string name="xmix_gapless">Fasiləsiz albomlara toxunma</string>
+    <string name="xmix_gapless_desc">Bir-birinə keçən albom trekləri miks edilmədən oxunur</string>
+    <string name="xmix_art_transition">Üz qabığı keçidi</string>
+    <string name="xmix_art_transition_desc">Mahnılar miks olunarkən üz qabığı tədricən görünür</string>
+    <string name="xmix_mini_art_transition">Mini pleyerdə üz qabığı keçidi</string>
+    <string name="xmix_mini_art_transition_desc">Mini pleyerdə də eynisi</string>
+    <string name="xmix_transport_title">Pauza, oxutma, irəli və geri keçidi</string>
+    <string name="xmix_fade_enable_desc">Pauza edəndə və ya keçəndə musiqini yumşaq azaldır, oxudanda yumşaq qaytarır</string>
+    <string name="xmix_layered_effect">Qatlı effekt</string>
+    <string name="xmix_layered_effect_desc">Keçidin üstünə CrossMix effekti: əks-səda izi və ya geri fırlanan val kimi</string>
+    <string name="xmix_choose_effect">Effekt seçin</string>
+    <string name="xmix_effect_echo">Əks-səda</string>
+    <string name="xmix_effect_rewind">Geri sarıma</string>
+    <string name="xmix_effect_tape_stop">Lentin dayanması</string>
+    <string name="xmix_effect_far_away">Uzağa sönmə</string>
+    <string name="xmix_effect_reverb">Reverb dalğası</string>
+    <string name="xmix_effect_filter">Filtr keçidi</string>
+    <string name="xmix_test_title">Bu mahnıda sına</string>
+</resources>

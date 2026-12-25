@@ -122,6 +122,7 @@ data class YouTubeClient(
                 originalUrl = ORIGIN_YOUTUBE,
                 platform = "DESKTOP",
                 sendsTimeZone = true,
+                loginSupported = true,
             )
 
         val MWEB =
@@ -132,6 +133,7 @@ data class YouTubeClient(
                 userAgent = USER_AGENT_MWEB,
                 platform = "MOBILE",
                 sendsTimeZone = true,
+                loginSupported = true,
                 useSignatureTimestamp = true,
                 useWebPoTokens = true,
                 sendUserAgentInContext = true,
@@ -151,7 +153,7 @@ data class YouTubeClient(
                 buildId = "TQ2A.230505.002",
                 packageName = "com.google.android.youtube",
                 friendlyName = "Android",
-                loginSupported = true,
+                loginSupported = false,
                 useSignatureTimestamp = true,
                 attestation = AttestationPlatform.DROIDGUARD,
             )
@@ -277,7 +279,7 @@ data class YouTubeClient(
                 clientVersion = "21.03.38",
                 clientId = "3",
                 userAgent = "com.google.android.youtube/21.03.38 (Linux; U; Android 14) gzip",
-                loginSupported = true,
+                loginSupported = false,
                 useSignatureTimestamp = true,
                 attestation = AttestationPlatform.DROIDGUARD,
             )

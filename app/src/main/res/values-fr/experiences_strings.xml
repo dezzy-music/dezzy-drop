@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="exp_header_subtitle">%1$s · %2$d choses pour aujourd\'hui</string>
+    <string name="exp_countries_count">%1$d pays</string>
+    <string name="exp_more_no1">+%1$d n° 1</string>
+    <string name="exp_continue_audiobook">Continuer · Livre audio</string>
+    <string name="exp_min_left">%1$d min restantes</string>
+    <string name="exp_soon_badge">Bientôt</string>
+    <string name="exp_sub_map">Ce qui se joue dans le monde</string>
+    <string name="exp_sub_time_machine">Voyagez dans vos années</string>
+    <string name="exp_title_dna">ADN du titre</string>
+    <string name="exp_sub_dna">D\'où il vient</string>
+    <string name="exp_sub_dna_empty">Écoutez d\'abord quelque chose</string>
+    <string name="exp_title_audiobooks">Livres audio</string>
+    <string name="exp_sub_audiobooks">Gratuit sur LibriVox</string>
+    <string name="exp_title_podcasts">Podcasts</string>
+    <string name="exp_sub_podcasts">Vos émissions</string>
+    <string name="exp_sub_your_week_empty">Aucune écoute cette semaine</string>
+    <string name="exp_title_roulette">Roulette</string>
+    <string name="exp_sub_roulette">Laissez faire la chance</string>
+    <string name="exp_sub_dj">Lance un titre et vous raconte</string>
+    <string name="map_your_music_plays_in">Votre musique joue dans</string>
+    <string name="map_countries_plural">pays</string>
+    <string name="map_country_singular">pays</string>
+    <string name="map_mode_no1">#1</string>
+    <string name="map_chip_world">Monde</string>
+    <string name="map_top50_hours_ago">Top 50 · il y a %1$dh</string>
+    <string name="map_top50_today">Top 50 · aujourd\'hui</string>
+    <string name="map_source_apple_kworb">Classement Apple Music · écoutes Spotify via kworb</string>
+    <string name="map_source_apple">Classement Apple Music</string>
+    <string name="map_source_yt">Meilleurs titres YouTube Music</string>
+    <string name="map_source_kworb">Écoutes Spotify via kworb</string>
+    <string name="map_streams_today_delta">%1$s écoutes aujourd\'hui · %2$s</string>
+    <string name="map_streams_today">%1$s écoutes aujourd\'hui</string>
+    <string name="map_radio">Radio</string>
+    <string name="map_search_hint">Chercher un pays ou un titre</string>
+    <string name="map_loading">Chargement des classements mondiaux…</string>
+    <string name="where_plays_menu">Où ça joue</string>
+    <string name="where_plays_label">Où ça joue</string>
+    <string name="where_plays_countries_in_top">pays dans le top</string>
+    <string name="where_plays_consecutive_days">jours consécutifs</string>
+    <string name="where_plays_streams_today">écoutes aujourd\'hui</string>
+    <string name="where_plays_on_map">Sur la carte</string>
+    <string name="where_plays_greener_better">Plus vert = meilleur rang</string>
+    <string name="where_plays_rank_today">N° %1$d aujourd\'hui</string>
+    <string name="where_plays_empty">Absent aujourd\'hui des tops des %1$d pays suivis par Dezzy</string>
+    <string name="where_plays_disclaimer">Classements Apple Music et écoutes Spotify (kworb). Mis à jour une fois par jour.</string>
+    <string name="roulette_spin_again">Relancer</string>
+    <string name="roulette_empty">Écoutez quelques titres d\'abord pour lancer la roulette</string>
+    <string name="roulette_empty_liked">Aucun titre aimé encore. Touchez le cœur d\'un titre pour le faire tourner ici</string>
+    <string name="roulette_skip">Passer l\'animation</string>
+    <string name="roulette_needle_title">Posez l\'aiguille</string>
+    <string name="roulette_needle_body">Faites glisser le bras sur le disque pour découvrir lequel c\'est.</string>
+    <string name="roulette_groove">Vous entrez dans le sillon</string>
+    <string name="roulette_never_title">Tout neuf</string>
+    <string name="roulette_never_body">Vous ne l\'avez pas encore écouté. Ce sera la première fois.</string>
+    <string name="roulette_times_body">En 30 jours. Chaque disque empilé correspond à une écoute. La dernière était %1$s.</string>
+    <string name="roulette_before_title">Précédemment</string>
+    <string name="roulette_before_body">%1$s, par %2$s. Balayez la boîte pour voir les autres.</string>
+    <plurals name="roulette_count_recent">
+        <item quantity="one">%d titre récent</item>
+        <item quantity="other">%d titres récents</item>
+    </plurals>
+    <plurals name="roulette_count_liked">
+        <item quantity="one">%d titre aimé</item>
+        <item quantity="other">%d titres aimés</item>
+    </plurals>
+    <plurals name="roulette_count_all">
+        <item quantity="one">%d titre à vous</item>
+        <item quantity="other">%d titres à vous</item>
+    </plurals>
+    <plurals name="roulette_times">
+        <item quantity="one">%d fois</item>
+        <item quantity="other">%d fois</item>
+    </plurals>
+</resources>

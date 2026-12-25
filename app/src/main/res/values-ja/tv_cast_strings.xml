@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cast_tv_no_video">この曲には公式動画がありません</string>
+    <string name="cast_tv_no_sync">この動画と歌詞を同期できませんでした</string>
+    <string name="cast_tv_unsupported">テレビがこのファイルを再生できないためスキップしました</string>
+    <string name="cast_tv_radio_codec">テレビがこの局を再生できないため、この端末で再生を続けます</string>
+    <string name="cast_tv_radio_dropped">テレビでラジオ局が停止したため、この端末で再生を続けます</string>
+    <string name="cast_tv_external_failed">%1$s で再生できませんでした</string>
+    <string name="cast_roku_open_channel">Rokuが制限モードになっています。接続するにはテレビでDezzyチャンネルを開いてください。</string>
+    <string name="cast_roku_not_installed">このRokuにはDezzyチャンネルがインストールされていません。</string>
+</resources>

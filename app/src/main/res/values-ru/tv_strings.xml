@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tv_welcome">Добро пожаловать\nв Dezzy</string>
+    <string name="tv_skip_phone">Использовать Dezzy без телефона</string>
+    <plurals name="tv_ledger_songs">
+        <item quantity="one">%d трек</item>
+        <item quantity="few">%d трека</item>
+        <item quantity="many">%d треков</item>
+        <item quantity="other">%d трека</item>
+    </plurals>
+    <plurals name="tv_ledger_minutes">
+        <item quantity="one">%d минута</item>
+        <item quantity="few">%d минуты</item>
+        <item quantity="many">%d минут</item>
+        <item quantity="other">%d минуты</item>
+    </plurals>
+    <plurals name="tv_song_count">
+        <item quantity="one">%d трек</item>
+        <item quantity="few">%d трека</item>
+        <item quantity="many">%d треков</item>
+        <item quantity="other">%d трека</item>
+    </plurals>
+    <string name="tv_pair_step_open">Открой Dezzy на телефоне и перейди в Настройки → Интеграция устройств → Добавить устройство</string>
+    <string name="tv_sync_away">Телефон не найден рядом. Открой Dezzy на нём в той же сети Wi-Fi.</string>
+    <string name="tv_sync_failed">Не удалось синхронизировать. Убедись, что Dezzy обновлён на обоих устройствах, и попробуй снова.</string>
+    <plurals name="tv_sync_minutes_ago">
+        <item quantity="one">Синхронизировано %d минуту назад</item>
+        <item quantity="few">Синхронизировано %d минуты назад</item>
+        <item quantity="many">Синхронизировано %d минут назад</item>
+        <item quantity="other">Синхронизировано %d минуты назад</item>
+    </plurals>
+    <plurals name="tv_sync_copying">
+        <item quantity="one">Копируется %d трек на этот ТВ…</item>
+        <item quantity="few">Копируется %d трека на этот ТВ…</item>
+        <item quantity="many">Копируется %d треков на этот ТВ…</item>
+        <item quantity="other">Копируется %d трека на этот ТВ…</item>
+    </plurals>
+    <string name="tv_link_title">Dezzy на телевизоре</string>
+    <string name="tv_mochy">Dezzy</string>
+    <string name="tv_mochy_support">Поддержать Mochy</string>
+    <string name="tv_menu_unreachable">Не удалось подключиться к %1$s. Убедись, что на нём открыт Dezzy.</string>
+    <string name="tv_link_status_waiting">Ожидание запуска Dezzy на устройстве</string>
+    <string name="tv_pair_address_hint">192.168.1.20</string>
+</resources>

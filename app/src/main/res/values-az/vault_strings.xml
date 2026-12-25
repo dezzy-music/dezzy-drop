@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vault_title">Seyf</string>
+    <string name="vault_unlock_title">Seyfi aç</string>
+    <string name="vault_unlock_subtitle">Gizli videolarınızı görmək üçün siz olduğunuzu təsdiqləyin.</string>
+    <string name="vault_unlock_failed">Seyfi açmaq olmadı.</string>
+    <string name="vault_locked_hint">Seyf kilidlidir. Kilidi açandan sonra onu yalnız Dezzy aça bilər.</string>
+    <string name="vault_empty_title">Seyfiniz boşdur</string>
+    <string name="vault_empty_body">Heç bir fayl menecerinin, qalereyanın və ya başqa tətbiqin görə bilmədiyi videoları burada saxlayın. Videonun menyusunda \"Seyfə köçür\" seçin.</string>
+    <string name="vault_data_warning">Dezzy-nin məlumatlarını təmizləsəniz və ya tətbiqi silsəniz, seyfdəki videolar itir. Onlar ehtiyat nüsxələrə daxil deyil.</string>
+    <string name="vault_pin_create_title">Seyf üçün PIN yaradın</string>
+    <string name="vault_pin_create_body">Telefonunuzda ekran kilidi yoxdur, ona görə seyf öz PIN-ini işlədəcək (ən azı 4 rəqəm).</string>
+    <string name="vault_pin_enter_title">Seyf PIN-i</string>
+    <string name="vault_pin_label">PIN</string>
+    <string name="vault_pin_confirm_label">PIN-i təkrarla</string>
+    <string name="vault_pin_wrong">PIN səhvdir.</string>
+    <string name="vault_pin_mismatch">PIN-lər uyğun gəlmir və ya çox qısadır.</string>
+    <string name="vault_take_out">Seyfdən çıxar</string>
+    <string name="vault_delete_title">Bu video silinsin?</string>
+    <string name="vault_delete_body">Seyfdən həmişəlik silinir. Onu bərpa etmək olmaz.</string>
+    <string name="vault_taken_out">Hazırdır: video Movies/Dezzy qovluğundadır.</string>
+    <string name="vault_take_out_failed">Videonu çıxarmaq olmadı. Hələ seyfdədir.</string>
+    <string name="vault_deleted">Video seyfdən silindi.</string>
+    <string name="vault_play_failed">Bu videonu oxutmaq olmadı.</string>
+    <string name="vault_move_to">Seyfə köçür</string>
+    <string name="vault_move_supporting">Şifrələnir və qalereyadan silinir</string>
+    <string name="vault_moved">Video seyfə köçürüldü.</string>
+    <string name="vault_moved_original_kept">Video seyfdədir, amma orijinalı silmək olmadı.</string>
+    <string name="vault_move_failed">Seyfə köçürmək olmadı. Orijinal yerində qalır.</string>
+    <string name="vault_moved_count">Seyfə köçürülən video: %1$d.</string>
+    <string name="vault_save_downloads_title">Endirmələri birbaşa seyfdə saxla</string>
+    <string name="vault_save_downloads_body">Endirilən videolar şifrələnir və qalereyada görünmür.</string>
+</resources>

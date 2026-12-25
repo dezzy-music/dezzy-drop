@@ -25,14 +25,19 @@ import kotlinx.coroutines.flow.mapLatest
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import com.mochyy.mochymusic.R
+import com.mochyy.mochymusic.i18n.appText
+import androidx.annotation.StringRes
 
 // which slice, the key is its part of the routes and of the song lists' names and the label names the queue its songs play in
-enum class LibraryShelfKind(val key: String, val label: String) {
+enum class LibraryShelfKind(val key: String, @StringRes private val labelRes: Int) {
     /** Downloads and files imported from the phone. */
-    Local("local", "Local & downloaded"),
+    Local("local", R.string.library_tab_local),
 
     /** Songs the player kept whole in its cache while streaming them. */
-    Cached("cached", "Cached"),
+    Cached("cached", R.string.ap_pl_cached);
+
+    val label: String get() = appText(labelRes)
 }
 
 // one slice of the library and everything that comes from its songs, refreshartists runs while the artists are watched for artists nothing else fetches pictures for

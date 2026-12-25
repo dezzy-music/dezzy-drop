@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mapv2_today">HOJE NO MUNDO</string>
+    <string name="mapv2_progress">de %1$d países</string>
+    <string name="mapv2_number_ones">Os nº 1</string>
+    <string name="mapv2_your_music">Sua música · %1$d</string>
+    <string name="mapv2_checking_music">Procurando sua música nas paradas…</string>
+    <string name="mapv2_no_matches">Suas músicas ainda não estão nestas paradas. Explore os nº 1 do mundo.</string>
+    <string name="mapv2_unavailable">Paradas indisponíveis</string>
+    <string name="mapv2_try_later">As paradas por país aparecerão quando houver conexão.</string>
+    <string name="mapv2_saved">Mostrando paradas salvas. Elas serão atualizadas quando estiverem disponíveis de novo.</string>
+    <string name="mapv2_country_rank">%1$s · nº %2$d</string>
+    <string name="mapv2_country_empty">Ainda não há parada disponível para este país.</string>
+    <string name="mapv2_youtube_music">YouTube Music</string>
+    <string name="mapv2_country_top">TOP %1$d · HOJE</string>
+    <string name="mapv2_preparing">Carregando músicas…</string>
+    <string name="mapv2_unplayable">Algumas músicas não puderam ser encontradas para reprodução.</string>
+    <string name="mapv2_artist_streams">%1$s · %2$s reproduções no último dia</string>
+    <string name="expv2_top_song">Nº 1 em %1$s: %2$s</string>
+    <string name="expv2_one_year">há 1 ano</string>
+    <string name="expv2_no_past">O que você ouviu há um ano aparecerá aqui.</string>
+    <string name="expv2_no_week">Ouça um pouco para ver sua semana aqui.</string>
+    <string name="expv2_no_book">Comece um livro e volte aqui para continuar ouvindo.</string>
+    <string name="expv2_resume">CONTINUAR OUVINDO</string>
+    <string name="expv2_today_experience">HOJE · %1$s</string>
+    <string name="expv2_world_headline">O que está tocando\nem %1$d países</string>
+</resources>

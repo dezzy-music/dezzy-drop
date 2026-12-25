@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dispositivos_btn_desc">Dispositivos</string>
+    <string name="dispositivos_btn_searching">Buscando aparatos</string>
+    <string name="dispositivos_btn_connected">Suena en %1$s</string>
+    <string name="dispositivos_btn_lost">Se cortó la conexión. Toca para reintentar</string>
+    <string name="dispositivos_retry">Toca para reintentar</string>
+    <string name="dispositivos_here">Suena aquí</string>
+    <string name="dispositivos_switching">Pasando a %1$s</string>
+    <string name="dispositivos_switch_note">La canción sigue donde iba, en el mismo segundo.</string>
+    <string name="dispositivos_failed">No se pudo conectar con %1$s. Volvió a %2$s.</string>
+    <string name="dispositivos_play_on">Reproducir en %1$s</string>
+    <string name="dispositivos_notice_title">Transmitiendo a %1$s</string>
+    <string name="dispositivos_notice_text">Tu celular es el control</string>
+    <string name="dispositivos_notice_change">Cambiar</string>
+</resources>

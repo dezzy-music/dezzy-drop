@@ -26,7 +26,6 @@ import androidx.compose.material.icons.rounded.Pause
 import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.SkipNext
 import androidx.compose.material.icons.rounded.SkipPrevious
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -68,6 +67,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.util.lerp
 import com.mochyy.mochymusic.R
+import com.mochyy.mochymusic.ui.component.SkeletonMark
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
@@ -390,11 +390,7 @@ private fun RowScope.ElasticControlButton(
         contentAlignment = Alignment.Center,
     ) {
         if (isBuffering) {
-            CircularProgressIndicator(
-                modifier = Modifier.size(28.dp),
-                color = contentColor,
-                strokeWidth = 3.dp,
-            )
+            SkeletonMark(modifier = Modifier.size(28.dp), color = contentColor)
         } else {
             Icon(
                 imageVector = icon,

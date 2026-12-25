@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="car_tab_recent">Son</string>
+    <string name="car_liked">Bəyənilən mahnılar</string>
+    <string name="car_playlists">Pleylistlər</string>
+    <string name="car_lyrics_on_player">Pleyerdə</string>
+    <string name="car_home_empty">Telefonunuzda bir neçə mahnı oxudun, seçimləriniz burada görünəcək!</string>
+    <string name="car_recent_lists">Albomlar və pleylistlər</string>
+    <string name="car_recent_empty">Oxutduğunuz mahnılar burada görünür.</string>
+    <string name="car_list_empty">Burada hələ heç nə yoxdur.</string>
+    <string name="car_couldnt_load">Yükləmək olmadı. Bağlantını yoxlayıb yenidən cəhd edin.</string>
+    <string name="car_lyrics_none">Bu mahnı üçün mətn yoxdur.</string>
+    <string name="car_lyrics_player_on">mahnı mətni indi sürüş zamanı pleyerdə görünə bilər, amma hələ betadır!</string>
+    <string name="car_lyrics_player_off">Pleyerdə mahnı mətni sönülüdür.</string>
+    <string name="car_pair_code">Qoşulma kodu</string>
+    <string name="car_pair_how">Necə qoşulmalı</string>
+    <string name="car_pair_steps">Digər telefonda Dezzy-ni açın, Ayarlar › Cihaz inteqrasiyası › Cihaz əlavə et bölməsinə keçin və bu kodu yazın. Hər iki telefon eyni Wi-Fi-da olmalıdır.</string>
+    <string name="car_pair_waiting">Qoşulmayıb. Telefonun qoşulması gözlənilir.</string>
+    <string name="car_pair_connected">%1$s cihazına qoşulub</string>
+    <string name="car_pair_getting_code">Kod hazırlanır…</string>
+    <plurals name="car_pair_connected_more">
+        <item quantity="one">%1$s və daha %2$d telefona qoşulub</item>
+        <item quantity="other">%1$s və daha %2$d telefona qoşulub</item>
+    </plurals>
+</resources>

@@ -15,7 +15,7 @@
     <string name="supplemental_online_search_failed">No se pudo buscar en línea. Revisa tu conexión.</string>
     <string name="supplemental_search_nothing">Sin resultados para “%1$s”.</string>
     <string name="supplemental_playlist_suggestions_empty">Añade algunas canciones primero y te sugeriremos más del mismo estilo.</string>
-    <string name="supplemental_playlist_suggestions_failed">Sin sugerencias por el momento.</string>
+    <string name="supplemental_playlist_suggestions_failed">No hay sugerencias por ahora. Revisa tu conexión o busca una canción arriba.</string>
     <string name="supplemental_library_search_empty">Tu biblioteca está vacía. Busca arriba para encontrar canciones.</string>
     <string name="supplemental_add_songs_failed">No se pudieron añadir las canciones. Inténtalo de nuevo.</string>
     <string name="supplemental_update_personal">¡Actualización disponible, %1$s!</string>

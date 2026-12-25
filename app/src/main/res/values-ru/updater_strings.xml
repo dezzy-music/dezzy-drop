@@ -1,4 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="update_notifications">Включить уведомления об обновлениях</string>
+    <string name="update_includes_features">Это обновление включает новые функции и свежие улучшения из mochy-music %1$s. Подробнее: %2$s.</string>
+    <string name="mochy_music_version">Версия Dezzy %1$s</string>
+    <string name="mochy_music_title">Dezzy</string>
+    <string name="developer_name">mochyDH P ASHOKAN</string>
+    <string name="collaborator_tboyke">T-Boyke</string>
+    <string name="update_allow_unknown_apps">Разреши Dezzy установку неизвестных приложений в Настройках, затем вернись и снова нажми «Установить здесь».</string>
 </resources>

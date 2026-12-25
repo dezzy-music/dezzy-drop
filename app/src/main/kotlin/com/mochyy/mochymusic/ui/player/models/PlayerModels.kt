@@ -12,6 +12,8 @@ data class TransportState(
     val canSkipNext: Boolean = true,
     val canSkipPrevious: Boolean = true,
     val playbackState: Int = Player.STATE_IDLE,
+    /** shuffle is on and mixing in songs that go with the list */
+    val smartShuffle: Boolean = false,
 )
 
 @Immutable
@@ -37,6 +39,8 @@ data class QueueItemData(
     val isAutoplay: Boolean = false,
     /** Queued by the user with "Add to Queue" / "Play next" - the queue's Next in Queue section. */
     val isManual: Boolean = false,
+    /** put there by smart shuffle, not one of the list's own. */
+    val isSmart: Boolean = false,
 )
 
 @Immutable

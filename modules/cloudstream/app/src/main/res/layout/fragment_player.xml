@@ -59,6 +59,7 @@
             tools:visibility="visible" />
 
         <ProgressBar
+            android:indeterminateDrawable="@drawable/skeleton_bar"
             android:id="@+id/main_load"
             android:layout_width="50dp"
             android:layout_height="50dp"

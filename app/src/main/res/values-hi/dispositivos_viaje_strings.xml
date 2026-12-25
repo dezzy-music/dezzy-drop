@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dispositivos_btn_searching">डिवाइस खोजे जा रहे हैं</string>
+    <string name="dispositivos_btn_lost">कनेक्शन टूटा। फिर कोशिश करने के लिए टैप करें</string>
+    <string name="dispositivos_retry">फिर कोशिश करने के लिए टैप करें</string>
+    <string name="dispositivos_switch_note">गाना उसी सेकंड से चलता रहता है।</string>
+    <string name="dispositivos_failed">%1$s से कनेक्ट नहीं हो सका। %2$s पर वापस।</string>
+    <string name="dispositivos_play_on">%1$s पर चलाएँ</string>
+    <string name="dispositivos_notice_text">आपका फ़ोन रिमोट है</string>
+</resources>

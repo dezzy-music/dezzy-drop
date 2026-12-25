@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="smart_shuffle_off_text">按歌单原本顺序播放。</string>
+    <string name="smart_shuffle_normal_text">仅打乱播放你自己的歌曲。</string>
+    <string name="smart_shuffle_smart">智能</string>
+    <string name="smart_shuffle_smart_text">将你的歌曲与契合此歌单的新歌穿插播放。</string>
+    <string name="smart_shuffle_offline">需要网络连接，联网后将自动恢复。</string>
+    <string name="smart_shuffle_amount">新歌比例</string>
+    <string name="smart_shuffle_amount_text">每 %1$d 首你的歌插入 1 首</string>
+    <string name="smart_shuffle_few">少量</string>
+    <string name="smart_shuffle_on_toast">已开启智能随机</string>
+    <string name="smart_shuffle_for_list">推荐给此歌单</string>
+    <string name="smart_shuffle_mixing">正在融入你的歌单</string>
+    <string name="smart_shuffle_add">添加到歌单</string>
+    <string name="smart_shuffle_remove">不再向此歌单推荐</string>
+    <string name="smart_shuffle_added">已添加到 %1$s</string>
+    <string name="smart_shuffle_removed">不会再向此歌单推荐这首歌</string>
+</resources>

@@ -122,7 +122,7 @@ class AutoBackupWorker(
         val notification =
             NotificationCompat
                 .Builder(context, NOTIFICATION_CHANNEL_ID)
-                .setSmallIcon(com.mochyy.mochymusic.utils.AppIcons.smallIconRes(context))
+                .apply { com.mochyy.mochymusic.utils.AppIcons.applySmallIcon(this, context) }
                 .setContentTitle(context.getString(titleRes))
                 .setAutoCancel(true)
                 .build()

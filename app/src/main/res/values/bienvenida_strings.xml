@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="intro_face_mochy" translatable="false">Mochy</string>
+    <string name="intro_face_dezzy" translatable="false">Dezzy</string>
+    <string name="intro_lang_title">What language should we speak?</string>
+    <string name="intro_lang_sub">You can change it any time.</string>
+    <string name="intro_lang_phone">Your phone\'s language</string>
+    <string name="intro_lang_en">English</string>
+    <string name="intro_lang_es">Spanish</string>
+    <string name="intro_lang_ru">Russian</string>
+    <string name="intro_lang_de">German</string>
+    <string name="intro_lang_az">Azerbaijani</string>
+    <string name="intro_continue">Continue</string>
+    <string name="intro_face_title">How do you want to see it?</string>
+    <string name="intro_face_sub">Same app, same music. Only the design changes. Both faces work with a picture background.</string>
+    <string name="intro_face_mochy_desc">Black, glassy, with a floating bar</string>
+    <string name="intro_face_dezzy_desc">Warm, with the colors of your music</string>
+    <string name="intro_face_use_mochy">Use Mochy</string>
+    <string name="intro_face_use_dezzy">Use Dezzy</string>
+    <string name="intro_face_full_hint">Tap one to see it full screen</string>
+    <string name="intro_face_swipe">Swipe to see the other one.</string>
+    <string name="intro_face_close">Close</string>
+    <string name="intro_look_title">Make it yours</string>
+    <string name="intro_look_sub">Background and color. Or skip it and carry on.</string>
+    <string name="intro_look_light">Light</string>
+    <string name="intro_look_dark">Dark</string>
+    <string name="intro_look_image">Your picture</string>
+    <string name="intro_look_color">Color</string>
+    <string name="intro_color_song">Song</string>
+    <string name="intro_color_neutral">Neutral</string>
+    <string name="intro_color_ocean">Ocean</string>
+    <string name="intro_color_forest">Forest</string>
+    <string name="intro_color_sunset">Sunset</string>
+    <string name="intro_look_image_failed">That picture could not be used. Try another one.</string>
+    <string name="intro_skip">Skip</string>
+</resources>

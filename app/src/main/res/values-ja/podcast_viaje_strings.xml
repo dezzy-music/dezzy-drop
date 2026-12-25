@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="podcast_viaje_word_detective">探偵</string>
+    <string name="podcast_viaje_word_onair">オンエア</string>
+    <string name="podcast_viaje_word_scene">シーン</string>
+    <string name="podcast_viaje_word_take">テイク</string>
+    <string name="podcast_viaje_word_roll">ロール</string>
+    <string name="podcast_viaje_word_tape">立入禁止</string>
+    <string name="podcast_viaje_terror">真夜中の恐怖</string>
+    <string name="podcast_viaje_terror_sub">勇気のある方のみ</string>
+    <string name="podcast_viaje_terror_query">ホラー</string>
+    <string name="podcast_viaje_wall">すべての扉</string>
+    <string name="podcast_viaje_classic">クラシック一覧</string>
+    <string name="podcast_viaje_doors">扉に戻る</string>
+    <string name="podcast_viaje_hint">スワイプして扉を切り替え、タップして開く</string>
+    <string name="podcast_viaje_wall_hint">扉をタップして選択、スワイプしてさらに表示</string>
+    <string name="podcast_viaje_door_desc">扉: %1$s</string>
+</resources>

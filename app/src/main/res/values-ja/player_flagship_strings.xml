@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="flagship_output_speaker">内蔵スピーカー</string>
+    <string name="flagship_output_bluetooth">Bluetooth</string>
+    <string name="flagship_output_hdmi">HDMI</string>
+    <string name="flagship_output_change">再生先を変更</string>
+    <string name="flagship_next">次の曲</string>
+    <string name="flagship_previous">前の曲</string>
+    <string name="flagship_back_ten">10秒戻る</string>
+    <string name="flagship_layout_three">前へ・再生・次へ</string>
+    <string name="flagship_layout_three_caption">周囲に何もない大きな3つのボタン</string>
+    <string name="flagship_layout_ten">10秒スキップ付き</string>
+    <string name="flagship_layout_ten_caption">前後に10秒ジャンプ、丸い再生ボタン</string>
+    <string name="flagship_layout_queue_repeat">キューとリピート付き</string>
+    <string name="flagship_layout_queue_repeat_caption">外側にキューとリピート、丸い再生ボタン</string>
+</resources>

@@ -30,23 +30,26 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import timber.log.Timber
+import java.util.concurrent.atomic.AtomicInteger
 
 /** the bluetooth codec android picked for the headphones playing now; android keeps that call for its own settings, so it's looked up by name and some phones refuse it */
-class BluetoothCodecWatcher(context: Context) {
+class BluetoothCodecWatcher(context: Context, private val activeDevice: (() -> AudioDeviceInfo?)? = null) {
 
     sealed interface State {
         data object None : State
         data class NeedsPermission(val device: String) : State
         data class LeAudio(val device: String) : State
         data class Unknown(val device: String) : State
-        data class Known(val device: String, val codec: BluetoothCodec) : State
+        data class Known(val device: String, val codec: BluetoothCodec, val deviceId: Int? = null) : State
     }
 
     private val app = context.applicationContext
     private val audio = app.getSystemService(AudioManager::class.java)
     private val main = Handler(Looper.getMainLooper())
-    private var scope: CoroutineScope? = null
-    private var proxy: BluetoothA2dp? = null
+    @Volatile private var scope: CoroutineScope? = null
+    @Volatile private var proxy: BluetoothA2dp? = null
+    private var connecting = false
+    private val reads = AtomicInteger()
 
     private val _state = MutableStateFlow<State>(State.None)
     val state: StateFlow<State> = _state.asStateFlow()
@@ -62,13 +65,28 @@ class BluetoothCodecWatcher(context: Context) {
             @Suppress("DEPRECATION")
             val status = intent.getParcelableExtra<Parcelable>(ExtraCodecStatus)
             val parsed = status?.let(BluetoothCodec::fromStatus)
-            val device = (_state.value as? State.Known)?.device ?: (_state.value as? State.Unknown)?.device
-            if (parsed != null && device != null) _state.value = State.Known(device, parsed) else refresh()
+            @Suppress("DEPRECATION")
+            val sender = intent.getParcelableExtra<BluetoothDevice>(BluetoothDevice.EXTRA_DEVICE)
+            val output = a2dpOutput()
+            val matches = hasPermission() && output != null && sender != null &&
+                runCatching { output.address.isNotBlank() && output.address.equals(sender.address, ignoreCase = true) }.getOrDefault(false)
+            if (parsed != null && matches) {
+                reads.incrementAndGet()
+                _state.value = State.Known(nameOf(output), parsed, output.id)
+            } else {
+                if (intent.action == ActionCodecChanged && (matches || sender == null)) _state.value = State.None
+                refresh()
+            }
         }
     }
 
     private val profileListener = object : BluetoothProfile.ServiceListener {
         override fun onServiceConnected(profile: Int, proxy: BluetoothProfile) {
+            connecting = false
+            if (scope == null) {
+                closeProxy(proxy)
+                return
+            }
             this@BluetoothCodecWatcher.proxy = proxy as? BluetoothA2dp
             refresh()
         }
@@ -89,7 +107,6 @@ class BluetoothCodecWatcher(context: Context) {
         }
         // these come from the bluetooth app, not the system, so a not-exported receiver would never hear them
         runCatching { ContextCompat.registerReceiver(app, receiver, filter, ContextCompat.RECEIVER_EXPORTED) }
-        connectProxy()
         refresh()
     }
 
@@ -98,48 +115,64 @@ class BluetoothCodecWatcher(context: Context) {
         scope = null
         runCatching { audio?.unregisterAudioDeviceCallback(devices) }
         runCatching { app.unregisterReceiver(receiver) }
-        proxy?.let { p -> runCatching { app.getSystemService(BluetoothManager::class.java)?.adapter?.closeProfileProxy(BluetoothProfile.A2DP, p) } }
+        proxy?.let(::closeProxy)
         proxy = null
+        connecting = false
+        _state.value = State.None
+    }
+
+    private fun closeProxy(proxy: BluetoothProfile) {
+        runCatching { app.getSystemService(BluetoothManager::class.java)?.adapter?.closeProfileProxy(BluetoothProfile.A2DP, proxy) }
     }
 
     /** call again once the nearby devices permission is granted */
     fun refresh() {
         val scope = scope ?: return
-        scope.launch { _state.value = read() }
+        val readId = reads.incrementAndGet()
+        scope.launch {
+            val result = read()
+            main.post { if (this@BluetoothCodecWatcher.scope === scope && reads.get() == readId) _state.value = result }
+        }
         if (proxy == null) connectProxy()
     }
 
     private fun connectProxy() {
-        if (!hasPermission()) return
-        runCatching {
+        if (connecting || !hasPermission()) return
+        connecting = runCatching {
             app.getSystemService(BluetoothManager::class.java)?.adapter
-                ?.getProfileProxy(app, profileListener, BluetoothProfile.A2DP)
-        }
+                ?.getProfileProxy(app, profileListener, BluetoothProfile.A2DP) == true
+        }.getOrDefault(false)
     }
 
-    private fun hasPermission(): Boolean = Build.VERSION.SDK_INT < Build.VERSION_CODES.S ||
+    internal fun hasPermission(): Boolean = Build.VERSION.SDK_INT < Build.VERSION_CODES.S ||
         ContextCompat.checkSelfPermission(app, Manifest.permission.BLUETOOTH_CONNECT) == PackageManager.PERMISSION_GRANTED
 
+    private fun outputs() = runCatching { audio?.getDevices(AudioManager.GET_DEVICES_OUTPUTS)?.toList() }.getOrNull().orEmpty()
+
+    private fun a2dpOutput() = activeDevice?.invoke()?.takeIf { it.type == AudioDeviceInfo.TYPE_BLUETOOTH_A2DP }
+        ?: outputs().firstOrNull { it.type == AudioDeviceInfo.TYPE_BLUETOOTH_A2DP }
+
+    private fun nameOf(output: AudioDeviceInfo) = output.productName?.toString()?.trim().orEmpty().ifEmpty { "Bluetooth" }
+
     private fun read(): State {
-        val outputs = runCatching { audio?.getDevices(AudioManager.GET_DEVICES_OUTPUTS)?.toList() }.getOrNull().orEmpty()
-        val a2dp = outputs.firstOrNull { it.type == AudioDeviceInfo.TYPE_BLUETOOTH_A2DP }
+        val a2dp = a2dpOutput()
         if (a2dp == null) {
-            val le = outputs.firstOrNull { it.type == AudioDeviceInfo.TYPE_BLE_HEADSET || it.type == AudioDeviceInfo.TYPE_BLE_SPEAKER }
+            val le = outputs().firstOrNull { it.type == AudioDeviceInfo.TYPE_BLE_HEADSET || it.type == AudioDeviceInfo.TYPE_BLE_SPEAKER }
             return le?.let { State.LeAudio(it.productName?.toString().orEmpty()) } ?: State.None
         }
-        val name = a2dp.productName?.toString()?.trim().orEmpty().ifEmpty { "Bluetooth" }
+        val name = nameOf(a2dp)
         if (!hasPermission()) return State.NeedsPermission(name)
         val codec = proxy?.let { p -> codecOf(p, a2dp) }
         // the broadcast may already have told us, keep that rather than forgetting it
-        val known = (_state.value as? State.Known)?.takeIf { it.device == name }
-        return codec?.let { State.Known(name, it) } ?: known ?: State.Unknown(name)
+        val known = (_state.value as? State.Known)?.takeIf { it.deviceId == a2dp.id }
+        return codec?.let { State.Known(name, it, a2dp.id) } ?: known ?: State.Unknown(name)
     }
 
     @SuppressLint("MissingPermission")
     private fun codecOf(proxy: BluetoothA2dp, output: AudioDeviceInfo): BluetoothCodec? = runCatching {
         val connected = proxy.connectedDevices
         val device = connected.firstOrNull { output.address.isNotEmpty() && it.address.equals(output.address, ignoreCase = true) }
-            ?: connected.firstOrNull()
+            ?: connected.singleOrNull()?.takeIf { output.address.isEmpty() }
             ?: return null
         val status = proxy.javaClass.getMethod("getCodecStatus", BluetoothDevice::class.java).invoke(proxy, device)
         status?.let(BluetoothCodec::fromStatus)

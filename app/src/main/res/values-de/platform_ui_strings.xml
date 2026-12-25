@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="platform_generated_empty">Nichts hier passt zu „%1$s“</string>
+    <string name="platform_duration_hours_minutes">%1$d Std. %2$d Min.</string>
+    <string name="platform_duration_minutes">%1$d Min.</string>
+    <string name="platform_stats_pair">%1$s · %2$s</string>
+    <string name="platform_artist_monthly_listeners">%1$s monatliche Hörer</string>
+    <string name="platform_stats_ruler_description">Zeigt %1$s. Ziehen, um einen anderen Zeitraum zu wählen.</string>
+    <string name="platform_volume_level">Lautstärke</string>
+    <string name="platform_audio_available">Verfügbar</string>
+    <string name="platform_external_speaker">Externer Lautsprecher</string>
+    <string name="platform_audio_load_failed">Geräte konnten nicht geladen werden: %1$s</string>
+    <string name="platform_cast_play_first">Spiel zuerst einen Song ab, um zu streamen</string>
+    <string name="platform_cast_active">Streaming aktiv</string>
+    <string name="platform_cast_target">Streamen an</string>
+    <string name="platform_cast_none">Keine Cast-Geräte gefunden</string>
+    <string name="platform_cast_same_wifi">Achte darauf, dass dein Gerät im selben WLAN ist</string>
+</resources>

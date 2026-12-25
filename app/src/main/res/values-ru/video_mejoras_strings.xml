@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Texts for the parts adapted from Flow by A-EDev (https://github.com/Flow-Tube/Flow), GPL-3.0 -->
+<resources>
+    <string name="vid_description_started_streaming">Трансляция началась</string>
+    <string name="vid_live_watching_now">Сейчас смотрят</string>
+    <string name="vid_live_watching_short_template">Смотрят: %1$s</string>
+    <string name="vid_settings_quality_sizes">Показывать размер в меню качества</string>
+    <string name="vid_settings_quality_sizes_summary">Примерный расход данных для каждого качества</string>
+    <string name="vid_error_servers_unreachable">Не удалось связаться с видеосерверами YouTube</string>
+    <string name="vid_error_servers_unreachable_hint">Интернет работает, но эти серверы не ответили. Нажмите «Повторить» или смените сеть.</string>
+    <string name="vid_settings_resume_rewind_title">Перемотка назад при возобновлении</string>
+    <string name="vid_settings_resume_rewind_summary">Немного вернуться назад, когда видео продолжается после паузы</string>
+    <string name="vid_settings_resume_rewind_min_pause_title">Минимальная пауза</string>
+    <string name="vid_settings_resume_rewind_min_pause_summary">Перематывать только после паузы такой длины</string>
+    <string name="vid_settings_resume_rewind_any_pause">Любая пауза</string>
+    <string name="vid_duration_minutes_seconds">%1$d мин %2$d с</string>
+</resources>

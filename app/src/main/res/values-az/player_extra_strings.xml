@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="playback_logs_clip_label">Oxutma loqları</string>
+    <string name="storage_manage_done">Hazırdır</string>
+    <string name="storage_manage_song_single">mahnı</string>
+    <string name="ps_device_usb_audio">USB audio</string>
+    <string name="ps_device_usb_dac">USB DAC</string>
+    <string name="storage_manage_sort_by">Sıralama -</string>
+    <string name="storage_manage_sort_size">ölçü</string>
+    <string name="storage_manage_sort_name">ad</string>
+    <string name="storage_manage_sort_recent">son endirilənlər</string>
+    <string name="storage_manage_sort_most_played">ən çox oxunan</string>
+    <string name="storage_manage_sort_least_played">ən az oxunan</string>
+    <string name="storage_manage_remove_one">1 mahnını sil · %1$s</string>
+    <string name="storage_manage_remove_many">%1$d mahnını sil · %2$s</string>
+    <string name="storage_manage_confirm_remove_one">Bu endirmə silinsin?</string>
+    <string name="storage_manage_confirm_remove_many">%1$d endirmə silinsin?</string>
+    <string name="storage_manage_confirm_message">Bu telefondan silinir, amma kitabxananızda qalır və oxudanda yenidən yayımlanır.</string>
+    <string name="storage_manage_search_placeholder">Endirmələrdə axtar</string>
+    <string name="storage_manage_song_plural">mahnı</string>
+    <string name="storage_manage_empty_note">Hələ heç nə endirilməyib. Endirdiyiniz mahnılar burada görünür.</string>
+    <string name="storage_manage_no_match">\"%1$s\" üzrə endirmə tapılmadı.</string>
+    <string name="storage_manage_shelf_biggest">Ən böyük</string>
+    <string name="storage_manage_shelf_less_listened">Az dinlənən</string>
+    <string name="storage_manage_shelf_less_listened_sub">Çoxdan endirilib və demək olar ki, oxunmayıb</string>
+    <string name="storage_manage_unpick">Seçimi götür</string>
+    <string name="storage_manage_pick_all">Hamısını seç</string>
+    <string name="sheet_label_recents">son</string>
+    <string name="sheet_label_results">nəticə</string>
+    <string name="sheet_label_all">hamısı</string>
+</resources>

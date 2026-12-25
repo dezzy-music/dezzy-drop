@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dj_card_tagline">あなたのDJ · %1$s</string>
+    <string name="dj_card_today">今日は %1$s をかけます。</string>
+    <string name="dj_card_join3">%1$s、%2$s、%3$s</string>
+    <string name="dj_card_today_none">普段聴いている曲からセッションを作ります。</string>
+    <string name="dj_card_today_short">今日: %1$s 他 %2$d 曲</string>
+    <string name="dj_card_today_short_one">今日: %1$s</string>
+    <string name="dj_card_mood_cd">ムードを選択（現在: %1$s）</string>
+    <string name="dj_card_open_cd">あなたのDJ、ブースを開く</string>
+    <string name="dj_card_on_air">オンエア · %1$s</string>
+    <string name="dj_card_open">ブースを開く</string>
+    <string name="dj_card_follows">次は: %1$s。</string>
+    <plurals name="dj_card_talk_in">
+        <item quantity="other">あと %1$d 曲でまた話します。</item>
+    </plurals>
+    <string name="dj_card_end_title">セッションを終了しますか？</string>
+    <string name="dj_card_end_body">音楽はそのまま流れ続け、DJのトークだけが止まります。</string>
+    <string name="dj_card_keep">続ける</string>
+    <string name="dj_card_first_label">DJのご紹介</string>
+    <string name="dj_card_first_title">こんにちは、\nあなたのDJです</string>
+    <string name="dj_card_first_body">聴いている曲からセッションを組み、曲間にお話しします。ご自身のAPIキーをご利用ください。</string>
+    <string name="dj_card_first_short">ご自身のキーで利用</string>
+    <string name="dj_card_meet">会ってみる</string>
+    <string name="dj_card_offline_tag">あなたのDJ · %1$s · オフライン</string>
+    <string name="dj_card_offline_title">接続なし</string>
+    <string name="dj_card_offline_body">保存済みの音楽を流し、ネットが戻ったら声で戻ってきます。</string>
+    <string name="dj_card_offline_start">保存済みの音楽で始める</string>
+    <string name="dj_card_offline_none">DJがセッションを作るには接続してください</string>
+    <string name="dj_card_offline_short">保存済みの音楽を再生し続けます</string>
+</resources>

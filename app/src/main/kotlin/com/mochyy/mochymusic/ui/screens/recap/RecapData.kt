@@ -19,6 +19,7 @@ import java.time.format.TextStyle
 import java.time.temporal.ChronoUnit
 import java.util.Locale
 import kotlin.math.roundToInt
+import com.mochyy.mochymusic.i18n.appText
 
 /** The recap opens once a month has this many different songs in it. */
 internal const val RecapMinSongs = 10
@@ -253,7 +254,7 @@ internal object RecapRepository {
             return RecapSong(
                 id = id,
                 title = song.song.title,
-                artistName = song.artists.joinToString(", ") { it.name }.ifBlank { song.song.albumName ?: "Unknown artist" },
+                artistName = song.artists.joinToString(", ") { it.name }.ifBlank { song.song.albumName ?: appText(R.string.unknown_artist) },
                 artistThumbnailUrl = song.artists.firstNotNullOfOrNull { it.thumbnailUrl },
                 thumbnailUrl = song.song.thumbnailUrl,
                 playTimeMs = acc.ms,

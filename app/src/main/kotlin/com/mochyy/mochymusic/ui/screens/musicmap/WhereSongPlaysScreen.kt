@@ -6,6 +6,7 @@
 
 package com.mochyy.mochymusic.ui.screens.musicmap
 
+import android.net.Uri
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.RepeatMode
@@ -36,22 +37,18 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
-import android.net.Uri
-import androidx.compose.runtime.produceState
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.withContext
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -86,7 +83,7 @@ import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.navigation.NavController
 import coil3.compose.AsyncImage
-import com.mochyy.mochymusic.LocalAppBarHeight
+import com.mochyy.mochymusic.ui.screens.songdna.dnaBottomPadding
 import com.mochyy.mochymusic.LocalDatabase
 import com.mochyy.mochymusic.LocalPlayerConnection
 import com.mochyy.mochymusic.R
@@ -99,17 +96,20 @@ import com.mochyy.mochymusic.musicmap.SongCountryPresence
 import com.mochyy.mochymusic.musicmap.WhereSongPlaysSummary
 import com.mochyy.mochymusic.musicmap.WorldDots
 import com.mochyy.mochymusic.ui.component.OdometerNumber
+import com.mochyy.mochymusic.ui.component.SkeletonRows
 import com.mochyy.mochymusic.ui.screens.experiences.ExperienceSurface
-import com.mochyy.mochymusic.ui.screens.experiences.experiencePageColor
-import com.mochyy.mochymusic.ui.screens.experiences.LocalExperienceWallpaper
 import com.mochyy.mochymusic.ui.screens.experiences.GrainOverlay
-import com.mochyy.mochymusic.ui.theme.LocalAppPalette
+import com.mochyy.mochymusic.ui.screens.experiences.LocalExperienceWallpaper
+import com.mochyy.mochymusic.ui.screens.experiences.experiencePageColor
 import com.mochyy.mochymusic.ui.screens.experiences.rememberReduceMotion
 import com.mochyy.mochymusic.ui.theme.InterFontFamily
-import kotlinx.coroutines.flow.map
+import com.mochyy.mochymusic.ui.theme.LocalAppPalette
 import kotlin.math.cos
 import kotlin.math.hypot
 import kotlin.math.roundToInt
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.withContext
 
 private val WhereGreen = Color(0xFF88FF76)
 
@@ -132,7 +132,7 @@ fun WhereSongPlaysScreen(
     val database = LocalDatabase.current
     val playerConnection = LocalPlayerConnection.current
     val reduceMotion = rememberReduceMotion()
-    val bottomInset = LocalAppBarHeight.current
+    val bottomInset = dnaBottomPadding()
 
     val dbSong by remember(database, songId) { database.song(songId) }.collectAsState(initial = null)
     val playingMeta by remember(playerConnection) {
@@ -315,7 +315,7 @@ fun WhereSongPlaysScreen(
                             .padding(vertical = 64.dp),
                         contentAlignment = Alignment.Center,
                     ) {
-                        CircularProgressIndicator(color = palette.accent)
+                        SkeletonRows(color = palette.accent)
                     }
                 }
             } else if (data.presences.isEmpty()) {

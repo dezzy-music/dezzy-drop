@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dispositivos_btn_desc">Cihazlar</string>
+    <string name="dispositivos_btn_searching">Cihazlar axtarılır</string>
+    <string name="dispositivos_btn_connected">%1$s cihazında çalır</string>
+    <string name="dispositivos_btn_lost">Bağlantı kəsildi. Yenidən cəhd üçün toxunun</string>
+    <string name="dispositivos_retry">Yenidən cəhd üçün toxunun</string>
+    <string name="dispositivos_here">Burada çalır</string>
+    <string name="dispositivos_switching">%1$s cihazına keçilir</string>
+    <string name="dispositivos_switch_note">Mahnı eyni saniyədən davam edir.</string>
+    <string name="dispositivos_failed">%1$s cihazına qoşulmaq alınmadı. %2$s cihazına qayıdıldı.</string>
+    <string name="dispositivos_play_on">%1$s cihazında çal</string>
+    <string name="dispositivos_notice_title">%1$s cihazında səslənir</string>
+    <string name="dispositivos_notice_text">Telefonun pult kimidir</string>
+    <string name="dispositivos_notice_change">Dəyiş</string>
+</resources>

@@ -3,10 +3,17 @@ package com.mochyy.mochymusic.video.ui.screens.shorts
 
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.pager.VerticalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.material3.LinearProgressIndicator
@@ -45,7 +52,7 @@ import com.mochyy.mochymusic.video.ui.components.shared.CommentSortFilter
 import com.mochyy.mochymusic.video.ui.components.shared.FlowCommentsBottomSheet
 import com.mochyy.mochymusic.video.ui.components.shared.FlowDescriptionBottomSheet
 import com.mochyy.mochymusic.video.ui.components.shared.FlowErrorState
-import com.mochyy.mochymusic.video.ui.components.shared.FlowLoadingIndicator
+import com.mochyy.mochymusic.video.ui.components.shared.ShimmerBone
 import com.mochyy.mochymusic.video.ui.components.shared.MediaSheetSlot
 import com.mochyy.mochymusic.video.ui.components.shared.applyVideoCommentFilters
 import com.mochyy.mochymusic.video.ui.components.shared.defaultSheetExpandedHeight
@@ -171,7 +178,7 @@ fun ShortsScreen(
 
         when {
             uiState.isLoading && uiState.shorts.isEmpty() -> {
-                FlowLoadingIndicator()
+                ShortBones(Modifier.align(Alignment.BottomStart).padding(bottom = bottomNavOverlayPadding))
             }
 
             uiState.error != null && uiState.shorts.isEmpty() -> {
@@ -374,6 +381,28 @@ fun ShortsScreen(
                 contentColor = MaterialTheme.colorScheme.inverseOnSurface,
                 shape = MaterialTheme.shapes.medium,
             )
+        }
+    }
+}
+
+/** a short that is still on its way: the channel, the title and the buttons where they will appear */
+@Composable
+private fun ShortBones(modifier: Modifier = Modifier) {
+    Row(
+        modifier = modifier.fillMaxWidth().padding(16.dp),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.Bottom,
+    ) {
+        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
+                ShimmerBone(Modifier.size(36.dp), shape = CircleShape)
+                ShimmerBone(Modifier.width(120.dp).height(14.dp), shape = CircleShape)
+            }
+            ShimmerBone(Modifier.width(220.dp).height(14.dp), shape = CircleShape, delayMillis = 80)
+            ShimmerBone(Modifier.width(150.dp).height(14.dp), shape = CircleShape, delayMillis = 160)
+        }
+        Column(verticalArrangement = Arrangement.spacedBy(20.dp)) {
+            repeat(4) { ShimmerBone(Modifier.size(44.dp), shape = CircleShape, delayMillis = it * 80) }
         }
     }
 }

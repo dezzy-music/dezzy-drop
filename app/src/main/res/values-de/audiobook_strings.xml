@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ab_tab_podcasts">Podcasts</string>
+    <string name="ab_tab_audiobooks">Hörbücher</string>
+    <string name="ab_search_podcasts">Podcasts suchen</string>
+    <string name="ab_search_audiobooks">Hörbücher suchen</string>
+    <string name="ab_podcasts_coming_soon">Bald verfügbar</string>
+    <string name="ab_continue_reading">Weiterlesen</string>
+    <string name="ab_chapter_of">Kapitel %1$d von %2$d · noch %3$s</string>
+    <string name="ab_your_shelf">Dein Regal</string>
+    <string name="ab_free_librivox">Kostenlos auf LibriVox</string>
+    <string name="ab_in_english">Auf Englisch</string>
+    <string name="ab_add_from_files">Aus deinen Dateien hinzufügen</string>
+    <string name="ab_import_file">EPUB / Audio importieren</string>
+    <string name="ab_shelf_empty">Importiere ein EPUB 3 mit Audio oder eine .m4b/.mp3-Datei</string>
+    <string name="ab_offline_empty">LibriVox konnte nicht geladen werden. Prüfe deine Verbindung.</string>
+    <string name="ab_narrated_by">%1$s · gelesen von %2$s</string>
+    <string name="ab_stat_chapters">Kapitel</string>
+    <string name="ab_stat_hours">gesamt</string>
+    <string name="ab_stat_pages">Seiten</string>
+    <string name="ab_listen_and_read">Hören &amp; lesen</string>
+    <string name="ab_chapter_short">Kap. %1$d</string>
+    <string name="ab_footer_page_cap_speed">S. %1$d · Kap. %2$d · %3$s</string>
+    <string name="ab_footer_sleep_in">Schlaf in %1$d Min.</string>
+    <string name="ab_footer_sleep_chapter">Schlaf am Kapitelende</string>
+    <string name="ab_index">Inhalt</string>
+    <string name="ab_sleep_end_chapter">Kapitelende</string>
+    <string name="ab_approx_sync_notice">Ungefähre Synchro</string>
+    <string name="ab_voice_is_here">Die Stimme ist hier</string>
+    <string name="ab_voice_is_here_hint">Tippe auf den Satz, den du gerade hörst</string>
+    <string name="ab_reading_light">Leselicht</string>
+    <string name="ab_hours_fmt">%1$d Std.</string>
+    <string name="ab_mini_remaining">Kap. %1$d · noch %2$s</string>
+    <string name="ab_import_success">Zu deinem Regal hinzugefügt</string>
+    <string name="ab_import_error">Datei konnte nicht geöffnet werden</string>
+</resources>

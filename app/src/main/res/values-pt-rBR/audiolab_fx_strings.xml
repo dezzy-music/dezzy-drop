@@ -54,7 +54,7 @@
     <string name="fx_curve_steep">Íngreme</string>
     <string name="fx_curve">Curva</string>
     <string name="fx_volume_limit">Limite de volume</string>
-    <string name="fx_volume_note">Controla o volume próprio do Mochy (controle do player, fades e redução automática). O limite restringe o volume máximo que o app pode reproduzir.</string>
+    <string name="fx_volume_note">Controla o volume próprio do Dezzy (controle do player, fades e redução automática). O limite restringe o volume máximo que o app pode reproduzir.</string>
     <string name="fx_reverb_title">Reverberação</string>
     <string name="fx_reverb_room">Sala</string>
     <string name="fx_reverb_studio">Estúdio</string>
@@ -77,4 +77,5 @@
     <string name="fx_presets">Predefinições</string>
     <string name="fx_presets_place">Efeitos de áudio</string>
     <string name="fx_preset_hint">Passeio noturno de carro</string>
+    <string name="fx_atmos_sub">Reproduz faixas 5.1, 7.1 e Atmos como som 3D em qualquer fone, com o modelo de cabeça do Dezzy, em vez de reduzir para estéreo. A partir da próxima música.</string>
 </resources>

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="customise_widgets">الأدوات</string>
+    <string name="wst_size_large">كبير</string>
+    <string name="wst_size_square">مربع</string>
+    <string name="wst_size_bar">شريط</string>
+    <string name="wst_lyrics">الكلمات</string>
+    <string name="wst_background">الخلفية</string>
+    <string name="wst_bg_light">فاتح</string>
+    <string name="wst_bg_dark">غامق</string>
+    <string name="wst_bg_clear">واضح</string>
+    <string name="wst_continue">متابعة</string>
+    <string name="wst_save">احتفظ</string>
+    <string name="wst_back">رجوع</string>
+    <string name="wst_play">شغل</string>
+    <string name="wst_pause">إيقاف</string>
+    <string name="wst_like">أعجبني</string>
+    <string name="wst_shuffle">خلط</string>
+    <string name="wst_recent_title">تابع الاستماع</string>
+    <string name="wst_idle_title">لا شيء يعرض</string>
+    <string name="wst_progress_bar">شريط التقدم</string>
+    <string name="wst_recent">الأخيرة</string>
+    <string name="wst_cover">غلاف</string>
+    <string name="wst_bg_cover">غلاف</string>
+    <string name="wst_polaroid">Polaroid</string>
+    <string name="wst_controls">عناصر التحكم</string>
+    <string name="wst_full_cover">غلاف كامل</string>
+    <string name="wst_vinyl">فينيل</string>
+    <string name="wst_open">اختر أداة</string>
+    <string name="wst_open_desc">ضع موسيقاك على الشاشة الرئيسية بالطراز الذي تحبه</string>
+    <string name="wst_title">نمط الأداة</string>
+    <string name="wst_subtitle">يعرض ما يُشغَّل الآن</string>
+    <string name="wst_preview_hint">هكذا ستبدو على شاشتك</string>
+    <string name="wst_disc">قرص</string>
+    <string name="wst_mini">مصغّر</string>
+    <string name="wst_like_button">زر الإعجاب</string>
+    <string name="wst_add">أضفها إلى الشاشة الرئيسية</string>
+    <string name="wst_pin_unsupported">هاتفك لا يسمح للتطبيقات بإضافة أدوات. اضغط مطوّلًا على الشاشة الرئيسية، وافتح الأدوات واختر Dezzy.</string>
+    <string name="wst_recent_hint">اضغط على أحدها لتشغيله</string>
+    <string name="wst_idle_hint">اضغط للمتابعة مع %1$s</string>
+</resources>

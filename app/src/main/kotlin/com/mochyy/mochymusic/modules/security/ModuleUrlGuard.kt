@@ -274,7 +274,14 @@ internal object ModuleUrlGuard {
     }
 
     // runs a module's http call inside the sandbox; any cred leak or ssrf attempt gets greeted with lol
-    fun executeSandboxed(client: OkHttpClient, moduleId: String, request: HttpRequest, reach: Reach = Reach.Public): HttpResponse {
+    fun executeSandboxed(
+        client: OkHttpClient,
+        moduleId: String,
+        request: HttpRequest,
+        reach: Reach = Reach.Public,
+        allow: (String) -> Boolean = { true },
+        onResponse: (String, HttpResponse) -> Unit = { _, _ -> },
+    ): HttpResponse {
         if (!allowRate(moduleId)) {
             Timber.tag(Tag).w("rate limited module %s", moduleId)
             return HttpResponse(429, """{"error":"slow down"}""".toByteArray(), mapOf("content-type" to "application/json"))
@@ -303,6 +310,7 @@ internal object ModuleUrlGuard {
         for (hop in 0..MaxRedirects) {
             val parsed = currentUrl.toHttpUrlOrNull() ?: return lolResponse()
             if (!isSafeRemoteUrl(parsed.toString(), reach = reach)) return lolResponse()
+            if (!allow(parsed.toString())) return HttpResponse(0, ByteArray(0))
 
             val bodiless = currentMethod == "GET" || currentMethod == "HEAD"
             val sendBody = if (bodiless) null else (currentBody ?: ByteArray(0))
@@ -312,7 +320,9 @@ internal object ModuleUrlGuard {
                 okHop(client, parsed, currentMethod, currentHeaders, sendBody, request.contentType, MaxResponseBodyBytes) ?: return lolResponse()
             }
 
-            if (answer.code !in RedirectCodes) return HttpResponse(answer.code, answer.body, answer.headers)
+            if (answer.code !in RedirectCodes) return HttpResponse(answer.code, answer.body, answer.headers).also {
+                onResponse(parsed.toString(), it)
+            }
             val location = answer.headers["location"] ?: return HttpResponse(answer.code, ByteArray(0), answer.headers)
             val next = parsed.resolve(location) ?: return lolResponse()
             if (!isSafeRemoteUrl(next.toString(), reach = reach) || SecretGuard.containsSecret(next.toString())) return lolResponse()
@@ -367,18 +377,27 @@ internal object ModuleUrlGuard {
     fun isLanTarget(addr: InetAddress): Boolean = isPrivateAddress(addr) && !isBlockedAddress(addr, Reach.LocalNetwork)
 
     // safe text fetch for manifests/updates with ssrf check, redirect checks, and size cap
-    fun fetchCappedText(client: OkHttpClient, url: String, maxBytes: Int, reach: Reach = Reach.Public): String? {
+    fun fetchCappedText(
+        client: OkHttpClient,
+        url: String,
+        maxBytes: Int,
+        reach: Reach = Reach.Public,
+        allow: (String) -> Boolean = { true },
+        onResponse: (String, HttpResponse) -> Unit = { _, _ -> },
+    ): String? {
         if (!isSafeRemoteUrl(url, reach = reach)) return null
         var current = url.trim()
         val headers = mapOf("Accept" to "application/json")
         for (hop in 0..MaxRedirects) {
             val parsed = current.toHttpUrlOrNull() ?: return null
             if (!isSafeRemoteUrl(parsed.toString(), reach = reach)) return null
+            if (!allow(parsed.toString())) return null
             val answer = if (isLanHttp(parsed, reach)) {
                 lanHop(parsed.toString(), "GET", headers, null, null, maxBytes)
             } else {
                 okHop(client, parsed, "GET", headers, null, null, maxBytes) ?: throw UnknownHostException("lol blocked host: ${parsed.host}")
             }
+            onResponse(parsed.toString(), HttpResponse(answer.code, answer.body, answer.headers))
             if (answer.code in RedirectCodes) {
                 val next = answer.headers["location"]?.let(parsed::resolve) ?: return null
                 if (!isSafeRemoteUrl(next.toString(), reach = reach)) return null

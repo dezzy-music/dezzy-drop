@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="smart_shuffle_off_text">Músicas na ordem da lista.</string>
+    <string name="smart_shuffle_normal_text">Mistura apenas suas músicas.</string>
+    <string name="smart_shuffle_smart">Inteligente</string>
+    <string name="smart_shuffle_smart_text">Mistura suas músicas com novidades que combinam com a lista.</string>
+    <string name="smart_shuffle_offline">Precisa de internet. Volta sozinho quando você se conectar.</string>
+    <string name="smart_shuffle_amount">Músicas novas</string>
+    <string name="smart_shuffle_amount_text">1 a cada %1$d suas</string>
+    <string name="smart_shuffle_few">Poucas</string>
+    <string name="smart_shuffle_on_toast">Aleatório inteligente ativado</string>
+    <string name="smart_shuffle_for_list">Para esta lista</string>
+    <string name="smart_shuffle_mixing">Misturando com sua lista</string>
+    <string name="smart_shuffle_add">Adicionar à lista</string>
+    <string name="smart_shuffle_remove">Não sugerir para esta lista</string>
+    <string name="smart_shuffle_added">Adicionada a %1$s</string>
+    <string name="smart_shuffle_removed">Não será mais sugerida para esta lista</string>
+</resources>

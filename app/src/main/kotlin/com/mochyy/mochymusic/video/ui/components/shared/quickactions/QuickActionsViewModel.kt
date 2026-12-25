@@ -52,6 +52,8 @@ private const val MAX_AVATARS = 3
  * [QuickActionMessage] the shell shows on the app's snackbar, with an undo where one exists.
  */
 @HiltViewModel
+// @Stable: without it the compiler walks this whole object graph again for every lambda (hours in a full build)
+@androidx.compose.runtime.Stable
 class QuickActionsViewModel
     @Inject
     constructor(

@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="supplemental_update_downloading">جارٍ التنزيل… %1$d%%</string>
+    <string name="supplemental_install_permission">فعّل “تثبيت التطبيقات غير المعروفة” لـ Dezzy، ثم اضغط التثبيت هنا مرة أخرى.</string>
+    <string name="supplemental_update_install_target">للتثبيت -</string>
+    <string name="supplemental_update_no_apk">لا يوجد ملف APK في هذا الإصدار</string>
+    <string name="supplemental_install_here">ثبّت هنا</string>
+    <string name="supplemental_update_open_web">افتح الموقع</string>
+    <string name="supplemental_adding">جارٍ الإضافة…</string>
+    <string name="supplemental_kind_songs">أغانٍ</string>
+    <string name="supplemental_artist_category">%1$s %2$s</string>
+    <string name="supplemental_count_playlists">%1$s قائمة تشغيل</string>
+    <string name="supplemental_count_artists">%1$s فنانين</string>
+    <string name="supplemental_count_albums">%1$s ألبومات</string>
+    <string name="supplemental_count_songs">%1$s أغانٍ</string>
+    <string name="supplemental_support_title">ادعم تطوير Mochy!</string>
+    <string name="supplemental_support_body">شكرًا لتجربته! بالمناسبة، سيظل Mochy Music مجانيًا دائمًا، ملكًا لك إلى الأبد! &lt;3\n\nسيفيدنا كثيرًا أن تدعم المطوّر، مهما كان الدعم صغيرًا!! &lt;3\nيكفي وضع نجمة على مستودع Mochy بالفعل. وشكرًا مرة أخرى!</string>
+    <string name="supplemental_support_donate">تبرّع لنا!</string>
+    <string name="supplemental_support_star">ضع نجمة على المستودع!</string>
+    <string name="supplemental_support_dismiss">لا، أبعدوا هذا الإلحاح عني!</string>
+    <string name="supplemental_coming_soon">قريبًا</string>
+    <string name="supplemental_coming_soon_detail">%1$s ما زال قيد التطوير.</string>
+    <string name="supplemental_search_all_songs">ابحث في كل الأغاني</string>
+    <string name="supplemental_playlist_recommended">موصى به لقائمة التشغيل هذه</string>
+    <string name="supplemental_online_search_failed">تعذّر البحث عبر الإنترنت. تحقّق من اتصالك وحاول مرة أخرى.</string>
+    <string name="supplemental_search_nothing">لم يُعثر على شيء لـ“%1$s”.</string>
+    <string name="supplemental_playlist_suggestions_empty">أضف بعض الأغاني أولًا وسنقترح المزيد مما يناسبها.</string>
+    <string name="supplemental_playlist_suggestions_failed">لا توجد اقتراحات الآن. تحقّق من اتصالك، أو ابحث عن أغنية في الأعلى.</string>
+    <string name="supplemental_library_search_empty">مكتبتك فارغة. ابحث في الأعلى لتجد أي أغنية.</string>
+    <string name="supplemental_add_songs_failed">تعذّرت إضافة تلك الأغاني. حاول مرة أخرى.</string>
+    <string name="supplemental_update_personal">يتوفر تحديث، %1$s!</string>
+    <string name="supplemental_update_changes">ما الذي تغيّر في %1$s</string>
+    <string name="supplemental_update_snooze">لا شكرًا، ذكّرني بعد 24 ساعة</string>
+    <string name="supplemental_featured_playlist">قائمة تشغيل مميّزة</string>
+    <string name="supplemental_featured_songs">أغانٍ مميّزة</string>
+    <string name="supplemental_artist_new_releases">جديد منهم</string>
+    <string name="supplemental_nothing_here">لا شيء يُعرض هنا بعد</string>
+    <string name="supplemental_start_of_line">بداية الصف</string>
+    <string name="supplemental_artist_top_songs">أفضل %1$s أغانٍ</string>
+    <string name="supplemental_kind_albums">ألبومات</string>
+    <string name="supplemental_kind_videos">فيديوهات</string>
+    <string name="supplemental_kind_playlists">قوائم تشغيل</string>
+    <string name="supplemental_kind_artists">فنانون</string>
+    <string name="supplemental_count_videos">%1$s فيديو</string>
+    <string name="supplemental_items_retry">تعذّر تحميل هذه الصفحة. اضغط لإعادة المحاولة.</string>
+    <plurals name="supplemental_add_song_count">
+        <item quantity="zero">لا توجد أغانٍ للإضافة</item>
+        <item quantity="one">أضف أغنية واحدة</item>
+        <item quantity="two">أضف أغنيتين</item>
+        <item quantity="few">أضف %1$d أغانٍ</item>
+        <item quantity="many">أضف %1$d أغنيةً</item>
+        <item quantity="other">أضف %1$d أغنية</item>
+    </plurals>
+    <plurals name="supplemental_song_count">
+        <item quantity="zero">لا توجد أغانٍ</item>
+        <item quantity="one">أغنية واحدة</item>
+        <item quantity="two">أغنيتان</item>
+        <item quantity="few">%1$d أغانٍ</item>
+        <item quantity="many">%1$d أغنيةً</item>
+        <item quantity="other">%1$d أغنية</item>
+    </plurals>
+</resources>

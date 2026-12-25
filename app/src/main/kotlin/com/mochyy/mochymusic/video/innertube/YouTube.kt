@@ -2248,12 +2248,31 @@ object YouTube {
         cpn: String?,
         reloadToken: String? = null,
         client: YouTubeClient = YouTubeClient.WEB,
+        account: YouTubeAccountCredentials? = null,
     ): Result<PlayerResponse> =
         runCatching {
             innerTube
-                .playerWeb(videoId, signatureTimestamp, poToken, visitorData, locale, cpn, reloadToken, webClients.live(client))
+                .playerWeb(videoId, signatureTimestamp, poToken, visitorData, locale, cpn, reloadToken, webClients.live(client), account)
                 .parsedBody<PlayerResponse>()
         }
+
+    @VisibleForTesting
+    internal fun setPlayerWebTestEndpoint(
+        url: String,
+        trustedTarget: (okhttp3.HttpUrl) -> Boolean,
+        playerApiBaseUrl: String? = null,
+    ) {
+        innerTube.playerWebUrl = url
+        innerTube.isTrustedAuthTarget = trustedTarget
+        innerTube.youtubeApiUrlOverride = playerApiBaseUrl
+    }
+
+    @VisibleForTesting
+    internal fun resetPlayerWebTestEndpoint() {
+        innerTube.playerWebUrl = "${YouTubeClient.ORIGIN_YOUTUBE}/youtubei/v1/player"
+        innerTube.isTrustedAuthTarget = YouTubeWebAuth::isTrustedYouTubeAuthUrl
+        innerTube.youtubeApiUrlOverride = null
+    }
 
     /**
      * The creator-declared category for [videoId].

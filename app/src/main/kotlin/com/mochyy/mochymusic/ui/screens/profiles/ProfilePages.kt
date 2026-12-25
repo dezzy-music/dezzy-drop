@@ -25,13 +25,13 @@ import androidx.compose.foundation.layout.ime
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.relocation.BringIntoViewRequester
 import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -62,6 +62,7 @@ import com.mochyy.mochymusic.profiles.ProfileActions
 import com.mochyy.mochymusic.profiles.ProfileLock
 import com.mochyy.mochymusic.ui.component.CodeBoxes
 import com.mochyy.mochymusic.ui.component.RemoteFocus
+import com.mochyy.mochymusic.ui.component.SkeletonMark
 import com.mochyy.mochymusic.ui.component.TopToaster
 import com.mochyy.mochymusic.ui.screens.setup.PhotoCropperContainer
 import com.mochyy.mochymusic.ui.screens.setup.onboarding.Onb
@@ -205,7 +206,7 @@ internal fun CreateProfilePage(
                 contentAlignment = Alignment.Center,
             ) {
                 if (busy) {
-                    CircularProgressIndicator(color = Color.White, strokeWidth = 2.5.dp, modifier = Modifier.padding(8.dp))
+                    SkeletonMark(modifier = Modifier.padding(8.dp).size(width = 72.dp, height = 24.dp), color = Color.White)
                 } else {
                     OrPill(
                         text = stringResource(R.string.profiles_create_button),
@@ -296,7 +297,7 @@ internal fun DeletePage(profile: MochyProfile, isLast: Boolean, onCancel: () -> 
         )
         Spacer(Modifier.height(22.dp))
         if (confirmed) {
-            CircularProgressIndicator(color = Color.White, strokeWidth = 2.5.dp, modifier = Modifier.align(Alignment.CenterHorizontally))
+            SkeletonMark(modifier = Modifier.align(Alignment.CenterHorizontally).size(width = 72.dp, height = 24.dp), color = Color.White)
             return@Column
         }
         if (profile.hasPasscode) {

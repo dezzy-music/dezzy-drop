@@ -238,7 +238,7 @@ private fun rememberBubbleEntries(
         actions.onQueue?.let { open -> add(BubbleEntry(queueLabel, R.drawable.queue_music) { onOpenChange(false); open() }) }
         if (connection != null && transport != null) {
             add(
-                BubbleEntry(shuffleLabel, R.drawable.shuffle, active = transport.shuffleModeEnabled) { connection.toggleShuffle() },
+                BubbleEntry(shuffleLabel, com.mochyy.mochymusic.ui.component.shuffleIcon(transport.smartShuffle), active = transport.shuffleModeEnabled) { connection.toggleShuffle() },
             )
             add(
                 BubbleEntry(

@@ -35,7 +35,11 @@ import kotlinx.coroutines.flow.callbackFlow
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import java.io.File
+import kotlin.math.roundToInt
 
+// To add a new icon family: add one entry to [AppIconFamily] (plus its presets and
+// manifest alias), then fill every exhaustive `when` below (no `else` branches so the
+// compiler refuses to build if a mark, color art, or splash is forgotten).
 enum class AppIconFamily(@StringRes val title: Int) {
     DPlay(R.string.app_icon_family_d),
     Star(R.string.app_icon_family_star),
@@ -70,8 +74,22 @@ enum class AppIconColor(@ColorRes val background: Int, @StringRes val label: Int
 enum class AppMarkKind {
     DPlay,
     Star,
+    Anime,
     CustomSvg,
 }
+
+/**
+ * Single model representing the user's currently chosen brand mark.
+ * Use [AppIcons.brandMark] everywhere (notifications, headers, TVs, launch intro).
+ */
+data class BrandMark(
+    @DrawableRes val resId: Int,
+    /** Non-null when a custom SVG is active; callers should prefer this over [resId]. */
+    val bitmap: Bitmap?,
+    /** Monotonic tag that changes whenever the icon family, preset, or imported SVG changes. */
+    val version: Long,
+    val kind: AppMarkKind,
+)
 
 /**
  * [background] and [backgroundDrawable] both null is see-through: the launcher shows the wallpaper behind the art;
@@ -169,23 +187,48 @@ object AppIcons {
     private val _markVersion = MutableStateFlow(0L)
     val markVersion = _markVersion.asStateFlow()
 
+    private data class SvgCacheKey(
+        val kind: String,
+        val sizePx: Int,
+        val tintWhite: Boolean,
+        val version: Long,
+    )
+
+    private val svgCacheLock = Any()
+
     @Volatile
-    private var cachedSvgVersion: Long = -1L
+    private var svgTextVersion: Long = -1L
 
     @Volatile
     private var cachedSvgText: String? = null
 
-    @Volatile
-    private var cachedColorBitmap: Bitmap? = null
+    /** Unified bitmap cache keyed by (kind, size, tint, version); wiped whenever version changes. */
+    private val svgBitmapCache = HashMap<SvgCacheKey, Bitmap>()
 
     @Volatile
-    private var cachedColorTintWhite: Boolean = false
+    private var cacheEpochVersion: Long = -1L
 
-    @Volatile
-    private var cachedMonoMarkBitmap: Bitmap? = null
+    private fun clearBitmapCacheIfVersionChanged(version: Long) {
+        if (cacheEpochVersion != version) {
+            svgBitmapCache.clear()
+            cacheEpochVersion = version
+        }
+    }
 
-    @Volatile
-    private var cachedSmallNotifBitmap: Bitmap? = null
+    private fun markTagOf(sp: SharedPreferences): Long =
+        (sp.getLong(KeyCustomSvgVersion, 0L) shl 2) +
+            (if (sp.getBoolean(KeyCustomSvgActive, false)) 1L else 0L) +
+            (sp.getString(Key, null)?.hashCode()?.toLong() ?: 0L) * 31L +
+            (sp.getString(KeyCustomSvgColor, null)?.hashCode()?.toLong() ?: 0L) * 131L
+
+    /** Single source of truth for the active brand mark (family or custom SVG) and its version tag. */
+    fun brandMark(context: Context, sizePx: Int = smallMarkPx(context)): BrandMark {
+        val sp = prefs(context)
+        val kind = activeMarkKind(context)
+        val resId = smallIconRes(context)
+        val bmp = if (kind == AppMarkKind.CustomSvg) smallIconBitmap(context, sizePx = sizePx) else null
+        return BrandMark(resId = resId, bitmap = bmp, version = markTagOf(sp), kind = kind)
+    }
 
     fun current(context: Context): AppIcon =
         prefs(context).getString(Key, null)?.let { name -> AppIcon.entries.firstOrNull { it.name == name } } ?: AppIcon.Default
@@ -212,19 +255,20 @@ object AppIcons {
         )
     }
 
-    fun activeMarkKind(context: Context): AppMarkKind = when {
-        isCustomSvgActive(context) -> AppMarkKind.CustomSvg
-        current(context).family == AppIconFamily.Star -> AppMarkKind.Star
-        else -> AppMarkKind.DPlay
-    }
+    fun activeMarkKind(context: Context): AppMarkKind =
+        if (isCustomSvgActive(context)) {
+            AppMarkKind.CustomSvg
+        } else {
+            when (current(context).family) {
+                AppIconFamily.DPlay -> AppMarkKind.DPlay
+                AppIconFamily.Star -> AppMarkKind.Star
+                AppIconFamily.Anime -> AppMarkKind.Anime
+            }
+        }
 
+    /** Monochrome brand mark drawable for video headers, notifications, and TVs (exhaustive, no else). */
     @DrawableRes
-    fun videoMarkRes(context: Context): Int = when (current(context).family) {
-        AppIconFamily.Star -> R.drawable.small_icon_star
-        AppIconFamily.DPlay -> R.drawable.small_icon_d
-        // Use the star until the Anime mark is approved for video headers.
-        AppIconFamily.Anime -> R.drawable.small_icon_star
-    }
+    fun videoMarkRes(context: Context): Int = smallIconFor(current(context))
 
     @DrawableRes
     fun smallIconFor(icon: AppIcon): Int = when (icon.family) {
@@ -236,50 +280,79 @@ object AppIcons {
     @DrawableRes
     fun smallIconRes(context: Context): Int = smallIconFor(current(context))
 
-    fun smallIconBitmap(context: Context): Bitmap? {
+    /** the status bar draws its icons at 24dp, some makers a bit larger: this gives each screen all the dots it can show */
+    private fun smallMarkPx(context: Context): Int =
+        (32 * context.resources.displayMetrics.density).roundToInt().coerceIn(72, 144)
+
+    /** The full quality mark every size is made from; drawing it is the slow part, so it is kept. */
+    private fun monoMaster(context: Context, version: Long): Bitmap? {
+        val key = SvgCacheKey("master", 0, true, version)
+        synchronized(svgCacheLock) {
+            clearBitmapCacheIfVersionChanged(version)
+            svgBitmapCache[key]?.let { return it }
+        }
+        val svgText = loadSanitizedSvg(context) ?: return null
+        val rendered = CustomSvgRenderer.renderMonoMaster(svgText)
+        synchronized(svgCacheLock) {
+            clearBitmapCacheIfVersionChanged(version)
+            svgBitmapCache[key] = rendered
+        }
+        return rendered
+    }
+
+    fun smallIconBitmap(context: Context, sizePx: Int = smallMarkPx(context)): Bitmap? {
         if (!isCustomSvgActive(context)) return null
         val version = prefs(context).getLong(KeyCustomSvgVersion, 0L)
-        if (cachedSmallNotifBitmap != null && cachedSvgVersion == version) return cachedSmallNotifBitmap
-        val svgText = loadSanitizedSvg(context) ?: return null
-        return CustomSvgRenderer.renderMonoBitmap(svgText, sizePx = 72, paddingFraction = 0.08f).also {
-            cachedSmallNotifBitmap = it
-            cachedSvgVersion = version
+        val key = SvgCacheKey("notif", sizePx, true, version)
+        synchronized(svgCacheLock) {
+            clearBitmapCacheIfVersionChanged(version)
+            svgBitmapCache[key]?.let { return it }
         }
+        val master = monoMaster(context, version) ?: return null
+        val rendered = CustomSvgRenderer.fitMono(master, sizePx = sizePx, paddingFraction = 0.08f)
+        synchronized(svgCacheLock) {
+            clearBitmapCacheIfVersionChanged(version)
+            svgBitmapCache[key] = rendered
+        }
+        return rendered
     }
 
     fun customSvgColorBitmap(context: Context, sizePx: Int = 192, color: AppIconColor? = customSvgColor(context)): Bitmap? {
         val version = prefs(context).getLong(KeyCustomSvgVersion, 0L)
         val tintWhite = color?.pale != true
-        if (cachedColorBitmap != null && cachedSvgVersion == version && cachedColorBitmap?.width == sizePx && cachedColorTintWhite == tintWhite) {
-            return cachedColorBitmap
+        val key = SvgCacheKey("color", sizePx, tintWhite, version)
+        synchronized(svgCacheLock) {
+            clearBitmapCacheIfVersionChanged(version)
+            svgBitmapCache[key]?.let { return it }
         }
         val svgText = loadSanitizedSvg(context) ?: return null
-        return CustomSvgRenderer.renderColorBitmap(
+        val rendered = CustomSvgRenderer.renderColorBitmap(
             sanitizedSvg = svgText,
             sizePx = sizePx,
             paddingFraction = 0.14f,
             tintDarkMonoWhite = tintWhite,
-        ).also {
-            if (sizePx == 192) {
-                cachedColorBitmap = it
-                cachedColorTintWhite = tintWhite
-                cachedSvgVersion = version
-            }
+        )
+        synchronized(svgCacheLock) {
+            clearBitmapCacheIfVersionChanged(version)
+            svgBitmapCache[key] = rendered
         }
+        return rendered
     }
 
     fun customSvgMonoBitmap(context: Context, sizePx: Int = 192): Bitmap? {
         val version = prefs(context).getLong(KeyCustomSvgVersion, 0L)
-        if (cachedMonoMarkBitmap != null && cachedSvgVersion == version && cachedMonoMarkBitmap?.width == sizePx) {
-            return cachedMonoMarkBitmap
+        val key = SvgCacheKey("mono", sizePx, true, version)
+        synchronized(svgCacheLock) {
+            clearBitmapCacheIfVersionChanged(version)
+            svgBitmapCache[key]?.let { return it }
         }
-        val svgText = loadSanitizedSvg(context) ?: return null
-        return CustomSvgRenderer.renderMonoBitmap(svgText, sizePx = sizePx, paddingFraction = 0.06f).also {
-            if (sizePx == 192) {
-                cachedMonoMarkBitmap = it
-                cachedSvgVersion = version
-            }
+        val master = monoMaster(context, version) ?: return null
+        val rendered = CustomSvgRenderer.fitMono(master, sizePx = sizePx, paddingFraction = 0.06f)
+        synchronized(svgCacheLock) {
+            clearBitmapCacheIfVersionChanged(version)
+            svgBitmapCache[key] = rendered
         }
+        return rendered
     }
 
     fun activeMarkBitmap(context: Context, sizePx: Int = 128): Bitmap? {
@@ -297,6 +370,22 @@ object AppIcons {
         drawable.setBounds(0, 0, sizePx, sizePx)
         drawable.draw(canvas)
         return bmp
+    }
+
+    /**
+     * Single source of truth for TVs (Roku & Chromecast): returns the current monochrome
+     * brand mark (including custom SVG or Anime) encoded as PNG bytes with its version tag.
+     */
+    fun activeMarkPngBytes(context: Context, sizePx: Int = 192): Pair<ByteArray, Long>? {
+        val sp = prefs(context)
+        val version = markTagOf(sp)
+        val bmp = activeMarkBitmap(context, sizePx = sizePx) ?: return null
+        val out = java.io.ByteArrayOutputStream()
+        return if (bmp.compress(Bitmap.CompressFormat.PNG, 100, out) && out.size() > 0) {
+            out.toByteArray() to version
+        } else {
+            null
+        }
     }
 
     fun applySmallIcon(builder: NotificationCompat.Builder, context: Context): NotificationCompat.Builder {
@@ -321,13 +410,7 @@ object AppIcons {
         val appContext = context.applicationContext
         return callbackFlow {
             val sp = prefs(appContext)
-            val emitCurrent = {
-                val tag = (sp.getLong(KeyCustomSvgVersion, 0L) shl 2) +
-                    (if (sp.getBoolean(KeyCustomSvgActive, false)) 1L else 0L) +
-                    (sp.getString(Key, null)?.hashCode()?.toLong() ?: 0L) * 31L +
-                    (sp.getString(KeyCustomSvgColor, null)?.hashCode()?.toLong() ?: 0L) * 131L
-                trySend(tag)
-            }
+            val emitCurrent = { trySend(markTagOf(sp)) }
             val listener = SharedPreferences.OnSharedPreferenceChangeListener { _, _ -> emitCurrent() }
             sp.registerOnSharedPreferenceChangeListener(listener)
             emitCurrent()
@@ -360,7 +443,7 @@ object AppIcons {
 
     fun selectCustomSvg(context: Context, color: AppIconColor? = customSvgColor(context)) {
         if (!hasCustomSvg(context)) return
-        cachedColorBitmap = null
+        invalidateSvgCache()
         val nextVersion = System.currentTimeMillis()
         prefs(context).edit {
             putBoolean(KeyCustomSvgActive, true)
@@ -431,9 +514,12 @@ object AppIcons {
     fun syncSplash(activity: Activity, icon: AppIcon = current(activity)) {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) return
         val theme = when {
-            isCustomSvgActive(activity) -> R.style.Theme_App_Starting_Icon
+            // Android SplashScreen only accepts a static @StyleRes theme (not a runtime SVG bitmap).
+            // Use the neutral starting theme so the launcher never flashes the wrong preset icon.
+            isCustomSvgActive(activity) -> R.style.Theme_App_Starting
             icon.family == AppIconFamily.Anime -> R.style.Theme_App_Starting_Icon
             icon.family == AppIconFamily.Star -> R.style.Theme_App_Starting_Star
+            icon.family == AppIconFamily.DPlay -> R.style.Theme_App_Starting
             else -> R.style.Theme_App_Starting
         }
         runCatching { activity.splashScreen.setSplashScreenTheme(theme) }
@@ -442,6 +528,7 @@ object AppIcons {
     /** switches the launcher to [icon]; the launcher redraws it on its own time, a few seconds on some phones */
     fun apply(context: Context, icon: AppIcon) {
         val nextVersion = System.currentTimeMillis()
+        invalidateSvgCache()
         prefs(context).edit {
             putString(Key, icon.name)
             putBoolean(KeyCustomSvgActive, false)
@@ -460,24 +547,24 @@ object AppIcons {
         val file = svgFile(context)
         if (!file.exists()) return null
         val version = prefs(context).getLong(KeyCustomSvgVersion, 0L)
-        if (cachedSvgText != null && cachedSvgVersion == version) return cachedSvgText
+        if (cachedSvgText != null && svgTextVersion == version) return cachedSvgText
         return runCatching {
             val sanitized = CustomSvgRenderer.sanitizeSvg(file.readText(Charsets.UTF_8))
             // ensure it still parses cleanly
             CustomSvgRenderer.parse(sanitized)
             cachedSvgText = sanitized
-            cachedSvgVersion = version
+            svgTextVersion = version
             sanitized
         }.getOrNull()
     }
 
     private fun invalidateSvgCache() {
-        cachedSvgText = null
-        cachedColorBitmap = null
-        cachedColorTintWhite = false
-        cachedMonoMarkBitmap = null
-        cachedSmallNotifBitmap = null
-        cachedSvgVersion = -1L
+        synchronized(svgCacheLock) {
+            cachedSvgText = null
+            svgTextVersion = -1L
+            cacheEpochVersion = -1L
+            svgBitmapCache.clear()
+        }
     }
 
     private fun svgFile(context: Context) = File(context.filesDir, "custom_app_icon.svg")

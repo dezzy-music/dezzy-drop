@@ -4,6 +4,7 @@ import android.content.Context
 import androidx.core.net.toUri
 import androidx.media3.common.MediaItem
 import androidx.media3.common.MediaMetadata
+import com.mochyy.mochymusic.modules.web.sectionRegistry
 import com.mochyy.mochymusic.utils.OfflineMode
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -49,7 +50,14 @@ internal object PodcastPlayback {
             ?: (show.introSeconds * 1000L).coerceAtMost((episode.durationMs - 1).takeIf { it >= 0L } ?: Long.MAX_VALUE)
         val duration = progress?.durationMs?.takeIf { it > 0 } ?: episode.durationMs
         val local = withContext(Dispatchers.IO) { PodcastLibrary.downloadFile(context, id) }
-        if (local == null && OfflineMode.isOn) return null
+        if (local == null) {
+            if (OfflineMode.isOn) return null
+            val allowed = withContext(Dispatchers.IO) {
+                val modules = sectionRegistry(context)
+                modules.permitsPodcastAddress(show.feed, saving = false) && modules.permitsPodcastAddress(episode.audio, saving = false)
+            }
+            if (!allowed) return null
+        }
         val metadata = MediaMetadata.Builder().setTitle(episode.title).setArtist(show.title)
             .setAlbumTitle(show.title).setArtworkUri(episode.image?.toUri())
             .setMediaType(MediaMetadata.MEDIA_TYPE_PODCAST_EPISODE).setIsPlayable(true).build()

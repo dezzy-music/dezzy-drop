@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="module_adds_canvas">Canvas</string>
+    <string name="modules_pack_preinstalled">Əvvəlcədən quraşdırılıb</string>
+    <string name="module_adds_catalog">Kataloq və axtarış</string>
+    <string name="module_adds_cover">Üz qabıqları</string>
+    <string name="byos_offline_badge">Lokal oflayn rejim</string>
+    <string name="byos_no_pack_title">Mənbə paketi quraşdırılmayıb</string>
+    <string name="byos_no_pack_body">Yayım, axtarış, üz qabığı və ya mahnı mətni üçün .mochypck mənbə paketi əlavə edənə qədər Dezzy lokal, oflayn işləyir.</string>
+    <string name="byos_import_pack">.mochypck idxal et</string>
+    <string name="byos_open_modules">Modulları və paketləri idarə et</string>
+    <string name="modules_pack_verified">Təsdiqlənmiş rəsmi paket</string>
+    <string name="modules_pack_community">İcma paketi</string>
+    <string name="modules_pack_trust_title">İcma paketi quraşdırılsın?</string>
+    <string name="modules_pack_trust_body">Bu .mochypck Dezzy-nin açarı ilə imzalanmayıb. Kodu fayllarınızdan, girişlərinizdən və açarlarınızdan uzaqda, qapalı mühitdə işləyir, amma Dezzy-nin ondan soruşduqlarını, məsələn axtardığınız mahnıları yenə görür. Yalnız etibar etdiyiniz adamların paketlərini əlavə edin.</string>
+    <string name="modules_pack_fingerprint">SHA-256: %1$s</string>
+    <string name="modules_pack_providers_count">Paketdə %1$d mənbə var</string>
+    <string name="modules_pack_invalid">Bu .mochypck faylını yoxlamaq olmadı: %1$s</string>
+    <string name="modules_choose_pack_or_zip">.mochypck və ya .zip faylları seçin</string>
+    <string name="modules_pack_module_in_pack">Paketlə birlikdə gəlir</string>
+    <string name="modules_pack_module_from_store">Modul mağazasından</string>
+    <string name="modules_pack_skipped">%1$s əlavə edilmədi: %2$s</string>
+    <string name="pack_module_broken">Əlavə edərkən xəta baş verdi</string>
+    <string name="pack_module_store_failed">Modul mağazasından almaq olmadı</string>
+    <string name="pack_module_store_signed_out">Əlavə etmək üçün modul mağazasına daxil olun</string>
+    <string name="pack_module_not_a_module">Paket belə bir şey əlavə edə bilməz</string>
+    <string name="pack_module_have_it">Sizdə artıq var</string>
+    <string name="cipher_byos_status_pack">Mənbə paketi idarə edir</string>
+    <string name="cipher_byos_status_none">Yayım paketi quraşdırılmayıb</string>
+    <string name="cipher_byos_desc">Yayımın şifrəsinin açılması və pleyer skriptləri Dezzy-nin nüvəsində yox, quraşdırdığınız .mochypck paketindədir.</string>
+    <string name="cipher_byos_refresh_done">Aktiv paketdə yayım mühərrikinin yenidən hazırlanması istənildi.</string>
+    <string name="cipher_byos_cleared">Aktiv paketdə yayım mühərrikinin keşi təmizləndi.</string>
+    <plurals name="modules_pack_brings">
+        <item quantity="one">Həmçinin %d modul əlavə edir</item>
+        <item quantity="other">Həmçinin %d modul əlavə edir</item>
+    </plurals>
+    <plurals name="modules_pack_remove_modules">
+        <item quantity="one">Əlavə etdiyi modulu da sil</item>
+        <item quantity="other">Əlavə etdiyi %d modulu da sil</item>
+    </plurals>
+</resources>

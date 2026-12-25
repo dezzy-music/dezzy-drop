@@ -460,15 +460,18 @@ fun MorphingCover(
     val disableVideoAutoplay = rememberPreference(DisableVideoAutoplayKey, defaultValue = false).value || dataSaving
     val artTransition = rememberPreference(CrossmixArtTransitionKey, defaultValue = true).value
     val miniArtTransition = rememberPreference(CrossmixMiniArtTransitionKey, defaultValue = true).value
-    val mixProgress by (playerConnection?.crossmixProgress ?: remember { kotlinx.coroutines.flow.MutableStateFlow<Float?>(null) })
+    val mixProgressState = (playerConnection?.crossmixProgress ?: remember { kotlinx.coroutines.flow.MutableStateFlow<Float?>(null) })
         .collectAsState()
+    // the number moves 60 times a second for the whole blend: composition only learns that one is on, the drawing reads how far it is
+    val mixing by remember(mixProgressState) { derivedStateOf { mixProgressState.value != null } }
+    val mixProgress: () -> Float = remember(mixProgressState) { { mixProgressState.value ?: 1f } }
     var lastMixTrack by remember { mutableStateOf(trackInfo) }
     var outgoingTrack by remember { mutableStateOf<TrackInfo?>(null) }
     if (trackInfo.mediaId != lastMixTrack.mediaId) {
-        outgoingTrack = if (mixProgress != null) lastMixTrack else null
+        outgoingTrack = if (mixing) lastMixTrack else null
         lastMixTrack = trackInfo
     }
-    if (mixProgress == null && outgoingTrack != null) {
+    if (!mixing && outgoingTrack != null) {
         outgoingTrack = null
     }
     val currentMetadata by (playerConnection?.mediaMetadata ?: remember { kotlinx.coroutines.flow.MutableStateFlow(null) })
@@ -495,10 +498,10 @@ fun MorphingCover(
     val nextCarouselArtwork = LocalSongCarousel.current?.let { row ->
         row.slots.firstOrNull { it.step == row.step + 1 }?.artworkUrl
     }
-    LaunchedEffect(nextCarouselArtwork, trackInfo.thumbnailUrl, mixProgress != null) {
+    LaunchedEffect(nextCarouselArtwork, trackInfo.thumbnailUrl, mixing) {
         val urls = listOfNotNull(
             nextCarouselArtwork,
-            if (mixProgress != null) trackInfo.thumbnailUrl else null,
+            if (mixing) trackInfo.thumbnailUrl else null,
         ).distinct()
         for (url in urls) {
             preloadContext.imageLoader.enqueue(
@@ -784,7 +787,7 @@ fun MorphingCover(
             warpTimeState = warpTimeState,
             lyricsProgressProvider = lyricsProgressProvider,
             outgoingThumbnailUrl = outgoingTrack?.thumbnailUrl,
-            mixProgress = mixProgress,
+            mixProgress = mixProgress.takeIf { mixing },
             artTransition = artTransition,
         )
 
@@ -1058,7 +1061,7 @@ fun MorphingCover(
                         modifier = Modifier.fillMaxSize(),
                     )
                 } else {
-                val canBlendArt = mixProgress != null && outgoingTrack != null && !isVideoActive && !liveCanvasShown
+                val canBlendArt = mixing && outgoingTrack != null && !isVideoActive && !liveCanvasShown
                 CarouselPictures(
                     carousel = carousel,
                     fallbackUrl = trackInfo.thumbnailUrl,
@@ -1085,7 +1088,6 @@ fun MorphingCover(
                 }
                 if (canBlendArt && (artTransition || miniArtTransition)) {
                     val outgoing = outgoingTrack
-                    val p = mixProgress ?: 1f
                     if (outgoing != null) {
                         Box(
                             modifier = Modifier
@@ -1111,6 +1113,7 @@ fun MorphingCover(
                                 thumbnailUrl = trackInfo.thumbnailUrl,
                                 modifier = (if (squaredCards) Modifier.fillMaxSize().clip(artShape).then(cardGreyFilter) else Modifier.fillMaxSize())
                                     .graphicsLayer {
+                                        val p = mixProgress()
                                         alpha = p
                                         val open = progressProvider() >= 0.05f
                                         val s = if (open) 1.04f - 0.04f * p else 1f
@@ -1159,6 +1162,7 @@ fun MorphingCover(
                                 isDiscStyle = isDiscStyle,
                                 editMode = editMode,
                                 progressProvider = progressProvider,
+                                lyricsProgressProvider = lyricsProgressProvider,
                                 // a squared card keeps its canvas the whole way down, it only fades as it lands in the mini player
                                 sheetFade = if (squaredCards) ::squaredCanvasSheetFade else ::canvasSheetFade,
                                 mirror = if (playing && canvasMirrorWanted) canvasMirror else null,
@@ -1223,14 +1227,15 @@ fun MorphingCover(
                                             val coordinates = artCoordinates[0]
                                             val onDoubleTap = currentOnDoubleTap
                                             if (coordinates != null && coordinates.isAttached && onDoubleTap != null) {
-                                                onDoubleTap(coordinates.localToRoot(position))
+                                                onDoubleTap(coordinates.localToWindow(position))
                                             }
                                         }
                                         if (isDiscStyle) {
-                                            // a record isn't the background so holding it opens nothing, and a touch beside it is left for the player's own hold
+                                            // a double tap likes, and holding still on the disc opens the selector without stealing drags
                                             detectDiscDoubleTap(
                                                 onDisc = { p -> com.mochyy.mochymusic.ui.player.customize.isOnDisc(currentCoverStyle, androidx.compose.ui.geometry.Size(size.width.toFloat(), size.height.toFloat()), p) },
                                                 onDoubleTap = likeAt,
+                                                onLongPress = { currentOnLongPress?.invoke() },
                                             )
                                         } else {
                                             detectTapGestures(
@@ -1274,8 +1279,8 @@ fun MorphingCover(
                 progressProvider = progressProvider,
                 horizontalOffsetProvider = horizontalOffsetProvider,
                 endpointsPx = endpointsPx,
-                outgoingTrack = if (miniArtTransition && mixProgress != null) outgoingTrack else null,
-                mixProgress = if (miniArtTransition) mixProgress else null,
+                outgoingTrack = if (miniArtTransition && mixing) outgoingTrack else null,
+                mixProgress = if (miniArtTransition && mixing) mixProgress else null,
             )
 
             if (pillFrame.withPrevious) {
@@ -1469,14 +1474,15 @@ private fun MiniSongInfo(
     horizontalOffsetProvider: () -> Float,
     endpointsPx: MorphEndpointsPx,
     outgoingTrack: TrackInfo? = null,
-    mixProgress: Float? = null,
+    mixProgress: (() -> Float)? = null,
 ) {
     // The mini player's title is fully faded once the sheet is halfway open, yet it was still
     // measured at a new width (re-laying its text out) and drawn through its offscreen fade
     // layer on every frame of the rest of the open and close.
     val pillFold = com.mochyy.mochymusic.ui.component.LocalMiniPillFrame.current.foldProgress
-    val miniTextShown by remember { derivedStateOf { progressProvider() < 0.5f && pillFold < 0.99f } }
-    if (miniTextShown) Box(
+    val sheetLow by remember { derivedStateOf { progressProvider() < 0.5f } }
+    // the fold is a plain value, so it's read here: kept inside the remember above it froze, and the words never came back
+    if (sheetLow && pillFold < 0.99f) Box(
         modifier = Modifier
             .morphLayout(
                 progressProvider = progressProvider,
@@ -1507,8 +1513,9 @@ private fun MiniSongInfo(
     ) {
         // the leaving and arriving songs' lines ride the row with the cover
         if (mixProgress != null && outgoingTrack != null) {
+            val pastHalf by remember(mixProgress) { derivedStateOf { mixProgress() >= 0.5f } }
             AnimatedContent(
-                targetState = mixProgress >= 0.5f,
+                targetState = pastHalf,
                 transitionSpec = { fadeIn(tween(220)) togetherWith fadeOut(tween(220)) },
                 label = "miniMixText",
             ) { showIncoming ->
@@ -1605,7 +1612,7 @@ private fun PlayerBackdropCrossfade(
     // false while the sheet is collapsed: the backdrop is invisible then, but its blurs still re-rendered on every video frame
     sheetShown: () -> Boolean = { true },
     outgoingThumbnailUrl: String? = null,
-    mixProgress: Float? = null,
+    mixProgress: (() -> Float)? = null,
     artTransition: Boolean = true,
     modifier: Modifier = Modifier,
 ) {
@@ -1707,7 +1714,7 @@ private fun CoverBackdropFade(
     warpShader: Any?,
     warpTimeState: androidx.compose.runtime.MutableFloatState,
     outgoingThumbnailUrl: String? = null,
-    mixProgress: Float? = null,
+    mixProgress: (() -> Float)? = null,
     artTransition: Boolean = true,
 ) {
     if (mixProgress != null && outgoingThumbnailUrl != null && artTransition) {
@@ -1723,7 +1730,7 @@ private fun CoverBackdropFade(
             Box(
                 modifier = Modifier
                     .fillMaxSize()
-                    .graphicsLayer { alpha = mixProgress },
+                    .graphicsLayer { alpha = mixProgress() },
             ) {
                 CoverGradientBackdrop(
                     thumbnailUrl = thumbnailUrl,
@@ -2112,7 +2119,7 @@ private fun SheetBackdrop(
     warpTimeState: androidx.compose.runtime.MutableFloatState,
     lyricsProgressProvider: () -> Float,
     outgoingThumbnailUrl: String? = null,
-    mixProgress: Float? = null,
+    mixProgress: (() -> Float)? = null,
     artTransition: Boolean = true,
 ) {
     // the cover gradient is composed even while collapsed at alpha 0 so its picture is loaded before the open's first frame, the ambient one is built early too since it has nothing to load once colours are in
@@ -2203,6 +2210,7 @@ private fun CoverCanvasLayer(
     isDiscStyle: Boolean,
     editMode: Boolean,
     progressProvider: () -> Float,
+    lyricsProgressProvider: () -> Float,
     sheetFade: (Float) -> Float = ::canvasSheetFade,
     mirror: CanvasMirror? = null,
     // the ambient backdrop following the canvas's colours, and told when it stops
@@ -2290,7 +2298,7 @@ private fun CoverCanvasLayer(
             onPlayingSize = { playingSide = it },
             modifier = Modifier
                 .fillMaxSize()
-                .graphicsLayer { alpha = sheetFade(progressProvider()) }
+                .graphicsLayer { alpha = sheetFade(progressProvider()) * (1f - lyricsProgressProvider()).coerceIn(0f, 1f) }
                 // recorded only once it has a frame, until then the mirror keeps the last song's
                 .then(if (mirror != null) Modifier.glassRoot(mirror.glass, isActive = { playing && mirror.ready }) else Modifier)
         )
@@ -2309,16 +2317,27 @@ private fun Modifier.liquidWarpEffect(
     clip = true
 }
 
-// a double tap on the record for the like, a touch beside it is left alone so the player's hold sees background there, and there's no hold on the record itself
+// a double tap on the record for the like, a hold on the disc opens the selector without stealing drags
 private suspend fun androidx.compose.ui.input.pointer.PointerInputScope.detectDiscDoubleTap(
     onDisc: (Offset) -> Boolean,
     onDoubleTap: (Offset) -> Unit,
+    onLongPress: (() -> Unit)? = null,
 ) {
     awaitEachGesture {
         val down = awaitFirstDown()
         if (!onDisc(down.position)) return@awaitEachGesture
         down.consume()
-        val up = waitForUpOrCancellation() ?: return@awaitEachGesture
+        var finished = false
+        val firstUp = withTimeoutOrNull(viewConfiguration.longPressTimeoutMillis) {
+            val u = waitForUpOrCancellation()
+            finished = true
+            u
+        }
+        if (!finished) {
+            onLongPress?.invoke()
+            return@awaitEachGesture
+        }
+        val up = firstUp ?: return@awaitEachGesture
         up.consume()
         val second = withTimeoutOrNull(viewConfiguration.doubleTapTimeoutMillis) { awaitFirstDown() } ?: return@awaitEachGesture
         if ((second.position - down.position).getDistance() > viewConfiguration.touchSlop * 4f) return@awaitEachGesture

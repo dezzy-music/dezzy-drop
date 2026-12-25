@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="song_edit_lyrics_lines">
+        <item quantity="one">%1$s · %2$d строка</item>
+        <item quantity="few">%1$s · %2$d строки</item>
+        <item quantity="many">%1$s · %2$d строк</item>
+        <item quantity="other">%1$s · %2$d строки</item>
+    </plurals>
+    <string name="song_edit_lyrics_source">%1$s · %2$s</string>
+    <string name="song_edit_speed_value">%1$s×</string>
+    <string name="song_edit_speed_min">0.25×</string>
+    <string name="song_edit_speed_max">5×</string>
+    <string name="song_edit_video_auto">Найдено Dezzy</string>
+    <string name="video_pick_auto">Пусть Dezzy найдёт</string>
+</resources>

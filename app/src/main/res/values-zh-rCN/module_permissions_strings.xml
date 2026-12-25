@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="module_streaming_only">仅限流媒体</string>
+    <string name="module_lossless_required">需要有线、USB 或 LDAC 蓝牙耳机</string>
+    <string name="module_lossless_codec">当前蓝牙编码（%1$s）</string>
+    <string name="module_lossless_codec_unknown">未知蓝牙编码</string>
+    <string name="module_nearby_permission">请允许“附近的设备”权限</string>
+    <string name="module_only_bitchord">此模块仅适用于 BitChord</string>
+    <string name="module_download_source_changed">由于来源已更改，下载需要重新开始。</string>
+</resources>

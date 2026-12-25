@@ -213,6 +213,7 @@ internal fun SegmentedLikeDislikeButton(
     onDislikeClick: () -> Unit,
 ) {
     val haptics = LocalHapticFeedback.current
+    val likeTarget = com.mochyy.mochymusic.ui.player.rememberLikeTarget()
     val isLiked = likeState == LIKED
     val isDisliked = likeState == DISLIKED
     val likeText =
@@ -229,8 +230,9 @@ internal fun SegmentedLikeDislikeButton(
             checked = isLiked,
             onCheckedChange = {
                 haptics.performHapticFeedback(if (isLiked) HapticFeedbackType.ToggleOff else HapticFeedbackType.ToggleOn)
-                onLikeClick()
+                likeTarget.like(isLiked, com.mochyy.mochymusic.ui.player.LikeBurstShape.THUMB, onLikeClick)
             },
+            modifier = likeTarget.modifier,
             shapes = ButtonGroupDefaults.connectedLeadingButtonShapes(),
             colors = actionToggleColors(),
             contentPadding = ActionContentPadding,

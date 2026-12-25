@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="txt_c_answered">%1$s answered %2$d</string>
+    <string name="txt_c_asking_for_the_stream">Asking for the stream…</string>
+    <string name="txt_c_didn_t_answer">%1$s didn\'t answer</string>
+    <string name="txt_c_find_the_song">Find the song</string>
+    <string name="txt_c_lol_nice_try">lol nice try</string>
+    <string name="txt_c_no_matching_recording_of">No matching recording of “%1$s”</string>
+    <string name="txt_c_no_matching_recording_on">No matching recording on %1$s</string>
+    <string name="txt_c_not_on">Not on %1$s</string>
+    <string name="txt_c_searching">Searching %1$s…</string>
+</resources>

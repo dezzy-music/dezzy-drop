@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="playback_logs_clip_label">再生ログ</string>
+    <string name="storage_manage_sort_by">並び替え - </string>
+    <string name="storage_manage_sort_size">サイズ</string>
+    <string name="storage_manage_sort_name">名前</string>
+    <string name="storage_manage_sort_recent">最近ダウンロード</string>
+    <string name="storage_manage_sort_most_played">よく聴く順</string>
+    <string name="storage_manage_sort_least_played">あまり聴かない順</string>
+    <string name="storage_manage_remove_one">1曲削除 · %1$s</string>
+    <string name="storage_manage_remove_many">%1$d曲削除 · %2$s</string>
+    <string name="storage_manage_confirm_remove_one">このダウンロードを削除しますか？</string>
+    <string name="storage_manage_confirm_remove_many">%1$d 件のダウンロードを削除しますか？</string>
+    <string name="storage_manage_confirm_message">スマホからは削除されますがライブラリには残り、再生時に再びストリーミングされます。</string>
+    <string name="storage_manage_search_placeholder">ダウンロードを検索</string>
+    <string name="storage_manage_song_single">曲</string>
+    <string name="storage_manage_song_plural">曲</string>
+    <string name="storage_manage_empty_note">まだダウンロードはありません。ダウンロードした曲がここに表示されます。</string>
+    <string name="storage_manage_no_match">「%1$s」に一致するダウンロードはありません。</string>
+    <string name="storage_manage_shelf_biggest">容量が大きい</string>
+    <string name="storage_manage_shelf_less_listened">あまり聴いていない</string>
+    <string name="storage_manage_shelf_less_listened_sub">ダウンロードしてからあまり再生されていない曲</string>
+    <string name="storage_manage_unpick">選択解除</string>
+    <string name="storage_manage_pick_all">すべて選択</string>
+    <string name="sheet_label_recents">最近</string>
+    <string name="sheet_label_results">結果</string>
+    <string name="sheet_label_all">すべて</string>
+    <string name="ps_device_usb_dac">USB DAC</string>
+</resources>

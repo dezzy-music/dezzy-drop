@@ -37,6 +37,7 @@ import coil3.compose.AsyncImage
 import coil3.request.ImageRequest
 import coil3.request.crossfade
 import com.mochyy.mochymusic.R
+import com.mochyy.mochymusic.ui.component.SkeletonMark
 import com.mochyy.mochymusic.video.data.model.LiveChatMessage
 import com.mochyy.mochymusic.video.data.model.LiveChatMessageType
 import com.mochyy.mochymusic.video.data.model.LiveChatSegment
@@ -61,7 +62,7 @@ fun LiveChatList(
         isLoading && uniqueMessages.isEmpty() -> {
             Box(modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    CircularProgressIndicator(modifier = Modifier.size(18.dp), strokeWidth = 2.dp)
+                    SkeletonMark(modifier = Modifier.size(18.dp))
                     Spacer(Modifier.width(10.dp))
                     Text(
                         stringResource(R.string.vid_live_chat_connecting),

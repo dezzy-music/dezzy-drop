@@ -169,7 +169,7 @@ private fun SendContent(send: SendState, live: Boolean) {
     val typography = MaterialTheme.typography
     val playerConnection = LocalPlayerConnection.current
     // made once: each one builds its own http client
-    val songSource = remember(playerConnection) { playerConnection?.service?.shareDataSourceFactory() }
+    val songSource = remember(playerConnection) { playerConnection?.service?.shareDataSourceFactory(savingAudio = true) }
     val video = session.isVideo
     SideEffect {
         send.scope = scope

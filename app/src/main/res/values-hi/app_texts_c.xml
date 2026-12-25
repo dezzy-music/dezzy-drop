@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="txt_c_answered">%1$s ने %2$d जवाब दिया</string>
+    <string name="txt_c_asking_for_the_stream">स्ट्रीम माँगी जा रही है…</string>
+    <string name="txt_c_didn_t_answer">%1$s ने जवाब नहीं दिया</string>
+    <string name="txt_c_find_the_song">गाना खोजें</string>
+    <string name="txt_c_lol_nice_try">lol अच्छी कोशिश</string>
+    <string name="txt_c_no_matching_recording_of">“%1$s” की कोई मेल खाती रिकॉर्डिंग नहीं मिली</string>
+    <string name="txt_c_no_matching_recording_on">%1$s पर कोई मेल खाती रिकॉर्डिंग नहीं मिली</string>
+    <string name="txt_c_not_on">%1$s पर नहीं है</string>
+    <string name="txt_c_searching">%1$s पर खोजा जा रहा है…</string>
+</resources>

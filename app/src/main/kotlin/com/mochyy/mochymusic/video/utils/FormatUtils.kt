@@ -1,6 +1,8 @@
 // Adapted from Flow by A-EDev (https://github.com/Flow-Tube/Flow), GPL-3.0
 package com.mochyy.mochymusic.video.utils
 
+import com.mochyy.mochymusic.R
+import com.mochyy.mochymusic.i18n.appText
 import android.icu.text.CompactDecimalFormat
 import android.icu.text.RelativeDateTimeFormatter
 import java.time.Instant
@@ -144,6 +146,7 @@ fun formatTimeAgo(
     locale: Locale = Locale.getDefault(),
 ): String {
     if (dateString.isNullOrBlank()) return ""
+    if (dateString.equals("unknown", ignoreCase = true)) return appText(R.string.fx_state_unknown)
 
     normalizeRelativeTimeText(dateString, locale)?.let { return it }
     if (dateString.contains("前")) return dateString
@@ -188,8 +191,8 @@ private fun normalizeRelativeTimeText(
     if (!lower.contains("ago") && !lower.contains("just now")) return null
     val prefix =
         when {
-            lower.startsWith("streamed ") -> "Streamed"
-            lower.startsWith("premiered ") -> "Premiered"
+            lower.startsWith("streamed ") -> appText(R.string.txt_b_streamed)
+            lower.startsWith("premiered ") -> appText(R.string.txt_b_premiered)
             else -> null
         }
     if (lower.contains("just now")) {

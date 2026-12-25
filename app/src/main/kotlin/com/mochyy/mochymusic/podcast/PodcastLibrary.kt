@@ -151,7 +151,7 @@ internal object PodcastLibrary {
         var allOk = true
         for (show in current.followed) {
             val outcome = PodcastDirectory.available {
-                val feed = PodcastNetwork.feed(show.feed)
+                val feed = PodcastNetwork.feed(context, show.feed)
                 saveFeed(context, feed)
             }
             if (outcome.isFailure) {

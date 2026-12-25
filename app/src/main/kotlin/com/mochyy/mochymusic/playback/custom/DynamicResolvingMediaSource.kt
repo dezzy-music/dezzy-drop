@@ -36,7 +36,7 @@ import java.io.IOException
 @UnstableApi
 class DynamicResolvingMediaSource(
     private val originalMediaItem: MediaItem,
-    private val mediaSourceFactoryProvider: (androidx.media3.exoplayer.drm.DrmSessionManager?) -> MediaSource.Factory,
+    private val mediaSourceFactoryProvider: (androidx.media3.exoplayer.drm.DrmSessionManager?, Boolean) -> MediaSource.Factory,
     private val fetcherAction: suspend (String) -> CustomStreamResult?,
     private val onSourceResolved: (mediaId: String, source: String) -> Unit = { _, _ -> }
 ) : CompositeMediaSource<Void>() {
@@ -82,7 +82,7 @@ class DynamicResolvingMediaSource(
             if (result == null) {
                 if (fetchError == null) {
 
-                    prepareChild(gen, mediaSourceFactoryProvider(null), originalMediaItem)
+                    prepareChild(gen, mediaSourceFactoryProvider(null, true), originalMediaItem)
                 }
 
                 return@launch
@@ -117,7 +117,7 @@ class DynamicResolvingMediaSource(
             builder.setDrmConfiguration(
                 MediaItem.DrmConfiguration.Builder(C.WIDEVINE_UUID).setMultiSession(true).build()
             )
-            prepareChild(gen, mediaSourceFactoryProvider(drmManager), builder.build())
+            prepareChild(gen, mediaSourceFactoryProvider(drmManager, result.allowCache), builder.build())
         } else if (!result.decryptionKey.isNullOrBlank()) {
 
             val drmCallback = object : MediaDrmCallback {
@@ -157,7 +157,7 @@ class DynamicResolvingMediaSource(
                 .setUuidAndExoMediaDrmProvider(C.CLEARKEY_UUID, FrameworkMediaDrm.DEFAULT_PROVIDER)
                 .build(drmCallback)
 
-            val localFactory = mediaSourceFactoryProvider(drmManager)
+            val localFactory = mediaSourceFactoryProvider(drmManager, result.allowCache)
 
             builder.setDrmConfiguration(
                 MediaItem.DrmConfiguration.Builder(C.CLEARKEY_UUID).build()
@@ -165,7 +165,7 @@ class DynamicResolvingMediaSource(
 
             prepareChild(gen, localFactory, builder.build())
         } else {
-            prepareChild(gen, mediaSourceFactoryProvider(null), builder.build())
+            prepareChild(gen, mediaSourceFactoryProvider(null, result.allowCache), builder.build())
         }
     }
 

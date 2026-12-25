@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="stats_viaje_tab_days">日数</string>
+    <string name="stats_viaje_best_day">最も聴いた日</string>
+    <string name="stats_viaje_best_month">最も聴いた月</string>
+    <string name="stats_viaje_streak">最長連続記録</string>
+    <plurals name="stats_viaje_days">
+        <item quantity="other">%1$s 日</item>
+    </plurals>
+    <string name="stats_viaje_vs">%1$s 比</string>
+    <string name="stats_viaje_vs_so_far">これまでの %1$s 比</string>
+    <string name="stats_viaje_night">夜間の割合</string>
+    <string name="stats_viaje_other_hour">もう一つの時間帯</string>
+    <string name="stats_viaje_rare">ほとんど聴かない</string>
+    <string name="stats_viaje_marbles">あなたの音楽、ビー玉ひとつずつ</string>
+    <string name="stats_viaje_open_artist">%1$s を開く</string>
+</resources>

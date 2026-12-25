@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="module_section_books">الكتب الصوتية</string>
+    <string name="module_section_sources">المصادر</string>
+    <string name="module_section_movies">الأفلام والتلفزيون</string>
+    <string name="module_movie_repo_error">تعذّر فتح مستودع الأفلام.</string>
+    <string name="module_movie_repo_added">تمت إضافة المستودع إلى الأفلام والتلفزيون.</string>
+</resources>

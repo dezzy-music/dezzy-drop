@@ -28,7 +28,13 @@ import java.util.concurrent.TimeUnit
 import javax.inject.Inject
 import javax.inject.Singleton
 
-internal data class ArchivePage(val books: List<Audiobook>, val count: Int)
+internal data class ArchivePage(
+    val books: List<Audiobook>,
+    val count: Int,
+    val rawSize: Int = books.size,
+    val reachedDepthLimit: Boolean = false,
+    val builtinError: Throwable? = null,
+)
 
 @Singleton
 class InternetArchiveAudiobooks @Inject constructor(@ApplicationContext private val context: Context) {
@@ -40,6 +46,9 @@ class InternetArchiveAudiobooks @Inject constructor(@ApplicationContext private 
     internal suspend fun search(
         text: String, language: ArchiveLanguage, genre: ArchiveGenre?, alphabetical: Boolean, page: Int,
     ): ArchivePage {
+        if ((page - 1) * ArchiveRows >= ArchiveDeepPagingLimit) {
+            return ArchivePage(emptyList(), count = 0, rawSize = 0, reachedDepthLimit = true)
+        }
         val query = buildList {
             add("collection:audio_bookspoetry")
             add("mediatype:audio")
@@ -67,7 +76,9 @@ class InternetArchiveAudiobooks @Inject constructor(@ApplicationContext private 
             .addQueryParameter("page", page.toString())
             .addQueryParameter("output", "json")
             .build()
-        return cached(url, ::parseArchiveSearch)
+        val parsed = cached(url, ::parseArchiveSearch)
+        val depthReached = page * ArchiveRows >= ArchiveDeepPagingLimit && parsed.count > ArchiveDeepPagingLimit
+        return if (depthReached) parsed.copy(reachedDepthLimit = true) else parsed
     }
 
     internal suspend fun book(identifier: String): Audiobook {
@@ -120,6 +131,7 @@ class InternetArchiveAudiobooks @Inject constructor(@ApplicationContext private 
 }
 
 internal const val ArchiveRows = 30
+internal const val ArchiveDeepPagingLimit = 10_000
 private val ArchiveBase = "https://archive.org/".toHttpUrl()
 
 private fun archivePhrase(raw: String): String = "\"" + raw.replace("\\", "\\\\").replace("\"", "\\\"") + "\""
@@ -140,9 +152,15 @@ internal fun archiveTime(raw: String?): Long {
 }
 
 private fun parseArchiveSearch(body: String): ArchivePage {
-    val response = Json.parseToJsonElement(body).jsonObject["response"]?.jsonObject
+    val root = Json.parseToJsonElement(body).jsonObject
+    val errorText = root.value("error")
+    if (errorText != null && errorText.contains("DEEP_PAGING", ignoreCase = true)) {
+        return ArchivePage(emptyList(), count = 0, rawSize = 0, reachedDepthLimit = true)
+    }
+    val response = root["response"]?.jsonObject
         ?: throw IOException("Missing Archive search response")
-    val books = response.list("docs").mapNotNull { element ->
+    val docs = response.list("docs")
+    val books = docs.mapNotNull { element ->
         val row = element as? JsonObject ?: return@mapNotNull null
         val id = row.value("identifier")?.takeIf(::validArchiveId) ?: return@mapNotNull null
         val title = row.value("title") ?: return@mapNotNull null
@@ -155,7 +173,7 @@ private fun parseArchiveSearch(body: String): ArchivePage {
             catalogChapterCount = row.value("audio_count")?.toIntOrNull()?.takeIf { it > 0 },
         )
     }
-    return ArchivePage(books, response.value("numFound")?.toIntOrNull() ?: books.size)
+    return ArchivePage(books, response.value("numFound")?.toIntOrNull() ?: books.size, rawSize = docs.size)
 }
 
 internal fun readArchiveMetadata(body: String, identifier: String): Audiobook {

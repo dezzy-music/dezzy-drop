@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tv_channels">Chaînes TV</string>
+    <string name="ext_paste">Coller</string>
+    <string name="ext_install_all">Installer tout le catalogue (%1$d)</string>
+    <string name="ext_installing">Installation : %1$d sur %2$d</string>
+    <string name="ext_installing_body">À la fin, les films et séries s’ouvrent tout seuls.</string>
+    <string name="ext_install_some">%1$d sur %2$d installées. Vous pouvez réessayer pour les autres.</string>
+    <string name="ext_install_failed">Rien n’a pu être installé. Vérifiez votre connexion et réessayez.</string>
+    <string name="ext_watch">Voir les films et séries</string>
+    <string name="ext_catalog_empty">Ce catalogue n’a aucune extension à installer.</string>
+    <string name="ext_adult_left_out">Les extensions au contenu pour adultes ne sont pas incluses.</string>
+    <string name="ext_not_installed">Son catalogue n’est pas encore installé</string>
+</resources>

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="module_adds_catalog">Katalog &amp; Suche</string>
+    <string name="module_adds_cover">Cover</string>
+    <string name="byos_offline_badge">Lokaler Offline-Modus</string>
+    <string name="byos_no_pack_title">Kein Quellenpaket installiert</string>
+    <string name="byos_no_pack_body">Dezzy läuft lokal offline, bis du ein .mochypck-Quellenpaket für Streaming, Suche, Cover oder Songtexte hinzufügst.</string>
+    <string name="byos_import_pack">.mochypck importieren</string>
+    <string name="byos_open_modules">Module &amp; Pakete verwalten</string>
+    <string name="modules_pack_verified">Verifiziertes offizielles Paket</string>
+    <string name="modules_pack_community">Community-Paket</string>
+    <string name="modules_pack_preinstalled">Vorinstalliert</string>
+    <string name="modules_pack_trust_title">Community-Paket installieren?</string>
+    <string name="modules_pack_trust_body">Dieses .mochypck ist nicht mit Dezzys Schlüssel signiert. Sein Code läuft in einer abgeschotteten Sandbox fern von deinen Dateien, Logins und Schlüsseln, sieht aber trotzdem, was Dezzy anfragt (z. B. gesuchte Songs). Füge nur Pakete von Personen hinzu, denen du vertraust.</string>
+    <string name="modules_pack_fingerprint">SHA-256: %1$s</string>
+    <string name="modules_pack_providers_count">%1$d Anbieter enthalten</string>
+    <string name="modules_pack_invalid">Diese .mochypck-Datei konnte nicht verifiziert werden: %1$s</string>
+    <string name="modules_choose_pack_or_zip">.mochypck- oder .zip-Dateien wählen</string>
+    <plurals name="modules_pack_brings">
+        <item quantity="one">Fügt außerdem %d Modul hinzu</item>
+        <item quantity="other">Fügt außerdem %d Module hinzu</item>
+    </plurals>
+    <string name="modules_pack_module_in_pack">Im Paket enthalten</string>
+    <string name="modules_pack_module_from_store">Aus dem Modul-Store</string>
+    <plurals name="modules_pack_remove_modules">
+        <item quantity="one">Auch das hinzugefügte Modul entfernen</item>
+        <item quantity="other">Auch die %d hinzugefügten Module entfernen</item>
+    </plurals>
+    <string name="modules_pack_skipped">%1$s wurde nicht hinzugefügt: %2$s</string>
+    <string name="pack_module_broken">Beim Hinzufügen ist etwas schiefgelaufen</string>
+    <string name="pack_module_store_failed">Konnte nicht aus dem Modul-Store geladen werden</string>
+    <string name="pack_module_store_signed_out">Melde dich im Modul-Store an, um es hinzuzufügen</string>
+    <string name="pack_module_not_a_module">Das kann ein Paket nicht hinzufügen</string>
+    <string name="pack_module_have_it">Du hast es schon</string>
+    <string name="cipher_byos_status_pack">Vom Quellenpaket verwaltet</string>
+    <string name="cipher_byos_status_none">Kein Stream-Paket installiert</string>
+    <string name="cipher_byos_desc">Stream-Entschlüsselung und Player-Skripte liegen in deinem installierten .mochypck-Backend-Paket statt im Dezzy-Kern.</string>
+    <string name="cipher_byos_refresh_done">Neustart der Stream-Engine im aktiven Paket angefordert.</string>
+    <string name="cipher_byos_cleared">Caches der Stream-Engine im aktiven Paket geleert.</string>
+</resources>

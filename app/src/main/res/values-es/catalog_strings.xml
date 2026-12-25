@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="catalog_kind_source">Fuentes</string>
+    <string name="catalog_kind_lyrics">Letras</string>
+    <string name="catalog_kind_theme">Temas</string>
+    <string name="catalog_kind_other">Otros</string>
+    <string name="catalog_unavailable">No disponible por ahora</string>
+    <string name="catalog_unavailable_short">NO DISPONIBLE</string>
+    <string name="catalog_open_repo">Abrir en GitHub</string>
+    <string name="catalog_from">Catálogo: %1$s</string>
+    <string name="catalog_sources_title">Fuentes del catálogo</string>
+    <string name="catalog_sources_body">La tienda junta los módulos de estos catálogos de GitHub, sin repetir ninguno. El de fábrica se puede apagar, pero no borrar.</string>
+    <string name="catalog_factory">Catálogo de fábrica</string>
+    <string name="catalog_remove">Quitar</string>
+    <string name="catalog_add_hint">Dirección de otro catalog.json</string>
+    <string name="catalog_add_rejected">Esa dirección no sirve, ya está en la lista o llegaste al máximo de catálogos.</string>
+    <string name="catalog_add">Agregar catálogo</string>
+</resources>

@@ -33,6 +33,7 @@ import com.mochyy.mochymusic.video.player.analytics.PlaybackSessionStats
 import com.mochyy.mochymusic.video.player.cache.StreamIdentityCacheKeyFactory
 import com.mochyy.mochymusic.video.player.config.PlayerConfig
 import com.mochyy.mochymusic.video.player.config.VideoSizeCap
+import com.mochyy.mochymusic.video.player.datasource.ServerFallbackDataSource
 import com.mochyy.mochymusic.video.player.datasource.YouTubeHttpDataSource
 import com.mochyy.mochymusic.video.player.factory.LoadControlFactory
 import com.mochyy.mochymusic.video.player.renderer.subtitle.FlowSubtitleDecoderFactory
@@ -52,8 +53,9 @@ internal object ShortsPlayerFactory {
             .Factory()
             .setCache(cache)
             .setCacheKeyFactory(StreamIdentityCacheKeyFactory)
-            .setUpstreamDataSourceFactory(DefaultDataSource.Factory(appContext, YouTubeHttpDataSource.Factory()))
-            .setFlags(CacheDataSource.FLAG_IGNORE_CACHE_ON_ERROR)
+            .setUpstreamDataSourceFactory(
+                DefaultDataSource.Factory(appContext, ServerFallbackDataSource.Factory(YouTubeHttpDataSource.Factory())),
+            ).setFlags(CacheDataSource.FLAG_IGNORE_CACHE_ON_ERROR)
 
     fun mediaSession(
         context: Context,

@@ -5,6 +5,8 @@ package com.mochyy.mochymusic.cast
 import android.content.Context
 import android.net.nsd.NsdManager
 import android.net.nsd.NsdServiceInfo
+import android.net.wifi.WifiManager
+import com.mochyy.mochymusic.utils.LanHttpClient
 import android.util.Xml
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -16,10 +18,11 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
-import com.mochyy.mochymusic.utils.LanHttpClient
 import org.xmlpull.v1.XmlPullParser
 import timber.log.Timber
 import java.io.ByteArrayInputStream
@@ -27,6 +30,8 @@ import java.net.DatagramPacket
 import java.net.DatagramSocket
 import java.net.InetAddress
 import java.net.SocketTimeoutException
+import java.net.InetSocketAddress
+import java.net.Socket
 import java.net.URL
 import java.util.concurrent.ConcurrentHashMap
 
@@ -52,10 +57,32 @@ sealed interface FoundReceiver {
         val renderingControlUrl: String?,
         val connectionManagerUrl: String? = null,
     ) : FoundReceiver
+
+    /** Dezzy on a linked computer that said `media:1`; [formats] are the `mf:` words it listed */
+    data class Computer(
+        override val id: String,
+        override val name: String,
+        override val detail: String,
+        val formats: Set<String>,
+    ) : FoundReceiver
+
+    data class Roku(
+        override val id: String,
+        override val name: String,
+        override val detail: String,
+        val host: String,
+        val ecpPort: Int,
+        val udpPort: Int,
+    ) : FoundReceiver
 }
 
 /** looks for chromecasts (mdns) and dlna renderers (ssdp) while asked to; what it found stays listed between looks */
 class CastDiscovery(context: Context) {
+    private val saved = context.getSharedPreferences("last_cast_receiver", Context.MODE_PRIVATE)
+    private val wifi = context.applicationContext.getSystemService(WifiManager::class.java)
+    private val multicast = runCatching {
+        wifi?.createMulticastLock("mochy:cast-discovery")?.apply { setReferenceCounted(false) }
+    }.getOrNull()
     private val nsd = context.getSystemService(Context.NSD_SERVICE) as NsdManager
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 
@@ -63,13 +90,27 @@ class CastDiscovery(context: Context) {
     // a lost service only says its service name, so each is remembered against the id it got
     private val serviceIds = ConcurrentHashMap<String, String>()
     private val renderers = ConcurrentHashMap<String, FoundReceiver.Dlna>()
+    private val rokuDiscovery = RokuDiscovery()
     private val describing = ConcurrentHashMap.newKeySet<String>()
 
     private val _found = MutableStateFlow<List<FoundReceiver>>(emptyList())
     val found: StateFlow<List<FoundReceiver>> = _found.asStateFlow()
 
+    private val computerDetail = context.applicationContext.getString(com.mochyy.mochymusic.R.string.cast_computer_detail)
+    private var rokuCollectJob: Job? = scope.launch {
+        rokuDiscovery.found.collect { publish() }
+    }
+
+    // a linked computer is a destination only when it said `media:1`; an old version stays out of the list
+    private var computerCollectJob: Job? = scope.launch {
+        com.mochyy.mochymusic.connect.DezzyConnect.devices.collect { publish() }
+    }
+
     private var ssdpJob: Job? = null
-    private var listening = false
+    @Volatile private var listening = false
+    @Volatile private var sheetOpen = false
+    private var fastProbe: Job? = null
+    private var reconnectSearches = 0
 
     // nsd resolves one service at a time, a second resolve while one runs just fails, so they queue
     private val toResolve = ArrayDeque<NsdServiceInfo>()
@@ -92,37 +133,99 @@ class CastDiscovery(context: Context) {
 
     @Synchronized
     fun start() {
-        if (!listening) {
-            listening = true
-            runCatching { nsd.discoverServices(ChromecastService, NsdManager.PROTOCOL_DNS_SD, mdns) }
-                .onFailure { listening = false; Timber.w(it, "mdns discovery didn't start") }
-        }
+        sheetOpen = true
+        runCatching { if (multicast?.isHeld == false) multicast.acquire() }
+        startMdns()
+        rokuDiscovery.start()
+        com.mochyy.mochymusic.connect.DezzyConnect.search()
         if (ssdpJob?.isActive != true) ssdpJob = scope.launch { searchRenderers() }
+        if (fastProbe?.isActive != true) fastProbe = scope.launch { probeLastReceiver() }
     }
 
     @Synchronized
     fun stop() {
-        if (listening) {
-            listening = false
-            runCatching { nsd.stopServiceDiscovery(mdns) }
-        }
+        sheetOpen = false
+        runCatching { if (multicast?.isHeld == true) multicast.release() }
+        stopMdnsIfIdle()
+        rokuDiscovery.stop()
         ssdpJob?.cancel()
         ssdpJob = null
-        // clear pending look-ups so reopening the sheet starts fresh without holding stale entries
+        fastProbe?.cancel()
+        fastProbe = null
         describing.clear()
+    }
+
+    fun remember(receiver: FoundReceiver.Chromecast) {
+        saved.edit().putString("id", receiver.id).putString("name", receiver.name)
+            .putString("model", receiver.detail).putString("host", receiver.host)
+            .putInt("port", receiver.port).apply()
+    }
+
+    suspend fun rediscover(id: String): String? {
+        synchronized(this) {
+            reconnectSearches++
+            startMdns()
+        }
+        return try {
+            withTimeoutOrNull(1_500L) {
+                val old = chromecasts[id]?.host
+                if (old != null && old != saved.getString("host", null)) old else {
+                    found.first { list -> list.any { it is FoundReceiver.Chromecast && it.id == id && it.host != old } }
+                        .filterIsInstance<FoundReceiver.Chromecast>().firstOrNull { it.id == id }?.host
+                }
+            }
+        } finally {
+            synchronized(this) {
+                reconnectSearches--
+                stopMdnsIfIdle()
+            }
+        }
+    }
+
+    private fun startMdns() {
+        if (listening) return
+        listening = true
+        runCatching { nsd.discoverServices(ChromecastService, NsdManager.PROTOCOL_DNS_SD, mdns) }
+            .onFailure { listening = false }
+    }
+
+    private fun stopMdnsIfIdle() {
+        if (sheetOpen || reconnectSearches > 0 || !listening) return
+        listening = false
+        runCatching { nsd.stopServiceDiscovery(mdns) }
         toResolve.clear()
-        resolving = false
+    }
+
+    private fun probeLastReceiver() {
+        val id = saved.getString("id", null) ?: return
+        val host = saved.getString("host", null) ?: return
+        val port = saved.getInt("port", 0).takeIf { it in 1..65535 } ?: return
+        val name = saved.getString("name", null) ?: return
+        val model = saved.getString("model", null) ?: "Chromecast"
+        val reachable = runCatching {
+            val ip = InetAddress.getByName(host)
+            if (!LanHttpClient.isPrivateLanAddress(ip)) return
+            Socket().use { it.connect(InetSocketAddress(ip, port), 750) }
+        }.isSuccess
+        if (reachable && sheetOpen) {
+            chromecasts.putIfAbsent(id, FoundReceiver.Chromecast(id, name, model, host, port))
+            publish()
+        }
     }
 
     // cancels the discovery coroutine scope when the music service tears down
     @Synchronized
     fun release() {
         stop()
+        rokuDiscovery.release()
+        rokuCollectJob?.cancel()
+        rokuCollectJob = null
         scope.cancel()
     }
 
     @Synchronized
     private fun queueResolve(info: NsdServiceInfo) {
+        if (!listening) return
         toResolve.addLast(info)
         if (!resolving) resolveNext()
     }
@@ -274,7 +377,20 @@ class CastDiscovery(context: Context) {
     }
 
     private fun publish() {
-        _found.update { (chromecasts.values + renderers.values).sortedBy { it.name.lowercase() } }
+        val rokus = rokuDiscovery.found.value.map { r ->
+            FoundReceiver.Roku(
+                id = r.id,
+                name = r.name,
+                detail = r.detail,
+                host = r.host,
+                ecpPort = r.ecpPort,
+                udpPort = r.udpPort,
+            )
+        }
+        val computers = com.mochyy.mochymusic.connect.DezzyConnect.devices.value
+            .filter { it.kind == "pc" && (it.available || it.connected) && ComputerCast.acceptsMedia(it.caps) }
+            .map { FoundReceiver.Computer(it.id, it.name, computerDetail, ComputerCast.formats(it.caps)) }
+        _found.update { (chromecasts.values + renderers.values + rokus + computers).sortedBy { it.name.lowercase() } }
     }
 
     private companion object {

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="aq_title_second">‌الجودة</string>
+    <string name="aq_quality_medium">متوسطة</string>
+    <string name="aq_youtube_tier">YouTube · %1$s</string>
+    <string name="aq_nothing_on">لا شيء مفعّل</string>
+    <string name="aq_turn_provider_on">فعّل مزوّداً</string>
+    <string name="aq_section_streaming">البث</string>
+    <string name="aq_youtube_status_on">يشغّل ما لا تملكه الخدمات الأخرى</string>
+    <string name="aq_youtube_status_off_none">متوقف، ولا شيء آخر مفعّل، لذلك لن تُشغَّل الأغاني</string>
+    <string name="aq_youtube_status_off">متوقف: تُتخطّى الأغاني التي لا تملكها الخدمات الأخرى</string>
+    <string name="aq_quality_lossless">بلا فقدان</string>
+    <string name="aq_desc_auto">عالية على Wi-Fi، ومتوسطة على بيانات الجوال</string>
+    <string name="aq_desc_high">أفضل ما لدى خدمة البث: ضغط أقل، وبيانات أكثر</string>
+    <string name="aq_desc_medium">نحو 128 kbps، خفيفة على البيانات</string>
+    <string name="aq_desc_low">أصغر البثوث، للاتصالات البطيئة</string>
+    <string name="aq_fmt_adaptive">تكيفي</string>
+    <string name="aq_fmt_high">~160 kbps · Opus</string>
+    <string name="aq_fmt_medium">~128 kbps · AAC</string>
+    <string name="aq_fmt_low">~50–70 kbps · Opus</string>
+    <string name="aq_desc_monochrome_lossless">FLAC، كما يقدمها Monochrome: جودة CD أو أعلى</string>
+    <string name="aq_module_settings">إعدادات %1$s</string>
+    <string name="aq_dl_desc_high">أفضل ما لدى YouTube: ~160 kbps Opus</string>
+    <string name="aq_dl_desc_medium">نحو 128 kbps، بنصف المساحة</string>
+    <string name="aq_dl_desc_low">أصغر الملفات، ~50–70 kbps</string>
+    <string name="aq_status_sign_in">سجّل الدخول للتشغيل منه</string>
+    <string name="aq_status_sign_in_again">سجّل الدخول مرة أخرى</string>
+    <string name="aq_status_off_tap">متوقف، اضغط للتشغيل</string>
+</resources>

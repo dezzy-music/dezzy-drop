@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="import_notice_added_missing">
+        <item quantity="one">Добавлен %1$d новый трек в «%2$s». Ещё %3$d не найден в YouTube Music</item>
+        <item quantity="few">Добавлено %1$d новых трека в «%2$s». Ещё %3$d не найдены в YouTube Music</item>
+        <item quantity="many">Добавлено %1$d новых треков в «%2$s». Ещё %3$d не найдены в YouTube Music</item>
+        <item quantity="other">Добавлено %1$d нового трека в «%2$s». Ещё %3$d не найдены в YouTube Music</item>
+    </plurals>
+    <plurals name="import_notice_added">
+        <item quantity="one">Добавлен %1$d новый трек в «%2$s»</item>
+        <item quantity="few">Добавлено %1$d новых трека в «%2$s»</item>
+        <item quantity="many">Добавлено %1$d новых треков в «%2$s»</item>
+        <item quantity="other">Добавлено %1$d нового трека в «%2$s»</item>
+    </plurals>
+    <plurals name="import_notice_missing">
+        <item quantity="one">Не удалось найти %1$d новый трек в YouTube Music</item>
+        <item quantity="few">Не удалось найти %1$d новых трека в YouTube Music</item>
+        <item quantity="many">Не удалось найти %1$d новых треков в YouTube Music</item>
+        <item quantity="other">Не удалось найти %1$d нового трека в YouTube Music</item>
+    </plurals>
+    <plurals name="import_notice_many_current">
+        <item quantity="one">%1$d импортированный плейлист актуален</item>
+        <item quantity="few">%1$d импортированных плейлиста актуальны</item>
+        <item quantity="many">%1$d импортированных плейлистов актуальны</item>
+        <item quantity="other">%1$d импортированного плейлиста актуальны</item>
+    </plurals>
+    <string name="update_notice_available">Вышла версия Dezzy %1$s</string>
+</resources>

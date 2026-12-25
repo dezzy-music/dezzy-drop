@@ -1,0 +1,232 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rc_stats_done">Hazırdır</string>
+    <string name="rc_stats_habit_days_value">%1$d / %2$d</string>
+    <string name="rc_stats_selected">Seçilib</string>
+    <string name="rc_story_receipt_end">SİYAHININ SONU</string>
+    <string name="recap_song_singular">mahnı</string>
+    <string name="rc_new_your">Sizin</string>
+    <string name="rc_new_genre_label">Janr</string>
+    <string name="rc_new_paused">Dayandırılıb</string>
+    <string name="rc_new_share_video">Video</string>
+    <string name="rw_brand_name">Rewrap</string>
+    <string name="recap_song_plural">mahnı</string>
+    <string name="rc_new_again_line1">Yenidən</string>
+    <string name="rc_stats_year_recap_link">\"%1$d Re\'cap &gt;\"</string>
+    <string name="rc_stats_year_recap">%1$d Re\'cap</string>
+    <string name="rc_stats_collapse_all">Hamısını yığ</string>
+    <string name="rc_stats_expand_all">Hamısını aç</string>
+    <string name="rc_stats_empty_title">%1$s ərzində hələ heç nə oxunmayıb.</string>
+    <string name="rc_stats_empty_hint">Bir neçə mahnı oxudun, bura özü dolacaq.</string>
+    <string name="rc_stats_often">Gəlin musiqini nə qədər tez-tez dinlədiyinizə baxaq</string>
+    <string name="rc_stats_privacy">Buradakı hər şey bu tətbiqdəki istifadənizdən toplanır və HEÇ VAXT hansısa serverə GÖNDƏRİLMİR! (Janrlar yalnız ifaçı adına görə axtarılır.)</string>
+    <string name="rc_stats_total_month">Bu ay dinləmə vaxtınız</string>
+    <string name="rc_stats_total_year">Bu il dinləmə vaxtınız</string>
+    <string name="rc_stats_every_day">%1$s: hər gün</string>
+    <string name="rc_stats_every_month">%1$d: hər ay</string>
+    <string name="rc_stats_dominant_genre">Üstün janr</string>
+    <string name="rc_stats_genre_loading">Janrlarınız sıralanır…</string>
+    <string name="rc_stats_genre_unavailable">Hazırda janrlarınızı müəyyən etmək olmadı, ilk dəfə bunun üçün internet lazımdır.</string>
+    <string name="rc_stats_artist_love">Bu ifaçını dinləməyi həqiqətən sevirsiniz</string>
+    <string name="rc_stats_song_number_one">Özünüz də bilmədən bu mahnı sizin №1 oldu</string>
+    <string name="rc_stats_song_from">%1$s, ifaçı: %2$s</string>
+    <string name="rc_stats_weekday_month">Bu ay musiqini ən çox dinlədiyiniz gün:</string>
+    <string name="rc_stats_weekday_year">Bu il musiqini ən çox dinlədiyiniz gün:</string>
+    <string name="rc_stats_totaling_hours">cəmi %1$s saat</string>
+    <string name="rc_stats_hour_morning">Səhərlər isə dinləməyi sevdiyiniz dəqiq vaxt:</string>
+    <string name="rc_stats_hour_afternoon">Günortalar isə dinləməyi sevdiyiniz dəqiq vaxt:</string>
+    <string name="rc_stats_hour_evening">Axşamlar isə dinləməyi sevdiyiniz dəqiq vaxt:</string>
+    <string name="rc_stats_hour_night">Gecələr isə dinləməyi sevdiyiniz dəqiq vaxt:</string>
+    <string name="rc_stats_totaling_hours_time">bu vaxtda cəmi %1$s saat!</string>
+    <string name="rc_stats_vs_more">↑ %2$s ilə müqayisədə %1$d%% çox</string>
+    <string name="rc_stats_vs_less">↓ %2$s ilə müqayisədə %1$d%% az</string>
+    <string name="rc_stats_vs_same">Təxminən %1$s ilə eyni</string>
+    <string name="rc_stats_vs_more_so_far">↑ bu vaxta qədər %2$s ilə müqayisədə %1$d%% çox</string>
+    <string name="rc_stats_vs_less_so_far">↓ bu vaxta qədər %2$s ilə müqayisədə %1$d%% az</string>
+    <string name="rc_stats_vs_same_so_far">Bu vaxta qədər təxminən %1$s ilə eyni</string>
+    <string name="rc_stats_repeat_title">Bunu oxutmaqdan doymadınız</string>
+    <string name="rc_stats_new_title">Yol boyu yeni musiqi tapdınız</string>
+    <string name="rc_stats_new_share">Dinlədiklərinizin %1$d%%-i əvvəllər heç oxutmadığınız musiqi idi</string>
+    <string name="rc_stats_new_best">Ən yaxşı yeni tapıntı</string>
+    <string name="rc_stats_habits_title">Dinləmə vərdişləriniz</string>
+    <string name="rc_stats_habit_days">Dinlədiyiniz günlər</string>
+    <string name="rc_stats_habit_days_average">Gündə təxminən %1$s</string>
+    <string name="rc_stats_habit_streak_hint">Ardıcıl musiqili günlər</string>
+    <string name="rc_stats_habit_session">Ən uzun dinləmə</string>
+    <string name="rc_stats_habit_biggest">Ən dolu gün</string>
+    <string name="rc_stats_date_at_time">%1$s, %2$s</string>
+    <string name="rc_stats_show_by">Göstər:</string>
+    <string name="rc_stats_what_year">Hansı il?</string>
+    <string name="rc_stats_what_month">Hansı ay?</string>
+    <string name="rc_stats_this_month_tag">(bu ay)</string>
+    <string name="rc_story_hey">salam, %1$s!</string>
+    <string name="rc_story_journey_started">%1$s, Dezzy-də səyahətinizə bu tarixdə başladınız:</string>
+    <string name="rc_story_journey_listening">və ümumi musiqi dinləmə vaxtınız:</string>
+    <string name="rc_story_journey_bye">hələlik, dostlar!</string>
+    <string name="rc_story_month_is">%1$s:</string>
+    <string name="rc_story_weekday_at_this_time">və bu vaxt,</string>
+    <string name="rc_story_weekday_favourite">musiqi dinləmək üçün sevimli gününüzdür</string>
+    <string name="rc_story_more_than_second">ikincinizdən çox!</string>
+    <string name="rc_story_nothing_close">heç nə yaxın düşmür!</string>
+    <string name="rc_story_receipt_recap">%1$s xülasəsi</string>
+    <string name="rc_story_receipt_printed">çap edildi: %1$s/%2$s</string>
+    <string name="rc_story_receipt_top_artist">Top ifaçı</string>
+    <string name="rc_story_receipt_top_music">Top musiqi</string>
+    <string name="rc_story_receipt_total">Cəmi: %1$s dinləmə</string>
+    <string name="rc_story_receipt_counts">%1$d dinləmə · %2$d mahnı · %3$d ifaçı</string>
+    <string name="rc_story_there_you_go">Buyurun</string>
+    <string name="rc_story_thats_your">Bu sizin\n%1$s xülasənizdir!</string>
+    <string name="rc_story_tap_finish">BİTİRMƏK ÜÇÜN TOXUN</string>
+    <string name="recap_stamp_verified">TƏSDİQLƏNDİ</string>
+    <string name="recap_stamp_invalid">ETİBARSIZ</string>
+    <string name="recap_not_yet_single">bir mahnı oxudandan sonra</string>
+    <string name="recap_not_yet_date">%2$d %1$s, %3$d mahnı oxudandan sonra</string>
+    <string name="recap_not_yet_missing">bu ay daha %1$d %2$s oxudanda</string>
+    <string name="rc_new_this">Bu</string>
+    <string name="rc_new_minutes_unit">dəqiqə</string>
+    <string name="rc_new_you_listened_for">dinləmə vaxtınız:</string>
+    <string name="rc_new_minutes_value">%1$s dəqiqə</string>
+    <string name="rc_new_again_line2">Və yenə.</string>
+    <string name="rc_new_artist_label">ifaçı</string>
+    <string name="rc_new_first_play">İlk dinləmə</string>
+    <string name="rc_new_your_fav_from">%1$s sevimliniz</string>
+    <string name="rc_new_which_one">Hansı…</string>
+    <string name="rc_new_your_top_song">top mahnınız</string>
+    <string name="rc_new_your_top_genre_line1">Sizin top</string>
+    <string name="rc_new_your_top_genre_line2">janr</string>
+    <string name="rc_new_receipt_title">Qəbziniz</string>
+    <string name="rc_new_receipt_subtitle">baxmaq üçün sürüşdürün · paylaşmaq üçün basıb saxlayın</string>
+    <string name="rc_new_receipt_top_genres">Top janrlar</string>
+    <string name="rc_new_hint_double_tap">Pauza üçün 2 dəfə toxunun</string>
+    <string name="rc_new_hint_tap_next">Növbətiyə keçmək üçün toxunun</string>
+    <string name="rc_new_hint_hold_share">paylaşmaq üçün basıb saxlayın</string>
+    <string name="rc_new_share_photo">Foto</string>
+    <string name="rc_new_share_photo_sub">Aydın hərəkətsiz şəkil</string>
+    <string name="rc_new_share_video_sub">Animasiyalı 9:16 klip</string>
+    <string name="rc_new_share_receipt">Qəbzi saxla</string>
+    <string name="rc_new_share_receipt_sub">Fonu ilə birlikdə tam qəbz şəkli</string>
+    <string name="rc_new_exporting_photo">Foto saxlanır…</string>
+    <string name="rc_new_exporting_video">Video hazırlanır… %1$d%%</string>
+    <string name="rc_new_exporting_receipt">Qəbz saxlanır…</string>
+    <string name="rc_new_export_saved">Qalereyada saxlandı</string>
+    <string name="rc_new_export_failed">Bunu hazırlamaq olmadı. Bir azdan yenidən cəhd edin.</string>
+    <string name="rc_new_share_chooser">Dezzy xülasəni paylaş</string>
+    <string name="rw_empty_history">Rewrap-ı açmaq üçün əvvəlcə bir neçə mahnı oxudun.</string>
+    <string name="rw_year_stories">Bir ilə çoxlu\nhekayə sığar</string>
+    <string name="rw_small_part_eyebrow">bu isə</string>
+    <string name="rw_small_part_title">onların kiçik\nbir hissəsidir</string>
+    <string name="rw_minutes_giant">DƏQİQƏ</string>
+    <string name="rw_my_minutes">Mənim dəqiqələrim</string>
+    <string name="rw_biggest_day">ən çox\ndinlədiyim gün</string>
+    <string name="rw_again_and_again">Təkrar-təkrar\n\nBu ifaçını\ndinlədiniz</string>
+    <string name="rw_top_artists">top ifaçılarım</string>
+    <string name="rw_streak_in_a_row">ardıcıl %1$d</string>
+    <string name="rw_streak_fav_in">%1$s sevimliniz</string>
+    <string name="rw_songs_total_lead">Cəmi dinləmisiniz:</string>
+    <string name="rw_became_fav">sevimliniz oldu</string>
+    <string name="rw_top_song">Top mahnı</string>
+    <string name="rw_album_made_year">Bu albom\nilinizi yaratdı</string>
+    <string name="rw_top_album">Top albom</string>
+    <string name="rw_first_play">ilk dinləmə: %1$s</string>
+    <string name="rw_fav_genre">sevimli janrınız</string>
+    <string name="rw_card_title">İl kartınız</string>
+    <string name="rc_story_out_of_100">100% üzərindən</string>
+    <string name="rw_card_sub">Top mahnılar, ifaçılar və albomlar bir şəkildə</string>
+    <string name="rw_card_user_yearly">%1$s | İllik</string>
+    <string name="rw_card_yearly">İllik</string>
+    <string name="rw_card_minutes_listened">dinlənən dəqiqə</string>
+    <string name="rw_card_times_listened">dinləmə sayı</string>
+    <string name="rw_card_greeting">salam, mənəm, %1$s!</string>
+    <string name="rw_card_greeting_anon">salam, mənəm!</string>
+    <string name="rw_card_minutes_sentence">%1$s bu il musiqini\nbu qədər dəqiqə dinlədi!</string>
+    <string name="rw_card_minutes_sentence_anon">bu il dinlənən\nmusiqi dəqiqələri!</string>
+    <string name="rw_card_times_sentence">%1$s bu il musiqini\nbu qədər dəfə dinlədi!</string>
+    <string name="rw_card_times_sentence_anon">bu il musiqinin\ndinlənmə sayı!</string>
+    <string name="rw_card_top_songs">TOP MAHNILARIM</string>
+    <string name="rw_card_and_also">və həmçinin</string>
+    <string name="rw_card_top_artists">BU İFAÇILARI SEVİRƏM</string>
+    <string name="rw_card_top_albums">TOP ALBOMLARIM</string>
+    <string name="rw_card_brand">rewrap</string>
+    <string name="rw_card_share">ixrac və paylaşma</string>
+    <string name="rw_card_sharing">ixrac edilir…</string>
+    <string name="rw_rotate_prompt">Rewrap-a baxmaq üçün telefonu çevirin</string>
+    <string name="rw_hero_title">İllik rewrap-ınız\nhazırdır</string>
+    <string name="rw_outro_title">Gələn il\ngörüşərik</string>
+    <string name="rw_outro_hint">sürprizlər üçün\nbasıb saxlayın!</string>
+    <plurals name="rc_stats_fact_songs">
+        <item quantity="one">%1$d mahnı</item>
+        <item quantity="other">%1$d mahnı</item>
+    </plurals>
+    <plurals name="rc_stats_fact_artists">
+        <item quantity="one">%1$d ifaçı</item>
+        <item quantity="other">%1$d ifaçı</item>
+    </plurals>
+    <plurals name="rc_stats_fact_albums">
+        <item quantity="one">%1$d albom</item>
+        <item quantity="other">%1$d albom</item>
+    </plurals>
+    <plurals name="rc_stats_fact_plays">
+        <item quantity="one">%1$d dinləmə</item>
+        <item quantity="other">%1$d dinləmə</item>
+    </plurals>
+    <plurals name="rc_stats_artist_row">
+        <item quantity="one">%1$s · %2$d dinləmə</item>
+        <item quantity="other">%1$s · %2$d dinləmə</item>
+    </plurals>
+    <plurals name="rc_stats_artist_summary">
+        <item quantity="one">%1$s dinləmə vaxtı və %2$d dinləmə, mənbə: %3$s</item>
+        <item quantity="other">%1$s dinləmə vaxtı və %2$d dinləmə, mənbə: %3$s</item>
+    </plurals>
+    <plurals name="rc_stats_song_row">
+        <item quantity="one">%1$s · %2$d dinləmə · %3$s</item>
+        <item quantity="other">%1$s · %2$d dinləmə · %3$s</item>
+    </plurals>
+    <plurals name="rc_stats_song_summary">
+        <item quantity="one">%1$s dinləmə vaxtı və %2$d dinləmə</item>
+        <item quantity="other">%1$s dinləmə vaxtı və %2$d dinləmə</item>
+    </plurals>
+    <plurals name="rc_stats_repeat_times">
+        <item quantity="one">%2$s: %1$d dəfə</item>
+        <item quantity="other">%2$s: %1$d dəfə</item>
+    </plurals>
+    <plurals name="rc_stats_new_songs">
+        <item quantity="one">%1$d yeni mahnı</item>
+        <item quantity="other">%1$d yeni mahnı</item>
+    </plurals>
+    <plurals name="rc_stats_habit_streak_value">
+        <item quantity="one">%1$d gün</item>
+        <item quantity="other">%1$d gün</item>
+    </plurals>
+    <plurals name="rc_story_hours">
+        <item quantity="one">saat</item>
+        <item quantity="other">saat</item>
+    </plurals>
+    <plurals name="rc_story_minutes">
+        <item quantity="one">dəqiqə</item>
+        <item quantity="other">dəqiqə</item>
+    </plurals>
+    <plurals name="rc_new_plays_word">
+        <item quantity="one">Dinləmə</item>
+        <item quantity="other">Dinləmə</item>
+    </plurals>
+    <plurals name="rw_plays_this_year">
+        <item quantity="one">bu il %1$s dinləmə</item>
+        <item quantity="other">bu il %1$s dinləmə</item>
+    </plurals>
+    <plurals name="rw_minutes_count">
+        <item quantity="one">%1$s dəqiqə</item>
+        <item quantity="other">%1$s dəqiqə</item>
+    </plurals>
+    <plurals name="rw_songs_this_year">
+        <item quantity="one">mahnı bu il</item>
+        <item quantity="other">mahnı bu il</item>
+    </plurals>
+    <plurals name="rw_song_plays">
+        <item quantity="one">%1$s dinləmə</item>
+        <item quantity="other">%1$s dinləmə</item>
+    </plurals>
+    <plurals name="rw_album_plays">
+        <item quantity="one">%1$s dinləmə</item>
+        <item quantity="other">%1$s dinləmə</item>
+    </plurals>
+</resources>

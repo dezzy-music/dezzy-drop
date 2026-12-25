@@ -63,6 +63,9 @@ import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.atomic.AtomicInteger
 import javax.inject.Inject
 import javax.inject.Singleton
+import com.mochyy.mochymusic.R
+import com.mochyy.mochymusic.i18n.appText
+import com.mochyy.mochymusic.i18n.appPlural
 
 data class ServiceSyncStatus(
     val running: Boolean = false,
@@ -148,18 +151,18 @@ class ServiceSyncEngine @Inject constructor(
         scope.launch {
             if (!ServiceIntegrationBackend.isSignedIn(serviceId)) return@launch
             if (!context.isInternetConnected()) {
-                updateStatus(serviceId) { it.copy(message = "Offline — history sync will resume when connected.") }
+                updateStatus(serviceId) { it.copy(message = appText(R.string.txt_offline_history_sync_will_resume)) }
                 return@launch
             }
             mutexFor(serviceId).withLock {
-                updateStatus(serviceId) { it.copy(running = true, label = "Syncing all-time history…", message = null) }
+                updateStatus(serviceId) { it.copy(running = true, label = appText(R.string.txt_syncing_all_time_history), message = null) }
                 try {
                     val added = syncHistoryLocked(serviceId)
                     val archived = ServiceHistoryArchive.count(context, serviceId)
                     val msg = if (added == 0) {
-                        "All-time history is up to date ($archived archived listens)."
+                        appText(R.string.txt_all_time_history_is_up, archived)
                     } else {
-                        "Added $added new ${if (added == 1) "listen" else "listens"} ($archived total archived)."
+                        appPlural(R.plurals.txt_added_new_listens, added, added, archived)
                     }
                     updateStatus(serviceId) {
                         it.copy(running = false, label = "", message = msg, archivedHistoryCount = archived)
@@ -168,7 +171,7 @@ class ServiceSyncEngine @Inject constructor(
                     throw e
                 } catch (e: Exception) {
                     Timber.w(e, "History sync failed for %s", serviceId)
-                    updateStatus(serviceId) { it.copy(running = false, label = "", message = e.message ?: "History sync failed.") }
+                    updateStatus(serviceId) { it.copy(running = false, label = "", message = e.message ?: appText(R.string.txt_history_sync_failed)) }
                 }
             }
         }
@@ -283,7 +286,7 @@ class ServiceSyncEngine @Inject constructor(
         val mod = ServiceIntegrationBackend.module(serviceId) ?: return
         if (!ServiceIntegrationBackend.isSignedIn(serviceId)) return
         if (!context.isInternetConnected()) {
-            if (manual) updateStatus(serviceId) { it.copy(message = "No internet connection.") }
+            if (manual) updateStatus(serviceId) { it.copy(message = appText(R.string.book_offline)) }
             return
         }
 
@@ -293,7 +296,7 @@ class ServiceSyncEngine @Inject constructor(
         val syncPlaylists = context.dataStore.get(keys.syncPlaylists, true)
 
         mutexFor(serviceId).withLock {
-            updateStatus(serviceId) { it.copy(running = true, label = "Syncing ${mod.info.name}…", message = null) }
+            updateStatus(serviceId) { it.copy(running = true, label = appText(R.string.vid_sync_transferring, mod.info.name), message = null) }
             try {
                 var historyAdded = 0
                 var likesAdded = 0
@@ -310,7 +313,7 @@ class ServiceSyncEngine @Inject constructor(
                     }
                     val histDef = async {
                         if (syncHistory) {
-                            updateStatus(serviceId) { it.copy(label = "Archiving listening history…") }
+                            updateStatus(serviceId) { it.copy(label = appText(R.string.txt_archiving_listening_history)) }
                             syncHistoryLocked(serviceId)
                         } else {
                             0
@@ -323,14 +326,14 @@ class ServiceSyncEngine @Inject constructor(
                 if (syncLikes) {
                     val likedCol = prefetchedPlaylists.firstOrNull { it.isLiked }
                     if (likedCol != null) {
-                        updateStatus(serviceId) { it.copy(label = "Checking liked songs…") }
+                        updateStatus(serviceId) { it.copy(label = appText(R.string.txt_checking_liked_songs)) }
                         likesAdded = syncLikedCollectionLocked(serviceId, likedCol, maxTracks = if (manual) 200 else 50)
                     }
                 }
                 if (syncPlaylists) {
                     val userPlaylists = prefetchedPlaylists.filterNot { it.isLiked || it.isLibrary }
                     if (userPlaylists.isNotEmpty()) {
-                        updateStatus(serviceId) { it.copy(label = "Checking playlists…") }
+                        updateStatus(serviceId) { it.copy(label = appText(R.string.txt_checking_playlists)) }
                         playlistsUpdated = syncPlaylistsLocked(serviceId, userPlaylists, maxPlaylists = if (manual) 30 else 8)
                     }
                 }
@@ -340,10 +343,10 @@ class ServiceSyncEngine @Inject constructor(
                 val archived = ServiceHistoryArchive.count(context, serviceId)
 
                 val summary = buildList {
-                    if (historyAdded > 0) add("$historyAdded new listens archived")
-                    if (likesAdded > 0) add("$likesAdded liked songs synced")
-                    if (playlistsUpdated > 0) add("$playlistsUpdated playlists updated")
-                }.joinToString(" · ").ifEmpty { "Everything is up to date ($archived archived listens)." }
+                    if (historyAdded > 0) add(appPlural(R.plurals.txt_new_listens_archived, historyAdded, historyAdded))
+                    if (likesAdded > 0) add(appPlural(R.plurals.txt_liked_songs_synced, likesAdded, likesAdded))
+                    if (playlistsUpdated > 0) add(appPlural(R.plurals.txt_playlists_updated, playlistsUpdated, playlistsUpdated))
+                }.joinToString(" · ").ifEmpty { appText(R.string.txt_everything_is_up_to_date, archived) }
 
                 updateStatus(serviceId) {
                     it.copy(
@@ -362,7 +365,7 @@ class ServiceSyncEngine @Inject constructor(
                     it.copy(
                         running = false,
                         label = "",
-                        message = if (manual) (e.message ?: "Sync failed.") else null,
+                        message = if (manual) (e.message ?: appText(R.string.txt_sync_failed)) else null,
                     )
                 }
             }
@@ -421,7 +424,7 @@ class ServiceSyncEngine @Inject constructor(
             tracks = batch.map { it.track },
             matcher = matcher,
             onProgress = { done, total ->
-                updateStatus(serviceId) { it.copy(label = "Syncing history ($done/$total)…") }
+                updateStatus(serviceId) { it.copy(label = appText(R.string.txt_syncing_history, done, total)) }
             },
         )
         matcher?.flush()
@@ -484,7 +487,7 @@ class ServiceSyncEngine @Inject constructor(
             tracks = candidates,
             matcher = matcher,
             onProgress = { done, total ->
-                updateStatus(serviceId) { it.copy(label = "Syncing liked songs ($done/$total)…") }
+                updateStatus(serviceId) { it.copy(label = appText(R.string.txt_syncing_liked_songs, done, total)) }
             },
         ).distinctBy { it.second.id }
         matcher?.flush()
@@ -528,7 +531,7 @@ class ServiceSyncEngine @Inject constructor(
             val imp = existingImported[remote.id] ?: return@forEachIndexed
             val localPlaylist = database.playlist(imp.playlistId).first() ?: return@forEachIndexed
             updateStatus(serviceId) {
-                it.copy(label = "Syncing playlist ${idx + 1}/${targets.size}: ${remote.name}…")
+                it.copy(label = appText(R.string.txt_syncing_playlist, idx + 1, targets.size, remote.name))
             }
             val rawTracks = mod.playlistTracks(remote)
             if (rawTracks.isEmpty()) return@forEachIndexed

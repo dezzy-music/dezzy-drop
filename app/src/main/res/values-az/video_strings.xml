@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="videos_coming_soon">Tezliklə</string>
+    <string name="videos_drawer_menu">Menyu</string>
+    <string name="videos_drawer_playlists">Pleylistlər</string>
+    <string name="vid_import_youtube_account_playlists">Video izləmə siyahıları</string>
+    <string name="vid_import_youtube_account_action">İdxal et</string>
+    <string name="videos_credit_flow">Videolar A-EDev-in Flow layihəsinə əsaslanır</string>
+    <string name="videos_drawer_channels">Kanallarınız</string>
+    <string name="videos_drawer_settings">Video ayarları</string>
+    <string name="watch_in_videos">Videolarda bax</string>
+    <string name="watch_in_videos_not_found">Bu mahnı üçün video tapılmadı</string>
+    <string name="artist_view_channel">Kanala bax</string>
+    <string name="channel_open_in_music">Musiqidə aç</string>
+    <string name="search_see_more_in_videos">Videolarda daha çoxuna bax</string>
+    <string name="library_downloaded_videos">Endirilmiş videolar</string>
+    <string name="library_downloaded_videos_search">Endirilmiş videolarda axtar</string>
+    <string name="vid_import_youtube_account_header">YouTube hesabı</string>
+    <string name="vid_import_youtube_account_title">YouTube hesabımdan gətir</string>
+    <string name="vid_import_youtube_account_summary">Abunəlikləri, pleylistləri, bəyənmələri, sonra bax siyahısını və istəsəniz, tarixçəni kopyala</string>
+    <string name="vid_import_youtube_account_not_signed_in">Əvvəlcə Ayarlar → Hesab bölməsində YouTube hesabınıza daxil olun.</string>
+    <string name="vid_import_youtube_account_history">YouTube tarixçəsi</string>
+    <string name="vid_import_youtube_account_importing">YouTube-dan idxal edilir…</string>
+    <string name="vid_import_youtube_account_done">İdxal edildi: %1$s</string>
+    <string name="videos_drawer_shorts">Shorts</string>
+</resources>

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ext_title">电影与剧集扩展</string>
+    <string name="ext_included">已内置</string>
+    <string name="ext_added">由你添加</string>
+    <string name="ext_responds">正常响应</string>
+    <string name="ext_no_response">无响应</string>
+    <string name="ext_banner_down">%1$s 无响应</string>
+    <string name="ext_add_link">通过链接添加</string>
+    <string name="ext_link_hint">粘贴扩展链接</string>
+    <string name="ext_link_invalid">该链接不是有效的扩展。</string>
+    <string name="ext_added_ok">已添加。</string>
+    <string name="ext_view_catalog">查看目录</string>
+    <string name="ext_turn_off">关闭</string>
+    <string name="ext_none_title">尚未包含任何内容</string>
+    <string name="ext_none_body">Dezzy 不自带内容。通过链接添加扩展，你将看到的内容取决于扩展本身。</string>
+    <string name="ext_languages">语言</string>
+    <string name="ext_catalog_failed">无法加载目录。</string>
+    <string name="ext_card_title">内置扩展已就绪</string>
+    <string name="ext_card_body">Dezzy 已为你添加，你可以随时关闭任意扩展。</string>
+    <string name="ext_open_stream">打开 Stream</string>
+    <string name="ext_reply_ms">响应耗时 %1$d ms</string>
+    <plurals name="ext_plugins_count">
+        <item quantity="other">%1$d 个插件</item>
+    </plurals>
+</resources>

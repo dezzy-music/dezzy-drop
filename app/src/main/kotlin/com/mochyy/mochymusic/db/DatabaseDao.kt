@@ -1417,6 +1417,20 @@ interface DatabaseDao {
     @Query("SELECT * FROM event ORDER BY rowId DESC LIMIT :limit")
     fun recentEvents(limit: Int): Flow<List<EventWithSong>>
 
+    /** For the phone copy on the computer (DezzyBackup): ids of every play after [after], oldest first. */
+    @Query("SELECT id FROM event WHERE id > :after ORDER BY id")
+    suspend fun eventIdsAfter(after: Long): List<Long>
+
+    @Transaction
+    @Query("SELECT * FROM event WHERE id BETWEEN :first AND :last ORDER BY id")
+    suspend fun eventsBetween(first: Long, last: Long): List<EventWithSong>
+
+    @Query("SELECT COALESCE(SUM(playTime), 0) FROM event")
+    suspend fun eventsTotalPlayTime(): Long
+
+    @Query("SELECT COUNT(DISTINCT songId) FROM event")
+    suspend fun eventsDistinctSongs(): Int
+
     @Transaction
     @Query("SELECT * FROM event ORDER BY rowId ASC LIMIT 1")
     fun firstEvent(): Flow<EventWithSong?>

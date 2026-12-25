@@ -58,8 +58,10 @@ internal fun CoroutineWorker.spokenDownloadNotification(
     val manager = requireNotNull(context.getSystemService(NotificationManager::class.java))
     manager.createNotificationChannel(NotificationChannel(channel, context.getString(channelLabel),
         NotificationManager.IMPORTANCE_LOW))
-    val notification = NotificationCompat.Builder(context, channel)
-        .setSmallIcon(R.drawable.download)
+    val notification = com.mochyy.mochymusic.utils.AppIcons.applySmallIcon(
+        NotificationCompat.Builder(context, channel),
+        context,
+    )
         .setContentTitle(context.getString(statusLabel))
         .setContentText(title)
         .setProgress(0, 0, true)

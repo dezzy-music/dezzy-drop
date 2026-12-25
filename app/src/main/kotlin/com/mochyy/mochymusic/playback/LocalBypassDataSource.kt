@@ -13,6 +13,7 @@ import androidx.media3.datasource.TransferListener
 class LocalBypassDataSource(
     private val local: DataSource,
     private val cached: DataSource,
+    private val bypassCache: (DataSpec) -> Boolean,
 ) : DataSource {
 
     private var opened: DataSource? = null
@@ -23,7 +24,7 @@ class LocalBypassDataSource(
     }
 
     override fun open(dataSpec: DataSpec): Long {
-        val source = if (isOnPhone(dataSpec.uri)) local else cached
+        val source = if (isOnPhone(dataSpec.uri) || bypassCache(dataSpec)) local else cached
         opened = source
         return source.open(dataSpec)
     }
@@ -46,8 +47,10 @@ class LocalBypassDataSource(
     class Factory(
         private val local: DataSource.Factory,
         private val cached: DataSource.Factory,
+        private val bypassCache: (DataSpec) -> Boolean,
     ) : DataSource.Factory {
-        override fun createDataSource(): DataSource = LocalBypassDataSource(local.createDataSource(), cached.createDataSource())
+        override fun createDataSource(): DataSource =
+            LocalBypassDataSource(local.createDataSource(), cached.createDataSource(), bypassCache)
     }
 
     companion object {

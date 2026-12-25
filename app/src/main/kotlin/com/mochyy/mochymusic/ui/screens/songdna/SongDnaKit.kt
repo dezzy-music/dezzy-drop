@@ -334,7 +334,7 @@ internal fun Modifier.dnaTap(onClick: () -> Unit, enabled: Boolean = true): Modi
 internal fun dnaTopPadding(): Dp = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
 
 @Composable
-internal fun dnaBottomPadding(): Dp = LocalPlayerAwareWindowInsets.current.asPaddingValues().calculateBottomPadding()
+internal fun dnaBottomPadding(): Dp = com.mochyy.mochymusic.ui.component.barsBottomPadding()
 
 /** Back button, the label in the middle and an optional icon button at the end (the same 48 dp glass buttons everywhere). */
 @Composable

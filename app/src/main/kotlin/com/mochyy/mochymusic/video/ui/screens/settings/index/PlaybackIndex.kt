@@ -110,6 +110,30 @@ internal object PlaybackIndex {
             section = R.string.vid_playback_header,
             destination = page,
         )
+    val useYouTubeAccount =
+        SettingEntry(
+            key = "playback.use_youtube_account",
+            title = R.string.vid_settings_use_youtube_account_title,
+            summary = R.string.vid_settings_use_youtube_account_summary,
+            section = R.string.vid_playback_header,
+            destination = page,
+        )
+    val resumeRewind =
+        SettingEntry(
+            key = "playback.resume_rewind",
+            title = R.string.vid_settings_resume_rewind_title,
+            summary = R.string.vid_settings_resume_rewind_summary,
+            section = R.string.vid_playback_header,
+            destination = page,
+        )
+    val resumeRewindMinPause =
+        SettingEntry(
+            key = "playback.resume_rewind_min_pause",
+            title = R.string.vid_settings_resume_rewind_min_pause_title,
+            summary = R.string.vid_settings_resume_rewind_min_pause_summary,
+            section = R.string.vid_playback_header,
+            destination = page,
+        )
     val rememberSpeed =
         SettingEntry(
             key = "playback.remember_speed",
@@ -514,6 +538,9 @@ internal object PlaybackIndex {
             skipSilence,
             playDuringCalls,
             pauseVideoWhenMuted,
+            useYouTubeAccount,
+            resumeRewind,
+            resumeRewindMinPause,
             normalizeVolume,
             stableVolume,
             rememberSpeed,

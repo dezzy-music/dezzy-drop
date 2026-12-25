@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="modules_find_more_body">Модуль — это сторонний сервис. Dezzy запрашивает у него только треки, тексты или оформление, а ко всему остальному в приложении у него нет доступа.</string>
+    <string name="modules_link_not_a_module">Ссылка ответила, но это не модуль для Dezzy.</string>
+    <string name="modules_add_from_file_body">Модуль в формате .zip или .mochypck. Можно выбрать сразу несколько. Оформления и модули со встроенным кодом работают прямо из файла. Для остальных нужен работающий онлайн-сервис.</string>
+    <string name="module_server_add_body">Вставь сайт Monochrome или ссылку на его сервер. Dezzy проверит поиск перед добавлением.</string>
+    <string name="module_info_built_in">Встроено в Dezzy</string>
+    <string name="module_glass_problem">Эффект стекла не загрузился, поэтому панели сохраняют размытие Dezzy: %1$s</string>
+    <string name="module_glass_needs_13">Для этого эффекта стекла нужен Android 13 или новее, поэтому сохраняется размытие Dezzy.</string>
+    <string name="module_local_network_desc">Разрешает модулю обращаться к серверам в домашней сети или Tailscale, например, к твоему личному серверу. Доступа к самому телефону и Dezzy у него всё равно нет. Включай только для проверенных модулей.</string>
+    <string name="web_quality_lossless">Без потерь</string>
+    <string name="web_quality_hires">Hi-Res</string>
+    <string name="web_mix">Dolby Atmos</string>
+    <string name="web_mix_atmos">Atmos</string>
+    <string name="modules_file_not_signed">Этот модуль запускает собственный код, поэтому должен быть подписан тем же ключом, что и твой Dezzy. Скачай копию, собранную для твоей версии Dezzy.</string>
+    <string name="modules_code_broken">Код модуля не запустился. Возможно, он создан для другой версии Dezzy.</string>
+    <string name="modules_github_no_module">В последнем релизе нет модуля. Dezzy ищет файл .zip со словом «mochyymodule» в названии, например glass.mochyymodule.zip.</string>
+    <string name="skin_audio_lossless">Без потерь</string>
+    <string name="module_update_never">Dezzy проверяет обновления несколько раз в день.</string>
+    <string name="module_browser_sign_in_body">Эти модули взяты из Mochy\'s Bar в Discord — чтобы видеть их, нужно войти и состоять на сервере.</string>
+    <string name="module_browser_join_title">Сначала вступи в Mochy\'s Bar</string>
+    <string name="module_browser_join_body">Тебя ещё нет в Mochy\'s Bar. Вступи, затем вернись и проверь снова.</string>
+    <string name="module_browser_join_body_named">Ты вошёл как %1$s, но ещё не состоишь в Mochy\'s Bar. Вступи, затем вернись и проверь снова.</string>
+    <string name="module_browser_join">Вступить в Mochy\'s Bar</string>
+    <string name="module_browser_warming">Браузер впервые загружает Mochy\'s Bar. Подожди минуту.</string>
+    <string name="module_browser_locked_note">%1$s — платный модуль. Получи его в Mochy\'s Bar, а затем вернись и добавь.</string>
+    <plurals name="module_updates_available">
+        <item quantity="one">Доступно %d обновление модуля</item>
+        <item quantity="few">Доступно %d обновления модулей</item>
+        <item quantity="many">Доступно %d обновлений модулей</item>
+        <item quantity="other">Доступно %d обновления модулей</item>
+    </plurals>
+    <string name="module_store_welcome_body">Привет, %1$s! Мы создали место, где можно находить модули сообщества и делать Dezzy удобнее. Единственное условие — нужно состоять в нашем Discord. Перед продолжением ознакомься с условиями ниже.</string>
+    <string-array name="module_store_terms">
+        <item>Какие данные мы берём из Discord</item>
+        <item>При входе магазин запрашивает у Discord твой ID, имя, аватар, участие в Mochy\'s Bar и роли на сервере. И всё. Мы никогда не видим сообщения, личку, друзей, почту или пароль.</item>
+        <item>Что мы храним</item>
+        <item>Сервер магазина хранит вход Discord, чтобы проверять, что ты всё ещё на сервере. На телефоне хранится только случайный код сеанса. Выход удаляет эту сессию.</item>
+        <item>Участие в Mochy\'s Bar</item>
+        <item>Магазин предназначен для участников Mochy\'s Bar. При выходе или исключении доступ теряется, но уже добавленные модули продолжат работать.</item>
+        <item>Модули сообщества</item>
+        <item>Модули создаются сообществом, а не Dezzy. Добавляй только те, которым доверяешь; Dezzy не отвечает за их работу.</item>
+        <item>Платные модули</item>
+        <item>Платные модули распространяются их авторами в Discord. Скачать их можно после подтверждения доступа.</item>
+        <item>Только официальные сборки</item>
+        <item>Магазин работает только в официальных сборках Dezzy. Форки и изменённые копии не поддерживаются.</item>
+        <item>Изменения</item>
+        <item>Эти условия могут меняться. Если это произойдёт, мы покажем их снова.</item>
+    </string-array>
+    <string name="module_store_next">Далее</string>
+    <string name="module_store_fork_body">Эта копия Dezzy не является официальной сборкой, поэтому магазин модулей отклонил запрос.</string>
+    <string name="module_store_fork_users">В этой копии нельзя открыть магазин модулей. Всё остальное работает, включая модули, добавленные вручную. Для доступа к магазину скачай официальный релиз Dezzy.</string>
+    <string name="module_store_fork_devs_title">Делаешь свой Mochy?</string>
+    <string name="module_store_open_local_modules">Установить или настроить модули (.zip / ссылка)</string>
+    <string name="module_store_fork_get">Скачать официальный Mochy</string>
+    <string name="module_store_update_versions">%1$s → %2$s</string>
+    <string name="module_store_install_zip">.Zip</string>
+    <string name="module_page_original">Открыть страницу Dezzy</string>
+    <string name="module_script_warn_body">Скрипты запускают сторонний код, созданный не Dezzy. Убедись, что доверяешь источнику, прежде чем добавлять.</string>
+    <string name="module_script_sandbox_title">Что ограничивает Dezzy</string>
+    <string name="module_script_blocked_title">Заблокировано — хорошая попытка</string>
+    <string name="module_script_blocked_body">Dezzy остановил этот скрипт до запуска, потому что он пытался получить доступ к защищённым данным, локальным адресам или внутренностям приложения.</string>
+    <string name="module_items_blocked">Заблокировано в целях безопасности: попытка доступа к личным данным Dezzy или локальной сети.</string>
+    <string name="skin_surface_other_loaded">Уже запущен другой движок оформления. Перезапусти Dezzy, чтобы переключиться.</string>
+    <string name="skin_surface_btn_menu">ESC</string>
+    <string name="skin_surface_btn_map">MAP</string>
+    <string name="skin_surface_btn_run">RUN</string>
+    <string name="skin_surface_btn_yes">Y</string>
+    <string name="skin_surface_btn_strafe_l">SL</string>
+    <string name="skin_surface_btn_strafe_r">SR</string>
+    <string name="skin_surface_btn_action">ACT</string>
+    <string name="skin_surface_btn_use">USE</string>
+    <string name="skin_surface_btn_enter">OK</string>
+    <string name="skin_surface_btn_slot">S%1$d</string>
+    <string name="flair_lossless">Без потерь</string>
+    <plurals name="module_manager_count">
+        <item quantity="one">%d модуль</item>
+        <item quantity="few">%d модуля</item>
+        <item quantity="many">%d модулей</item>
+        <item quantity="other">%d модуля</item>
+    </plurals>
+    <string name="graph_mochy">Dezzy</string>
+    <plurals name="graph_loose_count">
+        <item quantity="one">%d модуль</item>
+        <item quantity="few">%d модуля</item>
+        <item quantity="many">%d модулей</item>
+        <item quantity="other">%d модуля</item>
+    </plurals>
+    <plurals name="graph_pack_summary">
+        <item quantity="one">%1$s, %2$s и ещё %3$d</item>
+        <item quantity="few">%1$s, %2$s и ещё %3$d</item>
+        <item quantity="many">%1$s, %2$s и ещё %3$d</item>
+        <item quantity="other">%1$s, %2$s и ещё %3$d</item>
+    </plurals>
+    <plurals name="graph_stacked">
+        <item quantity="one">%d в стопке</item>
+        <item quantity="few">%d в стопке</item>
+        <item quantity="many">%d в стопке</item>
+        <item quantity="other">%d в стопке</item>
+    </plurals>
+    <plurals name="graph_split_sources">
+        <item quantity="one">Разделено · %d источник</item>
+        <item quantity="few">Разделено · %d источника</item>
+        <item quantity="many">Разделено · %d источников</item>
+        <item quantity="other">Разделено · %d источника</item>
+    </plurals>
+    <string name="template_default">По умолчанию Dezzy</string>
+    <plurals name="template_plugged">
+        <item quantity="one">Подключён %d слот</item>
+        <item quantity="few">Подключено %d слота</item>
+        <item quantity="many">Подключено %d слотов</item>
+        <item quantity="other">Подключено %d слота</item>
+    </plurals>
+    <plurals name="modules_links_check">
+        <item quantity="one">Проверить %d ссылку</item>
+        <item quantity="few">Проверить %d ссылки</item>
+        <item quantity="many">Проверить %d ссылок</item>
+        <item quantity="other">Проверить %d ссылки</item>
+    </plurals>
+    <plurals name="modules_batch_all_ready">
+        <item quantity="one">Этот модуль готов к добавлению.</item>
+        <item quantity="few">Все %d готовы к добавлению.</item>
+        <item quantity="many">Все %d готовы к добавлению.</item>
+        <item quantity="other">Все %d готовы к добавлению.</item>
+    </plurals>
+    <plurals name="modules_batch_add">
+        <item quantity="one">Добавить %d модуль</item>
+        <item quantity="few">Добавить %d модуля</item>
+        <item quantity="many">Добавить %d модулей</item>
+        <item quantity="other">Добавить %d модуля</item>
+    </plurals>
+    <plurals name="modules_batch_added">
+        <item quantity="one">Добавлен %d модуль</item>
+        <item quantity="few">Добавлено %d модуля</item>
+        <item quantity="many">Добавлено %d модулей</item>
+        <item quantity="other">Добавлено %d модуля</item>
+    </plurals>
+    <string name="modules_pack_unreadable">Dezzy не смог открыть этот файл. Попробуй выбрать его снова.</string>
+    <string name="modules_pack_too_big">Этот пакет слишком велик для Dezzy.</string>
+    <string name="modules_pack_too_new">Этот пакет создан для более новой версии Dezzy. Обнови Dezzy и попробуй снова.</string>
+    <string name="modules_pack_too_old">Этот пакет создан для старой версии Dezzy. Попроси автора выпустить обновление.</string>
+    <string name="modules_pack_unsafe">В этом пакете есть файлы, которые Dezzy не откроет, поэтому он не добавлен.</string>
+    <string name="modules_pack_empty">В этом пакете нет ничего, что Dezzy мог бы запустить.</string>
+    <string name="modules_pack_native">Этот пакет содержит нативный код, а это разрешено только пакетам, подписанным Dezzy.</string>
+    <string name="modules_pack_unknown_problem">Dezzy не смог проверить этот пакет, поэтому он не добавлен. Попробуй скачать его снова.</string>
+    <plurals name="module_browser_downloads">
+        <item quantity="one">%s скачивание</item>
+        <item quantity="few">%s скачивания</item>
+        <item quantity="many">%s скачиваний</item>
+        <item quantity="other">%s скачивания</item>
+    </plurals>
+    <string name="module_chart_minigames_blurb">Небольшие игры, которые работают прямо внутри Dezzy.</string>
+    <string name="modules_rules_heading">Модули должны соблюдать несколько правил</string>
+    <string name="modules_rule_1">1. HTTP не допускается — только HTTPS</string>
+    <string name="modules_rule_2">2. Нужен совместимый manifest.json</string>
+    <string name="modules_rule_3">3. Если есть скрипты — нужен тот же ключ подписи</string>
+    <string name="modules_rule_4">4. Для локального модуля включи локальный HTTP в «Безопасность и конфиденциальность»</string>
+    <string name="modules_rule_5">5. Смотри mochy.fun/wiki/#modules-trouble</string>
+    <string name="modules_rules_footnote">Не ругай разработчиков Mochy, если не работает.</string>
+    <string name="modules_blocked_not_signed_body">Этот модуль запускает собственный скрипт, а ключ подписи не совпадает с этой версией приложения.</string>
+    <string name="modules_blocked_dev_url">https://mochy.dev</string>
+</resources>

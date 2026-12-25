@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="recon_about_song">О песне</string>
+    <string name="recon_attempt_body">Попытка %1$d из %2$d. Ничего делать не нужно.</string>
+    <string name="recon_blocked">Это приложение не даёт себя слушать</string>
+    <string name="recon_blocked_body">Или ничего не играло. Если звук идёт из динамика телефона, его услышит микрофон.</string>
+    <string name="recon_by_words">Найти по словам</string>
+    <string name="recon_go_on">Продолжить в Dezzy</string>
+    <string name="recon_go_on_from">Продолжить с %1$s</string>
+    <string name="recon_keep">Отложить</string>
+    <string name="recon_listen_other">Послушать другую</string>
+    <string name="recon_listening_body">Уже ищу. Если слышно хорошо, найду за секунды.</string>
+    <string name="recon_match_most">совпадает почти всё</string>
+    <string name="recon_match_part">совпадает часть</string>
+    <string name="recon_no_lyrics">Текст этой песни не нашёлся</string>
+    <string name="recon_noisy_title">Шумно, убираю шум</string>
+    <string name="recon_none_title">В этот раз не узнал</string>
+    <string name="recon_none_body">Я слушал %1$d секунд и попробовал %2$d раз. Подойди ближе к колонке, сделай громче и избегай голосов и шума.</string>
+    <string name="recon_offline_body">Нет связи, и среди загрузок её нет.</string>
+    <string name="recon_party_discard">Удалить</string>
+    <string name="recon_party_empty">Пока ничего не играло. Телефон можно заблокировать, я продолжу слушать.</string>
+    <string name="recon_party_finish">Закончить и сохранить</string>
+    <string name="recon_party_go_on">Слушать дальше</string>
+    <string name="recon_party_hours_short">%1$d ч</string>
+    <string name="recon_party_intro">Я записываю каждую песню и время, а в конце оставлю тебе плейлист. Пока я слушаю, всегда видно уведомление. Нужны микрофон и немного заряда.</string>
+    <string name="recon_party_list">Вечеринка %1$s</string>
+    <string name="recon_party_not_saved">Не удалось сохранить плейлист. Песни на месте, попробуй с интернетом.</string>
+    <string name="recon_party_notice">Режим вечеринки слушает</string>
+    <string name="recon_party_over">Вечеринка закончилась</string>
+    <string name="recon_party_save">Сохранить плейлист</string>
+    <string name="recon_party_saving">Сохраняю…</string>
+    <string name="recon_party_since">Слушаю с %1$s · выключусь в %2$s</string>
+    <string name="recon_party_start">Начать вечеринку</string>
+    <string name="recon_party_stop">Остановить</string>
+    <string name="recon_party_title">Режим вечеринки</string>
+    <string name="recon_party_turns_off">Выключится сам через</string>
+    <string name="recon_party_until">выключится в %1$s</string>
+    <string name="recon_phone_body">Узнаю без микрофона. Некоторые приложения этого не разрешают.</string>
+    <string name="recon_phone_title">Играет в другом приложении</string>
+    <string name="recon_source_around">Вокруг</string>
+    <string name="recon_source_party">Вечеринка</string>
+    <string name="recon_source_phone">Этот телефон</string>
+    <string name="recon_to_dj">К диджею</string>
+    <string name="recon_use_mic">Включить микрофон</string>
+    <string name="recon_waiting_found">%1$s · это был отложенный звук</string>
+    <string name="recon_waiting_title">Сохранено на потом</string>
+    <string name="recon_words_again">Сказать ещё раз</string>
+    <string name="recon_words_body">Хватит нескольких слов из песни, даже неточных.</string>
+    <string name="recon_words_example">скажи слова, которые помнишь</string>
+    <string name="recon_words_failed">Не получилось найти. Проверь интернет и попробуй снова.</string>
+    <string name="recon_words_found">Это одна из них?</string>
+    <string name="recon_words_none">С такими словами ничего нет</string>
+    <string name="recon_words_say">Сказать</string>
+    <string name="recon_words_title">Скажи кусочек</string>
+    <string name="recon_words_write">Написать</string>
+    <plurals name="recon_found_in">
+        <item quantity="one">Нашёл за %d секунду</item>
+        <item quantity="few">Нашёл за %d секунды</item>
+        <item quantity="many">Нашёл за %d секунд</item>
+        <item quantity="other">Нашёл за %d секунды</item>
+    </plurals>
+    <plurals name="recon_party_more_hours">
+        <item quantity="one">Слушать ещё %d час</item>
+        <item quantity="few">Слушать ещё %d часа</item>
+        <item quantity="many">Слушать ещё %d часов</item>
+        <item quantity="other">Слушать ещё %d часа</item>
+    </plurals>
+    <plurals name="recon_party_saved">
+        <item quantity="one">%1$d песня сохранена в %2$s</item>
+        <item quantity="few">%1$d песни сохранены в %2$s</item>
+        <item quantity="many">%1$d песен сохранено в %2$s</item>
+        <item quantity="other">%1$d песни сохранено в %2$s</item>
+    </plurals>
+    <plurals name="recon_party_songs">
+        <item quantity="one">%d песня</item>
+        <item quantity="few">%d песни</item>
+        <item quantity="many">%d песен</item>
+        <item quantity="other">%d песни</item>
+    </plurals>
+    <plurals name="recon_waiting_count">
+        <item quantity="one">%d звук ждёт, я сам найду его, когда будет связь.</item>
+        <item quantity="few">%d звука ждут, я сам найду их, когда будет связь.</item>
+        <item quantity="many">%d звуков ждут, я сам найду их, когда будет связь.</item>
+        <item quantity="other">%d звука ждут, я сам найду их, когда будет связь.</item>
+    </plurals>
+</resources>

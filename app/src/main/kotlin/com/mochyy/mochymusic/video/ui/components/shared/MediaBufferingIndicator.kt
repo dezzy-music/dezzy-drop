@@ -24,6 +24,6 @@ fun MediaBufferingIndicator(
         exit = fadeOut(MaterialTheme.motionScheme.defaultEffectsSpec()),
         modifier = modifier,
     ) {
-        FlowLoadingIndicator(modifier = Modifier.size(BufferingIndicatorSize))
+        FlowSpinner(modifier = Modifier.size(BufferingIndicatorSize))
     }
 }

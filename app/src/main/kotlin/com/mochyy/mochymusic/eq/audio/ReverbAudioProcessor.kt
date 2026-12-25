@@ -28,7 +28,11 @@ data class ReverbParams(
 /** a freeverb-style room (eight damped combs into four allpasses per side, the right detuned for width) with a pre-delay and low cut going in so the bass stays dry; gains glide across each buffer so dragging never zips */
 @UnstableApi
 @Suppress("DEPRECATION")
-class ReverbAudioProcessor(private val service: AudioFxService) : AudioProcessor {
+class ReverbAudioProcessor(
+    private val service: AudioFxService,
+    /** where in its song the next sound to arrive is, in ms */
+    private val positionMs: () -> Double = { 0.0 },
+) : AudioProcessor {
 
     private var pendingFormat = AudioProcessor.AudioFormat.NOT_SET
     private var sampleRate = 0
@@ -58,6 +62,13 @@ class ReverbAudioProcessor(private val service: AudioFxService) : AudioProcessor
     private var muffledHandle = 0L
     private var muffledActive = false
 
+    /** the atmosphere for the sound about to be worked on; Rebound opens and closes it at exact points of the song */
+    private fun atmosphereNow(): com.mochyy.mochymusic.eq.AtmosphereSettings? {
+        val base = service.atmosphere ?: return null
+        val water = (service.rebound ?: return base).at(positionMs())
+        return base.copy(muffled = base.muffled * water, mix = base.mix * water)
+    }
+
     private fun room(atmosphere: com.mochyy.mochymusic.eq.AtmosphereSettings?): ReverbParams {
         if (atmosphere == null) return service.reverb
         return ReverbParams(enabled = atmosphere.mix > 0f, mix = atmosphere.mix, roomSize = atmosphere.room,
@@ -77,7 +88,7 @@ class ReverbAudioProcessor(private val service: AudioFxService) : AudioProcessor
 
     // skips copying through reverb once the room has faded completely dry
     fun canBypass(): Boolean {
-        val atmosphere = service.atmosphere
+        val atmosphere = atmosphereNow()
         if (channels == 0 || room(atmosphere).enabled || amount != 0f ||
             muffledActive || (atmosphere?.muffled ?: 0f) > 0f
         ) return false
@@ -92,7 +103,7 @@ class ReverbAudioProcessor(private val service: AudioFxService) : AudioProcessor
             inputBuffer.position(inputBuffer.limit())
             return
         }
-        val atmosphere = service.atmosphere
+        val atmosphere = atmosphereNow()
         val muffled = (atmosphere?.muffled ?: 0f).coerceIn(0f, 1f)
         val params = room(atmosphere)
         val target = if (params.enabled) 1f else 0f
@@ -263,7 +274,7 @@ class ReverbAudioProcessor(private val service: AudioFxService) : AudioProcessor
             clearRoom()
         }
         // after a seek or a new track, start where the settings are rather than fading in
-        val params = room(service.atmosphere)
+        val params = room(atmosphereNow())
         amount = if (params.enabled) 1f else 0f
         val width = params.width.coerceIn(0f, 1f)
         val wetLevel = params.wet.coerceIn(0f, 1f) * ScaleWet

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cast_tv_no_video">This song has no official video</string>
+    <string name="cast_tv_no_sync">Couldn\'t sync the lyrics with this video</string>
+    <string name="cast_tv_preparing">Preparing…</string>
+    <string name="cast_tv_unsupported">The tv can\'t play this file, so it was skipped</string>
+    <string name="cast_tv_radio_codec">The tv can\'t play this station, it keeps playing here</string>
+    <string name="cast_tv_radio_dropped">The station stopped on the tv, it keeps playing here</string>
+    <string name="cast_tv_external_failed">%1$s couldn\'t play this</string>
+    <string name="cast_roku_open_channel">Your Roku is in Limited mode. Open the Dezzy channel on your TV to connect.</string>
+    <string name="cast_roku_not_installed">The Dezzy channel is not installed on this Roku.</string>
+</resources>

@@ -208,6 +208,110 @@ internal suspend fun lookUpVideo(mediaId: String, title: String, artist: String,
         resolved
     }
 
+/** the two ways a song gets lined up with a separately found video: through its lyrics against the video's captions, or by listening to both recordings */
+internal class MatchedVideo(val lyric: LyricVideoTimeline?, val audio: com.mochyy.mochymusic.lyrics.SongVideoMap?)
+
+// the lookup the video background does, apart from the screen so casting can use it too; [matchAudio] listens to both recordings
+internal suspend fun matchSongVideo(
+    mediaId: String,
+    videoId: String,
+    lyricsRaw: String?,
+    lyricsSyncEnabled: Boolean,
+    matchAudio: suspend (songId: String, videoId: String) -> com.mochyy.mochymusic.lyrics.SongVideoMap?,
+): MatchedVideo {
+    if (!lyricsSyncEnabled) return MatchedVideo(null, null)
+    val timeline = if (lyricsRaw == null) {
+        null
+    } else {
+        val key = "$mediaId|$videoId|${lyricsRaw.hashCode()}"
+        if (LyricVideoTimelineCache.contains(key)) {
+            LyricVideoTimelineCache.get(key)
+        } else {
+            val built = try {
+                buildLyricVideoTimeline(videoId, lyricsRaw)
+            } catch (e: kotlinx.coroutines.CancellationException) {
+                throw e
+            } catch (_: Exception) {
+                null
+            }
+            LyricVideoTimelineCache.put(key, built)
+            built
+        }
+    }
+    return MatchedVideo(timeline, if (timeline == null) matchAudio(mediaId, videoId) else null)
+}
+
+/**
+ * Where a song sits inside a video, for casting: song time <-> video time and a lyric line's time in the video.
+ * [offsetMs] is the song's own lyrics offset and is applied here, once, so callers hand in raw lyric times.
+ */
+class VideoTimeline internal constructor(
+    private val map: com.mochyy.mochymusic.lyrics.SongVideoMap?,
+    private val lyricBased: Boolean,
+    private val offsetMs: Long,
+) {
+    // where the song is in the video when the song is at songMs
+    fun videoMsAtSong(songMs: Long): Long = when {
+        map == null -> songMs
+        lyricBased -> map.videoMsAt(songMs + offsetMs)
+        else -> map.videoMsAt(songMs)
+    }.coerceAtLeast(0L)
+
+    // where the song is when the video is at videoMs; an intro or skit goes to where the song picks up
+    fun songMsAtVideo(videoMs: Long): Long = when {
+        map == null -> videoMs
+        lyricBased -> map.songMsAt(videoMs) - offsetMs
+        else -> map.songMsAt(videoMs)
+    }.coerceAtLeast(0L)
+
+    // where a lyric line sits in the video, lyricMs being its time as written in the lyrics
+    fun videoMsAtLyric(lyricMs: Long): Long = when {
+        map == null -> lyricMs - offsetMs
+        lyricBased -> map.videoMsAt(lyricMs)
+        else -> map.videoMsAt(lyricMs - offsetMs)
+    }.coerceAtLeast(0L)
+
+    companion object {
+        /** the video is the song's own recording: the times are the same */
+        fun same(offsetMs: Long) = VideoTimeline(null, false, offsetMs)
+    }
+}
+
+/** the timeline between a song and its video, or null when they couldn't be lined up (then nothing is shown against the video) */
+suspend fun videoTimelineFor(
+    mediaId: String,
+    videoId: String,
+    lyricsRaw: String?,
+    lyricsOffsetMs: Long,
+    matchAudio: suspend (songId: String, videoId: String) -> com.mochyy.mochymusic.lyrics.SongVideoMap?,
+): VideoTimeline? {
+    if (videoId == mediaId) return VideoTimeline.same(lyricsOffsetMs)
+    val matched = matchSongVideo(mediaId, videoId, lyricsRaw, lyricsSyncEnabled = true, matchAudio = matchAudio)
+    matched.audio?.let { return VideoTimeline(it, false, lyricsOffsetMs) }
+    return matched.lyric?.let { VideoTimeline(it.map, true, lyricsOffsetMs) }
+}
+
+/**
+ * The official video of a song, in the order "Watch in Videos" uses: a video picked by hand (or "no video" for none),
+ * the video already open, the song's own video, the one found before, then a search.
+ * Casting passes no [openSessionVideoId]: the video open on the phone may belong to something else.
+ */
+suspend fun findOfficialVideoFor(
+    mediaId: String,
+    title: String,
+    artist: String,
+    isVideoSong: Boolean,
+    openSessionVideoId: String? = null,
+): String? {
+    val edit = SongEdits.of(mediaId)
+    if (edit?.noVideo == true) return null
+    edit?.videoId?.let { return it }
+    openSessionVideoId?.let { return it }
+    if (isVideoSong) return mediaId
+    YouTubeVideoUrlCache.get(mediaId)?.videoId?.let { return it }
+    return findOfficialMusicVideoId(title, artist)
+}
+
 @Composable
 private fun rememberVideoTimeline(mediaId: String, videoId: String): ((Long) -> Long)? {
     val playerConnection = LocalPlayerConnection.current ?: return null
@@ -219,31 +323,11 @@ private fun rememberVideoTimeline(mediaId: String, videoId: String): ((Long) -> 
     var audioMap by remember(mediaId) { mutableStateOf<com.mochyy.mochymusic.lyrics.SongVideoMap?>(null) }
     LaunchedEffect(mediaId, videoId, currentLyrics?.lyrics, lyricsSyncEnabled) {
         val lyricsRaw = currentLyrics?.lyrics?.takeIf { it.isNotBlank() && it != LYRICS_NOT_FOUND }
-        if (!lyricsSyncEnabled) {
-            lyricTimeline = null
-            audioMap = null
-            return@LaunchedEffect
+        val matched = matchSongVideo(mediaId, videoId, lyricsRaw, lyricsSyncEnabled) { songId, id ->
+            playerConnection.service.matchSongToVideo(songId, id)
         }
-        val timeline = if (lyricsRaw == null) {
-            null
-        } else {
-            val key = "$mediaId|$videoId|${lyricsRaw.hashCode()}"
-            if (LyricVideoTimelineCache.contains(key)) {
-                LyricVideoTimelineCache.get(key)
-            } else {
-                val built = try {
-                    buildLyricVideoTimeline(videoId, lyricsRaw)
-                } catch (e: kotlinx.coroutines.CancellationException) {
-                    throw e
-                } catch (_: Exception) {
-                    null
-                }
-                LyricVideoTimelineCache.put(key, built)
-                built
-            }
-        }
-        lyricTimeline = timeline
-        audioMap = if (timeline == null) playerConnection.service.matchSongToVideo(mediaId, videoId) else null
+        lyricTimeline = matched.lyric
+        audioMap = matched.audio
     }
 
     return remember(lyricTimeline, audioMap) {

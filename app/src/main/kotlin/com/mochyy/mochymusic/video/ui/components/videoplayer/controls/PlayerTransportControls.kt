@@ -39,7 +39,7 @@ import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.mochyy.mochymusic.R
-import com.mochyy.mochymusic.video.ui.components.shared.FlowLoadingIndicator
+import com.mochyy.mochymusic.video.ui.components.shared.FlowSpinner
 import com.mochyy.mochymusic.video.ui.components.shared.pressScale
 import com.mochyy.mochymusic.video.ui.theme.PlayerScrimAffordance
 import com.mochyy.mochymusic.video.ui.theme.PlayerScrimContent
@@ -161,7 +161,7 @@ internal fun PlayerTransportControls(
                     label = "transportIcon",
                 ) { icon ->
                     if (icon == TransportIcon.Buffering) {
-                        FlowLoadingIndicator(modifier = Modifier.size(BufferingIndicatorSlot))
+                        FlowSpinner(modifier = Modifier.size(BufferingIndicatorSlot))
                     } else {
                         Icon(
                             imageVector =

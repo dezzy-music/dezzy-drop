@@ -147,4 +147,9 @@
     <string name="lib_added_when">Añadido %1$s</string>
     <string name="lib_added_earlier">Anteriormente</string>
     <string name="lib_nothing_matches">Nada por aquí coincide con \"%1$s\"</string>
+    <string name="lib_transfer_failed_offline">Sin conexión a internet</string>
+    <string name="lib_transfer_failed_no_source">No hay fuente de descarga disponible</string>
+    <string name="lib_transfer_failed_unavailable">La transmisión caducó o no está disponible</string>
+    <string name="lib_transfer_failed_storage">No hay suficiente espacio de almacenamiento</string>
+    <string name="lib_transfer_failed_unplugged">Las descargas están desconectadas en el Administrador de apps</string>
 </resources>

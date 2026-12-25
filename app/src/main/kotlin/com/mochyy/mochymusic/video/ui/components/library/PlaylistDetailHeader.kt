@@ -37,7 +37,6 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ButtonGroupDefaults
 import androidx.compose.material3.ButtonShapes
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
@@ -67,6 +66,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 import com.mochyy.mochymusic.R
+import com.mochyy.mochymusic.ui.component.SkeletonMark
 import com.mochyy.mochymusic.video.ui.components.shared.FlowActionButtonPair
 import com.mochyy.mochymusic.video.ui.components.shared.FlowPairAction
 import com.mochyy.mochymusic.video.ui.components.shared.FlowSortChip
@@ -296,7 +296,7 @@ private fun PlaylistSecondaryActions(
         val progress = state.downloadProgress
         IconButton(onClick = actions.onDownloadAll, enabled = progress == null) {
             if (progress != null) {
-                CircularProgressIndicator(progress = { progress }, modifier = Modifier.size(DownloadProgressSize))
+                SkeletonMark(modifier = Modifier.size(DownloadProgressSize), progress = { progress })
             } else {
                 Icon(
                     imageVector = if (state.isDownloaded) Icons.Outlined.DownloadDone else Icons.Outlined.Download,

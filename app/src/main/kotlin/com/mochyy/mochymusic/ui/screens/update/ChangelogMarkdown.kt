@@ -34,6 +34,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil3.compose.AsyncImage
 import com.mochyy.mochymusic.ui.theme.RoundedCornerShape
+import com.mochyy.mochymusic.R
+import androidx.compose.ui.res.stringResource
 
 private sealed interface MdBlock {
     data class Heading(val level: Int, val text: String) : MdBlock
@@ -209,7 +211,7 @@ fun ChangelogMarkdown(
     strongColor: Color = Color.White,
     fontSize: TextUnit = 12.sp,
     lineHeight: TextUnit = 17.sp,
-    emptyText: String = "No changelog for this release.",
+    emptyText: String = stringResource(R.string.txt_no_changelog_for_this_release),
 ) {
     val blocks = remember(markdown) { parseBlocks(markdown.trim()) }
 

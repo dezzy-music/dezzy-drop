@@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.systemBars
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -33,15 +32,15 @@ import androidx.core.net.toUri
 import androidx.media3.exoplayer.offline.Download
 import androidx.media3.exoplayer.offline.DownloadRequest
 import androidx.media3.exoplayer.offline.DownloadService
-import com.mochyy.mochymusic.backend.CatalogBackend
-import com.mochyy.mochymusic.module.catalog.SongItem
 import com.mochyy.mochymusic.LocalDatabase
 import com.mochyy.mochymusic.LocalDownloadUtil
 import com.mochyy.mochymusic.LocalPlayerConnection
 import com.mochyy.mochymusic.LocalSyncUtils
 import com.mochyy.mochymusic.R
+import com.mochyy.mochymusic.backend.CatalogBackend
 import com.mochyy.mochymusic.extensions.toMediaItem
 import com.mochyy.mochymusic.models.toMediaMetadata
+import com.mochyy.mochymusic.module.catalog.SongItem
 import com.mochyy.mochymusic.playback.ExoDownloadService
 import com.mochyy.mochymusic.playback.queues.ListQueue
 import com.mochyy.mochymusic.ui.component.DefaultDialog
@@ -49,8 +48,9 @@ import com.mochyy.mochymusic.ui.component.Material3MenuGroup
 import com.mochyy.mochymusic.ui.component.Material3MenuItemData
 import com.mochyy.mochymusic.ui.component.SheetActionCard
 import com.mochyy.mochymusic.ui.component.SheetActionCardRow
-import kotlinx.coroutines.launch
+import com.mochyy.mochymusic.ui.component.SkeletonMark
 import java.time.LocalDateTime
+import kotlinx.coroutines.launch
 
 @Composable
 fun YouTubeSelectionSongMenu(
@@ -331,10 +331,7 @@ fun YouTubeSelectionSongMenu(
                             Material3MenuItemData(
                                 title = { Text(text = stringResource(R.string.downloading)) },
                                 icon = {
-                                    CircularProgressIndicator(
-                                        modifier = Modifier.size(24.dp),
-                                        strokeWidth = 2.dp
-                                    )
+                                    SkeletonMark(modifier = Modifier.size(24.dp))
                                 },
                                 onClick = {
                                     showRemoveDownloadDialog = true
@@ -414,6 +411,7 @@ fun YouTubeSelectionSongMenu(
                                     }
                                 }
                             }
+                            if (!allLiked) com.mochyy.mochymusic.utils.LikeSignal.liked()
                             clearAction()
                             onDismiss()
                         }

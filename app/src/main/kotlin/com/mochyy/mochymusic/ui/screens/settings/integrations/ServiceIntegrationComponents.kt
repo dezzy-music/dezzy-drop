@@ -2,8 +2,6 @@
 
 package com.mochyy.mochymusic.ui.screens.settings.integrations
 
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.setValue
 import android.widget.Toast
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.background
@@ -17,7 +15,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -25,8 +22,10 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -45,6 +44,7 @@ import com.mochyy.mochymusic.R
 import com.mochyy.mochymusic.module.AccountState
 import com.mochyy.mochymusic.ui.component.DefaultDialog
 import com.mochyy.mochymusic.ui.component.LocalZoomOutOverlayState
+import com.mochyy.mochymusic.ui.component.SkeletonMark
 import com.mochyy.mochymusic.ui.component.SubSettingsScaffold
 import com.mochyy.mochymusic.ui.screens.settings.importsync.PendingImportHost
 import com.mochyy.mochymusic.ui.screens.settings.integrations.discord.DiscordCard
@@ -172,11 +172,7 @@ internal fun ServiceIntegrationPage(
                 ) {
                     if (syncing) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
-                            CircularProgressIndicator(
-                                modifier = Modifier.size(16.dp),
-                                strokeWidth = 2.dp,
-                                color = Color.White,
-                            )
+                            SkeletonMark(modifier = Modifier.size(16.dp), color = Color.White)
                             Spacer(Modifier.width(10.dp))
                             Text(
                                 text = state.syncStatus.label.ifBlank { stringResource(R.string.svc_integration_sync_now) },
@@ -284,11 +280,7 @@ internal fun ServiceIntegrationPage(
                                 .fillMaxWidth()
                                 .padding(vertical = 18.dp),
                         ) {
-                            CircularProgressIndicator(
-                                modifier = Modifier.size(18.dp),
-                                strokeWidth = 2.dp,
-                                color = Color.White,
-                            )
+                            SkeletonMark(modifier = Modifier.size(18.dp), color = Color.White)
                             Spacer(Modifier.width(12.dp))
                             Text(
                                 text = stringResource(R.string.svc_integration_loading, title),

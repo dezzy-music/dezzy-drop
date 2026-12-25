@@ -179,13 +179,16 @@ internal fun PostCard(
             Box(Modifier.padding(end = 8.dp, top = 2.dp, bottom = 4.dp)) { SongCard(song, onClick = { onPlay(song) }) }
         }
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
-            PostAction(
-                icon = if (item.liked) R.drawable.favorite else R.drawable.favorite_border,
-                description = stringResource(if (item.liked) R.string.social_post_unlike_cd else R.string.social_post_like_cd, item.likes),
-                onClick = onLike,
-                tint = if (item.liked) LikedColor else SocialColors.Soft,
-                count = item.likes,
-            )
+            val compactLikeTarget = com.mochyy.mochymusic.ui.player.rememberLikeTarget()
+            Box(modifier = compactLikeTarget.modifier) {
+                PostAction(
+                    icon = if (item.liked) R.drawable.favorite else R.drawable.favorite_border,
+                    description = stringResource(if (item.liked) R.string.social_post_unlike_cd else R.string.social_post_like_cd, item.likes),
+                    onClick = { compactLikeTarget.like(item.liked, onLike) },
+                    tint = if (item.liked) LikedColor else SocialColors.Soft,
+                    count = item.likes,
+                )
+            }
             PostAction(R.drawable.social_messages, stringResource(R.string.social_post_comments_cd, item.comments), onComment, count = item.comments)
             PostAction(R.drawable.share, stringResource(R.string.social_post_share_cd), onShare)
         }
@@ -367,6 +370,7 @@ internal fun WallPostCard(
                 )
             }
         }
+        val fullLikeTarget = com.mochyy.mochymusic.ui.player.rememberLikeTarget()
         val likeInteraction = androidx.compose.runtime.remember { androidx.compose.foundation.interaction.MutableInteractionSource() }
         Row(
             horizontalArrangement = Arrangement.spacedBy(16.dp),
@@ -377,14 +381,14 @@ internal fun WallPostCard(
                 painter = painterResource(if (item.liked) R.drawable.favorite else R.drawable.favorite_border),
                 contentDescription = stringResource(if (item.liked) R.string.social_post_unlike_cd else R.string.social_post_like_cd, item.likes),
                 tint = if (item.liked) LikedColor else palette.ink,
-                modifier = Modifier
+                modifier = fullLikeTarget.modifier
                     .size(24.dp)
                     .pressBounce(likeInteraction, pressedScale = 0.85f)
                     .graphicsLayer {
                         scaleX = heartScale.value
                         scaleY = heartScale.value
                     }
-                    .clickable(interactionSource = likeInteraction, indication = null, role = Role.Button, onClick = onLike),
+                    .clickable(interactionSource = likeInteraction, indication = null, role = Role.Button, onClick = { fullLikeTarget.like(item.liked, onLike) }),
             )
             Icon(
                 painter = painterResource(R.drawable.social_messages),

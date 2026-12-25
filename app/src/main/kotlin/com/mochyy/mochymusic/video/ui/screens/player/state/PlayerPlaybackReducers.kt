@@ -43,6 +43,7 @@ internal fun VideoPlayerUiState.applyLocalCopyReady(
         error = null,
         errorHint = null,
         errorOffersSessionReset = false,
+        errorOffersSignIn = false,
         isLoading = false,
         isUpcoming = false,
         upcomingReleaseTimeMs = null,
@@ -97,6 +98,7 @@ internal fun VideoPlayerUiState.applyVodStreams(
         error = null,
         errorHint = null,
         errorOffersSessionReset = false,
+        errorOffersSignIn = false,
         savedPosition = savedPositionMs,
         isAdaptiveMode = isAdaptiveMode,
         autoplayEnabled = autoplayEnabled,
@@ -123,6 +125,7 @@ internal fun VideoPlayerUiState.applyLiveStreams(
         error = null,
         errorHint = null,
         errorOffersSessionReset = false,
+        errorOffersSignIn = false,
         hlsUrl = hlsUrl,
         isLive = true,
         isArchivedLivestream = false,
@@ -144,6 +147,7 @@ internal fun VideoPlayerUiState.applyVodFailure(
         error = videoError.message,
         errorHint = videoError.hint,
         errorOffersSessionReset = videoError.offersSessionReset,
+        errorOffersSignIn = videoError.offersSignIn,
     )
 
 /** Nothing resolved. A null [relatedVideos] leaves the lane the screen is already showing alone. */
@@ -157,6 +161,7 @@ internal fun VideoPlayerUiState.applyPlaybackFailure(
         error = videoError.message,
         errorHint = videoError.hint,
         errorOffersSessionReset = videoError.offersSessionReset,
+        errorOffersSignIn = videoError.offersSignIn,
     )
 
 /**

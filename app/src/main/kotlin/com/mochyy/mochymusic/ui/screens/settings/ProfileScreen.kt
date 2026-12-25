@@ -62,6 +62,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -659,6 +660,7 @@ fun ProfileScreen(navController: NavController) {
                             text = stringResource(R.string.profile_greeting_format, stringResource(MochyGreeting.currentRes), accountName.ifBlank { stringResource(R.string.profile_greeting_fallback) }),
                             style = if (light) PageTitle.copy(fontSize = 24.sp, letterSpacing = (-0.9).sp) else PageTitle,
                             maxLines = 1,
+                            autoSize = TextAutoSize.StepBased(minFontSize = 15.sp, maxFontSize = if (light) 24.sp else PageTitle.fontSize),
                             overflow = TextOverflow.Ellipsis,
                             modifier = Modifier
                                 .padding(start = cardStart, end = HomeContentInset, top = statusBarTop + if (light) 96.dp else 80.dp)
@@ -979,7 +981,9 @@ fun ProfileScreen(navController: NavController) {
                             .drawWithCache {
                                 val fade = if (progressiveBar) {
                                     Brush.verticalGradient(
-                                        listOf(palette.page, palette.page.copy(alpha = 0.85f), Color.Transparent),
+                                        0f to palette.page,
+                                        0.75f to palette.page.copy(alpha = 0.9f),
+                                        1f to Color.Transparent,
                                     )
                                 } else {
                                     androidx.compose.ui.graphics.SolidColor(palette.page.copy(alpha = com.mochyy.mochymusic.ui.component.FlatBarScrimAlpha))
@@ -1406,6 +1410,7 @@ private fun DiscordCard(onClick: () -> Unit) {
             stringResource(R.string.profile_join_discord),
             style = TextStyle(fontFamily = InterFontFamily, fontWeight = FontWeight.Bold, fontSize = 15.sp, letterSpacing = (-0.6).sp, color = com.mochyy.mochymusic.ui.theme.AppThemeState.palette.primary),
             maxLines = 1,
+            autoSize = TextAutoSize.StepBased(minFontSize = 11.sp, maxFontSize = 15.sp, stepSize = 0.5.sp),
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier.weight(1f),
         )

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="livetv_back">Назад</string>
+    <string name="livetv_pick_title">Что хотите посмотреть?</string>
+    <string name="livetv_pick_body">Мы выбрали по вашему телефону. Можно изменить.</string>
+    <string name="livetv_country">Страна</string>
+    <string name="livetv_language">Язык контента</string>
+    <string name="livetv_other">Другое</string>
+    <string name="livetv_continue">Продолжить</string>
+    <string name="livetv_see_all">Показать всё без фильтра</string>
+    <string name="livetv_search">Поиск</string>
+    <string name="livetv_everything">Все каналы</string>
+    <string name="livetv_change">Изменить</string>
+    <string name="livetv_from_country">Прямой эфир вашей страны</string>
+    <string name="livetv_same_language">Также на языке: %1$s</string>
+    <string name="livetv_failed">Не удалось загрузить список. Проверьте подключение.</string>
+    <string name="livetv_retry">Повторить</string>
+    <string name="livetv_none">Нет каналов с таким фильтром.</string>
+    <string name="livetv_channel_failed">Канал сейчас не отвечает или недоступен в вашей стране.</string>
+    <string name="livetv_source_title">Нужен источник? Добавьте его здесь</string>
+    <string name="livetv_source_body">Вставьте ссылку или найдите источник в вики сообщества</string>
+    <string name="livetv_about">Список каналов взят из проекта iptv-org. Dezzy не размещает каналы и не может обещать, что все они работают.</string>
+    <string name="livetv_wiki_body">Вставьте ссылку ниже. Сообщество CloudStream ведёт список в своей вики. Он не наш, и его безопасность никто не проверял, поэтому решать вам.</string>
+    <string name="livetv_wiki_open">Открыть вики</string>
+    <string name="livetv_group_movies">Фильмы</string>
+    <string name="livetv_group_series">Сериалы</string>
+    <string name="livetv_group_news">Новости</string>
+    <string name="livetv_group_music">Музыка</string>
+    <string name="livetv_group_kids">Детям</string>
+    <string name="livetv_group_culture">Культура</string>
+    <string name="livetv_live_title">Прямой эфир</string>
+    <string name="livetv_live_body">Открытые каналы по странам и языкам</string>
+    <string name="livetv_cast">Отправить на ТВ</string>
+    <string name="livetv_on_tv">Этот канал идёт на вашем телевизоре</string>
+    <string name="livetv_watch_here">Смотреть на телефоне</string>
+    <string name="livetv_channel_tv_failed">Этот канал нельзя отправить на телевизор. Он останется на телефоне.</string>
+</resources>

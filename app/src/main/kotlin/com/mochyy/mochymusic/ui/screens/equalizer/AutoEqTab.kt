@@ -32,7 +32,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.text.BasicTextField
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -75,6 +74,7 @@ import com.mochyy.mochymusic.eq.autoeq.AutoEqMeasurement
 import com.mochyy.mochymusic.eq.autoeq.AutoEqModel
 import com.mochyy.mochymusic.eq.autoeq.AutoEqTuning
 import com.mochyy.mochymusic.eq.autoeq.HeadphoneForm
+import com.mochyy.mochymusic.ui.component.SkeletonMark
 import com.mochyy.mochymusic.ui.component.damageBoundary
 import com.mochyy.mochymusic.ui.screens.audiolab.LabCard
 import com.mochyy.mochymusic.ui.screens.audiolab.LabChip
@@ -89,9 +89,9 @@ import com.mochyy.mochymusic.ui.theme.InterFontFamily
 import com.mochyy.mochymusic.ui.theme.RoundedCornerShape
 import com.mochyy.mochymusic.viewmodels.AudioLabViewModel
 import com.mochyy.mochymusic.viewmodels.AutoEqIndex
-import kotlinx.coroutines.launch
 import kotlin.math.ceil
 import kotlin.math.floor
+import kotlinx.coroutines.launch
 
 private val OriginalColor = Color(0xFF6B9BF2)
 private val CorrectedColor = Color(0xFFF28BA8)
@@ -236,7 +236,7 @@ private fun SelectedHeadphone(
                 )
             }
             if (fitting) {
-                CircularProgressIndicator(color = LabColors.Primary, strokeWidth = 2.dp, modifier = Modifier.size(18.dp))
+                SkeletonMark(modifier = Modifier.size(18.dp), color = LabColors.Primary)
                 Spacer(Modifier.width(10.dp))
             }
         }
@@ -457,7 +457,7 @@ private fun ModelRow(
             }
             when {
                 model.entries.size == 1 && loadingPath == model.entries.first().path ->
-                    CircularProgressIndicator(color = LabColors.Primary, strokeWidth = 2.dp, modifier = Modifier.size(16.dp))
+                    SkeletonMark(modifier = Modifier.size(16.dp), color = LabColors.Primary)
                 picked && model.entries.size == 1 ->
                     Icon(painterResource(R.drawable.check), null, tint = LabColors.Primary, modifier = Modifier.size(18.dp))
                 model.entries.size > 1 -> {
@@ -483,7 +483,7 @@ private fun ModelRow(
                         modifier = Modifier.weight(1f), maxLines = 1, overflow = TextOverflow.Ellipsis)
                     when {
                         loadingPath == entry.path ->
-                            CircularProgressIndicator(color = LabColors.Primary, strokeWidth = 2.dp, modifier = Modifier.size(14.dp))
+                            SkeletonMark(modifier = Modifier.size(14.dp), color = LabColors.Primary)
                         entry.path == selectedPath ->
                             Icon(painterResource(R.drawable.check), null, tint = LabColors.Primary, modifier = Modifier.size(16.dp))
                     }

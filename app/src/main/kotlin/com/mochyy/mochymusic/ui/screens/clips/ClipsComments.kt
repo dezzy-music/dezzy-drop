@@ -5,6 +5,7 @@
 package com.mochyy.mochymusic.ui.screens.clips
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -26,7 +27,6 @@ import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.Send
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ModalBottomSheet
@@ -55,7 +55,6 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.compose.foundation.clickable
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -68,14 +67,16 @@ import com.mochyy.mochymusic.clips.loops.LoopsApi
 import com.mochyy.mochymusic.clips.loops.LoopsAuth
 import com.mochyy.mochymusic.clips.loops.LoopsException
 import com.mochyy.mochymusic.clips.loops.LoopsVideo
+import com.mochyy.mochymusic.ui.component.SkeletonMark
+import com.mochyy.mochymusic.ui.component.SkeletonRows
 import com.mochyy.mochymusic.ui.screens.recognize.PillButton
 import dagger.hilt.android.lifecycle.HiltViewModel
+import javax.inject.Inject
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import javax.inject.Inject
 
 /** what the sheet is about */
 sealed interface CommentsTarget {
@@ -214,7 +215,7 @@ internal fun CommentsSheet(
                         Spacer(Modifier.size(12.dp))
                         PillButton(stringResource(R.string.clips_retry), viewModel::retry, container = Color.White, content = Color.Black)
                     }
-                    ui.loading && ui.rows.isEmpty() -> CircularProgressIndicator(color = Color(0xFFFFC2A3), modifier = Modifier.align(Alignment.Center))
+                    ui.loading && ui.rows.isEmpty() -> SkeletonRows(modifier = Modifier.align(Alignment.Center), color = Color(0xFFFFC2A3))
                     ui.rows.isEmpty() -> CommentsNote(R.string.clips_comments_none)
                     else -> LazyColumn(verticalArrangement = Arrangement.spacedBy(14.dp)) {
                         items(ui.rows, key = { it.id }) { row -> CommentLine(row) }
@@ -222,7 +223,7 @@ internal fun CommentsSheet(
                             item {
                                 LaunchedEffect(ui.rows.size) { viewModel.loadMore() }
                                 Box(Modifier.fillMaxWidth().padding(8.dp), contentAlignment = Alignment.Center) {
-                                    CircularProgressIndicator(color = Color(0xFFFFC2A3), modifier = Modifier.size(24.dp))
+                                    SkeletonRows(color = Color(0xFFFFC2A3))
                                 }
                             }
                         }
@@ -309,7 +310,7 @@ private fun CommentInput(sending: Boolean, failed: Boolean, onSend: (String, () 
                 contentAlignment = Alignment.Center,
             ) {
                 if (sending) {
-                    CircularProgressIndicator(color = Color.Black, strokeWidth = 2.dp, modifier = Modifier.size(20.dp))
+                    SkeletonMark(modifier = Modifier.size(20.dp), color = Color.Black)
                 } else {
                     Icon(Icons.AutoMirrored.Rounded.Send, null, tint = Color.Black, modifier = Modifier.size(22.dp))
                 }

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cast_tv_no_video">इस गाने का कोई आधिकारिक वीडियो नहीं है</string>
+    <string name="cast_tv_no_sync">इस वीडियो के साथ बोल सिंक नहीं हो सके</string>
+    <string name="cast_tv_unsupported">टीवी यह फ़ाइल नहीं चला सकता, इसलिए इसे छोड़ दिया गया</string>
+    <string name="cast_tv_radio_codec">टीवी यह स्टेशन नहीं चला सकता, यह यहाँ चलता रहेगा</string>
+    <string name="cast_tv_radio_dropped">स्टेशन टीवी पर रुक गया, यह यहाँ चलता रहेगा</string>
+    <string name="cast_tv_external_failed">%1$s यह नहीं चला सका</string>
+    <string name="cast_roku_open_channel">आपका Roku सीमित मोड में है। कनेक्ट करने के लिए अपने टीवी पर Dezzy चैनल खोलें।</string>
+    <string name="cast_roku_not_installed">इस Roku पर Dezzy चैनल इंस्टॉल नहीं है।</string>
+</resources>

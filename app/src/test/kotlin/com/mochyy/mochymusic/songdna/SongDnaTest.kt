@@ -205,4 +205,57 @@ class SongDnaTest {
         // a dark one gets white ink
         assertEquals(0xFFFFFF, storyPalette(0x2B3A8C).ink)
     }
+
+    @Test
+    fun the_helix_has_52_weeks_and_the_busiest_one_shines() {
+        val now = YearMonth.of(2026, 12)
+        val plays = List(6) { play(2026, 12, 10) } + play(2026, 6, 3)
+        val w = weeklyWeights(plays, monthWindow(plays, now))
+        assertEquals(52, w.size)
+        assertEquals(1f, w.max(), 0.001f)
+        assertTrue(w.all { it >= 0.119f })
+        assertEquals(2, w.count { it > 0.121f })
+        assertTrue(weeklyWeights(emptyList(), monthWindow(emptyList(), now)).all { it < 0.121f })
+    }
+
+    @Test
+    fun the_best_week_starts_on_monday() {
+        // 2026-12-07 is a Monday
+        val week = bestWeek(listOf(play(2026, 12, 8), play(2026, 12, 8), play(2026, 12, 13), play(2026, 11, 3)))!!
+        assertEquals(java.time.LocalDate.of(2026, 12, 7), week.monday)
+        assertEquals(3, week.total)
+        assertEquals(2, week.days[1])
+        assertEquals(1, week.days[6])
+        assertNull(bestWeek(emptyList()))
+    }
+
+    @Test
+    fun the_favourite_moment_comes_from_day_and_hour() {
+        val grid = dayHourGrid(listOf(play(2026, 12, 8), play(2026, 12, 15), play(2026, 12, 9)))
+        assertEquals(1 to 21, bestDayHour(grid))
+        assertNull(bestDayHour(dayHourGrid(emptyList())))
+        assertEquals(DnaMoment.Dawn, dnaMoment(5))
+        assertEquals(DnaMoment.Morning, dnaMoment(6))
+        assertEquals(DnaMoment.Afternoon, dnaMoment(12))
+        assertEquals(DnaMoment.Night, dnaMoment(19))
+    }
+
+    @Test
+    fun daily_counts_end_today() {
+        val c = dailyCounts(listOf(play(2026, 12, 23), play(2026, 12, 22), play(2026, 10, 1)), java.time.LocalDate.of(2026, 12, 23))
+        assertEquals(30, c.size)
+        assertEquals(1, c.last())
+        assertEquals(1, c[28])
+        assertEquals(2, c.sum())
+    }
+
+    @Test
+    fun the_artist_top_always_shows_this_song() {
+        val counts = (1..8).map { SongPlayCount("s$it", 100 - it) }
+        val top = topOfArtist("s8", counts)
+        assertEquals(5, top.size)
+        assertTrue(top.any { it.songId == "s8" })
+        assertEquals("s1", top.first().songId)
+        assertTrue(topOfArtist("otra", counts).isEmpty())
+    }
 }

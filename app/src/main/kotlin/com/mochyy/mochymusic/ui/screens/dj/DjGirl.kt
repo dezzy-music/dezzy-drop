@@ -38,6 +38,7 @@ import com.mochyy.mochymusic.LocalAppContentObscured
 import com.mochyy.mochymusic.R
 import com.mochyy.mochymusic.ui.utils.AppMotion
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
@@ -159,6 +160,8 @@ internal fun DjFrames(enabled: Boolean, minStepNanos: Long = 30_000_000L, onFram
                             last = now
                         }
                     }
+                    // sleeps out most of the step instead of waking the screen 120 times a second to draw 30
+                    delay((minStepNanos / 1_000_000L - 8L).coerceAtLeast(0L))
                 }
             }
     }

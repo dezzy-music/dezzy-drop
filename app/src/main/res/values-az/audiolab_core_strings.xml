@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lab_audio_quality">Səs keyfiyyəti</string>
+    <string name="lab_transition">Keçid</string>
+    <string name="lab_transition_off">Qeyri-aktiv</string>
+    <string name="lab_transition_auto">Avto</string>
+    <string name="lab_transition_crossmix">CrossMix</string>
+    <string name="lab_quality_auto">Avto</string>
+    <string name="lab_effect_reverb">Reverb</string>
+    <string name="lab_effect_loudness">Səs gücü</string>
+    <string name="lab_effect_spatial">Məkan</string>
+    <string name="lab_effect_mono">Mono</string>
+    <string name="lab_fx_position">%1$d / %2$d</string>
+    <string name="lab_audio_effect">Audio effekti</string>
+    <string name="lab_status_off">SÖNÜLÜ</string>
+    <string name="lab_status_all_off">HAMISI SÖNÜLÜ</string>
+    <string name="lab_quality_monochrome">Monochrome · İtkisiz</string>
+    <string name="lab_quality_apple_music">Apple Music · AAC</string>
+    <string name="lab_quality_youtube">YouTube · %1$s</string>
+    <string name="lab_effect_surround">Surround</string>
+    <string name="lab_effect_stage">3D Sims</string>
+    <string name="lab_fx_on">YANILI</string>
+    <string name="lab_fx_and_other">və daha %1$d</string>
+    <string name="preset_sheet_new">Yeni preset</string>
+    <string name="preset_sheet_edit">Preseti redaktə et</string>
+    <string name="preset_sheet_taken">Bu adda presetiniz artıq var</string>
+    <string name="preset_sheet_delete">Preseti sil</string>
+    <string name="preset_delete_body">Həmişəlik silinir, amma hazırkı səsiniz olduğu kimi qalır.</string>
+</resources>

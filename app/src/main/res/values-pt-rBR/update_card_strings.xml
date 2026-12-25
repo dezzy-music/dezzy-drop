@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="upc_cancel_download">Cancelar o download</string>
+    <string name="upc_check_now">Verificar agora</string>
+    <string name="upc_close">Fechar</string>
+    <string name="upc_collapse">Voltar ao cartão</string>
+    <string name="upc_downloading">Baixando %1$s</string>
+    <string name="upc_expand">Ver tudo o que há de novo</string>
+    <string name="upc_failed_text">Verifique sua conexão e tente novamente.</string>
+    <string name="upc_failed_title">Não foi possível baixar</string>
+    <string name="upc_install">Instalar</string>
+    <string name="upc_later">Mais tarde</string>
+    <string name="upc_mark_desc">Marca do app</string>
+    <string name="upc_metered_note">Você está usando dados móveis. As atualizações só são baixadas pelo Wi-Fi, a menos que você permita.</string>
+    <string name="upc_new_version">Nova versão</string>
+    <string name="upc_no_past">Nenhuma versão anterior encontrada</string>
+    <string name="upc_notify_open">Me avisar ao abrir o app</string>
+    <string name="upc_notify_open_desc">Uma vez por versão</string>
+    <string name="upc_past_versions">Versões anteriores</string>
+    <string name="upc_past_versions_desc">O que cada uma trouxe</string>
+    <string name="upc_perm_grant">Permitir</string>
+    <string name="upc_perm_not_now">Agora não</string>
+    <string name="upc_perm_text">O Android pede esta permissão uma vez. Ative-a e você volta aqui para instalar.</string>
+    <string name="upc_perm_title">Permitir que o Dezzy se atualize</string>
+    <string name="upc_progress_of">%1$d de %2$d MB</string>
+    <string name="upc_ready_text">Suas músicas e playlists continuam aqui</string>
+    <string name="upc_ready_title">%1$s está pronto</string>
+    <string name="upc_retry">Tentar novamente</string>
+    <string name="upc_section_fixed">Corrigido</string>
+    <string name="upc_section_improved">Melhorado</string>
+    <string name="upc_section_new">Novo</string>
+    <string name="upc_see_news">Ver novidades</string>
+    <string name="upc_settings_title">Atualizações do app</string>
+    <string name="upc_status_available">Há uma nova versão disponível: %1$s</string>
+    <string name="upc_status_latest">Você já tem a versão mais recente</string>
+    <string name="upc_status_offline">Sem conexão</string>
+    <string name="upc_this_version">Novidades desta versão</string>
+    <string name="upc_try_now">Experimentar agora</string>
+    <string name="upc_update">Atualizar</string>
+    <string name="upc_update_size">Atualizar · %1$s</string>
+    <string name="upc_use_data_size">Usar meus dados · %1$s</string>
+    <string name="upc_wifi_only">Baixar apenas no Wi-Fi</string>
+    <string name="upc_wifi_only_desc">Não gasta seus dados</string>
+    <string name="upc_you_have">Você tem %1$s</string>
+    <string name="upc_you_now_have">Agora você tem</string>
+</resources>

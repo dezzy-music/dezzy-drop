@@ -35,7 +35,7 @@
     <string name="profiles_cancel">取消</string>
     <string name="profiles_delete_title">删除 %1$s？</string>
     <string name="profiles_delete_body">该个人资料的媒体库、历史记录、设置、登录信息和下载内容将从本机删除，此操作无法撤销。</string>
-    <string name="profiles_delete_last_body">这是最后一个个人资料，所有内容将被删除，Mochy 将重新开始初始设置，此操作无法撤销。</string>
+    <string name="profiles_delete_last_body">这是最后一个个人资料，所有内容将被删除，Dezzy 将重新开始初始设置，此操作无法撤销。</string>
     <string name="profiles_delete_passcode">输入其密码以删除</string>
     <string name="profiles_delete_confirm">删除</string>
     <string name="profiles_set_passcode">设置密码</string>
@@ -54,4 +54,14 @@
     <string name="profiles_backup_question_hint">只有你能回答的问题</string>
     <string name="profiles_backup_saved">备用问题已保存</string>
     <string name="profiles_save">保存</string>
+    <string name="profiles_mochy_page">Dezzy 页面</string>
+    <string name="profiles_edit_home">编辑首页</string>
+    <string name="profiles_switch_to">切换至</string>
+    <string name="edit_home_subtitle">拖动排序，向左滑动移除</string>
+    <string name="edit_home_hidden">重新添加</string>
+    <string name="edit_home_remove_cd">移除分类</string>
+    <string name="edit_home_add_cd">重新添加分类</string>
+    <string name="edit_home_reorder_cd">拖动排序</string>
+    <string name="home_section_recommendations">为你精选</string>
+    <string name="home_section_discover_feed">发现动态</string>
 </resources>

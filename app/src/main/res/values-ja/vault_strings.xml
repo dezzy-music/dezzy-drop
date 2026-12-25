@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vault_title">保管庫</string>
+    <string name="vault_unlock_title">保管庫をロック解除</string>
+    <string name="vault_unlock_subtitle">非公開動画を表示するには本人確認を行ってください。</string>
+    <string name="vault_unlock_button">ロック解除</string>
+    <string name="vault_unlock_failed">保管庫のロックを解除できませんでした。</string>
+    <string name="vault_locked_hint">保管庫はロックされています。解除後にDezzyからのみ開けます。</string>
+    <string name="vault_empty_title">保管庫は空です</string>
+    <string name="vault_empty_body">ファイルマネージャーやギャラリーなど他のアプリから見えないように動画を保管できます。動画メニューの「保管庫へ移動」を使ってください。</string>
+    <string name="vault_data_warning">Dezzyのデータを消去したりアンインストールしたりすると、保管庫内の動画は失われます。バックアップには含まれません。</string>
+    <string name="vault_pin_create_title">保管庫のPINを作成</string>
+    <string name="vault_pin_create_body">端末に画面ロックがないため、保管庫専用のPIN（4桁以上）を使用します。</string>
+    <string name="vault_pin_enter_title">保管庫PIN</string>
+    <string name="vault_pin_label">PIN</string>
+    <string name="vault_pin_confirm_label">PINを再入力</string>
+    <string name="vault_pin_wrong">PINが違います。</string>
+    <string name="vault_pin_mismatch">PINが一致しないか短すぎます。</string>
+    <string name="vault_take_out">保管庫から取り出す</string>
+    <string name="vault_delete_title">この動画を削除しますか？</string>
+    <string name="vault_delete_body">保管庫から完全に削除され、復元できません。</string>
+    <string name="vault_taken_out">完了: 動画は Movies/Dezzy にあります。</string>
+    <string name="vault_take_out_failed">取り出せませんでした。動画はまだ保管庫にあります。</string>
+    <string name="vault_deleted">保管庫から動画を削除しました。</string>
+    <string name="vault_play_failed">この動画を再生できませんでした。</string>
+    <string name="vault_move_to">保管庫へ移動</string>
+    <string name="vault_move_supporting">暗号化され、ギャラリーから削除されます</string>
+    <string name="vault_moved">動画を保管庫へ移動しました。</string>
+    <string name="vault_moved_original_kept">動画は保管庫に入りましたが、元のファイルを削除できませんでした。</string>
+    <string name="vault_move_failed">保管庫へ移動できませんでした。元のファイルはそのままです。</string>
+    <string name="vault_moved_count">保管庫へ移動した動画: %1$d 件。</string>
+    <string name="vault_save_downloads_title">ダウンロードを直接保管庫に保存</string>
+    <string name="vault_save_downloads_body">ダウンロードした動画は暗号化され、ギャラリーには表示されません。</string>
+</resources>

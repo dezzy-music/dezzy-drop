@@ -1,18 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="catalog_kind_source">Fuentes</string>
-    <string name="catalog_kind_lyrics">Letras</string>
-    <string name="catalog_kind_theme">Temas</string>
-    <string name="catalog_kind_other">Otros</string>
-    <string name="catalog_unavailable">No disponible por ahora</string>
-    <string name="catalog_unavailable_short">NO DISPONIBLE</string>
-    <string name="catalog_open_repo">Abrir en GitHub</string>
-    <string name="catalog_from">Catálogo: %1$s</string>
-    <string name="catalog_sources_title">Fuentes del catálogo</string>
-    <string name="catalog_sources_body">La tienda junta los módulos de estos catálogos de GitHub, sin repetir ninguno. El de fábrica se puede apagar, pero no borrar.</string>
-    <string name="catalog_factory">Catálogo de fábrica</string>
-    <string name="catalog_remove">Quitar</string>
-    <string name="catalog_add_hint">Dirección de otro catalog.json</string>
-    <string name="catalog_add_rejected">Esa dirección no sirve, ya está en la lista o llegaste al máximo de catálogos.</string>
-    <string name="catalog_add">Agregar catálogo</string>
+    <string name="catalog_kind_source">Sources</string>
+    <string name="catalog_kind_lyrics">Lyrics</string>
+    <string name="catalog_kind_theme">Themes</string>
+    <string name="catalog_kind_other">Other</string>
+    <string name="catalog_unavailable">Not available for now</string>
+    <string name="catalog_unavailable_short">UNAVAILABLE</string>
+    <string name="catalog_open_repo">Open on GitHub</string>
+    <string name="catalog_from">Catalog: %1$s</string>
+    <string name="catalog_sources_title">Catalog sources</string>
+    <string name="catalog_sources_body">The store brings together the modules from these GitHub catalogs, without repeating any. The built-in one can be turned off, but not deleted.</string>
+    <string name="catalog_factory">Built-in catalog</string>
+    <string name="catalog_remove">Remove</string>
+    <string name="catalog_add_hint">Address of another catalog.json</string>
+    <string name="catalog_add_rejected">That address doesn\'t work, is already on the list, or you\'ve reached the most catalogs allowed.</string>
+    <string name="catalog_add">Add catalog</string>
 </resources>

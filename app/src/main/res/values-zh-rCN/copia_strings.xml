@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="copia_toggle_title">备份整部手机</string>
+    <string name="copia_toggle_sub">歌单、保存的歌曲、专辑、艺人、历史、电台、播客和有声书会复制到你的电脑，之后仅同步变动内容。绝不包含密码或密钥。</string>
+    <string name="copia_off">已关闭，不进行任何复制。</string>
+    <string name="copia_running">正在复制… %1$d / %2$d</string>
+    <string name="copia_failed">连接中断，电脑上线后将继续。</string>
+    <string name="copia_never">等待首次备份</string>
+    <string name="copia_last">上次备份：%1$s</string>
+    <string name="copia_counts">%1$d 个歌单，%2$d 首歌曲</string>
+    <string name="copia_now">立即备份</string>
+    <string name="sigue_moved_title">已移至电脑</string>
+    <string name="sigue_moved_sub">点击移回手机</string>
+</resources>

@@ -2,6 +2,8 @@
 
 package com.mochyy.mochymusic.ui.screens.settings.modules
 
+import com.mochyy.mochymusic.R
+import com.mochyy.mochymusic.i18n.appText
 import android.os.Build
 import androidx.annotation.RequiresApi
 import androidx.compose.foundation.gestures.awaitEachGesture
@@ -62,8 +64,8 @@ private object PageShaderCache {
 
     // a shader the file hasn't changed since compiling comes straight back, so reopening a page costs nothing
     suspend fun load(file: File): PageProgram = withContext(Dispatchers.Default) {
-        if (!file.isFile) return@withContext PageProgram.Broken("${file.name} isn't in the module")
-        if (file.length() > MaxShaderBytes) return@withContext PageProgram.Broken("${file.name} is bigger than ${MaxShaderBytes / 1024} KB")
+        if (!file.isFile) return@withContext PageProgram.Broken(appText(R.string.txt_b_shader_missing, file.name))
+        if (file.length() > MaxShaderBytes) return@withContext PageProgram.Broken(appText(R.string.txt_b_shader_too_big, file.name, MaxShaderBytes / 1024))
         val native = Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
         val key = "${if (native) "agsl" else "gles"}:${file.path}:${file.lastModified()}:${file.length()}"
         compiled.get(key)?.let { return@withContext PageProgram.Ready(it) }
@@ -80,9 +82,9 @@ private object PageShaderCache {
                 )
             } else {
                 val transpiled = AgslTranspiler.transpile(source)
-                    ?: return@withContext PageProgram.Broken("${file.name}: couldn't convert shader for this Android version")
+                    ?: return@withContext PageProgram.Broken(appText(R.string.txt_b_shader_convert_failed, file.name))
                 if (transpiled.shaderInputs.isNotEmpty()) {
-                    return@withContext PageProgram.Broken("${file.name}: nested shader inputs need Android 13")
+                    return@withContext PageProgram.Broken(appText(R.string.txt_b_shader_nested, file.name))
                 }
                 GlFallbackEngine.compileBlocking(transpiled.glsl)?.let { err ->
                     return@withContext PageProgram.Broken("${file.name}: $err")
@@ -108,7 +110,7 @@ private object PageShaderCache {
 @Composable
 internal fun rememberPageProgram(skin: ModuleSkin, source: SkinShaderSource): PageProgram? {
     val state by produceState<PageProgram?>(null, skin, source.file) {
-        value = skin.fontFile(source.file)?.let { PageShaderCache.load(it) } ?: PageProgram.Broken("${source.file} isn't in the module")
+        value = skin.fontFile(source.file)?.let { PageShaderCache.load(it) } ?: PageProgram.Broken(appText(R.string.txt_b_shader_missing, source.file))
     }
     return state
 }

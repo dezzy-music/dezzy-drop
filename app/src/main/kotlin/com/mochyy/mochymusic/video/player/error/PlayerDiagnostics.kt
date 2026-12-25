@@ -118,6 +118,8 @@ object PlayerDiagnostics {
 
     fun clear() = buffer.clear()
 
+    internal fun logEntriesForTest(): String = buffer.toList().joinToString("\n") { it.toString() }
+
     // ── Report builder ─────────────────────────────────────────────────────────
 
     /**

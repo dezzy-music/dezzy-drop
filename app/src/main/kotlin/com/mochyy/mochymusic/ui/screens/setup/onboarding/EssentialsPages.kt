@@ -21,7 +21,6 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -45,6 +44,7 @@ import com.mochyy.mochymusic.R
 import com.mochyy.mochymusic.modules.EssentialList
 import com.mochyy.mochymusic.modules.EssentialPack
 import com.mochyy.mochymusic.modules.pack.InstalledPackInfo
+import com.mochyy.mochymusic.ui.component.SkeletonMark
 import com.mochyy.mochymusic.ui.component.rememberRevealSeenState
 import com.mochyy.mochymusic.ui.component.revealOnAppear
 import com.mochyy.mochymusic.ui.theme.CircleShape
@@ -201,7 +201,7 @@ private fun PackRow(pack: EssentialPack, busy: Boolean, done: Boolean, dimmed: B
                 label = "packState",
             ) { state ->
                 when (state) {
-                    1 -> CircularProgressIndicator(modifier = Modifier.size(20.dp), strokeWidth = 2.dp, color = Color.White)
+                    1 -> SkeletonMark(modifier = Modifier.size(20.dp), color = Color.White)
                     2 -> DoneCheck()
                     else -> Spacer(Modifier.size(24.dp))
                 }
@@ -267,7 +267,7 @@ private fun PackIcon(icon: Any?) {
 private fun Notice(text: String, loading: Boolean = false, problem: Boolean = false) {
     Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(start = 4.dp)) {
         if (loading) {
-            CircularProgressIndicator(modifier = Modifier.size(18.dp), strokeWidth = 2.dp, color = Color.White)
+            SkeletonMark(modifier = Modifier.size(18.dp), color = Color.White)
             Spacer(Modifier.width(12.dp))
         }
         Text(text, color = if (problem) OnbError else Onb.Subtitle, fontSize = 14.sp, lineHeight = 19.sp, fontWeight = FontWeight.SemiBold)

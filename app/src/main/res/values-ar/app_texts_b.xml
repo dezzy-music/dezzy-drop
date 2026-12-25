@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="txt_b_flac_lossless">FLAC · بلا فقدان</string>
+    <string name="txt_b_original_lossless">الأصلي · بلا فقدان</string>
+    <string name="txt_b_kbps">%1$d Kbps</string>
+    <string name="txt_b_not_available">غير متوفر</string>
+    <string name="txt_b_starting">جارٍ البدء…</string>
+    <string name="txt_b_resample_failed">فشلت إعادة أخذ عينات الصوت: %1$s</string>
+    <string name="txt_b_fingerprint_failed">فشل إنشاء البصمة: %1$s</string>
+    <string name="txt_b_shader_missing">%1$s غير موجود في الوحدة</string>
+    <string name="txt_b_shader_too_big">حجم %1$s يتجاوز %2$d كيلوبايت</string>
+    <string name="txt_b_shader_convert_failed">%1$s: تعذّر تحويل الشيدر لإصدار Android هذا</string>
+    <string name="txt_b_shader_nested">%1$s: مدخلات الشيدر المتداخلة تحتاج إلى Android 13</string>
+    <string name="txt_b_engine_error">خطأ في المحرك</string>
+    <string name="txt_b_listenbrainz_answered">ListenBrainz ردّ بالرمز %1$d</string>
+    <string name="txt_b_navidrome_not_installed">حزمة Navidrome غير مثبتة.</string>
+    <string name="txt_b_navidrome_unreachable">تعذّر الوصول إلى خادم Navidrome.</string>
+    <string name="txt_b_asking_license">جارٍ طلب الترخيص على هذا الهاتف…</string>
+    <string name="txt_b_decoding_start">جارٍ فك ترميز بداية الأغنية، مكتومة…</string>
+    <string name="txt_b_asking_lyrics">جارٍ طلب الكلمات من %1$s…</string>
+    <string name="txt_b_no_lyrics_for">لا توجد كلمات لـ “%1$s”</string>
+    <string name="txt_b_asking_about_song">جارٍ سؤال %1$s عن الأغنية…</string>
+    <string name="txt_b_nothing_about">لا شيء عن “%1$s”</string>
+    <string name="txt_b_written_by">كتبها %1$s</string>
+    <string name="txt_b_says_about">يوضح موضوعها</string>
+    <string name="txt_b_empty_answer">إجابة فارغة</string>
+    <plurals name="txt_b_timed_lines">
+        <item quantity="zero">لا توجد أسطر متزامنة · “%2$s”</item>
+        <item quantity="one">سطر متزامن واحد · “%2$s”</item>
+        <item quantity="two">سطران متزامنان · “%2$s”</item>
+        <item quantity="few">%1$d أسطر متزامنة · “%2$s”</item>
+        <item quantity="many">%1$d سطرًا متزامنًا · “%2$s”</item>
+        <item quantity="other">%1$d سطر متزامن · “%2$s”</item>
+    </plurals>
+    <plurals name="txt_b_plain_lines">
+        <item quantity="zero">لا توجد أسطر نصية عادية · “%2$s”</item>
+        <item quantity="one">سطر نصي عادي واحد · “%2$s”</item>
+        <item quantity="two">سطران نصيان عاديان · “%2$s”</item>
+        <item quantity="few">%1$d أسطر نصية عادية · “%2$s”</item>
+        <item quantity="many">%1$d سطرًا نصيًا عاديًا · “%2$s”</item>
+        <item quantity="other">%1$d سطر نصي عادي · “%2$s”</item>
+    </plurals>
+    <plurals name="txt_b_licensed">
+        <item quantity="zero">غير مرخّص على هذا الهاتف (Widevine %1$s)</item>
+        <item quantity="one">مرخّص على هذا الهاتف (Widevine %1$s، مفتاح واحد)</item>
+        <item quantity="two">مرخّص على هذا الهاتف (Widevine %1$s، مفتاحان)</item>
+        <item quantity="few">مرخّص على هذا الهاتف (Widevine %1$s، %2$d مفاتيح)</item>
+        <item quantity="many">مرخّص على هذا الهاتف (Widevine %1$s، %2$d مفتاحًا)</item>
+        <item quantity="other">مرخّص على هذا الهاتف (Widevine %1$s، %2$d مفتاح)</item>
+    </plurals>
+</resources>

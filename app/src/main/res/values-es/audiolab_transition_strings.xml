@@ -33,4 +33,5 @@
     <string name="xmix_art_transition_desc">La portada cambia poco a poco mientras se mezclan las canciones</string>
     <string name="xmix_mini_art_transition">Transición de portada en el mini reproductor</string>
     <string name="xmix_mini_art_transition_desc">Lo mismo en el reproductor pequeño</string>
+    <string name="xmix_gapless_desc">Las pistas de un álbum que van seguidas se reproducen sin mezclar</string>
 </resources>

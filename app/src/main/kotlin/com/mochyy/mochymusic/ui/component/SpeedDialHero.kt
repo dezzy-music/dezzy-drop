@@ -40,6 +40,7 @@ import com.mochyy.mochymusic.R
 import com.mochyy.mochymusic.playback.PlayerConnection
 import com.mochyy.mochymusic.ui.theme.RoundedCornerShape
 import com.mochyy.mochymusic.ui.utils.resize
+import com.mochyy.mochymusic.i18n.appText
 
 // the concept's tile grid: tiles this share of the hero's width, leaning up to the right
 private const val TileShare = 0.44f
@@ -65,7 +66,7 @@ private val SummonTitleStyle: TextStyle
 @Immutable
 data class SpeedDialHeroItem(val covers: List<String>) : HeroCarouselItem {
     override fun label(isPlaying: Boolean): HeroLabel = HeroLabel("Speed Dial", textRes = R.string.speed_dial_label)
-    override val mainText: String = "Summon speed dial"
+    override val mainText: String get() = appText(R.string.txt_summon_speed_dial)
     override val subText: String = ""
     override val thumbnailUrl: String? = null
     override val mediaId: String? = null

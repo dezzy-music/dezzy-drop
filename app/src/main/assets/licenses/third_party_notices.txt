@@ -272,3 +272,19 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 - Apache-2.0: AndroidX, Jetpack Compose, Media3, Ktor, OkHttp, Coil, Dagger/Hilt,
   Guava, Kotlin / kotlinx, Kuromoji, TinyPinyin, Timber, Compose Shimmer,
   Reorderable
+
+- DJ 3D screen: three.js 0.180.0 (MIT) and three-vrm 3.5.5 (MIT, pixiv Inc.);
+  MediaPipe Tasks Audio 0.10.21 and the YAMNet model (Apache-2.0, Google);
+  the DJ is "Skull" by Polygonal Mind (CC0); the other character is
+  "VRM1_Constraint_Twist_Sample", (c) 2022 pixiv Inc.
+  Downloadable DJ models, all CC0: 100Avatars (series 1, 2 and 3), Halloween Rising
+  and Xmas Chibis by Polygonal Mind; the ToxSam and NeonGlitch86 collections.
+  https://github.com/PolygonalMind/100Avatars
+  https://github.com/ToxSam/open-source-avatars
+
+- Link downloader: adapted from Seal (GPL-3.0, commit 5a4f5fb, changed for Dezzy),
+  https://github.com/JunkFood02/Seal
+- Link downloader improvements: adapted from Seal Plus (GPL-3.0, changed for Dezzy),
+  https://github.com/MaheshTechnicals/Sealplus
+  It runs yt-dlp (Unlicense) and FFmpeg (GPL) through youtubedl-android 0.18.1
+  (GPL-3.0), https://github.com/yausername/youtubedl-android

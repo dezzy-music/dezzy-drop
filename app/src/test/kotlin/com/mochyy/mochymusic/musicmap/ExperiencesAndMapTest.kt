@@ -2,12 +2,11 @@ package com.mochyy.mochymusic.musicmap
 
 import com.mochyy.mochymusic.db.entities.Song
 import com.mochyy.mochymusic.db.entities.SongEntity
+import com.mochyy.mochymusic.module.catalog.CatalogArtistRef
+import com.mochyy.mochymusic.module.catalog.SongItem
 import com.mochyy.mochymusic.ui.screens.experiences.buildRouletteSongPool
 import com.mochyy.mochymusic.ui.screens.experiences.buildRouletteStrip
-import com.mochyy.mochymusic.ui.screens.experiences.pickDailyFeaturedIndex
 import com.mochyy.mochymusic.ui.screens.experiences.pickNextRouletteTargetIndex
-import com.music.innertube.models.Artist
-import com.music.innertube.models.SongItem
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertNotNull
@@ -54,7 +53,7 @@ class ExperiencesAndMapTest {
         fun item(id: String) = SongItem(
             id = id,
             title = "Song $id",
-            artists = listOf(Artist("Artist", null)),
+            artists = listOf(CatalogArtistRef("Artist")),
             thumbnail = "",
         )
         val charts = mapOf(
@@ -92,22 +91,10 @@ class ExperiencesAndMapTest {
     }
 
     @Test
-    fun dailyFeaturedIndex_sameForSameDayAndDeterministic() {
-        val d1 = LocalDate.of(2026, 12, 9)
-        val d2 = LocalDate.of(2026, 12, 10)
-        val first = pickDailyFeaturedIndex(d1, 8)
-        val again = pickDailyFeaturedIndex(d1, 8)
-        val nextDay = pickDailyFeaturedIndex(d2, 8)
-        assertEquals(first, again)
-        assertNotEquals(first, nextDay)
-        assertTrue(first in 0 until 8)
-    }
-
-    @Test
     fun roulette_avoidsImmediateRepeats() {
         fun song(id: String) = Song(
             song = SongEntity(id = id, title = "Title $id"),
-            artists = emptyList(),
+            unorderedArtists = emptyList(),
         )
         val pool = buildRouletteSongPool(listOf(song("a"), song("b")), listOf(song("b"), song("c")))
         assertEquals(listOf("a", "b", "c"), pool.map { it.id })

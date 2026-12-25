@@ -52,6 +52,7 @@ import kotlin.coroutines.resume
 import kotlin.coroutines.resumeWithException
 import kotlin.math.exp
 import kotlin.math.roundToInt
+import com.mochyy.mochymusic.i18n.appText
 
 // how far the gif being made is, for the bar on the discord page; each stage owns a rough slice, so the percent is a guess
 internal object CanvasGifProgress {
@@ -222,7 +223,7 @@ internal class CanvasGif(
     private fun sourceName(s: PresencePicture.CanvasSource) = when (s) {
         PresencePicture.CanvasSource.SPOTIFY -> "Spotify Canvas"
         PresencePicture.CanvasSource.APPLE -> "Apple Music Animated Cover"
-        PresencePicture.CanvasSource.EITHER -> "Spotify Canvas or Apple Music Animated Cover"
+        PresencePicture.CanvasSource.EITHER -> appText(R.string.discord_image_canvas_or_apple)
     }
 
     // the host doesnt tell us how far the upload is, so the bar just creeps up while we wait

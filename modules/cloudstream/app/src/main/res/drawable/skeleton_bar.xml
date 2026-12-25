@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The loading mark of the whole app: a bar with a shine crossing it, in place of the turning circle. -->
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt">
+    <aapt:attr name="android:drawable">
+        <vector
+            android:width="72dp"
+            android:height="12dp"
+            android:viewportWidth="72"
+            android:viewportHeight="12">
+            <path
+                android:fillAlpha="0.28"
+                android:fillColor="#FFFFFF"
+                android:pathData="M6,0h60a6,6 0 0 1 0,12h-60a6,6 0 0 1 0,-12z" />
+            <group>
+                <clip-path android:pathData="M6,0h60a6,6 0 0 1 0,12h-60a6,6 0 0 1 0,-12z" />
+                <group android:name="shine">
+                    <path
+                        android:fillAlpha="0.3"
+                        android:fillColor="#FFFFFF"
+                        android:pathData="M-36,0h36v12h-36z" />
+                    <path
+                        android:fillAlpha="0.6"
+                        android:fillColor="#FFFFFF"
+                        android:pathData="M-27,0h18v12h-18z" />
+                </group>
+            </group>
+        </vector>
+    </aapt:attr>
+    <target android:name="shine">
+        <aapt:attr name="android:animation">
+            <objectAnimator
+                android:duration="1200"
+                android:interpolator="@android:interpolator/linear"
+                android:propertyName="translateX"
+                android:repeatCount="infinite"
+                android:valueFrom="0"
+                android:valueTo="108"
+                android:valueType="floatType" />
+        </aapt:attr>
+    </target>
+</animated-vector>

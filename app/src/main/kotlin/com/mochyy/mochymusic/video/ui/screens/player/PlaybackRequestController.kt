@@ -18,10 +18,9 @@ import com.mochyy.mochymusic.video.player.stream.ResetYouTubeSession
 import com.mochyy.mochymusic.video.ui.screens.player.state.*
 import com.mochyy.mochymusic.video.utils.NetworkState
 import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.SharedFlow
-import kotlinx.coroutines.flow.asSharedFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
@@ -51,8 +50,13 @@ internal class PlaybackRequestController(
 
     private var clearedUnplayableVideoId: String? = null
 
-    private val _expandPlayerRequest = MutableSharedFlow<Unit>(extraBufferCapacity = 1)
-    val expandPlayerRequest: SharedFlow<Unit> = _expandPlayerRequest.asSharedFlow()
+    // the person opened something: the player shows it big. Kept until the player takes it, as a file of the phone is ready before it looks
+    private val _expandPlayerRequest = MutableStateFlow(false)
+    val expandPlayerRequest: StateFlow<Boolean> = _expandPlayerRequest.asStateFlow()
+
+    fun expandRequestHandled() {
+        _expandPlayerRequest.value = false
+    }
 
     suspend fun onPlayerStateChanged(playerState: EnhancedPlayerState) {
         uiState.update { it.mirrorPlayerState(playerState) }
@@ -86,7 +90,7 @@ internal class PlaybackRequestController(
         if (uiState.value.shouldReopenInsteadOfPlaying(video.id, playerManager.playerState.value, isMiniPlayerCollapsed)) {
             startPositionMs?.let(playerManager::seekTo)
             presence.showVideoPlayer()
-            _expandPlayerRequest.tryEmit(Unit)
+            _expandPlayerRequest.value = true
             return
         }
 
@@ -174,7 +178,7 @@ internal class PlaybackRequestController(
         recovery.onPlaybackRequested()
         if (reuseLoadedStreams && recovery.retryInPlace()) return
         playerManager.clearCurrentVideo()
-        uiState.update { it.copy(error = null, errorHint = null, errorOffersSessionReset = false, isLoading = true) }
+        uiState.update { it.copy(error = null, errorHint = null, errorOffersSessionReset = false, errorOffersSignIn = false, isLoading = true) }
         load(videoId, freshStreams = true)
     }
 
@@ -208,6 +212,7 @@ internal class PlaybackRequestController(
 
         com.mochyy.mochymusic.playback.MusicService.pauseFromVideo()
 
+        _expandPlayerRequest.value = true
         playerManager.armStartPaused(null)
         presence.armFullscreenOpen(startVideo.id.takeIf { lifecyclePlayback.settings.openVideosFullscreen })
         playerManager.setQueue(videos, startIndex, title, shuffle, more = more)

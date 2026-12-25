@@ -2047,7 +2047,10 @@ class MainActivity : AppCompatActivity(), ColorPickerDialogListener, BiometricCa
         }
 
         try {
-            if (getKey<Boolean>(HAS_DONE_SETUP_KEY, false) != true) {
+            if (com.lagradost.cloudstream3.ui.StreamSkin.appearance != null) {
+                // inside Dezzy the language and the extensions are already chosen in the app itself
+                setKey(HAS_DONE_SETUP_KEY, true)
+            } else if (getKey<Boolean>(HAS_DONE_SETUP_KEY, false) != true) {
                 navController.navigate(R.id.navigation_setup_language)
                 // If no plugins bring up extensions screen
             } else if (PluginManager.getPluginsOnline().isEmpty()

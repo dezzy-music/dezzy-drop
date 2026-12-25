@@ -2,6 +2,7 @@
 
 package com.mochyy.mochymusic.ui.component
 
+import com.mochyy.mochymusic.models.toMediaMetadata
 import android.widget.Toast
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.animate
@@ -32,7 +33,6 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LocalContentColor
@@ -41,6 +41,8 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.compositionLocalOf
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.remember
@@ -78,15 +80,10 @@ import androidx.media3.exoplayer.offline.Download.STATE_DOWNLOADING
 import androidx.media3.exoplayer.offline.Download.STATE_QUEUED
 import coil3.compose.AsyncImage
 import coil3.request.ImageRequest
-import com.mochyy.mochymusic.module.catalog.AlbumItem
-import com.mochyy.mochymusic.module.catalog.ArtistItem
-import com.mochyy.mochymusic.module.catalog.PlaylistItem
-import com.mochyy.mochymusic.module.catalog.SongItem
-import com.mochyy.mochymusic.module.catalog.CatalogItem
+import com.mochyy.mochymusic.LocalCropAlbumArt
 import com.mochyy.mochymusic.LocalDatabase
 import com.mochyy.mochymusic.LocalDownloadUtil
 import com.mochyy.mochymusic.LocalPlayerConnection
-import com.mochyy.mochymusic.LocalCropAlbumArt
 import com.mochyy.mochymusic.R
 import com.mochyy.mochymusic.constants.GridItemSize
 import com.mochyy.mochymusic.constants.GridThumbnailHeight
@@ -100,16 +97,20 @@ import com.mochyy.mochymusic.db.entities.Playlist
 import com.mochyy.mochymusic.db.entities.Song
 import com.mochyy.mochymusic.extensions.toMediaItem
 import com.mochyy.mochymusic.models.MediaMetadata
+import com.mochyy.mochymusic.module.catalog.AlbumItem
+import com.mochyy.mochymusic.module.catalog.ArtistItem
+import com.mochyy.mochymusic.module.catalog.CatalogItem
+import com.mochyy.mochymusic.module.catalog.PlaylistItem
+import com.mochyy.mochymusic.module.catalog.SongItem
 import com.mochyy.mochymusic.ui.theme.CircleShape
 import com.mochyy.mochymusic.ui.theme.RoundedCornerShape
 import com.mochyy.mochymusic.ui.theme.squarable
 import com.mochyy.mochymusic.ui.utils.resize
 import com.mochyy.mochymusic.utils.joinByBullet
 import com.mochyy.mochymusic.utils.makeTimeString
+import kotlin.math.roundToInt
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.first
-import kotlin.math.roundToInt
-import androidx.compose.runtime.compositionLocalOf
 import kotlinx.coroutines.launch
 
 const val ActiveBoxAlpha = 0.6f
@@ -145,10 +146,10 @@ private fun DownloadBadge(songId: String, downloadState: Int?) {
         Icon.Download(downloadState)
     } else {
         val downloadUtil = LocalDownloadUtil.current
-        val download by remember(downloadUtil, songId) {
-            downloadUtil.getDownload(songId)
-        }.collectAsState(initial = null)
-        Icon.Download(download?.state)
+        val state by remember(downloadUtil, songId) {
+            derivedStateOf { downloadUtil.downloadStates[songId] }
+        }
+        Icon.Download(state)
     }
 }
 
@@ -403,6 +404,9 @@ fun GridItem(
     fillMaxWidth = fillMaxWidth
 )
 
+// where a list row keeps its cover, for picking the song up by it
+private val ListCoverSpot = CoverSpot(ListThumbnailSize, 16.dp)
+
 @Composable
 fun SongListItem(
     song: Song,
@@ -461,7 +465,7 @@ fun SongListItem(
                 )
             },
             trailingContent = trailingContent,
-            modifier = rowModifier,
+            modifier = rowModifier.selectableSong(song.id, ListCoverSpot) { song.toMediaMetadata() },
             isSelected = isSelected,
             isActive = isActive,
             shape = shape,
@@ -550,7 +554,7 @@ fun SongGridItem(
         }
     },
     fillMaxWidth = fillMaxWidth,
-    modifier = modifier
+    modifier = modifier.selectableSong(song.id, CoverSpot(inset = LocalGridItemPadding.current)) { song.toMediaMetadata() }
 )
 
 @Composable
@@ -779,7 +783,7 @@ fun PlaylistListItem(
         }
     },
     trailingContent = trailingContent,
-    modifier = modifier,
+    modifier = modifier.playlistDrop(playlist.takeUnless { autoPlaylist }),
     shape = shape,
     backgroundColor = backgroundColor
 )
@@ -875,7 +879,7 @@ fun PlaylistGridItem(
         }
     },
     fillMaxWidth = fillMaxWidth,
-    modifier = modifier
+    modifier = modifier.playlistDrop(playlist.takeUnless { autoPlaylist })
 )
 
 @Composable
@@ -922,7 +926,7 @@ fun MediaMetadataListItem(
             )
         },
         trailingContent = trailingContent,
-        modifier = modifier,
+        modifier = modifier.selectableSong(mediaMetadata.id, ListCoverSpot) { mediaMetadata },
         isActive = isActive,
         shape = shape
     )
@@ -974,7 +978,7 @@ fun YouTubeListItem(
                 )
             },
             trailingContent = trailingContent,
-            modifier = rowModifier,
+            modifier = rowModifier.selectableSong((item as? SongItem)?.id, ListCoverSpot) { (item as SongItem).toMediaMetadata() },
             isSelected = isSelected,
             isActive = isActive,
             shape = shape,
@@ -1059,7 +1063,7 @@ fun YouTubeGridItem(
     },
     thumbnailRatio = thumbnailRatio,
     fillMaxWidth = fillMaxWidth,
-    modifier = modifier
+    modifier = modifier.selectableSong((item as? SongItem)?.id, CoverSpot(inset = LocalGridItemPadding.current)) { (item as SongItem).toMediaMetadata() }
 )
 
 @Composable
@@ -1509,11 +1513,10 @@ object Icon {
                     .size(18.dp)
                     .padding(end = 2.dp)
             )
-            STATE_QUEUED, STATE_DOWNLOADING -> CircularProgressIndicator(
-                strokeWidth = 2.dp,
+            STATE_QUEUED, STATE_DOWNLOADING -> SkeletonMark(
                 modifier = Modifier
                     .size(16.dp)
-                    .padding(end = 2.dp)
+                    .padding(end = 2.dp),
             )
             else -> {  }
         }

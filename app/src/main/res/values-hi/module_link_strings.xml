@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="modules_link_json_no_purpose">वह लिंक एक JSON फ़ाइल है, पर यह नहीं बताती कि वह क्या करती है। मॉड्यूल को संसाधन (जैसे बोल, खोज या स्ट्रीम), कोई लुक, या ऑडियो प्रभाव चाहिए।</string>
+    <string name="modules_link_json_list">वह लिंक लिंक्स की एक सूची है। सबको एक साथ जोड़ने के लिए उसे अकेले खोलें।</string>
+</resources>

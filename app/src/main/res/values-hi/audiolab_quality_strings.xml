@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="aq_youtube_tier">YouTube · %1$s</string>
+    <string name="aq_nothing_on">कुछ भी चालू नहीं है</string>
+    <string name="aq_turn_provider_on">कोई प्रदाता चालू करें</string>
+    <string name="aq_youtube_status_on">वह दे देता है जो बाकी के पास नहीं है</string>
+    <string name="aq_youtube_status_off_none">बंद है, और कुछ और चालू नहीं है, इसलिए गाने नहीं चलेंगे</string>
+    <string name="aq_youtube_status_off">बंद: जो गाने बाकी के पास नहीं हैं, वे छोड़ दिए जाते हैं</string>
+    <string name="aq_quality_lossless">लॉसलेस</string>
+    <string name="aq_desc_auto">वाई-फ़ाई पर हाई, मोबाइल डेटा पर मीडियम</string>
+    <string name="aq_desc_high">स्ट्रीमर के पास जो सबसे अच्छा है: कम कंप्रेशन, ज़्यादा डेटा</string>
+    <string name="aq_desc_medium">लगभग 128 kbps, डेटा के लिए आसान</string>
+    <string name="aq_desc_low">सबसे छोटी स्ट्रीम, धीमे कनेक्शन के लिए</string>
+    <string name="aq_fmt_adaptive">अडैप्टिव</string>
+    <string name="aq_fmt_high">~160 kbps · Opus</string>
+    <string name="aq_fmt_medium">~128 kbps · AAC</string>
+    <string name="aq_fmt_low">~50–70 kbps · Opus</string>
+    <string name="aq_desc_monochrome_lossless">FLAC, जैसा Monochrome देता है: CD क्वालिटी या उससे बेहतर</string>
+    <string name="aq_module_settings">%1$s सेटिंग</string>
+    <string name="aq_dl_desc_high">YouTube के पास जो सबसे अच्छा है: ~160 kbps Opus</string>
+    <string name="aq_dl_desc_medium">लगभग 128 kbps, आधी जगह</string>
+    <string name="aq_dl_desc_low">सबसे छोटी फ़ाइलें, ~50–70 kbps</string>
+    <string name="aq_status_sign_in">इससे चलाने के लिए साइन इन करें</string>
+    <string name="aq_status_sign_in_again">फिर से साइन इन करें</string>
+    <string name="aq_status_off_tap">बंद है, चालू करने के लिए टैप करें</string>
+</resources>

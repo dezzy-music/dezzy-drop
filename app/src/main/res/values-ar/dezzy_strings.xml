@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="library_card_video_playlists">قوائم تشغيل الفيديو</string>
+    <string name="library_card_audiobooks">الكتب الصوتية</string>
+    <string name="dezzy_author_of">مؤلّف Dezzy</string>
+    <string name="dezzy_author_role">المؤلف والمطوّر الرئيسي</string>
+    <string name="dezzy_support_dezzy">ادعم Dezzy</string>
+    <string name="dezzy_support_paypal">ادعمنا عبر PayPal</string>
+    <string name="dezzy_support_creators">ادعم مبدعي Mochy Music</string>
+    <string name="dezzy_welcome">أهلاً</string>
+    <string name="library_card_saved_videos">الفيديوهات المحفوظة</string>
+    <string name="library_card_radios">الراديوهات المفضلة</string>
+</resources>

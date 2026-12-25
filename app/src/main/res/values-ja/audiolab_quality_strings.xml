@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="aq_nothing_on">何もオンになっていません</string>
+    <string name="aq_turn_provider_on">プロバイダーをオンにする</string>
+    <string name="aq_youtube_tier">YouTube · %1$s</string>
+    <string name="aq_youtube_status_on">他のサービスにない曲を再生します</string>
+    <string name="aq_youtube_status_off_none">オフになっており、他に有効なものがないため曲を再生できません</string>
+    <string name="aq_youtube_status_off">オフ（他にない曲はスキップされます）</string>
+    <string name="aq_quality_lossless">ロスレス</string>
+    <string name="aq_desc_auto">Wi-Fiでは高音質、モバイル回線では中音質</string>
+    <string name="aq_desc_high">最高音質: 圧縮が少なく、通信量が増えます</string>
+    <string name="aq_desc_medium">約128 kbps、データ節約向け</string>
+    <string name="aq_desc_low">最小サイズ、低速回線向け</string>
+    <string name="aq_fmt_high">~160 kbps · Opus</string>
+    <string name="aq_fmt_medium">~128 kbps · AAC</string>
+    <string name="aq_fmt_low">~50–70 kbps · Opus</string>
+    <string name="aq_desc_monochrome_lossless">Monochrome提供のFLAC（CD音質以上）</string>
+    <string name="aq_module_settings">%1$s 設定</string>
+    <string name="aq_dl_desc_high">YouTube最高音質: ~160 kbps Opus</string>
+    <string name="aq_dl_desc_medium">約128 kbps、容量は約半分</string>
+    <string name="aq_dl_desc_low">最小ファイル、~50–70 kbps</string>
+    <string name="aq_status_sign_in">ログインして再生</string>
+    <string name="aq_status_sign_in_again">再ログイン</string>
+    <string name="aq_status_off_tap">オフ（タップしてオン）</string>
+</resources>

@@ -1,0 +1,764 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vid_app_name">Dezzy</string>
+    <string name="vid_video">Video</string>
+    <string name="vid_lyrics_glow_normal">Normal</string>
+    <string name="vid_search_feature_4k">4K</string>
+    <string name="vid_filter_4k">4K</string>
+    <string name="vid_quality_badge_height_template">%1$dp</string>
+    <string name="vid_note_unknown_video">Video</string>
+    <string name="vid_channel_post_poll_votes">%1$s</string>
+    <string name="vid_notifications_meta">%1$s · %2$s</string>
+    <string name="vid_stats_video">Video</string>
+    <string name="vid_mini_player_normal">Normal</string>
+    <string name="vid_player_fullscreen_seekbar_width_value">%1$d dp</string>
+    <string name="vid_lyrics_provider_youtube_music">YouTube Music</string>
+    <string name="vid_proxy_settings_host">Host</string>
+    <string name="vid_proxy_type_http">HTTP</string>
+    <string name="vid_proxy_type_socks5">SOCKS5</string>
+    <string name="vid_playback_speed_multiplier">%1$s×</string>
+    <string name="vid_sb_category_sponsor">Sponsor</string>
+    <string name="vid_player_settings_header_video">Video</string>
+    <string name="vid_player_settings_seek_zone_normal">Normal</string>
+    <string name="vid_quality_360p">360p</string>
+    <string name="vid_quality_480p">480p</string>
+    <string name="vid_github_label">GitHub</string>
+    <string name="vid_onboarding_import_source_youtube">YouTube</string>
+    <string name="vid_equalizer_frequency_label">C</string>
+    <string name="vid_music_player_mode_video">Video</string>
+    <string name="vid_player_appearance_animated_artwork_source_apple">Apple Music</string>
+    <string name="vid_player_appearance_animated_artwork_source_canvas">Spotify</string>
+    <string name="vid_radio">Radio</string>
+    <string name="vid_eq_preset_pop">Pop</string>
+    <string name="vid_eq_preset_rnb">R&amp;B</string>
+    <string name="vid_eq_preamp">Preamp</string>
+    <string name="vid_eq_band_line">%1$s · %2$s</string>
+    <string name="vid_eq_unit_hz">Hs</string>
+    <string name="vid_download_format_label">Format</string>
+    <string name="vid_download_progress_percent">%1$d%%</string>
+    <string name="vid_normal">Normal</string>
+    <string name="vid_linked_device_name_with_id">%1$s · %2$s</string>
+    <string name="vid_sync_expires_seconds">%1$ds</string>
+    <string name="vid_player_gesture_level_percent">%1$d%%</string>
+    <string name="vid_speed_normal">Normal</string>
+    <string name="vid_interface_mode_tv">TV</string>
+    <string name="vid_widget_short_badge">Qısa</string>
+    <string name="vid_local_filter_quality_4k">4K</string>
+    <string name="vid_settings_value_pair">%1$s · %2$s</string>
+    <string name="vid_translation_server_value">%1$s · %2$s</string>
+    <string name="vid_settings_quality_tab_video">Video</string>
+    <string name="vid_stream_client_tv">TV</string>
+    <string name="vid_stream_client_android_vr">Android VR</string>
+    <string name="vid_settings_diagnostics_model">Model</string>
+    <string name="vid_device_info_model">Model</string>
+    <string name="vid_recap_format_share">%1$s · %2$s</string>
+    <string name="vid_scrobbling_title">Skrobblinq</string>
+    <string name="vid_cache_size_mb_value">%1$s MB</string>
+    <string name="vid_file_size_mb">%1$s MB</string>
+    <string name="vid_subtitle_timing_step_template">%1$s san</string>
+    <string name="vid_settings_seconds_value">%1$s san</string>
+    <string name="vid_search_feature_3d">3D</string>
+    <string name="vid_audio_track_number_template">%1$s %2$d</string>
+    <string name="vid_error_sign_in_button">YouTube-a daxil ol</string>
+    <string name="vid_update_version_change">%1$s → %2$s</string>
+    <string name="vid_stream_client_web">Veb</string>
+    <string name="vid_device_info_android">Android</string>
+    <string name="vid_post_title">Paylaşım</string>
+    <string name="vid_channel_post_image_count">%1$d / %2$d</string>
+    <string name="vid_queue_position_template">%1$d / %2$d</string>
+    <string name="vid_sync_progress_fraction">%1$d / %2$d</string>
+    <string name="vid_stats_line">%1$s: %2$s</string>
+    <string name="vid_next_up_template">%1$s: %2$s</string>
+    <string name="vid_player_appearance_sleep_timer_button_title">Yuxu taymeri düyməsi</string>
+    <string name="vid_player_appearance_sleep_timer_button_subtitle">Növbə düyməsinin yanında göstər</string>
+    <string name="vid_lyrics_sync_offset_value">%1$s san</string>
+    <string name="vid_video_id_label">Video ID-si</string>
+    <string name="vid_stats_video_id">Video ID-si</string>
+    <string name="vid_gesture_overlay_style_minimal">Minimal</string>
+    <string name="vid_proxy_settings_port">Port</string>
+    <string name="vid_daily_limit_time_title">Limit</string>
+    <string name="vid_import_from_metrolist">Metrolist-dən idxal et</string>
+    <string name="vid_import_from_metrolist_desc">Metrolist ehtiyat nüsxə faylından (.zip) musiqi pleylistlərini idxal edin. Pleylistlər Musiqi kitabxananızda görünür.</string>
+    <string name="vid_import_label_metrolist_playlists">Metrolist musiqi pleylistləri</string>
+    <string name="vid_location_downloads_label">Endirmələr / Flow</string>
+    <string name="vid_player_appearance_animated_artwork_source_subtitle">\"Hər ikisi\" əvvəlcə Apple Music, sonra Spotify Canvas sınayır</string>
+    <string name="vid_music_metric_total_plays_detail">50%+ dinləmə</string>
+    <string name="vid_template_preamp">Ön gücləndirmə: %1$.1fdB</string>
+    <string name="vid_eq_preset_heavy_metal">Hevi metal</string>
+    <string name="vid_eq_preset_hip_hop">Hip-hop</string>
+    <string name="vid_eq_preset_metal">Metal</string>
+    <string name="vid_settings_section_proxy_server">Server</string>
+    <string name="vid_stream_client_mobile_web">Mobil veb</string>
+    <string name="vid_device_info_build">Yığma</string>
+    <string name="vid_device_info_kernel">Nüvə</string>
+    <string name="vid_scrobbling_webhooks">Webhook-lar</string>
+    <string name="vid_music_home_lastfm_discover">Last.fm ilə kəşf et</string>
+    <string name="vid_music_home_lastfm_discover_subtitle">Təkrar dinlədiklərinizə əsasən Last.fm dinləyiciləri seçib</string>
+    <string name="vid_error_sign_in_required_video">YouTube bu video üçün giriş tələb edir</string>
+    <string name="vid_error_sign_in_required_video_hint">Yaşı, kanal üzvlüyünü və ya girişi təsdiqləmək üçün YouTube hesabınıza daxil olun.</string>
+    <string name="vid_error_session_expired">YouTube seansınızın vaxtı bitib</string>
+    <string name="vid_error_session_expired_hint">Hesabınızı tələb edən videoları oxutmağa davam etmək üçün yenidən daxil olun.</string>
+    <string name="vid_error_account_rejected_note">Daxil olduğunuz YouTube hesabı ilə sınandı, YouTube yenə rədd etdi. Onu birbaşa YouTube-da aça bilərsiniz.</string>
+    <string name="vid_settings_use_youtube_account_title">YouTube hesabımı istifadə et</string>
+    <string name="vid_settings_use_youtube_account_summary">Yalnız video giriş, yaş təsdiqi, üzvlük və ya gizli giriş istəyəndə. Baxış tarixçəsini dəyişmir və hər ödənişli və ya məhdud videonu həll etmir.</string>
+    <string name="vid_shorts">Shorts</string>
+    <string name="vid_history_tab_shorts">Shorts</string>
+    <string name="vid_nav_shorts">Shorts</string>
+    <string name="vid_tab_shorts">Shorts</string>
+    <string name="vid_notif_type_shorts">Shorts</string>
+    <string name="vid_content_settings_header_shorts">Shorts</string>
+    <string name="vid_settings_quality_tab_shorts">Shorts</string>
+    <string name="vid_recap_format_shorts">Shorts</string>
+    <string name="vid_lyrics_repeat_count">(×%1$d)</string>
+    <string name="vid_cover_shape_oval">Oval</string>
+    <string name="vid_icon_name_expressive_oval">Oval</string>
+    <string name="vid_lyrics_share_size_square">1:1</string>
+    <string name="vid_explicit_badge">E</string>
+    <string name="vid_explicit">E</string>
+    <string name="vid_share_link_only_template">https://youtube.com/watch?v=%1$s</string>
+    <string name="vid_itag">iTag</string>
+    <string name="vid_video_metadata_template">%1$s • %2$s • %3$s</string>
+    <string name="vid_video_metadata_short_template">%1$s • %2$s</string>
+    <string name="vid_year_artist_template">%1$s • %2$s</string>
+    <string name="vid_comment_time_edited_template">%1$s (%2$s)</string>
+    <string name="vid_subtitle_auto_generated_template">%1$s (%2$s)</string>
+    <string name="vid_radio_source_template">Radio • %1$s</string>
+    <string name="vid_app_name_uppercase">DEZZY</string>
+    <string name="vid_notification_badge_9_plus">9+</string>
+    <string name="vid_metadata_separator">·</string>
+    <string name="vid_list_separator_dot">\" · \"</string>
+    <string name="vid_player_time_separator">/</string>
+    <string name="vid_search_feature_hd">HD</string>
+    <string name="vid_filter_hd">HD</string>
+    <string name="vid_local_filter_quality_hd">HD</string>
+    <string name="vid_search_feature_hdr">HDR</string>
+    <string name="vid_download_quality_hdr">HDR</string>
+    <string name="vid_device_info_hdr">HDR</string>
+    <string name="vid_search_feature_creative_commons">Creative Commons</string>
+    <string name="vid_search_feature_360">360°</string>
+    <string name="vid_search_feature_vr180">VR180</string>
+    <string name="vid_quality_badge_2k">2K</string>
+    <string name="vid_quality_badge_qhd">QHD</string>
+    <string name="vid_quality_badge_fhd">FHD</string>
+    <string name="vid_quality_badge_sd">SD</string>
+    <string name="vid_local_filter_quality_sd">SD</string>
+    <string name="vid_appearance_variant_amoled">AMOLED</string>
+    <string name="vid_icon_name_dynamic">Material You</string>
+    <string name="vid_theme_name_material_you">Material You</string>
+    <string name="vid_lyrics_provider_lrclib">LrcLib</string>
+    <string name="vid_lyrics_provider_simpmusic">SimpMusic</string>
+    <string name="vid_lyrics_provider_lyrics_plus">LyricsPlus</string>
+    <string name="vid_lyrics_provider_lrc_red">lrc.red</string>
+    <string name="vid_lyrics_provider_kugou">KuGou</string>
+    <string name="vid_lyrics_provider_paxsenix">Apple Music (Paxsenix)</string>
+    <string name="vid_lyrics_provider_unison">Unison</string>
+    <string name="vid_lyrics_provider_netease">NetEase</string>
+    <string name="vid_lyrics_provider_amll">AMLL</string>
+    <string name="vid_theme_name_nordic">Nord</string>
+    <string name="vid_theme_name_espresso">Espresso</string>
+    <string name="vid_theme_name_yin_yang">Yin &amp; Yang</string>
+    <string name="vid_player_settings_rytd_title">Return YouTube Dislike</string>
+    <string name="vid_playback_speed_multiplier_precise">%1$.2f×</string>
+    <string name="vid_player_settings_sponsorblock">SponsorBlock</string>
+    <string name="vid_player_settings_dearrow">DeArrow</string>
+    <string name="vid_dearrow_badge">DeArrow</string>
+    <string name="vid_quality_144p">144p</string>
+    <string name="vid_quality_240p">240p</string>
+    <string name="vid_quality_720p_hd">720p HD</string>
+    <string name="vid_quality_1080p_full_hd">1080p Full HD</string>
+    <string name="vid_quality_1440p_qhd">1440p QHD</string>
+    <string name="vid_quality_2160p_4k">2160p 4K</string>
+    <string name="vid_cache_size_100mb">100 MB</string>
+    <string name="vid_cache_size_200mb">200 MB</string>
+    <string name="vid_cache_size_1gb">1 GB</string>
+    <string name="vid_cache_size_2gb">2 GB</string>
+    <string name="vid_cache_size_5gb">5 GB</string>
+    <string name="vid_cache_size_500mb_plain">500 MB</string>
+    <string name="vid_cache_size_unit_mb">MB</string>
+    <string name="vid_cache_size_unit_gb">GB</string>
+    <string name="vid_cache_size_gb_value">%1$s GB</string>
+    <string name="vid_file_size_gb">%1$s GB</string>
+    <string name="vid_import_label_youtube_takeout">YouTube Takeout</string>
+    <string name="vid_location_manual_hint">/storage/emulated/0/…</string>
+    <string name="vid_donation_prompt_methods">Open Collective · Patreon · Bitcoin · Ethereum · Solana · USDT · Monero</string>
+    <string name="vid_about_creator_name">A-EDev</string>
+    <string name="vid_about_website_address">flow-tube.org</string>
+    <string name="vid_about_reddit">Reddit</string>
+    <string name="vid_about_reddit_subtitle">r/Dezzy_Official</string>
+    <string name="vid_newpipe_extractor_title">NewPipe Extractor</string>
+    <string name="vid_about_license_name">GNU GPL v3</string>
+    <string name="vid_v_version_template">v%1$s (%2$s)</string>
+    <string name="vid_model_label">Model: %1$s</string>
+    <string name="vid_android_sdk_label">Android SDK: %1$s</string>
+    <string name="vid_chart_position_template">#%1$d</string>
+    <string name="vid_equalizer_gain_label">G</string>
+    <string name="vid_equalizer_q_label">Q</string>
+    <string name="vid_eq_q">Q</string>
+    <string name="vid_template_freq">%1$dHz</string>
+    <string name="vid_template_gain">%1$.1fdB</string>
+    <string name="vid_template_q">%1$.1f</string>
+    <string name="vid_eq_band_q">Q %1$s</string>
+    <string name="vid_eq_unit_khz">kHz</string>
+    <string name="vid_eq_unit_db">dB</string>
+    <string name="vid_download_size_estimate">~%1$s</string>
+    <string name="vid_download_status_paused_template">%1$d%% • %2$s</string>
+    <string name="vid_file_size_kb">%1$s KB</string>
+    <string name="vid_linked_webdav_url_hint">https://cloud.example.org/remote.php/dav/files/you/flow-sync/</string>
+    <string name="vid_linked_server_url_hint">https://sync.example.org</string>
+    <string name="vid_sync_bullet_item">• %1$s</string>
+    <string name="vid_player_seek_delta_forward">+%1$s</string>
+    <string name="vid_player_seek_delta_back">-%1$s</string>
+    <string name="vid_player_live_time_behind">-%1$s</string>
+    <string name="vid_player_seek_seconds_forward">+%1$d</string>
+    <string name="vid_player_seek_seconds_back">-%1$d</string>
+    <string name="vid_datetime_format_iso_hint">ISO 8601</string>
+    <string name="vid_discord_presence_title">Discord Rich Presence</string>
+    <string name="vid_tv_guide_key_dpad">D‑pad</string>
+    <string name="vid_notification_download_progress">%1$d%% • %2$s / %3$s</string>
+    <string name="vid_local_filter_quality_full_hd">Full HD</string>
+    <string name="vid_local_detail_resolution_value">%1$d × %2$d</string>
+    <string name="vid_device_info_resolution_value">%1$d × %2$d</string>
+    <string name="vid_storage_size_gb">%1$.1f GB</string>
+    <string name="vid_font_serif">Serif</string>
+    <string name="vid_font_preview_glyphs">Aa</string>
+    <string name="vid_translation_server_libretranslate">LibreTranslate</string>
+    <string name="vid_translation_server_lingva">Lingva</string>
+    <string name="vid_translation_server_url_placeholder">https://translate.example.com</string>
+    <string name="vid_settings_milliseconds_value">%1$s ms</string>
+    <string name="vid_settings_truncated">%1$s…</string>
+    <string name="vid_settings_backup_source_newpipe">NewPipe</string>
+    <string name="vid_settings_backup_source_libretube">LibreTube</string>
+    <string name="vid_settings_backup_source_freetube">FreeTube</string>
+    <string name="vid_settings_backup_source_metrolist">Metrolist</string>
+    <string name="vid_stream_client_visionos">visionOS</string>
+    <string name="vid_stream_client_tv_simply">TV Simply</string>
+    <string name="vid_settings_diagnostics_android_value">Android %1$s (SDK %2$d)</string>
+    <string name="vid_device_info_android_value">%1$s (SDK %2$d)</string>
+    <string name="vid_device_info_density_value">%1$d dpi</string>
+    <string name="vid_device_info_refresh_rate_value">%1$d Hz</string>
+    <string name="vid_settings_keywords_scrobbling">scrobble scrobbling last.fm lastfm libre.fm librefm listenbrainz webhook web scrobbler</string>
+    <string name="vid_scrobbling_lastfm">Last.fm</string>
+    <string name="vid_scrobbling_librefm">Libre.fm</string>
+    <string name="vid_scrobbling_listenbrainz">ListenBrainz</string>
+    <string name="vid_scrobbling_webhook_title">Webhook</string>
+    <string name="vid_scrobbling_webhook_url">URL</string>
+    <string name="vid_session_lyric_repeated">%1$s (x%2$d)</string>
+    <string name="vid_ai_list_attribution_summary">CC BY-NC 4.0</string>
+    <string name="vid_ai_music_attribution_blocker_summary">MIT, © CennoxX</string>
+    <string name="vid_ai_list_source_default">Flow</string>
+    <plurals name="vid_subscriptions_refresh_progress_template">
+        <item quantity="one">%2$d kanaldan %1$d-i yenilənir</item>
+        <item quantity="other">%2$d kanaldan %1$d-i yenilənir</item>
+    </plurals>
+    <plurals name="vid_subscriptions_refresh_checks_template">
+        <item quantity="one">%2$d kanaldan %1$d-i Shorts və canlı üçün yoxlanır</item>
+        <item quantity="other">%2$d kanaldan %1$d-i Shorts və canlı üçün yoxlanır</item>
+    </plurals>
+    <plurals name="vid_subscriptions_last_refreshed_template">
+        <item quantity="one">Son yenilənmə %1$s - %2$d video yoxlanıb</item>
+        <item quantity="other">Son yenilənmə %1$s - %2$d video yoxlanıb</item>
+    </plurals>
+    <plurals name="vid_subscriptions_failed_channels_title">
+        <item quantity="one">%d kanal yüklənmədi</item>
+        <item quantity="other">%d kanal yüklənmədi</item>
+    </plurals>
+    <plurals name="vid_download_all_confirmation">
+        <item quantity="one">%1$d video endirilsin? Bu, çox yer tuta bilər.</item>
+        <item quantity="other">%1$d videonun hamısı endirilsin? Bu, çox yer tuta bilər.</item>
+    </plurals>
+    <plurals name="vid_player_appearance_cover_shapes_count">
+        <item quantity="one">%d forma</item>
+        <item quantity="other">%d forma</item>
+    </plurals>
+    <plurals name="vid_queue_track_count">
+        <item quantity="one">%1$d trek</item>
+        <item quantity="other">%1$d trek</item>
+    </plurals>
+    <plurals name="vid_channels_count">
+        <item quantity="one">%d kanal</item>
+        <item quantity="other">%d kanal</item>
+    </plurals>
+    <plurals name="vid_comments_oldest_capped">
+        <item quantity="one">Son %1$d şərhin ən köhnəsi</item>
+        <item quantity="other">Son %1$d şərhin ən köhnəsi</item>
+    </plurals>
+    <plurals name="vid_view_replies_template">
+        <item quantity="one">%1$d cavaba bax</item>
+        <item quantity="other">%1$d cavaba bax</item>
+    </plurals>
+    <plurals name="vid_comment_folded_replies">
+        <item quantity="one">%1$d cavab</item>
+        <item quantity="other">%1$d cavab</item>
+    </plurals>
+    <plurals name="vid_videos_curated_template">
+        <item quantity="one">Məhz sizin üçün seçilmiş %1$d video</item>
+        <item quantity="other">Məhz sizin üçün seçilmiş %1$d video</item>
+    </plurals>
+    <plurals name="vid_course_lessons_count">
+        <item quantity="one">Kurs · %d dərs</item>
+        <item quantity="other">Kurs · %d dərs</item>
+    </plurals>
+    <plurals name="vid_videos_count_template">
+        <item quantity="one">%1$d video</item>
+        <item quantity="other">%1$d video</item>
+    </plurals>
+    <plurals name="vid_songs_count_template">
+        <item quantity="one">%1$d mahnı</item>
+        <item quantity="other">%1$d mahnı</item>
+    </plurals>
+    <plurals name="vid_playlists_count_template">
+        <item quantity="one">%1$d pleylist</item>
+        <item quantity="other">%1$d pleylist</item>
+    </plurals>
+    <plurals name="vid_shorts_count_template">
+        <item quantity="one">%1$d Short</item>
+        <item quantity="other">%1$d Short</item>
+    </plurals>
+    <plurals name="vid_library_items_count">
+        <item quantity="one">%1$d element</item>
+        <item quantity="other">%1$d element</item>
+    </plurals>
+    <plurals name="vid_downloads_recovered_count">
+        <item quantity="one">Əvvəlki quraşdırmadan %d endirmə tapıldı</item>
+        <item quantity="other">Əvvəlki quraşdırmadan %d endirmə tapıldı</item>
+    </plurals>
+    <plurals name="vid_notes_count">
+        <item quantity="one">%d qeyd</item>
+        <item quantity="other">%d qeyd</item>
+    </plurals>
+    <plurals name="vid_notes_deleted">
+        <item quantity="one">%d qeyd silindi</item>
+        <item quantity="other">%d qeyd silindi</item>
+    </plurals>
+    <plurals name="vid_notifications_removed_count">
+        <item quantity="one">%d bildiriş silindi</item>
+        <item quantity="other">%d bildiriş silindi</item>
+    </plurals>
+    <plurals name="vid_notifications_channel_uploads">
+        <item quantity="one">%d video yükləyib</item>
+        <item quantity="other">%d video yükləyib</item>
+    </plurals>
+    <plurals name="vid_notifications_clear_body">
+        <item quantity="one">Bu, %d bildirişi silir. Bunu geri qaytarmaq olmaz.</item>
+        <item quantity="other">Bu, %d bildirişi silir. Bunu geri qaytarmaq olmaz.</item>
+    </plurals>
+    <plurals name="vid_deep_flow_duration_hours">
+        <item quantity="one">%1$d saat</item>
+        <item quantity="other">%1$d saat</item>
+    </plurals>
+    <plurals name="vid_appearance_themes_count_all">
+        <item quantity="one">%1$d mövzu</item>
+        <item quantity="other">%1$d mövzu</item>
+    </plurals>
+    <plurals name="vid_lyrics_providers_enabled">
+        <item quantity="one">%2$d provayderdən %1$d-i yanılı</item>
+        <item quantity="other">%2$d provayderdən %1$d-i yanılı</item>
+    </plurals>
+    <plurals name="vid_player_settings_shorts_playback_mode_auto_interval_summary">
+        <item quantity="one">Hər %1$d saniyədə avtomatik sürüşdür</item>
+        <item quantity="other">Hər %1$d saniyədə avtomatik sürüşdür</item>
+    </plurals>
+    <plurals name="vid_player_settings_shorts_auto_scroll_seconds_template">
+        <item quantity="one">%1$d saniyə</item>
+        <item quantity="other">%1$d saniyə</item>
+    </plurals>
+    <plurals name="vid_player_settings_autoplay_countdown_seconds_template">
+        <item quantity="one">%1$d saniyə</item>
+        <item quantity="other">%1$d saniyə</item>
+    </plurals>
+    <plurals name="vid_player_settings_double_tap_seek_subtitle">
+        <item quantity="one">İki dəfə toxunanda hər tərəf üçün %1$d saniyə</item>
+        <item quantity="other">İki dəfə toxunanda hər tərəf üçün %1$d saniyə</item>
+    </plurals>
+    <plurals name="vid_disk_read_ahead_minutes">
+        <item quantity="one">%1$d dəqiqə</item>
+        <item quantity="other">%1$d dəqiqə</item>
+    </plurals>
+    <plurals name="vid_topics_count_template">
+        <item quantity="one">%1$d mövzu</item>
+        <item quantity="other">%1$d mövzu</item>
+    </plurals>
+    <plurals name="vid_topics_blocked_count_plural">
+        <item quantity="one">%1$d mövzu</item>
+        <item quantity="other">%1$d mövzu</item>
+    </plurals>
+    <plurals name="vid_selected_count_template">
+        <item quantity="one">%1$d seçilib</item>
+        <item quantity="other">%1$d seçilib</item>
+    </plurals>
+    <plurals name="vid_every_min_template">
+        <item quantity="one">Hər %1$d dəq</item>
+        <item quantity="other">Hər %1$d dəq</item>
+    </plurals>
+    <plurals name="vid_every_minutes_template">
+        <item quantity="one">Hər %1$d dəqiqədə</item>
+        <item quantity="other">Hər %1$d dəqiqədə</item>
+    </plurals>
+    <plurals name="vid_sleep_timer_minutes">
+        <item quantity="one">%1$d dəq</item>
+        <item quantity="other">%1$d dəq</item>
+    </plurals>
+    <plurals name="vid_currently_searches_template">
+        <item quantity="one">Hazırda: %1$d axtarış</item>
+        <item quantity="other">Hazırda: %1$d axtarış</item>
+    </plurals>
+    <plurals name="vid_delete_after_days_template">
+        <item quantity="one">%1$d gündən sonra sil</item>
+        <item quantity="other">%1$d gündən sonra sil</item>
+    </plurals>
+    <plurals name="vid_delete_older_than_template">
+        <item quantity="one">%1$d gündən köhnə axtarışları sil</item>
+        <item quantity="other">%1$d gündən köhnə axtarışları sil</item>
+    </plurals>
+    <plurals name="vid_searches_count_template">
+        <item quantity="one">%1$d axtarış</item>
+        <item quantity="other">%1$d axtarış</item>
+    </plurals>
+    <plurals name="vid_days_count_template">
+        <item quantity="one">%1$d gün</item>
+        <item quantity="other">%1$d gün</item>
+    </plurals>
+    <plurals name="vid_import_takeout_part_subscriptions">
+        <item quantity="one">%d abunəlik</item>
+        <item quantity="other">%d abunəlik</item>
+    </plurals>
+    <plurals name="vid_import_takeout_part_history">
+        <item quantity="one">%d tarixçə yazısı</item>
+        <item quantity="other">%d tarixçə yazısı</item>
+    </plurals>
+    <plurals name="vid_import_takeout_part_playlists">
+        <item quantity="one">%1$d pleylist (%2$d video)</item>
+        <item quantity="other">%1$d pleylist (%2$d video)</item>
+    </plurals>
+    <plurals name="vid_import_takeout_part_music_playlists">
+        <item quantity="one">Musiqidə %d pleylist</item>
+        <item quantity="other">Musiqidə %d pleylist</item>
+    </plurals>
+    <plurals name="vid_import_takeout_part_music_library">
+        <item quantity="one">YouTube Music kitabxanasından %d mahnı</item>
+        <item quantity="other">YouTube Music kitabxanasından %d mahnı</item>
+    </plurals>
+    <plurals name="vid_import_takeout_part_searches">
+        <item quantity="one">%d axtarış</item>
+        <item quantity="other">%d axtarış</item>
+    </plurals>
+    <plurals name="vid_import_takeout_part_ads_removed">
+        <item quantity="one">Tarixçədən %d reklam silindi</item>
+        <item quantity="other">Tarixçədən %d reklam silindi</item>
+    </plurals>
+    <plurals name="vid_import_yt_playlist_success_template">
+        <item quantity="one">%2$d videolu “%1$s” pleylisti idxal edildi</item>
+        <item quantity="other">%2$d videolu “%1$s” pleylisti idxal edildi</item>
+    </plurals>
+    <plurals name="vid_threads_per_download_template">
+        <item quantity="one">hər endirməyə %1$d axın</item>
+        <item quantity="other">hər endirməyə %1$d axın</item>
+    </plurals>
+    <plurals name="vid_threads_count_label">
+        <item quantity="one">%1$d axın</item>
+        <item quantity="other">%1$d axın</item>
+    </plurals>
+    <plurals name="vid_remove_selected_videos_title">
+        <item quantity="one">%1$d video silinsin?</item>
+        <item quantity="other">%1$d video silinsin?</item>
+    </plurals>
+    <plurals name="vid_onboarding_channels_added_count">
+        <item quantity="one">%1$d kanal əlavə edildi</item>
+        <item quantity="other">%1$d kanal əlavə edildi</item>
+    </plurals>
+    <plurals name="vid_master_restore_waiting">
+        <item quantity="one">Əsas nüsxə bərpa edildi. %1$s növbəti dəfə açanda bərpa olunur.</item>
+        <item quantity="other">Əsas nüsxə bərpa edildi. %1$s növbəti dəfə açanda bərpa olunur.</item>
+    </plurals>
+    <plurals name="vid_onboarding_import_count">
+        <item quantity="one">%d idxal</item>
+        <item quantity="other">%d idxal</item>
+    </plurals>
+    <plurals name="vid_onboarding_pick_more">
+        <item quantity="one">Daha %d seçin</item>
+        <item quantity="other">Daha %d seçin</item>
+    </plurals>
+    <plurals name="vid_onboarding_ready_interests">
+        <item quantity="one">%d maraq</item>
+        <item quantity="other">%d maraq</item>
+    </plurals>
+    <plurals name="vid_onboarding_ready_channels">
+        <item quantity="one">%d kanal</item>
+        <item quantity="other">%d kanal</item>
+    </plurals>
+    <plurals name="vid_onboarding_ready_imports">
+        <item quantity="one">%d idxal</item>
+        <item quantity="other">%d idxal</item>
+    </plurals>
+    <plurals name="vid_eq_band_total">
+        <item quantity="one">%d zolaq</item>
+        <item quantity="other">%d zolaq</item>
+    </plurals>
+    <plurals name="vid_favorites_count_template">
+        <item quantity="one">%1$d sevimli trek</item>
+        <item quantity="other">%1$d sevimli trek</item>
+    </plurals>
+    <plurals name="vid_playlist_loading_all">
+        <item quantity="one">%1$d video yüklənir</item>
+        <item quantity="other">%1$d videonun hamısı yüklənir</item>
+    </plurals>
+    <plurals name="vid_playlist_download_new">
+        <item quantity="one">%1$d yeni videonu endir</item>
+        <item quantity="other">%1$d yeni videonu endir</item>
+    </plurals>
+    <plurals name="vid_remove_incomplete_downloads_message">
+        <item quantity="one">Dayandırılmış, alınmamış və ya yarımçıq %1$d endirmə silinsin? Tamamlanmış endirmələrə toxunulmayacaq.</item>
+        <item quantity="other">Dayandırılmış, alınmamış və ya yarımçıq %1$d endirmə silinsin? Tamamlanmış endirmələrə toxunulmayacaq.</item>
+    </plurals>
+    <plurals name="vid_linked_received">
+        <item quantity="one">%2$s cihazından %1$d dəyişiklik alındı</item>
+        <item quantity="other">%2$s cihazından %1$d dəyişiklik alındı</item>
+    </plurals>
+    <plurals name="vid_sync_selected_count">
+        <item quantity="one">%2$d-dən %1$d-i seçilib</item>
+        <item quantity="other">%2$d-dən %1$d-i seçilib</item>
+    </plurals>
+    <plurals name="vid_export_newpipe_subs_skipped">
+        <item quantity="one">İxrac edildi, amma kanal ID-si olmayan %1$d kanal daxil edilmədi</item>
+        <item quantity="other">İxrac edildi, amma kanal ID-si olmayan %1$d kanal daxil edilmədi</item>
+    </plurals>
+    <plurals name="vid_merge_playlist_success">
+        <item quantity="one">“%2$s” pleylistinə %1$d mahnı əlavə edildi</item>
+        <item quantity="other">“%2$s” pleylistinə %1$d mahnı əlavə edildi</item>
+    </plurals>
+    <plurals name="vid_taste_topic_breadth_detail">
+        <item quantity="one">Ümumi vektorda %1$d mövzu</item>
+        <item quantity="other">Ümumi vektorda %1$d mövzu</item>
+    </plurals>
+    <plurals name="vid_widget_minutes_left">
+        <item quantity="one">%d dəq qalıb</item>
+        <item quantity="other">%d dəq qalıb</item>
+    </plurals>
+    <plurals name="vid_widget_downloads_in_progress">
+        <item quantity="one">%d endirilir</item>
+        <item quantity="other">%d endirilir</item>
+    </plurals>
+    <plurals name="vid_widget_playlist_songs">
+        <item quantity="one">%d mahnı</item>
+        <item quantity="other">%d mahnı</item>
+    </plurals>
+    <plurals name="vid_widget_playlist_videos">
+        <item quantity="one">%d video</item>
+        <item quantity="other">%d video</item>
+    </plurals>
+    <plurals name="vid_ui_downloading_videos">
+        <item quantity="one">%1$d video endirilir…</item>
+        <item quantity="other">%1$d video endirilir…</item>
+    </plurals>
+    <plurals name="vid_sb_video_segments">
+        <item quantity="one">Bu videoda %d seqment</item>
+        <item quantity="other">Bu videoda %d seqment</item>
+    </plurals>
+    <plurals name="vid_toast_downloaded_tracks_from_playlist">
+        <item quantity="one">%2$s: %1$d trek endirildi</item>
+        <item quantity="other">%2$s: %1$d trek endirildi</item>
+    </plurals>
+    <plurals name="vid_toast_downloaded_tracks">
+        <item quantity="one">%1$d trek endirildi</item>
+        <item quantity="other">%1$d trek endirildi</item>
+    </plurals>
+    <plurals name="vid_notification_downloads_active">
+        <item quantity="one">%1$d element endirilir</item>
+        <item quantity="other">%1$d element endirilir</item>
+    </plurals>
+    <plurals name="vid_notification_downloads_paused">
+        <item quantity="one">%1$d endirmə dayandırıldı</item>
+        <item quantity="other">%1$d endirmə dayandırıldı</item>
+    </plurals>
+    <plurals name="vid_notification_new_videos_from_subscriptions">
+        <item quantity="one">Abunəliklərinizdən %1$d yeni video</item>
+        <item quantity="other">Abunəliklərinizdən %1$d yeni video</item>
+    </plurals>
+    <plurals name="vid_local_hidden_count">
+        <item quantity="one">%1$d fayl gizlədilib</item>
+        <item quantity="other">%1$d fayl gizlədilib</item>
+    </plurals>
+    <plurals name="vid_local_videos_count">
+        <item quantity="one">%1$d video</item>
+        <item quantity="other">%1$d video</item>
+    </plurals>
+    <plurals name="vid_local_songs_count">
+        <item quantity="one">%1$d mahnı</item>
+        <item quantity="other">%1$d mahnı</item>
+    </plurals>
+    <plurals name="vid_local_files_trashed">
+        <item quantity="one">%1$d fayl səbətə köçürüldü</item>
+        <item quantity="other">%1$d fayl səbətə köçürüldü</item>
+    </plurals>
+    <plurals name="vid_local_files_deleted">
+        <item quantity="one">%1$d fayl silindi</item>
+        <item quantity="other">%1$d fayl silindi</item>
+    </plurals>
+    <plurals name="vid_local_setting_seconds">
+        <item quantity="one">%1$d saniyə</item>
+        <item quantity="other">%1$d saniyə</item>
+    </plurals>
+    <plurals name="vid_delete_downloads_dialog_text">
+        <item quantity="one">Bu cihazdan %1$d endirmə silinsin?</item>
+        <item quantity="other">Bu cihazdan %1$d endirmə silinsin?</item>
+    </plurals>
+    <plurals name="vid_downloads_deleted">
+        <item quantity="one">%1$d endirmə silindi</item>
+        <item quantity="other">%1$d endirmə silindi</item>
+    </plurals>
+    <plurals name="vid_playlist_videos_removed">
+        <item quantity="one">%1$d video silindi</item>
+        <item quantity="other">%1$d video silindi</item>
+    </plurals>
+    <plurals name="vid_duration_minutes">
+        <item quantity="one">%1$d dəq</item>
+        <item quantity="other">%1$d dəq</item>
+    </plurals>
+    <plurals name="vid_songs_removed_from_queue">
+        <item quantity="one">Növbədən %d mahnı silindi</item>
+        <item quantity="other">Növbədən %d mahnı silindi</item>
+    </plurals>
+    <plurals name="vid_add_songs_to_playlist_title">
+        <item quantity="one">%d mahnını pleylistə əlavə et</item>
+        <item quantity="other">%d mahnını pleylistə əlavə et</item>
+    </plurals>
+    <plurals name="vid_chapters_count_template">
+        <item quantity="one">%1$d fəsil</item>
+        <item quantity="other">%1$d fəsil</item>
+    </plurals>
+    <plurals name="vid_settings_highlight_new_days">
+        <item quantity="one">%d gün</item>
+        <item quantity="other">%d gün</item>
+    </plurals>
+    <plurals name="vid_settings_custom_theme_imported">
+        <item quantity="one">%1$d mövzu idxal edildi</item>
+        <item quantity="other">%1$d mövzu idxal edildi</item>
+    </plurals>
+    <plurals name="vid_taste_hidden_count">
+        <item quantity="one">%d element gizlədilib</item>
+        <item quantity="other">%d element gizlədilib</item>
+    </plurals>
+    <plurals name="vid_recap_days">
+        <item quantity="one">%d gün</item>
+        <item quantity="other">%d gün</item>
+    </plurals>
+    <plurals name="vid_recap_views_count">
+        <item quantity="one">%d baxış</item>
+        <item quantity="other">%d baxış</item>
+    </plurals>
+    <plurals name="vid_recap_plays_count">
+        <item quantity="one">%d dinləmə</item>
+        <item quantity="other">%d dinləmə</item>
+    </plurals>
+    <plurals name="vid_recap_times_count">
+        <item quantity="one">%d dəfə</item>
+        <item quantity="other">%d dəfə</item>
+    </plurals>
+    <plurals name="vid_recap_new_channels">
+        <item quantity="one">%d yeni kanal</item>
+        <item quantity="other">%d yeni kanal</item>
+    </plurals>
+    <plurals name="vid_recap_new_artists">
+        <item quantity="one">%d yeni ifaçı</item>
+        <item quantity="other">%d yeni ifaçı</item>
+    </plurals>
+    <plurals name="vid_recap_videos_count">
+        <item quantity="one">%d video</item>
+        <item quantity="other">%d video</item>
+    </plurals>
+    <plurals name="vid_recap_story_intro_body">
+        <item quantity="one">%d günə yayılıb</item>
+        <item quantity="other">%d günə yayılıb</item>
+    </plurals>
+    <plurals name="vid_playlists_exported">
+        <item quantity="one">%d pleylist saxlandı</item>
+        <item quantity="other">%d pleylist saxlandı</item>
+    </plurals>
+    <plurals name="vid_playlists_imported">
+        <item quantity="one">%d pleylist idxal edildi</item>
+        <item quantity="other">%d pleylist idxal edildi</item>
+    </plurals>
+    <plurals name="vid_playlist_imported">
+        <item quantity="one">%1$s idxal edildi, %2$d video</item>
+        <item quantity="other">%1$s idxal edildi, %2$d video</item>
+    </plurals>
+    <plurals name="vid_watch_later_watched_removed">
+        <item quantity="one">Baxılmış %d video silindi</item>
+        <item quantity="other">Baxılmış %d video silindi</item>
+    </plurals>
+    <plurals name="vid_liked_videos_removed">
+        <item quantity="one">%d videonun bəyənməsi silindi</item>
+        <item quantity="other">%d videonun bəyənməsi silindi</item>
+    </plurals>
+    <plurals name="vid_songs_removed_from_playlist">
+        <item quantity="one">%d mahnı silindi</item>
+        <item quantity="other">%d mahnı silindi</item>
+    </plurals>
+    <plurals name="vid_songs_unliked">
+        <item quantity="one">%d mahnının bəyənməsi silindi</item>
+        <item quantity="other">%d mahnının bəyənməsi silindi</item>
+    </plurals>
+    <plurals name="vid_music_playlist_imported">
+        <item quantity="one">%1$s idxal edildi, %2$d mahnı</item>
+        <item quantity="other">%1$s idxal edildi, %2$d mahnı</item>
+    </plurals>
+    <plurals name="vid_songs_downloading">
+        <item quantity="one">%d mahnı endirilir</item>
+        <item quantity="other">%d mahnı endirilir</item>
+    </plurals>
+    <plurals name="vid_songs_download_queued">
+        <item quantity="one">%d mahnı endirmə növbəsinə qoyuldu</item>
+        <item quantity="other">%d mahnı endirmə növbəsinə qoyuldu</item>
+    </plurals>
+    <plurals name="vid_channel_auto_download_channel_count">
+        <item quantity="one">%d kanal</item>
+        <item quantity="other">%d kanal</item>
+    </plurals>
+    <plurals name="vid_onboarding_ready_artists">
+        <item quantity="one">%d ifaçı</item>
+        <item quantity="other">%d ifaçı</item>
+    </plurals>
+    <plurals name="vid_scrobbling_waiting">
+        <item quantity="one">%d gözləyir</item>
+        <item quantity="other">%d gözləyir</item>
+    </plurals>
+    <plurals name="vid_scrobbling_import_done">
+        <item quantity="one">%d ifaçı sevimlilərinizə əlavə edildi</item>
+        <item quantity="other">%d ifaçı sevimlilərinizə əlavə edildi</item>
+    </plurals>
+    <plurals name="vid_app_lock_after_minutes">
+        <item quantity="one">%1$d dəqiqədən sonra</item>
+        <item quantity="other">%1$d dəqiqədən sonra</item>
+    </plurals>
+    <plurals name="vid_ai_hidden_channels">
+        <item quantity="one">%1$s kanal</item>
+        <item quantity="other">%1$s kanal</item>
+    </plurals>
+    <plurals name="vid_ai_hidden_artists">
+        <item quantity="one">%1$s ifaçı</item>
+        <item quantity="other">%1$s ifaçı</item>
+    </plurals>
+    <plurals name="vid_playlist_download_sheet_title">
+        <item quantity="one">%1$d videonu endir</item>
+        <item quantity="other">%1$d videonu endir</item>
+    </plurals>
+    <plurals name="vid_playlist_download_already_downloaded">
+        <item quantity="one">%1$d artıq endirilib, keçildi</item>
+        <item quantity="other">%1$d artıq endirilib, keçildi</item>
+    </plurals>
+    <string-array name="vid_settings_block_suggestions">
+        <item>ASMR</item>
+        <item>Qutu açılışı</item>
+        <item>Reaksiya</item>
+        <item>Vloqlar</item>
+        <item>Xəbərlər</item>
+        <item>Siyasət</item>
+        <item>Oyunlar</item>
+        <item>Klikbeyt</item>
+        <item>Dram</item>
+        <item>Dedi-qodu</item>
+        <item>Çelenc</item>
+        <item>Ailə vloqu</item>
+    </string-array>
+    <string name="vid_settings_topics_tab_interests">Maraqlar</string>
+</resources>

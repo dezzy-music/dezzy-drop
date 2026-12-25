@@ -63,6 +63,7 @@ internal class RulerItem(val label: String, val heights: List<Float>, val enable
  * @param onTap a block was tapped (the ruler has already gone to it)
  * @param cacheKey changes when the labels change (the mode), so the measured labels are made again
  * @param interactive false for a ruler that is only shown (the empty year)
+ * @param ink the colour of the faded marks and labels (white on the dark screens)
  */
 @Composable
 internal fun TimeMachineRuler(
@@ -82,6 +83,7 @@ internal fun TimeMachineRuler(
     height: Dp = 150.dp,
     maxItem: Int = count - 1,
     interactive: Boolean = true,
+    ink: Color = Color.White,
 ) {
     val reduced = dnaReduced()
     val scope = rememberCoroutineScope()
@@ -94,6 +96,7 @@ internal fun TimeMachineRuler(
     val currentTap = rememberUpdatedState(onTap)
     val currentItem = rememberUpdatedState(item)
     val accentNow = rememberUpdatedState(accent)
+    val inkNow = rememberUpdatedState(ink)
     // true while a finger (or a tap) is moving the ruler: then the ruler leads and the screen follows, not the other way round
     val driven = remember { BooleanArray(1) }
     val measurer = rememberTextMeasurer()
@@ -205,20 +208,20 @@ internal fun TimeMachineRuler(
                         val h = if (block.enabled) minBar + block.heights[k] * (maxBar - minBar) else flat
                         val c = when {
                             chosen && block.enabled -> color
-                            chosen -> Color.White.copy(alpha = 0.3f)
-                            block.enabled -> Color.White.copy(alpha = 0.34f)
-                            else -> Color.White.copy(alpha = 0.14f)
+                            chosen -> inkNow.value.copy(alpha = 0.3f)
+                            block.enabled -> inkNow.value.copy(alpha = 0.34f)
+                            else -> inkNow.value.copy(alpha = 0.14f)
                         }
                         drawRoundRect(c, Offset(x - bw / 2f, base - h), Size(bw, h), CornerRadius(bw / 2f))
                     }
                     drawRect(
-                        Color.White.copy(alpha = if (block.enabled) 0.55f else 0.2f),
+                        inkNow.value.copy(alpha = if (block.enabled) 0.55f else 0.2f),
                         Offset(x0 + pad - 0.6.dp.toPx(), base + 8.dp.toPx()),
                         Size(1.2.dp.toPx(), 9.dp.toPx()),
                     )
                     if (chosen) {
                         drawRoundRect(
-                            if (block.enabled) color else Color.White.copy(alpha = 0.3f),
+                            if (block.enabled) color else inkNow.value.copy(alpha = 0.3f),
                             Offset(x0 + pad, base + 8.dp.toPx()),
                             Size(itemPx - pad * 2f, 4.dp.toPx()),
                             CornerRadius(2.dp.toPx()),
@@ -229,7 +232,7 @@ internal fun TimeMachineRuler(
                     if (lx >= 8.dp.toPx() && lx + text.size.width <= w - 8.dp.toPx()) {
                         drawText(
                             text,
-                            color = Color.White,
+                            color = inkNow.value,
                             topLeft = Offset(lx, base + 24.dp.toPx()),
                             alpha = if (chosen) 1f else if (block.enabled) 0.55f else 0.28f,
                         )

@@ -34,13 +34,15 @@ import kotlinx.coroutines.launch
 import java.time.DayOfWeek
 import java.time.LocalDate
 import javax.inject.Inject
+import com.mochyy.mochymusic.R
+import com.mochyy.mochymusic.i18n.appText
 
 /** One "Total listens" card: how many different songs, and for how long, over [label]'s span. */
 @Immutable
 data class ListenTotal(val label: String, val songs: Int, val playTimeMs: Long) {
     companion object {
         /** Shown until the first count arrives, so the numbers roll up from zero instead of popping in. */
-        val Placeholder = listOf(ListenTotal("ALL TIME", 0, 0L), ListenTotal("THIS MONTH", 0, 0L), ListenTotal("THIS WEEK", 0, 0L))
+        val Placeholder: List<ListenTotal> get() = listOf(ListenTotal(appText(R.string.txt_all_time), 0, 0L), ListenTotal(appText(R.string.txt_this_month), 0, 0L), ListenTotal(appText(R.string.txt_this_week), 0, 0L))
     }
 }
 
@@ -144,6 +146,6 @@ class UserProfileViewModel @Inject constructor(
             return ListenTotal(label, songs.size, ms)
         }
 
-        return listOf(total("ALL TIME", 0L), total("THIS MONTH", monthStart), total("THIS WEEK", weekStart))
+        return listOf(total(appText(R.string.txt_all_time), 0L), total(appText(R.string.txt_this_month), monthStart), total(appText(R.string.txt_this_week), weekStart))
     }
 }

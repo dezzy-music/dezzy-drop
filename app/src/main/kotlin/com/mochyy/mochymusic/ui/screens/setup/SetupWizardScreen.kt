@@ -26,6 +26,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -46,6 +47,8 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.mochyy.mochymusic.R
 import com.mochyy.mochymusic.constants.DisableBlurKey
+import com.mochyy.mochymusic.constants.SetupCompletedKey
+import com.mochyy.mochymusic.utils.dataStore
 import com.mochyy.mochymusic.importer.account.AccountImportState
 import com.mochyy.mochymusic.importer.account.AccountService
 import com.mochyy.mochymusic.ui.component.SheetHandleRow
@@ -67,6 +70,9 @@ import com.mochyy.mochymusic.ui.screens.setup.onboarding.DoneStep
 import com.mochyy.mochymusic.ui.screens.setup.onboarding.EssentialsPage
 import com.mochyy.mochymusic.ui.screens.setup.onboarding.HelloCardStep
 import com.mochyy.mochymusic.ui.screens.setup.onboarding.ImportAskPage
+import com.mochyy.mochymusic.ui.screens.setup.onboarding.IntroFacePage
+import com.mochyy.mochymusic.ui.screens.setup.onboarding.IntroLanguagePage
+import com.mochyy.mochymusic.ui.screens.setup.onboarding.IntroLookPage
 import com.mochyy.mochymusic.ui.screens.setup.onboarding.ModulePackPage
 import com.mochyy.mochymusic.ui.screens.setup.onboarding.Onb
 import com.mochyy.mochymusic.ui.screens.setup.onboarding.OnboardingBrowserSheet
@@ -97,6 +103,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 
 private enum class Step {
+    Language, Face, Look,
     Welcome, Terms, BeforeThat,
     ImportAsk, Providers, ProviderSetup, WhatToSync, SyncOptions,
     WelcomeBack, Restoring,
@@ -144,6 +151,18 @@ fun SetupWizardScreen(
         history.add(next)
     }
 
+    // 0 language, 1 face, 2 look, 3 past them; saved so changing the language (which recreates the activity) returns to the same page
+    var introStage by rememberSaveable { mutableIntStateOf(0) }
+    LaunchedEffect(step) {
+        when (step) {
+            Step.Language -> introStage = 0
+            Step.Face -> introStage = 1
+            Step.Look -> introStage = 2
+            Step.Welcome -> introStage = 3
+            else -> Unit
+        }
+    }
+
     // ---- profile ----
     var username by rememberSaveable { mutableStateOf("") }
     var profilePicUri by remember { mutableStateOf<Uri?>(null) }
@@ -155,6 +174,7 @@ fun SetupWizardScreen(
     var resumed by remember { mutableStateOf(false) }
     var restoredCard by remember { mutableStateOf<CardInfo?>(null) }
 
+    val introContext = LocalContext.current
     LaunchedEffect(Unit) {
         vm.reset()
         if (packOnly) {
@@ -162,7 +182,13 @@ fun SetupWizardScreen(
             return@LaunchedEffect
         }
         if (!vm.resumingAfterRestore()) {
-            history.add(Step.Welcome)
+            // someone who finished setup before (it was run again) never sees the first-run pages
+            val seenSetup = introContext.dataStore.data.first()[SetupCompletedKey] == true
+            if (seenSetup || introStage >= 3) {
+                history.add(Step.Welcome)
+            } else {
+                history.addAll(listOf(Step.Language, Step.Face, Step.Look).take(introStage.coerceIn(0, 2) + 1))
+            }
             return@LaunchedEffect
         }
         resumed = true
@@ -437,6 +463,12 @@ fun SetupWizardScreen(
                     ) { current ->
                         when (current) {
                             // the welcome page runs to the top of the sheet under the handle, a tap anywhere on it moves on
+                            Step.Language -> IntroLanguagePage(onContinue = { go(Step.Face) })
+
+                            Step.Face -> IntroFacePage(onContinue = { go(Step.Look) })
+
+                            Step.Look -> IntroLookPage(onContinue = { go(Step.Welcome) })
+
                             Step.Welcome -> WelcomeStep(isHiding = isLeavingWelcome, onNext = ::leaveWelcome)
 
                             Step.Terms -> TermsPage(

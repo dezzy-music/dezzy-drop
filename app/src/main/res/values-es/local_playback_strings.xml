@@ -17,7 +17,7 @@
         <item quantity="other">Se omitieron %1$d archivos que Dezzy no puede reproducir aún (WMA, AIFF, APE, WavPack o DSD)</item>
     </plurals>
     <string name="local_import_folder_cap">Esa carpeta tiene más de %1$d canciones. Solo se añadieron las primeras %1$d.</string>
-    <string name="local_import_pick_folder_hint">Para esta cantidad de canciones, añade la carpeta completa.</string>
+    <string name="local_import_pick_folder_hint">Para tantas canciones, mejor añade la carpeta. Android sólo conserva el acceso a unos 500 archivos sueltos; después, los más antiguos dejan de sonar.</string>
     <plurals name="local_missing_files">
         <item quantity="one">El archivo de %1$d canción ya no está en tu teléfono</item>
         <item quantity="many">Los archivos de %1$d canciones ya no están en tu teléfono</item>

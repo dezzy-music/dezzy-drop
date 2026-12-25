@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="module_section_books">Аудиокниги</string>
+    <string name="module_section_movies">Фильмы и ТВ</string>
+    <string name="module_movie_repo_error">Не удалось открыть репозиторий фильмов.</string>
+    <string name="module_movie_repo_added">Репозиторий добавлен в «Фильмы и ТВ».</string>
+</resources>

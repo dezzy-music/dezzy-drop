@@ -78,12 +78,16 @@ internal fun ShortsActionRail(
         verticalArrangement = Arrangement.spacedBy(RailSpacing),
         modifier = modifier,
     ) {
+        val likeTarget = com.mochyy.mochymusic.ui.player.rememberLikeTarget()
         ShortsRailAction(
             icon = if (isLiked) Icons.Filled.ThumbUp else Icons.Outlined.ThumbUp,
             label = likeLabel,
             contentDescription = stringResource(R.string.vid_action_like),
             contentColor = if (isLiked) MaterialTheme.colorScheme.primary else PlayerScrimContent,
-            onClick = onLikeClick,
+            modifier = likeTarget.modifier,
+            onClick = {
+                likeTarget.like(isLiked, com.mochyy.mochymusic.ui.player.LikeBurstShape.THUMB, onLikeClick)
+            },
             haptic = null,
         )
         ShortsRailAction(
@@ -126,10 +130,11 @@ private fun ShortsRailAction(
     label: String,
     contentDescription: String,
     onClick: () -> Unit,
+    modifier: Modifier = Modifier,
     contentColor: Color = PlayerScrimContent,
     haptic: HapticFeedbackType? = HapticFeedbackType.ContextClick,
 ) {
-    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+    Column(modifier = modifier, horizontalAlignment = Alignment.CenterHorizontally) {
         PlayerPillIconButton(
             onClick = onClick,
             icon = icon,

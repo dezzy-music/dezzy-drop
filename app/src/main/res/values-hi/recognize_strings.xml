@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="recognize_action_cancel">रद्द करें</string>
+    <string name="recognize_genre">शैली</string>
+    <string name="recognize_label">लेबल</string>
+    <string name="recognize_tile_label">पहचानें</string>
+    <string name="recognize_channel_listening">संगीत पहचाना जा रहा है</string>
+    <string name="recognize_channel_result">पहचाने गए गाने</string>
+    <string name="recognize_history_title">पहचाने गए गाने</string>
+    <string name="recognize_listening_hint">फ़ोन को संगीत के पास लाएँ</string>
+    <string name="recognize_not_found">पहचान नहीं हो सकी</string>
+    <string name="recognize_needs_permission">सुनने के लिए Dezzy को माइक्रोफ़ोन चाहिए</string>
+    <string name="recognize_bubble_hint">Dezzy में खोलने के लिए टैप करें</string>
+    <string name="recognize_bubble_cd_listening">संगीत पहचाना जा रहा है। इसे हिलाने के लिए खींचें, रद्द करने के लिए X पर छोड़ें।</string>
+    <string name="recognize_bubble_cd_found">%2$s का %1$s। Dezzy में खोलने के लिए टैप करें।</string>
+    <string name="recognize_found">मिला</string>
+    <string name="recognize_another">एक और</string>
+    <string name="recognize_released">रिलीज़ हुआ</string>
+    <string name="recognize_open_shazam">Shazam में खोलें</string>
+    <string name="recognize_open_spotify">Spotify में खोलें</string>
+    <string name="recognize_open_apple_music">Apple Music में खोलें</string>
+    <string name="recognize_share_text">%1$s – %2$s</string>
+    <string name="recognize_result_missing">यह परिणाम अब यहाँ नहीं है</string>
+    <string name="recognize_tips_title">सुझाव</string>
+    <string name="recognize_tip_volume">संगीत की आवाज़ बढ़ाएँ</string>
+    <string name="recognize_tip_closer">स्पीकर के पास जाएँ</string>
+    <string name="recognize_tip_noise">अपने आसपास की आवाज़ों और शोर से बचें</string>
+    <string name="recognize_search_words">शब्दों से खोजें</string>
+    <string name="recognize_error_body">गाना अभी नहीं खोजा जा सका। थोड़ी देर में फिर कोशिश करें।</string>
+    <string name="recognize_permission_title">माइक्रोफ़ोन की अनुमति</string>
+    <string name="recognize_permission_body">गाना खोजने के लिए Dezzy अधिकतम 20 सेकंड तक सुनता है। वह केवल आवाज़ का एक छोटा फ़िंगरप्रिंट भेजता है, कभी ऑडियो नहीं। इंटरनेट न होने पर आवाज़ तब तक इस फ़ोन पर रहती है जब तक उसे खोजा न जा सके, और फिर वह मिटा दी जाती है।</string>
+    <string name="recognize_permission_allow">माइक्रोफ़ोन की अनुमति दें</string>
+    <string name="recognize_permission_denied_hint">माइक्रोफ़ोन की अनुमति बंद है। इसे ऐप सेटिंग में चालू करें।</string>
+    <string name="recognize_history_search">अपने पहचाने गए गाने खोजें</string>
+    <string name="recognize_history_empty">यहाँ अभी कुछ नहीं है। कोई गाना पहचानें, तो वह यहाँ दिखेगा।</string>
+    <string name="recognize_history_no_matches">कोई मेल नहीं</string>
+    <string name="recognize_clear_title">सभी पहचाने गए गाने हटाएँ?</string>
+    <string name="recognize_tile_card_title">त्वरित सेटिंग में जोड़ें</string>
+    <string name="recognize_tile_card_body">एक टैप से किसी भी ऐप से संगीत पहचानें।</string>
+    <string name="recognize_bubble_card_title">पहचानते समय बबल</string>
+    <string name="recognize_bubble_card_body">दूसरे ऐप्स के ऊपर एक तैरता बबल दिखाता है। इसे दूसरे ऐप्स के ऊपर दिखाने की अनुमति चाहिए।</string>
+    <string name="recognize_listening_cd">संगीत सुना जा रहा है</string>
+    <string name="recognize_offline">कोई कनेक्शन नहीं</string>
+</resources>

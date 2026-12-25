@@ -231,7 +231,7 @@ private fun StackRowView(
         Box(Modifier.graphicsLayer { alpha = if (dim) 0.45f else 1f }) { StackIconView(row.icon, row.name, if (compact) 26 else 36) }
         Spacer(Modifier.width(if (compact) 9.dp else 12.dp))
         Column(Modifier.weight(1f).graphicsLayer { alpha = if (dim) 0.55f else 1f }) {
-            Text(row.name, fontFamily = InterFontFamily, fontWeight = FontWeight.Bold, fontSize = if (compact) 13.sp else 15.sp, color = Color.White, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(row.name, fontFamily = InterFontFamily, fontWeight = FontWeight.Bold, fontSize = if (compact) 13.sp else 15.sp, color = Color.White, lineHeight = if (compact) 16.sp else 18.sp, maxLines = 2, overflow = TextOverflow.Ellipsis)
             val caption = when {
                 row.paused -> stringResource(R.string.stack_paused)
                 row.needsSignIn -> stringResource(R.string.flair_sign_in)
@@ -311,7 +311,12 @@ fun StackIconView(icon: StackIcon, name: String, size: Int) {
     when (icon) {
         is StackIcon.Module -> ModuleLogo(icon.id, name, size = size, art = icon.art)
         is StackIcon.Drawable -> Image(
-            rememberLogoPainter(icon.res), null,
+            if (icon.res == com.mochyy.mochymusic.R.drawable.ic_mochy_mark) {
+                com.mochyy.mochymusic.ui.component.rememberAppMarkPainter()
+            } else {
+                rememberLogoPainter(icon.res)
+            },
+            null,
             contentScale = ContentScale.Crop,
             modifier = Modifier.size(size.dp).clip(RoundedCornerShape((size * 0.26f).dp)),
         )

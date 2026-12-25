@@ -35,6 +35,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
@@ -120,6 +123,8 @@ fun FlowScrollAwayLayout(
         if (headerHeightPx > 0) with(density) { headerHeightPx.toDp() } else statusBarTop + TopAppBarDefaults.TopAppBarExpandedHeight
     val scrim = MaterialTheme.colorScheme.statusBarScrim
     val ground = flowPageBackground()
+    // over a wallpaper the page has no colour of its own, so the header brings a shade or the feed's text would show through it
+    val shade = com.mochyy.mochymusic.ui.theme.LocalAppPalette.current.let { if (it.isDark) Color.Black else Color.White }
 
     Box(
         modifier =
@@ -140,7 +145,13 @@ fun FlowScrollAwayLayout(
                         headerHeightPx = size.height
                         state.barState.heightOffsetLimit = -size.height.toFloat()
                     }.offset { IntOffset(0, state.barState.heightOffset.roundToInt()) }
-                    .background(ground),
+                    .background(
+                        if (ground == Color.Transparent) {
+                            Brush.verticalGradient(0f to shade.copy(alpha = 0.94f), 0.82f to shade.copy(alpha = 0.86f), 1f to Color.Transparent)
+                        } else {
+                            SolidColor(ground)
+                        },
+                    ),
         ) {
             Spacer(Modifier.height(statusBarTop))
             header()

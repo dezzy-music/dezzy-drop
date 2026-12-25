@@ -5,13 +5,15 @@ import android.content.Context
 import android.media.AudioAttributes
 import android.media.MediaPlayer
 import android.net.ConnectivityManager
+import android.net.Network
 import android.net.NetworkCapabilities
+import android.os.PowerManager
 import android.os.SystemClock
-import android.speech.tts.TextToSpeech
-import android.speech.tts.UtteranceProgressListener
 import androidx.datastore.preferences.core.edit
 import androidx.media3.common.Player
+import com.mochyy.mochymusic.R
 import com.mochyy.mochymusic.constants.DjLanguageKey
+import com.mochyy.mochymusic.i18n.appText
 import com.mochyy.mochymusic.constants.DjNameKey
 import com.mochyy.mochymusic.constants.DjStyleKey
 import com.mochyy.mochymusic.constants.DjTalkKey
@@ -23,6 +25,10 @@ import com.mochyy.mochymusic.extensions.toMediaItem
 import com.mochyy.mochymusic.playback.MusicService
 import com.mochyy.mochymusic.playback.PlayerConnection
 import com.mochyy.mochymusic.playback.queues.ListQueue
+import com.mochyy.mochymusic.audiobook.isAudiobookMediaId
+import com.mochyy.mochymusic.podcast.isPodcastMediaId
+import com.mochyy.mochymusic.radio.isRadioMediaId
+import com.mochyy.mochymusic.utils.OfflineMode
 import com.mochyy.mochymusic.utils.dataStore
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CancellationException
@@ -31,6 +37,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.Flow
@@ -38,6 +45,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.callbackFlow
+import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.filterNotNull
@@ -45,17 +53,14 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 import okhttp3.OkHttpClient
 import java.io.File
-import java.util.Locale
+import java.time.LocalTime
 import java.util.concurrent.TimeUnit
-import java.util.concurrent.atomic.AtomicBoolean
 import javax.inject.Inject
 import javax.inject.Singleton
-import kotlin.coroutines.resume
 import kotlin.math.sin
 import kotlin.random.Random
 
@@ -70,7 +75,6 @@ data class DjUpcoming(
     val title: String,
     val artist: String,
     val artworkUri: String?,
-    val talksBefore: Boolean,
 )
 
 data class DjState(
@@ -87,7 +91,10 @@ data class DjState(
     val total: Int = 0,
     val offline: Boolean = false,
     val error: DjError? = null,
-)
+) {
+    /** the host is on air: the queue is theirs, also with the app in the background */
+    val active: Boolean get() = total > 0
+}
 
 internal enum class TrackOutcome { SKIPPED, HEARD, NEITHER }
 
@@ -115,9 +122,6 @@ class DjSession @Inject constructor(
             .readTimeout(60, TimeUnit.SECONDS)
             .build()
     }
-    private val omni: OmniVoiceTtsClient by lazy {
-        OmniVoiceTtsClient(http.newBuilder().callTimeout(20, TimeUnit.SECONDS).build())
-    }
 
     private val _state = MutableStateFlow(DjState(djName = DEFAULT_NAME))
     val state: StateFlow<DjState> = _state.asStateFlow()
@@ -132,12 +136,27 @@ class DjSession @Inject constructor(
     private var profile: TasteProfile? = null
     private var serviceRef: MusicService? = null
     private var geminiKey = ""
-    private var language = "auto"
-    private var talkMode = "blocks"
     private var curIndex = 0
-    private var lastSpokenIndex = 0
+
+    /** the queue is yours and the host only talks over it; false when they put the set together themselves */
+    private var following = false
+
+    /** when the host last spoke, by songs and by minutes of music, and how chatty this session came out */
+    private var songsSinceTalk = 0
+    private var musicSinceTalkMs = 0L
+    private var chattiness = 1.0
+    private var dayPart = 0
+
+    /** the words for the next song, written and recorded while this one plays */
+    private class Ready(val mediaId: String, val script: String, val audio: File?)
+    private var ready: Ready? = null
+    private var prepareJob: Job? = null
+
+    /** songs that need the internet, set aside when it went away */
+    private var parked: List<DjSetBuilder.Pick> = emptyList()
     private val recentLines = ArrayDeque<String>()
     private var voicePlayer: MediaPlayer? = null
+    private var voiceFile: File? = null
     private var voiceToken = 0
     private var envelope: FloatArray? = null
     private var envelopeJob: Job? = null
@@ -163,8 +182,16 @@ class DjSession @Inject constructor(
         }
     }
 
+    /**
+     * The host comes on air. With something in the queue they keep you company over your own songs, in your order and
+     * without touching what is playing; only with an empty queue do they pick the music. Asking in words is [request].
+     */
     fun start(pc: PlayerConnection) {
         if (_state.value.phase == DjPhase.GENERATING) return
+        if (pc.service.player.currentMediaItem != null) {
+            follow(pc)
+            return
+        }
         launchBuild(pc) {
             val prefs = beginBuild()
             _state.update { it.copy(status = DjStatus.READING_TASTE) }
@@ -208,6 +235,49 @@ class DjSession @Inject constructor(
         finishVoice(if (_state.value.askingTaste) DjPhase.IDLE else DjPhase.PLAYING)
     }
 
+    /** The one control people get in the host's player. */
+    fun skipSong() {
+        val svc = serviceRef ?: return
+        if (set != null && svc.player.hasNextMediaItem()) svc.player.seekToNextMediaItem()
+    }
+
+    /** "What should I listen for?", "why this one?": the host answers about the song that is playing. */
+    fun ask(kind: String) {
+        val svc = serviceRef ?: return
+        val s = set ?: return
+        val pick = s.picks.getOrNull(curIndex) ?: return
+        val title = pick.item.mediaMetadata.title?.toString().orEmpty()
+        val artist = pick.item.mediaMetadata.artist?.toString().orEmpty()
+        scope.launch {
+            val prefs = attempt { readPrefs() } ?: return@launch
+            val (question, plain) = when (kind) {
+                "porque" -> if (pick.kind == DjSetBuilder.Kind.YOURS) {
+                    "El oyente pregunta por qué suena esta canción. Es de su propia lista, la eligió él o ella: dilo con gracia y cuenta qué tiene de especial." to
+                        appText(R.string.dj_ask_why_yours)
+                } else "El oyente pregunta por qué pusiste esta canción. Motivo real: ${pick.reason ?: "encaja con lo que suele escuchar"}." to
+                    (pick.reason?.let { appText(R.string.dj_ask_why_reason, it) } ?: appText(R.string.dj_ask_why_default))
+                "ritmo" -> "El oyente pregunta por el ritmo de esta canción: descríbelo sin inventar cifras." to
+                    appText(R.string.dj_ask_rhythm, title)
+                else -> "El oyente pregunta en qué fijarse mientras suena esta canción." to
+                    appText(R.string.dj_ask_listen_for)
+            }
+            talk(svc, prefs, title, artist, first = false, customRequest = question, fallback = plain)
+        }
+    }
+
+    /** Talk less or more, from the DJ's own buttons. */
+    fun talkMore(more: Boolean) {
+        scope.launch {
+            attempt {
+                val order = listOf("start", "blocks", "often")
+                context.dataStore.edit {
+                    val now = order.indexOf(it[DjTalkKey] ?: "blocks").coerceAtLeast(0)
+                    it[DjTalkKey] = order[(now + if (more) 1 else -1).coerceIn(0, 2)]
+                }
+            }
+        }
+    }
+
     /** Ends the session, the voice and the monitoring. The music keeps playing. */
     fun stop() {
         buildJob?.cancel()
@@ -241,10 +311,11 @@ class DjSession @Inject constructor(
         if (key.isBlank() || !online()) return emptyList()
         val topContext = withContext(Dispatchers.IO) {
             val top = attempt { database.songsByPlayTimeAsc().first().reversed().take(5) }.orEmpty()
-            top.joinToString(", ") { "${it.title} de ${it.artists.firstOrNull()?.name ?: "Unknown"}" }
+            top.joinToString(", ") { "${it.title} - ${it.artists.firstOrNull()?.name ?: appText(R.string.dj_unknown_artist)}" }
         }
         if (topContext.isBlank()) return emptyList()
-        return GeminiDjClient(http, key).generateVibeCards(topContext)
+        val lang = attempt { readPrefs().language } ?: "auto"
+        return GeminiDjClient(http, key).generateVibeCards(topContext, lang)
     }
 
     /* ---------------- building ---------------- */
@@ -318,6 +389,62 @@ class DjSession @Inject constructor(
         begin(pc, newSet, prefs, if (refine) "El oyente pidió: «$text»." else null)
     }
 
+    /** your own queue, song by song, as the player has it now */
+    private fun queueSet(player: Player) = DjSetBuilder.DjSet(
+        (0 until player.mediaItemCount).map { DjSetBuilder.Pick(player.getMediaItemAt(it), DjSetBuilder.Kind.YOURS) },
+    )
+
+    /** The host over the music you already have on: not one song is added, removed, moved or restarted. */
+    private fun follow(pc: PlayerConnection) {
+        launchBuild(pc) {
+            val prefs = beginBuild()
+            val svc = pc.service
+            val player = svc.player
+            val item = player.currentMediaItem ?: return@launchBuild fail(DjError.NO_RESULTS)
+            val title = item.mediaMetadata.title?.toString().orEmpty().ifBlank { appText(R.string.dj_generic_song) }
+            val artist = item.mediaMetadata.artist?.toString().orEmpty().ifBlank { appText(R.string.dj_generic_artist) }
+            val yours = queueSet(player)
+            following = true
+            resetSession(yours, player.currentMediaItemIndex)
+            _state.update {
+                it.copy(phase = DjPhase.PLAYING, status = DjStatus.NONE, error = null, askingTaste = false)
+            }
+            publishUpcoming()
+            startMonitor(svc, item.mediaId) {
+                if (isSpoken(item.mediaId)) return@startMonitor
+                talk(
+                    svc, prefs, title, artist, first = true,
+                    customRequest = "El oyente ya estaba escuchando su propia música y su propia lista; tú no la cambias ni eliges nada, " +
+                        "solo lo acompañas. Ahora mismo suena «$title» de $artist: preséntate y habla de lo que ya está sonando, sin anunciar un cambio.",
+                    fallback = appText(
+                        R.string.dj_follow_fallback,
+                        prefs.username.takeIf { it.isNotBlank() }?.let { " $it" } ?: "",
+                        prefs.djName,
+                        title,
+                    ),
+                )
+            }
+        }
+    }
+
+    private fun isSpoken(id: String?) = id.isRadioMediaId() || id.isPodcastMediaId() || isAudiobookMediaId(id)
+
+    /** a session starts from zero over [newSet] */
+    private fun resetSession(newSet: DjSetBuilder.DjSet, index: Int) {
+        monitorJob?.cancel()
+        set = newSet
+        curIndex = index
+        forgetReady()
+        // recordings a closed app left behind
+        context.cacheDir.listFiles { f -> f.name.startsWith("dj_next_") }?.forEach { it.delete() }
+        parked = emptyList()
+        songsSinceTalk = 0
+        musicSinceTalkMs = 0L
+        chattiness = Random.nextDouble(0.75, 1.25)
+        dayPart = DjTalkBrain.dayPart(LocalTime.now().hour)
+        recentLines.clear()
+    }
+
     /** Queues the set in one step, starts watching it and says the intro. */
     private suspend fun begin(
         pc: PlayerConnection,
@@ -326,17 +453,14 @@ class DjSession @Inject constructor(
         extraContext: String?,
     ) {
         val first = newSet.items.first()
-        val title = first.mediaMetadata.title?.toString().orEmpty().ifBlank { "una canción" }
-        val artist = first.mediaMetadata.artist?.toString().orEmpty().ifBlank { "tu artista favorito" }
+        val title = first.mediaMetadata.title?.toString().orEmpty().ifBlank { appText(R.string.dj_generic_song) }
+        val artist = first.mediaMetadata.artist?.toString().orEmpty().ifBlank { appText(R.string.dj_generic_artist) }
         val block = newSet.blockAt(0)
         currentCoroutineContext().ensureActive()
         // no suspension from here to playQueue: a cancel can't leave a half-queued session
-        monitorJob?.cancel()
-        set = newSet
-        curIndex = 0
-        lastSpokenIndex = 0
-        recentLines.clear()
-        pc.playQueue(ListQueue(title = "${prefs.djName} Mix", items = newSet.items))
+        following = false
+        resetSession(newSet, 0)
+        pc.playQueue(ListQueue(title = appText(R.string.dj_mix_title, prefs.djName), items = newSet.items))
         _state.update {
             it.copy(
                 phase = DjPhase.PLAYING,
@@ -350,7 +474,7 @@ class DjSession @Inject constructor(
         }
         val describe = block?.let { DjSetBuilder.describe(it, title, artist, first = true) }
         val svc = pc.service // the intro must not keep the screen's connection alive
-        startMonitor(svc, newSet) {
+        startMonitor(svc, first.mediaId) {
             talk(
                 svc, prefs, title, artist, first = true,
                 customRequest = listOfNotNull(extraContext, describe).joinToString(" ").ifBlank { null },
@@ -379,7 +503,7 @@ class DjSession @Inject constructor(
     }
 
     /** Offline: only downloaded songs, the ones you like most first. */
-    private suspend fun offlineSet(p: TasteProfile?): DjSetBuilder.DjSet? {
+    internal suspend fun offlineSet(p: TasteProfile?): DjSetBuilder.DjSet? {
         val songs = withContext(Dispatchers.IO) {
             attempt { database.downloadedSongsByCreateDateAsc().first() }.orEmpty()
         }
@@ -392,14 +516,13 @@ class DjSession @Inject constructor(
     }
 
     private suspend fun askTaste(svc: MusicService, prefs: Prefs) {
-        val en = prefs.language == "en"
-        val shortName = prefs.djName.removePrefix("DJ ").ifBlank { "Mochy" }
+        val shortName = prefs.djName.removePrefix("DJ ").ifBlank { appText(R.string.dezzy_app_label) }
         val name = prefs.username
-        val fallback = if (en) {
-            "Hi${if (name.isNotBlank()) " $name" else ""}, I'm $shortName. I don't know you yet: tell me what you like (artists, genres, the mood you're in) and I'll build you a station around it."
-        } else {
-            "Hola${if (name.isNotBlank()) ", $name" else ""}, soy $shortName. Todavía no te conozco: cuéntame qué te gusta (artistas, géneros, el plan que tienes) y te pongo una estación basada en eso."
-        }
+        val fallback = appText(
+            R.string.dj_ask_taste_fallback,
+            name.takeIf { it.isNotBlank() }?.let { " $it" } ?: "",
+            shortName,
+        )
         _state.update {
             it.copy(askingTaste = true, phase = DjPhase.IDLE, status = DjStatus.WRITING, script = fallback, error = null)
         }
@@ -413,7 +536,7 @@ class DjSession @Inject constructor(
 
     /* ---------------- watching the queue ---------------- */
 
-    private data class Deck(val index: Int, val mediaId: String?, val playing: Boolean)
+    private data class Deck(val index: Int, val mediaId: String?, val playing: Boolean, val songs: Int)
 
     /**
      * What the service is playing. Read from the service and not from [PlayerConnection]: the app makes a new
@@ -429,6 +552,7 @@ class DjSession @Inject constructor(
                             player.currentMediaItemIndex,
                             player.currentMediaItem?.mediaId,
                             player.playWhenReady && player.playbackState != Player.STATE_ENDED,
+                            player.mediaItemCount,
                         ),
                     )
                 }
@@ -441,27 +565,26 @@ class DjSession @Inject constructor(
             }
         }.distinctUntilChanged()
 
-    private fun startMonitor(svc: MusicService, initial: DjSetBuilder.DjSet, intro: () -> Unit) {
+    private fun startMonitor(svc: MusicService, firstId: String, intro: () -> Unit) {
         monitorJob?.cancel()
         monitorJob = scope.launch {
-            val prefs = attempt { readPrefs() }
             var previousIndex = -1
             var lastId: String? = null
             var previousTitle = ""
             var previousArtist = ""
             var expansions = 0
             val blockSkips = HashMap<Int, Int>()
+            var skipsInRow = 0
             var playedMs = 0L
             var playingSince = -1L
             var durationMs = 0L
 
             val ticks = decks(svc)
             // wait until the queue we just started is really the one playing
-            val firstId = initial.items.first().mediaId
-            val ready = withTimeoutOrNull(8_000L) {
+            val started = withTimeoutOrNull(8_000L) {
                 ticks.first { it.mediaId == firstId }
             }
-            if (ready == null) {
+            if (started == null) {
                 endSession()
                 return@launch
             }
@@ -483,15 +606,22 @@ class DjSession @Inject constructor(
                 }
             }
 
+            launch { watchNetwork(svc) }
+
             ticks.collect { deck ->
                 val cur = svc.player.currentMediaItem ?: return@collect
-                val s = this@DjSession.set ?: return@collect
-                // the queue is no longer the DJ's: the current song is not in the set
-                if (s.items.none { it.mediaId == cur.mediaId }) {
-                    endSession()
-                    return@collect
-                }
                 val index = deck.index
+                // the queue is no longer the DJ's: you put something of yours on, and the host stays with it
+                if (this@DjSession.set?.items?.none { it.mediaId == cur.mediaId } == true) {
+                    following = true
+                    parked = emptyList()
+                }
+                if (following) {
+                    this@DjSession.set = queueSet(svc.player)
+                    curIndex = index
+                    publishUpcoming()
+                }
+                val s = this@DjSession.set ?: return@collect
                 if (index == previousIndex && cur.mediaId == lastId) return@collect
                 curIndex = index
 
@@ -504,70 +634,228 @@ class DjSession @Inject constructor(
                 val previousDuration = durationMs
                 playedMs = 0L
                 durationMs = ((cur.metadata?.duration ?: 0).coerceAtLeast(0)) * 1000L
+                musicSinceTalkMs += played
+                if (previousIndex >= 0) songsSinceTalk++
+                if (OfflineMode.isOn != _state.value.offline) launch { attempt { followNetwork(svc) } }
 
                 // Adapts to what you do: skip and the similar ones that were coming go away;
                 // love something new and more in that line comes right after.
                 val prevPick = s.picks.getOrNull(previousIndex)
+                var loved = false
+                var skipped = false
                 if (prevPick != null && index == previousIndex + 1) {
                     val outcome = trackOutcome(played, previousDuration)
-                    if (outcome == TrackOutcome.SKIPPED) {
+                    skipped = outcome == TrackOutcome.SKIPPED
+                    if (skipped) {
                         val skippedId = prevPick.item.mediaId
                         val skippedArtist = prevPick.item.mediaMetadata.artist?.toString()
                         launch { attempt { DjSkipMemory.recordSkip(context, skippedId, skippedArtist) } }
                         adaptToSkip(svc, previousIndex, prevPick, index, blockSkips)
-                    } else if (prevPick.kind in NEW_KINDS && expansions < 4 && !_state.value.offline) {
-                        val liked = outcome == TrackOutcome.HEARD ||
+                    } else if (prevPick.kind in NEW_KINDS) {
+                        loved = outcome == TrackOutcome.HEARD ||
                             attempt { database.getSongById(prevPick.item.mediaId)?.song?.liked } == true
-                        if (liked) {
+                        if (loved && expansions < 4 && !_state.value.offline) {
                             expansions++
                             launch { attempt { expandAfter(svc, prevPick) } }
                         }
                     }
                 }
+                skipsInRow = if (skipped) skipsInRow + 1 else 0
+                val isFirst = previousIndex < 0
                 previousIndex = index
                 lastId = cur.mediaId
 
-                val songTitle = cur.mediaMetadata.title?.toString() ?: "una canción"
-                val artistName = cur.mediaMetadata.artist?.toString() ?: "tu artista favorito"
+                val songTitle = cur.mediaMetadata.title?.toString() ?: appText(R.string.dj_generic_song)
+                val artistName = cur.mediaMetadata.artist?.toString() ?: appText(R.string.dj_generic_artist)
 
-                val s2 = this@DjSession.set ?: return@collect
-                val followsSet = s2.blocks.size > 1 && s2.items.getOrNull(index)?.mediaId == cur.mediaId
-                val block = if (followsSet) s2.blockStartingAt(index) else null
-                val talkSetting = prefs?.talk ?: "blocks"
-                val speakNow = when {
-                    talkSetting == "start" -> false
-                    talkSetting == "often" -> index > 0 && index - lastSpokenIndex >= 2
-                    followsSet -> block != null && index > 0 && index - lastSpokenIndex >= 2
-                    else -> index > 0 && index - lastSpokenIndex >= 4
-                }
-                if (speakNow && prefs != null) {
-                    lastSpokenIndex = index
-                    val request = when {
-                        block != null -> DjSetBuilder.describe(block, songTitle, artistName, first = false)
-                        previousTitle.isNotEmpty() ->
-                            "Acabamos de escuchar $previousTitle de $previousArtist, y ahora viene $songTitle de $artistName. Haz una transición fluida."
-                        else -> null
+                // the words for this song were prepared while the last one played, or it was decided to say nothing;
+                // after a skip there is nothing prepared worth saying, except maybe about the skips
+                val prepared = ready
+                ready = null
+                val wasPlanned = prepareJob?.isCompleted == true
+                prepareJob?.cancel()
+                if (prepared?.mediaId == cur.mediaId && !skipped) {
+                    speakReady(svc, prepared, cur.mediaId)
+                } else {
+                    prepared?.audio?.delete()
+                    if (!isFirst && (skipped || !wasPlanned)) {
+                        val prefs = attempt { readPrefs() }
+                        val s2 = this@DjSession.set ?: return@collect
+                        val pick = s2.picks.getOrNull(index)
+                        val why = if (prefs == null || pick == null) null else decide(s2, index, prefs, loved, skipsInRow)
+                        if (prefs != null && why != null) {
+                            val (request, plain) = requestFor(s2, index, why, previousTitle, previousArtist, prefs)
+                            talk(svc, prefs, songTitle, artistName, first = false, customRequest = request, fallback = plain)
+                        }
                     }
-                    talk(
-                        svc, prefs, songTitle, artistName, first = false,
-                        customRequest = request,
-                        fallback = block?.let {
-                            DjSetBuilder.fallbackLine(it, songTitle, artistName, prefs.username, prefs.djName, first = false)
-                        },
-                    )
                 }
                 previousTitle = songTitle
                 previousArtist = artistName
+                val lovedNow = loved
+                prepareJob = launch { attempt { prepareNext(svc, cur.mediaId, songTitle, artistName, lovedNow) } }
                 publishUpcoming()
             }
         }
     }
 
+    /** Whether to speak at the song in [index]. */
+    private fun decide(s: DjSetBuilder.DjSet, index: Int, prefs: Prefs, loved: Boolean, skipsInRow: Int, extraMs: Long = 0L): DjTalkBrain.Reason? {
+        if (isSpoken(s.items.getOrNull(index)?.mediaId)) return null
+        val part = DjTalkBrain.dayPart(LocalTime.now().hour)
+        return DjTalkBrain.decide(
+            DjTalkBrain.Moment(
+                songsSince = songsSinceTalk + if (index == curIndex) 0 else 1,
+                minutesSince = (musicSinceTalkMs + extraMs) / 60_000.0,
+                blockStarts = s.blocks.size > 1 && s.blockStartingAt(index) != null,
+                newToYou = s.picks.getOrNull(index)?.kind in NEW_KINDS,
+                lovedPrevious = loved,
+                dayPartChanged = part != dayPart,
+                skipsInRow = skipsInRow,
+            ),
+            prefs.talk, Random.nextDouble(), chattiness,
+        )
+    }
+
+    /** What the writer gets told, and the line to use when there is nobody to write. */
+    private fun requestFor(
+        s: DjSetBuilder.DjSet,
+        index: Int,
+        why: DjTalkBrain.Reason,
+        previousTitle: String,
+        previousArtist: String,
+        prefs: Prefs,
+    ): Pair<String, String?> {
+        val md = s.items[index].mediaMetadata
+        val title = md.title?.toString() ?: appText(R.string.dj_generic_song)
+        val artist = md.artist?.toString() ?: appText(R.string.dj_generic_artist)
+        val block = if (s.blocks.size > 1) s.blockStartingAt(index) else null
+        val request = listOfNotNull(
+            block?.let { DjSetBuilder.describe(it, title, artist, first = false) },
+            if (block == null && previousTitle.isNotEmpty()) "Acabamos de escuchar $previousTitle de $previousArtist." else null,
+            if (following) "La lista es del oyente: no digas que tú elegiste la canción ni que cambias de rumbo." else null,
+            DjTalkBrain.hint(why),
+            // a host who always talks for the same time sounds like a machine
+            if (Random.nextInt(5) < 2) "Esta vez, una sola frase muy corta." else null,
+        ).joinToString(" ")
+        val plain = when (why) {
+            DjTalkBrain.Reason.AFTER_SKIPS ->
+                if (following) appText(R.string.dj_skip_fallback_following) else appText(R.string.dj_skip_fallback_dj)
+            else -> block?.let { DjSetBuilder.fallbackLine(it, title, artist, prefs.username, prefs.djName, first = false) }
+        }
+        return request to plain
+    }
+
+    /**
+     * Near the end of the song decides about the next one and, if there is something to say, leaves it
+     * written and recorded, so the voice comes in with the song and not half a minute late.
+     */
+    private suspend fun prepareNext(svc: MusicService, songId: String, title: String, artist: String, lovedThis: Boolean) {
+        while (true) {
+            val player = svc.player
+            if (player.currentMediaItem?.mediaId != songId) return
+            val left = player.duration - player.currentPosition
+            if (player.duration > 0 && left <= PREPARE_BEFORE_MS) break
+            delay(if (player.duration <= 0) 5_000L else (left - PREPARE_BEFORE_MS).coerceIn(1_000L, 30_000L))
+        }
+        val player = svc.player
+        // your queue may be shuffled or have changed while the song played
+        if (following) set = queueSet(player)
+        val s = set ?: return
+        val index = if (following) player.nextMediaItemIndex else curIndex + 1
+        val next = s.picks.getOrNull(index) ?: return
+        if (player.nextMediaItemIndex != index || index == curIndex || svc.isMuted.value) return
+        val prefs = readPrefs()
+        // the song that is ending counts too, it is not in the total until the next one starts
+        val why = decide(s, index, prefs, lovedThis, skipsInRow = 0, extraMs = player.duration.coerceAtLeast(0L)) ?: return
+        val (request, plain) = requestFor(s, index, why, title, artist, prefs)
+        val md = next.item.mediaMetadata
+        val script = write(prefs, md.title?.toString().orEmpty(), md.artist?.toString().orEmpty(), first = false, request, plain, silent = false)
+        val file = File(context.cacheDir, "dj_next_${System.currentTimeMillis()}.mp3")
+        val audio = try {
+            synthesize(script, file)
+        } catch (e: CancellationException) {
+            file.delete()
+            throw e
+        }
+        ready = Ready(next.item.mediaId, script, audio)
+    }
+
+    private fun forgetReady() {
+        prepareJob?.cancel()
+        prepareJob = null
+        ready?.audio?.delete()
+        ready = null
+    }
+
+    /* ---------------- without internet ---------------- */
+
+    /** The network can go in the middle of a song: the queue has to be fixed before the next one, not when it fails. */
+    private suspend fun watchNetwork(svc: MusicService) {
+        val cm = context.getSystemService(ConnectivityManager::class.java) ?: return
+        callbackFlow {
+            val callback = object : ConnectivityManager.NetworkCallback() {
+                override fun onCapabilitiesChanged(network: Network, caps: NetworkCapabilities) {
+                    trySend(caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED))
+                }
+                override fun onLost(network: Network) {
+                    trySend(false)
+                }
+            }
+            cm.registerDefaultNetworkCallback(callback)
+            awaitClose { cm.unregisterNetworkCallback(callback) }
+        }.distinctUntilChanged().collectLatest {
+            delay(4_000L) // a lift or a change of tower is not "no connection"
+            attempt { followNetwork(svc) }
+        }
+    }
+
+    /** Offline the session goes on with what is downloaded; back online it takes up what it had set aside. */
+    private suspend fun followNetwork(svc: MusicService) {
+        val off = !online()
+        if (off == _state.value.offline || set == null) return
+        _state.update { it.copy(offline = off) }
+        if (following) return // your queue is not the DJ's to rearrange
+        if (off) {
+            val downloaded = withContext(Dispatchers.IO) {
+                database.downloadedSongsByCreateDateAsc().first().mapTo(HashSet()) { it.id }
+            }
+            val extra = offlineSet(profile)?.picks.orEmpty()
+            val s = set ?: return
+            if (!inStep(svc, s)) return
+            val gone = s.picks.indices.filter { it > curIndex && s.picks[it].item.mediaId !in downloaded }.toHashSet()
+            val known = s.items.mapTo(HashSet()) { it.mediaId }
+            val fresh = extra.filter { it.item.mediaId !in known }
+            // nothing downloaded: what is already buffered may still play, so nothing is taken away
+            if (fresh.isEmpty() && s.picks.size - gone.size <= curIndex + 1) return
+            gone.sortedDescending().forEach { svc.player.removeMediaItem(it) }
+            parked = s.picks.filterIndexed { i, _ -> i in gone }
+            svc.player.addMediaItems(fresh.map { it.item })
+            set = DjSetBuilder.DjSet(s.picks.filterIndexed { i, _ -> i !in gone } + fresh)
+        } else {
+            val s = set ?: return
+            if (parked.isEmpty() || !inStep(svc, s)) return
+            val at = (curIndex + 2).coerceAtMost(s.picks.size)
+            svc.player.addMediaItems(at, parked.map { it.item })
+            set = DjSetBuilder.DjSet(s.picks.take(at) + parked + s.picks.drop(at))
+            parked = emptyList()
+        }
+        publishUpcoming()
+    }
+
+    /** the player's queue is still, song by song, the session's */
+    private fun inStep(svc: MusicService, s: DjSetBuilder.DjSet): Boolean =
+        svc.player.mediaItemCount == s.items.size &&
+            svc.player.currentMediaItemIndex == curIndex &&
+            svc.player.currentMediaItem?.mediaId == s.items.getOrNull(curIndex)?.mediaId
+
     /** The queue is not the DJ's any more (or the user ended it): back to idle, music untouched. */
     private fun endSession() {
         monitorJob?.cancel()
         monitorJob = null
+        following = false
         set = null
+        parked = emptyList()
+        forgetReady()
         finishVoice(DjPhase.IDLE)
         _state.update {
             it.copy(
@@ -594,7 +882,7 @@ class DjSession @Inject constructor(
         blockSkips: MutableMap<Int, Int>,
     ) {
         val s = set ?: return
-        if (svc.player.currentMediaItem?.mediaId != s.items.getOrNull(currentIndex)?.mediaId) return
+        if (following || svc.player.currentMediaItem?.mediaId != s.items.getOrNull(currentIndex)?.mediaId) return
         val keys = DjSetBuilder.artistKeys(skipped.item)
         val block = s.blockAt(skippedIndex)
         val skipsInBlock = block?.let { b -> ((blockSkips[b.start] ?: 0) + 1).also { blockSkips[b.start] = it } } ?: 0
@@ -637,23 +925,15 @@ class DjSession @Inject constructor(
     }
 
     private fun upcomingOf(s: DjSetBuilder.DjSet, index: Int): List<DjUpcoming> =
-        s.picks.drop(index + 1).take(20).mapIndexed { n, pick ->
+        s.picks.drop(index + 1).take(20).map { pick ->
             val md = pick.item.mediaMetadata
             DjUpcoming(
                 mediaId = pick.item.mediaId,
                 title = md.title?.toString().orEmpty(),
                 artist = md.artist?.toString().orEmpty(),
                 artworkUri = md.artworkUri?.toString(),
-                talksBefore = talksAt(s, index + 1 + n),
             )
         }
-
-    private fun talksAt(s: DjSetBuilder.DjSet, i: Int): Boolean = when {
-        i <= 0 || talkMode == "start" -> false
-        talkMode == "often" -> i - lastSpokenIndex >= 2 && (i - lastSpokenIndex) % 2 == 0
-        s.blocks.size > 1 -> s.blockStartingAt(i) != null
-        else -> i - lastSpokenIndex >= 4 && (i - lastSpokenIndex) % 4 == 0
-    }
 
     /* ---------------- the voice ---------------- */
 
@@ -668,18 +948,61 @@ class DjSession @Inject constructor(
     ) {
         speak(svc, tasteQuestion = false) { silent ->
             _state.update { it.copy(status = DjStatus.WRITING) }
-            val ai = !silent && !_state.value.offline && geminiKey.isNotBlank()
-            val written = if (ai) {
-                GeminiDjClient(http, geminiKey).generateScript(
-                    prefs.djName, prefs.username, prefs.language, title, artist, first, customRequest,
-                    style = prefs.style,
-                    recentLines = if (first) emptyList() else recentLines.toList(),
-                ).getOrNull()
-            } else null
-            val script = written ?: fallback ?: plainFallback(prefs, title, artist, first)
-            recentLines.addLast(script)
-            while (recentLines.size > 6) recentLines.removeFirst()
-            script
+            write(prefs, title, artist, first, customRequest, fallback, silent)
+        }
+    }
+
+    private suspend fun write(
+        prefs: Prefs,
+        title: String,
+        artist: String,
+        first: Boolean,
+        customRequest: String?,
+        fallback: String?,
+        silent: Boolean,
+    ): String {
+        val ai = !silent && !_state.value.offline && geminiKey.isNotBlank()
+        val written = if (ai) {
+            GeminiDjClient(http, geminiKey).generateScript(
+                prefs.djName, prefs.username, prefs.language, title, artist, first, customRequest,
+                style = prefs.style,
+                recentLines = if (first) emptyList() else recentLines.toList(),
+            ).getOrNull()
+        } else null
+        val script = written ?: fallback ?: plainFallback(prefs, title, artist, first)
+        recentLines.addLast(script)
+        while (recentLines.size > 6) recentLines.removeFirst()
+        return script
+    }
+
+    /** the count towards the next words starts again */
+    private fun spoke() {
+        songsSinceTalk = 0
+        musicSinceTalkMs = 0L
+        dayPart = DjTalkBrain.dayPart(LocalTime.now().hour)
+    }
+
+    /** Says what was left recorded, a moment into the song and never at the same second. */
+    private fun speakReady(svc: MusicService, line: Ready, songId: String) {
+        serviceRef = svc
+        finishVoice(DjPhase.PLAYING)
+        val token = ++voiceToken
+        voiceJob = scope.launch {
+            try {
+                delay(Random.nextLong(900L, 6_500L))
+                if (svc.isMuted.value || svc.player.currentMediaItem?.mediaId != songId || !svc.player.playWhenReady) {
+                    line.audio?.delete()
+                    return@launch
+                }
+                spoke()
+                _state.update { it.copy(script = line.script) }
+                val audio = line.audio ?: return@launch
+                startWatch(svc, DjPhase.PLAYING)
+                playVoice(svc, audio, DjPhase.PLAYING, token)
+            } catch (e: CancellationException) {
+                line.audio?.delete()
+                throw e
+            }
         }
     }
 
@@ -687,16 +1010,16 @@ class DjSession @Inject constructor(
         val who = prefs.username.takeIf { it.isNotBlank() }?.let { " $it" } ?: ""
         return if (first) {
             listOf(
-                "¡Hola$who! Soy ${prefs.djName}. Aquí viene una mezcla empezando con $title. ¡Súbele al volumen!",
-                "¿Qué tal$who? Te habla ${prefs.djName}. Que suene la música con $artist.",
+                appText(R.string.dj_plain_first_1, who, prefs.djName, title),
+                appText(R.string.dj_plain_first_2, who, prefs.djName, artist),
             ).random()
         } else {
             listOf(
-                "Ahora, $artist con «$title».",
-                "Va «$title». Atento a cómo arranca.",
-                "Cambio de aires: $artist.",
-                "Ésta de $artist me encanta. «$title».",
-            ).filterNot { line -> recentLines.any { it == line } }.ifEmpty { listOf("Que suene $artist.") }.random()
+                appText(R.string.dj_plain_next_1, artist, title),
+                appText(R.string.dj_plain_next_2, title),
+                appText(R.string.dj_plain_next_3, artist),
+                appText(R.string.dj_plain_next_4, artist, title),
+            ).filterNot { line -> recentLines.any { it == line } }.ifEmpty { listOf(appText(R.string.dj_plain_next_fallback, artist)) }.random()
         }
     }
 
@@ -709,6 +1032,7 @@ class DjSession @Inject constructor(
         val after = if (tasteQuestion) DjPhase.IDLE else DjPhase.PLAYING
         finishVoice(after)
         val token = ++voiceToken
+        if (!tasteQuestion) spoke()
         voiceJob = scope.launch {
             try {
                 val muted = svc.isMuted.value
@@ -759,60 +1083,16 @@ class DjSession @Inject constructor(
         if (!_state.value.offline) {
             if (attempt { DjVoice.synthesize(context, text, file) }?.isSuccess == true && file.length() > 0) return file
             file.delete()
-            if (attempt { omni.synthesize(text, DjVoice.ELEVENLABS_DEFAULT, file) }?.isSuccess == true && file.length() > 0) return file
-            file.delete()
         }
-        val wav = File(file.parentFile, file.nameWithoutExtension + ".wav")
-        if (androidTts(text, wav) && wav.length() > 0) return wav
-        wav.delete()
+        // no free voice: without a voice key the script stays on screen and nothing is spoken
         return null
-    }
-
-    private suspend fun androidTts(text: String, out: File): Boolean {
-        var tts: TextToSpeech? = null
-        try {
-            return withTimeoutOrNull(10_000L) {
-                suspendCancellableCoroutine<Boolean> { cont ->
-                    val fired = AtomicBoolean(false)
-                    fun done(ok: Boolean) {
-                        if (fired.compareAndSet(false, true)) cont.resume(ok)
-                    }
-                    tts = TextToSpeech(context) { status ->
-                        val engine = tts
-                        if (status != TextToSpeech.SUCCESS || engine == null) {
-                            done(false)
-                            return@TextToSpeech
-                        }
-                        val locale = when (language) {
-                            "es" -> Locale.forLanguageTag("es")
-                            "en" -> Locale.ENGLISH
-                            else -> Locale.getDefault()
-                        }
-                        if (engine.setLanguage(locale) < TextToSpeech.LANG_AVAILABLE) {
-                            done(false)
-                            return@TextToSpeech
-                        }
-                        engine.setOnUtteranceProgressListener(object : UtteranceProgressListener() {
-                            override fun onStart(utteranceId: String?) {}
-                            override fun onDone(utteranceId: String?) = done(true)
-
-                            @Deprecated("Deprecated in Java")
-                            override fun onError(utteranceId: String?) = done(false)
-                            override fun onError(utteranceId: String?, errorCode: Int) = done(false)
-                        })
-                        if (engine.synthesizeToFile(text, null, out, "dj") != TextToSpeech.SUCCESS) done(false)
-                    }
-                }
-            } ?: false
-        } finally {
-            tts?.shutdown()
-        }
     }
 
     private fun playVoice(svc: MusicService, file: File, after: DjPhase, token: Int) {
         val volume = svc.playerVolume.value.coerceIn(0f, 1f)
         val player = MediaPlayer()
         voicePlayer = player
+        voiceFile = file
         try {
             player.setAudioAttributes(
                 AudioAttributes.Builder()
@@ -820,6 +1100,8 @@ class DjSession @Inject constructor(
                     .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
                     .build(),
             )
+            // with the screen off the phone may doze between two words
+            player.setWakeMode(context, PowerManager.PARTIAL_WAKE_LOCK)
             player.setDataSource(file.absolutePath)
             player.setVolume(volume, volume)
             player.setOnPreparedListener { p ->
@@ -879,6 +1161,8 @@ class DjSession @Inject constructor(
                 // already released: nothing to do
             }
         }
+        voiceFile?.delete()
+        voiceFile = null
         deleteIntros()
         serviceRef?.setDjDucked(false)
         _state.update {
@@ -912,8 +1196,6 @@ class DjSession @Inject constructor(
     }
 
     private fun applyPrefs(prefs: Prefs) {
-        language = prefs.language
-        talkMode = prefs.talk
         _state.update { it.copy(djName = prefs.djName) }
     }
 
@@ -929,7 +1211,7 @@ class DjSession @Inject constructor(
     }
 
     /** A network that really reaches the internet, not a wifi with a login page in front. */
-    private fun online(): Boolean = try {
+    private fun online(): Boolean = !OfflineMode.isOn && try {
         val cm = context.getSystemService(ConnectivityManager::class.java)
         val caps = cm?.getNetworkCapabilities(cm.activeNetwork)
         caps != null &&
@@ -950,6 +1232,7 @@ class DjSession @Inject constructor(
 
     private companion object {
         const val DEFAULT_NAME = "DJ Dezzy"
+        const val PREPARE_BEFORE_MS = 45_000L
         val NEW_KINDS = setOf(DjSetBuilder.Kind.DISCOVERY, DjSetBuilder.Kind.ARTIST_NEW)
     }
 }

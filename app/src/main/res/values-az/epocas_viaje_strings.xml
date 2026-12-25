@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Time machine: one device for every era, from the clay tablet to today -->
+    <string name="epocas_date_bc1400">e.ə. 1400</string>
+    <string name="epocas_date_century2">II əsr</string>
+    <string name="epocas_date_today">Bu gün</string>
+    <string name="epocas_dev_0">Gil lövhə</string>
+    <string name="epocas_dev_1">Mərmər sütun</string>
+    <string name="epocas_dev_2">Fonoavtoqraf</string>
+    <string name="epocas_dev_3">Fonoqraf</string>
+    <string name="epocas_dev_4">Qramofon</string>
+    <string name="epocas_dev_5">Lampalı radio</string>
+    <string name="epocas_dev_6">Cukebox</string>
+    <string name="epocas_dev_7">Çamadan pleyeri</string>
+    <string name="epocas_dev_8">Lent maqnitofonu</string>
+    <string name="epocas_dev_9">Kaset</string>
+    <string name="epocas_dev_10">CD pleyer</string>
+    <string name="epocas_dev_11">MP3 pleyer</string>
+    <string name="epocas_dev_12">Telefon və bulud</string>
+    <string name="epocas_dev_13">Qulaqlıq və telefon</string>
+    <string name="epocas_title_0">Ən qədim mahnı</string>
+    <string name="epocas_title_1">İlk tam mahnı</string>
+    <string name="epocas_title_2">İlk yazılmış səs</string>
+    <string name="epocas_title_3">İlk əks-səda</string>
+    <string name="epocas_title_4">Artıq bir vala sığır</string>
+    <string name="epocas_title_5">Ailə radionun ətrafında toplaşır</string>
+    <string name="epocas_title_6">Bir sikkə, bir mahnı</string>
+    <string name="epocas_title_7">Əyləncə səninlə gəzir</string>
+    <string name="epocas_title_8">Lentə yazılır</string>
+    <string name="epocas_title_9">1980-ci ilin hitləri</string>
+    <string name="epocas_title_10">Parıldayır və cızılmır</string>
+    <string name="epocas_title_11">Cibində min mahnı</string>
+    <string name="epocas_title_12">Buluddan enirlər</string>
+    <string name="epocas_title_13">Bu gün nə səslənir</string>
+    <string name="epocas_line_0">Uqaritdən Hurri himni, gil üzərində yazılıb. Onu bərpa edilmiş versiyalarda dinləyirsən.</string>
+    <string name="epocas_line_1">Seykilos epitafiyası: söz və melodiya mərmər sütunda.</string>
+    <string name="epocas_line_2">«Au clair de la lune», səslə tüstülənmiş kağız üzərində çəkilib.</string>
+    <string name="epocas_line_3">Edisonun silindri təkcə yazmır, həm də təkrar oxuyur.</string>
+    <string name="epocas_line_4">78 dövrədə valslar, opera və reqtaym.</string>
+    <string name="epocas_line_5">Radioda svinq, tanqo və bolero.</string>
+    <string name="epocas_line_6">Rok-n-roll, du-vop və mambo.</string>
+    <string name="epocas_line_7">Çamadanda 45 dövrəlik vallar: soul, sörf və ye-ye.</string>
+    <string name="epocas_line_8">Disko, fank və proqressiv rok.</string>
+    <string name="epocas_line_9">Musiqi daşınan olur: kasetlər, Walkman və sintpop.</string>
+    <string name="epocas_line_10">CD-də qranc, evrodans və pop.</string>
+    <string name="epocas_line_11">Reggaeton, pop-pank və R&amp;B.</string>
+    <string name="epocas_line_12">Heç nə saxlamadan EDM, trap və indi.</string>
+    <string name="epocas_line_13">Bu ilki mahnıların və təzəcə çıxanlar.</string>
+    <string name="epocas_open">Dövrlər</string>
+    <string name="epocas_open_cd">Musiqinin dövrlərini gəz: ən qədim mahnıdan bu günə qədər</string>
+    <string name="epocas_listen_then">O dövrdən nəsə dinlə</string>
+    <string name="epocas_pager_cd">%1$s, %2$d / %3$d dövr. Dövrü dəyişmək üçün yana sürüşdür.</string>
+</resources>
