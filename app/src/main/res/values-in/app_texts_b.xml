@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="txt_b_flac_lossless">FLAC · lossless</string>
+    <string name="txt_b_original_lossless">Asli · lossless</string>
+    <string name="txt_b_kbps">%1$d Kbps</string>
+    <string name="txt_b_not_available">N/A</string>
+    <string name="txt_b_starting">Memulai…</string>
+    <string name="txt_b_resample_failed">Gagal melakukan resample audio: %1$s</string>
+    <string name="txt_b_fingerprint_failed">Gagal membuat sidik jari audio: %1$s</string>
+    <string name="txt_b_shader_missing">%1$s tidak ada di dalam modul</string>
+    <string name="txt_b_shader_too_big">%1$s lebih besar dari %2$d KB</string>
+    <string name="txt_b_shader_convert_failed">%1$s: tidak dapat mengonversi shader untuk versi Android ini</string>
+    <string name="txt_b_shader_nested">%1$s: input shader bersarang memerlukan Android 13</string>
+    <string name="txt_b_engine_error">kesalahan mesin</string>
+    <string name="txt_b_listenbrainz_answered">ListenBrainz merespons %1$d</string>
+    <string name="txt_b_navidrome_not_installed">Paket Navidrome belum terpasang.</string>
+    <string name="txt_b_navidrome_unreachable">Gagal menjangkau server Navidrome.</string>
+    <string name="txt_b_asking_license">Meminta lisensi di ponsel ini…</string>
+    <string name="txt_b_decoding_start">Mendekode awal lagu dalam keadaan bisu…</string>
+    <string name="txt_b_asking_lyrics">Meminta lirik ke %1$s…</string>
+    <string name="txt_b_no_lyrics_for">Tidak ada lirik untuk “%1$s”</string>
+    <string name="txt_b_asking_about_song">Menanyakan tentang lagu ke %1$s…</string>
+    <string name="txt_b_nothing_about">Tidak ada info tentang “%1$s”</string>
+    <string name="txt_b_written_by">ditulis oleh %1$s</string>
+    <string name="txt_b_says_about">menjelaskan tentang lagu ini</string>
+    <string name="txt_b_empty_answer">Jawaban kosong</string>
+    <plurals name="txt_b_timed_lines">
+        <item quantity="other">%1$d baris bertanda waktu · “%2$s”</item>
+    </plurals>
+    <plurals name="txt_b_plain_lines">
+        <item quantity="other">%1$d baris biasa · “%2$s”</item>
+    </plurals>
+    <plurals name="txt_b_licensed">
+        <item quantity="other">Berlisensi di ponsel ini (Widevine %1$s, %2$d kunci)</item>
+    </plurals>
+</resources>

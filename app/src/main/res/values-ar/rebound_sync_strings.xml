@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rebound_sync">مزامنة الصوت: %d مللي ثانية</string>
+    <string name="rebound_sync_hint">هل يتأخر الصوت؟ اضغط +</string>
+    <string name="rebound_sync_less">تقليل التأخير</string>
+    <string name="rebound_sync_more">زيادة التأخير</string>
+</resources>

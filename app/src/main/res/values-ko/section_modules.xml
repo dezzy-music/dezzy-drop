@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="module_section_books">오디오북</string>
+    <string name="module_section_movies">영화 및 TV</string>
+    <string name="module_movie_repo_error">영화 저장소를 열지 못했어요.</string>
+    <string name="module_movie_repo_added">영화 및 TV에 저장소를 추가했어요.</string>
+</resources>

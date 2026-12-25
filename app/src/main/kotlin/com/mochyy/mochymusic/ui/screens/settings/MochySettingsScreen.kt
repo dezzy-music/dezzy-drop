@@ -57,7 +57,6 @@ import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import com.mochyy.mochymusic.R
 import com.mochyy.mochymusic.modules.skin.ActiveSkin
-import com.mochyy.mochymusic.ui.screens.devices.showDeviceIntegration
 import com.mochyy.mochymusic.ui.screens.settings.integrations.IntegrationsRoute
 import com.mochyy.mochymusic.constants.ProfilePicUriKey
 import com.mochyy.mochymusic.constants.SettingsGridViewKey
@@ -85,13 +84,12 @@ internal val IconBgColor: Color get() = com.mochyy.mochymusic.ui.theme.AppThemeS
 @Composable
 fun MochySettingsScreen(navController: NavController, pane: SettingsPane? = null) {
     val focusManager = LocalFocusManager.current
-    val sheets = com.mochyy.mochymusic.ui.component.LocalZoomOutOverlayState.current
     val devices = com.mochyy.mochymusic.ui.screens.devices.rememberDevicesLink()
-    // on a wide screen the list stays put and its pages open beside it; device integration is a sheet over either
+    // on a wide screen the list stays put and its pages open beside it; devices take the whole screen
     val open: (String) -> Unit = { route ->
         SettingsGridTransition.clearPending()
         when {
-            route == com.mochyy.mochymusic.ui.screens.devices.DeviceIntegrationRoute -> sheets.showDeviceIntegration(devices)
+            route == com.mochyy.mochymusic.ui.screens.devices.DeviceIntegrationRoute -> navController.navigate(route)
             pane != null -> navController.openSettingsPage(route)
             else -> navController.navigate(route)
         }
@@ -100,7 +98,7 @@ fun MochySettingsScreen(navController: NavController, pane: SettingsPane? = null
         when {
             route == com.mochyy.mochymusic.ui.screens.devices.DeviceIntegrationRoute -> {
                 SettingsGridTransition.clearPending()
-                sheets.showDeviceIntegration(devices)
+                navController.navigate(route)
             }
             pane != null -> {
                 SettingsGridTransition.clearPending()
@@ -455,17 +453,10 @@ fun MochySettingsScreen(navController: NavController, pane: SettingsPane? = null
                                     )
 
                                     CategoryBubble(
-                                        title = stringResource(R.string.devices_title),
+                                        title = stringResource(R.string.devices_hub_title),
                                         iconRes = R.drawable.cast_connected,
                                         selected = false,
                                         onClick = { open(com.mochyy.mochymusic.ui.screens.devices.DeviceIntegrationRoute) }
-                                    )
-
-                                    CategoryBubble(
-                                        title = stringResource(R.string.connect_title),
-                                        iconRes = R.drawable.cast_connected,
-                                        selected = selected == "connect",
-                                        onClick = { navController.navigate("connect") }
                                     )
 
                                     CategoryBubble(

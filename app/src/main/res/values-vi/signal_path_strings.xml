@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="signal_badge_mochy">Dezzy hi-fi</string>
+    <string name="signal_badge_android">Android</string>
+    <string name="signal_badge_bitperfect">Bit-perfect</string>
+    <string name="signal_badge_bluetooth">Bluetooth</string>
+    <string name="signal_line_dac">DAC</string>
+    <string name="signal_value_pair">%1$s · %2$s</string>
+    <string name="signal_value_bits_rate">%1$d-bit / %2$s</string>
+    <string name="signal_value_mochy_rs">%1$s → %2$s, bộ lọc sinc của Dezzy</string>
+    <string name="signal_value_stream">%1$s / %2$d-bit</string>
+    <string name="signal_path_direct_usb">Trình điều khiển USB riêng của Dezzy</string>
+    <string name="signal_path_direct_libusb">Trình điều khiển USB của Dezzy, qua libusb</string>
+    <string name="signal_score">%1$d/100</string>
+    <string name="signal_check_dither">Dither</string>
+    <string name="signal_value_rounded">Đã bị làm tròn trước khi tới Dezzy</string>
+    <string name="signal_value_converted">Đã được Dezzy chuyển sang tần số DAC hỗ trợ</string>
+    <string name="signal_value_volume_mochy">Dezzy chỉnh về %1$d%%</string>
+    <plurals name="signal_value_clips">
+        <item quantity="other">%1$d điểm vỡ tiếng trong bản thu</item>
+    </plurals>
+    <string name="signal_value_peak">%1$s dBFS</string>
+</resources>

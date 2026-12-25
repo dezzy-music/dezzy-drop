@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="builtin_module_apple_description">Apple Music aboneliğini Dezzy\'de, AAC 256 olarak ve tüm Audio Lab efektleriyle çalar</string>
+    <string name="builtin_module_monochrome_description">Monochrome\'da olan her şarkı için kayıpsız FLAC; hesap gerekmez, tüm Audio Lab efektleriyle</string>
+    <string name="builtin_module_jiosaavn_description">JioSaavn kataloğu 320 kbps\'ye kadar AAC olarak, hesap gerekmez. Hint müziğinde en güçlü</string>
+    <string name="builtin_module_apple_aac_description">Apple Music\'in standart stereo akışı</string>
+    <string name="builtin_module_apple_he_description">Yavaş veya kotalı ağlar için dörtte bir veri</string>
+    <string name="builtin_module_saavn_320_description">JioSaavn\'ın en iyisi, olmayan şarkılarda 160</string>
+    <string name="builtin_module_saavn_160_description">Yarı veri, yine de net</string>
+    <string name="builtin_module_saavn_96_description">Yavaş veya kotalı ağlar için</string>
+    <string name="builtin_module_region">Bölge</string>
+    <string name="builtin_module_account_region">Hesabının bölgesi</string>
+    <string name="builtin_module_account_region_description">Apple hesabının ülke kataloğunu arar</string>
+    <string name="builtin_module_region_description">%1$s kataloğunu arar. Hesabının ülkesinde lisansı olmayan şarkılar yine reddedilebilir</string>
+    <string name="builtin_module_spotify_description">Çalma listeleri, kayıtlı albümler, dinleme geçmişi, bağlantı kopyalama ve Canvas için Spotify hesabını bağlar</string>
+</resources>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rebound_sync">ध्वनि सिंक: %d मि.से.</string>
+    <string name="rebound_sync_hint">आवाज़ देर से आती है? + दबाएँ</string>
+    <string name="rebound_sync_less">देरी घटाएँ</string>
+    <string name="rebound_sync_more">देरी बढ़ाएँ</string>
+</resources>

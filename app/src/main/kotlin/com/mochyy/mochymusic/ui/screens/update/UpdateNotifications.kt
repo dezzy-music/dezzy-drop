@@ -17,6 +17,8 @@ import androidx.core.content.ContextCompat
 import com.mochyy.mochymusic.MainActivity
 import com.mochyy.mochymusic.R
 import com.mochyy.mochymusic.core.updater.GithubRelease
+import com.mochyy.mochymusic.core.updater.ReleaseNews
+import com.mochyy.mochymusic.i18n.AppLanguage
 import com.mochyy.mochymusic.core.updater.UpdateState
 import com.mochyy.mochymusic.core.updater.getLatestRelease
 import com.mochyy.mochymusic.core.updater.updateChannel
@@ -24,6 +26,7 @@ import com.mochyy.mochymusic.link.isTelevision
 import com.mochyy.mochymusic.core.updater.isNewerThanInstalled
 import com.mochyy.mochymusic.ui.component.LocalZoomOutOverlayState
 import com.mochyy.mochymusic.utils.AppIcons
+import java.util.Locale
 
 /** intent action the notification opens MainActivity with, it then shows the version sheet */
 const val ActionOpenUpdate = "com.mochyy.mochymusic.action.OPEN_UPDATE"
@@ -43,7 +46,7 @@ private const val ChannelId = "updates"
 private const val NotificationId = 1001
 
 /** call after a launch-time check found release newer than what's installed, posts a notification if one of its three reminders is due */
-fun maybeNotifyUpdate(context: Context, release: GithubRelease, now: Long = System.currentTimeMillis()) {
+suspend fun maybeNotifyUpdate(context: Context, release: GithubRelease, now: Long = System.currentTimeMillis()) {
     val prefs = context.getSharedPreferences(PrefsName, Context.MODE_PRIVATE)
     val releaseKey = release.tag.ifBlank { release.version }
 
@@ -71,7 +74,7 @@ fun maybeNotifyUpdate(context: Context, release: GithubRelease, now: Long = Syst
         .apply()
 }
 
-private fun postNotification(context: Context, release: GithubRelease): Boolean {
+private suspend fun postNotification(context: Context, release: GithubRelease): Boolean {
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
         ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
     ) {
@@ -88,7 +91,13 @@ private fun postNotification(context: Context, release: GithubRelease): Boolean 
         PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
     )
 
-    val summary = changelogSummaryLine(release.body).ifBlank { context.getString(R.string.update_notice_details) }
+    // in the language picked in the app: the notes on GitHub are only in English and Spanish, so without a pack a general line is used
+    val tag = AppLanguage.current.value
+    val locale = if (tag.isBlank()) Locale.getDefault() else Locale.forLanguageTag(tag)
+    val news = ReleaseNews.loadFor(context, release)
+    val summary = (news?.sections?.firstOrNull()?.items?.firstOrNull()?.text ?: news?.cards?.firstOrNull()?.title)
+        ?.let { ReleaseNews.pickText(it, locale) }.orEmpty()
+        .ifBlank { context.getString(R.string.update_notice_details) }
     val builder = NotificationCompat.Builder(context, ChannelId)
         .setContentTitle(context.getString(R.string.update_notice_available, release.version))
         .setContentText(summary)

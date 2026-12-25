@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="livetv_tv_opening">テレビで開いています…</string>
+    <string name="livetv_tv_timeout">テレビでこのチャンネルを開くのに時間がかかりすぎました。スマホで再生を続けます。</string>
+    <string name="livetv_tv_close">閉じる</string>
+</resources>

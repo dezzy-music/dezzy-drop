@@ -26,7 +26,7 @@
     <string name="supplemental_install_here">Installer ici</string>
     <string name="supplemental_update_open_web">Ouvrir sur le web</string>
     <string name="supplemental_update_snooze">non merci, me le rappeler dans 24 heures</string>
-    <string name="supplemental_install_permission">Autorisez « Installer des applications inconnues » pour mochy, puis appuyez à nouveau sur Installer ici.</string>
+    <string name="supplemental_install_permission">Autorisez « Installer des applications inconnues » pour Dezzy, puis appuyez à nouveau sur Installer ici.</string>
     <string name="supplemental_featured_playlist">Playlist à la une</string>
     <string name="supplemental_featured_songs">Titres à la une</string>
     <string name="supplemental_artist_new_releases">Nouveautés de cet artiste</string>

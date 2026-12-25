@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dj_card_tagline">DJ của bạn · %1$s</string>
+    <string name="dj_card_today">Hôm nay mình sẽ mở %1$s.</string>
+    <string name="dj_card_join3">%1$s, %2$s và %3$s</string>
+    <string name="dj_card_today_none">Mình tạo phiên nghe từ những gì bạn hay nghe.</string>
+    <string name="dj_card_today_short">Hôm nay: %1$s và %2$d mục nữa</string>
+    <string name="dj_card_today_short_one">Hôm nay: %1$s</string>
+    <string name="dj_card_mood_cd">Chọn tâm trạng, hiện tại là %1$s</string>
+    <string name="dj_card_open_cd">DJ của bạn, mở phòng DJ</string>
+    <string name="dj_card_on_air">Đang phát sóng · %1$s</string>
+    <string name="dj_card_open">Mở phòng DJ</string>
+    <string name="dj_card_follows">Tiếp theo: %1$s.</string>
+    <plurals name="dj_card_talk_in">
+        <item quantity="other">Mình sẽ nói lại sau %1$d bài nữa.</item>
+    </plurals>
+    <string name="dj_card_end_title">Kết thúc phiên?</string>
+    <string name="dj_card_end_body">Nhạc vẫn tiếp tục phát, chỉ có DJ ngừng nói thôi.</string>
+    <string name="dj_card_keep">Tiếp tục</string>
+    <string name="dj_card_first_label">Làm quen với DJ của bạn</string>
+    <string name="dj_card_first_title">Chào bạn, mình là\nDJ của bạn</string>
+    <string name="dj_card_first_body">Mình tạo phiên nghe từ nhạc bạn hay nghe và trò chuyện giữa các bài. Bạn tự mang khóa riêng của mình.</string>
+    <string name="dj_card_first_short">Dùng khóa của riêng bạn</string>
+    <string name="dj_card_meet">Làm quen</string>
+    <string name="dj_card_offline_tag">DJ của bạn · %1$s · ngoại tuyến</string>
+    <string name="dj_card_offline_title">Không có kết nối</string>
+    <string name="dj_card_offline_body">Mình sẽ phát nhạc đã lưu của bạn và sẽ lên tiếng lại khi có mạng.</string>
+    <string name="dj_card_offline_start">Bắt đầu với nhạc đã lưu</string>
+    <string name="dj_card_offline_none">Hãy kết nối để DJ tạo phiên nghe cho bạn</string>
+    <string name="dj_card_offline_short">Nhạc đã lưu của bạn vẫn tiếp tục phát</string>
+</resources>

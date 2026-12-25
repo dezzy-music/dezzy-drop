@@ -944,8 +944,10 @@ fun ProfileScreen(navController: NavController) {
                         SupportDezzyCard(onClick = { zoomOutState.showSupportSheet() })
                         Spacer(Modifier.height(16.dp))
                         DeveloperCard(onClick = { navController.navigate("developer_space") })
-                        Spacer(Modifier.height(16.dp))
-                        DiscordCard(onClick = { context.openDevUrl(DiscordUrl) })
+                        if (ShowDiscordCard) {
+                            Spacer(Modifier.height(16.dp))
+                            DiscordCard(onClick = { context.openDevUrl(DiscordUrl) })
+                        }
                         Spacer(Modifier.height(28.dp))
                         Text(stringResource(R.string.profile_settings_title), style = PageTitle.copy(fontSize = 15.sp), modifier = Modifier.padding(start = 2.dp, bottom = 10.dp))
                         OpenSettingsRow(onClick = { navController.navigate("mochy_settings") })
@@ -1383,6 +1385,9 @@ private fun SupportDezzyCard(onClick: () -> Unit) {
         )
     }
 }
+
+// the "join the Discord server" card is hidden for now; true brings it back
+private const val ShowDiscordCard = false
 
 @Composable
 private fun DiscordCard(onClick: () -> Unit) {

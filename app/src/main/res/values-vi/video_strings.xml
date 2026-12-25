@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="videos_coming_soon">Sắp ra mắt</string>
+    <string name="videos_credit_flow">Video dựa trên Flow của A-EDev</string>
+    <string name="videos_drawer_menu">Menu</string>
+    <string name="videos_drawer_shorts">Shorts</string>
+    <string name="videos_drawer_subscriptions">Đăng ký</string>
+    <string name="videos_drawer_channels">Kênh của bạn</string>
+    <string name="videos_drawer_settings">Cài đặt video</string>
+    <string name="watch_in_videos">Xem trong Video</string>
+    <string name="watch_in_videos_not_found">Không tìm thấy video cho bài hát này</string>
+    <string name="artist_view_channel">Xem kênh</string>
+    <string name="channel_open_in_music">Mở trong Nhạc</string>
+    <string name="search_see_more_in_videos">Xem thêm trong Video</string>
+    <string name="library_downloaded_videos">Video đã tải xuống</string>
+    <string name="library_downloaded_videos_search">Tìm video đã tải xuống</string>
+    <string name="vid_import_youtube_account_header">Tài khoản YouTube</string>
+    <string name="vid_import_youtube_account_title">Đưa từ tài khoản YouTube của tôi</string>
+    <string name="vid_import_youtube_account_summary">Sao chép đăng ký, danh sách phát, lượt thích, xem sau và lịch sử tùy chọn</string>
+    <string name="vid_import_youtube_account_not_signed_in">Hãy đăng nhập tài khoản YouTube trong Cài đặt → Tài khoản trước.</string>
+    <string name="vid_import_youtube_account_subscriptions">Đăng ký</string>
+    <string name="vid_import_youtube_account_history">Lịch sử YouTube</string>
+    <string name="vid_import_youtube_account_importing">Đang nhập từ YouTube…</string>
+    <string name="vid_import_youtube_account_done">Đã nhập: %1$s</string>
+</resources>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="stats_viaje_tab_days">Hari</string>
+    <string name="stats_viaje_tab_hours">Jam</string>
+    <string name="stats_viaje_best_day">hari terbaik Anda</string>
+    <string name="stats_viaje_best_month">bulan terbaik Anda</string>
+    <string name="stats_viaje_streak">rangkaian terpanjang</string>
+    <plurals name="stats_viaje_days">
+        <item quantity="other">%1$s hari</item>
+    </plurals>
+    <string name="stats_viaje_vs">dibanding %1$s</string>
+    <string name="stats_viaje_vs_so_far">dibanding %1$s sejauh ini</string>
+    <string name="stats_viaje_night">di antaranya malam hari</string>
+    <string name="stats_viaje_other_hour">jam Anda yang lain</string>
+    <string name="stats_viaje_rare">hampir tidak pernah</string>
+    <string name="stats_viaje_marbles">Musik Anda, kelereng demi kelereng</string>
+    <string name="stats_viaje_open_artist">Buka %1$s</string>
+</resources>

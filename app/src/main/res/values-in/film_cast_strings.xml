@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fcast_drm">Film ini dilindungi, jadi tidak dapat dikirim ke TV. Tetap diputar di ponsel Anda.</string>
+    <string name="fcast_torrent">Tautan ini adalah torrent, dan Dezzy tidak dapat mengirimkannya ke TV. Tetap diputar di ponsel Anda.</string>
+    <string name="fcast_torrent_preparing">Menyiapkan torrent…</string>
+    <string name="fcast_torrent_status">Menyiapkan torrent · %1$s · %2$d peer</string>
+    <string name="fcast_torrent_no_seeds">Tidak ada yang membagikan torrent ini saat ini. Coba sumber lain atau lanjutkan menonton di ponsel.</string>
+    <string name="fcast_torrent_failed">Dezzy tidak dapat memuat torrent ini untuk TV. Coba sumber lain atau lanjutkan menonton di ponsel.</string>
+    <string name="fcast_no_link">Tidak ada tautan video untuk dikirim ke TV. Tetap diputar di ponsel Anda.</string>
+    <string name="fcast_no_address">Dezzy tidak dapat menjangkau TV dari jaringan Wi-Fi ini. Tetap diputar di ponsel Anda.</string>
+    <string name="fcast_trying_other">Sumber itu tidak berfungsi di TV. Mencoba sumber lain.</string>
+    <string name="fcast_fail_video_format">Dezzy tidak dapat menyiapkan gambar untuk TV Anda. Coba sumber lain atau lanjutkan menonton di ponsel.</string>
+    <string name="fcast_fail_video_big">Dezzy tidak dapat menyiapkan gambar ini untuk TV Anda. Coba salinan lebih kecil atau lanjutkan menonton di ponsel.</string>
+    <string name="fcast_fail_audio">Dezzy tidak dapat menyiapkan suara untuk TV Anda. Coba sumber lain atau lanjutkan menonton di ponsel.</string>
+    <string name="fcast_fail_source">TV tidak dapat membuka film ini, dan sumber lain juga gagal. Kembali ke ponsel Anda.</string>
+    <string name="fcast_video_local_format">Dezzy tidak dapat menyiapkan video ini untuk TV Anda. Coba buka di ponsel atau unduh lagi.</string>
+    <string name="fcast_video_none">Dezzy tidak dapat memperoleh versi video yang bisa diputar TV. Tetap di ponsel Anda.</string>
+    <string name="fcast_video_ended">Video berakhir di TV.</string>
+    <string name="fcast_video_preparing">Menyiapkan video untuk TV Anda…</string>
+    <string name="fcast_video_lower_quality">Dezzy menurunkan kualitas agar video tetap berjalan di TV.</string>
+    <string name="fcast_video_slow">Ponsel Anda agak lambat menyiapkan video. Dezzy akan memuat beberapa detik tambahan sebelum mulai.</string>
+    <string name="fcast_video_missing_start">Unduhan kehilangan bagian awalnya. Unduh ulang video dengan Dezzy.</string>
+    <string name="fcast_video_prepare_failed">Dezzy tidak dapat menyiapkan video ini untuk TV Anda. Coba buka di ponsel atau unduh lagi.</string>
+    <string name="fcast_video_picture_failed">Dezzy tidak dapat menyiapkan gambar untuk TV Anda. Coba sumber lain atau lanjutkan menonton di ponsel.</string>
+    <string name="fcast_video_size_failed">Dezzy tidak dapat menyiapkan gambar untuk TV Anda. Coba salinan lebih kecil atau lanjutkan menonton di ponsel.</string>
+    <string name="fcast_video_sound_failed">Dezzy tidak dapat menyiapkan suara untuk TV Anda. Coba sumber lain atau lanjutkan menonton di ponsel.</string>
+</resources>

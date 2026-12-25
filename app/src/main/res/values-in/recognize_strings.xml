@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="recognize_tile_label">Kenali</string>
+    <string name="recognize_channel_listening">Mengenali musik</string>
+    <string name="recognize_channel_result">Lagu yang dikenali</string>
+    <string name="recognize_listening_hint">Dekatkan ponsel ke sumber musik</string>
+    <string name="recognize_not_found">Tidak dapat mengenalinya</string>
+    <string name="recognize_offline">Tidak ada koneksi</string>
+    <string name="recognize_error">Terjadi kesalahan</string>
+    <string name="recognize_needs_permission">Dezzy memerlukan mikrofon untuk mendengarkan</string>
+    <string name="recognize_bubble_hint">Ketuk untuk membukanya di Dezzy</string>
+    <string name="recognize_bubble_cd_listening">Mengenali musik. Seret untuk memindahkan, jatuhkan ke X untuk membatalkan.</string>
+    <string name="recognize_bubble_cd_found">%1$s oleh %2$s. Ketuk untuk membukanya di Dezzy.</string>
+    <string name="recognize_recent_title">Baru dikenali</string>
+    <string name="recognize_found">Ditemukan</string>
+    <string name="recognize_play_in_app">Putar di Dezzy</string>
+    <string name="recognize_another">Lainnya</string>
+    <string name="recognize_album">Album</string>
+    <string name="recognize_released">Dirilis</string>
+    <string name="recognize_label">Label</string>
+    <string name="recognize_genre">Genre</string>
+    <string name="recognize_open_shazam">Buka di Shazam</string>
+    <string name="recognize_open_spotify">Buka di Spotify</string>
+    <string name="recognize_open_apple_music">Buka di Apple Music</string>
+    <string name="recognize_share_text">%1$s – %2$s</string>
+    <string name="recognize_result_missing">Hasil ini sudah tidak ada</string>
+    <string name="recognize_tips_title">Tips</string>
+    <string name="recognize_tip_volume">Besarkan volume musik</string>
+    <string name="recognize_tip_closer">Dekatkan ke speaker</string>
+    <string name="recognize_tip_noise">Hindari suara orang dan kebisingan di sekitar</string>
+    <string name="recognize_search_words">Cari dengan lirik</string>
+    <string name="recognize_error_body">Lagu tidak dapat dicari saat ini. Coba lagi sebentar lagi.</string>
+    <string name="recognize_permission_title">Akses mikrofon</string>
+    <string name="recognize_permission_body">Dezzy mendengarkan hingga 20 detik untuk menemukan lagu. Hanya sidik jari suara singkat yang dikirim, bukan audionya. Tanpa internet, suara menunggu di ponsel ini hingga dapat dicari lalu dihapus.</string>
+    <string name="recognize_permission_allow">Izinkan mikrofon</string>
+    <string name="recognize_permission_denied_hint">Akses mikrofon mati. Aktifkan di setelan aplikasi.</string>
+    <string name="recognize_history_title">Lagu yang dikenali</string>
+    <string name="recognize_history_search">Cari lagu yang pernah dikenali</string>
+    <string name="recognize_history_empty">Belum ada di sini. Kenali sebuah lagu dan hasilnya akan muncul di sini.</string>
+    <string name="recognize_history_no_matches">Tidak ada kecocokan</string>
+    <string name="recognize_clear_title">Hapus semua lagu yang dikenali?</string>
+    <string name="recognize_tile_card_title">Tambah ke setelan cepat</string>
+    <string name="recognize_tile_card_body">Kenali musik dari aplikasi apa pun dengan satu ketukan.</string>
+    <string name="recognize_bubble_card_title">Gelembung saat mengenali</string>
+    <string name="recognize_bubble_card_body">Menampilkan gelembung mengambang di atas aplikasi lain. Memerlukan izin tampil di atas aplikasi lain.</string>
+    <string name="recognize_listening_cd">Mendengarkan musik</string>
+</resources>

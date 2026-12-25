@@ -201,7 +201,7 @@
     <string name="connect_link">链接</string>
     <string name="connect_link_another_computer">连接到另一个计算机</string>
     <string name="connect_linking">正在关联…</string>
-    <string name="connect_ms">%1$d ms 和</string>
+    <string name="connect_ms">%1$d ms</string>
     <string name="connect_open_app_settings">打开设置</string>
     <string name="connect_open_session">打开</string>
     <string name="connect_open_settings">打开设置</string>
@@ -575,7 +575,7 @@
     <string name="podcast_sports">体育</string>
     <string name="podcast_title">播客</string>
     <string name="podcast_today">今天</string>
-    <string name="podcast_top">首頁 〉外文書 〉西洋文學 〉%1$s</string>
+    <string name="podcast_top">%1$s热门</string>
     <string name="podcast_transcript">文字稿</string>
     <string name="podcast_transcript_search">搜索文字稿</string>
     <string name="podcast_viaje_enter">打开</string>
@@ -625,10 +625,10 @@
     <string name="radio_viaje_map">地图</string>
     <string name="radio_viaje_menu">菜单</string>
     <string name="radio_world">世界各地</string>
-    <string name="rebound_again">一次又</string>
+    <string name="rebound_again">再来一次</string>
     <string name="rebound_back">返回</string>
-    <string name="rebound_restart">重启</string>
-    <string name="rebound_title">布朗</string>
+    <string name="rebound_restart">重新开始</string>
+    <string name="rebound_title">弹跳</string>
     <string name="recognize_action_again">重试</string>
     <string name="recognize_action_cancel">取消</string>
     <string name="recognize_action_open">打开</string>

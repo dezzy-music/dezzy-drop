@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="upc_new_version">Versi baru</string>
+    <string name="upc_you_have">Anda memakai %1$s</string>
+    <string name="upc_you_now_have">Anda sekarang memakai</string>
+    <string name="upc_update">Perbarui</string>
+    <string name="upc_update_size">Perbarui · %1$s</string>
+    <string name="upc_use_data_size">Gunakan data saya · %1$s</string>
+    <string name="upc_metered_note">Anda memakai data seluler. Pembaruan hanya diunduh lewat Wi-Fi kecuali Anda mengizinkannya.</string>
+    <string name="upc_later">Nanti</string>
+    <string name="upc_install">Instal</string>
+    <string name="upc_section_new">Baru</string>
+    <string name="upc_section_improved">Ditingkatkan</string>
+    <string name="upc_section_fixed">Diperbaiki</string>
+    <string name="upc_expand">Lihat semua yang baru</string>
+    <string name="upc_collapse">Kembali ke kartu</string>
+    <string name="upc_downloading">Mengunduh %1$s</string>
+    <string name="upc_progress_of">%1$d dari %2$d MB</string>
+    <string name="upc_ready_title">%1$s siap</string>
+    <string name="upc_ready_text">Musik dan playlist Anda tetap aman</string>
+    <string name="upc_failed_title">Tidak dapat mengunduh</string>
+    <string name="upc_failed_text">Periksa koneksi Anda lalu coba lagi.</string>
+    <string name="upc_retry">Coba lagi</string>
+    <string name="upc_cancel_download">Batalkan unduhan</string>
+    <string name="upc_close">Tutup</string>
+    <string name="upc_perm_title">Izinkan Dezzy memperbarui diri</string>
+    <string name="upc_perm_text">Android meminta izin ini sekali. Aktifkan lalu kembali ke sini untuk menginstal.</string>
+    <string name="upc_perm_grant">Izinkan</string>
+    <string name="upc_perm_not_now">Jangan sekarang</string>
+    <string name="upc_try_now">Coba sekarang</string>
+    <string name="upc_settings_title">Pembaruan aplikasi</string>
+    <string name="upc_status_latest">Anda sudah memakai versi terbaru</string>
+    <string name="upc_status_available">Versi baru tersedia: %1$s</string>
+    <string name="upc_status_offline">Tidak ada koneksi</string>
+    <string name="upc_check_now">Periksa sekarang</string>
+    <string name="upc_see_news">Lihat yang baru</string>
+    <string name="upc_notify_open">Beri tahu saat saya membuka aplikasi</string>
+    <string name="upc_notify_open_desc">Sekali per versi</string>
+    <string name="upc_wifi_only">Unduh hanya di Wi-Fi</string>
+    <string name="upc_wifi_only_desc">Tidak memakai data seluler</string>
+    <string name="upc_this_version">Yang baru di versi ini</string>
+    <string name="upc_past_versions">Versi sebelumnya</string>
+    <string name="upc_past_versions_desc">Apa yang dibawa tiap versi</string>
+    <string name="upc_no_past">Tidak ada versi sebelumnya ditemukan</string>
+    <string name="upc_mark_desc">Tanda aplikasi</string>
+</resources>

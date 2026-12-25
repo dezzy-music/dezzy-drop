@@ -77,4 +77,5 @@
     <string name="fx_presets">프리셋</string>
     <string name="fx_presets_place">오디오 효과</string>
     <string name="fx_preset_hint">늦은 밤 드라이브</string>
+    <string name="fx_atmos_sub">5.1, 7.1, Atmos 음원을 스테레오로 줄이는 대신 Dezzy 헤드 모델로 어떤 헤드폰에서든 3D 사운드로 들려 줘요. 다음 곡부터 적용돼요.</string>
 </resources>

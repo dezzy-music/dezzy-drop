@@ -604,7 +604,8 @@ class ChromecastRenderer(
             .put("media", mediaObj)
             .put("autoplay", autoplay)
             .put("playbackRate", media.playbackRate)
-            .put("currentTime", startMs / 1000.0)
+            // a live channel starts at what is on now: asked for second 0 the tv goes to its oldest piece, which is gone before it loads
+            .apply { if (media.streamType != "LIVE" || media.hlsVideoSegmentFormat == null) put("currentTime", startMs / 1000.0) }
             .apply { if (media.subtitles.isNotEmpty()) put("activeTrackIds", JSONArray().put(1)) }
         val timeoutMs = if (media.extendedLoadTimeout) {
             CastSessionState.ExtendedMaxLoadTimeoutMs

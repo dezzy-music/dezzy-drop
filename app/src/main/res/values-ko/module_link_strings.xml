@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="modules_link_json_no_purpose">JSON 파일이지만 역할이 적혀 있지 않아요. 모듈은 리소스(가사·검색·스트림), 테마, 오디오 효과 중 하나가 필요해요.</string>
+    <string name="modules_link_json_list">링크 목록이에요. 한 번에 추가하려면 따로 열어 주세요.</string>
+</resources>

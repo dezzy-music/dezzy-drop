@@ -332,4 +332,8 @@
     <plurals name="ps_share_lines_selected">
         <item quantity="other">%1$d dòng đã chọn</item>
     </plurals>
+    <string name="ps_device_link_play_there">Dezzy · nhấn để phát ở đó</string>
+    <string name="ps_device_link_playing_there">Dezzy · đang phát ở đó</string>
+    <string name="ps_studio_album">Album</string>
+    <string name="ps_ipod_cover_flow">Cover Flow</string>
 </resources>

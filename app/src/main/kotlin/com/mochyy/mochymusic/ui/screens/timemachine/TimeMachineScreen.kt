@@ -116,6 +116,8 @@ fun TimeMachineScreen(navController: NavController, startYear: Int = 0, startMon
     var sharing by rememberSaveable { mutableStateOf(false) }
     var traveling by remember { mutableStateOf(false) }
     var epoch by rememberSaveable { mutableIntStateOf(TimeMachineEpochs.indexOf(today.year)) }
+    // the year picked on the ruler that has no music of yours: you land on the device of its era (0 = the eras were opened from their button)
+    var exactYear by rememberSaveable { mutableIntStateOf(0) }
     // one 3D page (assets/viaje3d/epocas.js) serves the month tunnel, the journey and the eras; it is only alive on those screens
     val viaje = rememberViaje3d()
     val show3d = stage == StagePick || stage == StageEpochs
@@ -159,7 +161,7 @@ fun TimeMachineScreen(navController: NavController, startYear: Int = 0, startMon
     }
 
     BackHandler(enabled = sharing || stage != StagePick) {
-        if (sharing) sharing = false else if (stage == StageEpochList) stage = StageEpochs else stage = StagePick
+        if (sharing) sharing = false else if (stage == StageEpochList || (stage == StageEmpty && exactYear != 0)) stage = StageEpochs else stage = StagePick
     }
 
     fun go(to: Int) {
@@ -170,6 +172,18 @@ fun TimeMachineScreen(navController: NavController, startYear: Int = 0, startMon
         if (reduced) go(StageStory) else traveling = true
     }
     val flat3d = viaje.phase != ViajePhase.Failed
+
+    // a year without music of yours: the same journey, but it ends on the 3D device of that era; without 3D, its list of hits
+    fun travelToEra() {
+        if (viaje.phase == ViajePhase.Failed) {
+            exactYear = 0
+            go(StageEmpty)
+        } else {
+            exactYear = year
+            epoch = TimeMachineEpochs.indexOf(year)
+            if (reduced) go(StageEpochs) else traveling = true
+        }
+    }
 
     val era = TimeMachineRules.eraFor(year)
     val tint = if (hasMusic) dnaColor(toneRgb) else TmGrey
@@ -182,10 +196,11 @@ fun TimeMachineScreen(navController: NavController, startYear: Int = 0, startMon
                 TimeMachineEpochsStage(
                     viaje = viaje,
                     startIndex = epoch,
+                    exactYear = exactYear,
                     today = today,
                     reduced = reduced,
                     onSettled = { epoch = it },
-                    onList = { go(StageEpochList) },
+                    onList = { i -> go(if (exactYear != 0 && i == TimeMachineEpochs.indexOf(exactYear)) StageEmpty else StageEpochList) },
                     onBack = { go(StagePick) },
                 )
             StageEpochList -> {
@@ -255,7 +270,7 @@ fun TimeMachineScreen(navController: NavController, startYear: Int = 0, startMon
                         }
                         go(StagePick)
                     },
-                    onBack = { go(StagePick) },
+                    onBack = { go(if (exactYear != 0) StageEpochs else StagePick) },
                 )
             }
             else ->
@@ -278,25 +293,30 @@ fun TimeMachineScreen(navController: NavController, startYear: Int = 0, startMon
                     viaje = viaje,
                     flat3d = flat3d,
                     onTravel = { travel() },
-                    onEmpty = { go(StageEmpty) },
-                    onEpochs = { go(StageEpochs) },
+                    onEmpty = { travelToEra() },
+                    onEpochs = {
+                        exactYear = 0
+                        go(StageEpochs)
+                    },
                     onBack = { navController.popBackStack() },
                 )
         }
         if (sharing && shown != null) TimeMachineShareView(stats = shown, tone = toneRgb, onClose = { sharing = false })
         if (traveling) {
+            // where this journey ends: your story, or the era of a year with no music of yours
+            val landing = remember { if (hasMusic) StageStory else StageEpochs }
             TimeMachineTravel(
                 era = era,
                 tint = tint,
-                flood = dnaColor(storyPalette(toneRgb).top),
+                flood = if (landing == StageStory) dnaColor(storyPalette(toneRgb).top) else dnaColor(TimeMachineEpochs.all[epoch].tint),
                 year = year,
                 flat = flat3d,
                 monthLabel = if (yearMode) null else monthName(month).cap(),
                 onSkip = {
-                    go(StageStory)
+                    go(landing)
                     traveling = false
                 },
-                onArrive = { go(StageStory) },
+                onArrive = { go(landing) },
                 onDone = { traveling = false },
             )
         }
@@ -354,6 +374,10 @@ private fun PickStage(
         viaje.call("p($selected)")
     }
     LaunchedEffect(ready, selected) { if (ready) viaje.call("p($selected)") }
+    val leaveForEra = {
+        if (ready && !reduced) viaje.showTunnelFor(months, startYear, yearMode, last, coverIds, selected + 14, selected)
+        onEmpty()
+    }
 
     Box(Modifier.fillMaxSize()) {
         // the texts start under the header and 250 dp of tunnel: the shade is already dense there, so the names of the tunnel do not mix with them
@@ -436,7 +460,7 @@ private fun PickStage(
                 }
                 Spacer(Modifier.size(12.dp))
                 key(yearMode) {
-                    PickRuler(yearMode, year, month, startYear, today, timeline, onPicked, onEmpty, ink)
+                    PickRuler(yearMode, year, month, startYear, today, timeline, onPicked, leaveForEra, ink)
                 }
                 Spacer(Modifier.size(12.dp))
             }
@@ -460,7 +484,7 @@ private fun PickStage(
                 } else if (flat3d && timeline != null) {
                     ViajePill(
                         text = stringResource(R.string.timemachine_hits_button, year),
-                        onClick = onEmpty,
+                        onClick = leaveForEra,
                         modifier = Modifier.fillMaxWidth(),
                         icon = R.drawable.history,
                     )
@@ -479,7 +503,7 @@ private fun PickStage(
                 } else if (timeline != null) {
                     DnaPill(
                         text = stringResource(R.string.timemachine_hits_button, year),
-                        onClick = onEmpty,
+                        onClick = leaveForEra,
                         icon = R.drawable.history,
                         solid = false,
                         modifier = Modifier.fillMaxWidth(),

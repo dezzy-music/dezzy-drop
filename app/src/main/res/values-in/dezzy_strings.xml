@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dezzy_author_of">Pembuat Dezzy</string>
+    <string name="dezzy_author_role">Penulis dan pengembang utama</string>
+    <string name="dezzy_support_dezzy">Dukung Dezzy</string>
+    <string name="dezzy_support_paypal">Dukung kami melalui PayPal</string>
+    <string name="dezzy_support_creators">Dukung kreator Mochy Music</string>
+    <string name="dezzy_welcome">Selamat datang</string>
+    <string name="library_card_saved_videos">Video tersimpan</string>
+    <string name="library_card_audiobooks">Buku audio</string>
+    <string name="library_card_radios">Radio favorit</string>
+</resources>

@@ -901,6 +901,10 @@ class MusicService :
     fun cachedTrackAnalysis(mediaId: String): com.mochyy.mochymusic.crossmix.TrackAnalysis? =
         crossmixAnalysisRepository.cachedFromDisk(mediaId)
 
+    /** the song's beats for Rebound, empty while they aren't known for sure */
+    fun reboundBeats(mediaId: String): LongArray =
+        cachedTrackAnalysis(mediaId)?.takeIf { it.isBeatReliable }?.beatsMs ?: LongArray(0)
+
     fun cachedTrackBpm(mediaId: String): Int? =
         crossmixAnalysisRepository.cachedReliableBpm(mediaId)
 

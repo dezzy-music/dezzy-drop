@@ -238,4 +238,20 @@
     <plurals name="pc_resync_need_link">
         <item quantity="other">%1$d lượt nhập cũ cần liên kết, hãy đồng bộ lại từ menu riêng của từng danh sách.</item>
     </plurals>
+    <string name="pc_button_m3_expressive">Material 3 Expressive</string>
+    <string name="pc_button_m3_tonal">Material 3 tonal</string>
+    <string name="pc_seek_m3_expressive_1">Material 3 Expressive 1</string>
+    <string name="pc_about_album">Album</string>
+    <string name="pc_stat_codec">Codec</string>
+    <string name="pc_stat_rs_mochy">Dezzy hi-fi, windowed sinc (Kaiser)</string>
+    <string name="pc_stat_dsp">DSP</string>
+    <string name="pc_stat_mono">Mono</string>
+    <string name="pc_stat_reverb">Tiếng vang</string>
+    <string name="pc_stat_dither">Dither</string>
+    <string name="pc_stat_mixer_bitperfect">Bit-perfect, %1$s</string>
+    <string name="pc_stat_tunneling">Tunneling</string>
+    <string name="pc_stat_stereo">Stereo</string>
+    <string name="pc_stat_bluetooth">Bluetooth</string>
+    <string name="pc_stat_dev_usb">USB DAC</string>
+    <string name="pc_stat_crossmix">Crossmix</string>
 </resources>

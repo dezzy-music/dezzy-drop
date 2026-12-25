@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="supplemental_support_title">Ủng hộ quá trình phát triển Mochy!</string>
+    <string name="supplemental_support_body">cảm ơn bạn đã dùng thử! nhân tiện, Mochy Music sẽ luôn miễn phí, mãi mãi là của bạn! &lt;3\n\nSẽ rất có ý nghĩa với chúng mình nếu bạn ủng hộ nhà phát triển, dù chỉ là một chút thôi!! &lt;3\nchỉ cần tặng một ngôi sao cho repo của Mochy là đủ rồi. cảm ơn bạn lần nữa!</string>
+    <string name="supplemental_install_permission">Cho phép \"Cài đặt ứng dụng không xác định\" cho Dezzy, rồi nhấn Cài đặt lại tại đây.</string>
+    <plurals name="supplemental_add_song_count">
+        <item quantity="other">Thêm %1$d bài hát</item>
+    </plurals>
+    <string name="supplemental_artist_category">%1$s %2$s</string>
+    <plurals name="supplemental_song_count">
+        <item quantity="other">%1$d bài hát</item>
+    </plurals>
+</resources>

@@ -146,4 +146,17 @@
     <string name="discord_playing_prefix">Đang chơi </string>
     <string name="discord_time_elapsed">%1$s đã qua</string>
     <string name="discord_cd_avatar">Ảnh đại diện Discord của bạn</string>
+    <string name="experimental_force_recap_desc">Mở khóa sớm bản tổng kết</string>
+    <string name="experimental_force_recap_detail">Mở khóa bản tổng kết phía sau thẻ Dezzy ngay bây giờ, trước ngày 3 hoặc 10 bài hát</string>
+    <string name="experimental_rewarp_title">Rewrap</string>
+    <string name="experimental_cipher_title">Cipher</string>
+    <string name="cipher_settings_title">Cipher</string>
+    <string name="cipher_script_size_kb">%1$d KB</string>
+    <string name="dev_spaces_back_label">Dev Spaces</string>
+    <string name="discord_settings_title">Discord</string>
+    <string name="discord_image_spotify_canvas">Spotify Canvas</string>
+    <string name="discord_canvas_note">Discord không phát được video, nên Dezzy tạo ảnh GIF lặp lại rồi đặt lên máy chủ lưu trữ miễn phí (uguu.se, tự xóa sau ba giờ). FPS cao hơn và ảnh lớn hơn sẽ tạo GIF nặng hơn và hiện chậm hơn, ảnh tĩnh sẽ hiển thị trong lúc chờ. GIF trên 4 MB sẽ bị giảm một nửa số khung hình. Nếu bài hát hết trước khi tạo xong, GIF vẫn tiếp tục chạy nền để sẵn sàng cho lần sau.</string>
+    <string name="discord_target_youtube_music">YouTube Music</string>
+    <string name="discord_target_tidal">Tidal</string>
+    <string name="discord_ph_album">Album</string>
 </resources>

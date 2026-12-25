@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="modules_link_json_no_purpose">Liên kết đó là tệp JSON nhưng không nêu rõ chức năng. Một mô-đun cần có tài nguyên (như lời, tìm kiếm hoặc phát), giao diện hoặc hiệu ứng âm thanh.</string>
+    <string name="modules_link_json_list">Liên kết đó là danh sách các liên kết. Hãy mở riêng nó để thêm tất cả cùng lúc.</string>
+</resources>

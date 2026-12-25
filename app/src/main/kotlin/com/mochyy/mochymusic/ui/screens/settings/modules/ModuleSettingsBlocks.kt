@@ -57,13 +57,9 @@ import com.mochyy.mochymusic.modules.skin.SkinColor
 import com.mochyy.mochymusic.ui.component.AppSwitch
 import com.mochyy.mochymusic.ui.component.GlassPillBackground
 import com.mochyy.mochymusic.ui.component.GlassState
-import com.mochyy.mochymusic.ui.component.LocalZoomOutOverlayState
 import com.mochyy.mochymusic.ui.component.SettingsHighlight
 import com.mochyy.mochymusic.ui.component.onChrome
 import com.mochyy.mochymusic.ui.screens.audiolab.LabColors
-import com.mochyy.mochymusic.ui.screens.devices.DeviceIntegrationRoute
-import com.mochyy.mochymusic.ui.screens.devices.rememberDevicesLink
-import com.mochyy.mochymusic.ui.screens.devices.showDeviceIntegration
 import com.mochyy.mochymusic.ui.screens.settings.LocalizedSettingsPages
 import com.mochyy.mochymusic.ui.screens.settings.LocalizedSettingsTitles
 import com.mochyy.mochymusic.ui.screens.settings.SettingsCategoriesCatalog
@@ -120,8 +116,6 @@ internal fun SettingsBlockSurface(
 @Composable
 internal fun PageSettingsSearchBlock(block: PageBlock.SettingsSearch, page: PageContext, glass: GlassState?) {
     val context = LocalContext.current
-    val sheets = LocalZoomOutOverlayState.current
-    val devices = rememberDevicesLink()
     var query by remember { mutableStateOf("") }
     val results = remember(query, context) { searchSettings(context, query).take(20) }
 
@@ -181,11 +175,7 @@ internal fun PageSettingsSearchBlock(block: PageBlock.SettingsSearch, page: Page
                         modifier = Modifier.fillMaxWidth(),
                         onClick = {
                             SettingsHighlight.pending = entry.highlightKey
-                            if (entry.route == DeviceIntegrationRoute) {
-                                sheets.showDeviceIntegration(devices)
-                            } else {
-                                page.navController.navigate(entry.route)
-                            }
+                            page.navController.navigate(entry.route)
                         },
                     ) {
                         Row(
@@ -220,8 +210,6 @@ internal fun PageSettingsSearchBlock(block: PageBlock.SettingsSearch, page: Page
 /** Mochy's settings categories in List, Grid or Row; always guarantees Modules stays reachable */
 @Composable
 internal fun PageSettingsCategoriesBlock(block: PageBlock.SettingsCategories, page: PageContext, glass: GlassState?) {
-    val sheets = LocalZoomOutOverlayState.current
-    val devices = rememberDevicesLink()
     val defs = remember(block.categories) {
         val base = if (block.categories.isEmpty()) {
             SettingsCategoriesCatalog.filter { it.id != "module_store" || ModuleFeed.StoreShown }
@@ -234,11 +222,7 @@ internal fun PageSettingsCategoriesBlock(block: PageBlock.SettingsCategories, pa
         if (base.any { it.id == "modules" }) base else base + modules
     }
     val open: (SettingsCategoryDef) -> Unit = { cat ->
-        if (cat.route == DeviceIntegrationRoute) {
-            sheets.showDeviceIntegration(devices)
-        } else {
-            page.navController.navigate(cat.route)
-        }
+        page.navController.navigate(cat.route)
     }
 
     when (block.layout) {

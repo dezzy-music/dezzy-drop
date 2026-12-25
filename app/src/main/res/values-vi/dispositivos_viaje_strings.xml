@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dispositivos_btn_searching">Đang tìm thiết bị</string>
+    <string name="dispositivos_btn_lost">Mất kết nối. Nhấn để thử lại</string>
+    <string name="dispositivos_retry">Nhấn để thử lại</string>
+    <string name="dispositivos_here">Đang phát ở đây</string>
+    <string name="dispositivos_switch_note">Bài hát tiếp tục đúng giây đó.</string>
+    <string name="dispositivos_failed">Không kết nối được với %1$s. Quay lại %2$s.</string>
+    <string name="dispositivos_notice_text">Điện thoại của bạn là điều khiển từ xa</string>
+</resources>

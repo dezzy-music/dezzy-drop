@@ -31,8 +31,8 @@
     <string name="ap_tab_library">লাইব্রেরি</string>
     <string name="ap_tab_search">সার্চ</string>
     <string name="ap_wallpaper_clear">মুছে ফেলুন</string>
-    <string name="app_icon_palette_2">ফ্লো</string>
-    <string name="app_name">ফ্লো</string>
+    <string name="app_icon_palette_2">Dezzy</string>
+    <string name="app_name">Dezzy</string>
     <string name="appearance_high">হাই</string>
     <string name="appearance_low">লো</string>
     <string name="aq_quality_auto">অটো</string>
@@ -112,7 +112,7 @@
     <string name="diary_save">সেভ</string>
     <string name="discord_integration_settings">ডিসকর্ড ইন্টিগ্রেশন</string>
     <string name="discord_ph_album">অ্যালবাম</string>
-    <string name="discord_ph_app">ফ্লো</string>
+    <string name="discord_ph_app">Dezzy</string>
     <string name="discord_ph_artist">আর্টিস্টের নাম</string>
     <string name="discord_section_options">বিকল্পসমূহ</string>
     <string name="dj_card_of">%1$d এর মধ্যে %2$d</string>
@@ -149,7 +149,7 @@
     <string name="extras_clear">মুছে ফেলুন</string>
     <string name="fcast_cancel">বাতিল</string>
     <string name="firma_account">অ্যাকাউন্ট</string>
-    <string name="firma_app_face_firma">ফ্লো</string>
+    <string name="firma_app_face_firma">Dezzy</string>
     <string name="firma_back">পূর্ববর্তী</string>
     <string name="firma_copied">ক্লিপবোর্ডে কপি করা হয়েছে</string>
     <string name="firma_history">হিস্ট্রি</string>
@@ -203,7 +203,7 @@
     <string name="fx_state_on">অন</string>
     <string name="fx_state_unknown">আননোন</string>
     <string name="graph_delete">ডিলিট</string>
-    <string name="graph_mochy">ফ্লো</string>
+    <string name="graph_mochy">Dezzy</string>
     <string name="graph_on">অন</string>
     <string name="graph_port_artist">আর্টিস্ট</string>
     <string name="graph_port_home">হোম</string>
@@ -270,7 +270,7 @@
     <string name="mixit_edit_pill">এডিট</string>
     <string name="mixit_reset">রিসেট</string>
     <string name="mixit_save">সেভ</string>
-    <string name="mochy_music_title">ফ্লো</string>
+    <string name="mochy_music_title">Dezzy</string>
     <string name="module_adds_songs">গান</string>
     <string name="module_browser_all">সব</string>
     <string name="module_browser_search">সার্চ</string>
@@ -483,7 +483,7 @@
     <string name="storage_clear_canvas_gifs_action">মুছে ফেলুন</string>
     <string name="storage_export_layout_albums">অ্যালবাম</string>
     <string name="storage_legend_cache">ক্যাশ</string>
-    <string name="storage_legend_mochy">ফ্লো</string>
+    <string name="storage_legend_mochy">Dezzy</string>
     <string name="storage_manage_all">সব</string>
     <string name="streaming_share_share">শেয়ার</string>
     <string name="subscribers">সাবস্ক্রাইবার</string>
@@ -501,13 +501,13 @@
     <string name="timemachine_tab_artists">আর্টিস্ট</string>
     <string name="timemachine_tab_songs">গান</string>
     <string name="transition_manual_length">গানের লেন্থ</string>
-    <string name="tutorial_artist">ফ্লো</string>
+    <string name="tutorial_artist">Dezzy</string>
     <string name="tv_cached">জমাকৃত</string>
     <string name="tv_cancel">বাতিল</string>
     <string name="tv_info_about">অ্যাপ সম্পর্কে</string>
     <string name="tv_library">লাইব্রেরি</string>
     <string name="tv_like">লাইক</string>
-    <string name="tv_mochy">ফ্লো</string>
+    <string name="tv_mochy">Dezzy</string>
     <string name="tv_off">অফ</string>
     <string name="tv_on">অন</string>
     <string name="tv_tab_all">সব</string>
@@ -543,10 +543,10 @@
     <string name="vid_add_to_queue">কিউতে অ্যাড করুন</string>
     <string name="vid_add_video_to_queue">কিউতে অ্যাড করুন</string>
     <string name="vid_ai_hidden_artists_header">আর্টিস্ট</string>
-    <string name="vid_ai_list_source_default">ফ্লো</string>
+    <string name="vid_ai_list_source_default">Flow</string>
     <string name="vid_ai_report_name_hint">নাম</string>
     <string name="vid_album_label">অ্যালবাম</string>
-    <string name="vid_app_name">ফ্লো</string>
+    <string name="vid_app_name">Dezzy</string>
     <string name="vid_appearance_category_all">সব</string>
     <string name="vid_appearance_customizer_reset">রিসেট</string>
     <string name="vid_appearance_title">স্টাইল</string>
@@ -906,7 +906,7 @@
     <string name="widget_np_preview_artist">আর্টিস্ট</string>
     <string name="widget_np_preview_title">টাইটেল</string>
     <string name="wrapped_create_playlist">প্লেলিস্ট তৈরি করুন</string>
-    <string name="wrapped_intro_title">ফ্লো</string>
+    <string name="wrapped_intro_title">Dezzy</string>
     <string name="xmix_length">গানের লেন্থ</string>
     <string name="xmix_off">অফ</string>
     <string name="yt_integration_chip_albums">অ্যালবাম</string>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rebound_sync">Синхронизация: %d мс</string>
+    <string name="rebound_sync_hint">Звук запаздывает? Нажмите +</string>
+    <string name="rebound_sync_less">Меньше задержка</string>
+    <string name="rebound_sync_more">Больше задержка</string>
+</resources>

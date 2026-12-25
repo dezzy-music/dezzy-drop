@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="import_notice_added_missing">
+        <item quantity="other">Đã thêm %1$d bài mới vào “%2$s”. Không tìm thấy %3$d bài khác trên YouTube Music</item>
+    </plurals>
+    <plurals name="import_notice_added">
+        <item quantity="other">Đã thêm %1$d bài mới vào “%2$s”</item>
+    </plurals>
+    <plurals name="import_notice_missing">
+        <item quantity="other">Không tìm thấy %1$d bài mới trên YouTube Music</item>
+    </plurals>
+    <plurals name="import_notice_many_current">
+        <item quantity="other">%1$d danh sách phát đã nhập của bạn đều mới nhất</item>
+    </plurals>
+    <string name="update_notice_available">Đã có Dezzy %1$s</string>
+</resources>

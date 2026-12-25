@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="livetv_tv_opening">正在电视上打开…</string>
+    <string name="livetv_tv_timeout">电视打开此频道用时过长，将继续在手机上播放。</string>
+    <string name="livetv_tv_close">关闭</string>
+</resources>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rebound_title">Pantul</string>
+    <string name="rebound_streak">RANGKAIAN x%d</string>
+    <string name="rebound_escaped">LOLOS!</string>
+    <string name="rebound_again">Lagi</string>
+    <string name="atmosphere_title">Atmosfer</string>
+    <string name="atmosphere_underwater">Di bawah air</string>
+    <string name="atmosphere_next_room">Kamar sebelah</string>
+    <string name="atmosphere_ethereal">Drop halus</string>
+    <string name="atmosphere_cathedral">Katedral</string>
+    <string name="atmosphere_muffled">Teredam</string>
+</resources>

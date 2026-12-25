@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="txt_b_flac_lossless">FLAC · kayıpsız</string>
+    <string name="txt_b_original_lossless">Orijinal · kayıpsız</string>
+    <string name="txt_b_kbps">%1$d Kbps</string>
+    <string name="txt_b_not_available">Yok</string>
+    <string name="txt_b_resample_failed">Ses yeniden örneklenemedi: %1$s</string>
+    <string name="txt_b_fingerprint_failed">Parmak izi oluşturulamadı: %1$s</string>
+    <string name="txt_b_shader_missing">%1$s modülün içinde yok</string>
+    <string name="txt_b_shader_too_big">%1$s, %2$d KB sınırından büyük</string>
+    <string name="txt_b_shader_convert_failed">%1$s: gölgelendirici bu Android sürümüne dönüştürülemedi</string>
+    <string name="txt_b_shader_nested">%1$s: iç içe gölgelendirici girişleri Android 13 gerektirir</string>
+    <string name="txt_b_engine_error">motor hatası</string>
+    <string name="txt_b_listenbrainz_answered">ListenBrainz %1$d yanıtı verdi</string>
+    <string name="txt_b_navidrome_not_installed">Navidrome paketi yüklü değil.</string>
+    <string name="txt_b_navidrome_unreachable">Navidrome sunucusuna ulaşılamadı.</string>
+    <string name="txt_b_asking_license">Bu telefonda lisans isteniyor…</string>
+    <string name="txt_b_decoding_start">Şarkının başı sessizce çözülüyor…</string>
+    <string name="txt_b_asking_lyrics">%1$s kaynağından şarkı sözleri isteniyor…</string>
+    <string name="txt_b_no_lyrics_for">“%1$s” için şarkı sözü yok</string>
+    <string name="txt_b_asking_about_song">%1$s kaynağına şarkı soruluyor…</string>
+    <string name="txt_b_nothing_about">“%1$s” hakkında hiçbir şey yok</string>
+    <string name="txt_b_written_by">%1$s tarafından yazıldı</string>
+    <string name="txt_b_says_about">ne hakkında olduğunu söylüyor</string>
+    <string name="txt_b_empty_answer">İçi boş bir yanıt</string>
+    <plurals name="txt_b_timed_lines">
+        <item quantity="one">%1$d zamanlı satır · “%2$s”</item>
+        <item quantity="other">%1$d zamanlı satır · “%2$s”</item>
+    </plurals>
+    <plurals name="txt_b_plain_lines">
+        <item quantity="one">%1$d düz satır · “%2$s”</item>
+        <item quantity="other">%1$d düz satır · “%2$s”</item>
+    </plurals>
+    <plurals name="txt_b_licensed">
+        <item quantity="one">Bu telefonda lisanslı (Widevine %1$s, %2$d anahtar)</item>
+        <item quantity="other">Bu telefonda lisanslı (Widevine %1$s, %2$d anahtar)</item>
+    </plurals>
+</resources>

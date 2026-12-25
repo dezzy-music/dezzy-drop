@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="smart_shuffle_off_text">목록 순서대로 재생해요.</string>
+    <string name="smart_shuffle_normal_text">내 곡만 섞어서 재생해요.</string>
+    <string name="smart_shuffle_smart">스마트</string>
+    <string name="smart_shuffle_smart_text">내 곡과 어울리는 새 곡을 함께 섞어 줘요.</string>
+    <string name="smart_shuffle_offline">인터넷이 필요해요. 연결되면 자동으로 돌아와요.</string>
+    <string name="smart_shuffle_amount">새 곡 비율</string>
+    <string name="smart_shuffle_amount_text">내 곡 %1$d곡당 1곡</string>
+    <string name="smart_shuffle_few">적게</string>
+    <string name="smart_shuffle_on_toast">스마트 셔플 켜짐</string>
+    <string name="smart_shuffle_for_list">이 목록용</string>
+    <string name="smart_shuffle_mixing">목록과 섞는 중</string>
+    <string name="smart_shuffle_add">목록에 추가</string>
+    <string name="smart_shuffle_remove">이 목록에 추천 안 함</string>
+    <string name="smart_shuffle_added">%1$s에 추가했어요</string>
+    <string name="smart_shuffle_removed">이 목록에는 다시 추천하지 않을게요</string>
+</resources>

@@ -71,7 +71,8 @@ class ReverbAudioProcessor(
 
     private fun room(atmosphere: com.mochyy.mochymusic.eq.AtmosphereSettings?): ReverbParams {
         if (atmosphere == null) return service.reverb
-        return ReverbParams(enabled = atmosphere.mix > 0f, mix = atmosphere.mix, roomSize = atmosphere.room,
+        // rebound lifts the room for an instant many times: it goes on underneath, so it is back at once and not after filling up again
+        return ReverbParams(enabled = atmosphere.mix > 0f || service.rebound != null, mix = atmosphere.mix, roomSize = atmosphere.room,
             damping = atmosphere.damping, wet = 0.72f, preDelayMs = 22f, lowCutHz = 135f)
     }
 

@@ -72,7 +72,7 @@
     <string name="storage_place_move_action">Déplacer et redémarrer</string>
 
     <string name="storage_export_sheet_title">Exporter les titres téléchargés</string>
-    <string name="storage_export_note">Ils sont copiés dans un dossier mochy-preserve à l\'emplacement choisi. Vos téléchargements restent où ils sont.</string>
+    <string name="storage_export_note">Ils sont copiés dans un dossier Dezzy-preserve à l\'emplacement choisi. Vos téléchargements restent où ils sont.</string>
     <string name="storage_export_layout_playlists">Musique et playlists</string>
     <string name="storage_export_layout_playlists_detail">Un dossier par playlist et pour vos titres favoris ; le reste va dans Music</string>
     <string name="storage_export_layout_albums">Albums</string>
@@ -82,7 +82,7 @@
     <string name="storage_export_pick">Choisir un dossier</string>
     <string name="storage_export_destination">Destination de l\'export</string>
     <string name="storage_export_to_card">Exporter vers %1$s</string>
-    <string name="storage_export_card_detail">Enregistre dans mochy-preserve sur votre carte mémoire</string>
+    <string name="storage_export_card_detail">Enregistre dans Dezzy-preserve sur votre carte mémoire</string>
     <string name="storage_export_pick_folder">Un autre dossier</string>
     <string name="storage_export_pick_folder_detail">Choisissez n\'importe quel dossier sur ce téléphone ou une carte mémoire</string>
     <string name="storage_export_progress">Exportation… %1$d sur %2$d</string>

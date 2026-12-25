@@ -116,4 +116,12 @@
     <string name="import_component_mirror_yt_title">Đồng thời tạo trên YouTube</string>
     <string name="import_component_mirror_yt_desc">Danh sách phát và lượt thích cũng sẽ được thêm vào tài khoản YouTube của bạn.</string>
     <string name="import_component_mirror_yt_sync_likes">Đồng bộ YouTube giữ lượt thích đồng nhất giữa hai bên, vì vậy các lượt thích này vẫn sẽ được thêm vào YouTube trong lần đồng bộ tiếp theo.</string>
+    <string name="import_sync_export_csv_desc">Bài đã thích và danh sách phát</string>
+    <string name="import_sync_export_csv_detail">Bài đã thích và danh sách phát, nhập lại từ Nhập → Sao lưu Dezzy</string>
+    <string name="import_sync_btn_ok">OK</string>
+    <string name="yt_sync_pull_history_desc">Lượt nghe từ các thiết bị khác sẽ gộp vào lịch sử Dezzy mỗi khi đồng bộ</string>
+    <string name="yt_sync_pull_history_now_desc">Chỉ thêm những lượt nghe Dezzy chưa có</string>
+    <string name="import_mochy_backup_desc">Tệp CSV từ Xuất sang Dezzy CSV. Khôi phục chính xác từng bài</string>
+    <string name="import_tunemymusic_csv_desc">Danh sách phát riêng tư, bài đã thích và mọi dịch vụ khác</string>
+    <string name="import_other_services_title">Amazon Music, SoundCloud, Pandora…</string>
 </resources>

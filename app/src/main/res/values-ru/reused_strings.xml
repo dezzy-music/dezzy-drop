@@ -1507,8 +1507,8 @@
     <string name="rc_story_weekday_favourite">- ваш любимый день для музыки</string>
     <string name="rebound_again">Снова</string>
     <string name="rebound_back">Назад</string>
-    <string name="rebound_restart">Перезапустить</string>
-    <string name="rebound_title">Бундекс</string>
+    <string name="rebound_restart">Заново</string>
+    <string name="rebound_title">Отскок</string>
     <string name="recap_not_yet_date">%1$s %2$d, когда послушаете %3$d треков</string>
     <string name="recap_not_yet_missing">когда послушаете ещё %1$d %2$s в этом месяце</string>
     <string name="recap_not_yet_single">когда послушаете хотя бы один трек</string>

@@ -30,6 +30,7 @@ import com.mochyy.mochymusic.backend.CatalogBackend
 import com.mochyy.mochymusic.module.catalog.SearchFilter
 import com.mochyy.mochymusic.module.catalog.SongItem
 import com.mochyy.mochymusic.timemachine.TimeMachineEpochs
+import com.mochyy.mochymusic.timemachine.TimeMachineRules
 import com.mochyy.mochymusic.ui.component.viaje.Viaje3dState
 import com.mochyy.mochymusic.ui.component.viaje.ViajePhase
 import com.mochyy.mochymusic.ui.component.viaje.ViajePill
@@ -83,6 +84,7 @@ private fun Viaje3dState.showEpoch(epoch: TimeMachineEpochs.Epoch, songs: List<S
 /**
  * The era picker over the shared 3D page [viaje].
  * @param startIndex the era shown first (an index of [TimeMachineEpochs.all])
+ * @param exactYear a year picked on the ruler with no music of yours: its era shows that year instead of its first one (0 = none)
  * @param onSettled the era the person stopped on, to remember it
  * @param onList the person wants to hear music of that era
  */
@@ -90,6 +92,7 @@ private fun Viaje3dState.showEpoch(epoch: TimeMachineEpochs.Epoch, songs: List<S
 internal fun TimeMachineEpochsStage(
     viaje: Viaje3dState,
     startIndex: Int,
+    exactYear: Int,
     today: LocalDate,
     reduced: Boolean,
     onSettled: (Int) -> Unit,
@@ -102,14 +105,15 @@ internal fun TimeMachineEpochsStage(
     val ready = viaje.phase == ViajePhase.Ready
     val palette = LocalAppPalette.current
     val covers = remember { mutableStateMapOf<Int, List<SongItem>>() }
-    val dateText = epochDate(all[page])
+    val exactIndex = if (exactYear == 0) -1 else TimeMachineEpochs.indexOf(exactYear)
+    val dateText = if (page == exactIndex) exactYear.toString() else epochDate(all[page])
 
     // only the era in view is looked up, and only once the swipe has rested a moment
     LaunchedEffect(page) {
         onSettled(page)
         if (covers.containsKey(page)) return@LaunchedEffect
         delay(300)
-        val query = TimeMachineEpochs.searchFor(all[page], today.year) ?: return@LaunchedEffect
+        val query = (if (page == exactIndex) TimeMachineRules.hitsQuery(exactYear) else TimeMachineEpochs.searchFor(all[page], today.year)) ?: return@LaunchedEffect
         val found = withContext(Dispatchers.IO) {
             CatalogBackend.search(query, SearchFilter.FILTER_SONG).getOrNull()?.items?.filterIsInstance<SongItem>()?.distinctBy { it.id }?.take(6)
         }
@@ -133,7 +137,7 @@ internal fun TimeMachineEpochsStage(
                 verticalArrangement = Arrangement.Bottom,
             ) {
                 ViajeText(stringResource(e.deviceRes), color = palette.secondary, size = 15, maxLines = 1)
-                ViajeTitle(epochDate(e), Modifier.padding(top = 2.dp), size = 72)
+                ViajeTitle(if (i == exactIndex) exactYear.toString() else epochDate(e), Modifier.padding(top = 2.dp), size = 72)
                 ViajeText(stringResource(e.titleRes), Modifier.padding(top = 6.dp), size = 20, color = palette.primary, maxLines = 2)
                 ViajeText(stringResource(e.lineRes), Modifier.padding(top = 4.dp), size = 15)
             }
@@ -142,7 +146,7 @@ internal fun TimeMachineEpochsStage(
         val railLabel = stringResource(R.string.epocas_pager_cd, stringResource(all[page].deviceRes), page + 1, all.size)
         ViajeRail(all.size, page, Modifier.align(Alignment.CenterEnd).semantics { contentDescription = railLabel })
         val e = all[page]
-        val year = TimeMachineEpochs.hitsYear(e, today.year)
+        val year = if (page == exactIndex) exactYear else TimeMachineEpochs.hitsYear(e, today.year)
         Row(Modifier.align(Alignment.BottomCenter).fillMaxWidth().padding(start = 24.dp, end = 24.dp, bottom = tmBottomInset() + 16.dp)) {
             if (TimeMachineEpochs.searchFor(e, today.year) != null) {
                 ViajePill(

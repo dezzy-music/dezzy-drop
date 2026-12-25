@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rebound_streak">연속 x%d</string>
+    <string name="rebound_escaped">탈출!</string>
+    <string name="atmosphere_title">분위기</string>
+    <string name="atmosphere_ethereal">몽환적 드롭</string>
+    <string name="atmosphere_muffled">먹먹하게</string>
+</resources>

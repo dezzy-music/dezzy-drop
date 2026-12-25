@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="radio_experience_detail">Các đài phát trực tiếp từ khắp nơi trên thế giới</string>
+    <string name="radio_search">Tìm đài radio</string>
+    <string name="radio_search_hint">Tên, thành phố hoặc thể loại</string>
+    <string name="radio_favorites">Yêu thích của bạn</string>
+    <string name="radio_favorites_empty">Nhấn vào trái tim trên một đài để lưu lại đây.</string>
+    <string name="radio_popular">Phổ biến tại %1$s</string>
+    <string name="radio_see_all">Xem tất cả ›</string>
+    <string name="radio_recent">Đài gần đây</string>
+    <string name="radio_country">Chọn quốc gia</string>
+    <string name="radio_country_label">%1$s %2$s</string>
+    <string name="radio_stations">Đài phát</string>
+    <string name="radio_stations_for">Đài cho %1$s</string>
+    <string name="radio_catalog_credit">Hơn 50.000 đài từ radio-browser.info</string>
+    <string name="radio_vote_counts">%1$s ♥ · %2$s lượt phát</string>
+    <string name="radio_bitrate">%1$d kbps</string>
+    <string name="radio_offline">Không có kết nối internet.</string>
+    <string name="radio_catalog_error">Không tải được danh mục radio.</string>
+    <string name="radio_station_down">Đài này hiện không khả dụng. Hãy thử đài khác.</string>
+    <string name="radio_empty">Không tìm thấy đài nào.</string>
+    <string name="radio_favorite">Yêu thích</string>
+    <string name="radio_sleep">Hẹn giờ tắt</string>
+    <string name="radio_search_song">Tìm bài hát trong Dezzy</string>
+    <string name="radio_track_history">Những bài đã phát</string>
+    <string name="radio_history_empty">Bài hát sẽ hiện ở đây khi đài gửi tên bài.</string>
+    <string name="radio_save_song">+ Lưu</string>
+    <string name="radio_song_saved">Đã lưu vào Bài hát đã thích</string>
+    <string name="radio_song_missing">Không tìm thấy bài tương ứng trong Dezzy.</string>
+    <string name="radio_song_error">Không lưu được bài hát. Hãy thử lại.</string>
+    <string name="radio_on_station">trên %1$s</string>
+    <string name="radio_loading">Đang tải đài phát</string>
+    <string name="radio_genre_pop">Pop</string>
+    <string name="radio_genre_rock">Rock</string>
+    <string name="radio_genre_lofi">Lo-fi</string>
+    <string name="radio_genre_jazz">Jazz</string>
+</resources>

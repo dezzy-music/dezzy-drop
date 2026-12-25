@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="profile_light_listening_summary">감상 시간 %1$d시간 %2$d분</string>
+</resources>

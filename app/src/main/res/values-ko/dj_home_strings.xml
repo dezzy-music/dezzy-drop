@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dj_card_tagline">내 DJ · %1$s</string>
+    <string name="dj_card_today">오늘은 %1$s 느낌으로 틀어 드릴게요.</string>
+    <string name="dj_card_join3">%1$s, %2$s, %3$s</string>
+    <string name="dj_card_today_none">평소 듣는 곡으로 세션을 구성해 드려요.</string>
+    <string name="dj_card_today_short">오늘: %1$s 외 %2$d개</string>
+    <string name="dj_card_today_short_one">오늘: %1$s</string>
+    <string name="dj_card_mood_cd">분위기 고르기, 현재 %1$s</string>
+    <string name="dj_card_open_cd">내 DJ, 부스 열기</string>
+    <string name="dj_card_on_air">방송 중 · %1$s</string>
+    <string name="dj_card_open">부스 열기</string>
+    <string name="dj_card_follows">다음 곡: %1$s.</string>
+    <plurals name="dj_card_talk_in">
+        <item quantity="other">%1$d곡 뒤에 다시 말할게요.</item>
+    </plurals>
+    <string name="dj_card_end_title">세션을 종료할까요?</string>
+    <string name="dj_card_end_body">음악은 계속 나오고, DJ만 말을 멈춰요.</string>
+    <string name="dj_card_keep">계속하기</string>
+    <string name="dj_card_first_label">내 DJ 만나기</string>
+    <string name="dj_card_first_title">안녕,\n내가 네 DJ야</string>
+    <string name="dj_card_first_body">평소 듣는 음악으로 세션을 만들고 곡 사이에 이야기해 줘요. 본인의 API 키를 연결해 사용해요.</string>
+    <string name="dj_card_first_short">개인 API 키 사용</string>
+    <string name="dj_card_meet">만나 보기</string>
+    <string name="dj_card_offline_tag">내 DJ · %1$s · 오프라인</string>
+    <string name="dj_card_offline_title">연결 없음</string>
+    <string name="dj_card_offline_body">저장된 음악을 들려 주고, 네트워크가 돌아오면 다시 목소리로 돌아올게요.</string>
+    <string name="dj_card_offline_start">저장된 음악으로 시작</string>
+    <string name="dj_card_offline_none">DJ가 세션을 만들 수 있게 연결해 주세요</string>
+    <string name="dj_card_offline_short">저장된 음악이 계속 재생돼요</string>
+</resources>

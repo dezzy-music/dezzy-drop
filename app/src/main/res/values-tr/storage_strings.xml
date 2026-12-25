@@ -60,7 +60,7 @@
     <string name="storage_place_move_cache_message">Şu anki önbelleğin temizlenir ve Dezzy yeniden başlar, sonra çaldığın şarkılar yeni yerde tutulur.</string>
     <string name="storage_place_move_action">Taşı ve yeniden başlat</string>
     <string name="storage_export_sheet_title">İndirilen şarkıları dışa aktar</string>
-    <string name="storage_export_note">Seçtiğin yerin içindeki bir mochy-preserve klasörüne kopyalanırlar. İndirmelerin olduğu yerde kalır.</string>
+    <string name="storage_export_note">Seçtiğin yerin içindeki bir Dezzy-preserve klasörüne kopyalanırlar. İndirmelerin olduğu yerde kalır.</string>
     <string name="storage_export_layout_playlists">Müzik ve çalma listeleri</string>
     <string name="storage_export_layout_playlists_detail">Her çalma listesi ve beğenilen şarkıların için bir klasör, gerisi Müzik\'e gider</string>
     <string name="storage_export_layout_albums">Albümler</string>
@@ -95,4 +95,15 @@
     <string name="storage_import_title">Kütüphanen değiştirilsin mi?</string>
     <string name="storage_import_message">Şu an Dezzy\'deki her şey dışa aktarımın içindekilerle değiştirilir; kütüphanen, geçmişin, indirmelerin ve ayarların dahil. Girişlerin olduğu gibi kalır. Dezzy bitirmek için bir kez yeniden başlar.</string>
     <string name="storage_import_action">.zip dosyasını seç</string>
+    <string name="storage_legend_local_covers">Yerel şarkı kapakları</string>
+    <string name="storage_clear_local_covers">Yerel şarkı kapaklarını temizle</string>
+    <string name="storage_local_covers_detail">Müzik dosyalarından kaydedilen %1$s görsel</string>
+    <string name="storage_clear_local_covers_title">Yerel şarkı kapakları temizlensin mi?</string>
+    <string name="storage_clear_local_covers_message">Dezzy\'nin müzik dosyalarından kaydettiği görseller silinir. Şarkılarına ve orijinal dosyalara dokunulmaz. Bir şarkıyı çaldığında görseli geri gelir ve Kitaplık → Yerel → Yeniden tara hepsini geri getirir.</string>
+    <string name="storage_clear_local_covers_action">Kapakları temizle</string>
+    <string name="storage_export_destination">Nereye dışa aktarılsın</string>
+    <string name="storage_export_to_card">%1$s konumuna dışa aktar</string>
+    <string name="storage_export_card_detail">Hafıza kartındaki Dezzy-preserve klasörüne kaydeder</string>
+    <string name="storage_export_pick_folder">Başka bir klasör</string>
+    <string name="storage_export_pick_folder_detail">Bu telefondaki veya hafıza kartındaki herhangi bir klasörü seç</string>
 </resources>

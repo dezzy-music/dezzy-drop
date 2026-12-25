@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="recon_about_song">Şarkı hakkında</string>
+    <string name="recon_attempt_body">Deneme %1$d / %2$d. Bir şey yapmana gerek yok.</string>
+    <string name="recon_blocked">O uygulama dinlenmesine izin vermiyor</string>
+    <string name="recon_blocked_body">Ya da hiçbir şey çalmıyordu. Telefonun hoparlörü açıksa mikrofon duyabilir.</string>
+    <string name="recon_by_words">Sözlere göre ara</string>
+    <string name="recon_go_on">Dezzy\'de devam et</string>
+    <string name="recon_go_on_from">%1$s noktasından devam et</string>
+    <string name="recon_keep">Beklemeye devam et</string>
+    <string name="recon_listen_other">Başkasını dinle</string>
+    <string name="recon_listening_body">Zaten arıyorum. Netse saniyeler sürer.</string>
+    <string name="recon_match_most">neredeyse tamamı eşleşiyor</string>
+    <string name="recon_match_part">bir kısmı eşleşiyor</string>
+    <string name="recon_no_lyrics">Bu şarkının sözlerini bulamadım</string>
+    <string name="recon_noisy_title">Gürültü var, temizliyorum</string>
+    <string name="recon_none_title">Bu sefer tanıyamadım</string>
+    <string name="recon_none_body">%1$d saniye dinledim ve %2$d kez denedim. Hoparlöre yaklaş, sesini aç ve etraftaki ses ve gürültüden uzak dur.</string>
+    <string name="recon_offline_body">Bağlantı yok ve indirmelerinin arasında da değil.</string>
+    <string name="recon_party_discard">At</string>
+    <string name="recon_party_empty">Henüz bir şey çalmadı. Telefonu kilitleyebilirsin, dinlemeye devam ediyorum.</string>
+    <string name="recon_party_finish">Bitir ve çalma listesini kaydet</string>
+    <string name="recon_party_go_on">Dinlemeye devam et</string>
+    <string name="recon_party_hours_short">%1$d sa</string>
+    <string name="recon_party_intro">Çalan her şarkıyı saatiyle birlikte yazarım ve sonunda sana çalma listesini bırakırım. Dinlerken her zaman bir bildirim görürsün. Mikrofonu ve biraz pil kullanır.</string>
+    <string name="recon_party_list">Parti %1$s</string>
+    <string name="recon_party_not_saved">Çalma listesini kaydedemedim. Şarkıların hâlâ burada, internet varken tekrar dene.</string>
+    <string name="recon_party_notice">Parti modu dinliyor</string>
+    <string name="recon_party_over">Parti bitti</string>
+    <string name="recon_party_save">Çalma listesini kaydet</string>
+    <string name="recon_party_since">%1$s saatinden beri dinleniyor · %2$s saatinde kapanır</string>
+    <string name="recon_party_start">Partiyi başlat</string>
+    <string name="recon_party_title">Parti modu</string>
+    <string name="recon_party_turns_off">Kendi kendine kapanma süresi:</string>
+    <string name="recon_party_until">%1$s saatinde kapanır</string>
+    <string name="recon_phone_body">Mikrofon olmadan tanıyorum. Bazı uygulamalar buna izin vermez.</string>
+    <string name="recon_phone_title">Başka bir uygulamada çalıyor</string>
+    <string name="recon_source_around">Çevreden</string>
+    <string name="recon_source_party">Parti</string>
+    <string name="recon_to_dj">DJ\'e gönder</string>
+    <string name="recon_use_mic">Mikrofonu kullan</string>
+    <string name="recon_waiting_found">%1$s · bekleyen seslerinden biriydi</string>
+    <string name="recon_waiting_title">Sonraya saklandı</string>
+    <string name="recon_words_again">Tekrar söyle</string>
+    <string name="recon_words_body">Tam olmasa bile sözlerden birkaç kelime yeterli.</string>
+    <string name="recon_words_example">hatırladığın kelimeleri söyle</string>
+    <string name="recon_words_failed">Arama yapamadım. İnternetini kontrol edip tekrar dene.</string>
+    <string name="recon_words_found">Bunlardan biri mi?</string>
+    <string name="recon_words_none">Bu kelimelerle hiçbir şey bulamadım</string>
+    <string name="recon_words_say">Söyle</string>
+    <string name="recon_words_title">Bana bir kısmını söyle</string>
+    <string name="recon_words_write">Yaz</string>
+    <plurals name="recon_found_in">
+        <item quantity="one">%d saniyede buldum</item>
+        <item quantity="other">%d saniyede buldum</item>
+    </plurals>
+    <plurals name="recon_party_more_hours">
+        <item quantity="one">%d saat daha dinle</item>
+        <item quantity="other">%d saat daha dinle</item>
+    </plurals>
+    <plurals name="recon_party_saved">
+        <item quantity="one">%2$s listesine %1$d şarkı kaydedildi</item>
+        <item quantity="other">%2$s listesine %1$d şarkı kaydedildi</item>
+    </plurals>
+    <plurals name="recon_party_songs">
+        <item quantity="one">%d şarkı</item>
+        <item quantity="other">%d şarkı</item>
+    </plurals>
+    <plurals name="recon_waiting_count">
+        <item quantity="one">Bekleyen %d sesim var, bağlantı olduğunda kendim arayacağım.</item>
+        <item quantity="other">Bekleyen %d sesim var, bağlantı olduğunda kendim arayacağım.</item>
+    </plurals>
+</resources>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="podcast_viaje_word_detective">Detektif</string>
+    <string name="podcast_viaje_word_onair">Mengudara</string>
+    <string name="podcast_viaje_word_scene">Adegan</string>
+    <string name="podcast_viaje_word_take">Ambil</string>
+    <string name="podcast_viaje_word_roll">Putar</string>
+    <string name="podcast_viaje_word_tape">Dilarang melintas</string>
+    <string name="podcast_viaje_terror">Teror tengah malam</string>
+    <string name="podcast_viaje_terror_sub">Hanya untuk yang berani</string>
+    <string name="podcast_viaje_terror_query">horor</string>
+    <string name="podcast_viaje_wall">Semua pintu</string>
+    <string name="podcast_viaje_classic">Daftar klasik</string>
+    <string name="podcast_viaje_doors">Kembali ke pintu</string>
+    <string name="podcast_viaje_hint">Geser untuk ganti pintu, ketuk untuk membuka</string>
+    <string name="podcast_viaje_wall_hint">Ketuk pintu untuk memilih, geser untuk lainnya</string>
+    <string name="podcast_viaje_menu">Menu</string>
+    <string name="podcast_viaje_door_desc">Pintu: %1$s</string>
+</resources>

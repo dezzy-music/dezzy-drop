@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="recognize_tile_label">Nhận diện</string>
+    <string name="recognize_channel_listening">Đang nhận diện nhạc</string>
+    <string name="recognize_channel_result">Bài hát đã nhận diện</string>
+    <string name="recognize_listening_hint">Đưa điện thoại lại gần nguồn nhạc</string>
+    <string name="recognize_not_found">Không nhận diện được</string>
+    <string name="recognize_offline">Không có kết nối</string>
+    <string name="recognize_error">Đã xảy ra lỗi</string>
+    <string name="recognize_needs_permission">Dezzy cần quyền micrô để nghe</string>
+    <string name="recognize_bubble_hint">Nhấn để mở trong Dezzy</string>
+    <string name="recognize_bubble_cd_listening">Đang nhận diện nhạc. Kéo để di chuyển, thả vào chữ X để hủy.</string>
+    <string name="recognize_bubble_cd_found">%1$s của %2$s. Nhấn để mở trong Dezzy.</string>
+    <string name="recognize_recent_title">Nhận diện gần đây</string>
+    <string name="recognize_found">Đã tìm thấy</string>
+    <string name="recognize_play_in_app">Phát trong Dezzy</string>
+    <string name="recognize_another">Thử bài khác</string>
+    <string name="recognize_album">Album</string>
+    <string name="recognize_released">Phát hành</string>
+    <string name="recognize_label">Hãng đĩa</string>
+    <string name="recognize_genre">Thể loại</string>
+    <string name="recognize_open_shazam">Mở trong Shazam</string>
+    <string name="recognize_open_spotify">Mở trong Spotify</string>
+    <string name="recognize_open_apple_music">Mở trong Apple Music</string>
+    <string name="recognize_share_text">%1$s – %2$s</string>
+    <string name="recognize_result_missing">Kết quả này không còn nữa</string>
+    <string name="recognize_tips_title">Mẹo</string>
+    <string name="recognize_tip_volume">Tăng âm lượng nhạc lên</string>
+    <string name="recognize_tip_closer">Đưa lại gần loa hơn</string>
+    <string name="recognize_tip_noise">Tránh tiếng nói và tạp âm xung quanh</string>
+    <string name="recognize_search_words">Tìm bằng lời bài hát</string>
+    <string name="recognize_error_body">Hiện không tìm được bài hát. Hãy thử lại sau giây lát.</string>
+    <string name="recognize_permission_title">Quyền truy cập micrô</string>
+    <string name="recognize_permission_body">Dezzy lắng nghe tối đa 20 giây để tìm bài hát. Ứng dụng chỉ gửi dấu vân tay âm thanh ngắn, không bao giờ gửi bản thu gốc. Khi không có internet, âm thanh sẽ chờ trên điện thoại này cho đến khi tìm được rồi tự xóa.</string>
+    <string name="recognize_permission_allow">Cho phép micrô</string>
+    <string name="recognize_permission_denied_hint">Quyền micrô đang tắt. Hãy bật lại trong cài đặt ứng dụng.</string>
+    <string name="recognize_history_title">Bài hát đã nhận diện</string>
+    <string name="recognize_history_search">Tìm trong bài đã nhận diện</string>
+    <string name="recognize_history_empty">Chưa có gì ở đây. Hãy nhận diện một bài hát để nó xuất hiện.</string>
+    <string name="recognize_history_no_matches">Không có kết quả khớp</string>
+    <string name="recognize_clear_title">Xóa tất cả bài hát đã nhận diện?</string>
+    <string name="recognize_tile_card_title">Thêm vào cài đặt nhanh</string>
+    <string name="recognize_tile_card_body">Nhận diện nhạc từ bất kỳ ứng dụng nào chỉ bằng một chạm.</string>
+    <string name="recognize_bubble_card_title">Bong bóng khi đang nhận diện</string>
+    <string name="recognize_bubble_card_body">Hiện bong bóng nổi trên các ứng dụng khác. Cần quyền hiển thị trên ứng dụng khác.</string>
+    <string name="recognize_listening_cd">Đang nghe nhạc</string>
+</resources>

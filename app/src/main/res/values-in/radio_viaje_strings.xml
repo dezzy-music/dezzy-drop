@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="radio_viaje_enter">Masuk ke %1$s</string>
+    <string name="radio_viaje_tap_country">Putar dunia dan ketuk sebuah negara</string>
+    <string name="radio_viaje_spin_hint">Seret untuk memutar planet. Saat dilepas, negara di tengah akan ditandai.</string>
+    <string name="radio_viaje_antenna_hint">Geser untuk berpindah antar antena, ketuk satu untuk mendengarkan</string>
+    <string name="radio_viaje_city">Jelajahi %1$s</string>
+    <string name="radio_viaje_all">Daftar lengkap</string>
+    <string name="radio_viaje_map">Peta</string>
+    <string name="radio_viaje_menu">Menu</string>
+    <string name="radio_viaje_player">Buka pemutar</string>
+    <plurals name="radio_viaje_stations">
+        <item quantity="other">%1$s stasiun</item>
+    </plurals>
+</resources>

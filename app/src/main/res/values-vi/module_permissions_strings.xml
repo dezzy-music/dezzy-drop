@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="module_streaming_only">Chỉ phát trực tuyến</string>
+    <string name="module_lossless_required">Cần tai nghe có dây, USB hoặc Bluetooth LDAC</string>
+    <string name="module_lossless_codec">Codec Bluetooth hiện tại (%1$s)</string>
+    <string name="module_lossless_codec_unknown">Không rõ codec Bluetooth</string>
+    <string name="module_nearby_permission">Cho phép quyền Thiết bị ở gần</string>
+    <string name="module_only_bitchord">Mô-đun này chỉ hoạt động trên BitChord</string>
+    <string name="module_download_source_changed">Quá trình tải xuống phải bắt đầu lại vì nguồn đã thay đổi.</string>
+</resources>

@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="profiles_whos_listening">誰が聴きますか？</string>
+    <string name="profiles_or">または</string>
+    <string name="profiles_create_new">新しいプロフィールを作成</string>
+    <string name="profiles_unnamed">名前なし</string>
+    <string name="profiles_locked_cd">パスコードあり</string>
+    <string name="profiles_enter_passcode">パスコードを入力</string>
+    <plurals name="profiles_wrong_passcode">
+        <item quantity="other">違います。あと %1$d 回間違えるとしばらく待機になります。</item>
+    </plurals>
+    <string name="profiles_wait">試行回数が多すぎます。%1$s 後にお試しください。</string>
+    <plurals name="profiles_seconds">
+        <item quantity="other">%1$d 秒</item>
+    </plurals>
+    <string name="profiles_forgot">パスコードをお忘れですか？</string>
+    <string name="profiles_answer_hint">回答</string>
+    <string name="profiles_answer_wrong">回答が一致しません。</string>
+    <string name="profiles_answer_wait">試行回数が多すぎます。少し待ってから再試行してください。</string>
+    <string name="profiles_passcode_removed">パスコードを削除しました。「プロフィールを編集」から新しく設定できます。</string>
+    <string name="profiles_create_title">新しいプロフィールを作成</string>
+    <string name="profiles_passcode">パスコード</string>
+    <string name="profiles_passcode_optional">任意・6桁。設定しない場合は空欄のままにしてください。</string>
+    <string name="profiles_mochy_page">Dezzy ページ</string>
+    <string name="profiles_edit_home">ホームを編集</string>
+    <string name="profiles_switch_to">切り替え</string>
+    <string name="edit_home_subtitle">ドラッグで並べ替え、左スワイプで削除</string>
+    <string name="edit_home_hidden">元に戻す</string>
+    <string name="edit_home_remove_cd">カテゴリを削除</string>
+    <string name="edit_home_add_cd">カテゴリを追加</string>
+    <string name="edit_home_reorder_cd">ドラッグして並べ替え</string>
+    <string name="home_section_recommendations">あなたへのおすすめ</string>
+    <string name="home_section_discover_feed">発見フィード</string>
+    <string name="profiles_exported">プロフィールをエクスポートしました</string>
+    <string name="profiles_delete_body">ライブラリ、履歴、設定、ログイン情報、ダウンロードがこのスマホから削除されます。元に戻せません。</string>
+    <string name="profiles_delete_last_body">これが最後のプロフィールです。すべて削除され、Dezzyは初期設定からやり直しになります。元に戻せません。</string>
+    <string name="profiles_delete_passcode">削除するにはパスコードを入力してください</string>
+    <string name="profiles_set_passcode">パスコードを設定</string>
+    <string name="profiles_change_passcode">パスコードを変更</string>
+    <string name="profiles_remove_passcode">パスコードを削除</string>
+    <string name="profiles_add_backup_question">予備の質問を追加</string>
+    <string name="profiles_change_backup_question">予備の質問を変更</string>
+    <string name="profiles_passcode_current">現在のパスコードを入力</string>
+    <string name="profiles_passcode_new">6桁のパスコードを入力</string>
+    <string name="profiles_passcode_repeat">もう一度入力</string>
+    <string name="profiles_passcode_mismatch">一致しませんでした。もう一度お試しください。</string>
+    <string name="profiles_passcode_saved">パスコードを保存しました</string>
+    <string name="profiles_passcode_removed_plain">パスコードを削除しました</string>
+    <string name="profiles_backup_title">予備の質問</string>
+    <string name="profiles_backup_body">パスコードを忘れた場合、正しい回答でロック解除できます。</string>
+    <string name="profiles_backup_question_hint">あなただけがわかる質問</string>
+    <string name="profiles_backup_saved">予備の質問を保存しました</string>
+</resources>

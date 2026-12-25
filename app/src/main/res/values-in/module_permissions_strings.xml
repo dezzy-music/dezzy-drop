@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="module_streaming_only">Hanya streaming</string>
+    <string name="module_lossless_required">Memerlukan headphone kabel, USB, atau Bluetooth LDAC</string>
+    <string name="module_lossless_codec">Kodek Bluetooth saat ini (%1$s)</string>
+    <string name="module_lossless_codec_unknown">Kodek Bluetooth tidak diketahui</string>
+    <string name="module_nearby_permission">Izinkan akses Perangkat di sekitar</string>
+    <string name="module_only_bitchord">Modul ini hanya berfungsi di BitChord</string>
+    <string name="module_download_source_changed">Unduhan harus dimulai ulang karena sumbernya berubah.</string>
+</resources>

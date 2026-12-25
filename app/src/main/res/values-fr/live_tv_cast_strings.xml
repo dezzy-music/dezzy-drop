@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="livetv_tv_opening">Ouverture sur votre télé…</string>
+    <string name="livetv_tv_timeout">La télé a mis trop de temps à ouvrir cette chaîne. Elle continue sur votre téléphone.</string>
+    <string name="livetv_tv_close">Fermer</string>
+</resources>

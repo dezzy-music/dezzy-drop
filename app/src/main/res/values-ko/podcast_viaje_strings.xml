@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="podcast_viaje_word_detective">탐정</string>
+    <string name="podcast_viaje_word_onair">방송 중</string>
+    <string name="podcast_viaje_word_scene">장면</string>
+    <string name="podcast_viaje_word_take">테이크</string>
+    <string name="podcast_viaje_word_roll">롤</string>
+    <string name="podcast_viaje_word_tape">출입 금지</string>
+    <string name="podcast_viaje_terror">자정의 공포</string>
+    <string name="podcast_viaje_terror_sub">용감한 분만</string>
+    <string name="podcast_viaje_terror_query">공포</string>
+    <string name="podcast_viaje_wall">모든 문</string>
+    <string name="podcast_viaje_classic">기본 목록</string>
+    <string name="podcast_viaje_doors">문으로 돌아가기</string>
+    <string name="podcast_viaje_hint">스와이프해 문을 바꾸고 탭해서 여세요</string>
+    <string name="podcast_viaje_wall_hint">문을 탭해 선택하고 스와이프해 더 보세요</string>
+    <string name="podcast_viaje_door_desc">문: %1$s</string>
+</resources>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="catalog_unavailable">Tạm thời không khả dụng</string>
+    <string name="catalog_from">Danh mục: %1$s</string>
+    <string name="catalog_sources_title">Nguồn danh mục</string>
+    <string name="catalog_sources_body">Cửa hàng gom mô-đun từ các danh mục GitHub này mà không trùng lặp. Danh mục có sẵn có thể tắt nhưng không thể xóa.</string>
+    <string name="catalog_factory">Danh mục có sẵn</string>
+    <string name="catalog_remove">Xóa</string>
+    <string name="catalog_add_hint">Địa chỉ của một tệp catalog.json khác</string>
+    <string name="catalog_add_rejected">Địa chỉ đó không hoạt động, đã có trong danh sách, hoặc bạn đã đạt giới hạn tối đa.</string>
+    <string name="catalog_add">Thêm danh mục</string>
+</resources>

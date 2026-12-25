@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="modules_link_json_no_purpose">Tautan itu adalah file JSON, tetapi tidak menjelaskan fungsinya. Modul membutuhkan sumber daya (seperti lirik, pencarian, atau aliran), tampilan, atau efek audio.</string>
+    <string name="modules_link_json_list">Tautan itu adalah daftar tautan. Buka sendiri untuk menambahkan semuanya sekaligus.</string>
+</resources>

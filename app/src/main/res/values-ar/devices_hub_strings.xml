@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="devices_hub_title">الأجهزة</string>
+    <string name="devices_hub_here">يعمل هنا</string>
+    <string name="devices_hub_bluetooth">أيضًا عبر البلوتوث</string>
+    <string name="devices_hub_bluetooth_here">متصل بهذا الهاتف</string>
+    <string name="devices_hub_remote_off">فعّل التحكم عن بُعد من الخيارات</string>
+    <string name="devices_hub_back_here">العودة إلى هذا الهاتف</string>
+    <string name="devices_hub_from_other">أو من الجهاز الآخر</string>
+    <string name="devices_hub_tv_note">أجهزة تلفاز Chromecast وRoku لا تحتاج إلى رمز، فهي تظهر على الرادار تلقائيًا.</string>
+    <string name="devices_hub_open_detail">الهواتف وأجهزة الكمبيوتر والتلفاز في مكان واحد</string>
+</resources>

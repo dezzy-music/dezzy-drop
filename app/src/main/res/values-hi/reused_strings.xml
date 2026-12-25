@@ -842,7 +842,7 @@
     <string name="join">शामिल हों</string>
     <string name="join_room">शामिल हों</string>
     <string name="karaoke">काराक</string>
-    <string name="kick_user">Kick के बारे में</string>
+    <string name="kick_user">बाहर निकालें</string>
     <string name="lab_back">पीछे</string>
     <string name="lab_effect_loudness">प्रबलता</string>
     <string name="lab_effect_playback">Playback के बारे में</string>
@@ -1439,7 +1439,7 @@
     <string name="rebound_again">फिर से</string>
     <string name="rebound_back">पीछे</string>
     <string name="rebound_restart">पुनः शुरू</string>
-    <string name="rebound_title">बूंद</string>
+    <string name="rebound_title">उछाल</string>
     <string name="recent_search_artist">कलाकार</string>
     <string name="recent_searches">हाल की खोज</string>
     <string name="recent_searches_clear">स्पष्ट</string>
@@ -4700,7 +4700,7 @@
     <string name="vid_recap_formats_title">आप कैसे देखते हैं</string>
     <string name="vid_recap_history_subtitle">अनुमानित: पुनर्कथन की गिनती शुरू होने से पहले से आपके इतिहास में प्रति चैनल वीडियो</string>
     <string name="vid_recap_history_title">आपके देखने के इतिहास से</string>
-    <string name="vid_recap_insight_early_bird">जल्दी उठ कर काम शुरू करने वाला व्यक्ति</string>
+    <string name="vid_recap_insight_early_bird">सुबह जल्दी उठने वाले</string>
     <string name="vid_recap_insight_early_bird_body">आप दिन की शुरुआत जल्दी करना पसंद करते हैं</string>
     <string name="vid_recap_insight_explorer">Explorer के बारे में</string>
     <string name="vid_recap_insight_explorer_body">आपको बहुत सारे नए चैनल और कलाकार मिले</string>
@@ -6140,7 +6140,7 @@
     <string name="vid_widget_week_title">पिछले 7 दिन</string>
     <string name="vid_widget_week_top_artist">इस महीने के शीर्ष कलाकार</string>
     <string name="vid_you">आप</string>
-    <string name="vid_your_interests_desc">आपके द्वारा चुने गए विषय फ्लो को बेहतर सामग्री अनुशंसित करने में मदद करते हैं। विषयों को जोड़ने या हटाने के लिए नीचे टैप करें।</string>
+    <string name="vid_your_interests_desc">अपने सुझावों को आकार देने के लिए विषय चुनें।</string>
     <string name="vid_your_interests_title">आपकी रुचियाँ</string>
     <string name="vid_your_playlists_header">आपकी प्लेलिस्ट</string>
     <string name="video_mode_close_player">निकट खिलाड़ी</string>

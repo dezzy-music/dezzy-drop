@@ -93,7 +93,7 @@
     <string name="podcast_genre_science">Wissenschaft</string>
     <string name="podcast_genre_society">Gesellschaft &amp; Kultur</string>
     <string name="podcast_genre_sports">Sport</string>
-    <string name="podcast_genre_tv_film">TV &amp; Film</string>
+    <string name="podcast_genre_tv_film">Fernsehen &amp; Film</string>
     <string name="podcast_genre_technology">Technik</string>
     <string name="podcast_genre_true_crime">True Crime</string>
 </resources>

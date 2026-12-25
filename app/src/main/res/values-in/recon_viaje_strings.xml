@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="recon_about_song">Tentang lagu</string>
+    <string name="recon_attempt_body">Percobaan %1$d dari %2$d. Anda tidak perlu melakukan apa pun.</string>
+    <string name="recon_blocked">Aplikasi itu tidak mengizinkan suaranya didengar</string>
+    <string name="recon_blocked_body">Atau tidak ada yang diputar. Jika speaker ponsel aktif, mikrofon bisa mendengarnya.</string>
+    <string name="recon_by_words">Cari lewat lirik</string>
+    <string name="recon_go_on">Lanjutkan di Dezzy</string>
+    <string name="recon_go_on_from">Lanjutkan dari %1$s</string>
+    <string name="recon_keep">Tetap menunggu</string>
+    <string name="recon_listen_other">Dengarkan lainnya</string>
+    <string name="recon_listening_body">Saya sudah mencarinya. Jika suaranya jelas, hanya butuh beberapa detik.</string>
+    <string name="recon_match_most">hampir semuanya cocok</string>
+    <string name="recon_match_part">sebagian cocok</string>
+    <string name="recon_no_lyrics">Tidak dapat menemukan lirik lagu ini</string>
+    <string name="recon_noisy_title">Ada kebisingan, sedang saya kurangi</string>
+    <string name="recon_none_title">Tidak dapat mengenalinya kali ini</string>
+    <string name="recon_none_body">Saya mendengarkan selama %1$d detik dan mencoba %2$d kali. Dekatkan ke speaker, besarkan volume, dan jauhi suara orang serta kebisingan.</string>
+    <string name="recon_offline_body">Tidak ada koneksi dan lagu ini tidak ada di unduhan Anda.</string>
+    <string name="recon_party_discard">Buang</string>
+    <string name="recon_party_empty">Belum ada lagu terdengar. Anda dapat mengunci ponsel, saya tetap mendengarkan.</string>
+    <string name="recon_party_finish">Akhiri dan simpan playlist</string>
+    <string name="recon_party_go_on">Lanjut mendengarkan</string>
+    <string name="recon_party_hours_short">%1$d j</string>
+    <string name="recon_party_intro">Saya mencatat setiap lagu yang terdengar beserta waktunya, lalu meninggalkan playlist-nya di akhir. Selama mendengarkan, notifikasi selalu tampil. Menggunakan mikrofon dan sedikit baterai.</string>
+    <string name="recon_party_list">Pesta %1$s</string>
+    <string name="recon_party_not_saved">Tidak dapat menyimpan playlist. Lagu-lagu Anda tetap ada, coba lagi saat ada internet.</string>
+    <string name="recon_party_notice">Mode pesta sedang mendengarkan</string>
+    <string name="recon_party_over">Pesta sudah berakhir</string>
+    <string name="recon_party_save">Simpan playlist</string>
+    <string name="recon_party_saving">Menyimpan…</string>
+    <string name="recon_party_since">Mendengarkan sejak %1$s · mati pukul %2$s</string>
+    <string name="recon_party_start">Mulai pesta</string>
+    <string name="recon_party_stop">Berhenti</string>
+    <string name="recon_party_title">Mode pesta</string>
+    <string name="recon_party_turns_off">Mati otomatis dalam</string>
+    <string name="recon_party_until">mati pukul %1$s</string>
+    <string name="recon_phone_body">Saya mengenalinya tanpa mikrofon. Beberapa aplikasi tidak mengizinkannya.</string>
+    <string name="recon_phone_title">Sedang diputar di aplikasi lain</string>
+    <string name="recon_source_around">Sekitar</string>
+    <string name="recon_source_party">Pesta</string>
+    <string name="recon_to_dj">Ke DJ</string>
+    <string name="recon_use_mic">Gunakan mikrofon</string>
+    <string name="recon_waiting_found">%1$s · itu salah satu suara yang menunggu</string>
+    <string name="recon_waiting_title">Disimpan untuk nanti</string>
+    <string name="recon_words_again">Ucapkan lagi</string>
+    <string name="recon_words_body">Beberapa kata lirik saja sudah cukup, meski tidak persis.</string>
+    <string name="recon_words_example">ucapkan kata yang Anda ingat</string>
+    <string name="recon_words_failed">Tidak dapat mencari. Periksa internet Anda lalu coba lagi.</string>
+    <string name="recon_words_found">Apakah salah satu dari ini?</string>
+    <string name="recon_words_none">Tidak ditemukan apa pun dengan kata tersebut</string>
+    <string name="recon_words_say">Ucapkan</string>
+    <string name="recon_words_title">Beritahu sepotong lirik</string>
+    <string name="recon_words_write">Tulis</string>
+    <plurals name="recon_found_in">
+        <item quantity="other">Ditemukan dalam %d detik</item>
+    </plurals>
+    <plurals name="recon_party_more_hours">
+        <item quantity="other">Dengarkan %d jam lagi</item>
+    </plurals>
+    <plurals name="recon_party_saved">
+        <item quantity="other">Menyimpan %1$d lagu di %2$s</item>
+    </plurals>
+    <plurals name="recon_party_songs">
+        <item quantity="other">%d lagu</item>
+    </plurals>
+    <plurals name="recon_waiting_count">
+        <item quantity="other">Ada %d suara menunggu dan akan dicari otomatis saat ada koneksi.</item>
+    </plurals>
+</resources>

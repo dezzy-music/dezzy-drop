@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="module_adds_catalog">Katalog &amp; pencarian</string>
+    <string name="module_adds_cover">Sampul</string>
+    <string name="module_adds_canvas">Canvas</string>
+    <string name="byos_offline_badge">Mode offline lokal</string>
+    <string name="byos_no_pack_title">Belum ada paket sumber terpasang</string>
+    <string name="byos_no_pack_body">Dezzy berjalan secara lokal offline sampai Anda menambahkan paket sumber .mochypck untuk streaming, pencarian, sampul, atau lirik.</string>
+    <string name="byos_import_pack">Impor .mochypck</string>
+    <string name="byos_open_modules">Kelola modul &amp; paket</string>
+    <string name="modules_pack_verified">Paket resmi terverifikasi</string>
+    <string name="modules_pack_community">Paket komunitas</string>
+    <string name="modules_pack_preinstalled">Praterpasang</string>
+    <string name="modules_pack_trust_title">Pasang paket komunitas?</string>
+    <string name="modules_pack_trust_body">File .mochypck ini tidak ditandatangani dengan kunci Dezzy. Kodenya berjalan di sandbox terkunci, jauh dari file, info masuk, dan kunci Anda, tetapi tetap melihat apa yang diminta Dezzy seperti lagu yang Anda cari. Hanya tambahkan paket dari orang yang Anda percaya.</string>
+    <string name="modules_pack_fingerprint">SHA-256: %1$s</string>
+    <string name="modules_pack_providers_count">%1$d penyedia disertakan</string>
+    <string name="modules_pack_invalid">File .mochypck tersebut tidak dapat diverifikasi: %1$s</string>
+    <string name="modules_choose_pack_or_zip">Pilih file .mochypck atau .zip</string>
+    <plurals name="modules_pack_brings">
+        <item quantity="other">Juga menambahkan %d modul</item>
+    </plurals>
+    <string name="modules_pack_module_in_pack">Termasuk dalam paket</string>
+    <string name="modules_pack_module_from_store">Dari toko modul</string>
+    <plurals name="modules_pack_remove_modules">
+        <item quantity="other">Juga hapus %d modul yang ditambahkan</item>
+    </plurals>
+    <string name="modules_pack_skipped">%1$s tidak ditambahkan: %2$s</string>
+    <string name="pack_module_broken">Terjadi kesalahan saat menambahkannya</string>
+    <string name="pack_module_store_failed">Tidak dapat mengambilnya dari toko modul</string>
+    <string name="pack_module_store_signed_out">Masuk ke toko modul untuk menambahkannya</string>
+    <string name="pack_module_not_a_module">Itu bukan sesuatu yang dapat ditambahkan paket</string>
+    <string name="pack_module_have_it">Anda sudah memilikinya</string>
+    <string name="cipher_byos_status_pack">Dikelola oleh paket sumber</string>
+    <string name="cipher_byos_status_none">Belum ada paket aliran terpasang</string>
+    <string name="cipher_byos_desc">Dekripsi aliran dan skrip pemutar berada di dalam paket backend .mochypck terpasang, bukan di inti Dezzy.</string>
+    <string name="cipher_byos_refresh_done">Meminta pemanasan ulang mesin aliran di paket aktif.</string>
+    <string name="cipher_byos_cleared">Cache mesin aliran di paket aktif dibersihkan.</string>
+</resources>

@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="eqx_tab_graph">グラフ</string>
+    <string name="eqx_tab_autoeq">AutoEQ</string>
+    <string name="eqx_status_on_flat">オン · フラット</string>
+    <string name="eqx_status_on">オン · %1$s</string>
+    <string name="eqx_status_on_plus">オン · %1$s + %2$s</string>
+    <string name="eqx_save_preset_hint">マイイヤホン</string>
+    <string name="eqx_delete_title">「%1$s」を削除しますか？</string>
+    <string name="eqx_auto_preamp_lowering">%1$s dB 下げて、残りはリミッターで抑えます</string>
+    <string name="eqx_auto_preamp_nothing">下げる必要はありません。ピークはリミッターで抑えます</string>
+    <string name="eqx_auto_preamp_off">オフ: 音量は大きくなりますが、強いブーストは潰れることがあります</string>
+    <string name="eqx_bands_hint">スライダーをなぞってカーブを描けます</string>
+    <string name="eqx_graph_editor">グラフエディター</string>
+    <string name="eqx_freq_response">周波数特性</string>
+    <string name="eqx_graph_hint">ノードをドラッグして調整 · ダブルタップで追加</string>
+    <string name="eqx_add_band">バンドを追加</string>
+    <string name="eqx_node_title">%1$s ノード</string>
+    <string name="eqx_gain">ゲイン</string>
+    <string name="eqx_frequency">周波数</string>
+    <string name="eqx_remove_node">ノードを削除</string>
+    <string name="eqx_hp_correction">ヘッドホン補正</string>
+    <string name="eqx_legend_target">ターゲット</string>
+    <string name="eqx_legend_corrected">補正後</string>
+    <string name="eqx_pick_headphones">下からヘッドホンを選んでください</string>
+    <string name="eqx_loading_model">%1$s を読み込み中…</string>
+    <plurals name="eqx_filters_count">
+        <item quantity="other">フィルター %1$d 個</item>
+    </plurals>
+    <string name="eqx_apply_correction">補正を適用</string>
+    <string name="eqx_filter_bands">フィルターバンド</string>
+    <string name="eqx_bands_count">%1$d バンド</string>
+    <string name="eqx_correct_up_to">補正上限</string>
+    <string name="eqx_bass">低音</string>
+    <string name="eqx_tilt">チルト</string>
+    <string name="eqx_use_autoeq_fit">AutoEqのフィットを使用</string>
+    <string name="eqx_database">データベース</string>
+    <string name="eqx_database_desc">AutoEq · レビュアー実測データ</string>
+    <string name="eqx_models_count">%1$s モデル</string>
+    <string name="eqx_no_match">「%1$s」に一致するヘッドホンはありません</string>
+    <string name="eqx_search_hint">モデル名を検索（例: HD 600）</string>
+    <string name="eqx_profiles_count">%1$d プロファイル</string>
+    <string name="eqx_preset_bass_boost">ベースブースター</string>
+    <string name="eqx_preset_bass_cut">ベースリデューサー</string>
+    <string name="eqx_preset_dance">ダンス</string>
+    <string name="eqx_preset_deep">ディープ</string>
+    <string name="eqx_preset_hiphop">ヒップホップ</string>
+    <string name="eqx_preset_lounge">ラウンジ</string>
+    <string name="eqx_preset_piano">ピアノ</string>
+    <string name="eqx_preset_rnb">R&amp;B</string>
+    <string name="eqx_preset_small_speakers">小型スピーカー</string>
+    <string name="eqx_preset_spoken">トーク・朗読</string>
+    <string name="eqx_preset_treble_boost">トレブルブースター</string>
+    <string name="eqx_preset_treble_cut">トレブルリデューサー</string>
+    <string name="eqx_preset_vocal">ボーカルブースター</string>
+</resources>

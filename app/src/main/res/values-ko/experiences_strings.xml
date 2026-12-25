@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="exp_header_subtitle">%1$s · 오늘의 추천 %2$d가지</string>
+    <string name="exp_countries_count">%1$d개국</string>
+    <string name="exp_more_no1">+%1$d개 1위 곡</string>
+    <string name="exp_continue_audiobook">계속 듣기 · 오디오북</string>
+    <string name="exp_chapter_short">%1$d장</string>
+    <string name="exp_min_left">%1$d분 남음</string>
+    <string name="exp_soon_badge">곧 공개</string>
+    <string name="exp_sub_map">전 세계에서 재생 중인 음악</string>
+    <string name="exp_sub_time_machine">내 음악 연대기 여행</string>
+    <string name="exp_title_dna">곡 DNA</string>
+    <string name="exp_sub_dna">이 곡의 뿌리</string>
+    <string name="exp_sub_dna_empty">먼저 곡을 들어 보세요</string>
+    <string name="exp_title_audiobooks">오디오북</string>
+    <string name="exp_sub_audiobooks">LibriVox 무료 제공</string>
+    <string name="exp_sub_podcasts">내 프로그램</string>
+    <string name="exp_sub_your_week_empty">이번 주 재생 기록 없음</string>
+    <string name="exp_title_roulette">룰렛</string>
+    <string name="exp_sub_roulette">운에 맡겨 보세요</string>
+    <string name="exp_title_dj">DJ Dezzy</string>
+    <string name="exp_sub_dj">곡을 고르고 설명해 줘요</string>
+    <string name="map_your_music_plays_in">내가 듣는 음악이 인기 있는 곳</string>
+    <string name="map_countries_plural">개국</string>
+    <string name="map_country_singular">개국</string>
+    <string name="map_mode_no1">#1</string>
+    <string name="map_chip_world">전 세계</string>
+    <string name="map_top50_hours_ago">Top 50 · %1$d시간 전</string>
+    <string name="map_top50_today">Top 50 · 오늘</string>
+    <string name="map_source_apple_kworb">Apple Music 차트 · kworb 경유 Spotify 스트림</string>
+    <string name="map_source_apple">Apple Music 차트</string>
+    <string name="map_source_yt">YouTube Music 인기 곡</string>
+    <string name="map_source_kworb">kworb 경유 Spotify 스트림</string>
+    <string name="map_streams_today_delta">오늘 스트림 %1$s · %2$s</string>
+    <string name="map_streams_today">오늘 스트림 %1$s</string>
+    <string name="map_search_hint">국가 또는 곡 검색</string>
+    <string name="map_loading">세계 차트 불러오는 중…</string>
+    <string name="where_plays_menu">재생 중인 국가</string>
+    <string name="where_plays_label">재생 중인 국가</string>
+    <string name="where_plays_countries_in_top">개국 상위권</string>
+    <string name="where_plays_consecutive_days">연속 일수</string>
+    <string name="where_plays_streams_today">오늘 스트림</string>
+    <string name="where_plays_on_map">지도에서 보기</string>
+    <string name="where_plays_greener_better">진한 초록 = 높은 순위</string>
+    <string name="where_plays_rank_today">오늘 #%1$d위</string>
+    <string name="where_plays_empty">오늘은 Dezzy가 확인하는 %1$d개국 차트에 없어요</string>
+    <string name="where_plays_disclaimer">Apple Music 순위 및 Spotify 스트림(kworb). 하루에 한 번 업데이트돼요.</string>
+    <string name="roulette_spin_again">다시 돌리기</string>
+    <string name="roulette_empty">룰렛을 돌리려면 먼저 곡을 몇 개 들어 보세요</string>
+    <string name="roulette_empty_liked">아직 좋아요 표시한 곡이 없어요. 하트를 눌러 여기에서 돌려 보세요</string>
+    <string name="roulette_skip">애니메이션 건너뛰기</string>
+    <string name="roulette_needle_title">바늘 내려놓기</string>
+    <string name="roulette_needle_body">암을 레코드 위로 끌어 어떤 곡인지 확인해 보세요.</string>
+    <string name="roulette_groove">그루브 속으로 들어가요</string>
+    <string name="roulette_never_title">처음 만나는 곡</string>
+    <string name="roulette_never_body">아직 들어 보지 않은 곡이에요. 이번이 첫 재생이에요.</string>
+    <string name="roulette_times_body">30일 동안 쌓인 레코드가 재생 횟수예요. 마지막 재생은 %1$s이었어요.</string>
+    <string name="roulette_before_title">이전에 뽑은 곡</string>
+    <string name="roulette_before_body">%2$s의 %1$s. 상자를 밀어서 다른 곡도 봐요.</string>
+    <plurals name="roulette_count_recent">
+        <item quantity="other">최근 곡 %d곡</item>
+    </plurals>
+    <plurals name="roulette_count_liked">
+        <item quantity="other">좋아하는 곡 %d곡</item>
+    </plurals>
+    <plurals name="roulette_count_all">
+        <item quantity="other">내 곡 %d곡</item>
+    </plurals>
+    <plurals name="roulette_times">
+        <item quantity="other">%d회</item>
+    </plurals>
+</resources>

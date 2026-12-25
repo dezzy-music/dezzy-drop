@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="exp_tab_experiences">Pengalaman</string>
+    <string name="exp_header_subtitle">%1$s · %2$d hal untuk hari ini</string>
+    <string name="exp_countries_count">%1$d negara</string>
+    <string name="exp_more_no1">+%1$d posisi #1</string>
+    <string name="exp_continue_audiobook">Lanjutkan · Buku audio</string>
+    <string name="exp_min_left">tersisa %1$d mnt</string>
+    <string name="exp_soon_badge">Segera</string>
+    <string name="exp_title_map">Peta musik</string>
+    <string name="exp_sub_map">Yang sedang diputar di seluruh dunia</string>
+    <string name="exp_title_time_machine">Mesin waktu</string>
+    <string name="exp_sub_time_machine">Jelajahi tahun-tahun Anda</string>
+    <string name="exp_title_dna">DNA Lagu</string>
+    <string name="exp_sub_dna">Asal-usulnya</string>
+    <string name="exp_sub_dna_empty">Dengarkan sesuatu terlebih dahulu</string>
+    <string name="exp_title_audiobooks">Buku audio</string>
+    <string name="exp_sub_audiobooks">Gratis di LibriVox</string>
+    <string name="exp_sub_podcasts">Acara Anda</string>
+    <string name="exp_sub_your_week_empty">Belum ada putaran minggu ini</string>
+    <string name="exp_title_roulette">Rolet</string>
+    <string name="exp_sub_roulette">Biarkan keberuntungan menentukan</string>
+    <string name="exp_title_dj">DJ Dezzy</string>
+    <string name="exp_sub_dj">Memutar lagu &amp; bercerita</string>
+    <string name="map_your_music_plays_in">Musik Anda diputar di</string>
+    <string name="map_countries_plural">negara</string>
+    <string name="map_country_singular">negara</string>
+    <string name="map_mode_your_music">Musik Anda</string>
+    <string name="map_mode_no1">#1</string>
+    <string name="map_mode_nearby">Terdekat</string>
+    <string name="map_chip_world">Dunia</string>
+    <string name="map_chip_near_you">Di dekat Anda</string>
+    <string name="map_top50_hours_ago">Top 50 · %1$dj lalu</string>
+    <string name="map_top50_today">Top 50 · hari ini</string>
+    <string name="map_source_apple_kworb">Tangga lagu Apple Music · streaming Spotify via kworb</string>
+    <string name="map_source_apple">Tangga lagu Apple Music</string>
+    <string name="map_source_yt">Lagu Teratas YouTube Music</string>
+    <string name="map_source_kworb">Streaming Spotify via kworb</string>
+    <string name="map_streams_today_delta">%1$s streaming hari ini · %2$s</string>
+    <string name="map_streams_today">%1$s streaming hari ini</string>
+    <string name="map_radio">Radio</string>
+    <string name="map_search_hint">Cari negara atau lagu</string>
+    <string name="map_loading">Memuat tangga lagu dunia…</string>
+    <string name="where_plays_menu">Di mana diputar</string>
+    <string name="where_plays_label">Di mana diputar</string>
+    <string name="where_plays_countries_in_top">negara di top</string>
+    <string name="where_plays_in_country">di %1$s</string>
+    <string name="where_plays_consecutive_days">hari berturut-turut</string>
+    <string name="where_plays_streams_today">streaming hari ini</string>
+    <string name="where_plays_on_map">Di peta</string>
+    <string name="where_plays_greener_better">Lebih hijau = peringkat lebih tinggi</string>
+    <string name="where_plays_rank_today">#%1$d hari ini</string>
+    <string name="where_plays_empty">Hari ini belum masuk top di %1$d negara yang diperiksa Dezzy</string>
+    <string name="where_plays_disclaimer">Peringkat Apple Music dan streaming Spotify (kworb). Diperbarui sehari sekali.</string>
+    <string name="roulette_you_got">Anda mendapat</string>
+    <string name="roulette_spin_again">Putar lagi</string>
+    <string name="roulette_empty">Dengarkan beberapa lagu dulu untuk memutar rolet</string>
+    <string name="roulette_empty_liked">Anda belum memiliki lagu yang disukai. Ketuk hati pada lagu untuk memutarnya di sini</string>
+    <string name="roulette_recent">Terbaru</string>
+    <string name="roulette_spin">Putar</string>
+    <string name="roulette_skip">Lewati animasi</string>
+    <string name="roulette_needle_title">Turunkan jarum</string>
+    <string name="roulette_needle_body">Seret lengan ke piringan untuk melihat lagu mana yang terpilih.</string>
+    <string name="roulette_groove">Anda masuk ke alurnya</string>
+    <string name="roulette_never_title">Baru pertama kali</string>
+    <string name="roulette_never_body">Anda belum pernah memutar lagu ini. Ini akan menjadi yang pertama kali.</string>
+    <string name="roulette_times_body">Dalam 30 hari. Setiap piringan yang menumpuk menandakan satu kali diputar. Terakhir kali pada %1$s.</string>
+    <string name="roulette_before_title">Pernah Anda dapat</string>
+    <string name="roulette_before_body">%1$s, oleh %2$s. Geser kotak untuk melihat lainnya.</string>
+    <plurals name="roulette_count_recent">
+        <item quantity="other">%d lagu terbaru</item>
+    </plurals>
+    <plurals name="roulette_count_liked">
+        <item quantity="other">%d lagu yang Anda sukai</item>
+    </plurals>
+    <plurals name="roulette_count_all">
+        <item quantity="other">%d lagu Anda</item>
+    </plurals>
+    <plurals name="roulette_times">
+        <item quantity="other">%d kali</item>
+    </plurals>
+</resources>

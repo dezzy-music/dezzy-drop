@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="recognize_tile_label">Tanı</string>
+    <string name="recognize_channel_listening">Müzik tanınıyor</string>
+    <string name="recognize_channel_result">Tanınan şarkılar</string>
+    <string name="recognize_listening_hint">Telefonu müziğe yaklaştır</string>
+    <string name="recognize_not_found">Tanınamadı</string>
+    <string name="recognize_offline">Bağlantı yok</string>
+    <string name="recognize_error">Bir şeyler ters gitti</string>
+    <string name="recognize_needs_permission">Dezzy\'nin dinlemesi için mikrofona ihtiyacı var</string>
+    <string name="recognize_bubble_hint">Dezzy\'de açmak için dokun</string>
+    <string name="recognize_bubble_cd_listening">Müzik tanınıyor. Taşımak için sürükle, iptal etmek için X üzerine bırak.</string>
+    <string name="recognize_bubble_cd_found">%2$s – %1$s. Dezzy\'de açmak için dokun.</string>
+    <string name="recognize_recent_title">Son tanınanlar</string>
+    <string name="recognize_found">Bulundu</string>
+    <string name="recognize_play_in_app">Dezzy\'de çal</string>
+    <string name="recognize_another">Başka biri</string>
+    <string name="recognize_released">Yayınlandı</string>
+    <string name="recognize_open_spotify">Spotify\'da aç</string>
+    <string name="recognize_open_apple_music">Apple Music\'te aç</string>
+    <string name="recognize_share_text">%1$s – %2$s</string>
+    <string name="recognize_result_missing">Bu sonuç artık burada değil</string>
+    <string name="recognize_tips_title">İpuçları</string>
+    <string name="recognize_tip_volume">Müziğin sesini aç</string>
+    <string name="recognize_tip_closer">Hoparlöre yaklaş</string>
+    <string name="recognize_tip_noise">Etrafındaki ses ve gürültüden kaçın</string>
+    <string name="recognize_search_words">Sözlerle ara</string>
+    <string name="recognize_error_body">Şarkı şu an aranamadı. Biraz sonra tekrar dene.</string>
+    <string name="recognize_permission_title">Mikrofon erişimi</string>
+    <string name="recognize_permission_body">Dezzy şarkıyı bulmak için en fazla 20 saniye dinler. Asla sesi değil, yalnızca sesin kısa bir parmak izini gönderir. İnternet yoksa ses aranabilene kadar bu telefonda bekler ve ardından silinir.</string>
+    <string name="recognize_permission_allow">Mikrofona izin ver</string>
+    <string name="recognize_permission_denied_hint">Mikrofon erişimi kapalı. Uygulama ayarlarından aç.</string>
+    <string name="recognize_history_title">Tanınan şarkılar</string>
+    <string name="recognize_history_search">Tanınan şarkılarında ara</string>
+    <string name="recognize_history_empty">Burada henüz bir şey yok. Bir şarkı tanı, burada görünecektir.</string>
+    <string name="recognize_history_no_matches">Eşleşme yok</string>
+    <string name="recognize_clear_title">Tanınan tüm şarkılar silinsin mi?</string>
+    <string name="recognize_tile_card_title">Hızlı ayarlara ekle</string>
+    <string name="recognize_tile_card_body">Herhangi bir uygulamadan tek dokunuşla müzik tanı.</string>
+    <string name="recognize_bubble_card_title">Tanırken baloncuk</string>
+    <string name="recognize_bubble_card_body">Diğer uygulamaların üzerinde kayan bir baloncuk gösterir. Diğer uygulamaların üzerinde görüntüleme izni gerekir.</string>
+    <string name="recognize_listening_cd">Müzik dinleniyor</string>
+</resources>

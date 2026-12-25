@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="devices_hub_title">Devices</string>
+    <string name="devices_hub_here">Playing here</string>
+    <string name="devices_hub_bluetooth">Also over Bluetooth</string>
+    <string name="devices_hub_bluetooth_here">Connected to this phone</string>
+    <string name="devices_hub_remote_off">Turn on remote control in Options</string>
+    <string name="devices_hub_back_here">Back to this phone</string>
+    <string name="devices_hub_from_other">Or from the other device</string>
+    <string name="devices_hub_tv_note">Chromecast and Roku TVs need no code. They show up on the radar by themselves.</string>
+    <string name="devices_hub_open_detail">Phones, computers and TVs, all in one place</string>
+</resources>

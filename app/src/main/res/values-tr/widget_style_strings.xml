@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="customise_widgets">Widget\'lar</string>
+    <string name="wst_open">Bir widget seç</string>
+    <string name="wst_open_desc">Müziğini beğendiğin stilde ana ekrana koy</string>
+    <string name="wst_title">Widget stili</string>
+    <string name="wst_subtitle">Çalanı gösterir</string>
+    <string name="wst_preview_hint">Ekranında böyle görünecek</string>
+    <string name="wst_size_large">Büyük</string>
+    <string name="wst_size_square">Kare</string>
+    <string name="wst_size_bar">Çubuk</string>
+    <string name="wst_lyrics">Şarkı sözleri</string>
+    <string name="wst_disc">Disk</string>
+    <string name="wst_full_cover">Tam kapak</string>
+    <string name="wst_controls">Kontroller</string>
+    <string name="wst_polaroid">Polaroid</string>
+    <string name="wst_recent">Son dinlenenler</string>
+    <string name="wst_vinyl">Plak</string>
+    <string name="wst_cover">Kapak</string>
+    <string name="wst_mini">Mini</string>
+    <string name="wst_background">Arka plan</string>
+    <string name="wst_bg_cover">Kapak</string>
+    <string name="wst_bg_light">Açık</string>
+    <string name="wst_bg_dark">Koyu</string>
+    <string name="wst_bg_clear">Şeffaf</string>
+    <string name="wst_like_button">Beğen düğmesi</string>
+    <string name="wst_progress_bar">İlerleme çubuğu</string>
+    <string name="wst_continue">Devam et</string>
+    <string name="wst_add">Ana ekranıma koy</string>
+    <string name="wst_save">Kaydet</string>
+    <string name="wst_back">Geri</string>
+    <string name="wst_pin_unsupported">Telefonun uygulamaların widget eklemesine izin vermiyor. Ana ekrana basılı tut, Widget\'lar\'ı aç ve Dezzy\'yi seç.</string>
+    <string name="wst_play">Oynat</string>
+    <string name="wst_pause">Duraklat</string>
+    <string name="wst_like">Beğen</string>
+    <string name="wst_shuffle">Karıştır</string>
+    <string name="wst_recent_title">Dinlemeye devam et</string>
+    <string name="wst_recent_hint">Çalmak için birine dokun</string>
+    <string name="wst_idle_title">Hiçbir şey çalmıyor</string>
+    <string name="wst_idle_hint">%1$s ile devam etmek için dokun</string>
+</resources>

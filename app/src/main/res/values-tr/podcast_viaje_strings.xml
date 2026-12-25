@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="podcast_viaje_word_detective">Dedektif</string>
+    <string name="podcast_viaje_word_onair">Yayında</string>
+    <string name="podcast_viaje_word_scene">Sahne</string>
+    <string name="podcast_viaje_word_take">Çekim</string>
+    <string name="podcast_viaje_word_roll">Motor</string>
+    <string name="podcast_viaje_word_tape">Geçilmez</string>
+    <string name="podcast_viaje_terror">Gece yarısı dehşeti</string>
+    <string name="podcast_viaje_terror_sub">Yalnızca cesurlar için</string>
+    <string name="podcast_viaje_terror_query">korku</string>
+    <string name="podcast_viaje_wall">Tüm kapılar</string>
+    <string name="podcast_viaje_classic">Klasik liste</string>
+    <string name="podcast_viaje_doors">Kapılara dön</string>
+    <string name="podcast_viaje_hint">Kapıyı değiştirmek için kaydır, açmak için dokun</string>
+    <string name="podcast_viaje_wall_hint">Seçmek için bir kapıya dokun, daha fazlası için kaydır</string>
+    <string name="podcast_viaje_menu">Menü</string>
+    <string name="podcast_viaje_door_desc">Kapı: %1$s</string>
+</resources>

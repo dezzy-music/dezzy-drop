@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="songdna_title">DNA Lagu</string>
+    <string name="songdna_menu_subtitle">Kisah Anda bersamanya dan kemiripannya</string>
+    <string name="songdna_unavailable">Lagu ini tidak tersedia</string>
+    <string name="songdna_local_note">Lagu ini dari ponsel Anda, jadi kami hanya menampilkan info yang tersedia.</string>
+    <string name="songdna_story_title">Kisah Anda bersamanya</string>
+    <string name="songdna_stat_times">kali</string>
+    <string name="songdna_stat_listened">didengarkan</string>
+    <string name="songdna_stat_month">bulan terkuat Anda</string>
+    <string name="songdna_see_story">Lihat kisah Anda bersamanya</string>
+    <string name="songdna_never_title">Anda belum mendengarkannya</string>
+    <string name="songdna_never_body">Setelah diputar beberapa kali, jumlah dan waktunya akan muncul di sini.</string>
+    <string name="songdna_similar">Mirip dengan</string>
+    <string name="songdna_mix_title">Mirip dengan</string>
+    <string name="songdna_your_artist">Artis Anda</string>
+    <string name="songdna_related_artist">Artis terkait</string>
+    <string name="songdna_change_cd">Ubah artis terkait</string>
+    <string name="songdna_change_title">Ubah artis terkait</string>
+    <string name="songdna_change_note">Hanya yang ditampilkan YouTube Music untuk %1$s.</string>
+    <string name="songdna_affinity_1">Paling terkait di YouTube Music</string>
+    <string name="songdna_affinity_2">Paling terkait kedua</string>
+    <string name="songdna_affinity_3">Paling terkait ketiga</string>
+    <string name="songdna_affinity_n">Terkait di YouTube Music</string>
+    <string name="songdna_mix_numbers">%1$d artis terkait · %2$d lagu dalam mix</string>
+    <string name="songdna_play_mix">Putar mix</string>
+    <string name="songdna_saved">Disimpan sebagai \"%1$s\"</string>
+    <string name="songdna_reason_artist">Artis yang sama</string>
+    <string name="songdna_reason_related">Artis terkait</string>
+    <string name="songdna_reason_genre">Genre yang sama</string>
+    <string name="songdna_helix_cd">Heliks ganda yang menghubungkan kedua artis</string>
+    <string name="songdna_loading_cd">Memuat</string>
+    <string name="songdna_loading">Memuat</string>
+    <string name="songdna_searching">Mencari kemiripannya…</string>
+    <string name="songdna_no_internet">Tidak ada internet</string>
+    <string name="songdna_offline_title">Tidak ada koneksi</string>
+    <string name="songdna_offline_body">Kisah Anda bersama lagu ini tetap ada. Mix memerlukan internet.</string>
+    <string name="songdna_no_mix">Kami belum menemukan lagu serupa.</string>
+    <string name="songdna_local_label">Lagu dari ponsel Anda</string>
+    <string name="songdna_local_file">File dari ponsel Anda</string>
+    <string name="songdna_local_body">Tidak ada mix untuk lagu ini karena YouTube Music tidak mengenalnya. Kisah Anda tetap tersimpan.</string>
+    <string name="songdna_history_title">Kisah Anda</string>
+    <string name="songdna_story_seen">Anda sudah mendengarkannya</string>
+    <string name="songdna_story_rank_first">Ini lagu dari %1$s yang paling sering Anda putar.</string>
+    <string name="songdna_story_rank">Ini nomor %1$d di antara lagu dari %2$s yang paling sering Anda putar.</string>
+    <string name="songdna_story_only_this">untuk lagu ini saja</string>
+    <string name="songdna_first_label">Pertama kali</string>
+    <string name="songdna_last_time">Terakhir kali</string>
+    <string name="songdna_story_tap">Ketuk untuk melanjutkan</string>
+    <string name="songdna_story_strong">Bulan terkuat Anda bersamanya</string>
+    <string name="songdna_story_window">12 bulan terakhir. Anda mendengarkannya sejak %1$s %2$d.</string>
+    <string name="songdna_story_share_title">Bagikan</string>
+    <string name="songdna_open_mix">Buka mix</string>
+    <string name="songdna_see_in_tm">Lihat %1$s di Mesin Waktu</string>
+    <string name="songdna_dur_hm">%1$d j %2$d mnt</string>
+    <string name="songdna_dur_h">%1$d j</string>
+    <string name="songdna_dur_m">%1$d mnt</string>
+    <string name="songdna_unit_hm">j %1$d mnt</string>
+    <string name="songdna_unit_h">j</string>
+    <plurals name="songdna_plays">
+        <item quantity="other">%d kali</item>
+    </plurals>
+    <plurals name="songdna_story_times_dot">
+        <item quantity="other">kali.</item>
+    </plurals>
+    <plurals name="songdna_story_in_one_month">
+        <item quantity="other">%d kali dalam satu bulan.</item>
+    </plurals>
+    <string name="songdna_card_badge">DNA Lagu</string>
+    <string name="songdna_card_similar">Mirip dengan %1$s</string>
+    <string name="songdna_card_cd">Kartu DNA Lagu: %1$s</string>
+    <string name="songdna_show_name">Tampilkan nama saya</string>
+    <string name="songdna_show_name_desc">Nama Anda muncul di kartu</string>
+    <string name="songdna_to_friend">Ke teman</string>
+    <string name="songdna_to_wall">Ke dinding saya</string>
+    <string name="songdna_other_apps">Aplikasi lain</string>
+    <string name="songdna_pick_friend">Pilih teman</string>
+    <string name="songdna_no_friends">Anda belum punya teman</string>
+    <string name="songdna_share_failed">Tidak dapat membagikan</string>
+    <string name="songdna_sent">Terkirim</string>
+    <string name="songdna_posted">Diposting</string>
+    <string name="songdna_share_text">%1$s, DNA Lagu di Dezzy</string>
+    <string name="songdna_family_body">Dari %1$s, artis terkait, dan genre yang sama.</string>
+    <string name="songdna_first_body">Pertama kali Anda mendengarkannya, pukul %1$s.</string>
+    <string name="songdna_hear_family">Putar keluarganya</string>
+    <string name="songdna_hear_mix">Putar mix</string>
+    <string name="songdna_listened_with_you">bersama Anda</string>
+    <string name="songdna_moment_dawn">Milik dini hari</string>
+    <string name="songdna_moment_morning">Milik pagi hari</string>
+    <string name="songdna_moment_afternoon">Milik siang hari</string>
+    <string name="songdna_moment_night">Milik malam hari</string>
+    <string name="songdna_moment_body">%1$s pukul %2$s adalah waktu favoritnya.</string>
+    <string name="songdna_month_yours">%1$s sepenuhnya tentang lagu ini</string>
+    <string name="songdna_number">Nomor %1$d Anda</string>
+    <string name="songdna_number_two_body">Dari semua lagu %1$s, hanya %2$s yang mengalahkannya.</string>
+    <string name="songdna_number_body">Di antara lagu %1$s. Di posisi pertama ada %2$s.</string>
+    <string name="songdna_other_artist">Artis lain</string>
+    <string name="songdna_partner_body">Terdengar seperti %1$s.</string>
+    <string name="songdna_save_photo">Simpan foto</string>
+    <string name="songdna_week_of">Minggu %1$s</string>
+    <string name="songdna_week_one_day">Semuanya di hari yang sama: %1$s.</string>
+    <plurals name="songdna_family_count">
+        <item quantity="other">%d kerabat</item>
+    </plurals>
+    <plurals name="songdna_month_body">
+        <item quantity="other">%d kali bulan itu. Semakin tebal anak tangganya, semakin sering diputar minggu itu.</item>
+    </plurals>
+    <plurals name="songdna_partner_yours">
+        <item quantity="other">Anda sudah memiliki %d lagu dari mereka.</item>
+    </plurals>
+    <plurals name="songdna_times_word">
+        <item quantity="other">kali</item>
+    </plurals>
+    <plurals name="songdna_week_best">
+        <item quantity="other">%1$d di antaranya pada %2$s.</item>
+    </plurals>
+    <plurals name="songdna_with_you">
+        <item quantity="other">%d kali bersama Anda</item>
+    </plurals>
+</resources>

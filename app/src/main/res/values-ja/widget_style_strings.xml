@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="customise_widgets">ウィジェット</string>
+    <string name="wst_open">ウィジェットを選択</string>
+    <string name="wst_open_desc">お好みのスタイルでホーム画面に音楽を置けます</string>
+    <string name="wst_title">ウィジェットスタイル</string>
+    <string name="wst_subtitle">再生中の曲を表示</string>
+    <string name="wst_preview_hint">画面上ではこのように表示されます</string>
+    <string name="wst_size_large">大</string>
+    <string name="wst_size_square">正方形</string>
+    <string name="wst_size_bar">バー</string>
+    <string name="wst_lyrics">歌詞</string>
+    <string name="wst_disc">ディスク</string>
+    <string name="wst_full_cover">フルカバー</string>
+    <string name="wst_controls">コントロール</string>
+    <string name="wst_polaroid">ポラロイド</string>
+    <string name="wst_recent">最近</string>
+    <string name="wst_vinyl">レコード</string>
+    <string name="wst_cover">カバー</string>
+    <string name="wst_mini">ミニ</string>
+    <string name="wst_background">背景</string>
+    <string name="wst_bg_cover">カバー</string>
+    <string name="wst_bg_light">ライト</string>
+    <string name="wst_bg_dark">ダーク</string>
+    <string name="wst_bg_clear">透明</string>
+    <string name="wst_like_button">高評価ボタン</string>
+    <string name="wst_progress_bar">進捗バー</string>
+    <string name="wst_continue">続ける</string>
+    <string name="wst_add">ホーム画面に追加</string>
+    <string name="wst_save">保存</string>
+    <string name="wst_back">戻る</string>
+    <string name="wst_pin_unsupported">この端末ではアプリからウィジェットを追加できません。ホーム画面を長押しし、「ウィジェット」からDezzyを選んでください。</string>
+    <string name="wst_play">再生</string>
+    <string name="wst_pause">一時停止</string>
+    <string name="wst_like">高評価</string>
+    <string name="wst_shuffle">シャッフル</string>
+    <string name="wst_recent_title">聴き続ける</string>
+    <string name="wst_recent_hint">タップして再生</string>
+    <string name="wst_idle_title">再生中の曲はありません</string>
+    <string name="wst_idle_hint">タップして %1$s の続きを再生</string>
+</resources>

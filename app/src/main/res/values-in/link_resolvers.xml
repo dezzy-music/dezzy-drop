@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="streaming_share_tile">Aplikasi streaming</string>
+    <string name="streaming_share_tile_hint">Spotify, Apple Music, dan lainnya</string>
+    <string name="streaming_share_title">Bagikan ke aplikasi streaming</string>
+    <string name="streaming_share_subtitle">Temukan lagu ini di layanan musik lain</string>
+    <string name="streaming_share_local_file">Tautan streaming tidak tersedia untuk file lokal. Pilih lagu dengan sumber online.</string>
+    <string name="streaming_share_finding">Mencari lagu ini…</string>
+    <string name="streaming_share_chooser">Bagikan tautan</string>
+    <string name="streaming_share_another">Pilih layanan lain</string>
+    <string name="streaming_share_copied">Tautan %1$s disalin</string>
+    <string name="streaming_share_found_by">Ditemukan oleh %1$s</string>
+    <string name="streaming_share_approximate">Perkiraan: ini membuka pencarian di %1$s, bukan lagu persis</string>
+    <string name="streaming_share_no_resolver">Tidak ada penyelesai tautan yang aktif. Aktifkan satu di Setelan pada Bagikan ke aplikasi streaming.</string>
+    <string name="streaming_share_offline">Tidak dapat menjangkau penyelesai tautan. Periksa koneksi Anda lalu coba lagi.</string>
+    <string name="streaming_share_not_found">Tidak dapat menemukan lagu ini di %1$s.</string>
+    <string name="settings_share_streaming_title">Bagikan ke aplikasi streaming</string>
+    <string name="settings_share_streaming_desc">Menambahkan baris di lembar bagikan. Mengirim tautan lagu ke penyelesai yang Anda pilih di bawah.</string>
+    <string name="settings_link_resolvers_title">Penyelesai tautan</string>
+    <string name="settings_link_resolvers_desc">%1$d dari %2$d aktif, dicoba dari atas ke bawah</string>
+    <string name="link_resolvers_sheet_title">Penyelesai tautan</string>
+    <string name="link_resolvers_sheet_hint">Dicoba dari atas ke bawah hingga salah satu menemukan lagunya. Tahan dan seret untuk mengurutkan ulang.</string>
+    <string name="link_resolvers_add">Tambah penyelesai</string>
+    <string name="link_resolvers_restore">Pulihkan default</string>
+    <string name="link_resolvers_test">Uji</string>
+    <string name="link_resolvers_testing">Menguji…</string>
+    <string name="link_resolvers_works">Berfungsi</string>
+    <string name="link_resolvers_failed">Gagal, uji lagi</string>
+    <string name="link_resolvers_kurl_public">Instans Kurl publik</string>
+    <string name="link_resolvers_self_host">Host Kurl sendiri (GitHub)</string>
+    <string name="link_resolvers_custom_title">Penyelesai kompatibel Kurl</string>
+    <string name="link_resolvers_custom_endpoint">Alamat, seperti https://kurl.example.workers.dev</string>
+</resources>

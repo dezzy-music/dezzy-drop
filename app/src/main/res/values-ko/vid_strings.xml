@@ -1,0 +1,1276 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vid_app_name">Dezzy</string>
+    <string name="vid_music_refresh_failed">음악을 새로 고치지 못했어요</string>
+    <plurals name="vid_subscriptions_refresh_progress_template">
+        <item quantity="other">채널 %2$d개 중 %1$d개 새로 고치는 중</item>
+    </plurals>
+    <plurals name="vid_subscriptions_refresh_checks_template">
+        <item quantity="other">Shorts 및 라이브 확인 중 (%1$d/%2$d)</item>
+    </plurals>
+    <plurals name="vid_subscriptions_last_refreshed_template">
+        <item quantity="other">마지막 새로 고침 %1$s - 동영상 %2$d개 확인</item>
+    </plurals>
+    <plurals name="vid_subscriptions_failed_channels_title">
+        <item quantity="other">채널 %d개를 불러오지 못했어요</item>
+    </plurals>
+    <string name="vid_shorts">Shorts</string>
+    <string name="vid_history_tab_shorts">Shorts</string>
+    <plurals name="vid_download_all_confirmation">
+        <item quantity="other">동영상 %1$d개를 다운로드할까요? 저장 공간을 많이 사용할 수 있어요.</item>
+    </plurals>
+    <string name="vid_lyrics_repeat_count">(×%1$d)</string>
+    <string name="vid_lyrics_background_colorful">컬러풀</string>
+    <string name="vid_lyrics_background_colorful_detail">커버의 부드러운 색상</string>
+    <string name="vid_lyrics_background_moving">움직이는 배경</string>
+    <string name="vid_lyrics_background_moving_detail">재생 중 부드럽게 흐르는 색상</string>
+    <string name="vid_lyrics_blur_other_lines">다른 줄 흐리게</string>
+    <string name="vid_lyrics_blur_other_lines_summary">끄면 모든 줄이 또렷하게 보여요</string>
+    <string name="vid_lyrics_animation_summary">싱크 가사가 노래에 맞춰 움직이는 방식</string>
+    <string name="vid_lyrics_animation_cadence">케이던스</string>
+    <string name="vid_lyrics_animation_cadence_detail">노래에 맞춰 글자가 올라와요</string>
+    <string name="vid_lyrics_animation_classic_detail">채워지면서 단어가 떠올라요</string>
+    <string name="vid_lyrics_animation_calm">차분하게</string>
+    <string name="vid_lyrics_animation_calm_detail">움직임 없이 채우기만</string>
+    <string name="vid_lyrics_glow">긴 음 발광</string>
+    <string name="vid_lyrics_glow_summary">길게 끄는 음이 얼마나 밝게 빛날지</string>
+    <string name="vid_lyrics_glow_bright">밝게</string>
+    <string name="vid_lyrics_on_lock_screen">잠금 화면 가사</string>
+    <string name="vid_lyrics_on_lock_screen_summary">현재 가사를 곡 제목으로 표시해요 (다른 앱에도 적용)</string>
+    <string name="vid_lyrics_on_lock_screen_timing">잠금 화면 가사 타이밍</string>
+    <string name="vid_lyrics_on_lock_screen_timing_summary">느리게 느껴지면 줄을 앞당겨요</string>
+    <string name="vid_lyrics_in_mini_player">미니 플레이어 가사</string>
+    <string name="vid_player_appearance_lyrics_on_cover_title">커버 위 가사</string>
+    <string name="vid_player_appearance_lyrics_on_cover_subtitle">가사 버튼이 시트 대신 플레이어 안에 가사를 띄워요</string>
+    <string name="vid_lyrics_in_mini_player_summary">아티스트 대신 부르는 줄을 표시해요</string>
+    <string name="vid_lyrics_sponsorblock_timing">뮤직비디오에 가사 맞추기</string>
+    <string name="vid_lyrics_sponsorblock_timing_summary">SponsorBlock으로 음악 없는 구간을 건너뛰어요</string>
+    <string name="vid_lyrics_on_demand">열었을 때만 가사 불러오기</string>
+    <string name="vid_lyrics_on_demand_summary">플레이어나 가사를 열 때만 검색해요</string>
+    <string name="vid_settings_keywords_lyrics_on_demand">개인정보, 네트워크, 백그라운드, 데이터</string>
+    <string name="vid_lyrics_timing_on_time">변경 없음</string>
+    <string name="vid_player_appearance_video_artwork_colors_title">썸네일 색상 반영</string>
+    <string name="vid_player_appearance_video_artwork_colors_subtitle">설명과 댓글에 색감을 입혀요</string>
+    <string name="vid_player_appearance_split_transport_title">분리된 버튼</string>
+    <string name="vid_player_appearance_split_transport_subtitle">이전/다음 버튼이 재생 버튼 옆에 나란히 놓여요</string>
+    <string name="vid_player_appearance_sleep_timer_button_title">취침 타이머 버튼</string>
+    <string name="vid_player_appearance_sleep_timer_button_subtitle">대기열 버튼 옆에 표시해요</string>
+    <string name="vid_settings_section_music_mini_player">음악 미니 플레이어</string>
+    <string name="vid_player_appearance_mini_cover_title">미니 플레이어 커버</string>
+    <string name="vid_player_appearance_mini_cover_subtitle">미니 플레이어 커버의 모양</string>
+    <string name="vid_player_appearance_mini_cover_morphing">모핑</string>
+    <string name="vid_player_appearance_mini_cover_motion_title">커버 움직임</string>
+    <string name="vid_player_appearance_mini_cover_motion_on_play">재생 시</string>
+    <string name="vid_player_appearance_mini_cover_motion_still">정지</string>
+    <string name="vid_cover_shape_slanted">기울임</string>
+    <string name="vid_cover_shape_fan">부채</string>
+    <string name="vid_cover_shape_arrow">화살표</string>
+    <string name="vid_cover_shape_semi_circle">반원</string>
+    <string name="vid_cover_shape_triangle">삼각형</string>
+    <string name="vid_cover_shape_clam_shell">조개</string>
+    <string name="vid_cover_shape_pentagon">오각형</string>
+    <string name="vid_cover_shape_gem">보석</string>
+    <string name="vid_cover_shape_sunny">햇살</string>
+    <string name="vid_cover_shape_very_sunny">강한 햇살</string>
+    <string name="vid_cover_shape_cookie_4">쿠키 4</string>
+    <string name="vid_cover_shape_cookie_6">쿠키 6</string>
+    <string name="vid_cover_shape_cookie_7">쿠키 7</string>
+    <string name="vid_cover_shape_cookie_9">쿠키 9</string>
+    <string name="vid_cover_shape_cookie_12">쿠키 12</string>
+    <string name="vid_cover_shape_clover_4">네잎 클로버</string>
+    <string name="vid_cover_shape_clover_8">여덟잎 클로버</string>
+    <string name="vid_cover_shape_burst">버스트</string>
+    <string name="vid_cover_shape_soft_burst">소프트 버스트</string>
+    <string name="vid_cover_shape_boom">붐</string>
+    <string name="vid_cover_shape_soft_boom">소프트 붐</string>
+    <string name="vid_cover_shape_puffy">폭신함</string>
+    <string name="vid_cover_shape_puffy_diamond">폭신한 다이아</string>
+    <string name="vid_cover_shape_pixel_circle">픽셀 원</string>
+    <string name="vid_cover_shape_pixel_triangle">픽셀 삼각형</string>
+    <string name="vid_cover_shape_bun">둥글이</string>
+    <string name="vid_cover_shape_heart">하트</string>
+    <string name="vid_player_appearance_cover_shapes_title">커버 모양</string>
+    <string name="vid_player_appearance_cover_shapes_subtitle">재생할 때마다 곡마다 하나씩 적용돼요</string>
+    <plurals name="vid_player_appearance_cover_shapes_count">
+        <item quantity="other">%d가지 모양</item>
+    </plurals>
+    <string name="vid_player_appearance_bar_progress_title">바 진행률 표시</string>
+    <string name="vid_player_appearance_bar_progress_subtitle">바에서 재생 위치를 보여 주는 방식</string>
+    <string name="vid_player_appearance_bar_progress_edge">가장자리</string>
+    <string name="vid_player_appearance_bar_progress_line">직선</string>
+    <string name="vid_player_appearance_bar_progress_wavy">물결선</string>
+    <string name="vid_player_appearance_cover_ring_title">커버 둘레 링</string>
+    <string name="vid_player_appearance_cover_ring_subtitle">커버 주변에도 진행률을 표시해요</string>
+    <string name="vid_player_background_style_color">단색</string>
+    <string name="vid_player_background_style_cover_colours">커버 색상</string>
+    <string name="vid_player_background_style_moving_colours">움직이는 색상</string>
+    <string name="vid_player_background_style_shapes">커버 모양</string>
+    <string name="vid_player_appearance_mini_background_title">배경</string>
+    <string name="vid_player_appearance_mini_background_subtitle">미니 플레이어 배경 스타일</string>
+    <string name="vid_mini_background_tinted">은은한 색</string>
+    <string name="vid_mini_background_vivid">선명함</string>
+    <string name="vid_mini_background_cover_colours">커버 색상</string>
+    <string name="vid_mini_background_black">블랙</string>
+    <string name="vid_mini_button_queue">대기열 열기</string>
+    <string name="vid_mini_button_lyrics">가사 열기</string>
+    <string name="vid_player_appearance_mini_buttons_subtitle">설정한 순서로 최대 3개 (넓은 화면에는 이전 추가)</string>
+    <string name="vid_player_appearance_mini_buttons_none">버튼 없음</string>
+    <string name="vid_player_appearance_mini_cover_tap_title">커버 탭</string>
+    <string name="vid_player_appearance_mini_long_press_title">길게 누르기</string>
+    <string name="vid_player_appearance_cover_paused_title">일시정지 시</string>
+    <string name="vid_player_appearance_cover_paused_subtitle">정지했을 때의 커버 모양</string>
+    <string name="vid_player_appearance_cover_paused_keep">곡 모양 유지</string>
+    <string name="vid_repeat_mode_off">반복 끔</string>
+    <string name="vid_repeat_mode_all">전체 반복</string>
+    <plurals name="vid_queue_track_count">
+        <item quantity="other">%1$d트랙</item>
+    </plurals>
+    <string name="vid_lyrics_share_selected">%2$d줄 중 %1$d줄 선택</string>
+    <string name="vid_lyrics_share_frame_backdrop">액자</string>
+    <string name="vid_lyrics_share_size_square">1:1</string>
+    <string name="vid_lyrics_share_size_story">스토리</string>
+    <string name="vid_lyrics_share_layout_poster">포스터</string>
+    <string name="vid_lyrics_share_layout_shape">모양</string>
+    <string name="vid_lyrics_share_save_image">이미지 저장</string>
+    <string name="vid_lyrics_share_image_saved">이미지를 저장했어요</string>
+    <string name="vid_lyrics_share_image_failed">이미지를 만들지 못했어요</string>
+    <string name="vid_lyrics_align_short_center">가운데</string>
+    <string name="vid_hz">Hz</string>
+    <string name="vid_kbps">kbps</string>
+    <string name="vid_share_link_only_template">https://youtube.com/watch?v=%1$s</string>
+    <string name="vid_quality_auto_with_resolution">자동 (%1$s)</string>
+    <plurals name="vid_channels_count">
+        <item quantity="other">채널 %d개</item>
+    </plurals>
+    <string name="vid_itag">iTag</string>
+    <string name="vid_video_metadata_template">%1$s • %2$s • %3$s</string>
+    <string name="vid_video_metadata_short_template">%1$s • %2$s</string>
+    <string name="vid_chat_replay">채팅 다시 보기</string>
+    <plurals name="vid_comments_oldest_capped">
+        <item quantity="other">최근 %1$d개 중 오래된 순</item>
+    </plurals>
+    <string name="vid_comments_load_more">댓글 더 불러오기</string>
+    <string name="vid_comments_timed_follow">동영상 따라가기</string>
+    <string name="vid_comments_timed_waiting">재생하면서 그 장면의 댓글이 여기에 보여요. 다음 댓글은 %1$s에 있어요.</string>
+    <string name="vid_comments_timed_next">다음 댓글: %1$s</string>
+    <string name="vid_comments_timed_end">이 동영상의 시간별 댓글은 더 이상 없어요</string>
+    <string name="vid_comments_turned_off">댓글이 사용 중지됐어요</string>
+    <string name="vid_comment_time_edited_template">%1$s (%2$s)</string>
+    <string name="vid_translate_with">번역 도구</string>
+    <string name="vid_translate_no_app">번역 앱을 찾지 못했어요. 설정 › 언어 및 지역에서 직접 서버를 추가할 수 있어요.</string>
+    <string name="vid_translation_by_host">%1$s 번역</string>
+    <string name="vid_translation_failed">%1$s에서 번역하지 못했어요</string>
+    <plurals name="vid_view_replies_template">
+        <item quantity="other">답글 %1$d개 보기</item>
+    </plurals>
+    <plurals name="vid_comment_folded_replies">
+        <item quantity="other">답글 %1$d개</item>
+    </plurals>
+    <string name="vid_comment_creator_replied">%1$s님이 답글을 달았어요</string>
+    <string name="vid_comment_creator_replied_unnamed">크리에이터가 답글을 달았어요</string>
+    <string name="vid_nav_shorts">Shorts</string>
+    <string name="vid_description_how_this_was_made">제작 방식</string>
+    <string name="vid_channel_badge_artist">공식 아티스트 채널</string>
+    <string name="vid_translate_description">제목 및 설명 번역</string>
+    <string name="vid_download_already_running">이미 다운로드 중인 동영상이에요</string>
+    <string name="vid_download_replaces_existing">이미 다운로드한 파일을 교체해요</string>
+    <string name="vid_notification_download_other_audio_track">원래 오디오 트랙이 없어 %1$s(으)로 저장했어요</string>
+    <string name="vid_notification_download_other_quality">%2$s을(를) 쓸 수 없어 %1$s(으)로 저장했어요</string>
+    <string name="vid_transcript_actions">스크립트 옵션</string>
+    <string name="vid_transcript_copy_with_timestamps">타임스탬프와 함께 복사</string>
+    <string name="vid_transcript_save_file">텍스트 파일로 저장</string>
+    <string name="vid_transcript_copied">스크립트를 복사했어요</string>
+    <string name="vid_transcript_too_long_to_copy">너무 길어 복사할 수 없어요. 파일로 저장해 주세요</string>
+    <string name="vid_transcript_saved">스크립트를 저장했어요</string>
+    <string name="vid_transcript_save_failed">스크립트를 저장하지 못했어요</string>
+    <string name="vid_app_name_uppercase">DEZZY</string>
+    <string name="vid_notification_badge_9_plus">9+</string>
+    <plurals name="vid_videos_curated_template">
+        <item quantity="other">당신을 위한 동영상 %1$d개</item>
+    </plurals>
+    <string name="vid_group_ungrouped">미분류</string>
+    <string name="vid_group_hide">그룹 숨기기</string>
+    <string name="vid_group_unhide">그룹 표시</string>
+    <string name="vid_group_show_in_all">전체에서 표시</string>
+    <string name="vid_group_show_in_all_hidden">숨긴 그룹은 전체에 나오지 않아요</string>
+    <plurals name="vid_course_lessons_count">
+        <item quantity="other">강좌 · 강의 %d개</item>
+    </plurals>
+    <plurals name="vid_videos_count_template">
+        <item quantity="other">동영상 %1$d개</item>
+    </plurals>
+    <plurals name="vid_songs_count_template">
+        <item quantity="other">%1$d곡</item>
+    </plurals>
+    <plurals name="vid_playlists_count_template">
+        <item quantity="other">플레이리스트 %1$d개</item>
+    </plurals>
+    <plurals name="vid_shorts_count_template">
+        <item quantity="other">Shorts %1$d개</item>
+    </plurals>
+    <plurals name="vid_library_items_count">
+        <item quantity="other">%1$d개 항목</item>
+    </plurals>
+    <string name="vid_metadata_separator">·</string>
+    <string name="vid_player_time_separator"> / </string>
+    <string name="vid_downloads_folder_lost_title">다운로드 폴더를 다시 선택하세요</string>
+    <string name="vid_downloads_folder_lost_body">재설치 후처럼 Dezzy가 다운로드 폴더 접근 권한을 잃었어요. 이전 다운로드를 찾고 계속 저장하려면 다시 선택해 주세요.</string>
+    <string name="vid_downloads_folder_lost_choose">폴더 선택</string>
+    <plurals name="vid_downloads_recovered_count">
+        <item quantity="other">이전 설치의 다운로드 %d개를 찾았어요</item>
+    </plurals>
+    <string name="vid_explicit">E</string>
+    <string name="vid_recent_searches_show_all">모두 보기</string>
+    <string name="vid_search_feature_hd">HD</string>
+    <string name="vid_search_feature_4k">4K</string>
+    <string name="vid_search_feature_hdr">HDR</string>
+    <string name="vid_search_feature_360">360°</string>
+    <string name="vid_search_feature_vr180">VR180</string>
+    <string name="vid_search_feature_3d">3D</string>
+    <string name="vid_filter_hd">HD</string>
+    <string name="vid_filter_4k">4K</string>
+    <string name="vid_quality_badge_2k">2K</string>
+    <string name="vid_quality_badge_qhd">QHD</string>
+    <string name="vid_quality_badge_fhd">FHD</string>
+    <string name="vid_quality_badge_sd">SD</string>
+    <string name="vid_quality_badge_height_template">%1$dp</string>
+    <plurals name="vid_notes_count">
+        <item quantity="other">메모 %d개</item>
+    </plurals>
+    <plurals name="vid_notes_deleted">
+        <item quantity="other">메모 %d개 삭제됨</item>
+    </plurals>
+    <string name="vid_channel_post_image_count">%1$d / %2$d</string>
+    <string name="vid_channel_post_poll_votes">%1$s</string>
+    <string name="vid_tab_shorts">Shorts</string>
+    <string name="vid_subscription_posts_empty">최근 30일간 게시물이 없어요</string>
+    <string name="vid_post_load_failed">이 게시물을 불러오지 못했어요</string>
+    <string name="vid_channel_all_watched_title">여기 있는 영상을 다 봤어요</string>
+    <string name="vid_channel_all_watched_body">새 동영상은 보기 전까지 여기에 표시돼요.</string>
+    <string name="vid_channel_none_watched_body">다 본 동영상이 여기에 표시돼요.</string>
+    <string name="vid_channel_watch_filter_show_all">모두 보기</string>
+    <string name="vid_notifications_meta">%1$s · %2$s</string>
+    <plurals name="vid_notifications_removed_count">
+        <item quantity="other">알림 %d개 삭제됨</item>
+    </plurals>
+    <plurals name="vid_notifications_channel_uploads">
+        <item quantity="other">동영상 %d개 업로드</item>
+    </plurals>
+    <string name="vid_notifications_channel_open">동영상 표시</string>
+    <string name="vid_notifications_channel_closed">동영상 숨김</string>
+    <plurals name="vid_notifications_clear_body">
+        <item quantity="other">알림 %d개를 삭제해요. 되돌릴 수 없어요.</item>
+    </plurals>
+    <plurals name="vid_deep_flow_duration_hours">
+        <item quantity="other">%1$d시간</item>
+    </plurals>
+    <string name="vid_notif_inbox_title">받은 알림함</string>
+    <string name="vid_notif_inbox_all">모든 구독 채널</string>
+    <string name="vid_notif_inbox_belled">알림 켠 채널만</string>
+    <string name="vid_notif_inbox_dialog_body">휴대폰 알림은 여전히 각 채널의 벨 설정을 따라요.</string>
+    <string name="vid_notif_type_shorts">Shorts</string>
+    <plurals name="vid_appearance_themes_count_all">
+        <item quantity="other">테마 %1$d개</item>
+    </plurals>
+    <string name="vid_appearance_variant_amoled">AMOLED</string>
+    <string name="vid_icon_name_dynamic">Material You</string>
+    <string name="vid_settings_haptics_ignore_system_title">시스템 설정 무시</string>
+    <string name="vid_settings_haptics_ignore_system_summary">터치 피드백이 꺼져 있어도 진동해요</string>
+    <string name="vid_player_appearance_paid_promotion_title">유료 광고 라벨 표시</string>
+    <string name="vid_player_appearance_paid_promotion_subtitle">크리에이터가 유료 광고를 표시했을 때 알려 줘요</string>
+    <string name="vid_paid_promotion_label">유료 광고 포함</string>
+    <string name="vid_stats_for_nerds">상세 통계</string>
+    <string name="vid_stats_line">%1$s: %2$s</string>
+    <string name="vid_stats_buffered">버퍼됨</string>
+    <string name="vid_stats_viewport">화면 크기</string>
+    <string name="vid_stats_dropped_frames">드롭된 프레임</string>
+    <string name="vid_player_appearance_more_videos_gesture_title">위로 스와이프해 동영상 더 보기</string>
+    <string name="vid_player_appearance_more_videos_gesture_subtitle">전체 화면에서 위로 스와이프해 관련 동영상을 봐요</string>
+    <string name="vid_player_appearance_chapter_skip_gesture_title">두 손가락 두 번 탭으로 챕터 이동</string>
+    <string name="vid_player_appearance_chapter_skip_gesture_subtitle">두 손가락으로 두 번 탭해 이전/다음 챕터로 건너뛰어요</string>
+    <string name="vid_mini_player_action_larger">크게</string>
+    <string name="vid_mini_player_action_smaller">작게</string>
+    <string name="vid_mini_player_action_next_corner">다음 모서리로 이동</string>
+    <string name="vid_mini_player_action_tuck">가장자리로 숨기기</string>
+    <string name="vid_playlist_swipe_left">플레이리스트 왼쪽 스와이프</string>
+    <string name="vid_playlist_swipe_right">플레이리스트 오른쪽 스와이프</string>
+    <string name="vid_playlist_swipe_subtitle">플레이리스트 내 동영상용</string>
+    <string name="vid_playlist_move_to_top">맨 위로 이동</string>
+    <string name="vid_playlist_move_to_bottom">맨 아래로 이동</string>
+    <string name="vid_player_fullscreen_zoom_to_fill_title">전체 화면 채우기</string>
+    <string name="vid_player_fullscreen_zoom_to_fill_subtitle">검은 여백 없이 가장자리를 잘라 채워요</string>
+    <string name="vid_player_scroll_away_title">스크롤로 플레이어 숨기기</string>
+    <string name="vid_player_scroll_away_subtitle">위로 스크롤해 동영상을 숨겨요</string>
+    <string name="vid_player_fullscreen_seekbar_width_value">%1$d dp</string>
+    <string name="vid_player_side_panel_width_title">사이드 패널 너비</string>
+    <string name="vid_player_side_panel_width_summary">전체 화면 댓글·채팅·챕터 패널</string>
+    <string name="vid_player_side_panel_width_wide">넓게</string>
+    <plurals name="vid_lyrics_providers_enabled">
+        <item quantity="other">%2$d개 중 %1$d개 제공자 사용 중</item>
+    </plurals>
+    <string name="vid_lyrics_provider_lrclib">LrcLib</string>
+    <string name="vid_lyrics_provider_better_lyrics">Better Lyrics</string>
+    <string name="vid_lyrics_provider_simpmusic">SimpMusic</string>
+    <string name="vid_lyrics_provider_lyrics_plus">LyricsPlus</string>
+    <string name="vid_lyrics_provider_lrc_red">lrc.red</string>
+    <string name="vid_lyrics_provider_paxsenix">Apple Music (Paxsenix)</string>
+    <string name="vid_lyrics_provider_netease">NetEase</string>
+    <string name="vid_lyrics_provider_amll">AMLL</string>
+    <string name="vid_lyrics_provider_youtube_music">YouTube Music</string>
+    <string name="vid_lyrics_provider_netease_desc">줄 싱크 · 방대한 카탈로그</string>
+    <string name="vid_lyrics_provider_amll_desc">단어 싱크 · 커뮤니티 가사</string>
+    <string name="vid_theme_name_material_you">Material You</string>
+    <string name="vid_settings_related_collections_title">관련 항목에 플레이리스트와 Shorts</string>
+    <string name="vid_settings_related_collections_subtitle">관련 동영상에 플레이리스트, 믹스, Shorts 표시</string>
+    <string name="vid_settings_keywords_related_collections">믹스, 플레이리스트, shorts, 선반, 다음 재생</string>
+    <string name="vid_content_settings_feed_autoplay_title">홈 자동 재생</string>
+    <string name="vid_content_settings_feed_autoplay_dialog_body">피드에서 멈춘 동영상을 음소거로 바로 재생해요.</string>
+    <string name="vid_content_settings_feed_autoplay_keywords">자동재생, 미리보기, 인라인, 음소거, 피드</string>
+    <string name="vid_home_preview_mute">미리보기 음소거</string>
+    <string name="vid_home_preview_unmute">미리보기 소리 켜기</string>
+    <string name="vid_content_settings_home_chips_title">홈 칩</string>
+    <string name="vid_content_settings_home_chips_subtitle">피드 위에 칩 줄 표시</string>
+    <string name="vid_content_settings_home_new_videos_title">새 동영상 버튼</string>
+    <string name="vid_content_settings_home_new_videos_subtitle">새 피드가 준비되면 버튼 표시</string>
+    <string name="vid_settings_watch_actions_title">작업 버튼</string>
+    <string name="vid_settings_watch_actions_summary">동영상 아래 버튼 선택 및 정렬</string>
+    <string name="vid_settings_watch_actions_all_hidden">모든 버튼 숨김</string>
+    <string name="vid_watch_action_like_dislike">좋아요 및 싫어요</string>
+    <string name="vid_settings_top_bar_profile_title">상단 바 프로필</string>
+    <string name="vid_settings_top_bar_profile_summary">모든 기본 탭에서 프로필 전환</string>
+    <string name="vid_settings_profile_menu_settings_title">프로필 메뉴에 설정</string>
+    <string name="vid_settings_profile_menu_settings_summary">설정 아이콘을 숨기고 프로필에서 설정을 열어요</string>
+    <string name="vid_settings_top_bar_profile_keywords">프로필, 아바타, 계정, 상단 바, 설정, 톱니바퀴</string>
+    <string name="vid_settings_top_bar_hide_on_scroll_title">스크롤 시 상단 바 숨기기</string>
+    <string name="vid_settings_top_bar_hide_on_scroll_summary">홈, 구독, 음악에서 적용</string>
+    <string name="vid_settings_top_bar_hide_on_scroll_keywords">상단 바, 헤더, 칩, 스크롤, 숨김, 상태 바</string>
+    <string name="vid_settings_video_card_style_title">카드 스타일</string>
+    <string name="vid_settings_video_card_style_summary">전체 너비에서는 썸네일 모서리가 각져요</string>
+    <string name="vid_settings_video_card_style_keywords">카드, 썸네일, 모서리, 둥글게, 전체 너비</string>
+    <string name="vid_content_settings_header_shorts">Shorts</string>
+    <string name="vid_content_settings_search_shorts_title">검색에 Shorts 표시</string>
+    <string name="vid_content_settings_search_shorts_subtitle">Shorts를 숨겨도 검색 칩은 유지해요</string>
+    <string name="vid_content_settings_channel_videos_tab_title">채널을 동영상 탭으로 열기</string>
+    <string name="vid_content_settings_channel_videos_tab_subtitle">홈 대신 동영상에서 시작해요</string>
+    <string name="vid_content_settings_hide_watched_suggestions_title">시청한 동영상 추천에서 숨기기</string>
+    <string name="vid_content_settings_hide_watched_suggestions_subtitle">다음 재생 및 자동 재생에서 제외해요</string>
+    <string name="vid_content_settings_count_imported_watched_title">가져온 기록을 시청함으로 처리</string>
+    <string name="vid_content_settings_count_imported_watched_subtitle">가져온 YouTube 기록의 동영상을 시청함으로 표시해요</string>
+    <string name="vid_settings_keywords_count_imported_watched">takeout, 가져오기, youtube 기록, 시청함</string>
+    <string name="vid_content_settings_navbar_show_on_search_title">검색에서 탐색 바 표시</string>
+    <string name="vid_content_settings_navbar_show_on_search_subtitle">검색 화면에서도 바를 유지해요</string>
+    <string name="vid_content_settings_navbar_show_on_other_pages_title">다른 페이지에서 탐색 바 표시</string>
+    <string name="vid_content_settings_navbar_show_on_other_pages_subtitle">채널, 플레이리스트 등에서도 바를 유지해요</string>
+    <string name="vid_content_settings_comment_gifs_title">댓글 GIF</string>
+    <string name="vid_content_settings_comment_gifs_subtitle">댓글에 첨부된 GIF를 표시해요</string>
+    <string name="vid_content_settings_comment_gifs_wifi_title">Wi-Fi에서만 GIF</string>
+    <string name="vid_content_settings_comment_gifs_wifi_subtitle">모바일 데이터에서는 탭해서 불러와요</string>
+    <string name="vid_comment_gif_description">댓글 내 GIF</string>
+    <string name="vid_comment_gif_show">GIF 보기</string>
+    <string name="vid_content_settings_subs_search_global_title">YouTube 전체 검색</string>
+    <string name="vid_content_settings_subs_search_global_subtitle">검색 버튼이 앱 전체 검색을 열어요</string>
+    <string name="vid_settings_nav_hide_top_search_title">상단 바 검색 버튼 숨기기</string>
+    <string name="vid_settings_nav_hide_top_search_summary">검색 탭으로 대신해요</string>
+    <string name="vid_content_settings_subs_show_upcoming_title">예정된 동영상</string>
+    <string name="vid_content_settings_subs_show_upcoming_subtitle">최초 공개와 예정된 스트림 표시</string>
+    <string name="vid_content_settings_subs_posts_chip_title">게시물 칩</string>
+    <string name="vid_content_settings_subs_posts_chip_subtitle">피드 위에 게시물 칩 표시</string>
+    <string name="vid_content_settings_subs_all_chip_title">전체 칩</string>
+    <string name="vid_content_settings_subs_all_chip_subtitle">끄면 첫 그룹으로 열려요</string>
+    <string name="vid_content_settings_subs_ungrouped_title">미분류 그룹</string>
+    <string name="vid_content_settings_subs_ungrouped_subtitle">그룹이 없는 채널용 칩</string>
+    <string name="vid_settings_local_media_nav_tab_title">탐색 바에 로컬 미디어 탭</string>
+    <string name="vid_settings_local_media_nav_tab_subtitle">탐색 바에 로컬 미디어 탭 추가</string>
+    <string name="vid_player_settings_minimize_to_audio_bar_title">오디오 바로 최소화</string>
+    <string name="vid_player_settings_minimize_to_audio_bar_subtitle">접은 동영상은 소리만 계속 재생해요</string>
+    <string name="vid_proxy_type_http">HTTP</string>
+    <string name="vid_proxy_type_socks5">SOCKS5</string>
+    <plurals name="vid_player_settings_shorts_playback_mode_auto_interval_summary">
+        <item quantity="other">%1$d초마다 자동 스크롤</item>
+    </plurals>
+    <plurals name="vid_player_settings_shorts_auto_scroll_seconds_template">
+        <item quantity="other">%1$d초</item>
+    </plurals>
+    <plurals name="vid_player_settings_autoplay_countdown_seconds_template">
+        <item quantity="other">%1$d초</item>
+    </plurals>
+    <string name="vid_autoplay_countdown_mini_label">%1$d초 후 다음</string>
+    <string name="vid_player_settings_rytd_title">Return YouTube Dislike</string>
+    <string name="vid_playback_speed_multiplier">%1$s×</string>
+    <string name="vid_playback_speed_multiplier_precise">%1$.2f×</string>
+    <string name="vid_player_settings_stable_volume">균일한 볼륨</string>
+    <string name="vid_player_settings_stable_volume_summary">크고 작은 소리 차이를 줄여 줘요</string>
+    <string name="vid_player_settings_stable_volume_unavailable">이 동영상에서는 사용할 수 없어요</string>
+    <string name="vid_player_settings_spherical_view">360° 보기</string>
+    <string name="vid_player_settings_spherical_view_summary">드래그해서 주변을 둘러보세요</string>
+    <string name="vid_player_settings_spherical_motion">휴대폰을 움직여 둘러보기</string>
+    <string name="vid_player_settings_spherical_motion_summary">드래그 조작은 언제나 가능해요</string>
+    <string name="vid_player_settings_spherical_drag_speed">둘러보기 속도</string>
+    <string name="vid_player_settings_ambient_glow">앰비언트 글로우</string>
+    <string name="vid_player_settings_ambient_glow_subtitle">동영상 색상이 플레이어 주변에 번져요</string>
+    <string name="vid_player_settings_ambient_motion">앰비언트 움직임</string>
+    <string name="vid_player_settings_ambient_motion_subtitle">색상이 영상을 따라가는 속도</string>
+    <string name="vid_player_settings_ambient_motion_smooth">부드럽게</string>
+    <string name="vid_player_settings_ambient_motion_responsive">빠르게</string>
+    <string name="vid_player_settings_immersive_glow">몰입형 글로우</string>
+    <string name="vid_player_settings_immersive_glow_subtitle">시청 페이지 전체를 은은하게 밝혀요</string>
+    <string name="vid_player_settings_immersive_scroll_dim">스크롤 시 어둡게</string>
+    <string name="vid_player_settings_immersive_scroll_dim_subtitle">페이지를 움직일 때 빛을 부드럽게 줄여요</string>
+    <string name="vid_player_settings_glow_battery_saver">절전 모드에서도 글로우</string>
+    <string name="vid_player_settings_glow_battery_saver_subtitle">배터리 절약 중에도 빛 효과를 유지해요</string>
+    <string name="vid_player_settings_sponsorblock">SponsorBlock</string>
+    <string name="vid_player_settings_dearrow">DeArrow</string>
+    <string name="vid_dearrow_badge">DeArrow</string>
+    <string name="vid_dearrow_thumbnails_only">DeArrow 썸네일만</string>
+    <string name="vid_dearrow_thumbnails_only_subtitle">업로더 썸네일은 표시하지 않아요</string>
+    <string name="vid_sb_category_hook">도입 / 인사</string>
+    <string name="vid_sb_category_highlight">하이라이트</string>
+    <string name="vid_sb_action_skip_automatically">자동으로 건너뛰기</string>
+    <string name="vid_sb_action_skip_once">한 번만 자동 건너뛰기</string>
+    <string name="vid_sb_action_skip_once_detail">다시 돌아가면 건너뛰기 버튼을 보여 줘요</string>
+    <string name="vid_sb_action_skip_button">건너뛰기 버튼 표시</string>
+    <string name="vid_sb_action_notify">알림</string>
+    <string name="vid_sb_action_with_button_detail">건너뛰기 버튼도 함께 표시해요</string>
+    <string name="vid_sb_action_seek_bar_only">탐색 바에만 표시</string>
+    <string name="vid_sb_action_jump_button">이동 버튼 표시</string>
+    <string name="vid_sb_action_jump_button_detail">영상 시작 시 10초 동안 이동 버튼을 보여 줘요</string>
+    <string name="vid_sb_jump_to_highlight">하이라이트로 이동</string>
+    <string name="vid_sb_jump">이동</string>
+    <string name="vid_sb_skip_notice_title">건너뛰기 메시지 표시</string>
+    <string name="vid_sb_skip_notice_summary">구간을 건너뛸 때 메시지를 띄워요</string>
+    <string name="vid_sb_skip_style_title">건너뛰기 버튼 스타일</string>
+    <string name="vid_sb_skip_style_full_detail">구간 이름 표시</string>
+    <string name="vid_sb_skip_style_compact">컴팩트</string>
+    <string name="vid_sb_skip_style_compact_detail">건너뛰기와 아이콘만</string>
+    <string name="vid_sb_skip_style_icon">아이콘만</string>
+    <string name="vid_sb_skip_style_icon_detail">가장 적은 공간 차지</string>
+    <string name="vid_sb_color_custom_value">사용자 지정 색상: %1$s</string>
+    <plurals name="vid_player_settings_double_tap_seek_subtitle">
+        <item quantity="other">좌우 두 번 탭당 %1$d초</item>
+    </plurals>
+    <string name="vid_player_settings_seek_indicator">탐색 표시</string>
+    <string name="vid_player_settings_seek_indicator_summary">두 번 탭 탐색을 영상에 보여 주는 방식</string>
+    <string name="vid_player_settings_two_finger_speed_swipe">두 손가락 스와이프로 속도 변경</string>
+    <string name="vid_player_settings_two_finger_speed_swipe_summary">전체 화면에서 두 손가락을 위아래로 스와이프</string>
+    <string name="vid_player_settings_hold_speed_slide">길게 누르며 밀기</string>
+    <string name="vid_player_settings_hold_speed_slide_summary">누른 채 옆으로 밀어 속도를 바꿔요</string>
+    <string name="vid_quality_144p">144p</string>
+    <string name="vid_quality_240p">240p</string>
+    <string name="vid_quality_360p">360p</string>
+    <string name="vid_quality_480p">480p</string>
+    <string name="vid_quality_720p_hd">720p HD</string>
+    <string name="vid_quality_1080p_full_hd">1080p Full HD</string>
+    <string name="vid_quality_1440p_qhd">1440p QHD</string>
+    <string name="vid_quality_2160p_4k">2160p 4K</string>
+    <string name="vid_disk_read_ahead_title">디스크 미리 버퍼링</string>
+    <string name="vid_disk_read_ahead_summary">다음 부분을 동영상 캐시에 저장해요</string>
+    <string name="vid_disk_read_ahead_footer">연결이 끊어져도 계속 재생해요. 라이브에는 적용되지 않아요.</string>
+    <plurals name="vid_disk_read_ahead_minutes">
+        <item quantity="other">%1$d분</item>
+    </plurals>
+    <string name="vid_disk_read_ahead_whole_video">전체 동영상</string>
+    <string name="vid_disk_read_ahead_unmetered_only">Wi-Fi에서만</string>
+    <string name="vid_disk_read_ahead_unmetered_only_summary">모바일 데이터·종량제에서는 안 써요</string>
+    <string name="vid_cache_size_custom">사용자 지정…</string>
+    <string name="vid_cache_size_custom_range">50 MB ~ 50 GB</string>
+    <string name="vid_cache_size_unit_mb">MB</string>
+    <string name="vid_cache_size_unit_gb">GB</string>
+    <string name="vid_buffer_cache_size_link">캐시 크기</string>
+    <string name="vid_buffer_cache_size_link_summary">Dezzy가 디스크에 보관할 동영상·음악 용량</string>
+    <plurals name="vid_topics_count_template">
+        <item quantity="other">주제 %1$d개</item>
+    </plurals>
+    <string name="vid_your_interests_desc">추천에 반영할 주제를 고르세요.</string>
+    <plurals name="vid_topics_blocked_count_plural">
+        <item quantity="other">주제 %1$d개</item>
+    </plurals>
+    <plurals name="vid_selected_count_template">
+        <item quantity="other">%1$d개 선택됨</item>
+    </plurals>
+    <plurals name="vid_every_min_template">
+        <item quantity="other">%1$d분마다</item>
+    </plurals>
+    <plurals name="vid_every_minutes_template">
+        <item quantity="other">%1$d분마다</item>
+    </plurals>
+    <string name="vid_daily_limit_title">일일 제한</string>
+    <string name="vid_daily_limit_subtitle">매일 정한 시간 후 동영상을 일시정지해요</string>
+    <string name="vid_daily_limit_time_title">제한 시간</string>
+    <string name="vid_daily_limit_time_description">하루에 동영상을 볼 수 있는 시간</string>
+    <string name="vid_daily_limit_music_title">음악도 포함</string>
+    <string name="vid_daily_limit_music_subtitle">음악도 제한에 포함하고 함께 멈춰요</string>
+    <string name="vid_daily_limit_footer">동영상, Shorts, PIP, 백그라운드 재생을 모두 합산해요. Android Auto 연결 중에는 멈추지 않아요.</string>
+    <string name="vid_daily_limit_warning_title">오늘 5분 남았어요</string>
+    <string name="vid_daily_limit_warning_body">일일 제한 시간이 거의 다 됐어요.</string>
+    <string name="vid_daily_limit_reached_title">시간이 다 됐어요</string>
+    <string name="vid_daily_limit_reached_body">일일 제한에 도달해서 재생을 일시정지했어요.</string>
+    <string name="vid_daily_limit_wait_title">제한을 바꿀까요?</string>
+    <string name="vid_daily_limit_wait_body">오늘 제한이 이미 끝나서 바꾸려면 잠시 기다려야 해요.</string>
+    <string name="vid_daily_limit_wait_countdown">%1$d초 대기</string>
+    <string name="vid_times_up_body">오늘 %1$s 시청했어요. 일일 제한은 %2$s예요.</string>
+    <string name="vid_times_up_keep_watching">계속 보기</string>
+    <string name="vid_times_up_keep_watching_wait">%1$d초 뒤 계속 보기</string>
+    <string name="vid_times_up_keep_watching_note">계속 보기를 누르면 15분 연장돼요.</string>
+    <plurals name="vid_sleep_timer_minutes">
+        <item quantity="other">%1$d분</item>
+    </plurals>
+    <plurals name="vid_currently_searches_template">
+        <item quantity="other">현재 검색 기록 %1$d개</item>
+    </plurals>
+    <plurals name="vid_delete_after_days_template">
+        <item quantity="other">%1$d일 후 삭제</item>
+    </plurals>
+    <plurals name="vid_delete_older_than_template">
+        <item quantity="other">%1$d일 지난 검색어 삭제</item>
+    </plurals>
+    <plurals name="vid_searches_count_template">
+        <item quantity="other">검색 %1$d개</item>
+    </plurals>
+    <plurals name="vid_days_count_template">
+        <item quantity="other">%1$d일</item>
+    </plurals>
+    <string name="vid_import_from_metrolist">Metrolist에서 가져오기</string>
+    <string name="vid_import_from_metrolist_desc">Metrolist 백업 파일(.zip)에서 음악 플레이리스트를 가져와요.</string>
+    <plurals name="vid_import_takeout_part_subscriptions">
+        <item quantity="other">구독 %d개</item>
+    </plurals>
+    <plurals name="vid_import_takeout_part_history">
+        <item quantity="other">기록 %d개</item>
+    </plurals>
+    <plurals name="vid_import_takeout_part_playlists">
+        <item quantity="other">플레이리스트 %1$d개 (동영상 %2$d개)</item>
+    </plurals>
+    <plurals name="vid_import_takeout_part_music_playlists">
+        <item quantity="other">음악 플레이리스트 %d개</item>
+    </plurals>
+    <plurals name="vid_import_takeout_part_music_library">
+        <item quantity="other">YouTube Music 보관함 곡 %d개</item>
+    </plurals>
+    <plurals name="vid_import_takeout_part_searches">
+        <item quantity="other">검색어 %d개</item>
+    </plurals>
+    <plurals name="vid_import_takeout_part_ads_removed">
+        <item quantity="other">기록에서 광고 %d개 제거</item>
+    </plurals>
+    <plurals name="vid_import_yt_playlist_success_template">
+        <item quantity="other">“%1$s” 플레이리스트(동영상 %2$d개)를 가져왔어요</item>
+    </plurals>
+    <plurals name="vid_threads_per_download_template">
+        <item quantity="other">다운로드당 스레드 %1$d개</item>
+    </plurals>
+    <string name="vid_backup_no_file_picker">이 TV에는 파일 선택기가 없어 백업을 저장하거나 복원할 수 없어요.</string>
+    <string name="vid_location_manual_hint">/storage/emulated/0/…</string>
+    <plurals name="vid_threads_count_label">
+        <item quantity="other">스레드 %1$d개</item>
+    </plurals>
+    <string name="vid_donation_prompt_methods">Open Collective · Patreon · Bitcoin · Ethereum · Solana · USDT · Monero</string>
+    <string name="vid_about_creator_name">A-EDev</string>
+    <string name="vid_about_website_address">flow-tube.org</string>
+    <string name="vid_about_reddit_subtitle">r/Dezzy_Official</string>
+    <string name="vid_newpipe_extractor_title">NewPipe Extractor</string>
+    <string name="vid_newpipe_extractor_credit">Where Flow\'s YouTube extraction began</string>
+    <string name="vid_about_license_name">GNU GPL v3</string>
+    <string name="vid_v_version_template">v%1$s (%2$s)</string>
+    <string name="vid_android_sdk_label">Android SDK: %1$s</string>
+    <string name="vid_os_label">OS: Android %1$s</string>
+    <string name="vid_github_label">GitHub</string>
+    <plurals name="vid_remove_selected_videos_title">
+        <item quantity="other">동영상 %1$d개를 삭제할까요?</item>
+    </plurals>
+    <plurals name="vid_onboarding_channels_added_count">
+        <item quantity="other">채널 %1$d개 추가됨</item>
+    </plurals>
+    <plurals name="vid_master_restore_waiting">
+        <item quantity="other">마스터 백업이 복원됐어요. %1$s은(는) 다음번 열 때 복원돼요.</item>
+    </plurals>
+    <plurals name="vid_onboarding_import_count">
+        <item quantity="other">가져오기 %d개</item>
+    </plurals>
+    <plurals name="vid_onboarding_pick_more">
+        <item quantity="other">%d개 더 선택하세요</item>
+    </plurals>
+    <plurals name="vid_onboarding_ready_interests">
+        <item quantity="other">관심사 %d개</item>
+    </plurals>
+    <plurals name="vid_onboarding_ready_channels">
+        <item quantity="other">채널 %d개</item>
+    </plurals>
+    <plurals name="vid_onboarding_ready_imports">
+        <item quantity="other">가져오기 %d개</item>
+    </plurals>
+    <string name="vid_year_artist_template">%1$s • %2$s</string>
+    <string name="vid_queue_position_template">%1$d / %2$d</string>
+    <string name="vid_chart_position_template">#%1$d</string>
+    <string name="vid_next_up_template">%1$s: %2$s</string>
+    <string name="vid_equalizer_gain_label">G</string>
+    <string name="vid_settings_lock_screen_player_title">잠금 화면 플레이어</string>
+    <string name="vid_settings_lock_screen_player_summary">음악 재생 중 화면을 잠그면 커버와 컨트롤을 보여 줘요</string>
+    <string name="vid_settings_lock_screen_player_permission">잠금 화면 위에 표시하려면 다른 앱 위에 표시 권한을 허용해 주세요</string>
+    <string name="vid_settings_keywords_lock_screen_player">앨범 아트, 커버, 배경화면, 잠금화면, 컨트롤</string>
+    <string name="vid_lock_screen_player_unlock">위로 스와이프해 잠금 해제</string>
+    <string name="vid_settings_pause_video_muted_title">음소거 시 동영상 일시정지</string>
+    <string name="vid_settings_music_speed_swipe_summary">플레이어 왼쪽을 위아래로 스와이프</string>
+    <string name="vid_settings_music_volume_swipe_title">음량 스와이프</string>
+    <string name="vid_settings_music_volume_swipe_summary">플레이어 오른쪽을 위아래로 스와이프</string>
+    <string name="vid_player_appearance_animated_artwork_source_title">움직이는 커버 소스</string>
+    <string name="vid_player_appearance_animated_artwork_source_subtitle">모두 선택하면 Apple Music → Spotify Canvas 순으로 시도해요</string>
+    <string name="vid_player_appearance_animated_artwork_source_apple">Apple Music</string>
+    <string name="vid_player_appearance_animated_artwork_source_canvas">Spotify</string>
+    <string name="vid_player_appearance_animated_artwork_quality_title">움직이는 커버 화질</string>
+    <string name="vid_player_appearance_animated_artwork_quality_subtitle">자동은 화면 크기에 맞춰요</string>
+    <string name="vid_player_appearance_animated_artwork_quality_medium">보통</string>
+    <string name="vid_template_q">%1$.1f</string>
+    <string name="vid_eq_band_line">%1$s · %2$s</string>
+    <string name="vid_eq_band_q">Q %1$s</string>
+    <string name="vid_eq_unit_khz">kHz</string>
+    <string name="vid_eq_spatial_sound">공간 사운드</string>
+    <string name="vid_eq_spatial_sound_summary">모든 헤드폰에서 스테레오를 넓혀 줘요</string>
+    <string name="vid_eq_spatial_sound_keywords">공간 음향, 서라운드, 3D 오디오, 스테레오</string>
+    <string name="vid_eq_spatial_medium">보통</string>
+    <plurals name="vid_eq_band_total">
+        <item quantity="other">밴드 %d개</item>
+    </plurals>
+    <plurals name="vid_favorites_count_template">
+        <item quantity="other">즐겨찾는 트랙 %1$d개</item>
+    </plurals>
+    <string name="vid_shorts_no_captions">이 Shorts에는 자막이 없어요</string>
+    <string name="vid_player_zoomed_to_fill">화면 가득 채움</string>
+    <string name="vid_player_settings_zoom_to_fill">화면 채우기</string>
+    <string name="vid_player_seek_release_to_cancel">손을 떼면 취소</string>
+    <string name="vid_download_size_estimate">약 %1$s</string>
+    <string name="vid_download_may_stutter">여기서 끊길 수 있어요</string>
+    <string name="vid_download_quality_hdr">HDR</string>
+    <string name="vid_download_progress_percent">%1$d%%</string>
+    <string name="vid_download_status_paused_template">%1$d%% • %2$s</string>
+    <string name="vid_youtube_page_unavailable">YouTube에서 이 페이지를 사용할 수 없어요</string>
+    <plurals name="vid_playlist_loading_all">
+        <item quantity="other">동영상 %1$d개 모두 불러오는 중</item>
+    </plurals>
+    <string name="vid_playlist_loading_all_unknown">모든 동영상 불러오는 중</string>
+    <plurals name="vid_playlist_download_new">
+        <item quantity="other">새 동영상 %1$d개 다운로드</item>
+    </plurals>
+    <plurals name="vid_remove_incomplete_downloads_message">
+        <item quantity="other">일시정지·실패·미완료 다운로드 %1$d개를 삭제할까요? 완료된 파일은 그대로예요.</item>
+    </plurals>
+    <string name="vid_audio_track_number_template">%1$s %2$d</string>
+    <string name="vid_dlna_google_cast_unsupported">Chromecast 및 다른 Google Cast 기기는 지원하지 않아요.</string>
+    <string name="vid_dlna_cast_no_stream">이 동영상은 캐스트할 수 없어요</string>
+    <string name="vid_cast_to_tv_desc">TV나 스피커에서 대기열을 재생해요</string>
+    <string name="vid_cast_song_unavailable">%1$s은(는) 캐스트할 수 없어 건너뛰었어요</string>
+    <string name="vid_cast_connection_lost">%1$s와(과) 연결이 끊어졌어요</string>
+    <string name="vid_subtitle_fullscreen_position_top">전체 화면 위치: 위</string>
+    <string name="vid_play_on_paused_on">%1$s에서 일시정지됨</string>
+    <string name="vid_play_on_paused_here">여기서 일시정지됨</string>
+    <string name="vid_linked_webdav_url_hint">https://cloud.example.org/remote.php/dav/files/you/flow-sync/</string>
+    <string name="vid_linked_login_change_title">이 폴더 비밀번호 변경</string>
+    <string name="vid_linked_login_change_due">제거한 기기도 비밀번호를 바꾸기 전까지 접근할 수 있어요.</string>
+    <string name="vid_linked_login_change_first">다른 기기에 먼저 전달되도록 제공자에서 바꾸기 전에 여기에 새 비밀번호를 입력하세요.</string>
+    <string name="vid_linked_login_change_send">내 기기에 보내기</string>
+    <string name="vid_linked_login_change_waiting">새 비밀번호 수신 대기 중: %1$s. 기다리지 않고 진행하면 해당 기기에서 직접 입력해야 해요.</string>
+    <string name="vid_linked_login_change_everyone">다른 기기들이 새 비밀번호를 받았어요.</string>
+    <string name="vid_linked_login_change_now">이제 제공자에서 비밀번호를 설정하세요. 앱 비밀번호가 있다면 새로 만들고 기존 것은 폐기하세요.</string>
+    <string name="vid_linked_login_change_done">변경했어요</string>
+    <string name="vid_linked_server_url_hint">https://sync.example.org</string>
+    <string name="vid_linked_restore_choose_title">아직 가지고 있는 기기는 어느 것인가요?</string>
+    <string name="vid_linked_restore_choose_body">복원하면 체크하지 않은 기기는 모두 로그아웃돼요. 실제로 가지고 있는 기기만 선택하세요.</string>
+    <string name="vid_linked_restore_unknown_device">알 수 없는 기기 (%1$s)</string>
+    <plurals name="vid_linked_received">
+        <item quantity="other">%2$s에서 변경 사항 %1$d개를 받았어요</item>
+    </plurals>
+    <string name="vid_linked_device_online">%1$s, 온라인</string>
+    <string name="vid_linked_device_name_with_id">%1$s · %2$s</string>
+    <string name="vid_linked_recovery_notice_title">복구 키가 교체됐어요</string>
+    <string name="vid_linked_recovery_notice_body">%1$s이(가) 교체했어요. 확인 시점: %2$s. 기존 단어가 작동하지 않을 수 있어요.</string>
+    <string name="vid_linked_recovery_notice_unknown">그룹에 더 이상 없는 기기</string>
+    <string name="vid_linked_recovery_notice_mine">내가 했어요</string>
+    <string name="vid_linked_recovery_notice_not_mine">내가 아니에요</string>
+    <string name="vid_linked_recovery_due_title">새 복구 단어 만들기</string>
+    <string name="vid_linked_recovery_due_body">복구 키를 만든 기기가 그룹을 떠났어요. 새로 만들기 전까지는 받기만 하고 보내지 않아요.</string>
+    <string name="vid_linked_error_restore_unfinished">복원이 아직 끝나지 않았어요. 다음 동기화 때 Dezzy가 마저 진행해요.</string>
+    <string name="vid_linked_error_recovery_due">먼저 새 복구 단어를 만드세요. 설정한 기기가 그룹을 떠났어요.</string>
+    <string name="vid_linked_leave_stops_others">이 기기가 복구 단어를 설정했으므로 다른 기기들은 새 단어를 만들 때까지 전송을 멈춰요.</string>
+    <string name="vid_linked_remove_also">%1$s이(가) 추가한 기기예요. 모르는 기기를 체크하면 함께 제거해요.</string>
+    <string name="vid_linked_intro_title">기기 간 동기화 유지</string>
+    <string name="vid_linked_intro_body">기록, 플레이리스트, 좋아요, 설정을 휴대폰·TV·컴퓨터에서 같게 유지해요. 종단 간 암호화.</string>
+    <string name="vid_linked_other_ways">다른 연결 방법</string>
+    <string name="vid_linked_store_server">Flow 동기화 서버</string>
+    <string name="vid_linked_store_webdav">WebDAV 폴더</string>
+    <string name="vid_linked_store_lan">이 네트워크</string>
+    <string name="vid_linked_synced_at">동기화됨: %1$s</string>
+    <string name="vid_linked_group">그룹</string>
+    <string name="vid_linked_where_it_syncs">동기화 위치</string>
+    <string name="vid_linked_add_device_hint">코드 표시 또는 스캔</string>
+    <string name="vid_linked_add_device_show_hint">새 기기가 스캔할 코드 표시</string>
+    <string name="vid_linked_add_show_code_hint">새 기기로 이 코드를 스캔하세요</string>
+    <string name="vid_linked_add_scan_code">코드 스캔</string>
+    <string name="vid_linked_add_scan_code_hint">TV처럼 코드를 띄우는 기기용</string>
+    <string name="vid_linked_join_request_hint">내 기기일 때만 수락하세요.</string>
+    <string name="vid_linked_remove_from_group">그룹에서 제거</string>
+    <string name="vid_linked_auto_sync">자동 동기화</string>
+    <string name="vid_linked_auto_sync_on">열 때, 나갈 때, 매시간 및 기기가 만날 때</string>
+    <string name="vid_linked_auto_sync_off">지금 동기화를 탭할 때만 동기화해요.</string>
+    <string name="vid_linked_sync_choice">이 기기가 동기화할 항목</string>
+    <string name="vid_linked_sync_choice_body">끄면 전송을 멈추고 다른 기기의 변경도 무시해요. 다시 켜면 그룹에서 따라잡아요.</string>
+    <string name="vid_linked_sync_choice_except">%1$s 제외 전부</string>
+    <string name="vid_linked_replace_words">복구 단어 교체</string>
+    <string name="vid_linked_replace_words_hint">잃어버렸거나 다른 사람이 봤다면 새로 만드세요</string>
+    <string name="vid_linked_replace_words_title">복구 단어를 교체할까요?</string>
+    <string name="vid_linked_replace_words_body">Dezzy가 새 복구 단어와 암호화 키를 만들어요. 기존 단어는 작동하지 않으니 새 단어를 꼭 적어 두세요.</string>
+    <string name="vid_linked_replace">교체</string>
+    <string name="vid_linked_error_connect_timeout">그 주소에서 응답이 없었어요. 주소, 포트, 서버 허용 여부를 확인해 주세요.</string>
+    <string name="vid_linked_error_connection_refused">서버가 연결을 거부했어요. 포트를 확인해 주세요.</string>
+    <string name="vid_linked_error_no_such_host">이 네트워크에서 서버 이름을 찾지 못했어요.</string>
+    <string name="vid_linked_error_no_answer">서버 응답이 끊겼어요. 잠시 후 다시 시도해 주세요.</string>
+    <string name="vid_linked_error_not_http">웹 서버 응답이 아니에요. http/https와 포트를 확인해 주세요.</string>
+    <string name="vid_linked_error_folder_redirected">다른 주소로 이동했어요. 정확한 WebDAV 폴더 주소를 입력하세요.</string>
+    <string name="vid_linked_error_folder_missing">서버에 그 폴더가 없어요. 주소를 확인해 주세요.</string>
+    <string name="vid_linked_error_folder_forbidden">그 폴더에 쓸 수 없어요.</string>
+    <string name="vid_linked_error_removal_unconfirmed">기기 목록에 없지만 이전 변경 사항을 덮어쓴 상태라 보류했어요.</string>
+    <string name="vid_linked_error_contested">두 기기가 서로 제거했어요. 남길 기기를 선택해 주세요.</string>
+    <string name="vid_linked_error_rolled_back">확인한 변경이 사라져 동기화 저장소 쓰기를 멈췄어요.</string>
+    <string name="vid_linked_error_roster_changed">기기 목록이 비정상적으로 바뀌어 쓰기를 멈췄어요.</string>
+    <string name="vid_linked_error_group_outdated">이전 테스트 버전 그룹이에요. 그룹을 잊고 다시 만들어 주세요.</string>
+    <string name="vid_linked_unconfirmed_title">이 기기가 제거됐을 수 있어요</string>
+    <string name="vid_linked_unconfirmed_body">목록에 없지만 이전 변경을 덮어써서 아무것도 삭제하지 않았어요. 다른 기기를 확인해 주세요.</string>
+    <string name="vid_linked_contest_title">남길 기기 선택</string>
+    <string name="vid_linked_contest_body">두 기기가 서로 제거했어요. 아직 가지고 있는 기기를 남기세요.</string>
+    <string name="vid_linked_contest_keep">%1$s 남기기</string>
+    <string name="vid_linked_contest_removes">%1$s 제거</string>
+    <string name="vid_sync_devices_summary">보관함, 기록, 프로필을 기기 간 종단 간 암호화 동기화해요</string>
+    <string name="vid_sync_one_time_title">일회성 전송</string>
+    <string name="vid_sync_qr_network_note">두 기기가 같은 Wi-Fi나 핫스팟에 있어야 해요.</string>
+    <string name="vid_sync_bullet_item">• %1$s</string>
+    <string name="vid_sync_progress_fraction">%1$d / %2$d</string>
+    <plurals name="vid_sync_selected_count">
+        <item quantity="other">%2$d개 중 %1$d개 선택</item>
+    </plurals>
+    <plurals name="vid_export_newpipe_subs_skipped">
+        <item quantity="other">내보냈지만 채널 ID가 없는 %1$d개는 제외했어요</item>
+    </plurals>
+    <string name="vid_error_members_only">멤버십 전용 동영상</string>
+    <string name="vid_error_members_only_hint">시청하려면 YouTube에서 이 채널에 가입하세요.</string>
+    <string name="vid_error_copyright_removed">저작권으로 삭제됨</string>
+    <string name="vid_error_copyright_removed_hint">%1$s에서 YouTube에 삭제를 요청했어요.</string>
+    <string name="vid_error_copyright_removed_hint_unnamed">저작권자가 YouTube에 삭제를 요청했어요.</string>
+    <string name="vid_error_removed_by_uploader">업로더가 삭제함</string>
+    <string name="vid_error_removed_by_uploader_hint">업로더가 YouTube에서 삭제한 동영상이에요.</string>
+    <string name="vid_error_policy_removed">YouTube에서 삭제함</string>
+    <string name="vid_error_policy_removed_hint">정책 위반으로 YouTube가 삭제했어요.</string>
+    <string name="vid_error_recording_unavailable">녹화본 없음</string>
+    <string name="vid_error_recording_unavailable_hint">녹화본 없이 종료된 라이브 스트림이에요.</string>
+    <string name="vid_error_bot_wall_mobile_data_hint">Wi-Fi나 VPN을 쓰거나 잠시 기다려 보세요.</string>
+    <string name="vid_player_gesture_level_percent">%1$d%%</string>
+    <string name="vid_player_seek_delta_forward">+%1$s</string>
+    <string name="vid_player_seek_delta_back">-%1$s</string>
+    <string name="vid_player_seek_seconds_forward">+%1$d</string>
+    <string name="vid_player_seek_seconds_back">-%1$d</string>
+    <string name="vid_player_chapter_number">챕터 %1$d</string>
+    <string name="vid_share_start_at">%1$s부터 시작</string>
+    <string name="vid_share_more_apps">다른 앱</string>
+    <string name="vid_settings_combine_share_title">공유 버튼 하나로 통합</string>
+    <string name="vid_settings_combine_share_summary">공유할 때 링크도 함께 복사해요</string>
+    <string name="vid_settings_icon_only_actions_title">아이콘만 표시</string>
+    <string name="vid_settings_icon_only_actions_summary">길게 누르면 라벨을 보여 줘요</string>
+    <string name="vid_player_live_time_behind">-%1$s</string>
+    <string name="vid_profiles_action_settings_description">프로필: %1$s. 전환하거나 설정 열기</string>
+    <string name="vid_profiles_settings_for">%1$s 프로필 설정</string>
+    <string name="vid_profiles_delete_running">삭제하려면 다른 프로필로 전환하세요</string>
+    <string name="vid_profiles_delete_main">기본 프로필은 삭제할 수 없어요</string>
+    <string name="vid_reminder_bedtime_title">잘 시간이에요! 😴</string>
+    <plurals name="vid_merge_playlist_success">
+        <item quantity="other">“%2$s”에 %1$d곡 추가했어요</item>
+    </plurals>
+    <plurals name="vid_taste_topic_breadth_detail">
+        <item quantity="other">전역 벡터 내 주제 %1$d개</item>
+    </plurals>
+    <string name="vid_datetime_format_iso_hint">ISO 8601</string>
+    <string name="vid_export_playlists_desc">플레이리스트, 나중에 볼 동영상, 좋아요, 저장한 Shorts를 파일 하나로 저장해요</string>
+    <string name="vid_more_videos">관련 동영상</string>
+    <string name="vid_close_more_videos">관련 동영상 닫기</string>
+    <string name="vid_discord_presence_title">Discord 리치 프레즌스</string>
+    <string name="vid_interface_mode_tv">TV</string>
+    <string name="vid_tv_rail_now_playing_description">재생 중: %1$s</string>
+    <string name="vid_tv_rail_playing_on_description">%1$s에서 재생 중: %2$s</string>
+    <plurals name="vid_widget_minutes_left">
+        <item quantity="other">%d분 남음</item>
+    </plurals>
+    <plurals name="vid_widget_downloads_in_progress">
+        <item quantity="other">%d개 다운로드 중</item>
+    </plurals>
+    <plurals name="vid_widget_playlist_songs">
+        <item quantity="other">%d곡</item>
+    </plurals>
+    <plurals name="vid_widget_playlist_videos">
+        <item quantity="other">동영상 %d개</item>
+    </plurals>
+    <plurals name="vid_ui_downloading_videos">
+        <item quantity="other">동영상 %1$d개 다운로드 중…</item>
+    </plurals>
+    <string name="vid_subtitle_unavailable_for_video">이 동영상에는 %1$s 자막이 없어요</string>
+    <plurals name="vid_sb_video_segments">
+        <item quantity="other">구간 %d개</item>
+    </plurals>
+    <plurals name="vid_toast_downloaded_tracks_from_playlist">
+        <item quantity="other">%2$s에서 %1$d트랙 다운로드했어요</item>
+    </plurals>
+    <plurals name="vid_toast_downloaded_tracks">
+        <item quantity="other">%1$d트랙 다운로드했어요</item>
+    </plurals>
+    <string name="vid_notification_download_progress">%1$d%% • %2$s / %3$s</string>
+    <string name="vid_notification_download_yielding">%1$s · 재생 중이라 대기</string>
+    <plurals name="vid_notification_downloads_active">
+        <item quantity="other">%1$d개 다운로드 중</item>
+    </plurals>
+    <plurals name="vid_notification_downloads_paused">
+        <item quantity="other">다운로드 %1$d개 일시정지됨</item>
+    </plurals>
+    <string name="vid_notification_new_video_live">라이브 중: %1$s</string>
+    <string name="vid_notification_new_video_scheduled">%1$s 라이브 예정: %2$s</string>
+    <string name="vid_notification_new_video_premiere">%1$s 최초 공개: %2$s</string>
+    <plurals name="vid_notification_new_videos_from_subscriptions">
+        <item quantity="other">구독 채널 새 동영상 %1$d개</item>
+    </plurals>
+    <string name="vid_update_version_change">%1$s → %2$s</string>
+    <string name="vid_update_dont_open_at_launch">시작 시 열지 않기</string>
+    <string name="vid_update_page_launch_off_toast">설정 › 알림에서 다시 켤 수 있어요</string>
+    <string name="vid_update_page_on_launch">시작 시 업데이트 화면 표시</string>
+    <string name="vid_update_page_on_launch_summary">새 버전이 나왔을 때</string>
+    <string name="vid_notification_channel_new_version">새 버전</string>
+    <string name="vid_notification_channel_new_version_description">Dezzy 새 버전 출시를 알려 줘요</string>
+    <string name="vid_local_filter_quality_sd">SD</string>
+    <string name="vid_local_filter_quality_hd">HD</string>
+    <string name="vid_local_filter_quality_4k">4K</string>
+    <plurals name="vid_local_hidden_count">
+        <item quantity="other">숨긴 파일 %1$d개</item>
+    </plurals>
+    <plurals name="vid_local_videos_count">
+        <item quantity="other">동영상 %1$d개</item>
+    </plurals>
+    <plurals name="vid_local_songs_count">
+        <item quantity="other">%1$d곡</item>
+    </plurals>
+    <plurals name="vid_local_files_trashed">
+        <item quantity="other">파일 %1$d개를 휴지통으로 옮겼어요</item>
+    </plurals>
+    <plurals name="vid_local_files_deleted">
+        <item quantity="other">파일 %1$d개 삭제됨</item>
+    </plurals>
+    <string name="vid_local_detail_resolution_value">%1$d × %2$d</string>
+    <plurals name="vid_local_setting_seconds">
+        <item quantity="other">%1$d초</item>
+    </plurals>
+    <plurals name="vid_delete_downloads_dialog_text">
+        <item quantity="other">이 기기에서 다운로드 %1$d개를 삭제할까요?</item>
+    </plurals>
+    <plurals name="vid_downloads_deleted">
+        <item quantity="other">다운로드 %1$d개 삭제됨</item>
+    </plurals>
+    <plurals name="vid_playlist_videos_removed">
+        <item quantity="other">동영상 %1$d개 제거됨</item>
+    </plurals>
+    <string name="vid_download_waiting_network">네트워크 대기 중</string>
+    <string name="vid_notification_download_waiting_network">네트워크 대기 중이에요. 연결되면 자동으로 재개해요.</string>
+    <string name="vid_download_waiting_storage">저장 공간 대기 중</string>
+    <string name="vid_download_waiting_storage_amount">%1$s 더 필요해요</string>
+    <string name="vid_notification_download_waiting_storage">저장 공간이 부족해요. 공간을 비워 주세요.</string>
+    <string name="vid_notification_download_waiting_storage_amount">저장 공간 부족: %1$s 확보해 주세요.</string>
+    <plurals name="vid_duration_minutes">
+        <item quantity="other">%1$d분</item>
+    </plurals>
+    <plurals name="vid_songs_removed_from_queue">
+        <item quantity="other">대기열에서 %d곡 제거됨</item>
+    </plurals>
+    <plurals name="vid_add_songs_to_playlist_title">
+        <item quantity="other">플레이리스트에 %d곡 추가</item>
+    </plurals>
+    <string name="vid_music_chip_load_failed">%1$s을(를) 불러오지 못했어요</string>
+    <plurals name="vid_chapters_count_template">
+        <item quantity="other">챕터 %1$d개</item>
+    </plurals>
+    <string name="vid_settings_skeleton_gradient_title">그라데이션 로딩 자리 표시자</string>
+    <string name="vid_settings_skeleton_gradient_summary">테마나 동영상 색상으로 로딩 틀을 물들여요</string>
+    <string name="vid_settings_skeleton_gradient_keywords">그라데이션, 로딩 화면, 스켈레톤, 시머</string>
+    <string name="vid_settings_loading_animation_title">로딩 애니메이션</string>
+    <string name="vid_settings_loading_animation_keywords">로딩 화면, 스켈레톤, 자리 표시자, 시머, 펄스</string>
+    <string name="vid_loading_animation_pulse">펄스</string>
+    <string name="vid_loading_animation_subtle_pulse">은은한 펄스</string>
+    <string name="vid_loading_animation_shimmer">시머</string>
+    <string name="vid_settings_marquee_title">텍스트 스크롤</string>
+    <string name="vid_settings_marquee_summary">긴 제목을 흘려보내요. 느린 기기에서는 끄는 게 좋아요</string>
+    <string name="vid_settings_marquee_keywords">마키, 제목 스크롤, 아티스트명, 성능</string>
+    <string name="vid_settings_classic_loader_title">클래식 로딩 표시기</string>
+    <string name="vid_settings_classic_loader_summary">변형 아이콘 대신 회전하는 원을 써요</string>
+    <string name="vid_settings_classic_loader_keywords">로더, 스피너, 진행률, 원, 로딩</string>
+    <string name="vid_settings_highlight_new_title">새 설정 강조</string>
+    <string name="vid_settings_highlight_new_summary">업데이트로 추가된 설정에 점을 표시해요</string>
+    <string name="vid_settings_highlight_new_days_title">점 표시 기간</string>
+    <plurals name="vid_settings_highlight_new_days">
+        <item quantity="other">%d일</item>
+    </plurals>
+    <string name="vid_settings_keywords_nav_labels">라벨, 이름, 아이콘만, 텍스트</string>
+    <string name="vid_settings_nav_labels_title">탭 라벨</string>
+    <string name="vid_settings_nav_labels_summary">하단 바 아이콘 아래 이름</string>
+    <string name="vid_settings_keywords_nav_style">플로팅, 알약, 스타일, 하단 바</string>
+    <string name="vid_settings_nav_style_title">바 스타일</string>
+    <string name="vid_settings_nav_style_summary">전체 너비 또는 페이지 위 플로팅</string>
+    <string name="vid_settings_nav_style_floating">플로팅</string>
+    <string name="vid_settings_nav_scroll_title">스크롤할 때</string>
+    <string name="vid_settings_nav_scroll_summary">바를 숨기거나 현재 탭으로 줄여요</string>
+    <string name="vid_settings_nav_scroll_shrink">축소</string>
+    <string name="vid_settings_nav_mini_beside_title">버블 옆 미니 플레이어</string>
+    <string name="vid_settings_nav_mini_beside_summary">바가 줄어들면 미니 플레이어가 같은 줄로 이동해요</string>
+    <string name="vid_settings_nav_scrub_title">드래그로 탭 전환</string>
+    <string name="vid_settings_nav_scrub_summary">플로팅 바를 따라 밀어 탭을 이동해요</string>
+    <string name="vid_settings_nav_icon_pop_title">아이콘 탄성</string>
+    <string name="vid_settings_nav_icon_pop_summary">탭을 열 때 아이콘이 통통 튀어요</string>
+    <string name="vid_settings_value_pair">%1$s · %2$s</string>
+    <string name="vid_settings_translate_with">번역 도구</string>
+    <string name="vid_translate_with_app">번역 앱</string>
+    <string name="vid_translate_with_app_summary">댓글과 설명을 설치된 번역 앱으로 보내요</string>
+    <string name="vid_translate_with_server">내 서버</string>
+    <string name="vid_translate_with_server_summary">LibreTranslate 또는 Lingva 서버로 바로 번역해요</string>
+    <string name="vid_translation_server_title">번역 서버</string>
+    <string name="vid_translation_server_value">%1$s · %2$s</string>
+    <string name="vid_translation_server_dialog_body">번역할 텍스트를 이 서버로 보내요. Dezzy 자체 서버는 없어요.</string>
+    <string name="vid_translation_server_libretranslate">LibreTranslate</string>
+    <string name="vid_translation_server_lingva">Lingva</string>
+    <string name="vid_translation_server_url_placeholder">https://translate.example.com</string>
+    <string name="vid_translation_server_url_help">https 또는 로컬 네트워크의 http</string>
+    <string name="vid_translation_server_invalid">https 주소나 로컬 네트워크의 http 주소를 입력하세요</string>
+    <string name="vid_translation_server_key_hint">API 키 (선택 사항)</string>
+    <string name="vid_settings_keywords_translation">번역, 번역기, LibreTranslate, Lingva, 서버, 댓글, 설명</string>
+    <string name="vid_settings_keywords_watch_actions">정렬, 숨기기, 좋아요, 저장, 다운로드, 공유, 링크 복사</string>
+    <string name="vid_settings_keywords_haptics">햅틱, 촉각, 진동, 터치</string>
+    <string name="vid_settings_crossfade_summary">곡 끝을 다음 곡과 부드럽게 섞어요</string>
+    <string name="vid_settings_crossfade_albums_title">앨범 갭리스 유지</string>
+    <string name="vid_settings_crossfade_albums_summary">같은 앨범 트랙끼리는 크로스페이드하지 않아요</string>
+    <string name="vid_settings_crossfade_auto_title">곡 끝날 때 페이드</string>
+    <string name="vid_settings_crossfade_auto_summary">자동으로 다음 곡과 이어 줘요</string>
+    <string name="vid_settings_crossfade_skip_title">건너뛸 때 페이드</string>
+    <string name="vid_settings_crossfade_skip_summary">건너뛴 곡과 부드럽게 섞어요</string>
+    <string name="vid_settings_crossfade_curve_title">페이드 곡선</string>
+    <string name="vid_crossfade_curve_equal_power">등전력</string>
+    <string name="vid_crossfade_curve_equal_power_detail">전환 내내 일정한 음량을 유지해요</string>
+    <string name="vid_crossfade_curve_s_curve">부드럽게</string>
+    <string name="vid_crossfade_curve_s_curve_detail">시작과 끝은 천천히, 중간에서 전환돼요</string>
+    <string name="vid_crossfade_curve_hold_detail">다음 곡이 들어오는 동안 현재 곡을 유지해요</string>
+    <string name="vid_crossfade_curve_gentle">완만하게</string>
+    <string name="vid_crossfade_curve_gentle_detail">현재 곡이 일찍 빠지고 다음 곡이 차분히 들어와요</string>
+    <string name="vid_settings_keywords_crossfade">페이드, 전환, 믹스, 갭리스</string>
+    <string name="vid_settings_crossfade_duration_title">페이드 길이</string>
+    <string name="vid_settings_keywords_crossfade_duration">길이, 초, 밀리초, 크로스페이드</string>
+    <string name="vid_settings_milliseconds_value">%1$s ms</string>
+    <string name="vid_settings_track_gap_title">곡 사이 쉼</string>
+    <string name="vid_settings_track_gap_crossfade_on">크로스페이드 사용 중에는 꺼짐</string>
+    <string name="vid_settings_track_gap_albums_title">앨범 내 쉼 없음</string>
+    <string name="vid_settings_track_gap_albums_summary">같은 앨범 곡은 바로 이어져요</string>
+    <string name="vid_settings_keywords_track_gap">간격, 무음, 곡 사이, 지연</string>
+    <string name="vid_settings_pause_fade_title">일시정지·재생 페이드</string>
+    <string name="vid_settings_pause_fade_summary">멈출 때 서서히 작아지고 재생할 때 커져요</string>
+    <string name="vid_settings_pause_fade_duration_title">일시정지 페이드 길이</string>
+    <string name="vid_settings_keywords_pause_fade">페이드, 일시정지, 재생, 음량</string>
+    <string name="vid_crossfade_chart_outgoing">현재 곡</string>
+    <string name="vid_crossfade_pause">크로스페이드 일시정지</string>
+    <string name="vid_crossfade_pause_desc">Dezzy를 다시 시작할 때까지</string>
+    <string name="vid_crossfade_resume">크로스페이드 재개</string>
+    <string name="vid_settings_quality_tab_shorts">Shorts</string>
+    <string name="vid_settings_quality_remember">동영상 화질 기억</string>
+    <string name="vid_settings_quality_remember_summary">플레이어에서 고른 화질을 기본값으로 써요</string>
+    <string name="vid_settings_quality_lower_when_small">미니 플레이어·PIP에서 화질 낮추기</string>
+    <string name="vid_settings_quality_lower_when_small_summary">작은 화면에서는 최대 480p까지만 써요</string>
+    <string name="vid_settings_quality_limit_frame_rate">30 fps로 제한</string>
+    <string name="vid_settings_quality_metered_wifi">종량제 Wi-Fi에서 모바일 화질 사용</string>
+    <string name="vid_settings_quality_metered_wifi_summary">핫스팟 및 종량제 네트워크</string>
+    <string name="vid_settings_quality_limit_frame_rate_summary">구형 기기에서 데이터와 배터리를 아껴요</string>
+    <string name="vid_quality_high_frame_rate_hidden">60 fps 화질이 숨겨져 있어요</string>
+    <string name="vid_quality_stream_online">온라인 스트림</string>
+    <string name="vid_quality_stream_online_summary">다운로드 대신 YouTube에서 모든 화질로 재생해요</string>
+    <string name="vid_content_settings_search_keyboard_title">검색 시 키보드 열기</string>
+    <string name="vid_content_settings_search_keyboard_subtitle">검색을 열자마자 입력창에 포커스해요</string>
+    <string name="vid_content_settings_explore_start_title">둘러보기 시작 카테고리</string>
+    <string name="vid_content_settings_explore_start_subtitle">둘러보기에서 처음 보여 줄 카테고리</string>
+    <string name="vid_content_settings_explore_start_last">마지막 카테고리</string>
+    <string-array name="vid_settings_block_suggestions">
+        <item>ASMR</item>
+        <item>언박싱</item>
+        <item>리액션</item>
+        <item>브이로그</item>
+        <item>뉴스</item>
+        <item>정치</item>
+        <item>게임</item>
+        <item>어그로</item>
+        <item>논란</item>
+        <item>가십</item>
+        <item>챌린지</item>
+        <item>가족 브이로그</item>
+    </string-array>
+    <string name="vid_settings_topics_tab_interests">관심사</string>
+    <string name="vid_settings_truncated">%1$s…</string>
+    <string name="vid_settings_backup_source_newpipe">NewPipe</string>
+    <string name="vid_settings_backup_source_libretube">LibreTube</string>
+    <string name="vid_settings_keywords_cache">캐시 크기, 한도, 저장 공간, 디스크</string>
+    <string name="vid_settings_keywords_stream_client">스트림 클라이언트, 플레이어, visionos, web, tv, 버퍼링, 재생</string>
+    <string name="vid_settings_section_stream_client">동영상 스트림</string>
+    <string name="vid_settings_stream_client">스트림 클라이언트</string>
+    <string name="vid_settings_stream_client_footer">실패하면 Dezzy가 기본 순서대로 다른 클라이언트를 시도해요</string>
+    <string name="vid_settings_stream_client_dialog_body">Dezzy가 먼저 요청할 클라이언트예요. Shorts·음악·다운로드는 웹 클라이언트를 건너뛰어요.</string>
+    <string name="vid_stream_client_automatic_desc">Dezzy 기본 순서 (대부분에게 적합해요)</string>
+    <string name="vid_stream_client_visionos">visionOS</string>
+    <string name="vid_stream_client_visionos_desc">Dezzy가 기본으로 먼저 요청하는 클라이언트</string>
+    <string name="vid_stream_client_visionos_experimental">visionOS 실험판</string>
+    <string name="vid_stream_client_visionos_experimental_desc">최신 visionOS 빌드</string>
+    <string name="vid_stream_client_mobile_web">모바일 웹</string>
+    <string name="vid_stream_client_mobile_web_desc">모든 오디오 트랙 지원, 시작은 조금 느림</string>
+    <string name="vid_stream_client_web_desc">데스크톱 웹, 시작은 조금 느림</string>
+    <string name="vid_stream_client_tv">TV</string>
+    <string name="vid_stream_client_tv_desc">음반사·키즈 동영상도 재생 가능</string>
+    <string name="vid_stream_client_tv_simply">TV Simply</string>
+    <string name="vid_stream_client_tv_simply_desc">게임 콘솔용 TV 클라이언트</string>
+    <string name="vid_stream_client_android_vr">Android VR</string>
+    <string name="vid_stream_client_android_vr_desc">1분쯤 지나 멈추기 쉬워 다른 클라이언트로 전환해요</string>
+    <string name="vid_settings_watch_time_average_and_week">일평균 %1$s · 이번 주 %2$s</string>
+    <string name="vid_settings_diagnostics_android_value">Android %1$s (SDK %2$d)</string>
+    <string name="vid_device_info_android">Android</string>
+    <string name="vid_device_info_resolution_value">%1$d × %2$d</string>
+    <string name="vid_device_info_hdr">HDR</string>
+    <plurals name="vid_settings_custom_theme_imported">
+        <item quantity="other">테마 %1$d개 가져옴</item>
+    </plurals>
+    <plurals name="vid_taste_hidden_count">
+        <item quantity="other">%d개 항목 숨김</item>
+    </plurals>
+    <plurals name="vid_recap_days">
+        <item quantity="other">%d일</item>
+    </plurals>
+    <plurals name="vid_recap_views_count">
+        <item quantity="other">조회 %d회</item>
+    </plurals>
+    <plurals name="vid_recap_plays_count">
+        <item quantity="other">재생 %d회</item>
+    </plurals>
+    <plurals name="vid_recap_times_count">
+        <item quantity="other">%d회</item>
+    </plurals>
+    <string name="vid_recap_format_shorts">Shorts</string>
+    <string name="vid_recap_format_share">%1$s · %2$s</string>
+    <plurals name="vid_recap_new_channels">
+        <item quantity="other">새 채널 %d개</item>
+    </plurals>
+    <plurals name="vid_recap_new_artists">
+        <item quantity="other">새 아티스트 %d명</item>
+    </plurals>
+    <plurals name="vid_recap_videos_count">
+        <item quantity="other">동영상 %d개</item>
+    </plurals>
+    <plurals name="vid_recap_story_intro_body">
+        <item quantity="other">%d일에 걸쳐 시청</item>
+    </plurals>
+    <string name="vid_playlists_export_failed">플레이리스트를 저장하지 못했어요</string>
+    <plurals name="vid_playlists_exported">
+        <item quantity="other">플레이리스트 %d개 저장됨</item>
+    </plurals>
+    <plurals name="vid_playlists_imported">
+        <item quantity="other">플레이리스트 %d개 가져옴</item>
+    </plurals>
+    <plurals name="vid_playlist_imported">
+        <item quantity="other">%1$s, 동영상 %2$d개 가져옴</item>
+    </plurals>
+    <plurals name="vid_watch_later_watched_removed">
+        <item quantity="other">시청한 동영상 %d개 제거됨</item>
+    </plurals>
+    <plurals name="vid_liked_videos_removed">
+        <item quantity="other">동영상 %d개 좋아요 해제됨</item>
+    </plurals>
+    <plurals name="vid_songs_removed_from_playlist">
+        <item quantity="other">%d곡 제거됨</item>
+    </plurals>
+    <plurals name="vid_songs_unliked">
+        <item quantity="other">%d곡 좋아요 해제됨</item>
+    </plurals>
+    <plurals name="vid_music_playlist_imported">
+        <item quantity="other">%1$s, %2$d곡 가져옴</item>
+    </plurals>
+    <plurals name="vid_songs_downloading">
+        <item quantity="other">%d곡 다운로드 중</item>
+    </plurals>
+    <plurals name="vid_songs_download_queued">
+        <item quantity="other">%d곡 다운로드 대기</item>
+    </plurals>
+    <string name="vid_settings_auto_download_playlist_additions_title">다운로드된 플레이리스트 새 항목 자동 저장</string>
+    <string name="vid_settings_auto_download_playlist_additions_summary">추가한 곡과 동영상도 오프라인용으로 저장해요</string>
+    <string name="vid_channel_auto_download_title">채널 새 업로드</string>
+    <string name="vid_channel_auto_download_summary">선택한 채널의 새 동영상을 자동 다운로드해요</string>
+    <string name="vid_channel_auto_download_keywords">자동, 자동 다운로드, 구독, 새 동영상, 채널, 업로드</string>
+    <string name="vid_channel_auto_download_enabled">새 업로드 다운로드</string>
+    <string name="vid_channel_auto_download_enabled_summary">아래 채널에 올라오면 자동으로 받아요</string>
+    <string name="vid_channel_auto_download_quality_same">다운로드 화질과 동일</string>
+    <string name="vid_channel_auto_download_shorts">Shorts 포함</string>
+    <string name="vid_channel_auto_download_shorts_summary">새 Shorts도 다운로드해요</string>
+    <string name="vid_channel_auto_download_wifi_only">Wi-Fi에서만</string>
+    <string name="vid_channel_auto_download_wifi_only_summary">Wi-Fi에 연결될 때까지 기다려요</string>
+    <string name="vid_channel_auto_download_interval">확인 주기</string>
+    <string name="vid_channel_auto_download_interval_summary">%1$s (새 동영상 알림과 공유)</string>
+    <string name="vid_channel_auto_download_check_now">지금 확인</string>
+    <string name="vid_channel_auto_download_channels_count">채널 (%1$d/%2$d)</string>
+    <string name="vid_channel_auto_download_no_channels">여기서 고르려면 먼저 채널을 구독하세요</string>
+    <plurals name="vid_channel_auto_download_channel_count">
+        <item quantity="other">채널 %d개</item>
+    </plurals>
+    <string name="vid_subscribe_menu_download_new_uploads">새 업로드 다운로드</string>
+    <plurals name="vid_onboarding_ready_artists">
+        <item quantity="other">아티스트 %d명</item>
+    </plurals>
+    <string name="vid_scrobbling_lastfm">Last.fm</string>
+    <string name="vid_scrobbling_librefm">Libre.fm</string>
+    <string name="vid_scrobbling_listenbrainz">ListenBrainz</string>
+    <plurals name="vid_scrobbling_waiting">
+        <item quantity="other">%d개 대기 중</item>
+    </plurals>
+    <plurals name="vid_scrobbling_import_done">
+        <item quantity="other">즐겨찾기에 아티스트 %d명 추가됨</item>
+    </plurals>
+    <string name="vid_scrobbling_webhooks">웹훅</string>
+    <string name="vid_scrobbling_webhooks_footer">감상 기록을 Web Scrobbler 웹훅 JSON 형식으로 보내요. 주소는 이 기기에만 남아요.</string>
+    <string name="vid_scrobbling_webhook_add">웹훅 추가</string>
+    <string name="vid_scrobbling_webhook_add_summary">개인 서버나 앱으로 감상 기록 전송</string>
+    <string name="vid_scrobbling_webhook_title">웹훅</string>
+    <string name="vid_scrobbling_webhook_url">URL</string>
+    <string name="vid_scrobbling_webhook_url_note">http:// 또는 https:// 주소</string>
+    <string name="vid_music_home_lastfm_discover">Last.fm으로 발견하기</string>
+    <string name="vid_music_home_lastfm_discover_subtitle">자주 듣는 곡을 바탕으로 Last.fm 사용자가 추천</string>
+    <string name="vid_keyboard_shortcut_related_videos">관련 동영상</string>
+    <string name="vid_keyboard_shortcut_back_to_player">플레이어로 돌아가기</string>
+    <string name="vid_session_lyric_repeated">%1$s (x%2$d)</string>
+    <string name="vid_settings_security_title">보안</string>
+    <string name="vid_settings_security_summary">앱 잠금</string>
+    <string name="vid_settings_keywords_security">앱 잠금, 개인정보, 비밀번호, PIN, 패턴, 지문, 얼굴, 생체 인증</string>
+    <string name="vid_app_lock_title">앱 잠금</string>
+    <string name="vid_app_lock_summary">Dezzy를 열 때 휴대폰 잠금 해제를 요청해요</string>
+    <string name="vid_app_lock_needs_screen_lock">먼저 휴대폰에 화면 잠금을 설정해 주세요</string>
+    <string name="vid_app_lock_footer">Dezzy가 잠겨 있어도 음악, 미디어 컨트롤, PIP는 계속 작동해요.</string>
+    <string name="vid_app_lock_after_title">자동 잠금 시간</string>
+    <string name="vid_app_lock_after_description">화면을 나간 뒤 다시 잠금을 요구할 때까지의 시간</string>
+    <string name="vid_app_lock_after_immediately">즉시</string>
+    <plurals name="vid_app_lock_after_minutes">
+        <item quantity="other">%1$d분 후</item>
+    </plurals>
+    <string name="vid_app_lock_hide_in_recents_title">최근 앱에서 숨기기</string>
+    <string name="vid_app_lock_hide_in_recents_summary">최근 앱 목록에서 빈 화면으로 보여 줘요</string>
+    <string name="vid_app_lock_hide_in_recents_summary_secure">최근 앱을 가리고 스크린샷도 막아요</string>
+    <string name="vid_app_lock_prompt_title">Dezzy 잠금 해제</string>
+    <string name="vid_app_lock_screen_title">Dezzy가 잠겨 있어요</string>
+    <string name="vid_app_lock_screen_body">지문, 얼굴 또는 화면 잠금으로 열어 주세요</string>
+    <string name="vid_app_lock_unlock">잠금 해제</string>
+    <string name="vid_ai_list_title">AI 콘텐츠</string>
+    <string name="vid_ai_list_block_title">AI 채널 숨기기</string>
+    <string name="vid_ai_list_block_summary">커뮤니티 목록 AiSList 사용</string>
+    <string name="vid_ai_list_warn_title">AI 의심 채널 표시</string>
+    <string name="vid_ai_list_warn_summary">숨기지 않고 동영상에 라벨만 붙여요</string>
+    <string name="vid_ai_list_status_count">채널 %1$s개, 업데이트: %2$s</string>
+    <string name="vid_ai_list_status_pending">아직 다운로드되지 않음</string>
+    <string name="vid_ai_list_attribution_title">AiSList 제공 목록</string>
+    <string name="vid_ai_list_attribution_summary">CC BY-NC 4.0</string>
+    <string name="vid_ai_list_footer">공개 목록을 하루에 한 번만 받아요. 전송하는 정보는 없어요.</string>
+    <string name="vid_ai_list_label">AI 의심</string>
+    <string name="vid_ai_list_channel_blocked">이 채널은 AiSList 차단 목록에 있어요</string>
+    <string name="vid_ai_list_channel_warned">이 채널은 AiSList 주의 목록에 있어요</string>
+    <string name="vid_ai_list_channel_show">동영상 표시</string>
+    <string name="vid_ai_list_allowed_header">허용된 AI 채널</string>
+    <string name="vid_ai_list_hide_again">다시 숨기기</string>
+    <string name="vid_ai_list_hide_again_item">%1$s 다시 숨기기</string>
+    <string name="vid_settings_keywords_ai_list">AI, 저품질, 생성, AiSList, 필터, 차단</string>
+    <string name="vid_ai_list_status_count_now">채널 %1$s개, 방금 업데이트됨</string>
+    <string name="vid_ai_music_artist_listed">이 아티스트는 AI 음악 목록에 있어요</string>
+    <string name="vid_ai_music_artist_show">음악 표시</string>
+    <string name="vid_ai_music_block_summary">AI 아티스트의 곡과 앨범</string>
+    <string name="vid_ai_music_status_count">아티스트 %1$s명, 업데이트: %2$s</string>
+    <string name="vid_ai_music_status_count_now">아티스트 %1$s명, 방금 업데이트됨</string>
+    <string name="vid_ai_lists_status_count">채널 %1$s개, 아티스트 %2$s명, 업데이트: %3$s</string>
+    <string name="vid_ai_lists_status_count_now">채널 %1$s개, 아티스트 %2$s명, 방금 업데이트됨</string>
+    <string name="vid_ai_music_attribution_soul_title">Soul Over AI 제공 음악 목록</string>
+    <string name="vid_ai_music_attribution_soul_summary">CC BY 4.0, Flow 수정</string>
+    <string name="vid_ai_music_attribution_blocker_title">Spotify AI Blocker 제공 음악 목록</string>
+    <string name="vid_ai_music_attribution_blocker_summary">MIT, © CennoxX</string>
+    <string name="vid_ai_list_source_title">목록 소스</string>
+    <string name="vid_ai_list_source_default">Flow</string>
+    <string name="vid_ai_list_source_dialog_body">직접 운영하는 등 다른 목록 서버를 써요. 비워 두면 Flow 기본값을 써요.</string>
+    <string name="vid_ai_list_source_key_hint">공개 키 (선택 사항)</string>
+    <string name="vid_ai_list_source_key_help">서버가 자체 키로 목록에 서명할 때만 필요해요</string>
+    <string name="vid_ai_list_source_invalid">https URL과(입력 시) 유효한 Ed25519 공개 키를 입력하세요</string>
+    <string name="vid_ai_list_source_reset">Flow 기본값 사용</string>
+    <string name="vid_ai_hidden_title">숨겨진 항목</string>
+    <string name="vid_ai_hidden_summary">숨긴 AI 채널 및 아티스트 수</string>
+    <string name="vid_ai_hidden_none">아직 숨긴 항목이 없어요</string>
+    <plurals name="vid_ai_hidden_channels">
+        <item quantity="other">채널 %1$s개</item>
+    </plurals>
+    <plurals name="vid_ai_hidden_artists">
+        <item quantity="other">아티스트 %1$s명</item>
+    </plurals>
+    <string name="vid_ai_hidden_counts_since">%2$s 이후 %1$s</string>
+    <string name="vid_ai_hidden_both_since">%3$s 이후 %1$s, %2$s</string>
+    <string name="vid_ai_hidden_since">%1$s부터 집계</string>
+    <string name="vid_ai_report_header">AI 채널 신고</string>
+    <string name="vid_ai_report_enabled_title">동영상 메뉴에서 신고</string>
+    <string name="vid_ai_report_enabled_summary">메뉴와 시청 페이지에 AI 채널 신고 추가</string>
+    <string name="vid_ai_report_name_title">제출자 이름</string>
+    <string name="vid_ai_report_name_dialog_body">AiSList 공개 순위표에서 신고 옆에 이 이름이 표시돼요.</string>
+    <string name="vid_ai_report_footer">채널, 동영상, 제출자 이름을 AiSList에 보내면 검토자가 확인 후 추가해요.</string>
+    <string name="vid_ai_report_action">AI 채널 신고</string>
+    <string name="vid_player_action_report_ai">AI 신고</string>
+    <string name="vid_ai_report_looking_up">채널 찾는 중…</string>
+    <string name="vid_ai_report_confirm">이 동영상을 근거로 %1$s을(를) AiSList에 신고할까요?</string>
+    <string name="vid_ai_report_confirm_note">추가 전에 검토자가 모든 신고를 확인해요.</string>
+    <string name="vid_ai_report_already_blocked">이미 AiSList 차단 목록에 있는 채널이에요</string>
+    <string name="vid_ai_report_already_warned">이미 AiSList 주의 목록에 있는 채널이에요</string>
+    <string name="vid_ai_report_no_name">먼저 설정 › 연동에서 제출자 이름을 설정해 주세요</string>
+    <string name="vid_ai_report_no_handle">이 채널의 핸들을 찾지 못했어요</string>
+    <string name="vid_ai_report_lookup_failed">채널을 조회하지 못했어요. 나중에 다시 시도해 주세요</string>
+    <string name="vid_ai_report_sent">신고 완료, 검토 대기 중</string>
+    <string name="vid_ai_report_busy">AiSList가 신고를 받을 수 없어요. 나중에 다시 시도해 주세요</string>
+    <string name="vid_ai_report_rate_limited">신고가 너무 많아요. 잠시 후 다시 시도해 주세요</string>
+    <string name="vid_ai_report_rejected">AiSList가 신고를 거절했어요</string>
+    <string name="vid_ai_report_failed">신고에 실패했어요. 연결을 확인해 주세요</string>
+    <string name="vid_load_error_offline_hint">온라인이 되면 다시 불러와요</string>
+    <string name="vid_home_offline_downloads_hint">다운로드한 파일은 계속 재생돼요</string>
+    <string name="vid_home_back_online_refresh">온라인 복귀 · 새로 고침</string>
+    <string name="vid_search_showing_results_for">“%1$s” 검색 결과 표시 중</string>
+    <string name="vid_search_instead_for">대신 “%1$s” 검색</string>
+    <string name="vid_search_did_you_mean">이걸 찾으셨나요: %1$s</string>
+    <string name="vid_search_age_check_music_results">이 검색은 YouTube 로그인이 필요해요. YouTube Music 결과를 보여 드려요.</string>
+    <string name="vid_settings_section_everywhere">전체</string>
+    <string name="vid_content_settings_hide_members_only_title">멤버십 전용 동영상 숨기기</string>
+    <string name="vid_content_settings_hide_members_only_subtitle">검색, 채널, 홈 및 추천에서</string>
+    <string name="vid_content_settings_subs_refresh_when_opened_title">열 때 새로 고침</string>
+    <string name="vid_content_settings_subs_refresh_when_opened_subtitle">끄면 당기거나 탭을 눌러야 새로 고쳐요</string>
+    <string name="vid_settings_hashtags_above_title">제목 위 해시태그</string>
+    <string name="vid_settings_hashtags_above_title_summary">동영상 제목 위에 표시하는 태그나 장소</string>
+    <string name="vid_settings_keywords_hashtags_above_title">해시태그, 태그, 위치, 제목</string>
+    <string name="vid_upcoming_live_stream">예정된 라이브 스트림</string>
+    <string name="vid_notification_new_video_upcoming_stream">예정된 라이브: %1$s</string>
+    <string name="vid_dont_show_which_channel">어느 채널을 숨길까요?</string>
+    <string name="vid_sb_start_off_title">시작할 때 끄기</string>
+    <string name="vid_sb_start_off_summary">플레이어에서 동영상별로 켤 수 있어요</string>
+    <string name="vid_player_frame_save">프레임 저장</string>
+    <string name="vid_player_frame_saved">Pictures/Flow에 프레임을 저장했어요</string>
+    <string name="vid_player_frame_save_failed">프레임을 저장하지 못했어요</string>
+    <string name="vid_player_frame_not_ready">아직 캡처할 프레임이 없어요</string>
+    <string name="vid_music_download_location_summary">곡 및 오디오 전용 다운로드</string>
+    <string name="vid_quality_codec_av1_no_hardware">%1$s. 하드웨어 AV1을 지원하지 않아 다른 코덱으로 재생해요</string>
+    <string name="vid_download_batch_your_quality">내 화질</string>
+    <string name="vid_player_action_mark_watched">시청함으로 표시</string>
+    <plurals name="vid_playlist_download_sheet_title">
+        <item quantity="other">동영상 %1$d개 다운로드</item>
+    </plurals>
+    <plurals name="vid_playlist_download_already_downloaded">
+        <item quantity="other">이미 받은 %1$d개 건너뜀</item>
+    </plurals>
+    <string name="vid_error_sign_in_required_video">이 동영상은 YouTube 로그인이 필요해요</string>
+    <string name="vid_error_sign_in_required_video_hint">연령, 채널 멤버십 또는 접근 권한 확인을 위해 로그인하세요.</string>
+    <string name="vid_error_session_expired">YouTube 세션이 만료됐어요</string>
+    <string name="vid_error_session_expired_hint">계정이 필요한 동영상을 계속 보려면 다시 로그인하세요.</string>
+    <string name="vid_error_account_rejected_note">로그인한 계정으로 시도했지만 YouTube가 거부했어요. YouTube에서 직접 열 수 있어요.</string>
+    <string name="vid_settings_use_youtube_account_title">내 YouTube 계정 사용</string>
+    <string name="vid_settings_use_youtube_account_summary">로그인, 연령 확인, 멤버십, 비공개 영상일 때만 써요. 시청 기록은 바꾸지 않아요.</string>
+</resources>

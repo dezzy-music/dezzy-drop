@@ -44,4 +44,13 @@
     <string name="library_imported_albums_subtitle">Các album có bài hát bạn đã nhập từ %1$s.</string>
     <string name="search_top_result">Kết quả hàng đầu</string>
     <string name="search_offline_no_matches">Chế độ ngoại tuyến: không có gì trong thư viện khớp</string>
+    <string name="settings_sync_lyrics_video_desc">Khớp lời bài hát với phụ đề gốc của video</string>
+    <string name="settings_sync_lyrics_video_detail">Lời bài hát thường khớp với bản album. Với video nhạc, lời sẽ được chỉnh lại theo phụ đề sau khi tải xong</string>
+    <string name="settings_lyrics_order_override_desc">Lời có nhiều tính năng nhất sẽ được chọn, như song ca và canh thời gian từng từ</string>
+    <string name="settings_lyrics_order_override_on">Đang dùng thứ tự của bạn, ưu tiên %1$s</string>
+    <string name="settings_lyrics_order_override_detail">Dezzy tìm lời đúng ngôn ngữ bài hát, rồi chọn bản đầy đủ nhất: song ca trước, sau đó đến từng từ và hát bè. Bật tùy chọn này để dùng thứ tự nhà cung cấp riêng của bạn. Lời sai ngôn ngữ hoặc không có thời gian vẫn bị xếp sau.</string>
+    <string name="lyrics_sort_title">Sắp xếp nhà cung cấp</string>
+    <string name="settings_youtube_plays_desc">Bài hát bạn nghe được tính vào lượt phát trên YouTube</string>
+    <string name="settings_youtube_plays_detail">Khi bài hát đã phát đủ lâu để vào lịch sử, Dezzy báo cho YouTube giống như ứng dụng YouTube Music. Khi đăng nhập, nó cũng hiện trong lịch sử YouTube của bạn. Bài bị bỏ qua, tệp nội bộ và phát ngoại tuyến không bao giờ được gửi</string>
+    <string name="settings_audio_lab_category">Phòng thí nghiệm Âm thanh</string>
 </resources>

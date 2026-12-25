@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ext_chip">Ekstensi</string>
+    <string name="ext_title">Ekstensi film dan serial</string>
+    <string name="ext_included">Disertakan</string>
+    <string name="ext_added">Ditambahkan oleh Anda</string>
+    <string name="ext_responds">Merespons</string>
+    <string name="ext_no_response">Tidak merespons</string>
+    <string name="ext_banner_down">%1$s tidak merespons</string>
+    <string name="ext_add_link">Tambah lain dengan tautan</string>
+    <string name="ext_link_hint">Tempel tautan ekstensi</string>
+    <string name="ext_link_invalid">Tautan itu bukan ekstensi yang valid.</string>
+    <string name="ext_added_ok">Ditambahkan.</string>
+    <string name="ext_view_catalog">Lihat katalog</string>
+    <string name="ext_test">Uji</string>
+    <string name="ext_turn_off">Matikan</string>
+    <string name="ext_none_title">Belum ada yang disertakan</string>
+    <string name="ext_none_body">Dezzy hadir tanpa konten. Tambahkan ekstensi lewat tautannya dan konten yang tampil bergantung padanya.</string>
+    <string name="ext_languages">Bahasa</string>
+    <string name="ext_author">Penulis</string>
+    <string name="ext_catalog_failed">Katalog tidak dapat dimuat.</string>
+    <string name="ext_card_title">Ekstensi bawaan siap</string>
+    <string name="ext_card_body">Dezzy menambahkannya untuk Anda. Anda dapat mematikan mana saja.</string>
+    <string name="ext_card_ok">Mengerti</string>
+    <string name="ext_open_stream">Buka Stream</string>
+    <string name="ext_reply_ms">Balasan dalam %1$d ms</string>
+    <plurals name="ext_plugins_count">
+        <item quantity="other">%1$d plugin</item>
+    </plurals>
+</resources>

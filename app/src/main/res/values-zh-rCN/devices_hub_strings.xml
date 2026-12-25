@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="devices_hub_title">设备</string>
+    <string name="devices_hub_here">正在此处播放</string>
+    <string name="devices_hub_bluetooth">也可通过蓝牙</string>
+    <string name="devices_hub_bluetooth_here">已连接到此手机</string>
+    <string name="devices_hub_remote_off">请在“选项”中开启远程控制</string>
+    <string name="devices_hub_back_here">回到此手机</string>
+    <string name="devices_hub_from_other">或从另一台设备操作</string>
+    <string name="devices_hub_tv_note">Chromecast 和 Roku 电视无需代码，会自动出现在雷达上。</string>
+    <string name="devices_hub_open_detail">手机、电脑和电视，集中在一处</string>
+</resources>

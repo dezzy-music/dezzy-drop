@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="security_settings">Keamanan &amp; privasi</string>
+    <string name="security_section_lock">Kunci</string>
+    <string name="security_passcode_lock">Kunci kode sandi</string>
+    <string name="security_passcode_lock_desc">Meminta kode sandi profil Anda setiap kali Dezzy dimulai. Musik tetap diputar dari notifikasi.</string>
+    <string name="security_block_audio">Blokir perekaman audio</string>
+    <string name="security_block_audio_desc">Perekam layar dan aplikasi lain hanya mendapat keheningan. Takarir langsung tetap berfungsi.</string>
+    <string name="security_allow_http">Izinkan HTTP</string>
+    <string name="security_allow_http_desc">Mengizinkan modul memakai http biasa ke server di ponsel ini (mis. Termux) atau di jaringan rumah dan Tailscale Anda. Internet tetap selalu https, dan modul di ponsel ini hanya menjangkau satu port saat ditambahkan.</string>
+</resources>

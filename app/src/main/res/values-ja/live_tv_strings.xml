@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="livetv_back">戻る</string>
+    <string name="livetv_pick_title">何を見ますか？</string>
+    <string name="livetv_pick_body">端末の設定から推測しました。お好みで変更できます。</string>
+    <string name="livetv_country">国</string>
+    <string name="livetv_language">コンテンツの言語</string>
+    <string name="livetv_other">その他</string>
+    <string name="livetv_continue">続ける</string>
+    <string name="livetv_see_all">フィルターなしですべて表示</string>
+    <string name="livetv_search">検索</string>
+    <string name="livetv_everything">すべてのチャンネル</string>
+    <string name="livetv_change">変更</string>
+    <string name="livetv_from_country">お住まいの国のライブ</string>
+    <string name="livetv_same_language">%1$s のその他のチャンネル</string>
+    <string name="livetv_failed">一覧を読み込めませんでした。接続を確認してください。</string>
+    <string name="livetv_retry">もう一度試す</string>
+    <string name="livetv_none">そのフィルターに一致するチャンネルはありません。</string>
+    <string name="livetv_channel_failed">このチャンネルは現在応答していないか、お住まいの国から視聴できません。</string>
+    <string name="livetv_source_title">ソースが必要ですか？ここから追加</string>
+    <string name="livetv_source_body">リンクを貼り付けるか、コミュニティ Wiki で探してください</string>
+    <string name="livetv_about">チャンネル一覧は iptv-org プロジェクトから取得しています。Dezzy はチャンネルを配信しておらず、すべてが動作するとは限りません。</string>
+    <string name="livetv_wiki_body">下にリンクを貼り付けてください。CloudStream コミュニティが Wiki に一覧をまとめています。当アプリの管理外で安全性も確認されていないため、追加するものはご自身で判断してください。</string>
+    <string name="livetv_wiki_open">Wiki を開く</string>
+    <string name="livetv_group_movies">映画</string>
+    <string name="livetv_group_series">シリーズ</string>
+    <string name="livetv_group_news">ニュース</string>
+    <string name="livetv_group_music">音楽</string>
+    <string name="livetv_group_kids">キッズ</string>
+    <string name="livetv_group_culture">カルチャー</string>
+    <string name="livetv_live_title">ライブチャンネル</string>
+    <string name="livetv_live_body">国と言語でチャンネルを探す</string>
+    <string name="livetv_cast">テレビに送信</string>
+    <string name="livetv_on_tv">このチャンネルはテレビで再生中です</string>
+    <string name="livetv_watch_here">この端末で見る</string>
+    <string name="livetv_channel_tv_failed">このチャンネルはテレビに送信できません。端末で再生を続けます。</string>
+</resources>

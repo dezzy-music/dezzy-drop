@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rebound_sync">Synchronisierung: %d ms</string>
+    <string name="rebound_sync_hint">Kommt der Ton zu spät? Tippe auf +</string>
+    <string name="rebound_sync_less">Weniger Verzögerung</string>
+    <string name="rebound_sync_more">Mehr Verzögerung</string>
+</resources>

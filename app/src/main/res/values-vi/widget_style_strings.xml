@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="customise_widgets">Tiện ích</string>
+    <string name="wst_open">Chọn một tiện ích</string>
+    <string name="wst_open_desc">Đặt nhạc lên màn hình chính theo phong cách bạn thích</string>
+    <string name="wst_title">Kiểu tiện ích</string>
+    <string name="wst_subtitle">Hiện bài đang phát</string>
+    <string name="wst_preview_hint">Trông sẽ như thế này trên màn hình của bạn</string>
+    <string name="wst_size_large">Lớn</string>
+    <string name="wst_size_square">Vuông</string>
+    <string name="wst_size_bar">Thanh</string>
+    <string name="wst_lyrics">Lời bài hát</string>
+    <string name="wst_disc">Đĩa</string>
+    <string name="wst_full_cover">Ảnh bìa đầy đủ</string>
+    <string name="wst_controls">Điều khiển</string>
+    <string name="wst_polaroid">Polaroid</string>
+    <string name="wst_recent">Gần đây</string>
+    <string name="wst_vinyl">Đĩa than</string>
+    <string name="wst_cover">Ảnh bìa</string>
+    <string name="wst_mini">Mini</string>
+    <string name="wst_background">Nền</string>
+    <string name="wst_bg_cover">Ảnh bìa</string>
+    <string name="wst_bg_light">Sáng</string>
+    <string name="wst_bg_dark">Tối</string>
+    <string name="wst_bg_clear">Trong suốt</string>
+    <string name="wst_like_button">Nút thích</string>
+    <string name="wst_progress_bar">Thanh tiến trình</string>
+    <string name="wst_continue">Tiếp tục</string>
+    <string name="wst_add">Đặt lên màn hình chính</string>
+    <string name="wst_save">Lưu</string>
+    <string name="wst_back">Quay lại</string>
+    <string name="wst_pin_unsupported">Điện thoại không cho ứng dụng thêm tiện ích. Hãy nhấn giữ màn hình chính, mở Tiện ích rồi chọn Dezzy.</string>
+    <string name="wst_play">Phát</string>
+    <string name="wst_pause">Tạm dừng</string>
+    <string name="wst_like">Thích</string>
+    <string name="wst_shuffle">Trộn bài</string>
+    <string name="wst_recent_title">Tiếp tục nghe</string>
+    <string name="wst_recent_hint">Nhấn một bài để phát</string>
+    <string name="wst_idle_title">Không có bài nào đang phát</string>
+    <string name="wst_idle_hint">Nhấn để tiếp tục với %1$s</string>
+</resources>

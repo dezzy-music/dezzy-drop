@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cbg_source_gallery">갤러리</string>
+    <string name="cbg_source_pinterest">Pinterest</string>
+    <string name="cbg_pick_media">사진 또는 동영상 선택</string>
+    <string name="cbg_frame">프레임</string>
+    <string name="cbg_vertical_only_hint">세로 전용 (9:16). 동영상: 3~8초 자르기, 음소거, 720p.</string>
+    <string name="cbg_horizontal_rejected">세로 이미지와 동영상(9:16)만 사용할 수 있어요</string>
+    <string name="cbg_pinterest_hint">Pinterest 핀 링크 붙여넣기 (이미지 또는 세로 동영상)</string>
+    <string name="cbg_pinterest_placeholder">https://pin.it/…</string>
+    <string name="cbg_pinterest_apply">핀 적용</string>
+    <string name="cbg_pinterest_error">그 핀에서 세로 이미지나 동영상을 불러오지 못했어요</string>
+    <string name="cbg_clip_coming_soon">곧 공개</string>
+    <string name="cbg_clip_coming_soon_desc">곧 짧은 세로 클립이나 곡 캔버스 루프를 여기서 바로 쓸 수 있어요.</string>
+    <string name="cbg_scrim_title">텍스트 뒤 어둡게</string>
+    <string name="cbg_glass_title">카드 유리 효과</string>
+    <string name="cbg_colors_title">배경에서 색상 추출</string>
+    <string name="cbg_colors_desc">버튼과 바가 사진의 색감을 따라가요</string>
+    <string name="cbg_breathing_title">음악 호흡 효과</string>
+    <string name="cbg_breathing_desc">비트에 맞춘 은은한 빛 (동작 줄이기 시 꺼짐)</string>
+    <string name="cbg_frame_title">세로 프레임 및 자르기</string>
+    <string name="cbg_frame_tap_hint">가려지지 않도록 초점 위치를 탭하세요</string>
+    <string name="cbg_trim_label">동영상 자르기 (3~8초 · 음소거)</string>
+    <string name="cbg_apply">배경 적용</string>
+    <string name="cbg_vertical_badge">세로 전용 · 9:16</string>
+    <string name="cbg_mode_image">내 이미지</string>
+    <string name="cbg_from">어디서 가져올까요?</string>
+    <string name="cbg_source_canvas">곡 캔버스</string>
+    <string name="cbg_photo">사진</string>
+    <string name="cbg_video">동영상</string>
+    <string name="cbg_mood">분위기</string>
+    <string name="cbg_mood_crisp">선명함</string>
+    <string name="cbg_mood_balanced">균형</string>
+    <string name="cbg_mood_cinema">시네마</string>
+    <string name="cbg_mood_glass">유리</string>
+    <string name="cbg_mood_soft">부드러움</string>
+    <string name="cbg_mood_vivid">선명한 색감</string>
+    <string name="cbg_mood_full">원본 가득</string>
+    <string name="cbg_fine_tune">세부 조정</string>
+    <string name="cbg_fine_tune_summary">텍스트 음영 %1$d%%, 유리 효과 %2$d%%</string>
+</resources>

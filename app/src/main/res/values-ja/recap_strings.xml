@@ -1,0 +1,205 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rc_stats_year_recap_link">%1$d年 Re\'cap  &gt;</string>
+    <string name="rc_stats_year_recap">%1$d年 Re\'cap</string>
+    <string name="rc_stats_collapse_all">すべて折りたたむ</string>
+    <string name="rc_stats_expand_all">すべて展開</string>
+    <string name="rc_stats_empty_title">%1$s の再生記録はまだありません。</string>
+    <string name="rc_stats_empty_hint">何曲か再生すると自動で表示されます。</string>
+    <string name="rc_stats_often">どれくらい音楽を聴いているか見てみましょう</string>
+    <string name="rc_stats_privacy">ここにある記録はすべてアプリ内の再生履歴から集計され、外部のサーバーへ送信されることはありません。（ジャンルはアーティスト名のみを使って参照します。）</string>
+    <string name="rc_stats_total_month">今月の再生時間は</string>
+    <string name="rc_stats_total_year">今年の再生時間は</string>
+    <string name="rc_stats_every_day">%1$s の毎日</string>
+    <string name="rc_stats_every_month">%1$d年の毎月</string>
+    <plurals name="rc_stats_fact_songs">
+        <item quantity="other">%1$d 曲</item>
+    </plurals>
+    <plurals name="rc_stats_fact_artists">
+        <item quantity="other">%1$d アーティスト</item>
+    </plurals>
+    <plurals name="rc_stats_fact_albums">
+        <item quantity="other">%1$d アルバム</item>
+    </plurals>
+    <plurals name="rc_stats_fact_plays">
+        <item quantity="other">再生 %1$d 回</item>
+    </plurals>
+    <string name="rc_stats_dominant_genre">よく聴くジャンル</string>
+    <string name="rc_stats_genre_loading">ジャンルを整理しています…</string>
+    <string name="rc_stats_genre_unavailable">今はジャンルを判定できません。初回のみ通信が必要です。</string>
+    <string name="rc_stats_artist_love">このアーティストが本当に好きですね</string>
+    <plurals name="rc_stats_artist_row">
+        <item quantity="other">%1$s · %2$d 回再生</item>
+    </plurals>
+    <plurals name="rc_stats_artist_summary">
+        <item quantity="other">%3$s の再生時間 %1$s・%2$d 回再生</item>
+    </plurals>
+    <string name="rc_stats_song_number_one">気づかないうちに、この曲が第 1 位でした</string>
+    <plurals name="rc_stats_song_row">
+        <item quantity="other">%1$s · %2$d 回再生 · %3$s</item>
+    </plurals>
+    <string name="rc_stats_song_from">%2$s の「%1$s」</string>
+    <plurals name="rc_stats_song_summary">
+        <item quantity="other">再生時間 %1$s・%2$d 回再生</item>
+    </plurals>
+    <string name="rc_stats_weekday_month">今月、特によく聴いた曜日は</string>
+    <string name="rc_stats_weekday_year">今年、特によく聴いた曜日は</string>
+    <string name="rc_stats_totaling_hours">合計 %1$s 時間</string>
+    <string name="rc_stats_hour_morning">朝はだいたいこの時間によく聴いています：</string>
+    <string name="rc_stats_hour_afternoon">午後はだいたいこの時間によく聴いています：</string>
+    <string name="rc_stats_hour_evening">夕方はだいたいこの時間によく聴いています：</string>
+    <string name="rc_stats_hour_night">夜はだいたいこの時間によく聴いています：</string>
+    <string name="rc_stats_totaling_hours_time">この時間帯の合計は %1$s 時間です！</string>
+    <string name="rc_stats_vs_more">↑ %2$s より %1$d%% 増加</string>
+    <string name="rc_stats_vs_less">↓ %2$s より %1$d%% 減少</string>
+    <string name="rc_stats_vs_same">%1$s とほぼ同じ</string>
+    <string name="rc_stats_vs_more_so_far">↑ 現時点で %2$s より %1$d%% 増加</string>
+    <string name="rc_stats_vs_less_so_far">↓ 現時点で %2$s より %1$d%% 減少</string>
+    <string name="rc_stats_vs_same_so_far">現時点で %1$s とほぼ同じ</string>
+    <string name="rc_stats_repeat_title">この曲から離れられませんでしたね</string>
+    <plurals name="rc_stats_repeat_times">
+        <item quantity="other">%2$s に %1$d 回再生</item>
+    </plurals>
+    <string name="rc_stats_new_title">新しい音楽もたくさん見つけました</string>
+    <plurals name="rc_stats_new_songs">
+        <item quantity="other">新しい曲 %1$d 曲</item>
+    </plurals>
+    <string name="rc_stats_new_share">再生のうち %1$d%% は初めて聴いた曲でした</string>
+    <string name="rc_stats_new_best">いちばんの発見</string>
+    <string name="rc_stats_habits_title">あなたの聴き方</string>
+    <string name="rc_stats_habit_days">聴いた日数</string>
+    <string name="rc_stats_habit_days_average">1 日あたり約 %1$s</string>
+    <plurals name="rc_stats_habit_streak_value">
+        <item quantity="other">%1$d 日</item>
+    </plurals>
+    <string name="rc_stats_habit_streak_hint">音楽を聴き続けた連続日数</string>
+    <string name="rc_stats_habit_session">最長セッション</string>
+    <string name="rc_stats_habit_biggest">いちばん聴いた日</string>
+    <string name="rc_stats_date_at_time">%1$s %2$s</string>
+    <string name="rc_stats_show_by">表示単位</string>
+    <string name="rc_stats_what_year">どの年？</string>
+    <string name="rc_stats_what_month">どの月？</string>
+    <string name="rc_stats_this_month_tag">（今月）</string>
+    <string name="rc_story_hey">やあ、%1$s！</string>
+    <string name="rc_story_journey_started">%1$s、Dezzy での旅が始まった日は</string>
+    <string name="rc_story_journey_listening">これまでの合計再生時間は</string>
+    <string name="rc_story_journey_bye">またね、相棒！</string>
+    <string name="rc_story_month_is">%1$s は</string>
+    <string name="rc_story_out_of_100">／100%</string>
+    <string name="rc_story_weekday_at_this_time">そしてこの時期、</string>
+    <string name="rc_story_weekday_favourite">がいちばんよく聴く曜日です</string>
+    <plurals name="rc_story_hours">
+        <item quantity="other">時間</item>
+    </plurals>
+    <plurals name="rc_story_minutes">
+        <item quantity="other">分</item>
+    </plurals>
+    <string name="rc_story_more_than_second">2 位よりずっと多め！</string>
+    <string name="rc_story_nothing_close">圧倒的な 1 位です！</string>
+    <string name="rc_story_receipt_recap">%1$s まとめ</string>
+    <string name="rc_story_receipt_printed">発行日：%1$s/%2$s</string>
+    <string name="rc_story_receipt_top_artist">トップアーティスト</string>
+    <string name="rc_story_receipt_top_music">トップソング</string>
+    <string name="rc_story_receipt_total">合計再生時間：%1$s</string>
+    <string name="rc_story_receipt_counts">再生 %1$d 回 · %2$d 曲 · %3$d アーティスト</string>
+    <string name="rc_story_receipt_end">END OF LINE</string>
+    <string name="rc_story_there_you_go">できました</string>
+    <string name="rc_story_thats_your">これがあなたの\n%1$s まとめです！</string>
+    <string name="rc_story_tap_finish">タップして終了</string>
+    <string name="recap_stamp_verified">確認済み</string>
+    <string name="recap_stamp_invalid">無効</string>
+    <string name="recap_not_yet_single">1 曲再生すると表示されます</string>
+    <string name="recap_not_yet_date">%1$s %2$d日以降、%3$d 曲再生すると表示されます</string>
+    <string name="recap_not_yet_missing">今月あと %1$d %2$s 再生すると表示されます</string>
+    <string name="recap_song_singular">曲</string>
+    <string name="recap_song_plural">曲</string>
+    <string name="rc_new_this">この</string>
+    <string name="rc_new_you_listened_for">聴いた時間は</string>
+    <string name="rc_new_minutes_value">%1$s 分</string>
+    <string name="rc_new_again_line2">そして、また。</string>
+    <string name="rc_new_your">あなたの</string>
+    <string name="rc_new_artist_label">アーティスト</string>
+    <string name="rc_new_first_play">初再生</string>
+    <string name="rc_new_your_fav_from">%1$s のお気に入り</string>
+    <plurals name="rc_new_plays_word">
+        <item quantity="other">回再生</item>
+    </plurals>
+    <string name="rc_new_which_one">どの曲…</string>
+    <string name="rc_new_your_top_song">あなたのトップソング</string>
+    <string name="rc_new_your_top_genre_line1">トップ</string>
+    <string name="rc_new_your_top_genre_line2">ジャンル</string>
+    <string name="rc_new_genre_label">ジャンル</string>
+    <string name="rc_new_receipt_title">あなたのレシート</string>
+    <string name="rc_new_receipt_subtitle">スクロールして見る · 長押しで共有</string>
+    <string name="rc_new_receipt_top_genres">トップジャンル</string>
+    <string name="rc_new_hint_double_tap">ダブルタップで一時停止</string>
+    <string name="rc_new_hint_tap_next">タップで次へ</string>
+    <string name="rc_new_hint_hold_share">長押しで共有</string>
+    <string name="rc_new_share_photo_sub">くっきりした静止画</string>
+    <string name="rc_new_share_video_sub">9:16 のアニメーション動画</string>
+    <string name="rc_new_share_receipt">レシートを保存</string>
+    <string name="rc_new_share_receipt_sub">背景付きのレシート画像</string>
+    <string name="rc_new_exporting_photo">画像を保存中…</string>
+    <string name="rc_new_exporting_video">動画を作成中… %1$d%%</string>
+    <string name="rc_new_exporting_receipt">レシートを保存中…</string>
+    <string name="rc_new_export_saved">ギャラリーに保存しました</string>
+    <string name="rc_new_export_failed">作成できませんでした。少し経ってからお試しください。</string>
+    <string name="rc_new_share_chooser">Dezzy まとめを共有</string>
+    <string name="rw_brand_name">Rewrap</string>
+    <string name="rw_empty_history">Rewrap を見るには、まず何曲か再生してください。</string>
+    <string name="rw_year_stories">1 年には\nたくさんの物語がある</string>
+    <string name="rw_small_part_eyebrow">これはその中の</string>
+    <string name="rw_small_part_title">ほんの\n小さなひと欠片</string>
+    <string name="rw_minutes_giant">MINUTES</string>
+    <string name="rw_my_minutes">聴いた時間</string>
+    <string name="rw_biggest_day">いちばん聴いた\n1 日</string>
+    <string name="rw_again_and_again">何度も何度も\n\nあなたが聴いた\nアーティスト</string>
+    <plurals name="rw_plays_this_year">
+        <item quantity="other">今年は %1$s 回再生</item>
+    </plurals>
+    <plurals name="rw_minutes_count">
+        <item quantity="other">%1$s 分</item>
+    </plurals>
+    <string name="rw_top_artists">トップアーティスト</string>
+    <string name="rw_streak_in_a_row">%1$d 回連続</string>
+    <string name="rw_streak_fav_in">%1$s のお気に入り</string>
+    <string name="rw_songs_total_lead">今年聴いた曲の合計は</string>
+    <plurals name="rw_songs_this_year">
+        <item quantity="other">曲</item>
+    </plurals>
+    <string name="rw_became_fav">がお気に入りになりました</string>
+    <string name="rw_top_song">トップソング</string>
+    <plurals name="rw_song_plays">
+        <item quantity="other">%1$s 回再生</item>
+    </plurals>
+    <string name="rw_album_made_year">このアルバムが\nあなたの 1 年を彩りました</string>
+    <string name="rw_top_album">トップアルバム</string>
+    <plurals name="rw_album_plays">
+        <item quantity="other">%1$s 回再生</item>
+    </plurals>
+    <string name="rw_first_play">初再生：%1$s</string>
+    <string name="rw_fav_genre">お気に入りのジャンル</string>
+    <string name="rw_card_title">あなたの年間カード</string>
+    <string name="rw_card_sub">トップソング・アーティスト・アルバムを 1 枚に</string>
+    <string name="rw_card_user_yearly">%1$s | 年間</string>
+    <string name="rw_card_yearly">年間</string>
+    <string name="rw_card_minutes_listened">分再生</string>
+    <string name="rw_card_times_listened">回再生</string>
+    <string name="rw_card_greeting">やあ、%1$s です！</string>
+    <string name="rw_card_greeting_anon">やあ！</string>
+    <string name="rw_card_minutes_sentence">%1$s が今年\n音楽を聴いた分数です！</string>
+    <string name="rw_card_minutes_sentence_anon">今年音楽を\n聴いた分数です！</string>
+    <string name="rw_card_times_sentence">%1$s が今年\n音楽を聴いた回数です！</string>
+    <string name="rw_card_times_sentence_anon">今年音楽を\n聴いた回数です！</string>
+    <string name="rw_card_top_songs">トップソング</string>
+    <string name="rw_card_and_also">それから</string>
+    <string name="rw_card_top_artists">大好きなアーティスト</string>
+    <string name="rw_card_top_albums">トップアルバム</string>
+    <string name="rw_card_brand">rewrap</string>
+    <string name="rw_card_share">書き出して共有</string>
+    <string name="rw_card_sharing">書き出し中…</string>
+    <string name="rw_rotate_prompt">Rewrap を表示するには端末を横向きにしてください</string>
+    <string name="rw_hero_title">あなたの年間\nRewrap が届きました</string>
+    <string name="rw_outro_title">また来年\nお会いしましょう</string>
+    <string name="rw_outro_hint">長押しで共有すると\nちょっとしたサプライズがあります！</string>
+</resources>

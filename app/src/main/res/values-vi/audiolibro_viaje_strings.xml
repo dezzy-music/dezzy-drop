@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="audiolibro_viaje_shelf">Kệ sách của bạn</string>
+    <string name="audiolibro_viaje_pick">Vuốt để chọn sách, chạm để mở</string>
+    <string name="audiolibro_viaje_resume">Tiếp tục ở chương %1$d</string>
+    <plurals name="audiolibro_viaje_chapters">
+        <item quantity="other">%1$d chương</item>
+    </plurals>
+</resources>

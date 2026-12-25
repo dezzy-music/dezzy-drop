@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ext_chip">Uzantılar</string>
+    <string name="ext_title">Film ve dizi uzantıları</string>
+    <string name="ext_included">Dahil</string>
+    <string name="ext_added">Senin eklediğin</string>
+    <string name="ext_responds">Yanıt veriyor</string>
+    <string name="ext_no_response">Yanıt vermiyor</string>
+    <string name="ext_banner_down">%1$s yanıt vermiyor</string>
+    <string name="ext_add_link">Bağlantıyla başka ekle</string>
+    <string name="ext_link_hint">Uzantı bağlantısını yapıştır</string>
+    <string name="ext_link_invalid">Bu bağlantı geçerli bir uzantı değil.</string>
+    <string name="ext_added_ok">Eklendi.</string>
+    <string name="ext_view_catalog">Kataloğu gör</string>
+    <string name="ext_test">Test et</string>
+    <string name="ext_turn_off">Kapat</string>
+    <string name="ext_none_title">Henüz hiçbir şey dahil değil</string>
+    <string name="ext_none_body">Dezzy içeriksiz gelir. Bağlantısıyla bir uzantı ekle; gördüklerin ona bağlıdır.</string>
+    <string name="ext_languages">Diller</string>
+    <string name="ext_catalog_failed">Katalog yüklenemedi.</string>
+    <string name="ext_card_title">Dahil uzantılar hazır</string>
+    <string name="ext_card_body">Dezzy bunları senin için ekledi. İstediğini kapatabilirsin.</string>
+    <string name="ext_card_ok">Anladım</string>
+    <string name="ext_open_stream">Stream\'i aç</string>
+    <string name="ext_reply_ms">%1$d ms\'de yanıt</string>
+    <plurals name="ext_plugins_count">
+        <item quantity="one">%1$d eklenti</item>
+        <item quantity="other">%1$d eklenti</item>
+    </plurals>
+</resources>

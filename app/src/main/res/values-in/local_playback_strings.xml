@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="local_already_on_phone">Lagu ini sudah ada di ponsel Anda</string>
+    <string name="local_error_file_gone">File lagu ini tidak lagi ada di ponsel Anda. Mungkin telah dipindahkan atau dihapus.</string>
+    <string name="local_error_access_lost">Dezzy tidak dapat membuka file ini lagi. Tambahkan foldernya lagi dari Koleksi untuk mengembalikannya.</string>
+    <string name="local_error_permission">Dezzy memerlukan izin membaca musik Anda untuk memutar lagu ini</string>
+    <string name="local_error_format">Dezzy belum dapat memutar jenis file ini</string>
+    <string name="local_error_damaged">File ini tampak rusak sehingga tidak dapat diputar</string>
+    <plurals name="local_import_skipped_formats">
+        <item quantity="other">Melewati %1$d file yang belum dapat diputar Dezzy (WMA, AIFF, APE, WavPack, atau DSD)</item>
+    </plurals>
+    <string name="local_import_folder_cap">Folder itu berisi lebih dari %1$d lagu, jadi hanya %1$d pertama yang masuk. Tambahkan subfoldernya satu per satu untuk sisanya.</string>
+    <string name="local_import_pick_folder_hint">Untuk lagu sebanyak ini, tambahkan foldernya saja. Android hanya menyimpan akses ke sekitar 500 file satuan, selebihnya yang terlama akan berhenti diputar.</string>
+    <plurals name="local_missing_files">
+        <item quantity="other">File dari %1$d lagu hilang dari ponsel Anda</item>
+    </plurals>
+</resources>

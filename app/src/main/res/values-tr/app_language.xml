@@ -45,4 +45,14 @@
     <string name="library_imported_albums_subtitle">%1$s üzerinden içe aktardığın şarkıları olan albümler.</string>
     <string name="search_top_result">En iyi sonuç</string>
     <string name="search_offline_no_matches">Çevrimdışı mod: kütüphanende eşleşen bir şey yok</string>
+    <string name="settings_sync_lyrics_video_desc">Şarkı sözlerini videonun kendi altyazılarıyla hizala</string>
+    <string name="settings_sync_lyrics_video_detail">Şarkı sözleri genelde albüm sürümüne göre zamanlanır. Bir müzik videosu için yüklendiğinde altyazılara uyacak şekilde ayarlanır</string>
+    <string name="settings_lyrics_order_override">Şarkı sözü sıralamasını geçersiz kıl</string>
+    <string name="settings_lyrics_order_override_desc">Düet ve kelime zamanlaması gibi en çok özelliğe sahip sözler kazanır</string>
+    <string name="settings_lyrics_order_override_on">Senin sıran kullanılıyor, önce %1$s</string>
+    <string name="settings_lyrics_order_override_detail">Dezzy şarkının kendi dilindeki sözleri arar, ardından en çok özelliğe sahip olanı seçer: önce düetler, sonra kelime kelime zamanlama, sonra geri vokaller. Kendi sağlayıcı sıranı kullanmak için bunu aç. Yanlış dildeki veya zamanlamasız sözler yine elenir. Zaten sözü olan şarkılar yeniden getirene kadar mevcut sözlerini korur.</string>
+    <string name="lyrics_sort_title">Sağlayıcıyı sırala</string>
+    <string name="settings_youtube_plays_desc">Dinlediğin şarkılar YouTube\'da çalınmış sayılır</string>
+    <string name="settings_youtube_plays_detail">Bir şarkı geçmişe girecek kadar çaldığında Dezzy bunu YouTube Music uygulaması gibi YouTube\'a bildirir. Oturum açtıysan YouTube geçmişinde de görünür. Atlanan şarkılar, yerel dosyalar ve çevrimdışı çalınanlar asla gönderilmez</string>
+    <string name="settings_lyrics_sources">Şarkı sözü kaynakları</string>
 </resources>

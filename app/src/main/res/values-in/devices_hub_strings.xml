@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="devices_hub_title">Perangkat</string>
+    <string name="devices_hub_here">Diputar di sini</string>
+    <string name="devices_hub_bluetooth">Juga lewat Bluetooth</string>
+    <string name="devices_hub_bluetooth_here">Terhubung ke ponsel ini</string>
+    <string name="devices_hub_remote_off">Aktifkan kendali jarak jauh di Opsi</string>
+    <string name="devices_hub_back_here">Kembali ke ponsel ini</string>
+    <string name="devices_hub_from_other">Atau dari perangkat lain</string>
+    <string name="devices_hub_tv_note">TV Chromecast dan Roku tidak perlu kode. Keduanya muncul sendiri di radar.</string>
+    <string name="devices_hub_open_detail">Ponsel, komputer, dan TV di satu tempat</string>
+</resources>

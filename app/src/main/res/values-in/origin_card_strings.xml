@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="origin_card_queue_empty">Tidak ada antrean</string>
+    <string name="origin_card_queue_empty_hint">Putar sesuatu di Dezzy</string>
+    <string name="origin_card_liked_empty_hint">Lagu yang Anda sukai di Dezzy muncul di sini</string>
+    <string name="origin_card_local_empty_hint">Lagu yang Anda unduh di Dezzy muncul di sini</string>
+</resources>

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="radio_experience_detail">전 세계 실시간 라디오 방송</string>
+    <string name="radio_search">라디오 검색</string>
+    <string name="radio_search_hint">이름, 도시 또는 장르</string>
+    <string name="radio_favorites">내 즐겨찾기</string>
+    <string name="radio_favorites_empty">방송국의 하트를 눌러 여기에 저장하세요.</string>
+    <string name="radio_popular">%1$s 인기 방송</string>
+    <string name="radio_see_all">모두 보기 ›</string>
+    <string name="radio_recent">최근 들은 방송</string>
+    <string name="radio_country">국가 선택</string>
+    <string name="radio_stations">방송국</string>
+    <string name="radio_stations_for">%1$s 방송국</string>
+    <string name="radio_catalog_credit">radio-browser.info 제공 50,000개 이상 방송국</string>
+    <string name="radio_vote_counts">%1$s ♥ · %2$s회 재생</string>
+    <string name="radio_offline">인터넷에 연결되어 있지 않아요.</string>
+    <string name="radio_catalog_error">라디오 목록을 불러오지 못했어요.</string>
+    <string name="radio_station_down">지금은 이용할 수 없는 방송이에요. 다른 방송을 골라 주세요.</string>
+    <string name="radio_empty">방송국을 찾지 못했어요.</string>
+    <string name="radio_favorite">즐겨찾기</string>
+    <string name="radio_search_song">Dezzy에서 이 곡 검색</string>
+    <string name="radio_track_history">방금 나온 곡</string>
+    <string name="radio_history_empty">방송국에서 곡 제목을 보내면 여기에 표시돼요.</string>
+    <string name="radio_save_song">+ 저장</string>
+    <string name="radio_song_saved">좋아요 표시한 곡에 저장했어요</string>
+    <string name="radio_song_missing">Dezzy에서 일치하는 곡이 없어요.</string>
+    <string name="radio_song_error">곡을 저장하지 못했어요. 다시 시도해 주세요.</string>
+    <string name="radio_loading">방송국 불러오는 중</string>
+    <string name="radio_genre_lofi">Lo-Fi</string>
+</resources>

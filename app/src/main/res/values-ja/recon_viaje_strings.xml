@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="recon_about_song">この曲について</string>
+    <string name="recon_attempt_body">%2$d 回中 %1$d 回目の試行です。操作は不要です。</string>
+    <string name="recon_blocked">そのアプリからの音声を読み取れません</string>
+    <string name="recon_blocked_body">または何も再生されていません。スピーカーで鳴らせばマイクから聴き取れます。</string>
+    <string name="recon_by_words">歌詞で検索</string>
+    <string name="recon_go_on">Dezzyで続ける</string>
+    <string name="recon_go_on_from">%1$s から続ける</string>
+    <string name="recon_keep">もう少し待つ</string>
+    <string name="recon_listen_other">別の曲を聴く</string>
+    <string name="recon_listening_body">検索しています。クリアな音なら数秒で見つかります。</string>
+    <string name="recon_match_most">ほぼ一致</string>
+    <string name="recon_match_part">一部一致</string>
+    <string name="recon_no_lyrics">この曲の歌詞は見つかりませんでした</string>
+    <string name="recon_noisy_title">ノイズがあります。除去しています</string>
+    <string name="recon_none_title">今回は認識できませんでした</string>
+    <string name="recon_none_body">%1$d 秒間聴き取り、%2$d 回試しました。スピーカーに近づけ、音量を上げて、声や雑音から離れてお試しください。</string>
+    <string name="recon_offline_body">接続がなく、ダウンロードにもありません。</string>
+    <string name="recon_party_discard">破棄</string>
+    <string name="recon_party_empty">まだ何も流れていません。画面をロックしても聴き続けます。</string>
+    <string name="recon_party_finish">終了してプレイリストを保存</string>
+    <string name="recon_party_go_on">聴き続ける</string>
+    <string name="recon_party_hours_short">%1$d 時間</string>
+    <string name="recon_party_intro">流れた曲を時刻とともに記録し、最後にプレイリストに残します。聴き取り中は常に通知が表示されます。マイクと電池を使用します。</string>
+    <string name="recon_party_list">パーティー %1$s</string>
+    <string name="recon_party_not_saved">プレイリストを保存できませんでした。曲はこのまま残っていますので、ネット接続後に再試行してください。</string>
+    <string name="recon_party_notice">パーティーモードで聴き取り中</string>
+    <string name="recon_party_over">パーティーが終了しました</string>
+    <string name="recon_party_since">%1$s から聴き取り中 · %2$s に自動停止</string>
+    <string name="recon_party_start">パーティーを開始</string>
+    <string name="recon_party_title">パーティーモード</string>
+    <string name="recon_party_turns_off">自動停止まで</string>
+    <string name="recon_party_until">%1$s に停止</string>
+    <string name="recon_phone_body">マイクを使わずに認識します。一部アプリでは許可されません。</string>
+    <string name="recon_phone_title">別のアプリで再生中</string>
+    <string name="recon_source_around">周囲の音</string>
+    <string name="recon_to_dj">DJに渡す</string>
+    <string name="recon_use_mic">マイクを使う</string>
+    <string name="recon_waiting_found">%1$s · 待機中の音声から見つかりました</string>
+    <string name="recon_waiting_title">あとで検索用に保存</string>
+    <string name="recon_words_again">もう一度言う</string>
+    <string name="recon_words_body">正確でなくても、歌詞の数語だけで検索できます。</string>
+    <string name="recon_words_example">覚えている歌詞を話してください</string>
+    <string name="recon_words_failed">検索できませんでした。ネット接続を確認して再試行してください。</string>
+    <string name="recon_words_found">この中の曲ですか？</string>
+    <string name="recon_words_none">その歌詞では見つかりませんでした</string>
+    <string name="recon_words_say">話す</string>
+    <string name="recon_words_title">フレーズを教えてください</string>
+    <string name="recon_words_write">入力する</string>
+    <plurals name="recon_found_in">
+        <item quantity="other">%d 秒で見つかりました</item>
+    </plurals>
+    <plurals name="recon_party_more_hours">
+        <item quantity="other">あと %d 時間聴く</item>
+    </plurals>
+    <plurals name="recon_party_saved">
+        <item quantity="other">%2$s に %1$d 曲を保存しました</item>
+    </plurals>
+    <plurals name="recon_party_songs">
+        <item quantity="other">%d 曲</item>
+    </plurals>
+    <plurals name="recon_waiting_count">
+        <item quantity="other">%d 件の音声が待機中です。接続が戻ったら自動で検索します。</item>
+    </plurals>
+</resources>

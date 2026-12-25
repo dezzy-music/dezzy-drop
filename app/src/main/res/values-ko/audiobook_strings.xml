@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ab_tab_audiobooks">오디오북</string>
+    <string name="ab_search_podcasts">팟캐스트 검색</string>
+    <string name="ab_search_audiobooks">오디오북 검색</string>
+    <string name="ab_podcasts_coming_soon">곧 공개</string>
+    <string name="ab_continue_reading">계속 읽기</string>
+    <string name="ab_chapter_of">%2$d장 중 %1$d장 · %3$s 남음</string>
+    <string name="ab_your_shelf">내 책장</string>
+    <string name="ab_free_librivox">LibriVox 무료 제공</string>
+    <string name="ab_in_english">영어</string>
+    <string name="ab_add_from_files">파일에서 추가</string>
+    <string name="ab_import_file">EPUB / 오디오 가져오기</string>
+    <string name="ab_shelf_empty">오디오 포함 EPUB 3 또는 .m4b/.mp3 파일을 가져와 보세요</string>
+    <string name="ab_offline_empty">LibriVox를 불러오지 못했어요. 연결을 확인해 주세요.</string>
+    <string name="ab_narrated_by">%1$s · 낭독: %2$s</string>
+    <string name="ab_stat_chapters">챕터</string>
+    <string name="ab_stat_hours">전체</string>
+    <string name="ab_stat_pages">페이지</string>
+    <string name="ab_listen_and_read">들으며 읽기</string>
+    <string name="ab_chapter_short">%1$d장</string>
+    <string name="ab_footer_page_cap_speed">p. %1$d · %2$d장 · %3$s</string>
+    <string name="ab_footer_sleep_in">%1$d분 후 정지</string>
+    <string name="ab_footer_sleep_chapter">챕터 끝나면 정지</string>
+    <string name="ab_index">목차</string>
+    <string name="ab_sleep_end_chapter">챕터 끝</string>
+    <string name="ab_approx_sync_notice">근사 동기화</string>
+    <string name="ab_voice_is_here">음성 위치 지정</string>
+    <string name="ab_voice_is_here_hint">지금 들리는 문장을 탭해 주세요</string>
+    <string name="ab_reading_light">독서 조명</string>
+    <string name="ab_hours_fmt">%1$d시간</string>
+    <string name="ab_mini_remaining">%1$d장 · %2$s 남음</string>
+    <string name="ab_import_success">책장에 추가됐어요</string>
+    <string name="ab_import_error">파일을 열지 못했어요</string>
+</resources>

@@ -44,4 +44,20 @@
     <string name="profile_your_playlists">Danh sách phát của bạn</string>
     <string name="profile_top_artists">Nghệ sĩ nghe nhiều</string>
     <string name="profile_top_artists_empty">Những nghệ sĩ bạn nghe nhiều nhất sẽ xuất hiện ở đây.</string>
+    <string name="profile_greeting_format">%1$s, %2$s!</string>
+    <string name="profile_card_usr">USR  #%1$s</string>
+    <string name="profile_section_mochy_stuff">góc của dezzy</string>
+    <string name="profile_join_bar_title">Tham gia mochy bar!</string>
+    <string name="profile_discord_cd">Discord</string>
+    <string name="profile_view_full">Xem hồ sơ đầy đủ</string>
+    <string name="profile_stats_summary">%1$d bài đăng · %2$d người theo dõi</string>
+    <string name="profile_create_social">Tạo hồ sơ mạng xã hội</string>
+    <string name="profile_edit_photo_and_cover">ảnh và ảnh bìa</string>
+    <string name="profile_edit_cover_label">Ảnh bìa</string>
+    <string name="profile_edit_privacy_label">quyền riêng tư</string>
+    <string name="profile_edit_private_title">Tài khoản riêng tư</string>
+    <string name="profile_edit_private_subtitle">Chỉ người theo dõi bạn mới thấy nhạc và bài đăng của bạn</string>
+    <string name="profile_edit_create_social_hint">Tạo hồ sơ mạng xã hội để dùng ảnh bìa</string>
+    <string name="profile_private_pill">Riêng tư</string>
+    <string name="profile_posts_empty">Bạn chưa đăng gì cả</string>
 </resources>

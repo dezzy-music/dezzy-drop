@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="link_download_paste">Tempel tautan</string>
+    <string name="link_download_detect">Sarankan tautan dari papan klip</string>
+    <string name="link_download_link">Tautan publik</string>
+    <string name="link_download_inspect">Lihat opsi</string>
+    <string name="link_download_private">Tautan ini bersifat pribadi</string>
+    <string name="link_download_unsupported">Tidak ada unduhan yang didukung tanpa tanda air untuk tautan ini</string>
+    <string name="link_download_network">Tidak ada koneksi. Unduhan dilanjutkan saat terhubung kembali.</string>
+    <string name="link_download_waiting">Menunggu untuk diunduh</string>
+    <string name="link_download_no_space">Ruang tidak cukup</string>
+    <string name="link_download_storage">Izinkan akses penyimpanan untuk menyimpan file</string>
+    <string name="link_download_progress">Unduhan: %1$d · %2$d%%</string>
+    <string name="link_download_audio">Audio</string>
+    <string name="link_download_mp3">MP3 320</string>
+    <string name="link_download_m4a">M4A</string>
+    <string name="link_download_opus">Opus</string>
+    <string name="link_download_photos">Foto</string>
+    <string name="link_download_remember">Ingat pilihan saya</string>
+    <string name="link_download_save_song">Simpan sebagai lagu</string>
+    <string name="link_download_flow">Unduhan video</string>
+    <string name="link_download_wallpaper">Jadikan wallpaper</string>
+    <string name="link_download_wallpaper_ok">Wallpaper diterapkan</string>
+    <string name="link_download_your_videos">Video Anda</string>
+    <string name="link_download_import">Impor file</string>
+    <string name="link_download_scan">Pindai ulang</string>
+    <string name="link_download_pick_folder">Pilih folder</string>
+    <string name="link_download_pick_files">Pilih file</string>
+    <string name="link_download_import_video">Impor video</string>
+    <string name="link_download_import_music">Impor musik</string>
+    <string name="link_download_copied">Video diimpor</string>
+</resources>

@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="security_passcode_lock_desc">Hỏi mã khóa hồ sơ của bạn mỗi khi Dezzy khởi động. Nhạc vẫn tiếp tục phát từ thanh thông báo.</string>
+</resources>

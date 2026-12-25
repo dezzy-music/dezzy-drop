@@ -307,11 +307,11 @@
         <!-- the launcher icons: exactly one is enabled at a time (utils/AppIcons.kt), the default until another is picked -->
         <activity-alias
             android:name=".IconDefault"
-            android:enabled="true"
+            android:enabled="false"
             android:exported="true"
-            android:icon="@mipmap/ic_launcher"
+            android:icon="@mipmap/app_icon_d_0"
             android:label="@string/dezzy_app_label"
-            android:roundIcon="@mipmap/ic_launcher"
+            android:roundIcon="@mipmap/app_icon_d_0"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -499,7 +499,7 @@
         </activity-alias>
         <activity-alias
             android:name=".IconStar1"
-            android:enabled="false"
+            android:enabled="true"
             android:exported="true"
             android:icon="@mipmap/app_icon_star_1"
             android:label="@string/dezzy_app_label"

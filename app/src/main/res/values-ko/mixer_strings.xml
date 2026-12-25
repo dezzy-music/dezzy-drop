@@ -14,7 +14,7 @@
     <string name="mixer_delete_mix">삭제</string>
     <string name="mixer_rename_mix">이름 바꾸기</string>
     <string name="mixer_buses">채널</string>
-    <string name="mixer_add_bus">새로 만들기</string>
+    <string name="mixer_add_bus">신규</string>
     <string name="mixer_bus_name">채널 %1$d</string>
     <string name="mixer_master">마스터</string>
     <string name="mixer_mute">M</string>

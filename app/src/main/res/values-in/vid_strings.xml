@@ -1,0 +1,1196 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vid_app_name">Dezzy</string>
+    <string name="vid_subscriptions_sort_default">Default</string>
+    <plurals name="vid_subscriptions_refresh_progress_template">
+        <item quantity="other">Menyegarkan %1$d dari %2$d saluran</item>
+    </plurals>
+    <plurals name="vid_subscriptions_refresh_checks_template">
+        <item quantity="other">Memeriksa %1$d dari %2$d saluran untuk Shorts dan siaran langsung</item>
+    </plurals>
+    <plurals name="vid_subscriptions_last_refreshed_template">
+        <item quantity="other">Terakhir disegarkan %1$s - %2$d video diperiksa</item>
+    </plurals>
+    <plurals name="vid_subscriptions_failed_channels_title">
+        <item quantity="other">%d saluran tidak dapat dimuat</item>
+    </plurals>
+    <string name="vid_shorts">Shorts</string>
+    <string name="vid_premiered_date_template">Tayang perdana %1$s</string>
+    <string name="vid_history_tab_shorts">Shorts</string>
+    <string name="vid_video">Video</string>
+    <plurals name="vid_download_all_confirmation">
+        <item quantity="other">Unduh semua %1$d video? Ini mungkin memakai banyak ruang penyimpanan.</item>
+    </plurals>
+    <string name="vid_lyrics_repeat_count">(×%1$d)</string>
+    <string name="vid_lyrics_animation_summary">Cara baris tersinkron bergerak saat dinyanyikan</string>
+    <string name="vid_lyrics_animation_cadence">Irama</string>
+    <string name="vid_lyrics_animation_cadence_detail">Huruf naik saat dinyanyikan</string>
+    <string name="vid_lyrics_animation_classic_detail">Kata terangkat saat terisi</string>
+    <string name="vid_lyrics_animation_calm">Tenang</string>
+    <string name="vid_lyrics_animation_calm_detail">Hanya terisi, tanpa gerakan</string>
+    <string name="vid_lyrics_glow">Kilau nada panjang</string>
+    <string name="vid_lyrics_glow_summary">Seberapa terang nada panjang berkilau saat dinyanyikan</string>
+    <string name="vid_lyrics_glow_soft">Lembut</string>
+    <string name="vid_lyrics_glow_normal">Normal</string>
+    <string name="vid_lyrics_glow_bright">Terang</string>
+    <string name="vid_player_appearance_lyrics_on_cover_title">Lirik di atas sampul</string>
+    <string name="vid_player_appearance_lyrics_on_cover_subtitle">Tombol lirik menampilkan lirik di pemutar alih-alih di panel</string>
+    <string name="vid_player_appearance_split_transport_title">Tombol terpisah</string>
+    <string name="vid_player_appearance_split_transport_subtitle">Sebelumnya dan berikutnya sejajar rata dengan putar/jeda</string>
+    <string name="vid_player_appearance_sleep_timer_button_title">Tombol pengatur waktu tidur</string>
+    <string name="vid_player_appearance_sleep_timer_button_subtitle">Tampilkan di sebelah tombol antrean</string>
+    <string name="vid_settings_section_music_mini_player">Pemutar mini musik</string>
+    <string name="vid_player_appearance_mini_cover_title">Sampul pemutar mini</string>
+    <string name="vid_player_appearance_mini_cover_subtitle">Bentuk sampul di pemutar mini</string>
+    <string name="vid_player_appearance_mini_cover_morphing">Berubah bentuk</string>
+    <string name="vid_player_appearance_mini_cover_circle">Lingkaran</string>
+    <string name="vid_player_appearance_mini_cover_motion_title">Gerakan sampul</string>
+    <string name="vid_player_appearance_mini_cover_motion_on_play">Saat diputar</string>
+    <string name="vid_player_appearance_mini_cover_motion_still">Diam</string>
+    <string name="vid_cover_shape_circle">Lingkaran</string>
+    <string name="vid_cover_shape_square">Persegi</string>
+    <string name="vid_cover_shape_slanted">Miring</string>
+    <string name="vid_cover_shape_arch">Lengkungan</string>
+    <string name="vid_cover_shape_fan">Kipas</string>
+    <string name="vid_cover_shape_arrow">Panah</string>
+    <string name="vid_cover_shape_semi_circle">Setengah lingkaran</string>
+    <string name="vid_cover_shape_oval">Oval</string>
+    <string name="vid_cover_shape_triangle">Segitiga</string>
+    <string name="vid_cover_shape_diamond">Berlian</string>
+    <string name="vid_cover_shape_clam_shell">Kerang</string>
+    <string name="vid_cover_shape_pentagon">Segi lima</string>
+    <string name="vid_cover_shape_gem">Permata</string>
+    <string name="vid_cover_shape_sunny">Cerah</string>
+    <string name="vid_cover_shape_very_sunny">Sangat cerah</string>
+    <string name="vid_cover_shape_cookie_4">Kuki 4</string>
+    <string name="vid_cover_shape_cookie_6">Kuki 6</string>
+    <string name="vid_cover_shape_cookie_7">Kuki 7</string>
+    <string name="vid_cover_shape_cookie_9">Kuki 9</string>
+    <string name="vid_cover_shape_cookie_12">Kuki 12</string>
+    <string name="vid_cover_shape_clover_4">Semanggi 4</string>
+    <string name="vid_cover_shape_clover_8">Semanggi 8</string>
+    <string name="vid_cover_shape_burst">Ledakan</string>
+    <string name="vid_cover_shape_soft_burst">Ledakan lembut</string>
+    <string name="vid_cover_shape_boom">Bum</string>
+    <string name="vid_cover_shape_soft_boom">Bum lembut</string>
+    <string name="vid_cover_shape_flower">Bunga</string>
+    <string name="vid_cover_shape_puffy">Gembul</string>
+    <string name="vid_cover_shape_puffy_diamond">Berlian gembul</string>
+    <string name="vid_cover_shape_pixel_circle">Lingkaran piksel</string>
+    <string name="vid_cover_shape_pixel_triangle">Segitiga piksel</string>
+    <string name="vid_cover_shape_bun">Roti</string>
+    <string name="vid_cover_shape_heart">Hati</string>
+    <string name="vid_player_appearance_cover_shapes_title">Bentuk sampul</string>
+    <string name="vid_player_appearance_cover_shapes_subtitle">Setiap lagu memakai salah satu bentuk ini saat diputar</string>
+    <plurals name="vid_player_appearance_cover_shapes_count">
+        <item quantity="other">%d bentuk</item>
+    </plurals>
+    <string name="vid_player_appearance_bar_progress_title">Progres bilah</string>
+    <string name="vid_player_appearance_bar_progress_subtitle">Cara bilah menunjukkan posisi lagu</string>
+    <string name="vid_player_appearance_bar_progress_edge">Tepi</string>
+    <string name="vid_player_appearance_bar_progress_line">Garis</string>
+    <string name="vid_player_appearance_bar_progress_wavy">Garis bergelombang</string>
+    <string name="vid_player_appearance_cover_ring_title">Cincin di sekitar sampul</string>
+    <string name="vid_player_appearance_cover_ring_subtitle">Tampilkan progres di sekitar sampul juga</string>
+    <string name="vid_player_background_style_color">Warna Solid</string>
+    <string name="vid_player_background_style_cover_colours">Warna Sampul</string>
+    <string name="vid_player_background_style_moving_colours">Warna Bergerak</string>
+    <string name="vid_player_background_style_shapes">Bentuk Sampul</string>
+    <string name="vid_player_appearance_mini_background_title">Latar belakang</string>
+    <string name="vid_player_appearance_mini_background_subtitle">Pewarnaan pemutar mini</string>
+    <string name="vid_mini_background_tinted">Berwarna lembut</string>
+    <string name="vid_mini_background_vivid">Cerah</string>
+    <string name="vid_mini_background_cover_colours">Warna sampul</string>
+    <string name="vid_mini_background_black">Hitam</string>
+    <string name="vid_mini_background_outlined">Bergaris tepi</string>
+    <string name="vid_mini_button_queue">Buka antrean</string>
+    <string name="vid_mini_button_lyrics">Buka lirik</string>
+    <string name="vid_player_appearance_mini_buttons_subtitle">Hingga tiga, sesuai urutan Anda; layar lebar menambahkan Sebelumnya</string>
+    <string name="vid_player_appearance_mini_buttons_none">Tanpa tombol</string>
+    <string name="vid_player_appearance_mini_cover_tap_title">Ketuk sampul</string>
+    <string name="vid_player_appearance_mini_long_press_title">Tekan lama</string>
+    <string name="vid_player_appearance_mini_long_press_nothing">Tidak ada</string>
+    <string name="vid_player_appearance_cover_paused_title">Saat dijeda</string>
+    <string name="vid_player_appearance_cover_paused_subtitle">Bentuk sampul saat beristirahat</string>
+    <string name="vid_player_appearance_cover_paused_keep">Pertahankan bentuk lagu</string>
+    <string name="vid_repeat_mode_off">Ulangi mati</string>
+    <string name="vid_repeat_mode_all">Ulangi semua</string>
+    <string name="vid_repeat_mode_one">Ulangi satu</string>
+    <plurals name="vid_queue_track_count">
+        <item quantity="other">%1$d lagu</item>
+    </plurals>
+    <string name="vid_lyrics_share_frame_square">Persegi</string>
+    <string name="vid_lyrics_share_frame_backdrop">Berbingkai</string>
+    <string name="vid_lyrics_share_size_square">1:1</string>
+    <string name="vid_lyrics_share_size_story">Cerita</string>
+    <string name="vid_lyrics_share_layout_poster">Poster</string>
+    <string name="vid_lyrics_share_layout_shape">Bentuk</string>
+    <string name="vid_lyrics_align_short_center">Tengah</string>
+    <string name="vid_lyrics_sync_offset_value">%1$sd</string>
+    <string name="vid_hz">Hz</string>
+    <string name="vid_kbps">kbps</string>
+    <string name="vid_audio_bitrate_kbps_template">%1$d kbps</string>
+    <string name="vid_explicit_badge">E</string>
+    <string name="vid_album_label">Album</string>
+    <string name="vid_share_link_only_template">https://youtube.com/watch?v=%1$s</string>
+    <string name="vid_quality_auto_with_resolution">Otomatis (%1$s)</string>
+    <plurals name="vid_channels_count">
+        <item quantity="other">%d saluran</item>
+    </plurals>
+    <string name="vid_quick_actions_error_template">Kesalahan: %1$s</string>
+    <string name="vid_itag">iTag</string>
+    <string name="vid_video_metadata_template">%1$s • %2$s • %3$s</string>
+    <string name="vid_video_metadata_short_template">%1$s • %2$s</string>
+    <string name="vid_chat_replay">Putar ulang obrolan</string>
+    <plurals name="vid_comments_oldest_capped">
+        <item quantity="other">Terlama dari %1$d komentar terbaru</item>
+    </plurals>
+    <string name="vid_comments_timed_waiting">Komentar tentang apa yang Anda tonton muncul di sini seiring berjalannya video. Berikutnya pada %1$s.</string>
+    <string name="vid_comments_timed_next">Komentar berikutnya pada %1$s</string>
+    <string name="vid_comments_timed_end">Tidak ada lagi komentar bertanda waktu di video ini</string>
+    <string name="vid_comments_turned_off">Komentar dinonaktifkan</string>
+    <string name="vid_comment_time_edited_template">%1$s (%2$s)</string>
+    <string name="vid_translate_with">Terjemahkan dengan</string>
+    <string name="vid_translate_no_app">Aplikasi penerjemah tidak ditemukan. Anda dapat menambahkan server sendiri di Setelan › Bahasa &amp; wilayah.</string>
+    <string name="vid_translation_in_progress">Menerjemahkan…</string>
+    <string name="vid_translation_show_original">Tampilkan asli</string>
+    <string name="vid_translation_by_host">Diterjemahkan oleh %1$s</string>
+    <string name="vid_translation_failed">%1$s tidak dapat menerjemahkan ini</string>
+    <plurals name="vid_view_replies_template">
+        <item quantity="other">Lihat %1$d balasan</item>
+    </plurals>
+    <plurals name="vid_comment_folded_replies">
+        <item quantity="other">%1$d balasan</item>
+    </plurals>
+    <string name="vid_comment_creator_replied">%1$s membalas</string>
+    <string name="vid_comment_creator_replied_unnamed">Kreator membalas</string>
+    <string name="vid_nav_shorts">Shorts</string>
+    <string name="vid_description_how_this_was_made">Cara ini dibuat</string>
+    <string name="vid_channel_badge_artist">Saluran Artis Resmi</string>
+    <string name="vid_translate_description">Terjemahkan judul dan deskripsi</string>
+    <string name="vid_radio_source_template">Radio • %1$s</string>
+    <string name="vid_notification_download_other_quality">%2$s tidak tersedia. Menyimpan %1$s sebagai gantinya</string>
+    <string name="vid_app_name_uppercase">DEZZY</string>
+    <string name="vid_notification_badge_9_plus">9+</string>
+    <plurals name="vid_videos_curated_template">
+        <item quantity="other">%1$d video pilihan khusus untuk Anda</item>
+    </plurals>
+    <string name="vid_group_hide">Sembunyikan grup</string>
+    <string name="vid_group_unhide">Tampilkan grup</string>
+    <string name="vid_group_show_in_all">Tampilkan di Semua</string>
+    <string name="vid_group_show_in_all_hidden">Grup tersembunyi tetap di luar Semua</string>
+    <plurals name="vid_course_lessons_count">
+        <item quantity="other">Kursus · %d pelajaran</item>
+    </plurals>
+    <plurals name="vid_videos_count_template">
+        <item quantity="other">%1$d video</item>
+    </plurals>
+    <plurals name="vid_songs_count_template">
+        <item quantity="other">%1$d lagu</item>
+    </plurals>
+    <plurals name="vid_playlists_count_template">
+        <item quantity="other">%1$d playlist</item>
+    </plurals>
+    <plurals name="vid_shorts_count_template">
+        <item quantity="other">%1$d Short</item>
+    </plurals>
+    <plurals name="vid_library_items_count">
+        <item quantity="other">%1$d item</item>
+    </plurals>
+    <string name="vid_metadata_separator">·</string>
+    <string name="vid_list_separator_dot">" · "</string>
+    <string name="vid_player_time_separator"> / </string>
+    <string name="vid_downloads_folder_lost_title">Pilih kembali folder unduhan Anda</string>
+    <string name="vid_downloads_folder_lost_body">Dezzy kehilangan akses ke folder unduhan yang Anda pilih, seperti setelah pemasangan ulang. Pilih lagi untuk menemukan unduhan lama Anda dan lanjut menyimpan di sana.</string>
+    <string name="vid_downloads_folder_lost_choose">Pilih folder</string>
+    <plurals name="vid_downloads_recovered_count">
+        <item quantity="other">Menemukan %d unduhan dari pemasangan sebelumnya</item>
+    </plurals>
+    <string name="vid_explicit">E</string>
+    <string name="vid_search_feature_hd">HD</string>
+    <string name="vid_search_feature_4k">4K</string>
+    <string name="vid_search_feature_hdr">HDR</string>
+    <string name="vid_search_feature_creative_commons">Creative Commons</string>
+    <string name="vid_search_feature_360">360°</string>
+    <string name="vid_search_feature_vr180">VR180</string>
+    <string name="vid_search_feature_3d">3D</string>
+    <string name="vid_filter_hd">HD</string>
+    <string name="vid_filter_4k">4K</string>
+    <string name="vid_quality_badge_2k">2K</string>
+    <string name="vid_quality_badge_qhd">QHD</string>
+    <string name="vid_quality_badge_fhd">FHD</string>
+    <string name="vid_quality_badge_sd">SD</string>
+    <string name="vid_quality_badge_height_template">%1$dp</string>
+    <string name="vid_channel_about_handle">Nama sebutan</string>
+    <plurals name="vid_notes_count">
+        <item quantity="other">%d catatan</item>
+    </plurals>
+    <plurals name="vid_notes_deleted">
+        <item quantity="other">%d catatan dihapus</item>
+    </plurals>
+    <string name="vid_note_open_channel">Saluran</string>
+    <string name="vid_note_unknown_video">Video</string>
+    <string name="vid_channel_post_image_count">%1$d / %2$d</string>
+    <string name="vid_channel_post_poll_votes">%1$s</string>
+    <string name="vid_tab_shorts">Shorts</string>
+    <string name="vid_post_title">Postingan</string>
+    <string name="vid_post_load_failed">Tidak dapat memuat postingan ini</string>
+    <string name="vid_channel_all_watched_title">Anda sudah menonton semuanya di sini</string>
+    <string name="vid_channel_all_watched_body">Video baru muncul di sini sampai Anda menontonnya.</string>
+    <string name="vid_channel_none_watched_body">Video yang selesai Anda tonton muncul di sini.</string>
+    <string name="vid_notifications_meta">%1$s · %2$s</string>
+    <plurals name="vid_notifications_removed_count">
+        <item quantity="other">%d notifikasi dihapus</item>
+    </plurals>
+    <plurals name="vid_notifications_channel_uploads">
+        <item quantity="other">Mengunggah %d video</item>
+    </plurals>
+    <string name="vid_notifications_channel_open">Video ditampilkan</string>
+    <string name="vid_notifications_channel_closed">Video disembunyikan</string>
+    <plurals name="vid_notifications_clear_body">
+        <item quantity="other">Ini menghapus %d notifikasi. Tindakan ini tidak dapat dibatalkan.</item>
+    </plurals>
+    <plurals name="vid_deep_flow_duration_hours">
+        <item quantity="other">%1$d jam</item>
+    </plurals>
+    <string name="vid_notif_inbox_title">Kotak masuk</string>
+    <string name="vid_notif_inbox_all">Semua langganan</string>
+    <string name="vid_notif_inbox_belled">Saluran dengan lonceng aktif</string>
+    <string name="vid_notif_inbox_dialog_body">Notifikasi ponsel tetap mengikuti lonceng masing-masing saluran.</string>
+    <string name="vid_notif_type_shorts">Shorts</string>
+    <plurals name="vid_appearance_themes_count_all">
+        <item quantity="other">%1$d tema</item>
+    </plurals>
+    <string name="vid_appearance_variant_amoled">AMOLED</string>
+    <string name="vid_icon_name_flow_light">Flow Light</string>
+    <string name="vid_icon_name_dynamic">Material You</string>
+    <string name="vid_icon_name_material_sky">Material Sky</string>
+    <string name="vid_icon_name_material_mint">Material Mint</string>
+    <string name="vid_icon_name_expressive_play">Sunny Play</string>
+    <string name="vid_icon_name_expressive_sky">Sky Clover</string>
+    <string name="vid_icon_name_expressive_mint">Mint Flower</string>
+    <string name="vid_icon_name_expressive_cookie">Night Cookie</string>
+    <string name="vid_icon_name_expressive_oval">Oval</string>
+    <string name="vid_gesture_overlay_style_horizontal">Bilah</string>
+    <string name="vid_shorts_player_ui_default">Default</string>
+    <string name="vid_stats_line">%1$s: %2$s</string>
+    <string name="vid_stats_video">Video</string>
+    <string name="vid_stats_decoder">Dekoder</string>
+    <string name="vid_stats_audio">Audio</string>
+    <string name="vid_stats_bandwidth">Lebar pita</string>
+    <string name="vid_stats_viewport">Area pandang</string>
+    <string name="vid_mini_player_normal">Normal</string>
+    <string name="vid_mini_player_action_larger">Perbesar</string>
+    <string name="vid_mini_player_action_smaller">Perkecil</string>
+    <string name="vid_mini_player_action_next_corner">Pindahkan ke sudut berikutnya</string>
+    <string name="vid_mini_player_action_tuck">Sembunyikan ke tepi</string>
+    <string name="vid_playlist_swipe_left">Geser kiri di playlist</string>
+    <string name="vid_playlist_swipe_right">Geser kanan di playlist</string>
+    <string name="vid_playlist_swipe_subtitle">Untuk video di playlist Anda</string>
+    <string name="vid_playlist_move_to_top">Pindahkan ke atas</string>
+    <string name="vid_playlist_move_to_bottom">Pindahkan ke bawah</string>
+    <string name="vid_player_fullscreen_zoom_to_fill_title">Perbesar memenuhi layar penuh</string>
+    <string name="vid_player_fullscreen_zoom_to_fill_subtitle">Memotong tepi agar tidak ada bilah hitam</string>
+    <string name="vid_player_scroll_away_title">Gulir pemutar menjauh</string>
+    <string name="vid_player_scroll_away_subtitle">Gulir ke atas untuk menyembunyikan video</string>
+    <string name="vid_player_fullscreen_seekbar_width_value">%1$d dp</string>
+    <string name="vid_player_side_panel_width_default">Default</string>
+    <string name="vid_player_appearance_scrub_preview_strip">Strip film</string>
+    <plurals name="vid_lyrics_providers_enabled">
+        <item quantity="other">%1$d / %2$d penyedia aktif</item>
+    </plurals>
+    <string name="vid_lyrics_provider_lrclib">LrcLib</string>
+    <string name="vid_lyrics_provider_better_lyrics">Better Lyrics</string>
+    <string name="vid_lyrics_provider_simpmusic">SimpMusic</string>
+    <string name="vid_lyrics_provider_lyrics_plus">LyricsPlus</string>
+    <string name="vid_lyrics_provider_lrc_red">lrc.red</string>
+    <string name="vid_lyrics_provider_kugou">KuGou</string>
+    <string name="vid_lyrics_provider_paxsenix">Apple Music (Paxsenix)</string>
+    <string name="vid_lyrics_provider_unison">Unison</string>
+    <string name="vid_lyrics_provider_netease">NetEase</string>
+    <string name="vid_lyrics_provider_amll">AMLL</string>
+    <string name="vid_lyrics_provider_youtube_music">YouTube Music</string>
+    <string name="vid_theme_name_material_you">Material You</string>
+    <string name="vid_theme_name_lavender">Lavender</string>
+    <string name="vid_theme_name_nebula">Nebula</string>
+    <string name="vid_theme_name_rose_gold">Rose Gold</string>
+    <string name="vid_theme_name_cyberpunk">Cyberpunk</string>
+    <string name="vid_theme_name_nordic">Nord</string>
+    <string name="vid_theme_name_espresso">Espresso</string>
+    <string name="vid_theme_name_gunmetal">Gunmetal</string>
+    <string name="vid_theme_name_yin_yang">Yin &amp; Yang</string>
+    <string name="vid_theme_name_strawberry_daiquiri">Strawberry Daiquiri</string>
+    <string name="vid_theme_name_tide">Ombak</string>
+    <string name="vid_theme_name_sage">Sage</string>
+    <string name="vid_content_settings_layout_grid">Kisi</string>
+    <string name="vid_settings_related_collections_title">Playlist dan Shorts di terkait</string>
+    <string name="vid_settings_related_collections_subtitle">Tampilkan playlist, Mix, dan Shorts di antara video terkait</string>
+    <string name="vid_settings_keywords_related_collections">mix, playlist, shorts, rak, berikutnya diputar</string>
+    <string name="vid_content_settings_feed_autoplay_title">Putar otomatis di Beranda</string>
+    <string name="vid_content_settings_feed_autoplay_dialog_body">Memutar video tempat Anda berhenti secara bisu langsung di umpan.</string>
+    <string name="vid_content_settings_feed_autoplay_wifi">Hanya Wi-Fi</string>
+    <string name="vid_content_settings_feed_autoplay_keywords">putar otomatis, pratinjau, sebaris, bisu, pemutaran di umpan</string>
+    <string name="vid_home_preview_mute">Bisukan pratinjau</string>
+    <string name="vid_home_preview_unmute">Bunyikan pratinjau</string>
+    <string name="vid_home_preview_captions_on">Tampilkan takarir</string>
+    <string name="vid_home_preview_captions_off">Sembunyikan takarir</string>
+    <string name="vid_settings_watch_actions_title">Tombol tindakan</string>
+    <string name="vid_settings_watch_actions_summary">Pilih dan urutkan tombol di bawah video</string>
+    <string name="vid_settings_watch_actions_all_hidden">Semua tombol disembunyikan</string>
+    <string name="vid_watch_action_like_dislike">Suka dan tidak suka</string>
+    <string name="vid_settings_top_bar_profile_title">Profil di bilah atas</string>
+    <string name="vid_settings_top_bar_profile_summary">Beralih profil dari semua tab utama</string>
+    <string name="vid_settings_profile_menu_settings_title">Setelan di menu profil</string>
+    <string name="vid_settings_profile_menu_settings_summary">Sembunyikan ikon setelan dan buka Setelan dari profil Anda</string>
+    <string name="vid_settings_top_bar_profile_keywords">profil, avatar, akun, bilah atas, ikon setelan, roda gigi</string>
+    <string name="vid_settings_top_bar_hide_on_scroll_title">Sembunyikan bilah atas saat digulir</string>
+    <string name="vid_settings_top_bar_hide_on_scroll_summary">Di Beranda, Langganan, dan Musik</string>
+    <string name="vid_settings_top_bar_hide_on_scroll_keywords">bilah atas, header, chip, gulir, sembunyikan, bilah status</string>
+    <string name="vid_settings_video_card_style_title">Gaya kartu</string>
+    <string name="vid_settings_video_card_style_summary">Lebar penuh menghilangkan sudut membulat pada thumbnail video</string>
+    <string name="vid_settings_video_card_style_keywords">kartu, thumbnail, sudut, membulat, lebar penuh, tepi ke tepi</string>
+    <string name="vid_settings_video_card_style_rounded">Membulat</string>
+    <string name="vid_content_settings_header_shorts">Shorts</string>
+    <string name="vid_content_settings_search_shorts_title">Shorts di pencarian</string>
+    <string name="vid_content_settings_search_shorts_subtitle">Pertahankan chip Shorts di pencarian saat Shorts disembunyikan</string>
+    <string name="vid_content_settings_channel_videos_tab_title">Buka saluran di tab Video</string>
+    <string name="vid_content_settings_channel_videos_tab_subtitle">Mulai dari Video alih-alih Beranda</string>
+    <string name="vid_content_settings_hide_watched_suggestions_title">Sembunyikan video yang sudah ditonton dari saran</string>
+    <string name="vid_content_settings_hide_watched_suggestions_subtitle">Jauhkan dari Berikutnya diputar dan putar otomatis</string>
+    <string name="vid_content_settings_count_imported_watched_title">Hitung riwayat impor sebagai sudah ditonton</string>
+    <string name="vid_content_settings_count_imported_watched_subtitle">Video dari impor riwayat YouTube tampil sebagai sudah ditonton</string>
+    <string name="vid_settings_keywords_count_imported_watched">takeout, impor, riwayat youtube, ditonton</string>
+    <string name="vid_content_settings_watched_threshold_90">90% diputar</string>
+    <string name="vid_content_settings_watched_threshold_95">95% diputar</string>
+    <string name="vid_content_settings_watched_threshold_99">99% diputar</string>
+    <string name="vid_content_settings_subs_search_global_title">Cari di seluruh YouTube</string>
+    <string name="vid_content_settings_subs_search_global_subtitle">Tombol cari membuka pencarian aplikasi</string>
+    <string name="vid_settings_nav_hide_top_search_title">Sembunyikan tombol cari di bilah atas</string>
+    <string name="vid_settings_nav_hide_top_search_summary">Tab Cari menggantikannya</string>
+    <string name="vid_content_settings_subs_all_chip_title">Chip Semua</string>
+    <string name="vid_content_settings_subs_all_chip_subtitle">Nonaktif membuka umpan di grup pertama Anda</string>
+    <string name="vid_settings_local_media_nav_tab_title">Tab media lokal di navigasi</string>
+    <string name="vid_settings_local_media_nav_tab_subtitle">Tambahkan tab Media lokal ke bilah navigasi</string>
+    <string name="vid_category_fashion">Mode</string>
+    <string name="vid_proxy_settings_host">Host</string>
+    <string name="vid_proxy_settings_port">Port</string>
+    <string name="vid_proxy_type_http">HTTP</string>
+    <string name="vid_proxy_type_socks5">SOCKS5</string>
+    <string name="vid_player_settings_shorts_pip">Shorts Picture-in-Picture</string>
+    <plurals name="vid_player_settings_shorts_playback_mode_auto_interval_summary">
+        <item quantity="other">Gulir otomatis setiap %1$d detik</item>
+    </plurals>
+    <plurals name="vid_player_settings_shorts_auto_scroll_seconds_template">
+        <item quantity="other">%1$d detik</item>
+    </plurals>
+    <plurals name="vid_player_settings_autoplay_countdown_seconds_template">
+        <item quantity="other">%1$d detik</item>
+    </plurals>
+    <string name="vid_player_settings_rytd_title">Return YouTube Dislike</string>
+    <string name="vid_playback_speed_multiplier">%1$s×</string>
+    <string name="vid_playback_speed_multiplier_precise">%1$.2f×</string>
+    <string name="vid_player_settings_stable_volume">Volume stabil</string>
+    <string name="vid_player_settings_stable_volume_summary">Meratakan bagian keras dan pelan</string>
+    <string name="vid_player_settings_stable_volume_unavailable">Tidak tersedia untuk video ini</string>
+    <string name="vid_player_settings_spherical_drag_speed">Kecepatan melihat sekitar</string>
+    <string name="vid_player_settings_ambient_motion">Gerakan ambien</string>
+    <string name="vid_player_settings_ambient_motion_subtitle">Seberapa cepat warna mengikuti video</string>
+    <string name="vid_player_settings_ambient_motion_responsive">Responsif</string>
+    <string name="vid_player_settings_sponsorblock">SponsorBlock</string>
+    <string name="vid_player_settings_dearrow">DeArrow</string>
+    <string name="vid_dearrow_badge">DeArrow</string>
+    <string name="vid_dearrow_thumbnails_only">Hanya thumbnail DeArrow</string>
+    <string name="vid_dearrow_thumbnails_only_subtitle">Jangan pernah tampilkan thumbnail pengunggah</string>
+    <string name="vid_sb_settings_title">SponsorBlock, DeArrow &amp; RYD</string>
+    <string name="vid_sb_category_sponsor">Sponsor</string>
+    <string name="vid_player_settings_header_video">Video</string>
+    <string name="vid_player_settings_header_audio">Audio</string>
+    <plurals name="vid_player_settings_double_tap_seek_subtitle">
+        <item quantity="other">%1$d detik per ketuk dua kali di sisi</item>
+    </plurals>
+    <string name="vid_player_settings_seek_indicator">Indikator lompat</string>
+    <string name="vid_player_settings_seek_indicator_summary">Tampilan lompat ketuk dua kali di video</string>
+    <string name="vid_player_settings_seek_zone_normal">Normal</string>
+    <string name="vid_player_settings_two_finger_speed_swipe">Geser dua jari untuk kecepatan</string>
+    <string name="vid_player_settings_two_finger_speed_swipe_summary">Geser ke atas atau bawah dengan dua jari di layar penuh</string>
+    <string name="vid_player_settings_hold_speed_slide">Geser sambil menahan</string>
+    <string name="vid_player_settings_hold_speed_slide_summary">Geser ke samping saat menahan untuk mengubah kecepatan</string>
+    <string name="vid_quality_144p">144p</string>
+    <string name="vid_quality_240p">240p</string>
+    <string name="vid_quality_360p">360p</string>
+    <string name="vid_quality_480p">480p</string>
+    <string name="vid_quality_720p_hd">720p HD</string>
+    <string name="vid_quality_1080p_full_hd">1080p Full HD</string>
+    <string name="vid_quality_1440p_qhd">1440p QHD</string>
+    <string name="vid_quality_2160p_4k">2160p 4K</string>
+    <plurals name="vid_disk_read_ahead_minutes">
+        <item quantity="other">%1$d menit</item>
+    </plurals>
+    <string name="vid_cache_size_100mb">100 MB</string>
+    <string name="vid_cache_size_200mb">200 MB</string>
+    <string name="vid_cache_size_500mb">500 MB (Default)</string>
+    <string name="vid_cache_size_1gb">1 GB</string>
+    <string name="vid_cache_size_2gb">2 GB</string>
+    <string name="vid_cache_size_5gb">5 GB</string>
+    <string name="vid_cache_size_500mb_plain">500 MB</string>
+    <string name="vid_cache_size_unit_mb">MB</string>
+    <string name="vid_cache_size_unit_gb">GB</string>
+    <string name="vid_cache_size_mb_value">%1$s MB</string>
+    <string name="vid_cache_size_gb_value">%1$s GB</string>
+    <plurals name="vid_topics_count_template">
+        <item quantity="other">%1$d topik</item>
+    </plurals>
+    <plurals name="vid_topics_blocked_count_plural">
+        <item quantity="other">%1$d topik</item>
+    </plurals>
+    <plurals name="vid_selected_count_template">
+        <item quantity="other">%1$d dipilih</item>
+    </plurals>
+    <plurals name="vid_every_min_template">
+        <item quantity="other">Setiap %1$d mnt</item>
+    </plurals>
+    <plurals name="vid_every_minutes_template">
+        <item quantity="other">Setiap %1$d menit</item>
+    </plurals>
+    <plurals name="vid_sleep_timer_minutes">
+        <item quantity="other">%1$d mnt</item>
+    </plurals>
+    <plurals name="vid_currently_searches_template">
+        <item quantity="other">Saat ini: %1$d pencarian</item>
+    </plurals>
+    <plurals name="vid_delete_after_days_template">
+        <item quantity="other">Hapus setelah %1$d hari</item>
+    </plurals>
+    <plurals name="vid_delete_older_than_template">
+        <item quantity="other">Hapus pencarian lebih lama dari %1$d hari</item>
+    </plurals>
+    <plurals name="vid_searches_count_template">
+        <item quantity="other">%1$d pencarian</item>
+    </plurals>
+    <plurals name="vid_days_count_template">
+        <item quantity="other">%1$d hari</item>
+    </plurals>
+    <string name="vid_import_from_metrolist">Impor dari Metrolist</string>
+    <string name="vid_import_from_metrolist_desc">Impor playlist musik dari file cadangan Metrolist (.zip). Playlist muncul di Koleksi Musik Anda.</string>
+    <string name="vid_import_label_metrolist_playlists">Playlist musik Metrolist</string>
+    <string name="vid_import_label_youtube_takeout">YouTube Takeout</string>
+    <plurals name="vid_import_takeout_part_subscriptions">
+        <item quantity="other">%d langganan</item>
+    </plurals>
+    <plurals name="vid_import_takeout_part_history">
+        <item quantity="other">%d entri riwayat</item>
+    </plurals>
+    <plurals name="vid_import_takeout_part_playlists">
+        <item quantity="other">%1$d playlist (%2$d video)</item>
+    </plurals>
+    <plurals name="vid_import_takeout_part_music_playlists">
+        <item quantity="other">%d playlist di Musik</item>
+    </plurals>
+    <plurals name="vid_import_takeout_part_music_library">
+        <item quantity="other">%d lagu koleksi YouTube Music</item>
+    </plurals>
+    <plurals name="vid_import_takeout_part_searches">
+        <item quantity="other">%d pencarian</item>
+    </plurals>
+    <plurals name="vid_import_takeout_part_ads_removed">
+        <item quantity="other">%d iklan dihapus dari riwayat</item>
+    </plurals>
+    <plurals name="vid_import_yt_playlist_success_template">
+        <item quantity="other">Mengimpor playlist “%1$s” dengan %2$d video</item>
+    </plurals>
+    <string name="vid_total_space_template">Total: %1$s</string>
+    <plurals name="vid_threads_per_download_template">
+        <item quantity="other">%1$d utas per unduhan</item>
+    </plurals>
+    <string name="vid_backup_no_file_picker">TV ini tidak memiliki pemilih file, jadi cadangan tidak dapat disimpan atau dipulihkan di sini.</string>
+    <string name="vid_location_manual_hint">/storage/emulated/0/…</string>
+    <plurals name="vid_threads_count_label">
+        <item quantity="other">%1$d utas</item>
+    </plurals>
+    <string name="vid_donation_prompt_methods">Open Collective · Patreon · Bitcoin · Ethereum · Solana · USDT · Monero</string>
+    <string name="vid_about_creator_name">A-EDev</string>
+    <string name="vid_about_website_address">flow-tube.org</string>
+    <string name="vid_about_reddit">Reddit</string>
+    <string name="vid_about_reddit_subtitle">r/Dezzy_Official</string>
+    <string name="vid_newpipe_extractor_title">NewPipe Extractor</string>
+    <string name="vid_newpipe_extractor_credit">Where Flow\'s YouTube extraction began</string>
+    <string name="vid_about_license_name">GNU GPL v3</string>
+    <string name="vid_v_version_template">v%1$s (%2$s)</string>
+    <string name="vid_model_label">Model: %1$s</string>
+    <string name="vid_os_label">OS: Android %1$s</string>
+    <string name="vid_github_label">GitHub</string>
+    <plurals name="vid_remove_selected_videos_title">
+        <item quantity="other">Hapus %1$d video?</item>
+    </plurals>
+    <plurals name="vid_onboarding_channels_added_count">
+        <item quantity="other">%1$d saluran ditambahkan</item>
+    </plurals>
+    <plurals name="vid_master_restore_waiting">
+        <item quantity="other">Cadangan utama dipulihkan. %1$s akan dipulihkan saat dibuka kembali.</item>
+    </plurals>
+    <string name="vid_onboarding_import_source_youtube">YouTube</string>
+    <plurals name="vid_onboarding_import_count">
+        <item quantity="other">%d impor</item>
+    </plurals>
+    <plurals name="vid_onboarding_pick_more">
+        <item quantity="other">Pilih %d lagi</item>
+    </plurals>
+    <plurals name="vid_onboarding_ready_interests">
+        <item quantity="other">%d minat</item>
+    </plurals>
+    <plurals name="vid_onboarding_ready_channels">
+        <item quantity="other">%d saluran</item>
+    </plurals>
+    <plurals name="vid_onboarding_ready_imports">
+        <item quantity="other">%d impor</item>
+    </plurals>
+    <string name="vid_category_gaming">Gim</string>
+    <string name="vid_queue_position_template">%1$d / %2$d</string>
+    <string name="vid_chart_position_template">#%1$d</string>
+    <string name="vid_next_up_template">%1$s: %2$s</string>
+    <string name="vid_equalizer_frequency_label">F</string>
+    <string name="vid_equalizer_gain_label">G</string>
+    <string name="vid_equalizer_q_label">Q</string>
+    <string name="vid_music_player_mode_video">Video</string>
+    <string name="vid_settings_pause_video_muted_title">Jeda video saat dibisukan</string>
+    <string name="vid_settings_music_speed_swipe_summary">Geser ke atas atau bawah di sisi kiri pemutar</string>
+    <string name="vid_settings_music_volume_swipe_title">Geser volume</string>
+    <string name="vid_settings_music_volume_swipe_summary">Geser ke atas atau bawah di sisi kanan pemutar</string>
+    <string name="vid_player_appearance_animated_artwork_source_title">Sumber sampul animasi</string>
+    <string name="vid_player_appearance_animated_artwork_source_subtitle">Keduanya mencoba Apple Music dulu, lalu Spotify Canvas</string>
+    <string name="vid_player_appearance_animated_artwork_source_apple">Apple Music</string>
+    <string name="vid_player_appearance_animated_artwork_source_canvas">Spotify</string>
+    <string name="vid_player_appearance_animated_artwork_quality_title">Kualitas sampul animasi</string>
+    <string name="vid_player_appearance_animated_artwork_quality_subtitle">Otomatis menyesuaikan ukuran sampul di layar</string>
+    <string name="vid_music_audio_offload_title">Offload audio</string>
+    <string name="vid_subtitle_single_template">Singel · %1$s</string>
+    <string name="vid_radio">Radio</string>
+    <string name="vid_label_preset">Preset</string>
+    <string name="vid_template_freq">%1$dHz</string>
+    <string name="vid_template_gain">%1$.1fdB</string>
+    <string name="vid_template_q">%1$.1f</string>
+    <string name="vid_eq_preset_heavy_metal">Heavy metal</string>
+    <string name="vid_eq_preset_hip_hop">Hip-hop</string>
+    <string name="vid_eq_preset_jazz">Jazz</string>
+    <string name="vid_eq_preset_metal">Metal</string>
+    <string name="vid_eq_preset_pop">Pop</string>
+    <string name="vid_eq_preset_rnb">R&amp;B</string>
+    <string name="vid_eq_preset_rock">Rock</string>
+    <string name="vid_eq_preamp">Preamp</string>
+    <string name="vid_eq_band_title">Pita %1$d</string>
+    <string name="vid_eq_band_line">%1$s · %2$s</string>
+    <string name="vid_eq_band_q">Q %1$s</string>
+    <string name="vid_eq_type_low_shelf">Low shelf</string>
+    <string name="vid_eq_type_high_shelf">High shelf</string>
+    <string name="vid_eq_type_low_pass">Low pass</string>
+    <string name="vid_eq_type_high_pass">High pass</string>
+    <string name="vid_eq_q">Q</string>
+    <string name="vid_eq_unit_hz">Hz</string>
+    <string name="vid_eq_unit_khz">kHz</string>
+    <string name="vid_eq_unit_db">dB</string>
+    <string name="vid_eq_edit">Edit ekualiser</string>
+    <plurals name="vid_eq_band_total">
+        <item quantity="other">%d pita</item>
+    </plurals>
+    <string name="vid_album_year_template">Album • %1$s • %2$s</string>
+    <plurals name="vid_favorites_count_template">
+        <item quantity="other">%1$d lagu favorit</item>
+    </plurals>
+    <string name="vid_shorts_no_captions">Short ini tidak memiliki takarir</string>
+    <string name="vid_player_zoomed_to_fill">Diperbesar memenuhi layar</string>
+    <string name="vid_player_settings_zoom_to_fill">Perbesar memenuhi layar</string>
+    <string name="vid_player_seek_release_to_cancel">Lepas untuk membatalkan</string>
+    <string name="vid_download_audio">Audio</string>
+    <string name="vid_download_format_label">Format</string>
+    <string name="vid_audio_format_unknown">Audio</string>
+    <string name="vid_download_size_estimate">~%1$s</string>
+    <string name="vid_download_may_stutter">Mungkin tersendat di sini</string>
+    <string name="vid_download_quality_hdr">HDR</string>
+    <string name="vid_download_progress_percent">%1$d%%</string>
+    <string name="vid_download_status_paused_template">%1$d%% • %2$s</string>
+    <string name="vid_file_size_kb">%1$s KB</string>
+    <string name="vid_file_size_mb">%1$s MB</string>
+    <string name="vid_file_size_gb">%1$s GB</string>
+    <string name="vid_youtube_page_unavailable">YouTube menyatakan halaman ini tidak tersedia</string>
+    <plurals name="vid_playlist_loading_all">
+        <item quantity="other">Memuat semua %1$d video</item>
+    </plurals>
+    <string name="vid_playlist_loading_all_unknown">Memuat semua video</string>
+    <plurals name="vid_playlist_download_new">
+        <item quantity="other">Unduh %1$d video baru</item>
+    </plurals>
+    <plurals name="vid_remove_incomplete_downloads_message">
+        <item quantity="other">Hapus %1$d unduhan yang dijeda, gagal, atau sebagian? Unduhan yang selesai tidak disentuh.</item>
+    </plurals>
+    <string name="vid_audio_track_number_template">%1$s %2$d</string>
+    <string name="vid_subtitle_auto_generated_template">%1$s (%2$s)</string>
+    <string name="vid_normal">Normal</string>
+    <string name="vid_dlna_google_cast_unsupported">Chromecast dan perangkat Google Cast lainnya tidak didukung.</string>
+    <string name="vid_dlna_cast_no_stream">Video ini tidak dapat di-cast</string>
+    <string name="vid_cast_to_tv_desc">Putar antrean di TV atau speaker</string>
+    <string name="vid_cast_song_unavailable">Tidak dapat melakukan cast %1$s, dilewati</string>
+    <string name="vid_cast_connection_lost">Koneksi ke %1$s terputus</string>
+    <string name="vid_subtitle_fullscreen_position_top">Posisi di layar penuh: Atas</string>
+    <string name="vid_play_on_paused_on">Dijeda di %1$s</string>
+    <string name="vid_play_on_playing_here">Diputar di sini</string>
+    <string name="vid_play_on_paused_here">Dijeda di sini</string>
+    <string name="vid_play_on_play_here">Putar di sini</string>
+    <string name="vid_play_on_control_device">Kendalikan %1$s</string>
+    <string name="vid_linked_webdav_url_hint">https://cloud.example.org/remote.php/dav/files/you/flow-sync/</string>
+    <string name="vid_linked_server_url_hint">https://sync.example.org</string>
+    <plurals name="vid_linked_received">
+        <item quantity="other">Menerima %1$d perubahan dari %2$s</item>
+    </plurals>
+    <string name="vid_linked_device_online">%1$s, online</string>
+    <string name="vid_linked_device_name_with_id">%1$s · %2$s</string>
+    <string name="vid_linked_intro_title">Jaga perangkat Anda tetap sinkron</string>
+    <string name="vid_linked_intro_body">Riwayat, playlist, suka, dan setelan tetap sama di ponsel, TV, dan komputer Anda. Terenkripsi ujung ke ujung.</string>
+    <string name="vid_linked_other_ways">Cara lain</string>
+    <string name="vid_linked_store_server">Server sinkronisasi Flow</string>
+    <string name="vid_linked_store_webdav">Folder WebDAV</string>
+    <string name="vid_linked_store_lan">Jaringan ini</string>
+    <string name="vid_linked_synced_at">Disinkron %1$s</string>
+    <string name="vid_linked_group">Grup</string>
+    <string name="vid_linked_where_it_syncs">Lokasi sinkronisasi</string>
+    <string name="vid_linked_add_device_hint">Tampilkan kode atau pindai</string>
+    <string name="vid_linked_add_device_show_hint">Tampilkan kode untuk dipindai perangkat baru</string>
+    <string name="vid_linked_add_show_code_hint">Perangkat baru memindainya</string>
+    <string name="vid_linked_add_scan_code">Pindai kodenya</string>
+    <string name="vid_linked_add_scan_code_hint">Untuk perangkat yang menampilkan kode, seperti TV</string>
+    <string name="vid_linked_join_request_hint">Terima hanya jika ini perangkat Anda.</string>
+    <string name="vid_linked_remove_from_group">Hapus dari grup</string>
+    <string name="vid_linked_auto_sync">Sinkron otomatis</string>
+    <string name="vid_linked_auto_sync_on">Saat dibuka, saat keluar, setiap jam, dan saat perangkat Anda bertemu</string>
+    <string name="vid_linked_auto_sync_off">Hanya saat Anda mengetuk Sinkron sekarang. Sampai perangkat ini sinkron, server menyimpan semua yang dikirim perangkat lain.</string>
+    <string name="vid_linked_sync_choice">Yang disinkronkan perangkat ini</string>
+    <string name="vid_linked_sync_choice_body">Nonaktif: perangkat ini berhenti mengirim dan mengabaikannya dari perangkat lain. Mengaktifkan lagi akan mengejar dari grup. Server membersihkan data lama hanya selama minimal satu perangkat menyinkronkan semuanya.</string>
+    <string name="vid_linked_sync_choice_except">Semua kecuali %1$s</string>
+    <string name="vid_linked_error_connect_timeout">Tidak ada jawaban di alamat itu. Periksa alamat dan port, serta pastikan server menerima koneksi dari perangkat ini.</string>
+    <string name="vid_linked_error_connection_refused">Server menolak koneksi. Periksa port di alamat.</string>
+    <string name="vid_linked_error_no_such_host">Nama atau alamat server itu tidak ditemukan di jaringan ini.</string>
+    <string name="vid_linked_error_no_answer">Server berhenti merespons. Coba lagi sebentar lagi.</string>
+    <string name="vid_linked_error_not_http">Alamat itu tidak merespons seperti server web. Periksa http atau https dan port.</string>
+    <string name="vid_linked_error_folder_redirected">Server mengarahkan alamat itu ke tempat lain. Gunakan alamat folder WebDAV yang tepat.</string>
+    <string name="vid_linked_error_folder_missing">Folder itu tidak ada di server. Periksa alamat folder.</string>
+    <string name="vid_linked_error_folder_forbidden">Server tidak mengizinkan penulisan ke folder tersebut.</string>
+    <string name="vid_sync_bullet_item">• %1$s</string>
+    <string name="vid_sync_progress_fraction">%1$d / %2$d</string>
+    <plurals name="vid_sync_selected_count">
+        <item quantity="other">%1$d dari %2$d dipilih</item>
+    </plurals>
+    <string name="vid_auto_backup_status_section">Status</string>
+    <plurals name="vid_export_newpipe_subs_skipped">
+        <item quantity="other">Diekspor, tetapi %1$d saluran tanpa ID saluran dilewati</item>
+    </plurals>
+    <string name="vid_error_members_only">Video khusus anggota</string>
+    <string name="vid_error_members_only_hint">Bergabunglah dengan saluran ini di YouTube untuk menontonnya.</string>
+    <string name="vid_error_copyright_removed">Dihapus karena hak cipta</string>
+    <string name="vid_error_copyright_removed_hint">%1$s meminta YouTube menghapus video ini.</string>
+    <string name="vid_error_copyright_removed_hint_unnamed">Pemilik hak cipta meminta YouTube menghapus video ini.</string>
+    <string name="vid_error_removed_by_uploader">Dihapus oleh pengunggah</string>
+    <string name="vid_error_removed_by_uploader_hint">Pengunggah menghapus video ini dari YouTube.</string>
+    <string name="vid_error_policy_removed">Dihapus oleh YouTube</string>
+    <string name="vid_error_policy_removed_hint">YouTube menghapus video ini karena melanggar aturannya.</string>
+    <string name="vid_error_recording_unavailable">Rekaman tidak tersedia</string>
+    <string name="vid_error_recording_unavailable_hint">Siaran langsung ini berakhir tanpa rekaman di YouTube.</string>
+    <string name="vid_error_bot_wall_mobile_data_hint">Coba Wi-Fi atau VPN, atau tunggu sebentar. Biasanya pulih sendiri.</string>
+    <string name="vid_player_gesture_level_percent">%1$d%%</string>
+    <string name="vid_player_seek_delta_forward">+%1$s</string>
+    <string name="vid_player_seek_delta_back">-%1$s</string>
+    <string name="vid_player_seek_seconds_forward">+%1$d</string>
+    <string name="vid_player_seek_seconds_back">-%1$d</string>
+    <string name="vid_share_start_at">Mulai di %1$s</string>
+    <string name="vid_share_more_apps">Aplikasi lain</string>
+    <string name="vid_settings_combine_share_title">Satu tombol Bagikan</string>
+    <string name="vid_settings_combine_share_summary">Bagikan juga menyalin tautan</string>
+    <string name="vid_settings_icon_only_actions_title">Tombol ikon saja</string>
+    <string name="vid_settings_icon_only_actions_summary">Label muncul saat Anda menekan dan menahan</string>
+    <string name="vid_player_live_time_behind">-%1$s</string>
+    <string name="vid_profile_default_name">Default</string>
+    <string name="vid_profiles_action_settings_description">Profil: %1$s. Ganti profil atau buka setelan</string>
+    <string name="vid_profiles_settings_for">Setelan profil, %1$s</string>
+    <string name="vid_profiles_delete_running">Beralih ke profil lain untuk menghapus profil ini</string>
+    <string name="vid_profiles_delete_main">Profil utama tidak dapat dihapus</string>
+    <string name="vid_reminder_bedtime_title">Waktunya tidur! 😴</string>
+    <plurals name="vid_merge_playlist_success">
+        <item quantity="other">Menambahkan %1$d lagu ke “%2$s”</item>
+    </plurals>
+    <plurals name="vid_taste_topic_breadth_detail">
+        <item quantity="other">%1$d topik di vektor global</item>
+    </plurals>
+    <string name="vid_datetime_format_iso_hint">ISO 8601</string>
+    <string name="vid_speed_normal">Normal</string>
+    <string name="vid_export_playlists_desc">Playlist, Tonton nanti, suka, dan Shorts tersimpan Anda dalam satu file yang dapat diimpor Dezzy</string>
+    <string name="vid_discord_presence_title">Discord Rich Presence</string>
+    <string name="vid_interface_mode_tv">TV</string>
+    <string name="vid_tv_guide_key_ok">OK</string>
+    <string name="vid_tv_rail_playing_on_description">Diputar di %1$s: %2$s</string>
+    <string name="vid_widget_short_badge">Short</string>
+    <plurals name="vid_widget_minutes_left">
+        <item quantity="other">tersisa %d mnt</item>
+    </plurals>
+    <plurals name="vid_widget_downloads_in_progress">
+        <item quantity="other">%d sedang diunduh</item>
+    </plurals>
+    <string name="vid_widget_playlist_label">Playlist</string>
+    <plurals name="vid_widget_playlist_songs">
+        <item quantity="other">%d lagu</item>
+    </plurals>
+    <plurals name="vid_widget_playlist_videos">
+        <item quantity="other">%d video</item>
+    </plurals>
+    <string name="vid_ui_instrumental">I N S T R U M E N T A L</string>
+    <plurals name="vid_ui_downloading_videos">
+        <item quantity="other">Mengunduh %1$d video…</item>
+    </plurals>
+    <string name="vid_subtitle_unavailable_for_video">Subtitel %1$s tidak tersedia untuk video ini</string>
+    <plurals name="vid_sb_video_segments">
+        <item quantity="other">%d segmen dalam video ini</item>
+    </plurals>
+    <plurals name="vid_toast_downloaded_tracks_from_playlist">
+        <item quantity="other">Mengunduh %1$d lagu dari %2$s</item>
+    </plurals>
+    <plurals name="vid_toast_downloaded_tracks">
+        <item quantity="other">Mengunduh %1$d lagu</item>
+    </plurals>
+    <string name="vid_notification_download_progress">%1$d%% • %2$s / %3$s</string>
+    <string name="vid_notification_download_yielding">%1$s · Menunggu selama ada pemutaran</string>
+    <plurals name="vid_notification_downloads_active">
+        <item quantity="other">Mengunduh %1$d item</item>
+    </plurals>
+    <plurals name="vid_notification_downloads_paused">
+        <item quantity="other">%1$d unduhan dijeda</item>
+    </plurals>
+    <string name="vid_notification_new_video_live">Siaran langsung: %1$s</string>
+    <string name="vid_notification_new_video_scheduled">Siaran langsung pukul %1$s: %2$s</string>
+    <string name="vid_notification_new_video_premiere">Tayang perdana pukul %1$s: %2$s</string>
+    <plurals name="vid_notification_new_videos_from_subscriptions">
+        <item quantity="other">%1$d video baru dari langganan Anda</item>
+    </plurals>
+    <string name="vid_update_version_change">%1$s → %2$s</string>
+    <string name="vid_update_dont_open_at_launch">Jangan buka saat dimulai</string>
+    <string name="vid_update_page_launch_off_toast">Aktifkan lagi di Setelan › Notifikasi</string>
+    <string name="vid_update_page_on_launch">Tampilkan halaman pembaruan saat dimulai</string>
+    <string name="vid_update_page_on_launch_summary">Saat versi baru tersedia</string>
+    <string name="vid_local_filter_quality_sd">SD</string>
+    <string name="vid_local_filter_quality_hd">HD</string>
+    <string name="vid_local_filter_quality_full_hd">Full HD</string>
+    <string name="vid_local_filter_quality_4k">4K</string>
+    <plurals name="vid_local_hidden_count">
+        <item quantity="other">%1$d file disembunyikan</item>
+    </plurals>
+    <plurals name="vid_local_videos_count">
+        <item quantity="other">%1$d video</item>
+    </plurals>
+    <plurals name="vid_local_songs_count">
+        <item quantity="other">%1$d lagu</item>
+    </plurals>
+    <plurals name="vid_local_files_trashed">
+        <item quantity="other">Memindahkan %1$d file ke tempat sampah</item>
+    </plurals>
+    <plurals name="vid_local_files_deleted">
+        <item quantity="other">Menghapus %1$d file</item>
+    </plurals>
+    <string name="vid_local_detail_folder">Folder</string>
+    <string name="vid_local_detail_fps">%1$s fps</string>
+    <string name="vid_local_detail_resolution_value">%1$d × %2$d</string>
+    <plurals name="vid_local_setting_seconds">
+        <item quantity="other">%1$d detik</item>
+    </plurals>
+    <plurals name="vid_delete_downloads_dialog_text">
+        <item quantity="other">Hapus %1$d unduhan dari perangkat ini?</item>
+    </plurals>
+    <plurals name="vid_downloads_deleted">
+        <item quantity="other">Menghapus %1$d unduhan</item>
+    </plurals>
+    <string name="vid_downloads_sort_channel">Saluran</string>
+    <plurals name="vid_playlist_videos_removed">
+        <item quantity="other">Menghapus %1$d video</item>
+    </plurals>
+    <string name="vid_download_waiting_network">Menunggu jaringan</string>
+    <string name="vid_notification_download_waiting_network">Menunggu jaringan. Akan dilanjutkan otomatis.</string>
+    <string name="vid_download_waiting_storage">Menunggu ruang penyimpanan</string>
+    <string name="vid_download_waiting_storage_amount">Memerlukan %1$s ruang lagi</string>
+    <string name="vid_notification_download_waiting_storage">Menunggu ruang penyimpanan. Kosongkan ruang untuk melanjutkan.</string>
+    <string name="vid_notification_download_waiting_storage_amount">Menunggu ruang penyimpanan. Kosongkan %1$s untuk melanjutkan.</string>
+    <plurals name="vid_duration_minutes">
+        <item quantity="other">%1$d mnt</item>
+    </plurals>
+    <string name="vid_duration_hours_short">%1$dj</string>
+    <string name="vid_storage_size_gb">%1$.1f GB</string>
+    <string name="vid_duration_minutes_short">%1$dm</string>
+    <plurals name="vid_songs_removed_from_queue">
+        <item quantity="other">Menghapus %d lagu dari antrean</item>
+    </plurals>
+    <plurals name="vid_add_songs_to_playlist_title">
+        <item quantity="other">Tambahkan %d lagu ke playlist</item>
+    </plurals>
+    <plurals name="vid_chapters_count_template">
+        <item quantity="other">%1$d bab</item>
+    </plurals>
+    <string name="vid_settings_font_title">Font</string>
+    <string name="vid_font_serif">Serif</string>
+    <string name="vid_font_preview_glyphs">Aa</string>
+    <string name="vid_settings_loading_animation_title">Animasi memuat</string>
+    <string name="vid_settings_loading_animation_keywords">layar muat, kerangka, placeholder, kilau, denyut</string>
+    <string name="vid_loading_animation_pulse">Denyut</string>
+    <string name="vid_loading_animation_subtle_pulse">Denyut halus</string>
+    <string name="vid_loading_animation_shimmer">Kilau</string>
+    <plurals name="vid_settings_highlight_new_days">
+        <item quantity="other">%d hari</item>
+    </plurals>
+    <string name="vid_settings_keywords_nav_labels">label, nama, ikon saja, teks</string>
+    <string name="vid_settings_nav_labels_title">Label tab</string>
+    <string name="vid_settings_nav_labels_summary">Nama di bawah ikon pada bilah bawah</string>
+    <string name="vid_settings_keywords_nav_style">mengambang, pil, gaya, bilah bawah</string>
+    <string name="vid_settings_nav_style_title">Gaya bilah</string>
+    <string name="vid_settings_nav_style_summary">Lebar penuh, atau mengambang di atas halaman</string>
+    <string name="vid_settings_nav_style_floating">Mengambang</string>
+    <string name="vid_settings_nav_scroll_title">Saat digulir</string>
+    <string name="vid_settings_nav_scroll_summary">Sembunyikan bilah, atau ciutkan ke tab yang terbuka</string>
+    <string name="vid_settings_nav_scroll_shrink">Ciutkan</string>
+    <string name="vid_settings_nav_mini_beside_title">Pemutar mini di samping gelembung</string>
+    <string name="vid_settings_nav_mini_beside_summary">Saat bilah menciut, pemutar mini pindah ke barisnya</string>
+    <string name="vid_settings_nav_scrub_title">Seret untuk ganti tab</string>
+    <string name="vid_settings_nav_scrub_summary">Geser sepanjang bilah mengambang untuk berpindah tab</string>
+    <string name="vid_settings_nav_icon_pop_title">Ikon memantul</string>
+    <string name="vid_settings_nav_icon_pop_summary">Ikon tab memantul saat Anda membukanya</string>
+    <string name="vid_settings_value_pair">%1$s · %2$s</string>
+    <string name="vid_settings_translate_with">Terjemahkan dengan</string>
+    <string name="vid_translate_with_app">Aplikasi penerjemah</string>
+    <string name="vid_translate_with_app_summary">Mengirim komentar dan deskripsi ke aplikasi penerjemah Anda</string>
+    <string name="vid_translate_with_server">Server Anda</string>
+    <string name="vid_translate_with_server_summary">Menerjemahkan langsung memakai server LibreTranslate atau Lingva Anda</string>
+    <string name="vid_translation_server_title">Server terjemahan</string>
+    <string name="vid_translation_server_value">%1$s · %2$s</string>
+    <string name="vid_translation_server_dialog_body">Dezzy mengirim teks yang Anda terjemahkan ke server ini. Dezzy tidak memiliki server sendiri.</string>
+    <string name="vid_translation_server_libretranslate">LibreTranslate</string>
+    <string name="vid_translation_server_lingva">Lingva</string>
+    <string name="vid_translation_server_url_placeholder">https://translate.example.com</string>
+    <string name="vid_translation_server_url_help">https, atau http di jaringan lokal Anda</string>
+    <string name="vid_translation_server_invalid">Gunakan alamat https, atau http di jaringan lokal Anda</string>
+    <string name="vid_translation_server_key_hint">Kunci API (opsional)</string>
+    <string name="vid_settings_translate_to">Terjemahkan ke</string>
+    <string name="vid_settings_keywords_translation">terjemah, terjemahan, penerjemah, LibreTranslate, Lingva, server, komentar, deskripsi</string>
+    <string name="vid_settings_keywords_watch_actions">urutkan ulang, sembunyikan, suka, simpan, unduh, bagikan, salin tautan</string>
+    <string name="vid_settings_crossfade_title">Crossfade</string>
+    <string name="vid_settings_milliseconds_value">%1$s ms</string>
+    <string name="vid_settings_track_gap_title">Jeda antar lagu</string>
+    <string name="vid_settings_track_gap_crossfade_on">Nonaktif saat crossfade aktif</string>
+    <string name="vid_settings_track_gap_albums_title">Tanpa jeda dalam album</string>
+    <string name="vid_settings_track_gap_albums_summary">Lagu dari album yang sama diputar berurutan</string>
+    <string name="vid_settings_keywords_track_gap">celah, jeda, hening, antar lagu, tunda</string>
+    <string name="vid_settings_pause_fade_title">Fade saat jeda dan putar</string>
+    <string name="vid_settings_pause_fade_summary">Memudar keluar saat jeda, memudar masuk saat diputar</string>
+    <string name="vid_settings_pause_fade_duration_title">Durasi fade jeda</string>
+    <string name="vid_settings_keywords_pause_fade">fade, jeda, lanjut, putar, halus, volume</string>
+    <string name="vid_settings_quality_tab_video">Video</string>
+    <string name="vid_settings_quality_tab_shorts">Shorts</string>
+    <string name="vid_settings_section_codec">Kodek</string>
+    <string name="vid_settings_quality_remember">Ingat kualitas video</string>
+    <string name="vid_settings_quality_remember_summary">Kualitas yang dipilih di pemutar menjadi default</string>
+    <string name="vid_settings_quality_lower_when_small">Turunkan kualitas di pemutar mini dan PiP</string>
+    <string name="vid_settings_quality_lower_when_small_summary">Otomatis memakai hingga 480p saat video berukuran kecil</string>
+    <string name="vid_settings_quality_limit_frame_rate">Batasi ke 30 fps</string>
+    <string name="vid_settings_quality_metered_wifi">Wi-Fi terukur memakai kualitas data seluler</string>
+    <string name="vid_settings_quality_metered_wifi_summary">Hotspot dan jaringan yang ditandai terukur di Android</string>
+    <string name="vid_settings_quality_limit_frame_rate_summary">Menghemat data dan baterai pada ponsel lama</string>
+    <string name="vid_quality_high_frame_rate_hidden">Kualitas 60 fps disembunyikan</string>
+    <string name="vid_quality_stream_online">Stream online</string>
+    <string name="vid_quality_stream_online_summary">Diputar dari YouTube alih-alih unduhan, dengan semua kualitas</string>
+    <string name="vid_settings_section_channels">Saluran</string>
+    <string name="vid_content_settings_search_keyboard_title">Buka papan ketik saat mencari</string>
+    <string name="vid_content_settings_search_keyboard_subtitle">Fokuskan kolom pencarian begitu pencarian dibuka</string>
+    <string name="vid_content_settings_explore_start_title">Buka Jelajahi di</string>
+    <string name="vid_content_settings_explore_start_subtitle">Kategori pertama yang ditampilkan Jelajahi</string>
+    <string name="vid_content_settings_explore_start_last">Kategori terakhir</string>
+    <string-array name="vid_settings_block_suggestions">
+        <item>ASMR</item>
+        <item>Unboxing</item>
+        <item>Reaksi</item>
+        <item>Vlog</item>
+        <item>Berita</item>
+        <item>Politik</item>
+        <item>Gim</item>
+        <item>Clickbait</item>
+        <item>Drama</item>
+        <item>Gosip</item>
+        <item>Tantangan</item>
+        <item>Vlog keluarga</item>
+    </string-array>
+    <string name="vid_settings_topics_tab_interests">Minat</string>
+    <string name="vid_settings_truncated">%1$s…</string>
+    <string name="vid_settings_backup_source_newpipe">NewPipe</string>
+    <string name="vid_settings_backup_source_libretube">LibreTube</string>
+    <string name="vid_settings_backup_source_freetube">FreeTube</string>
+    <string name="vid_settings_backup_source_metrolist">Metrolist</string>
+    <string name="vid_settings_location_default">Default</string>
+    <string name="vid_settings_section_proxy_server">Server</string>
+    <string name="vid_settings_keywords_stream_client">klien aliran, klien pemutar, visionos, web, tv, android vr, buffering, pemutaran</string>
+    <string name="vid_settings_section_stream_client">Aliran video</string>
+    <string name="vid_settings_stream_client">Klien aliran</string>
+    <string name="vid_settings_stream_client_footer">Jika klien ini gagal, Dezzy mencoba yang lain sesuai urutan biasa</string>
+    <string name="vid_settings_stream_client_dialog_body">Dezzy meminta video dari klien ini terlebih dahulu. Shorts, musik, dan unduhan melewati klien web karena tidak mendukungnya.</string>
+    <string name="vid_stream_client_automatic_desc">Urutan Dezzy sendiri, terbaik untuk sebagian besar pengguna</string>
+    <string name="vid_stream_client_visionos">visionOS</string>
+    <string name="vid_stream_client_visionos_desc">Klien yang sudah diminta Dezzy lebih dulu</string>
+    <string name="vid_stream_client_visionos_experimental">visionOS Eksperimental</string>
+    <string name="vid_stream_client_visionos_experimental_desc">Build visionOS yang lebih baru</string>
+    <string name="vid_stream_client_mobile_web">Web seluler</string>
+    <string name="vid_stream_client_mobile_web_desc">Semua trek audio, lebih lambat dimulai</string>
+    <string name="vid_stream_client_web">Web</string>
+    <string name="vid_stream_client_web_desc">Web desktop, lebih lambat dimulai</string>
+    <string name="vid_stream_client_tv">TV</string>
+    <string name="vid_stream_client_tv_desc">Juga memutar video label musik dan anak-anak</string>
+    <string name="vid_stream_client_tv_simply">TV Simply</string>
+    <string name="vid_stream_client_tv_simply_desc">Klien TV konsol gim</string>
+    <string name="vid_stream_client_android_vr">Android VR</string>
+    <string name="vid_stream_client_android_vr_desc">Sering berhenti setelah semenit, lalu Dezzy mengganti klien</string>
+    <string name="vid_settings_diagnostics_model">Model</string>
+    <string name="vid_settings_diagnostics_android_value">Android %1$s (SDK %2$d)</string>
+    <string name="vid_device_info_model">Model</string>
+    <string name="vid_device_info_chipset">Chipset</string>
+    <string name="vid_device_info_android">Android</string>
+    <string name="vid_device_info_android_value">%1$s (SDK %2$d)</string>
+    <string name="vid_device_info_build">Build</string>
+    <string name="vid_device_info_kernel">Kernel</string>
+    <string name="vid_device_info_resolution_value">%1$d × %2$d</string>
+    <string name="vid_device_info_density_value">%1$d dpi</string>
+    <string name="vid_device_info_refresh_rate_value">%1$d Hz</string>
+    <string name="vid_device_info_hdr">HDR</string>
+    <string name="vid_settings_theme_roles_status">Status</string>
+    <plurals name="vid_settings_custom_theme_imported">
+        <item quantity="other">%1$d tema diimpor</item>
+    </plurals>
+    <plurals name="vid_taste_hidden_count">
+        <item quantity="other">%d item disembunyikan</item>
+    </plurals>
+    <plurals name="vid_recap_days">
+        <item quantity="other">%d hari</item>
+    </plurals>
+    <plurals name="vid_recap_views_count">
+        <item quantity="other">%d tayangan</item>
+    </plurals>
+    <plurals name="vid_recap_plays_count">
+        <item quantity="other">%d putaran</item>
+    </plurals>
+    <plurals name="vid_recap_times_count">
+        <item quantity="other">%d kali</item>
+    </plurals>
+    <string name="vid_recap_format_shorts">Shorts</string>
+    <string name="vid_recap_format_live">Siaran langsung</string>
+    <string name="vid_recap_format_share">%1$s · %2$s</string>
+    <plurals name="vid_recap_new_channels">
+        <item quantity="other">%d saluran baru</item>
+    </plurals>
+    <plurals name="vid_recap_new_artists">
+        <item quantity="other">%d artis baru</item>
+    </plurals>
+    <plurals name="vid_recap_videos_count">
+        <item quantity="other">%d video</item>
+    </plurals>
+    <plurals name="vid_recap_story_intro_body">
+        <item quantity="other">Tersebar selama %d hari</item>
+    </plurals>
+    <string name="vid_playlists_export_failed">Tidak dapat menyimpan playlist</string>
+    <plurals name="vid_playlists_exported">
+        <item quantity="other">Menyimpan %d playlist</item>
+    </plurals>
+    <plurals name="vid_playlists_imported">
+        <item quantity="other">Mengimpor %d playlist</item>
+    </plurals>
+    <plurals name="vid_playlist_imported">
+        <item quantity="other">Mengimpor %1$s, %2$d video</item>
+    </plurals>
+    <plurals name="vid_watch_later_watched_removed">
+        <item quantity="other">Menghapus %d video yang sudah ditonton</item>
+    </plurals>
+    <plurals name="vid_liked_videos_removed">
+        <item quantity="other">Membatalkan suka %d video</item>
+    </plurals>
+    <string name="vid_music_kind_album">Album</string>
+    <plurals name="vid_songs_removed_from_playlist">
+        <item quantity="other">Menghapus %d lagu</item>
+    </plurals>
+    <plurals name="vid_songs_unliked">
+        <item quantity="other">Membatalkan suka %d lagu</item>
+    </plurals>
+    <string name="vid_music_sort_album">Album</string>
+    <plurals name="vid_music_playlist_imported">
+        <item quantity="other">Mengimpor %1$s, %2$d lagu</item>
+    </plurals>
+    <plurals name="vid_songs_downloading">
+        <item quantity="other">Mengunduh %d lagu</item>
+    </plurals>
+    <plurals name="vid_songs_download_queued">
+        <item quantity="other">%d lagu diantrekan untuk diunduh</item>
+    </plurals>
+    <string name="vid_home_chip_live">Siaran langsung</string>
+    <string name="vid_home_mix_title">Mix - %1$s</string>
+    <string name="vid_settings_auto_download_playlist_additions_title">Unduh item baru di playlist yang diunduh</string>
+    <string name="vid_settings_auto_download_playlist_additions_summary">Lagu dan video yang Anda tambahkan juga disimpan offline</string>
+    <string name="vid_channel_auto_download_title">Unggahan baru dari saluran</string>
+    <string name="vid_channel_auto_download_summary">Unduh video baru dari saluran pilihan Anda</string>
+    <string name="vid_channel_auto_download_keywords">otomatis, unduh otomatis, langganan, video baru, saluran, unggahan</string>
+    <string name="vid_channel_auto_download_enabled">Unduh unggahan baru</string>
+    <string name="vid_channel_auto_download_enabled_summary">Dari saluran di bawah, segera saat terbit</string>
+    <string name="vid_channel_auto_download_quality_same">Sama dengan kualitas unduhan</string>
+    <string name="vid_channel_auto_download_shorts">Sertakan Shorts</string>
+    <string name="vid_channel_auto_download_shorts_summary">Ikut mengunduh Shorts baru</string>
+    <string name="vid_channel_auto_download_wifi_only_summary">Menunggu Wi-Fi sebelum mengunduh</string>
+    <string name="vid_channel_auto_download_interval">Periksa setiap</string>
+    <string name="vid_channel_auto_download_interval_summary">%1$s, berbagi dengan peringatan video baru</string>
+    <string name="vid_channel_auto_download_check_now">Periksa sekarang</string>
+    <string name="vid_channel_auto_download_channels">Saluran</string>
+    <string name="vid_channel_auto_download_channels_count">Saluran, %1$d dari %2$d</string>
+    <string name="vid_channel_auto_download_no_channels">Berlangganan saluran untuk memilihnya di sini</string>
+    <plurals name="vid_channel_auto_download_channel_count">
+        <item quantity="other">%d saluran</item>
+    </plurals>
+    <string name="vid_subscribe_menu_download_new_uploads">Unduh unggahan baru</string>
+    <plurals name="vid_onboarding_ready_artists">
+        <item quantity="other">%d artis</item>
+    </plurals>
+    <string name="vid_scrobbling_title">Scrobbling</string>
+    <string name="vid_scrobbling_lastfm">Last.fm</string>
+    <string name="vid_scrobbling_librefm">Libre.fm</string>
+    <string name="vid_scrobbling_listenbrainz">ListenBrainz</string>
+    <plurals name="vid_scrobbling_waiting">
+        <item quantity="other">%d menunggu</item>
+    </plurals>
+    <string name="vid_scrobbling_api_key">Kunci API</string>
+    <string name="vid_scrobbling_secret">Kunci rahasia bersama</string>
+    <plurals name="vid_scrobbling_import_done">
+        <item quantity="other">Menambahkan %d artis ke favorit Anda</item>
+    </plurals>
+    <string name="vid_scrobbling_webhooks">Webhook</string>
+    <string name="vid_scrobbling_webhooks_footer">Setiap putaran dikirim sebagai JSON dalam format webhook Web Scrobbler. Alamat tetap di perangkat ini.</string>
+    <string name="vid_scrobbling_webhook_add">Tambah webhook</string>
+    <string name="vid_scrobbling_webhook_add_summary">Kirim putaran ke server atau aplikasi Anda sendiri</string>
+    <string name="vid_scrobbling_webhook_title">Webhook</string>
+    <string name="vid_scrobbling_webhook_url">URL</string>
+    <string name="vid_scrobbling_webhook_url_note">Alamat http:// atau https://</string>
+    <string name="vid_music_home_lastfm_discover">Jelajahi dengan Last.fm</string>
+    <string name="vid_music_home_lastfm_discover_subtitle">Dipilih oleh pendengar Last.fm dari lagu ulang Anda</string>
+    <string name="vid_keyboard_shortcut_related_videos">Video terkait</string>
+    <string name="vid_keyboard_shortcut_back_to_player">Kembali ke pemutar</string>
+    <string name="vid_session_lyric_repeated">%1$s (x%2$d)</string>
+    <plurals name="vid_app_lock_after_minutes">
+        <item quantity="other">Setelah %1$d menit</item>
+    </plurals>
+    <string name="vid_ai_list_title">Konten AI</string>
+    <string name="vid_ai_list_block_title">Sembunyikan saluran AI</string>
+    <string name="vid_ai_list_block_summary">Menggunakan daftar komunitas AiSList</string>
+    <string name="vid_ai_list_warn_title">Tandai saluran diduga AI</string>
+    <string name="vid_ai_list_warn_summary">Menandai video mereka alih-alih menyembunyikannya</string>
+    <string name="vid_ai_list_status_count">%1$s saluran, diperbarui %2$s</string>
+    <string name="vid_ai_list_status_pending">Belum diunduh</string>
+    <string name="vid_ai_list_attribution_title">Daftar oleh AiSList</string>
+    <string name="vid_ai_list_attribution_summary">CC BY-NC 4.0</string>
+    <string name="vid_ai_list_footer">Mengunduh daftar publik sehari sekali. Tidak ada yang dikirim.</string>
+    <string name="vid_ai_list_label">Diduga AI</string>
+    <string name="vid_ai_list_channel_blocked">Saluran ini ada di daftar blokir AiSList</string>
+    <string name="vid_ai_list_channel_warned">Saluran ini ada di daftar peringatan AiSList</string>
+    <string name="vid_ai_list_channel_show">Tampilkan videonya</string>
+    <string name="vid_ai_list_allowed_header">Saluran AI yang diizinkan</string>
+    <string name="vid_ai_list_hide_again">Sembunyikan lagi</string>
+    <string name="vid_ai_list_hide_again_item">Sembunyikan %1$s lagi</string>
+    <string name="vid_settings_keywords_ai_list">AI, slop, buatan AI, AiSList, filter, blokir</string>
+    <string name="vid_ai_list_status_count_now">%1$s saluran, baru diperbarui</string>
+    <string name="vid_ai_music_block_title">Sembunyikan musik AI</string>
+    <string name="vid_ai_music_artist_listed">Artis ini ada di daftar musik AI</string>
+    <string name="vid_ai_music_artist_show">Tampilkan musiknya</string>
+    <string name="vid_ai_music_block_summary">Lagu dan album oleh artis AI</string>
+    <string name="vid_ai_music_status_count">%1$s artis, diperbarui %2$s</string>
+    <string name="vid_ai_music_status_count_now">%1$s artis, baru diperbarui</string>
+    <string name="vid_ai_lists_status_count">%1$s saluran dan %2$s artis, diperbarui %3$s</string>
+    <string name="vid_ai_lists_status_count_now">%1$s saluran dan %2$s artis, baru diperbarui</string>
+    <string name="vid_ai_music_attribution_soul_title">Daftar musik oleh Soul Over AI</string>
+    <string name="vid_ai_music_attribution_soul_summary">CC BY 4.0, diubah oleh Flow</string>
+    <string name="vid_ai_music_attribution_blocker_title">Daftar musik oleh Spotify AI Blocker</string>
+    <string name="vid_ai_music_attribution_blocker_summary">MIT, © CennoxX</string>
+    <string name="vid_ai_list_source_title">Sumber daftar</string>
+    <string name="vid_ai_list_source_default">Flow</string>
+    <string name="vid_ai_list_source_dialog_body">Gunakan server lain yang menerbitkan daftar ini, seperti server Anda sendiri. Biarkan URL kosong untuk memakai milik Flow.</string>
+    <string name="vid_ai_list_source_key_hint">Kunci publik (opsional)</string>
+    <string name="vid_ai_list_source_key_help">Hanya diperlukan saat server menandatangani daftar dengan kuncinya sendiri</string>
+    <string name="vid_ai_list_source_invalid">Masukkan URL https dan, jika diisi, kunci publik Ed25519 yang valid</string>
+    <string name="vid_ai_list_source_reset">Gunakan milik Flow</string>
+    <string name="vid_ai_hidden_title">Disembunyikan untuk Anda</string>
+    <string name="vid_ai_hidden_summary">Berapa banyak saluran dan artis AI yang disembunyikan</string>
+    <string name="vid_ai_hidden_none">Belum ada yang disembunyikan</string>
+    <plurals name="vid_ai_hidden_channels">
+        <item quantity="other">%1$s saluran</item>
+    </plurals>
+    <plurals name="vid_ai_hidden_artists">
+        <item quantity="other">%1$s artis</item>
+    </plurals>
+    <string name="vid_ai_hidden_counts_since">%1$s sejak %2$s</string>
+    <string name="vid_ai_hidden_both_since">%1$s dan %2$s sejak %3$s</string>
+    <string name="vid_ai_hidden_since">Dihitung sejak %1$s</string>
+    <string name="vid_ai_hidden_channels_header">Saluran</string>
+    <string name="vid_ai_report_header">Laporkan saluran AI</string>
+    <string name="vid_ai_report_enabled_title">Laporkan dari menu video</string>
+    <string name="vid_ai_report_enabled_summary">Menambahkan Laporkan saluran AI ke menu video dan halaman video</string>
+    <string name="vid_ai_report_name_title">Nama pengirim</string>
+    <string name="vid_ai_report_name_dialog_body">AiSList menampilkan nama ini di samping laporan Anda pada papan peringkat publiknya.</string>
+    <string name="vid_ai_report_footer">Laporan mengirim saluran, video, dan nama pengirim Anda ke AiSList. Peninjau mereka akan memeriksanya sebelum saluran ditambahkan.</string>
+    <string name="vid_ai_report_action">Laporkan saluran AI</string>
+    <string name="vid_player_action_report_ai">Laporkan AI</string>
+    <string name="vid_ai_report_looking_up">Mencari saluran…</string>
+    <string name="vid_ai_report_confirm">Laporkan %1$s ke AiSList dengan video ini sebagai bukti?</string>
+    <string name="vid_ai_report_confirm_note">Peninjau memeriksa setiap laporan sebelum saluran ditambahkan.</string>
+    <string name="vid_ai_report_already_blocked">Saluran ini sudah ada di daftar blokir AiSList</string>
+    <string name="vid_ai_report_already_warned">Saluran ini sudah ada di daftar peringatan AiSList</string>
+    <string name="vid_ai_report_no_name">Atur nama pengirim di Setelan, Integrasi terlebih dahulu</string>
+    <string name="vid_ai_report_no_handle">Tidak dapat menemukan nama sebutan saluran ini</string>
+    <string name="vid_ai_report_lookup_failed">Tidak dapat mencari saluran ini, coba lagi nanti</string>
+    <string name="vid_ai_report_sent">Dilaporkan, menunggu tinjauan</string>
+    <string name="vid_ai_report_busy">AiSList tidak dapat menerima laporan, coba lagi nanti</string>
+    <string name="vid_ai_report_rate_limited">Terlalu banyak laporan dikirim, coba lagi nanti</string>
+    <string name="vid_ai_report_rejected">AiSList menolak laporan</string>
+    <string name="vid_ai_report_failed">Laporan gagal, periksa koneksi Anda</string>
+    <string name="vid_load_error_offline_hint">Dimuat lagi saat Anda kembali online</string>
+    <string name="vid_home_offline_downloads_hint">Unduhan Anda tetap dapat diputar</string>
+    <string name="vid_home_back_online_refresh">Kembali online · Segarkan</string>
+    <string name="vid_search_showing_results_for">Menampilkan hasil untuk %1$s</string>
+    <string name="vid_search_instead_for">Cari sebagai gantinya untuk %1$s</string>
+    <string name="vid_search_did_you_mean">Apakah maksud Anda %1$s</string>
+    <string name="vid_search_age_check_music_results">YouTube meminta masuk untuk pencarian ini. Menampilkan hasil dari YouTube Music.</string>
+    <string name="vid_settings_section_everywhere">Di mana saja</string>
+    <string name="vid_content_settings_hide_members_only_title">Sembunyikan video khusus anggota</string>
+    <string name="vid_content_settings_hide_members_only_subtitle">Di pencarian, saluran, Beranda, dan saran</string>
+    <string name="vid_content_settings_subs_refresh_when_opened_title">Segarkan saat dibuka</string>
+    <string name="vid_content_settings_subs_refresh_when_opened_subtitle">Nonaktif: hanya menarik ke bawah atau mengetuk tab yang menyegarkan</string>
+    <string name="vid_settings_hashtags_above_title">Tagar di atas judul</string>
+    <string name="vid_settings_hashtags_above_title_summary">Tag atau lokasi yang ditampilkan di atas judul video</string>
+    <string name="vid_settings_keywords_hashtags_above_title">tagar, hashtag, tag, lokasi, tempat, judul</string>
+    <string name="vid_upcoming_live_stream">Siaran langsung mendatang</string>
+    <string name="vid_notification_new_video_upcoming_stream">Siaran langsung mendatang: %1$s</string>
+    <string name="vid_dont_show_which_channel">Jangan tampilkan saluran mana?</string>
+    <string name="vid_sb_start_off_title">Mulai video dalam keadaan nonaktif</string>
+    <string name="vid_sb_start_off_summary">Aktifkan untuk suatu video dari pemutar</string>
+    <string name="vid_player_frame_save">Simpan frame</string>
+    <string name="vid_player_frame_saved">Frame disimpan ke Pictures/Flow</string>
+    <string name="vid_player_frame_save_failed">Tidak dapat menyimpan frame</string>
+    <string name="vid_player_frame_not_ready">Belum ada frame untuk diambil</string>
+    <string name="vid_music_download_location_summary">Lagu dan unduhan audio saja</string>
+    <string name="vid_quality_codec_av1_no_hardware">%1$s. Tidak ada AV1 perangkat keras di sini, jadi kodek lain diputar</string>
+    <string name="vid_download_batch_your_quality">Kualitas Anda</string>
+    <string name="vid_player_action_mark_watched">Tandai sudah ditonton</string>
+    <string name="vid_player_action_watched">Sudah ditonton</string>
+    <plurals name="vid_playlist_download_sheet_title">
+        <item quantity="other">Unduh %1$d video</item>
+    </plurals>
+    <plurals name="vid_playlist_download_already_downloaded">
+        <item quantity="other">%1$d sudah diunduh, dilewati</item>
+    </plurals>
+    <string name="vid_error_sign_in_required_video">YouTube mengharuskan masuk untuk video ini</string>
+    <string name="vid_error_sign_in_required_video_hint">Masuk dengan akun YouTube Anda untuk memverifikasi usia, keanggotaan saluran, atau akses.</string>
+    <string name="vid_error_session_expired">Sesi YouTube Anda telah kedaluwarsa</string>
+    <string name="vid_error_session_expired_hint">Masuk lagi untuk terus memutar video yang memerlukan akun Anda.</string>
+    <string name="vid_error_account_rejected_note">Sudah dicoba dengan akun YouTube Anda dan YouTube tetap menolaknya. Anda dapat membukanya langsung di YouTube.</string>
+    <string name="vid_error_sign_in_button">Masuk ke YouTube</string>
+    <string name="vid_settings_use_youtube_account_title">Gunakan akun YouTube saya</string>
+    <string name="vid_settings_use_youtube_account_summary">Hanya saat video meminta masuk, verifikasi usia, anggota, atau akses pribadi. Tidak mengubah Riwayat Tontonan atau memperbaiki semua video berbayar atau dibatasi.</string>
+</resources>

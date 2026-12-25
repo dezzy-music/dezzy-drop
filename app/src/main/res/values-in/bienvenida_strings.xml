@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="intro_lang_title">Bahasa apa yang ingin digunakan?</string>
+    <string name="intro_lang_sub">Anda dapat mengubahnya kapan saja.</string>
+    <string name="intro_lang_phone">Bahasa ponsel Anda</string>
+    <string name="intro_lang_en">Inggris</string>
+    <string name="intro_lang_es">Spanyol</string>
+    <string name="intro_lang_ru">Rusia</string>
+    <string name="intro_lang_de">Jerman</string>
+    <string name="intro_lang_az">Azerbaijan</string>
+    <string name="intro_face_title">Bagaimana tampilan yang Anda inginkan?</string>
+    <string name="intro_face_sub">Aplikasi sama, musik sama. Hanya desainnya yang berbeda. Kedua wajah mendukung latar belakang gambar.</string>
+    <string name="intro_face_mochy_desc">Hitam, kaca, dengan bilah mengambang</string>
+    <string name="intro_face_dezzy_desc">Hangat, dengan warna musik Anda</string>
+    <string name="intro_face_use_mochy">Gunakan Mochy</string>
+    <string name="intro_face_use_dezzy">Gunakan Dezzy</string>
+    <string name="intro_face_full_hint">Ketuk salah satu untuk melihat layar penuh</string>
+    <string name="intro_face_swipe">Geser untuk melihat yang lain.</string>
+    <string name="intro_look_title">Jadikan milik Anda</string>
+    <string name="intro_look_sub">Latar belakang dan warna. Atau lewati dan lanjutkan.</string>
+    <string name="intro_look_image">Gambar Anda</string>
+    <string name="intro_color_ocean">Samudra</string>
+    <string name="intro_look_image_failed">Gambar tersebut tidak dapat digunakan. Coba yang lain.</string>
+</resources>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vault_password_button">Kasa şifresiyle kilidi aç</string>
+    <string name="vault_password_locked">Kasa kilitli. Şifresini veya etkinleştirdiysen kayıtlı biyometrik doğrulamayı kullan.</string>
+    <string name="vault_password_create">Kasa şifresi oluştur</string>
+    <string name="vault_password_change">Şifreyi değiştir</string>
+    <string name="vault_password_help">Yalnızca kasan için bir PIN veya şifre seç. En az 4 karakter kullan.</string>
+    <string name="vault_password_current">Geçerli şifre</string>
+    <string name="vault_password_label">Kasa PIN\'i veya şifresi</string>
+    <string name="vault_password_repeat">Şifreyi tekrarla</string>
+    <string name="vault_password_invalid">En az 4 karakter kullan ve aynı şifreyi iki kez gir.</string>
+    <string name="vault_password_wrong">Kasa şifresi yanlış.</string>
+    <string name="vault_password_save_error">Kasa değişikliği kaydedilemedi. Tekrar dene.</string>
+    <string name="vault_password_forgot">Şifreni mi unuttun?</string>
+    <string name="vault_reset_title">Kasayı sil</string>
+    <string name="vault_reset_body">Şifren kurtarılamaz. Kasayı silmek içindeki her videoyu kalıcı olarak siler. Ardından yeni bir şifre belirleyebilirsin.</string>
+    <string name="vault_biometric">Biyometrik ile kilidi aç</string>
+    <string name="vault_biometric_enable">Güçlü biyometriğe izin ver</string>
+    <string name="open_map_unavailable">Harita kullanılamıyor</string>
+</resources>

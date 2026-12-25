@@ -101,4 +101,19 @@
     <string name="link_setting_studio_for_videos">Müzik videolarının stüdyo sürümünü çal</string>
     <string name="link_setting_data_saver">Veri tasarrufu</string>
     <string name="link_setting_player_style">Oynatıcı görünümü</string>
+    <string name="devices_kind_computer">Bilgisayar</string>
+    <string name="devices_remote_control_computer_detail">Bu telefondan veya bilgisayardan birbirinde çal, atla ve ayarları değiştir</string>
+    <string name="remote_volume_down">Sesi kıs</string>
+    <string name="remote_volume_up">Sesi aç</string>
+    <string name="remote_settings_follow">%1$s cihazını kontrol ederken burada değiştirdiğin ayarlar orada da değişir.</string>
+    <string name="link_setting_pause_on_mute">Sessize alınca duraklat</string>
+    <string name="link_setting_remember_state">Sırayı hatırla</string>
+    <string name="link_setting_hide_explicit">Sansürsüz şarkıları gizle</string>
+    <string name="link_setting_lyrics_blur">Uzak şarkı sözü satırlarını bulanıklaştır</string>
+    <string name="link_setting_animated_covers">Hareketli kapaklar</string>
+    <string name="link_setting_animated_covers_best">En keskin hareketli kapaklar</string>
+    <string name="link_setting_video_background">Oynatıcı arkasında müzik videosu</string>
+    <string name="remote_menu_song_details">Şarkı ayrıntıları</string>
+    <string name="remote_menu_youtube_video">YouTube videosu</string>
+    <string name="remote_menu_high_quality_covers">Yüksek kaliteli kapaklar</string>
 </resources>

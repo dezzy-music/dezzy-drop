@@ -39,4 +39,21 @@
     <string name="library_recently_added">Baru ditambahkan</string>
     <string name="search_top_result">Hasil teratas</string>
     <string name="search_offline_no_matches">Mode offline: tidak ada yang cocok di pustaka Anda</string>
+    <string name="settings_data_saver">Penghemat data</string>
+    <string name="settings_data_saver_mobile">Hanya di data seluler</string>
+    <string name="settings_sync_lyrics_video_desc">Selaraskan lirik dengan takarir video sendiri</string>
+    <string name="settings_sync_lyrics_video_detail">Lirik biasanya disesuaikan dengan versi album. Untuk video musik, lirik akan disesuaikan dengan takarirnya setelah dimuat</string>
+    <string name="settings_lyrics_order_override">Timpa urutan lirik</string>
+    <string name="settings_lyrics_order_override_desc">Lirik dengan fitur terbanyak menang, seperti duet dan waktu per kata</string>
+    <string name="settings_lyrics_order_override_on">Menggunakan urutan Anda, %1$s pertama</string>
+    <string name="settings_lyrics_order_override_detail">Dezzy mencari lirik dalam bahasa lagu tersebut, lalu memilih yang fiturnya paling lengkap: duet dulu, lalu waktu per kata, lalu vokal latar. Aktifkan ini untuk memakai urutan penyedia Anda sendiri. Lirik dalam bahasa yang salah atau tanpa waktu tetap kalah. Lagu yang sudah punya lirik tetap menyimpannya sampai Anda memuat ulang.</string>
+    <string name="lyrics_sort_title">Urutkan penyedia</string>
+    <string name="lyrics_sort_done">selesai</string>
+    <string name="settings_youtube_plays_desc">Lagu yang Anda dengarkan dihitung sebagai putaran di YouTube</string>
+    <string name="settings_youtube_plays_detail">Setelah lagu diputar cukup lama untuk masuk riwayat, Dezzy memberi tahu YouTube seperti aplikasi YouTube Music. Saat Anda masuk, lagu itu muncul di riwayat YouTube Anda juga. Lagu yang dilewati, file lokal, dan apa pun yang diputar offline tidak pernah dikirim</string>
+    <string name="settings_pane_hint">Pilih setelan di sebelah kiri untuk membukanya di sini.</string>
+    <string name="library_albums_subtitle">Album yang Anda simpan, dan album asal dari lagu yang Anda tambahkan.</string>
+    <string name="library_albums_search">Cari album yang tercantum di sini</string>
+    <string name="library_imported_albums_subtitle">Album dengan lagu yang Anda impor dari %1$s.</string>
+    <string name="settings_lyrics_sources">Sumber lirik</string>
 </resources>

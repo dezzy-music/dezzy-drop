@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="copia_toggle_title">Sao chép toàn bộ điện thoại</string>
+    <string name="copia_toggle_sub">Danh sách phát, bài hát đã lưu, album, nghệ sĩ, lịch sử, radio, podcast và sách nói sẽ được sao chép sang máy tính, sau đó chỉ sao chép thay đổi mới. Không bao giờ gửi mật khẩu hay khóa.</string>
+    <string name="copia_off">Đang tắt. Không có gì được sao chép.</string>
+    <string name="copia_running">Đang sao chép… %1$d/%2$d</string>
+    <string name="copia_failed">Đã bị gián đoạn. Sẽ tiếp tục khi máy tính kết nối lại.</string>
+    <string name="copia_never">Đang chờ lần sao chép đầu tiên</string>
+    <string name="copia_last">Lần sao chép gần nhất: %1$s</string>
+    <string name="copia_counts">%1$d danh sách phát, %2$d bài hát</string>
+    <string name="copia_now">Sao chép ngay</string>
+    <string name="sigue_moved_title">Đã chuyển sang máy tính</string>
+    <string name="sigue_moved_sub">Nhấn để đưa trở lại</string>
+</resources>

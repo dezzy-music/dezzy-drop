@@ -1,4 +1,4 @@
-// ConnectRadarScreen.kt: the radar where Dezzy Connect finds your other devices, and the screens for when there is nobody (or nothing it can do)
+// ConnectRadarScreen.kt: the one screen for devices: the radar with everything this phone can play on, and the screens for when there is nobody (or nothing it can do)
 
 package com.mochyy.mochymusic.ui.screens.connect
 
@@ -20,7 +20,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.requiredWidth
@@ -30,15 +29,15 @@ import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.background
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Add
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -68,9 +67,6 @@ import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.animation.core.animateFloatAsState
-import androidx.lifecycle.Lifecycle
-import androidx.lifecycle.LifecycleEventObserver
-import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavController
 import com.mochyy.mochymusic.R
@@ -81,11 +77,10 @@ import com.mochyy.mochymusic.link.LocalNetworkAccess
 import com.mochyy.mochymusic.ui.screens.listentogether.CoverArt
 import com.mochyy.mochymusic.ui.screens.listentogether.DezzyGirl
 import com.mochyy.mochymusic.ui.screens.listentogether.LtAccent
-import com.mochyy.mochymusic.ui.screens.listentogether.LtGlass
-import com.mochyy.mochymusic.ui.screens.listentogether.LtIconButton
 import com.mochyy.mochymusic.ui.screens.listentogether.ProvideLtAccent
 import com.mochyy.mochymusic.ui.screens.listentogether.ltBottomInset
 import com.mochyy.mochymusic.ui.screens.listentogether.ltTopInset
+import kotlinx.coroutines.delay
 import kotlin.math.roundToInt
 
 private enum class Blocker { Room, Permission, Wifi, NoLinked }
@@ -122,35 +117,49 @@ private fun openSettings(context: Context, action: String, appDetails: Boolean =
 @Composable
 fun ConnectRadarScreen(navController: NavController) {
     val context = LocalContext.current
-    val devices by DezzyConnect.devices.collectAsStateWithLifecycle()
+    val hub = rememberDevicesHub()
+    val devices = hub.devices
     val searching by DezzyConnect.searching.collectAsStateWithLifecycle()
     val roomActive by DezzyConnectSession.roomActive.collectAsStateWithLifecycle()
     val role by DezzyConnectSession.role.collectAsStateWithLifecycle()
     val cover = rememberSelfCover()
-    val hasMusic = rememberHasMusic()
     val wifi = rememberWifiOn()
     var granted by remember { mutableStateOf(LocalNetworkAccess.granted(context)) }
 
-    AskForLocalNetwork(onGranted = { granted = true; DezzyConnect.search() })
+    AskForLocalNetwork(onGranted = {
+        granted = true
+        hub.link.host.advertiseAgain()
+        DezzyConnect.search()
+    })
+    var options by rememberSaveable { mutableStateOf(false) }
+    // tvs and paired devices take a few seconds to answer; "nobody here" is only said after that
+    var waited by rememberSaveable { mutableStateOf(false) }
+    var round by remember { mutableIntStateOf(0) }
+    LaunchedEffect(round) {
+        delay(6_000)
+        waited = true
+    }
 
     // the radar is open (and searching) only while this screen is on show
     HoldRadarOpen(search = true, onResume = { granted = LocalNetworkAccess.granted(context) })
 
     val linked = remember(devices) { devices.isNotEmpty() || DezzyConnect.hasLinked(context) }
     val blocker = when {
-        roomActive -> Blocker.Room
+        // in a room Dezzy Connect rests, but tvs and paired devices still work
+        roomActive && devices.all { it.tv == null && it.paired == null } -> Blocker.Room
+        devices.isNotEmpty() -> null
         !granted -> Blocker.Permission
-        devices.isEmpty() && !wifi -> Blocker.Wifi
-        !linked -> Blocker.NoLinked
+        !wifi -> Blocker.Wifi
+        !linked && waited && !searching -> Blocker.NoLinked
         else -> null
     }
     val close = { navController.navigateUp(); Unit }
     val link = { navController.navigate(ConnectRoutes.Link); Unit }
-    val again = { DezzyConnectSession.search() }
+    val again = { waited = false; round++; hub.link.host.checkPeersNow(); DezzyConnectSession.search() }
 
     ProvideLtAccent(cover) {
         Box(Modifier.fillMaxSize()) {
-            if (blocker != null || (devices.isEmpty() && !searching)) {
+            if (blocker != null || (devices.isEmpty() && waited && !searching)) {
                 val text = when (blocker) {
                     Blocker.Room -> Triple(R.string.connect_room_title, R.string.connect_room_body, R.string.connect_room_button)
                     Blocker.Permission -> Triple(R.string.connect_perm_title, R.string.connect_perm_body, R.string.connect_open_settings)
@@ -181,14 +190,15 @@ fun ConnectRadarScreen(navController: NavController) {
                 RadarContent(
                     navController = navController,
                     cover = cover,
-                    hasMusic = hasMusic,
-                    devices = devices,
-                    searching = searching,
+                    hub = hub,
+                    searching = searching || !waited,
                     sessionOffer = if (role != null) DezzyConnectSession.describe() else null,
                     onClose = close,
                     onAdd = link,
+                    onOptions = { options = true },
                 )
             }
+            if (options) DevicesOptions(hub, device = null, cover = cover, onBack = { options = false })
             ConnectNoticeHost(Modifier.align(Alignment.TopCenter).padding(top = ltTopInset() + 64.dp))
         }
     }
@@ -207,6 +217,8 @@ private fun ConnectSilence(
     onSecondary: () -> Unit,
     onClose: () -> Unit,
 ) {
+    // the page's own colour, so it holds in light, dark and over the person's picture
+    val ground = if (com.mochyy.mochymusic.ui.theme.AppThemeState.palette.isDark && !rememberWallpaperOn()) Color.Black else com.mochyy.mochymusic.ui.theme.AppThemeState.palette.page
     Box(Modifier.fillMaxSize()) {
         ConnectBackdrop(cover, vignette = 0.85f)
         BoxWithConstraints(Modifier.fillMaxSize()) {
@@ -216,15 +228,15 @@ private fun ConnectSilence(
                 modifier = Modifier.requiredWidth(w * 450f / 390f).offset(x = -(w * 30f / 390f), y = 34.dp),
                 sleeping = true,
             )
-            // she melts into black so the text under her reads
+            // she melts into the page so the text under her reads
             Box(
                 Modifier
                     .offset(y = h * 0.4f)
                     .fillMaxWidth()
                     .height(h * 0.3f)
-                    .background(Brush.verticalGradient(0f to Color.Transparent, 0.8f to Color.Black, 1f to Color.Black)),
+                    .background(Brush.verticalGradient(0f to ground.copy(alpha = 0f), 0.8f to ground, 1f to ground)),
             )
-            Box(Modifier.offset(y = h * 0.7f).fillMaxSize().background(Color.Black))
+            Box(Modifier.offset(y = h * 0.7f).fillMaxSize().background(ground))
         }
         ConnectTopBar(start = { ConnectBack(onClose, close = true) })
         Column(
@@ -258,21 +270,25 @@ private val ArtWidths = mapOf(
 private fun RadarContent(
     navController: NavController,
     cover: String?,
-    hasMusic: Boolean,
-    devices: List<DezzyConnect.Device>,
+    hub: DevicesHub,
     searching: Boolean,
     sessionOffer: String?,
     onClose: () -> Unit,
     onAdd: () -> Unit,
+    onOptions: () -> Unit,
 ) {
+    val hasMusic = hub.hasMusic
+    // the radar has room for six; the sheet has them all
+    val devices = hub.devices.take(6)
+    val ink = ConnectInk
+    val raise = remember { SheetRaise() }
+    val open = { device: HubDevice -> navController.navigate(ConnectRoutes.device(device.key)) }
     val density = LocalDensity.current
     val haptic = LocalHapticFeedback.current
     val accent = LtAccent
     val sweep by rememberPhase(5_000)
-    val pulse by rememberPhase(1_600, reverse = true)
-    val ready = devices.count { it.available }
-    val showTitle = devices.isNotEmpty()
-    var dragging by remember { mutableStateOf(false) }
+    val ready = hub.devices.count { it.ready }
+        var dragging by remember { mutableStateOf(false) }
     var dragOffset by remember { mutableStateOf(Offset.Zero) }
     var hot by remember { mutableStateOf<String?>(null) }
 
@@ -280,8 +296,9 @@ private fun RadarContent(
         val screenW = maxWidth
         val screenH = maxHeight
         val topBar = ltTopInset() + 64.dp
-        val titleRoom = if (showTitle) 56.dp else 0.dp
-        val bottomRoom = ltBottomInset() + 150.dp
+        val titleRoom = 56.dp
+        val peek = minOf(ltBottomInset() + 196.dp, screenH * 0.46f)
+        val bottomRoom = peek + 8.dp
         val fontScale = density.fontScale
         val dpScale = minOf(1f, screenW.value / 390f)
         val labelW = (112f * maxOf(1f, fontScale)).coerceAtMost(150f)
@@ -300,7 +317,7 @@ private fun RadarContent(
             val nodeW = maxOf(art.value, labelW).dp
             val nodeH = art * deviceArtRatio(d.form) + 6.dp
             val labelH = with(density) { 55.sp.toDp() }
-            NodeSize(d.id, !d.available, with(density) { nodeW.toPx() }, with(density) { (nodeH + labelH).toPx() })
+            NodeSize(d.key, !d.ready, with(density) { nodeW.toPx() }, with(density) { (nodeH + labelH).toPx() })
         }
         val gap = with(density) { 6.dp.toPx() }
         val rects = remember(sizes.map { Triple(it.id, it.asleep, it.w to it.h) }, wPx, hPx, topPx, bottomPx) {
@@ -316,10 +333,10 @@ private fun RadarContent(
             )
         }
 
-        // rings, the sweep in the cover's colour and the dots of "looking", all drawn without a live blur
+        // rings, the sweep in the cover's colour, all drawn without a live blur
         Box(
             Modifier.fillMaxSize().drawBehind {
-                val ringColour = Color.White.copy(alpha = 0.16f)
+                val ringColour = ink.copy(alpha = 0.16f)
                 for (f in floatArrayOf(0.25f, 0.43f, 0.64f, 0.87f)) {
                     drawCircle(ringColour, radius = size.width * f, center = Offset(cx, cy), style = Stroke(1.5f))
                 }
@@ -338,19 +355,14 @@ private fun RadarContent(
                         center = Offset(cx, cy),
                     )
                 }
-                if (devices.isEmpty()) {
-                    val dot = Color(0xFFFFE4D6).copy(alpha = 0.35f + 0.65f * pulse)
-                    drawCircle(dot, radius = 7.dp.toPx() * (0.7f + 0.3f * pulse), center = Offset(cx + size.width * 0.25f, cy - size.width * 0.27f))
-                    drawCircle(dot, radius = 7.dp.toPx() * (1f - 0.3f * pulse), center = Offset(cx - size.width * 0.28f, cy + size.width * 0.31f))
-                }
             },
         )
 
         // the devices
         devices.forEach { d ->
-            val rect = rects[d.id] ?: return@forEach
-            val scale by animateFloatAsState(if (hot == d.id) 1.25f else 1f, label = "radarHot")
-            val status = deviceStatus(d)
+            val rect = rects[d.key] ?: return@forEach
+            val scale by animateFloatAsState(if (hot == d.key) 1.25f else 1f, label = "radarHot")
+            val status = hubStatus(hub, d, withBrand = false)
             val type = deviceTypeName(d.form)
             val description = "${d.name}, $type, $status"
             val pass = stringResource(R.string.connect_pass_music)
@@ -360,28 +372,30 @@ private fun RadarContent(
                     .size(with(density) { rect.width.toDp() }, with(density) { rect.height.toDp() })
                     .graphicsLayer { scaleX = scale; scaleY = scale }
                     .clip(RoundedCornerShape(16.dp))
-                    .clickable { navController.navigate(ConnectRoutes.device(d.id)) }
+                    .clickable { open(d) }
                     .semantics(mergeDescendants = true) {
                         contentDescription = description
                         customActions = listOf(
                             CustomAccessibilityAction(pass) {
-                                if (hasMusic) { DezzyConnectSession.moveTo(d.id); true } else false
+                                hasMusic && hub.put(d)
                             },
                         )
                     },
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
-                ConnectDeviceArt(d.form, connectCoverUrl(d.now), (ArtWidths.getValue(d.form) * dpScale).dp, dimmed = !d.available, lit = hot == d.id)
+                ConnectDeviceArt(d.form, if (d.active) cover else connectCoverUrl(d.connect?.now), (ArtWidths.getValue(d.form) * dpScale).dp, dimmed = !d.ready, lit = hot == d.key)
                 Spacer(Modifier.height(6.dp))
                 // the name exactly as the device sent it
                 ConnectText(d.name, Modifier.fillMaxWidth(), size = 14.sp, weight = FontWeight.SemiBold, maxLines = 2, align = TextAlign.Center, lineHeight = 18.sp)
-                ConnectText(status, Modifier.fillMaxWidth(), size = 12.sp, color = Color.White.copy(alpha = 0.82f), maxLines = 1, align = TextAlign.Center, lineHeight = 16.sp)
+                ConnectText(status, Modifier.fillMaxWidth(), size = 12.sp, color = ink.copy(alpha = 0.82f), maxLines = 1, align = TextAlign.Center, lineHeight = 16.sp)
             }
         }
 
         // the drag reads these fresh, so a device showing up halfway does not cut it
         val rectsNow by rememberUpdatedState(rects)
         val centreNow by rememberUpdatedState(Offset(cx, cy))
+        val hubNow by rememberUpdatedState(hub)
+        val openNow by rememberUpdatedState(open)
         LaunchedEffect(hasMusic) {
             dragging = false
             hot = null
@@ -392,7 +406,7 @@ private fun RadarContent(
             .offset { IntOffset((cx - coverPx / 2).roundToInt(), (cy - coverPx / 2).roundToInt()) }
             .size(coverSize)
         if (dragging) {
-            Box(centre.border(2.dp, Color.White.copy(alpha = 0.35f), CircleShape).background(Color.Black.copy(alpha = 0.25f), CircleShape))
+            Box(centre.border(2.dp, ink.copy(alpha = 0.35f), CircleShape).background(Color.Black.copy(alpha = 0.18f), CircleShape))
             floatArrayOf(0.4f, 0.7f, 1f).forEachIndexed { i, f ->
                 CoverArt(
                     cover, coverSize, CircleShape,
@@ -431,7 +445,8 @@ private fun RadarContent(
                             dragging = false
                             dragOffset = Offset.Zero
                             hot = null
-                            if (target != null) DezzyConnectSession.moveTo(target)
+                            // one that can't take it right now opens its page, which says why
+                            hubNow.devices.firstOrNull { it.key == target }?.let { if (!it.active && !hubNow.put(it)) openNow(it) }
                         },
                         onDragCancel = {
                             dragging = false
@@ -450,45 +465,48 @@ private fun RadarContent(
         // top: close, the count, and the + that links a new device
         ConnectTopBar(
             start = { ConnectBack(onClose, close = true) },
-            end = { LtIconButton(R.drawable.add, stringResource(R.string.connect_link_new), onAdd) },
+            end = { ConnectIconButton(R.drawable.add, stringResource(R.string.devices_add_title), onAdd) },
         )
-        if (showTitle) {
+        run {
             ConnectText(
-                if (ready > 0) pluralStringResource(R.plurals.connect_ready_count, ready, ready) else stringResource(R.string.connect_searching),
+                when {
+                    raise.value > 0.5f -> stringResource(R.string.devices_hub_title)
+                    ready > 0 -> pluralStringResource(R.plurals.connect_ready_count, ready, ready)
+                    devices.isNotEmpty() -> stringResource(R.string.devices_hub_title)
+                    else -> stringResource(R.string.connect_looking_title)
+                },
                 Modifier.padding(top = ltTopInset() + 72.dp).padding(horizontal = 16.dp),
                 size = 42.sp,
                 weight = FontWeight.ExtraBold,
                 lineHeight = 44.sp,
+                maxLines = 2,
             )
         }
 
-        // bottom: what to do, or what is about to happen
-        val hotName = devices.firstOrNull { it.id == hot }?.name
-        Column(
-            Modifier.align(Alignment.BottomStart).padding(horizontal = 16.dp).padding(bottom = ltBottomInset() + 16.dp),
-            verticalArrangement = Arrangement.spacedBy(10.dp),
-        ) {
-            if (sessionOffer != null && !dragging) {
-                Row(
-                    Modifier
-                        .heightIn(min = 48.dp)
-                        .clip(RoundedCornerShape(24.dp))
-                        .background(LtGlass)
-                        .clickable { navController.navigate(ConnectRoutes.Session) }
-                        .padding(horizontal = 16.dp, vertical = 8.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(10.dp),
-                ) {
-                    ConnectText(sessionOffer, Modifier.weight(1f, fill = false), size = 14.sp, weight = FontWeight.SemiBold, maxLines = 2)
-                    ConnectText(stringResource(R.string.connect_open_session), size = 14.sp, color = accent, weight = FontWeight.Bold)
+        // while the cover is on its way the sheet steps aside and the page says where it would land
+        if (dragging) {
+            val hotName = devices.firstOrNull { it.key == hot }?.name
+            Column(Modifier.align(Alignment.BottomStart).padding(horizontal = 16.dp).padding(bottom = ltBottomInset() + 16.dp)) {
+                if (hotName != null) {
+                    ConnectTitle(stringResource(R.string.connect_drop_on, hotName), stringResource(R.string.connect_drop_sub), size = 40)
+                } else {
+                    ConnectTitle(stringResource(R.string.connect_drag_on), size = 40)
                 }
             }
-            when {
-                dragging && hotName != null -> ConnectTitle(stringResource(R.string.connect_drop_on, hotName), stringResource(R.string.connect_drop_sub), size = 40)
-                dragging -> ConnectTitle(stringResource(R.string.connect_drag_on), size = 40)
-                devices.isEmpty() -> ConnectTitle(stringResource(R.string.connect_looking_title), stringResource(R.string.connect_looking_sub))
-                hasMusic -> ConnectText(stringResource(R.string.connect_drag_hint), size = 14.sp, color = Color.White.copy(alpha = 0.78f), lineHeight = 19.sp)
-            }
         }
+        DevicesSheet(
+            hub = hub,
+            raise = raise,
+            screenHeight = screenH,
+            top = topBar + titleRoom + 12.dp,
+            peek = peek,
+            searching = searching,
+            hidden = dragging,
+            sessionOffer = sessionOffer,
+            onSession = { navController.navigate(ConnectRoutes.Session) },
+            onDevice = open,
+            onAdd = onAdd,
+            onOptions = onOptions,
+        )
     }
 }

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="aa_db">%1$s dB</string>
+    <string name="aa_dbfs">%1$s dBFS</string>
+    <string name="aa_dbtp">%1$s dBTP</string>
+    <string name="aa_lufs">%1$s LUFS</string>
+    <string name="aa_lufs_unit">LUFS</string>
+    <string name="aa_lu">%1$s LU</string>
+    <string name="aa_khz">%1$s kHz</string>
+    <string name="aa_hz">%1$s Hz</string>
+    <string name="aa_bpm">%1$s BPM</string>
+    <string name="aa_kbps">%1$s kbps</string>
+    <string name="aa_mb">%1$s MB</string>
+    <string name="aa_percent">%1$s%%</string>
+    <string name="aa_expected_lossless">%1$s · %2$s / %3$d-bit</string>
+    <string name="aa_expected_lossy">%1$s · %2$s</string>
+    <string name="aa_bits">%1$d-bit</string>
+    <string name="aa_bits_float">Float</string>
+    <string name="aa_stereo">Stereo</string>
+    <string name="aa_mono">Mono</string>
+    <string name="aa_channel_left">T</string>
+    <string name="aa_channel_right">P</string>
+    <string name="aa_probe">%1$s · %2$s · %3$s</string>
+    <string name="aa_tone_sub">Siêu trầm</string>
+    <string name="aa_dr">DR%1$d</string>
+    <string name="aa_per_channel">T %1$s · P %2$s</string>
+    <string name="aa_rms">RMS</string>
+    <plurals name="aa_clipped_runs">
+        <item quantity="other">%1$s đoạn bị vỡ tiếng</item>
+    </plurals>
+    <plurals name="aa_decoder_overs">
+        <item quantity="other">%1$s mẫu vượt ngưỡng tối đa</item>
+    </plurals>
+    <string name="aa_balance_left">T +%1$s dB</string>
+    <string name="aa_balance_right">P +%1$s dB</string>
+    <string name="aa_score_part">%1$d/%2$d</string>
+    <string name="aa_codec">Codec</string>
+    <string name="aa_codec_lossless">%1$s, lossless</string>
+    <string name="aa_codec_lossy">%1$s, lossy</string>
+    <string name="aa_nyquist">Nyquist</string>
+    <string name="aa_channels_stereo">Stereo</string>
+    <plurals name="aa_gaps_count">
+        <item quantity="other">%1$d khoảng lặng, %2$s giây</item>
+    </plurals>
+</resources>

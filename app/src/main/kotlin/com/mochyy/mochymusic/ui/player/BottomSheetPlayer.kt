@@ -2,7 +2,6 @@
 
 package com.mochyy.mochymusic.ui.player
 
-import com.mochyy.mochymusic.ui.screens.devices.showDeviceIntegration
 
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.CubicBezierEasing
@@ -574,8 +573,6 @@ private fun PlayerSheet(
         active = styleTurned && playerFullyOpen,
     )
 
-    val styleDevicesLink = com.mochyy.mochymusic.ui.screens.devices.rememberDevicesLink()
-    val styleOverlaySheets = com.mochyy.mochymusic.ui.component.LocalZoomOutOverlayState.current
     val styleActions = remember(openStudio) {
         com.mochyy.mochymusic.ui.player.styles.StyleActions(
             onOtherMenu = {
@@ -628,7 +625,10 @@ private fun PlayerSheet(
                     com.mochyy.mochymusic.modules.skin.SheetKind.VideoQuality -> showVideoQuality = true
                     com.mochyy.mochymusic.modules.skin.SheetKind.CanvasQuality -> showCanvasQuality = true
                     com.mochyy.mochymusic.modules.skin.SheetKind.VideoPicker -> showVideoPicker = true
-                    com.mochyy.mochymusic.modules.skin.SheetKind.Devices -> styleOverlaySheets.showDeviceIntegration(styleDevicesLink)
+                    com.mochyy.mochymusic.modules.skin.SheetKind.Devices -> {
+                        navController.navigate(com.mochyy.mochymusic.ui.screens.devices.DeviceIntegrationRoute)
+                        state.collapseSoft()
+                    }
                     com.mochyy.mochymusic.modules.skin.SheetKind.EditPlayer -> openStudio()
                     com.mochyy.mochymusic.modules.skin.SheetKind.SongMenu -> {
                         menuFromLyrics = false

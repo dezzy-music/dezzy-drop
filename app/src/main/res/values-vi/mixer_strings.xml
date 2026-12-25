@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="mixer_effect_count">
+        <item quantity="other">%d hiệu ứng</item>
+    </plurals>
+    <string name="mixer_master">Tổng</string>
+    <string name="mixer_solo">S</string>
+    <string name="mixer_strip_fx">FX</string>
+    <string name="mixer_strip_fx_count">%1$d FX</string>
+    <string name="mixer_clip">Vỡ tiếng</string>
+    <string name="mixer_db">%1$s dB</string>
+    <string name="mixer_decay_bass">Âm trầm</string>
+    <string name="mixer_decay_treble">Âm cao</string>
+    <string name="mixer_from_module">%1$s</string>
+    <string name="liveprog_builds">OK</string>
+    <plurals name="liveprog_knobs_found">
+        <item quantity="other">%d núm chỉnh</item>
+    </plurals>
+</resources>

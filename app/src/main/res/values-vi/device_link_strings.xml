@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="devices_stay_reachable_detail">Thiết bị của bạn có thể đồng bộ, phát trực tuyến và điều khiển ngay cả khi Dezzy đã đóng. Hiển thị thông báo im lặng.</string>
+    <string name="devices_kind_tv">TV</string>
+    <string name="devices_ok">OK</string>
+    <string name="devices_auto_control_detail">Ngay khi Dezzy mở trên thiết bị đó, điện thoại này sẽ thành điều khiển từ xa</string>
+    <string name="devices_looking_detail">Mở Thêm thiết bị trên điện thoại kia hoặc trong mục Tích hợp thiết bị của Dezzy trên máy tính, hoặc trang điện thoại trong Dezzy trên TV</string>
+    <string name="devices_pair_outdated">Thiết bị đó đang chạy phiên bản Dezzy cũ hơn. Hãy cập nhật rồi thử lại mã</string>
+    <string name="remote_unreachable">Hiện không thể kết nối. Dezzy có đang mở trên thiết bị đó không?</string>
+    <string name="remote_settings_failed">Không lấy được cài đặt. Hãy đảm bảo Dezzy đang mở ở đó và cho phép điện thoại này điều khiển.</string>
+    <string name="link_section_audio_lab">Phòng âm thanh</string>
+    <string name="link_transition_crossmix">Crossmix</string>
+    <string name="link_setting_reverb">Tiếng vang</string>
+    <string name="link_speed_times">%1$s×</string>
+    <string name="link_video_lines">%1$dp</string>
+</resources>

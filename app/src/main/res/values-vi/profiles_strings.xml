@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="profiles_wrong_passcode">
+        <item quantity="other">Không đúng. Còn %1$d lần thử trước khi phải chờ một chút.</item>
+    </plurals>
+    <plurals name="profiles_seconds">
+        <item quantity="other">%1$d giây</item>
+    </plurals>
+    <string name="profiles_mochy_page">Trang Dezzy</string>
+    <string name="profiles_delete_last_body">Đây là hồ sơ cuối cùng. Mọi thứ sẽ bị xóa và Dezzy sẽ khởi động lại từ bước thiết lập. Không thể hoàn tác.</string>
+</resources>

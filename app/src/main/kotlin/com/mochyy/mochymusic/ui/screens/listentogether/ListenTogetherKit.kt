@@ -257,7 +257,7 @@ internal fun ltBottomInset(): Dp = LocalPlayerAwareWindowInsets.current.asPaddin
 /* ---------------- covers: one tiny copy scaled up instead of a live blur ---------------- */
 
 @Composable
-private fun rememberCoverRequest(url: String?, px: Int, fixed: Int? = null): ImageRequest? {
+internal fun rememberCoverRequest(url: String?, px: Int, fixed: Int? = null): ImageRequest? {
     val context = LocalContext.current
     return remember(url, px, fixed, context) {
         url?.let {

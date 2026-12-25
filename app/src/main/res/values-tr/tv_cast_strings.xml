@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cast_tv_no_video">Bu şarkının resmi videosu yok</string>
+    <string name="cast_tv_no_sync">Şarkı sözleri bu videoyla eşitlenemedi</string>
+    <string name="cast_tv_unsupported">TV bu dosyayı oynatamıyor, bu yüzden atlandı</string>
+    <string name="cast_tv_radio_codec">TV bu istasyonu oynatamıyor, burada çalmaya devam ediyor</string>
+    <string name="cast_tv_radio_dropped">İstasyon TV\'de durdu, burada çalmaya devam ediyor</string>
+    <string name="cast_tv_external_failed">%1$s bunu oynatamadı</string>
+    <string name="cast_roku_open_channel">Roku cihazın Sınırlı modda. Bağlanmak için TV\'de Dezzy kanalını aç.</string>
+    <string name="cast_roku_not_installed">Dezzy kanalı bu Roku\'da yüklü değil.</string>
+</resources>

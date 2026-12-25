@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="devices_hub_title">デバイス</string>
+    <string name="devices_hub_here">ここで再生中</string>
+    <string name="devices_hub_bluetooth">Bluetoothでも</string>
+    <string name="devices_hub_bluetooth_here">このスマホに接続中</string>
+    <string name="devices_hub_remote_off">オプションでリモコン操作をオンにしてください</string>
+    <string name="devices_hub_back_here">このスマホに戻す</string>
+    <string name="devices_hub_from_other">または相手のデバイスから</string>
+    <string name="devices_hub_tv_note">ChromecastとRokuのテレビはコード不要です。レーダーに自動で表示されます。</string>
+    <string name="devices_hub_open_detail">スマホ、パソコン、テレビをひとつの場所に</string>
+</resources>

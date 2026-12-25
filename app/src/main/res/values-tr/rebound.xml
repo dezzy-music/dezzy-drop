@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rebound_title">Sekme</string>
+    <string name="rebound_streak">SERİ x%d</string>
+    <string name="rebound_escaped">KAÇTI!</string>
+    <string name="rebound_again">Tekrar</string>
+    <string name="atmosphere_title">Atmosfer</string>
+    <string name="atmosphere_underwater">Su altı</string>
+    <string name="atmosphere_next_room">Yan oda</string>
+    <string name="atmosphere_ethereal">Uçucu düşüş</string>
+    <string name="atmosphere_muffled">Boğuk</string>
+</resources>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ext_chip">Tiện ích mở rộng</string>
+    <string name="ext_title">Tiện ích mở rộng phim và loạt phim</string>
+    <string name="ext_included">Đã bao gồm</string>
+    <string name="ext_added">Do bạn thêm</string>
+    <string name="ext_responds">Đang phản hồi</string>
+    <string name="ext_no_response">Không phản hồi</string>
+    <string name="ext_banner_down">%1$s không phản hồi</string>
+    <string name="ext_add_link">Thêm tiện ích khác bằng liên kết</string>
+    <string name="ext_link_hint">Dán liên kết tiện ích mở rộng</string>
+    <string name="ext_link_invalid">Liên kết đó không phải tiện ích mở rộng hợp lệ.</string>
+    <string name="ext_added_ok">Đã thêm.</string>
+    <string name="ext_view_catalog">Xem danh mục</string>
+    <string name="ext_turn_off">Tắt</string>
+    <string name="ext_none_title">Chưa có tiện ích nào</string>
+    <string name="ext_none_body">Dezzy không đi kèm sẵn nội dung. Hãy thêm một tiện ích mở rộng bằng liên kết, những gì bạn thấy sẽ phụ thuộc vào đó.</string>
+    <string name="ext_languages">Ngôn ngữ</string>
+    <string name="ext_catalog_failed">Không thể tải danh mục.</string>
+    <string name="ext_card_title">Các tiện ích kèm sẵn đã sẵn sàng</string>
+    <string name="ext_card_body">Dezzy đã thêm sẵn cho bạn. Bạn có thể tắt bất kỳ tiện ích nào.</string>
+    <string name="ext_open_stream">Mở phát trực tuyến</string>
+    <string name="ext_reply_ms">Phản hồi trong %1$d ms</string>
+    <plurals name="ext_plugins_count">
+        <item quantity="other">%1$d tiện ích</item>
+    </plurals>
+</resources>

@@ -66,7 +66,7 @@
     <string name="storage_place_move_cache_message">现有缓存将被清除，Dezzy 会重启，之后播放的歌曲会保存在新位置。</string>
     <string name="storage_place_move_action">移动并重启</string>
     <string name="storage_export_sheet_title">导出已下载歌曲</string>
-    <string name="storage_export_note">它们会被复制到你所选位置的 mochy-preserve 文件夹中，下载内容仍保留在原处。</string>
+    <string name="storage_export_note">它们会被复制到你所选位置的 Dezzy-preserve 文件夹中，下载内容仍保留在原处。</string>
     <string name="storage_export_layout_playlists">音乐与播放列表</string>
     <string name="storage_export_layout_playlists_detail">每个播放列表和喜欢的歌曲各一个文件夹，其余歌曲放入 Music</string>
     <string name="storage_export_layout_albums">专辑</string>
@@ -76,7 +76,7 @@
     <string name="storage_export_pick">选择文件夹</string>
     <string name="storage_export_destination">导出位置</string>
     <string name="storage_export_to_card">导出到 %1$s</string>
-    <string name="storage_export_card_detail">保存到存储卡上的 mochy-preserve 文件夹</string>
+    <string name="storage_export_card_detail">保存到存储卡上的 Dezzy-preserve 文件夹</string>
     <string name="storage_export_pick_folder">其他文件夹</string>
     <string name="storage_export_pick_folder_detail">选择本机或存储卡上的任意文件夹</string>
     <string name="storage_export_progress">正在导出… %1$d/%2$d</string>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="devices_hub_title">Устройства</string>
+    <string name="devices_hub_here">Играет здесь</string>
+    <string name="devices_hub_bluetooth">Также по Bluetooth</string>
+    <string name="devices_hub_bluetooth_here">Подключено к этому телефону</string>
+    <string name="devices_hub_remote_off">Включите удалённое управление в разделе «Параметры»</string>
+    <string name="devices_hub_back_here">Вернуть на этот телефон</string>
+    <string name="devices_hub_from_other">Или с другого устройства</string>
+    <string name="devices_hub_tv_note">Телевизорам с Chromecast и Roku код не нужен. Они сами появляются на радаре.</string>
+    <string name="devices_hub_open_detail">Телефоны, компьютеры и телевизоры в одном месте</string>
+</resources>

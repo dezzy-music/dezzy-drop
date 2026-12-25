@@ -26,7 +26,7 @@
     <string name="supplemental_install_here">여기에서 설치</string>
     <string name="supplemental_update_open_web">웹에서 열기</string>
     <string name="supplemental_update_snooze">24시간 후에 다시 알림</string>
-    <string name="supplemental_install_permission">mochy에 \"출처를 알 수 없는 앱 설치\" 권한을 허용한 뒤 여기에서 설치를 다시 누르세요.</string>
+    <string name="supplemental_install_permission">Dezzy에 \"출처를 알 수 없는 앱 설치\" 권한을 허용한 뒤 여기에서 설치를 다시 누르세요.</string>
     <string name="supplemental_featured_playlist">추천 재생목록</string>
     <string name="supplemental_featured_songs">추천 곡</string>
     <string name="supplemental_artist_new_releases">아티스트의 신곡</string>
@@ -37,7 +37,7 @@
         <item quantity="other">%1$d곡 추가</item>
     </plurals>
     <string name="supplemental_artist_top_songs">%1$s 인기 곡</string>
-    <string name="supplemental_artist_category">%1$s의 %2$s</string>
+    <string name="supplemental_artist_category">%1$s %2$s</string>
     <string name="supplemental_kind_songs">곡</string>
     <string name="supplemental_kind_albums">앨범</string>
     <string name="supplemental_kind_videos">영상</string>

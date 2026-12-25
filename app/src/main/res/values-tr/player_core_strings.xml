@@ -264,4 +264,15 @@
         <item quantity="one">%1$d eski içe aktarımın bağlantısına ihtiyacı var, bu yüzden onu kendi menüsünden yeniden senkronize et.</item>
         <item quantity="other">%1$d eski içe aktarımın bağlantısına ihtiyacı var, bu yüzden onları kendi menülerinden yeniden senkronize et.</item>
     </plurals>
+    <string name="pc_provider_search_title">Sağlayıcıda ara</string>
+    <string name="pc_provider_search_hint">Sağlayıcıda tam şarkıyı bul ve baştan çalmaya zorla.</string>
+    <string name="pc_provider_search_placeholder">Şarkı veya sanatçı ara…</string>
+    <string name="pc_provider_search_direct">%2$s üzerinde “%1$s” eşleşmesini zorla</string>
+    <string name="pc_provider_search_direct_sub">Bu tam sorguyu doğrudan sağlayıcıya gönder ve 0:00\'dan çal</string>
+    <string name="pc_provider_search_empty">Eşleşme bulunamadı. Başlığı düzenle veya başka bir sağlayıcı dene.</string>
+    <string name="pc_provider_search_no_providers">Burada aramak için Modüller\'de bir kaynak sağlayıcı etkinleştir.</string>
+    <string name="pc_lyrics_submitted_by">Gönderen</string>
+    <string name="pc_lyrics_reading_source">Telaffuz</string>
+    <string name="pc_lyrics_reading_in_hangul">%1$s, Hangul ile</string>
+    <string name="pc_lyrics_reading_note">Telaffuz otomatik olarak çıkarılır, bu yüzden bazı kelimeler gerçekte söylendiği gibi olmayabilir.</string>
 </resources>

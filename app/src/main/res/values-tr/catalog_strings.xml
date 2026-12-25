@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="catalog_kind_source">Kaynaklar</string>
+    <string name="catalog_kind_theme">Temalar</string>
+    <string name="catalog_unavailable">Şu an kullanılamıyor</string>
+    <string name="catalog_unavailable_short">KULLANILAMIYOR</string>
+    <string name="catalog_from">Katalog: %1$s</string>
+    <string name="catalog_sources_title">Katalog kaynakları</string>
+    <string name="catalog_sources_body">Mağaza bu GitHub kataloglarındaki modülleri tekrar etmeden bir araya getirir. Yerleşik olan kapatılabilir ama silinemez.</string>
+    <string name="catalog_factory">Yerleşik katalog</string>
+    <string name="catalog_add_hint">Başka bir catalog.json adresi</string>
+    <string name="catalog_add_rejected">Bu adres çalışmıyor, zaten listede veya izin verilen en fazla kataloğa ulaştın.</string>
+    <string name="catalog_add">Katalog ekle</string>
+</resources>

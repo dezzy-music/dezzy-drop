@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="integration_backup_desc">ライブラリと統計を自分のクラウドに安全に保存</string>
+    <string name="backup_page_subtitle">プレイリスト、高評価、聴取統計、リキャップ、プロフィール、設定、動画を個人クラウドへ保存します。</string>
+    <string name="backup_group_where">バックアップ先</string>
+    <string name="backup_not_set_up">このビルドでは未設定</string>
+    <string name="backup_webdav_connected">%1$s へバックアップ中</string>
+    <string name="backup_waiting_browser">ブラウザでログインを完了してください</string>
+    <string name="backup_finishing_sign_in">ログイン中…</string>
+    <string name="backup_no_browser">ログインに使用できるブラウザがこの端末にありません。</string>
+    <string name="backup_dropbox_notice">Dropboxバックアップはテスト中です。接続できるのは最初の500人までで、承認まで新規ログインが制限される場合があります。接続できない場合は上限のないWebDAVをご利用ください。</string>
+    <string name="backup_connected_toast">接続しました。今後は %1$s にバックアップされます。</string>
+    <string name="backup_group_backups">バックアップ</string>
+    <string name="backup_now">今すぐバックアップ</string>
+    <string name="backup_last">最終バックアップ %1$s · %2$s</string>
+    <string name="backup_connect_first">まず上からクラウドを接続してください</string>
+    <string name="backup_packing">梱包中… %1$d%%</string>
+    <string name="backup_uploading">アップロード中… %1$d%%</string>
+    <string name="backup_unpacking">展開中… %1$d%%</string>
+    <string name="backup_restored">復元しました。Dezzyを再起動しています…</string>
+    <string name="backup_done_toast">%1$s にバックアップしました</string>
+    <string name="backup_last_failed">前回の自動バックアップに失敗しました。%1$s</string>
+    <string name="backup_auto_title">自動バックアップ</string>
+    <string name="backup_auto_desc">接続があるときにバックグラウンドで実行し、変更がない場合はスキップします</string>
+    <string name="backup_every">頻度</string>
+    <string name="backup_keep">クラウドに保持</string>
+    <string name="backup_keep_note">各バックアップ後、この件数を超えた古いバックアップは削除されます。他の端末のバックアップには影響しません。</string>
+    <plurals name="backup_every_minutes">
+        <item quantity="other">%d 分ごと</item>
+    </plurals>
+    <plurals name="backup_every_hours">
+        <item quantity="other">%d 時間ごと</item>
+    </plurals>
+    <plurals name="backup_every_days">
+        <item quantity="other">%d 日ごと</item>
+    </plurals>
+    <plurals name="backup_every_weeks">
+        <item quantity="other">%d 週間ごと</item>
+    </plurals>
+    <plurals name="backup_keep_count">
+        <item quantity="other">%d 件のバックアップ</item>
+    </plurals>
+    <string name="backup_restore_body">1つ選ぶと、ライブラリ・統計・設定がその内容に入れ替わり、Dezzyが再起動します。ダウンロード済みの曲はそのまま残ります。</string>
+    <string name="backup_restore_loading">クラウドを検索中…</string>
+    <string name="backup_restore_empty">まだバックアップはありません。</string>
+    <string name="backup_restore_item">%1$s · %2$s</string>
+    <string name="backup_restore_this">復元して再起動</string>
+    <string name="webdav_title">WebDAVサーバーを接続</string>
+    <string name="webdav_body">バックアップはこのアドレスの「Dezzy Backups」フォルダに保存されます。パスワードはこの端末内にのみ保存され、バックアップには含まれません。</string>
+    <string name="webdav_address_hint">https://cloud.example.com/remote.php/dav/files/you/</string>
+    <string name="webdav_username_hint">ユーザー名</string>
+    <string name="webdav_password_hint">パスワードまたはアプリパスワード</string>
+    <string name="cloud_problem_offline">クラウドに接続できませんでした。接続を確認して再試行してください。</string>
+    <string name="cloud_problem_signed_out">Dezzyのログインが切れています。バックアップを続けるには再ログインしてください。</string>
+    <string name="cloud_problem_wrong_login">ユーザー名またはパスワードが拒否されました。</string>
+    <string name="cloud_problem_bad_address">有効なサーバーアドレスではありません。</string>
+    <string name="cloud_problem_not_found">サーバー上にそのフォルダが見つかりませんでした。アドレスを確認してください。</string>
+    <string name="cloud_problem_not_webdav">そのアドレスはWebDAVサーバーとして応答しません。確認して再試行してください。</string>
+    <string name="cloud_problem_full">クラウドの容量がいっぱいです。空き容量を増やして再試行してください。</string>
+    <string name="cloud_problem_no_room">バックアップを作成できませんでした。スマホの空き容量を確認して再試行してください。</string>
+    <string name="cloud_problem_busy">クラウドが混雑しています。しばらくしてから再試行してください。</string>
+    <string name="cloud_problem_denied">ログイン画面で拒否されたため接続されていません。</string>
+    <string name="cloud_problem_expired">ログインリンクの有効期限が切れました。もう一度お試しください。</string>
+    <string name="backup_what_title">バックアップ内容</string>
+    <string name="backup_what_data_music">音楽: プレイリスト、高評価、統計、プロフィール、設定</string>
+    <string name="backup_what_data_videos">動画: 登録チャンネル、高評価、履歴、プレイリスト、メモ</string>
+    <string name="backup_what_downloads_title">ダウンロードを含める</string>
+    <string name="backup_what_downloads_sizes">曲 %1$s · 動画 %2$s</string>
+    <string name="backup_what_downloads_webdav_only">ダウンロードのバックアップはWebDAV（自宅サーバーやNAS）専用です。無料のDropboxやOneDriveでは容量が足りません。</string>
+    <string name="backup_wifi_charging_title">Wi-Fi接続かつ充電中のみ</string>
+    <string name="backup_wifi_charging_desc">モバイルデータとバッテリーを節約します</string>
+    <string name="backup_uploading_downloads">ダウンロードをアップロード中</string>
+    <string name="backup_downloading_downloads">ダウンロードをダウンロード中</string>
+    <string name="backup_downloads_progress">%2$d 件中 %1$d 件 · アプリを閉じても続行します</string>
+    <string name="backup_downloads_bytes">%1$s / %2$s</string>
+    <string name="backup_downloads_notif_channel">クラウドダウンロード</string>
+    <string name="backup_downloads_notif_upload">ダウンロードをバックアップ中</string>
+    <string name="backup_downloads_notif_download">ダウンロードを復元中</string>
+    <string name="backup_downloads_notif_restart">ダウンロードした曲の復元を完了するにはDezzyを再起動してください</string>
+    <string name="backup_downloads_restore_offer_title">WebDAVにダウンロードが見つかりました</string>
+    <string name="backup_downloads_restore_offer_desc">バックアップされた曲と動画をバックグラウンドでこの端末に戻します。</string>
+    <string name="backup_downloads_restore_offer_btn">ダウンロードを復元</string>
+</resources>

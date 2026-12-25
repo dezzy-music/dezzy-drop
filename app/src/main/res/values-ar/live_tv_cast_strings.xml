@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="livetv_tv_opening">جارٍ الفتح على التلفاز…</string>
+    <string name="livetv_tv_timeout">استغرق التلفاز وقتًا طويلًا لفتح هذه القناة. ستستمر على هاتفك.</string>
+    <string name="livetv_tv_close">إغلاق</string>
+</resources>

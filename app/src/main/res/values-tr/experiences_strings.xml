@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="exp_tab_experiences">Deneyimler</string>
+    <string name="exp_header_subtitle">%1$s · bugün için %2$d şey</string>
+    <string name="exp_countries_count">%1$d ülke</string>
+    <string name="exp_more_no1">+%1$d birincilik</string>
+    <string name="exp_continue_audiobook">Devam et · Sesli kitap</string>
+    <string name="exp_min_left">%1$d dk kaldı</string>
+    <string name="exp_soon_badge">Yakında</string>
+    <string name="exp_title_map">Müzik haritası</string>
+    <string name="exp_sub_map">Dünyada neler çalıyor</string>
+    <string name="exp_title_time_machine">Zaman makinesi</string>
+    <string name="exp_sub_time_machine">Yıllarında yolculuk yap</string>
+    <string name="exp_title_dna">Şarkı DNA</string>
+    <string name="exp_sub_dna">Nereden geliyor</string>
+    <string name="exp_sub_dna_empty">Önce bir şey dinle</string>
+    <string name="exp_title_audiobooks">Sesli kitaplar</string>
+    <string name="exp_sub_audiobooks">LibriVox\'ta ücretsiz</string>
+    <string name="exp_sub_podcasts">Programların</string>
+    <string name="exp_sub_your_week_empty">Bu hafta dinleme yok</string>
+    <string name="exp_title_roulette">Rulet</string>
+    <string name="exp_sub_roulette">Şans karar versin</string>
+    <string name="exp_title_dj">DJ Dezzy</string>
+    <string name="exp_sub_dj">Bir şey çalar ve anlatır</string>
+    <string name="map_your_music_plays_in">Dinlediklerin şu ülkelerde çalıyor:</string>
+    <string name="map_countries_plural">ülke</string>
+    <string name="map_country_singular">ülke</string>
+    <string name="map_mode_your_music">Müziğin</string>
+    <string name="map_mode_no1">#1</string>
+    <string name="map_mode_nearby">Yakında</string>
+    <string name="map_chip_world">Dünya</string>
+    <string name="map_chip_near_you">Yakınında</string>
+    <string name="map_top50_hours_ago">Top 50 · %1$d sa önce</string>
+    <string name="map_top50_today">Top 50 · bugün</string>
+    <string name="map_source_apple_kworb">Apple Music listesi · kworb üzerinden Spotify dinlemeleri</string>
+    <string name="map_source_apple">Apple Music listesi</string>
+    <string name="map_source_yt">YouTube Music En İyi Şarkılar</string>
+    <string name="map_source_kworb">kworb üzerinden Spotify dinlemeleri</string>
+    <string name="map_streams_today_delta">Bugün %1$s dinleme · %2$s</string>
+    <string name="map_streams_today">Bugün %1$s dinleme</string>
+    <string name="map_search_hint">Ülke veya şarkı ara</string>
+    <string name="map_loading">Dünya listeleri yükleniyor…</string>
+    <string name="where_plays_menu">Nerede çalıyor</string>
+    <string name="where_plays_label">Nerede çalıyor</string>
+    <string name="where_plays_countries_in_top">ülke listede</string>
+    <string name="where_plays_consecutive_days">ardışık gün</string>
+    <string name="where_plays_streams_today">bugünkü dinleme</string>
+    <string name="where_plays_on_map">Haritada</string>
+    <string name="where_plays_greener_better">Daha yeşil = daha yüksek sıra</string>
+    <string name="where_plays_rank_today">Bugün #%1$d</string>
+    <string name="where_plays_empty">Bugün Dezzy\'nin kontrol ettiği %1$d ülkenin listelerinde değil</string>
+    <string name="where_plays_disclaimer">Apple Music sıralamaları ve Spotify dinlemeleri (kworb). Günde bir kez güncellenir.</string>
+    <string name="roulette_spin_again">Tekrar çevir</string>
+    <string name="roulette_empty">Ruleti çevirmek için önce birkaç şarkı dinle</string>
+    <string name="roulette_empty_liked">Henüz beğendiğin şarkı yok. Burada çevirmek için birinde kalbe dokun</string>
+    <string name="roulette_spin">Çevir</string>
+    <string name="roulette_skip">Animasyonu atla</string>
+    <string name="roulette_needle_title">İğneyi bırak</string>
+    <string name="roulette_needle_body">Hangisi olduğunu öğrenmek için kolu plağın üzerine sürükle.</string>
+    <string name="roulette_groove">Oluklarına giriyorsun</string>
+    <string name="roulette_never_title">Yepyeni</string>
+    <string name="roulette_never_body">Bunu henüz çalmadın. Bu ilk sefer olacak.</string>
+    <string name="roulette_times_body">30 günde. Üst üste dizilmiş her plak bir çalma. Sonuncusu %1$s idi.</string>
+    <string name="roulette_before_title">Daha önce çıkan</string>
+    <string name="roulette_before_body">%1$s, sanatçı: %2$s. Diğerlerini görmek için kutuyu kaydır.</string>
+    <plurals name="roulette_count_recent">
+        <item quantity="one">%d son şarkı</item>
+        <item quantity="other">%d son şarkı</item>
+    </plurals>
+    <plurals name="roulette_count_liked">
+        <item quantity="one">%d beğendiğin şarkı</item>
+        <item quantity="other">%d beğendiğin şarkı</item>
+    </plurals>
+    <plurals name="roulette_count_all">
+        <item quantity="one">%d şarkın</item>
+        <item quantity="other">%d şarkın</item>
+    </plurals>
+    <plurals name="roulette_times">
+        <item quantity="one">%d kez</item>
+        <item quantity="other">%d kez</item>
+    </plurals>
+</resources>

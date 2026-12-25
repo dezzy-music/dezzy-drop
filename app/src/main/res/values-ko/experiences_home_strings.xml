@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="exp_ot_head_music">내 음악</string>
+    <string name="exp_ot_head_world">세계</string>
+    <string name="exp_ot_head_stories">스토리</string>
+</resources>

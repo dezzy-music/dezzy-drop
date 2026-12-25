@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_np_2x2">Şimdi çalıyor 2×2</string>
+    <string name="widget_np_4x1">Şimdi çalıyor 4×1</string>
+    <string name="widget_np_4x2">Şimdi çalıyor 4×2</string>
+    <string name="widget_np_description">Önceki, oynat ve sonraki düğmeli Şimdi çalıyor kartı</string>
+    <string name="widget_np_pill_description">Beğen, oynat ve tekrarla kontrollü ince Şimdi çalıyor çubuğu</string>
+    <string name="widget_np_preview_title_artist">Şarkı adı - Sanatçı</string>
+    <string name="widget_np_lyrics_loading">Şarkı sözleri aranıyor…</string>
+    <string name="widget_np_lyrics_not_synced">Bu şarkı için eşzamanlı söz yok</string>
+    <string name="widget_np_time_zero">00:00</string>
+</resources>

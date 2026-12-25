@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vault_password_button">Mở khóa bằng mật khẩu két sắt</string>
+    <string name="vault_password_locked">Két sắt đang khóa. Hãy dùng mật khẩu hoặc sinh trắc học đã đăng ký nếu bạn bật.</string>
+    <string name="vault_password_create">Tạo mật khẩu két sắt</string>
+    <string name="vault_password_change">Đổi mật khẩu</string>
+    <string name="vault_password_help">Chọn mã PIN hoặc mật khẩu riêng cho két sắt. Dùng ít nhất 4 ký tự.</string>
+    <string name="vault_password_current">Mật khẩu hiện tại</string>
+    <string name="vault_password_label">Mã PIN hoặc mật khẩu két sắt</string>
+    <string name="vault_password_repeat">Nhập lại mật khẩu</string>
+    <string name="vault_password_invalid">Dùng ít nhất 4 ký tự và nhập hai lần giống nhau.</string>
+    <string name="vault_password_wrong">Mật khẩu két sắt không đúng.</string>
+    <string name="vault_password_save_error">Không lưu được thay đổi cho két sắt. Hãy thử lại.</string>
+    <string name="vault_password_forgot">Quên mật khẩu?</string>
+    <string name="vault_reset_title">Xóa két sắt</string>
+    <string name="vault_reset_body">Không thể khôi phục mật khẩu. Xóa két sắt sẽ xóa vĩnh viễn mọi video bên trong. Sau đó bạn có thể đặt mật khẩu mới.</string>
+    <string name="vault_biometric">Mở khóa bằng sinh trắc học</string>
+    <string name="vault_biometric_enable">Cho phép sinh trắc học bảo mật cao</string>
+    <string name="open_map_unavailable">Bản đồ không khả dụng</string>
+</resources>

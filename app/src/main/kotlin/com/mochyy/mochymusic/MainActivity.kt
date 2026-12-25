@@ -1109,7 +1109,7 @@ class MainActivity : FragmentActivity() {
                     com.mochyy.mochymusic.ui.component.PopupSheetHost(
                         states = popupStates,
                     ) {
-                    com.mochyy.mochymusic.ui.screens.devices.DeviceIntegrationOpener(requests = openDevicesRequests)
+                    com.mochyy.mochymusic.ui.screens.devices.DeviceIntegrationOpener(requests = openDevicesRequests, navController = navController)
                     // a phone paired before android 17 can't reach its devices until it's allowed on the wi-fi again
                     val linkPaired = remember { !isTelevision() && com.mochyy.mochymusic.link.phone.PhoneLinkHost.hasPairedDevices(this@MainActivity) }
                     com.mochyy.mochymusic.link.AskForLocalNetwork(wanted = linkPaired, onGranted = { phoneLink.get().advertiseAgain() })
@@ -2005,7 +2005,7 @@ class MainActivity : FragmentActivity() {
                 return
             }
         }
-        // the device link's notification opens its sheet
+        // the device link's notification opens the devices screen
         if (intent.action == com.mochyy.mochymusic.link.phone.PhoneLinkService.ActionOpenTvLink) {
             intent.action = null
             openDevicesRequests++

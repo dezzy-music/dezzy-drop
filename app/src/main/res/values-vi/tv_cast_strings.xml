@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cast_tv_no_video">Bài này không có video chính thức</string>
+    <string name="cast_tv_no_sync">Không đồng bộ được lời bài hát với video này</string>
+    <string name="cast_tv_unsupported">TV không phát được tệp này nên đã bỏ qua</string>
+    <string name="cast_tv_radio_codec">TV không phát được đài này, vẫn tiếp tục phát ở đây</string>
+    <string name="cast_tv_radio_dropped">Đài đã dừng trên TV, vẫn tiếp tục phát ở đây</string>
+    <string name="cast_tv_external_failed">%1$s không phát được nội dung này</string>
+    <string name="cast_roku_open_channel">Roku của bạn đang ở chế độ Giới hạn. Hãy mở kênh Dezzy trên TV để kết nối.</string>
+    <string name="cast_roku_not_installed">Kênh Dezzy chưa được cài trên Roku này.</string>
+</resources>

@@ -83,7 +83,7 @@
     <string name="proxy_check_failed">Bu proksi vasitəsilə YouTube-a qoşulmaq mümkün olmadı. Ünvanı, növü və girişi yoxlayın.</string>
     <string name="playback_skip_silence">Sükutu keç</string>
     <string name="playback_usb_prefer">USB DAC-a üstünlük ver</string>
-    <string name="playback_usb_passthrough">USB DAC passthrough</string>
+    <string name="playback_usb_passthrough">USB DAC birbaşa ötürmə</string>
     <string name="playback_hires">Hi-res çıxışı</string>
     <string name="playback_hifi">Hi-fi resempler</string>
     <string name="settings_app_behaviour">Tətbiqin davranışı</string>

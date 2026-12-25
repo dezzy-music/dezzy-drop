@@ -24,7 +24,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.AutoMode
 import androidx.compose.material.icons.rounded.Bluetooth
 import androidx.compose.material.icons.rounded.Cast
-import androidx.compose.material.icons.rounded.CastConnected
 import androidx.compose.material.icons.rounded.Devices
 import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.Headphones
@@ -35,7 +34,6 @@ import androidx.compose.material.icons.rounded.Usb
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
@@ -45,7 +43,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
@@ -147,10 +144,7 @@ fun DeviceOutputSheet(
     val playingHere = steeringId == null && !isCasting
 
     // receivers are only looked for while this is open: discovery keeps the wifi radio busy
-    DisposableEffect(cast) {
-        cast?.startDiscovery()
-        onDispose { cast?.stopDiscovery() }
-    }
+    com.mochyy.mochymusic.ui.screens.connect.HoldTvDiscovery(cast)
 
     // what "this phone" does from a tv or another Dezzy: the song carries on here, from the same second
     val backToPhone: () -> Unit = {
@@ -368,8 +362,8 @@ fun DeviceOutputSheet(
             if (onOpenConnect != null) {
                 Spacer(modifier = Modifier.height(8.dp))
                 DeviceRow(
-                    label = stringResource(R.string.connect_title),
-                    detail = stringResource(R.string.connect_sheet_detail),
+                    label = stringResource(R.string.devices_hub_title),
+                    detail = stringResource(R.string.devices_hub_open_detail),
                     icon = Icons.Rounded.Devices,
                     onClick = {
                         onDismiss()

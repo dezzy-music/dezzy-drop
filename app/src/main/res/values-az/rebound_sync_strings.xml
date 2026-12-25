@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rebound_sync">Sinxronluq: %d ms</string>
+    <string name="rebound_sync_hint">Səs gecikir? + toxunun</string>
+    <string name="rebound_sync_less">Gecikməni azalt</string>
+    <string name="rebound_sync_more">Gecikməni artır</string>
+</resources>

@@ -409,7 +409,7 @@ Caso não tenha problemas, recomendamos manter esta opção desativada.</string>
     <string name="karaoke">Karaokê</string>
     <string name="apple_music_style">Apple Music</string>
     <string name="apple_music_style_letter">Apple Music V2 (letra por letra)</string>
-    <string name="mochy_1">mochy (Fluido)</string>
+    <string name="mochy_1">Dezzy (Fluido)</string>
     <string name="apple_music_lyrics_blur">Desfoque das letras no estilo Apple Music</string>
     <string name="apple_music_lyrics_blur_desc">Aplicar desfoque às linhas de letras inativas para criar um efeito de foco premium</string>
     <string name="lyrics_v2_fluid">Letras V2 (Fluido)</string>
@@ -441,7 +441,7 @@ do ano</string>
     <string name="wrapped_total_artists_subtitle">artistas diferentes</string>
     <string name="wrapped_total_songs_title">Você ouviu</string>
     <string name="wrapped_total_songs_subtitle">músicas diferentes</string>
-    <string name="wrapped_intro_title">mochy</string>
+    <string name="wrapped_intro_title">Dezzy</string>
     <string name="wrapped_intro_subtitle">chegou a hora de ver o que você andou ouvindo</string>
     <string name="wrapped_intro_button">Vamos lá!</string>
     <string name="wrapped_end_thanks">Obrigado por ouvir com o Dezzy!</string>
@@ -480,7 +480,7 @@ do ano</string>
     <string name="error_title">Erro</string>
     <string name="error_eq_apply_failed">Falha ao aplicar o perfil do equalizador: %1$s</string>
     <!-- mochyEqualizer Strings -->
-    <string name="mochy_equalizer">mochyEqualizer</string>
+    <string name="mochy_equalizer">DezzyEqualizer</string>
     <string name="mochy_equalizer_desc">Ajuste acústico e efeitos em nível profissional</string>
     <string name="eq_simple">Simples</string>
     <string name="eq_advanced">Avançado</string>
@@ -505,7 +505,7 @@ do ano</string>
     <string name="eq_preset_dirac_music">Dirac Music</string>
     <string name="eq_preset_dirac_movie">Dirac Movie</string>
     <string name="eq_preset_dirac_game">Dirac Game</string>
-    <string name="eq_enable_title">mochyEqualizer</string>
+    <string name="eq_enable_title">DezzyEqualizer</string>
     <string name="eq_enable_summary">Ativar/desativar processamento de áudio profissional</string>
     <string name="eq_label_mochy">Assinatura Dezzy</string>
     <string name="eq_label_dolby">Dolby Atmos</string>

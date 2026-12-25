@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="supplemental_support_title">Mochy\'nin gelişimini destekle!</string>
+    <string name="supplemental_support_body">denediğin için teşekkürler! bu arada, Mochy Music her zaman ücretsiz kalacak, sonsuza kadar senin! &lt;3\n\nNe kadar küçük olursa olsun geliştiriciyi desteklersen bizim için çok faydalı olur!! &lt;3\nMochy\'nin deposuna yıldız vermek bile yeterli. tekrar teşekkürler!</string>
+    <string name="supplemental_support_donate">Bize bağış yap!</string>
+    <string name="supplemental_support_star">Depoya yıldız ver!</string>
+    <string name="supplemental_support_dismiss">bu dilenciyi uzaklaştır, Hayır!</string>
+    <string name="supplemental_coming_soon">Çok Yakında</string>
+    <string name="supplemental_coming_soon_detail">%1$s hâlâ geliştirme aşamasında.</string>
+    <string name="supplemental_search_all_songs">Tüm şarkıları ara</string>
+    <string name="supplemental_playlist_recommended">Bu çalma listesi için önerilenler</string>
+    <string name="supplemental_online_search_failed">Çevrimiçi arama yapılamadı. Bağlantını kontrol edip tekrar dene.</string>
+    <string name="supplemental_search_nothing">“%1$s” için hiçbir şey bulunamadı.</string>
+    <string name="supplemental_playlist_suggestions_empty">Önce birkaç şarkı ekle, biz de uyan diğerlerini önerelim.</string>
+    <string name="supplemental_playlist_suggestions_failed">Şu an öneri yok. Bağlantını kontrol et veya yukarıda bir şarkı ara.</string>
+    <string name="supplemental_library_search_empty">Kitaplığın boş. Herhangi bir şarkıyı bulmak için yukarıda ara.</string>
+    <string name="supplemental_add_songs_failed">Bu şarkılar eklenemedi. Tekrar dene.</string>
+    <string name="supplemental_update_personal">Güncelleme mevcut, %1$s!</string>
+    <string name="supplemental_update_changes">%1$s sürümünde neler değişti</string>
+    <string name="supplemental_update_snooze">hayır sağ ol, 24 saat sonra hatırlat</string>
+    <string name="supplemental_install_permission">Dezzy için \"Bilinmeyen uygulamaları yükle\" iznini ver, sonra burada tekrar Yükle\'ye dokun.</string>
+    <string name="supplemental_featured_playlist">Öne Çıkan Çalma Listesi</string>
+    <string name="supplemental_featured_songs">Öne çıkan şarkılar</string>
+    <string name="supplemental_artist_new_releases">Ondan yeni</string>
+    <string name="supplemental_nothing_here">Burada henüz gösterilecek bir şey yok</string>
+    <string name="supplemental_start_of_line">SATIR BAŞI</string>
+    <plurals name="supplemental_add_song_count">
+        <item quantity="one">%1$d şarkı ekle</item>
+        <item quantity="other">%1$d şarkı ekle</item>
+    </plurals>
+    <string name="supplemental_artist_top_songs">En iyi %1$s şarkı</string>
+    <string name="supplemental_artist_category">%1$s %2$s</string>
+    <string name="supplemental_kind_albums">albüm</string>
+    <string name="supplemental_kind_videos">video</string>
+    <string name="supplemental_kind_playlists">çalma listesi</string>
+    <string name="supplemental_kind_artists">sanatçı</string>
+    <string name="supplemental_count_songs">%1$s şarkı</string>
+    <string name="supplemental_count_albums">%1$s albüm</string>
+    <string name="supplemental_count_videos">%1$s video</string>
+    <string name="supplemental_count_playlists">%1$s çalma listesi</string>
+    <string name="supplemental_count_artists">%1$s sanatçı</string>
+    <string name="supplemental_items_retry">Bu sayfa yüklenemedi. Tekrar denemek için dokun</string>
+    <plurals name="supplemental_song_count">
+        <item quantity="one">%1$d şarkı</item>
+        <item quantity="other">%1$d şarkı</item>
+    </plurals>
+</resources>

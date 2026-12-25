@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="devices_hub_title">Geräte</string>
+    <string name="devices_hub_here">Läuft hier</string>
+    <string name="devices_hub_bluetooth">Auch über Bluetooth</string>
+    <string name="devices_hub_bluetooth_here">Mit diesem Handy verbunden</string>
+    <string name="devices_hub_remote_off">Schalte die Fernsteuerung in den Optionen ein</string>
+    <string name="devices_hub_back_here">Zurück auf dieses Handy</string>
+    <string name="devices_hub_from_other">Oder vom anderen Gerät aus</string>
+    <string name="devices_hub_tv_note">Fernseher mit Chromecast und Roku brauchen keinen Code. Sie erscheinen von selbst auf dem Radar.</string>
+    <string name="devices_hub_open_detail">Handys, Computer und Fernseher an einem Ort</string>
+</resources>

@@ -4,7 +4,7 @@
     <string name="audiopass_title_second">詳細</string>
     <string name="audiopass_status_label">ステータス</string>
     <string name="audiopass_status_connected">接続済み</string>
-    <string name="audiopass_status_driven">Mochyで直接駆動</string>
+    <string name="audiopass_status_driven">Dezzyで直接駆動</string>
     <string name="audiopass_status_wired">ヘッドホン</string>
     <string name="audiopass_status_none">未接続</string>
     <string name="audiopass_status_none_hint">USB DACまたはヘッドホンを接続してください</string>
@@ -14,7 +14,7 @@
     <string name="audiopass_info_takes">対応フォーマット</string>
     <string name="audiopass_info_bitperfect">ビットパーフェクト</string>
     <string name="audiopass_info_mixer">Androidミキサー</string>
-    <string name="audiopass_info_power">消費電力</string>
+    <string name="audiopass_info_power">電力</string>
     <string name="audiopass_info_mic">マイク</string>
     <string name="audiopass_info_headphones">ヘッドホン</string>
     <string name="audiopass_info_codec">コーデック</string>
@@ -46,7 +46,7 @@
     <string name="audiopass_prefer_usb">接続時にDACを優先使用</string>
     <string name="audiopass_hires">ハイレゾ出力 (32-bit)</string>
     <string name="audiopass_exclusive">排他モード設定</string>
-    <string name="audiopass_resampler">Mochy独自 Hi-Fiリサンプラー</string>
+    <string name="audiopass_resampler">Dezzy独自 Hi-Fiリサンプラー</string>
     <string name="audiopass_passthrough">ビットパーフェクト・パススルー</string>
     <string name="audiopass_modes">出力モード</string>
     <string name="audiopass_mode_song_rate">楽曲レート同期</string>
@@ -73,7 +73,7 @@
     <string name="audiopass_blocker_lossy">非可逆圧縮音源（YouTube、Apple Musicなど）は常に通常再生されます</string>
     <string name="audiopass_now_bitperfect">ビットパーフェクト出力中 → %1$s · %2$s kHz · %3$s-bit</string>
     <string name="audiopass_now_untouched">無加工で出力中 → %1$s · %2$s kHz · %3$s-bit（元の音源自体は圧縮されています）</string>
-    <string name="audiopass_now_inexact">無変更で %1$s へ出力中（Mochyでの処理前にすでに丸め処理が行われています）</string>
+    <string name="audiopass_now_inexact">無変更で %1$s へ出力中（Dezzyでの処理前にすでに丸め処理が行われています）</string>
     <string name="audiopass_now_waiting">準備完了。次の対応曲からDACへダイレクト出力されます</string>
     <string name="audiopass_now_fell">%1$s kHz / %2$s-bit の楽曲はこのモードでDACを開けなかったため、通常再生に切り替わりました</string>
     <string name="audiopass_usb_title">ダイレクトUSB</string>

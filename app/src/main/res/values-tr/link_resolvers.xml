@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="streaming_share_tile">Müzik uygulaması</string>
+    <string name="streaming_share_tile_hint">Spotify, Apple Music ve fazlası</string>
+    <string name="streaming_share_title">Müzik uygulamasıyla paylaş</string>
+    <string name="streaming_share_subtitle">Bu parçayı başka bir müzik servisinde bul</string>
+    <string name="streaming_share_local_file">Yerel dosyalar için akış bağlantısı yok. Çevrimiçi kaynağı olan bir parça seç.</string>
+    <string name="streaming_share_finding">Bu parça aranıyor…</string>
+    <string name="streaming_share_chooser">Bağlantıyı paylaş</string>
+    <string name="streaming_share_another">Başka servis seç</string>
+    <string name="streaming_share_copied">%1$s bağlantısı kopyalandı</string>
+    <string name="streaming_share_found_by">%1$s ile bulundu</string>
+    <string name="streaming_share_approximate">Yaklaşık: tam parça yerine %1$s içinde arama açar</string>
+    <string name="streaming_share_no_resolver">Açık bağlantı çözücü yok. Ayarlar altında Müzik uygulamalarına paylaş bölümünden birini aç.</string>
+    <string name="streaming_share_offline">Bağlantı çözücülere ulaşılamıyor. Bağlantını kontrol edip tekrar dene.</string>
+    <string name="streaming_share_not_found">Bu parça %1$s üzerinde bulunamadı.</string>
+    <string name="settings_share_streaming_title">Müzik uygulamalarına paylaş</string>
+    <string name="settings_share_streaming_desc">Paylaşım sayfasına bir satır ekler. Parçanın bağlantısını aşağıda seçtiğin çözücülere gönderir.</string>
+    <string name="settings_link_resolvers_title">Bağlantı çözücüler</string>
+    <string name="settings_link_resolvers_desc">%2$d içinden %1$d açık, yukarıdan aşağı denenir</string>
+    <string name="link_resolvers_sheet_title">Bağlantı çözücüler</string>
+    <string name="link_resolvers_sheet_hint">Bir tanesi parçayı bulana kadar yukarıdan aşağı denenir. Sıralamak için basılı tutup sürükle.</string>
+    <string name="link_resolvers_add">Çözücü ekle</string>
+    <string name="link_resolvers_restore">Varsayılanlara dön</string>
+    <string name="link_resolvers_test">Test et</string>
+    <string name="link_resolvers_testing">Test ediliyor…</string>
+    <string name="link_resolvers_works">Çalışıyor</string>
+    <string name="link_resolvers_failed">Başarısız, tekrar test et</string>
+    <string name="link_resolvers_kurl_public">Herkese açık Kurl sunucusu</string>
+    <string name="link_resolvers_self_host">Kendi Kurl\'ünü kur (GitHub)</string>
+    <string name="link_resolvers_custom_title">Kurl uyumlu çözücü</string>
+    <string name="link_resolvers_custom_endpoint">Adres, örn. https://kurl.example.workers.dev</string>
+</resources>

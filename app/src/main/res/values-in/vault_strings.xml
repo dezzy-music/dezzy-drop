@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vault_title">Brankas</string>
+    <string name="vault_unlock_title">Buka brankas</string>
+    <string name="vault_unlock_subtitle">Konfirmasi identitas Anda untuk melihat video pribadi.</string>
+    <string name="vault_unlock_failed">Tidak dapat membuka brankas.</string>
+    <string name="vault_locked_hint">Brankas terkunci. Hanya Dezzy yang dapat membukanya setelah Anda membuka kunci.</string>
+    <string name="vault_empty_title">Brankas Anda kosong</string>
+    <string name="vault_empty_body">Simpan video di sini yang tidak dapat dilihat pengelola file, galeri, atau aplikasi lain. Gunakan \"Pindahkan ke brankas\" di menu video.</string>
+    <string name="vault_data_warning">Jika Anda menghapus data Dezzy atau mencopot aplikasi, video di dalam brankas akan hilang. Semuanya tidak termasuk dalam cadangan.</string>
+    <string name="vault_pin_create_title">Buat PIN untuk brankas</string>
+    <string name="vault_pin_create_body">Ponsel Anda tidak memiliki kunci layar, jadi brankas akan menggunakan PIN sendiri (minimal 4 digit).</string>
+    <string name="vault_pin_enter_title">PIN Brankas</string>
+    <string name="vault_pin_label">PIN</string>
+    <string name="vault_pin_confirm_label">Ulangi PIN</string>
+    <string name="vault_pin_wrong">PIN salah.</string>
+    <string name="vault_pin_mismatch">PIN tidak cocok atau terlalu pendek.</string>
+    <string name="vault_ok">OK</string>
+    <string name="vault_take_out">Keluarkan dari brankas</string>
+    <string name="vault_delete_title">Hapus video ini?</string>
+    <string name="vault_delete_body">Video akan dihapus dari brankas selamanya dan tidak dapat dipulihkan.</string>
+    <string name="vault_taken_out">Selesai: video berada di Movies/Dezzy.</string>
+    <string name="vault_take_out_failed">Tidak dapat mengeluarkan video. Masih berada di brankas.</string>
+    <string name="vault_deleted">Video dihapus dari brankas.</string>
+    <string name="vault_play_failed">Tidak dapat memutar video ini.</string>
+    <string name="vault_move_to">Pindahkan ke brankas</string>
+    <string name="vault_move_supporting">Dienkripsi dan dihapus dari galeri</string>
+    <string name="vault_moved">Video dipindahkan ke brankas.</string>
+    <string name="vault_moved_original_kept">Video sudah di brankas, tetapi file aslinya tidak dapat dihapus.</string>
+    <string name="vault_move_failed">Tidak dapat memindahkannya ke brankas. File asli tetap di tempatnya.</string>
+    <string name="vault_moved_count">Video dipindahkan ke brankas: %1$d.</string>
+    <string name="vault_save_downloads_title">Simpan unduhan langsung ke brankas</string>
+    <string name="vault_save_downloads_body">Video yang diunduh dienkripsi dan tidak muncul di galeri.</string>
+</resources>

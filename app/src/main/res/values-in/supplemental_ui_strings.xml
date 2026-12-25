@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="supplemental_support_title">Dukung pengembangan Mochy!</string>
+    <string name="supplemental_support_body">terima kasih sudah mencoba! btw, Mochy Music akan selalu gratis, selamanya milik Anda! &lt;3\n\nSangat berarti bagi kami jika Anda mendukung pengembang, sekecil apa pun!! &lt;3\nmemberi bintang di repo Mochy saja sudah cukup. terima kasih lagi!</string>
+    <string name="supplemental_support_donate">Donasi Kami!</string>
+    <string name="supplemental_support_star">Beri bintang di repo!</string>
+    <string name="supplemental_support_dismiss">tidak ah, jangan ganggu!</string>
+    <string name="supplemental_coming_soon">Segera Hadir</string>
+    <string name="supplemental_coming_soon_detail">%1$s masih dalam pengembangan.</string>
+    <string name="supplemental_adding">Menambahkan…</string>
+    <string name="supplemental_search_all_songs">Cari semua lagu</string>
+    <string name="supplemental_playlist_recommended">Direkomendasikan untuk playlist ini</string>
+    <string name="supplemental_online_search_failed">Tidak dapat mencari online. Periksa koneksi Anda lalu coba lagi.</string>
+    <string name="supplemental_search_nothing">Tidak ditemukan apa pun untuk “%1$s”.</string>
+    <string name="supplemental_playlist_suggestions_empty">Tambahkan beberapa lagu dulu dan kami akan menyarankan yang cocok.</string>
+    <string name="supplemental_playlist_suggestions_failed">Belum ada saran saat ini. Periksa koneksi Anda atau cari lagu di atas.</string>
+    <string name="supplemental_library_search_empty">Koleksi Anda kosong. Cari di atas untuk menemukan lagu.</string>
+    <string name="supplemental_add_songs_failed">Tidak dapat menambahkan lagu tersebut. Coba lagi.</string>
+    <string name="supplemental_update_personal">Pembaruan tersedia, %1$s!</string>
+    <string name="supplemental_update_changes">Perubahan pada %1$s</string>
+    <string name="supplemental_update_install_target">Akan Dipasang -</string>
+    <string name="supplemental_update_no_apk">Tidak ada APK di rilis ini</string>
+    <string name="supplemental_install_here">Instal di sini</string>
+    <string name="supplemental_update_open_web">Buka situs web</string>
+    <string name="supplemental_update_snooze">tidak terima kasih, ingatkan dalam 24 jam</string>
+    <string name="supplemental_install_permission">Izinkan \"Instal aplikasi tidak dikenal\" untuk Dezzy, lalu ketuk Instal di sini lagi.</string>
+    <string name="supplemental_featured_playlist">Playlist Unggulan</string>
+    <string name="supplemental_featured_songs">Lagu unggulan</string>
+    <string name="supplemental_artist_new_releases">Baru dari mereka</string>
+    <string name="supplemental_nothing_here">Belum ada yang bisa ditampilkan</string>
+    <string name="supplemental_start_of_line">AWAL BARIS</string>
+    <plurals name="supplemental_add_song_count">
+        <item quantity="other">Tambah %1$d lagu</item>
+    </plurals>
+    <string name="supplemental_artist_top_songs">Lagu teratas %1$s</string>
+    <string name="supplemental_artist_category">%1$s %2$s</string>
+    <string name="supplemental_kind_songs">lagu</string>
+    <string name="supplemental_kind_albums">album</string>
+    <string name="supplemental_kind_videos">video</string>
+    <string name="supplemental_kind_playlists">playlist</string>
+    <string name="supplemental_kind_artists">artis</string>
+    <string name="supplemental_count_songs">%1$s lagu</string>
+    <string name="supplemental_count_albums">%1$s album</string>
+    <string name="supplemental_count_videos">%1$s video</string>
+    <string name="supplemental_count_playlists">%1$s playlist</string>
+    <string name="supplemental_count_artists">%1$s artis</string>
+    <string name="supplemental_items_retry">Tidak dapat memuat halaman ini. Ketuk untuk coba lagi</string>
+    <plurals name="supplemental_song_count">
+        <item quantity="other">%1$d lagu</item>
+    </plurals>
+</resources>

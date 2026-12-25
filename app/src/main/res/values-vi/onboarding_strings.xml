@@ -81,7 +81,7 @@
     <string name="onb_card_id_of">THẺ CỦA</string>
     <string name="onb_card_of_name">THẺ CỦA %1$s</string>
     <string name="onb_hello">Xin chào!</string>
-    <string name="onb_welcome_to_mochy">chào mừng đến với mochy!</string>
+    <string name="onb_welcome_to_mochy">chào mừng đến với Dezzy!</string>
     <string name="onb_all_good">Bạn đã sẵn sàng</string>
     <string name="onb_warning">Cảnh báo</string>
     <string name="onb_blur_warning_body">Điện thoại của bạn có thể quá yếu để chạy hiệu ứng làm mờ. Bạn có muốn tắt làm mờ không? Bạn luôn có thể đổi lại trong Cài đặt.</string>
@@ -98,4 +98,24 @@
     <string name="onb_auto_crossfade_desc">Tự động chuyển bài mờ dần, phân tích cao độ, nhịp độ và hơn thế nữa để chọn thời điểm hoàn hảo</string>
     <string name="onb_ai_filter_title">Bộ lọc nghệ sĩ AI</string>
     <string name="onb_ai_filter_desc">Tắt mục này có thể khiến bạn nhận được đề xuất nhạc AI kém chất lượng</string>
+    <string name="onb_link_unknown">Liên kết đó không thuộc dịch vụ nào mà chúng tôi đọc được.</string>
+    <string name="onb_link_source_songs">%1$s · %2$s</string>
+    <plurals name="onb_link_import_songs">
+        <item quantity="other">Nhập %d bài hát</item>
+    </plurals>
+    <string name="onb_new_title">Tôi mới dùng Dezzy</string>
+    <string name="onb_new_desc">Chúng tôi sẽ hướng dẫn bạn thiết lập và giới thiệu các tính năng đáng biết.</string>
+    <string name="onb_old_title">Tôi từng dùng Dezzy trước đây</string>
+    <string name="onb_import_local_desc">Bản xuất hoặc sao lưu Dezzy (.zip), hoặc tệp danh sách phát .csv</string>
+    <string name="onb_not_a_backup">Tệp đó không phải bản sao lưu Dezzy hoặc danh sách phát .csv.</string>
+    <string name="onb_import_csv_desc">Tệp danh sách phát từ TuneMyMusic, Exportify hoặc Dezzy</string>
+    <string name="onb_pack_body">Giả sử bạn muốn phát nhạc trực tuyến. Một gói mô-đun có thể mang theo nền tảng phát trực tuyến, tìm kiếm và nhiều tính năng riêng. Tiếp theo, chúng tôi sẽ chỉ hiển thị các gói thiết yếu để phát trực tuyến. Bạn có thể bỏ qua bước này và cài đặt bất cứ lúc nào từ kho mô-đun. Cho đến khi cài gói thiết yếu, Dezzy vẫn hoạt động đầy đủ như trình phát ngoại tuyến nội bộ.</string>
+    <string name="onb_pack_note">Gói mô-đun đến từ bên thứ ba, nên mọi yêu cầu gỡ bỏ hãy gửi tới chủ sở hữu của chúng. Dezzy chỉ cung cấp nơi để chúng hoạt động.</string>
+    <string name="essentials_preinstalled_note">Đi kèm với Dezzy. Bạn có thể tắt bất cứ lúc nào trong Cài đặt → Mô-đun.</string>
+    <string name="essentials_install_not_signed">Gói này không được ký cho phiên bản Dezzy hiện tại.</string>
+    <string name="tutorial_subtitle">Những điều cơ bản khi dùng Dezzy</string>
+    <string name="tutorial_step">%1$d/%2$d · %3$s</string>
+    <string name="tutorial_sheet_done">Mọi thứ trượt từ dưới lên trong Dezzy đều là một bảng, và đều đóng lại theo cùng một cách.</string>
+    <string name="tutorial_song_one">Blue Afternoon</string>
+    <string name="tutorial_song_two">Coffee Run</string>
 </resources>

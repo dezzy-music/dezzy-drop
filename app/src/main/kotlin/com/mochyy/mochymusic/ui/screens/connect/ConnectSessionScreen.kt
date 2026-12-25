@@ -3,7 +3,6 @@
 package com.mochyy.mochymusic.ui.screens.connect
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -59,8 +58,6 @@ import com.mochyy.mochymusic.connect.DezzyConnect
 import com.mochyy.mochymusic.connect.DezzyConnectSession
 import com.mochyy.mochymusic.ui.screens.listentogether.CoverArt
 import com.mochyy.mochymusic.ui.screens.listentogether.LtAccent
-import com.mochyy.mochymusic.ui.screens.listentogether.LtGlass
-import com.mochyy.mochymusic.ui.screens.listentogether.LtIconButton
 import com.mochyy.mochymusic.ui.screens.listentogether.ProvideLtAccent
 import com.mochyy.mochymusic.ui.screens.listentogether.ltBottomInset
 import com.mochyy.mochymusic.ui.screens.listentogether.ltTopInset
@@ -116,7 +113,7 @@ fun ConnectSessionScreen(navController: NavController) {
                     )
                 },
                 end = {
-                    LtIconButton(
+                    ConnectIconButton(
                         icon = if (playing) R.drawable.pause else R.drawable.play,
                         description = stringResource(if (playing) R.string.connect_pause else R.string.connect_play),
                         onClick = {
@@ -137,6 +134,7 @@ private fun SessionRadar(seats: List<Seat>, cover: String?, playing: Boolean, mo
     val density = LocalDensity.current
     val beat by rememberPhase(600, reverse = true)
     val accent = LtAccent
+    val ink = ConnectInk
     BoxWithConstraints(modifier) {
         val w = maxWidth
         val h = maxHeight
@@ -165,7 +163,7 @@ private fun SessionRadar(seats: List<Seat>, cover: String?, playing: Boolean, mo
         Box(
             Modifier.fillMaxSize().drawBehind {
                 for (f in floatArrayOf(0.25f, 0.43f, 0.64f)) {
-                    drawCircle(Color.White.copy(alpha = 0.14f), radius = size.width * f, center = Offset(cx, cy), style = Stroke(1.5f))
+                    drawCircle(ink.copy(alpha = 0.14f), radius = size.width * f, center = Offset(cx, cy), style = Stroke(1.5f))
                 }
                 // the beams only beat while something sounds
                 rects.values.forEach { r ->
@@ -192,7 +190,7 @@ private fun SessionRadar(seats: List<Seat>, cover: String?, playing: Boolean, mo
                 ConnectText(s.name, Modifier.fillMaxWidth(), size = 14.sp, weight = FontWeight.SemiBold, maxLines = 2, align = TextAlign.Center, lineHeight = 18.sp)
                 // only a measured number is shown, never a made-up one
                 if (s.drift != null) {
-                    ConnectText(stringResource(R.string.connect_ms, s.drift), Modifier.fillMaxWidth(), size = 12.sp, color = Color.White.copy(alpha = 0.82f), align = TextAlign.Center, lineHeight = 16.sp)
+                    ConnectText(stringResource(R.string.connect_ms, s.drift), Modifier.fillMaxWidth(), size = 12.sp, color = ConnectInk.copy(alpha = 0.82f), align = TextAlign.Center, lineHeight = 16.sp)
                 }
             }
         }
@@ -221,7 +219,7 @@ private fun SessionSheet(seats: List<Seat>, isCenter: Boolean, controlAll: Boole
                 .fillMaxWidth()
                 .heightIn(max = limit)
                 .clip(RoundedCornerShape(topStart = 32.dp, topEnd = 32.dp))
-                .background(Color.Black.copy(alpha = 0.55f))
+                .background(ConnectSheetColor)
                 .verticalScroll(rememberScrollState())
                 .padding(horizontal = 20.dp)
                 .padding(top = 12.dp, bottom = ltBottomInset() + 16.dp),
@@ -265,7 +263,7 @@ private fun VolumeRow(seat: Seat) {
                 if (t - sent > 120) { sent = t; DezzyConnectSession.setMemberVolume(seat.id, it) }
             },
             onValueChangeFinished = { DezzyConnectSession.setMemberVolume(seat.id, value) },
-            colors = SliderDefaults.colors(thumbColor = Color.White, activeTrackColor = LtAccent, inactiveTrackColor = Color.White.copy(alpha = 0.2f)),
+            colors = SliderDefaults.colors(thumbColor = ConnectInk, activeTrackColor = LtAccent, inactiveTrackColor = ConnectInk.copy(alpha = 0.2f)),
             modifier = Modifier.weight(0.58f).heightIn(min = 48.dp).semantics { contentDescription = label },
         )
     }

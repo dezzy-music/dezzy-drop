@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- translations made by the communities of the GPL-3.0 projects each text comes from (Flow, OpenTune, Mochy, Echo Music, CloudStream) -->
 <resources>
-    <string name="aa_balance">Dengeli</string>
+    <string name="aa_balance">Denge</string>
     <string name="aa_bandwidth">Bant genişliği</string>
     <string name="aa_bit_depth">Bit derinliği</string>
     <string name="aa_bitrate">Bit hızı</string>
@@ -365,7 +365,7 @@
     <string name="fx_choice_low_pass">Alçak geçiren</string>
     <string name="fx_choice_peak">Tepe</string>
     <string name="fx_kind_saturation">Doygunluk</string>
-    <string name="fx_knob_balance">Dengeli</string>
+    <string name="fx_knob_balance">Denge</string>
     <string name="fx_knob_bass_boost">Bas güçlendirme</string>
     <string name="fx_knob_cutoff">Kesme frekansı</string>
     <string name="fx_knob_damping">Sönümleme</string>
@@ -698,7 +698,7 @@
     <string name="recognize_album">Albüm</string>
     <string name="recognize_back">Geri</string>
     <string name="recognize_bubble_card_allow">Aç</string>
-    <string name="recognize_bubble_dismiss">İptal</string>
+    <string name="recognize_bubble_dismiss">Kapat</string>
     <string name="recognize_clear_all">Tümünü temizle</string>
     <string name="recognize_clear_body">Bu işlem geri alınamaz.</string>
     <string name="recognize_delete">Sil</string>
@@ -750,7 +750,7 @@
     <string name="seal_downloads">İndirmeler</string>
     <string name="seal_folders">Klasörler</string>
     <string name="seal_format">Biçim</string>
-    <string name="seal_from">Memleket</string>
+    <string name="seal_from">Kaynak</string>
     <string name="seal_more">Daha fazla seçenek</string>
     <string name="seal_network">Ağ</string>
     <string name="seal_network_wifi_only">Yalnızca Wi-Fi</string>
@@ -813,7 +813,7 @@
     <string name="signal_check_decoder">Kod çözücü</string>
     <string name="signal_check_effects">Efektler</string>
     <string name="signal_check_source">Kaynak</string>
-    <string name="signal_check_volume">Hacim</string>
+    <string name="signal_check_volume">Ses düzeyi</string>
     <string name="signal_line_equalizer">Ekolayzer</string>
     <string name="signal_line_resolution">Çözünürlük</string>
     <string name="signal_line_stream">Akış</string>
@@ -879,7 +879,7 @@
     <string name="social_group_not_selected">Seçili değil</string>
     <string name="social_group_now_join">Katıl</string>
     <string name="social_group_selected">Seçili</string>
-    <string name="social_home_dismiss">İptal</string>
+    <string name="social_home_dismiss">Kapat</string>
     <string name="social_key_later">Sonra</string>
     <string name="social_liked_title">Beğendim</string>
     <string name="social_menu_mute">Sesi kapat</string>
@@ -1024,7 +1024,7 @@
     <string name="tvc_disconnect">Bağlantıyı kes</string>
     <string name="tvc_live">Canlı</string>
     <string name="tvc_style_lyrics">Şarkı sözleri</string>
-    <string name="tvc_volume">Hacim</string>
+    <string name="tvc_volume">Ses düzeyi</string>
     <string name="txt_b_premiered">İlk gösterim</string>
     <string name="txt_b_starting">Başlıyor…</string>
     <string name="txt_b_streamed">Yayınlandı</string>
@@ -1106,7 +1106,7 @@
     <string name="vid_added_to_playlist_toast">Oynatma listesine eklendi</string>
     <string name="vid_added_to_queue_toast">Sıraya eklendi</string>
     <string name="vid_address_copied_toast">Adres panoya kopyalandı</string>
-    <string name="vid_ago">Önce</string>
+    <string name="vid_ago">önce</string>
     <string name="vid_ai_hidden_artists_header">Sanatçılar</string>
     <string name="vid_ai_hidden_both_since">%3$s tarihinden beri %1$s ve %2$s</string>
     <string name="vid_ai_hidden_channels_header">Kanallar</string>
@@ -2033,7 +2033,7 @@
     <string name="vid_disk_read_ahead_unmetered_only_summary">Mobil veride veya tarifeli ağlarda değil</string>
     <string name="vid_disk_read_ahead_whole_video">Tüm video</string>
     <string name="vid_dislikes">Beğenilmeyenler</string>
-    <string name="vid_dismiss">İptal</string>
+    <string name="vid_dismiss">Kapat</string>
     <string name="vid_dlna_cast_no_stream">Bu video cast edilemiyor</string>
     <string name="vid_dlna_cast_to_device">Cihaza yayınla</string>
     <string name="vid_dlna_google_cast_unsupported">Chromecast ve diğer Google Cast cihazları desteklenmiyor.</string>
@@ -2119,7 +2119,7 @@
     <string name="vid_download_subtitle_file_subtitle">Menü olmadan indirilen videoların yanına altyazı dilindeki altyazıları kaydet</string>
     <string name="vid_download_threads_decrease">Dosya başına daha az bağlantı</string>
     <string name="vid_download_threads_increase">Dosya başına daha fazla bağlantı</string>
-    <string name="vid_download_threads_label">İş Parçacığı</string>
+    <string name="vid_download_threads_label">Bağlantılar</string>
     <string name="vid_download_title_label">Başlık</string>
     <string name="vid_download_url_expired">Bağlantının süresi doldu (403). Bağlantının yeniden alınması gerekiyor.</string>
     <string name="vid_download_video">Videoyu İndir</string>
@@ -2161,7 +2161,7 @@
     <string name="vid_downloads_title">İndirmeler</string>
     <string name="vid_duration">Süre</string>
     <string name="vid_duration_3_20">3-20 dakika</string>
-    <string name="vid_duration_any">Tüm zamanlar</string>
+    <string name="vid_duration_any">Herhangi bir süre</string>
     <string name="vid_duration_hours_decimal">%1$.1f sa</string>
     <string name="vid_duration_hours_minutes">%1$d sa %2$d dk</string>
     <string name="vid_duration_hours_minutes_short">%1$d sa %2$d dk</string>
@@ -2480,7 +2480,7 @@
     <string name="vid_genre_mix_template">%1$s miksi</string>
     <string name="vid_gesture_overlay_style_circular">Dairesel</string>
     <string name="vid_gesture_overlay_style_horizontal">Çubuk</string>
-    <string name="vid_gesture_overlay_style_minimal">Asgari</string>
+    <string name="vid_gesture_overlay_style_minimal">Minimal</string>
     <string name="vid_gesture_overlay_style_vertical">Dikey</string>
     <string name="vid_github_subtitle">Kaynak kodu &amp; sorunlar</string>
     <string name="vid_global_loop">Genel Video Döngüsü</string>
@@ -2503,7 +2503,7 @@
     <string name="vid_history_delete_shorts_body">Bu işlem tüm Shorts videolarını izleme geçmişinden kaldırır. Diğer videolar korunur.</string>
     <string name="vid_history_delete_shorts_title">Shorts videoları silinsin mi?</string>
     <string name="vid_history_export_failed">İzleme geçmişi dışa aktarılamadı</string>
-    <string name="vid_history_filter_all_years">Tüm zamanlar</string>
+    <string name="vid_history_filter_all_years">Tüm yıllar</string>
     <string name="vid_history_no_results">Eşleşen geçmiş yok</string>
     <string name="vid_history_no_results_body">Farklı bir arama veya filtre dene</string>
     <string name="vid_history_sort_newest">Önce en yeni</string>
@@ -2783,7 +2783,7 @@
     <string name="vid_linked_error_connect_timeout">O adreste hiçbir yanıt alınamadı. Adresi ve bağlantı noktasını, ayrıca sunucunun bu cihazdan gelen bağlantıları kabul ettiğini kontrol edin.</string>
     <string name="vid_linked_error_connection_refused">Sunucu bağlantıyı reddetti. Adresteki bağlantı noktasını kontrol edin.</string>
     <string name="vid_linked_error_contested">İki cihaz birbirini kaldırdı. Hangisinin tutulacağını seç.</string>
-    <string name="vid_linked_error_declined">Doğrulama kodları onaylanmadı.</string>
+    <string name="vid_linked_error_declined">Kodlar farklıydı, bu yüzden hiçbir şey paylaşılmadı. Yeni bir kodla baştan başlayın. Bu tekrar olursa biri araya giriyor olabilir; durun ve sunucunuzu veya ağınızı kontrol edin.</string>
     <string name="vid_linked_error_folder_forbidden">Sunucu o klasöre yazmaya izin vermiyor.</string>
     <string name="vid_linked_error_folder_missing">O klasör sunucuda mevcut değil. Klasör adresini kontrol edin.</string>
     <string name="vid_linked_error_folder_redirected">Sunucu bu adresi başka bir yere yönlendiriyor. Tam WebDAV klasör adresini kullanın.</string>
@@ -2992,7 +2992,7 @@
     <string name="vid_local_media_grant">Erişim izni ver</string>
     <string name="vid_local_media_permission_body">Dezzy\'un cihazındaki müzik ve videolara erişmesine izin ver.</string>
     <string name="vid_local_media_permission_title">İzin gerekiyor</string>
-    <string name="vid_local_media_rescan">Yeniden taranıyor</string>
+    <string name="vid_local_media_rescan">Yeniden tara</string>
     <string name="vid_local_media_scanning">Cihazın taranıyor…</string>
     <string name="vid_local_media_title">Yerel medya</string>
     <string name="vid_local_menu_delete_permanent">Bu cihazdan kalıcı olarak siler</string>
@@ -3644,7 +3644,7 @@
     <string name="vid_play_on_this_tablet">Bu tablet</string>
     <string name="vid_play_on_this_tv">Bu TV</string>
     <string name="vid_play_on_title">Şunun üzerinde çal:</string>
-    <string name="vid_play_on_volume">Hacim</string>
+    <string name="vid_play_on_volume">Ses düzeyi</string>
     <string name="vid_playback_background_restricted_subtitle">Telefonun, Dezzy\'u kapattığında durdurabilir. İzin vermek için dokun.</string>
     <string name="vid_playback_background_restricted_title">Arka plan etkinliği kısıtlandı</string>
     <string name="vid_playback_header">Oynatma</string>
@@ -4317,7 +4317,7 @@
     <string name="vid_reset_neural_profile_title">Sinir Profilini Sıfırla?</string>
     <string name="vid_reset_profile_confirm">Sıfırla</string>
     <string name="vid_reset_profile_dialog_message">Bu yerel öneri profilini temizler ve öğrenmeye sıfırdan başlar.</string>
-    <string name="vid_reset_profile_dialog_title">Profili sıfırla?</string>
+    <string name="vid_reset_profile_dialog_title">Profil sıfırlansın mı?</string>
     <string name="vid_resize_fill">Doldur</string>
     <string name="vid_resize_fit">Sığdır</string>
     <string name="vid_resize_to">Boyutlandır: %1$s</string>
@@ -4912,7 +4912,7 @@
     <string name="vid_settings_section_music_player">Müzik oynatıcı</string>
     <string name="vid_settings_section_notification_types">Şunlar için bildirim gönder</string>
     <string name="vid_settings_section_pip">Resim içinde resim ve mini oynatıcı</string>
-    <string name="vid_settings_section_player_buttons">Oynatıcı butoları</string>
+    <string name="vid_settings_section_player_buttons">Oynatıcı butonları</string>
     <string name="vid_settings_section_proxy_server">Sunucu</string>
     <string name="vid_settings_section_proxy_sign_in">Giriş</string>
     <string name="vid_settings_section_report">Rapor</string>
@@ -5062,7 +5062,7 @@
     <string name="vid_shuffle_play">Karışık çal</string>
     <string name="vid_similar_content">Benzer İçerikler</string>
     <string name="vid_similar_to">Benzerleri</string>
-    <string name="vid_since">Beri</string>
+    <string name="vid_since">Başlangıç</string>
     <string name="vid_skip_button_subtitle">Mini oynatıcıda 10 saniye geri/ileri sarma düğmelerini göster</string>
     <string name="vid_skip_button_title">Geçme Tuşunu Göster</string>
     <string name="vid_sleep_timer">Uyku Zamanlayıcısı</string>
@@ -5114,7 +5114,7 @@
     <string name="vid_stats_topics">Konular</string>
     <string name="vid_stats_video_id">Video kimliği</string>
     <string name="vid_stats_viewport">Görüntü alanı</string>
-    <string name="vid_stats_volume">Hacim</string>
+    <string name="vid_stats_volume">Ses düzeyi</string>
     <string name="vid_status_downloaded">İndirildi</string>
     <string name="vid_status_live">CANLI</string>
     <string name="vid_status_playing">Oynatılıyor</string>
@@ -5801,9 +5801,9 @@
     <string name="vid_widget_previous">Önceki parça</string>
     <string name="vid_widget_quick_actions_description">Dezzy\'da ara veya indirmelere, geçmişe ya da müzik tanımaya hızla git</string>
     <string name="vid_widget_quick_actions_label">Hızlı işlemler</string>
-    <string name="vid_widget_recently_played">Yakın zamanda oynatılanlar</string>
+    <string name="vid_widget_recently_played">İzlemeye devam et</string>
     <string name="vid_widget_recently_played_description">Kaldığın yerden devam et</string>
-    <string name="vid_widget_recently_played_label">Yakın zamanda oynatılanlar</string>
+    <string name="vid_widget_recently_played_label">İzlemeye devam et</string>
     <string name="vid_widget_recognize_description">Çevrende çalan şarkıyı tek dokunuşla tanı</string>
     <string name="vid_widget_recognize_label">Müziği tanı</string>
     <string name="vid_widget_refresh">Yenile</string>
@@ -5835,7 +5835,7 @@
     <string name="webdav_address">Sunucu adresi</string>
     <string name="webdav_connect">Bağlan</string>
     <string name="webdav_connecting">Denetleniyor…</string>
-    <string name="where_plays_in_country">%1$s içinde</string>
+    <string name="where_plays_in_country">%1$s ülkesinde</string>
     <string name="where_plays_this_week">Bu hafta</string>
     <string name="widget_np_lyrics_unavailable">Şarkı sözleri mevcut değil</string>
     <string name="widget_np_next">Sonraki</string>

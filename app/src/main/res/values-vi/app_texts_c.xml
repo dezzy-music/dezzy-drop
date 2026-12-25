@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="txt_c_answered">%1$s phản hồi %2$d</string>
+    <string name="txt_c_asking_for_the_stream">Đang yêu cầu luồng phát…</string>
+    <string name="txt_c_lol_nice_try">haha thử hay đấy</string>
+    <string name="txt_c_no_matching_recording_of">Không tìm thấy bản ghi khớp cho “%1$s”</string>
+</resources>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="import_notice_channel">Impor musik</string>
+    <string name="import_notice_finished">Impor selesai</string>
+    <string name="import_notice_matched">Cocok %1$d dari %2$d lagu</string>
+    <string name="import_notice_resync_failed">Tidak dapat menyinkron ulang “%1$s”. %2$s</string>
+    <plurals name="import_notice_added_missing">
+        <item quantity="other">Menambahkan %1$d lagu baru ke “%2$s”. %3$d lainnya tidak ditemukan di YouTube Music</item>
+    </plurals>
+    <plurals name="import_notice_added">
+        <item quantity="other">Menambahkan %1$d lagu baru ke “%2$s”</item>
+    </plurals>
+    <plurals name="import_notice_missing">
+        <item quantity="other">Tidak dapat menemukan %1$d lagu baru di YouTube Music</item>
+    </plurals>
+    <string name="import_notice_up_to_date">“%1$s” sudah terbaru</string>
+    <string name="import_notice_many_added">Lagu baru ditambahkan: %1$d; playlist diperbarui: %2$d</string>
+    <plurals name="import_notice_many_current">
+        <item quantity="other">%1$d playlist impor Anda sudah terbaru</item>
+    </plurals>
+    <string name="import_notice_many_failed">Tidak dapat menyinkron ulang %1$s</string>
+    <string name="media_info_copied">%1$s disalin</string>
+    <string name="update_notice_available">Dezzy %1$s telah tersedia</string>
+    <string name="update_notice_details">Ketuk untuk melihat apa yang baru.</string>
+</resources>

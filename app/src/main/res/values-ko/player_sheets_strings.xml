@@ -199,7 +199,7 @@
     <string name="ps_action_download">다운로드</string>
     <string name="ps_action_add_to_playlist">재생목록에 추가</string>
     <string name="ps_extras_screen_can_sleep">화면이 다시 자동으로 꺼집니다</string>
-    <string name="ps_extras_screen_stays_on">Mochy가 열려 있는 동안 화면이 켜져 있습니다</string>
+    <string name="ps_extras_screen_stays_on">Dezzy가 열려 있는 동안 화면이 켜져 있습니다</string>
     <string name="ps_extras_download_removed">다운로드한 파일을 삭제했습니다</string>
     <string name="ps_extras_download_stopped">다운로드가 중지되었습니다</string>
     <string name="ps_extras_downloading">\"%1$s\" 다운로드 중</string>
@@ -215,7 +215,7 @@
     <string name="ps_studio_end_timestamp">종료 시간 표시</string>
     <string name="ps_studio_time_left">남은 시간</string>
     <string name="ps_studio_time_left_desc">이 곡의 남은 시간 표시</string>
-    <string name="ps_studio_end_time">전체 길이</string>
+    <string name="ps_studio_end_time">종료 시간</string>
     <string name="ps_studio_end_time_desc">이 곡의 종료 시간 / 전체 길이 표시</string>
     <string name="ps_studio_side_button">접기 아이콘 옆 버튼</string>
     <string name="ps_studio_menu_button">메뉴 버튼 %1$d</string>

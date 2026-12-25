@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="origin_card_queue_empty_hint">Hãy phát thứ gì đó trong Dezzy</string>
+    <string name="origin_card_liked_empty_hint">Các bài bạn thích trong Dezzy sẽ hiện ở đây</string>
+    <string name="origin_card_local_empty_hint">Các bài bạn tải về trong Dezzy sẽ hiện ở đây</string>
+</resources>

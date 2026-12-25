@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mapv2_today">HARI INI DI DUNIA</string>
+    <string name="mapv2_progress">dari %1$d negara</string>
+    <string name="mapv2_number_ones">Para No. 1</string>
+    <string name="mapv2_your_music">Musik Anda · %1$d</string>
+    <string name="mapv2_checking_music">Mencari musik Anda di tangga lagu…</string>
+    <string name="mapv2_no_matches">Lagu Anda belum masuk tangga lagu ini. Jelajahi No. 1 dunia.</string>
+    <string name="mapv2_unavailable">Tangga lagu tidak tersedia</string>
+    <string name="mapv2_offline">Offline</string>
+    <string name="mapv2_try_later">Tangga lagu negara akan muncul saat koneksi tersedia.</string>
+    <string name="mapv2_saved">Menampilkan tangga lagu tersimpan. Akan diperbarui saat tersedia kembali.</string>
+    <string name="mapv2_country_rank">%1$s · No. %2$d</string>
+    <string name="mapv2_country_empty">Belum ada tangga lagu untuk negara ini.</string>
+    <string name="mapv2_youtube_music">YouTube Music</string>
+    <string name="mapv2_country_top">TOP %1$d · HARI INI</string>
+    <string name="mapv2_preparing">Mengambil lagu…</string>
+    <string name="mapv2_unplayable">Beberapa lagu tidak dapat ditemukan untuk diputar.</string>
+    <string name="mapv2_artist_streams">%1$s · %2$s streaming pada hari terakhir</string>
+    <string name="expv2_duration">%1$d j %2$d mnt</string>
+    <string name="expv2_top_song">No. 1 di %1$s: %2$s</string>
+    <string name="expv2_one_year">1 tahun lalu</string>
+    <string name="expv2_no_past">Apa yang Anda dengarkan setahun lalu akan muncul di sini.</string>
+    <string name="expv2_no_week">Dengarkan sedikit untuk melihat minggu Anda di sini.</string>
+    <string name="expv2_no_book">Mulai buku audio dan kembali ke sini untuk melanjutkan.</string>
+    <string name="expv2_resume">LANJUTKAN MENDENGARKAN</string>
+    <string name="expv2_today_experience">HARI INI · %1$s</string>
+    <string name="expv2_world_headline">Yang sedang diputar\ndi %1$d negara</string>
+</resources>

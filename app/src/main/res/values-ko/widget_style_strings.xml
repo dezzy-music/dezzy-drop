@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="customise_widgets">위젯</string>
+    <string name="wst_open">위젯 선택</string>
+    <string name="wst_open_desc">원하는 스타일로 홈 화면에 음악을 올려 둬요</string>
+    <string name="wst_title">위젯 스타일</string>
+    <string name="wst_subtitle">지금 재생 중인 곡을 보여 줘요</string>
+    <string name="wst_preview_hint">홈 화면에는 이렇게 보여요</string>
+    <string name="wst_size_large">크게</string>
+    <string name="wst_size_square">정사각형</string>
+    <string name="wst_size_bar">바</string>
+    <string name="wst_lyrics">가사</string>
+    <string name="wst_disc">디스크</string>
+    <string name="wst_full_cover">전체 커버</string>
+    <string name="wst_controls">컨트롤</string>
+    <string name="wst_polaroid">폴라로이드</string>
+    <string name="wst_recent">최근</string>
+    <string name="wst_vinyl">바이닐</string>
+    <string name="wst_cover">커버</string>
+    <string name="wst_mini">미니</string>
+    <string name="wst_background">배경</string>
+    <string name="wst_bg_cover">커버</string>
+    <string name="wst_bg_light">라이트</string>
+    <string name="wst_bg_dark">다크</string>
+    <string name="wst_bg_clear">투명</string>
+    <string name="wst_like_button">좋아요 버튼</string>
+    <string name="wst_progress_bar">진행률 표시줄</string>
+    <string name="wst_continue">계속</string>
+    <string name="wst_add">홈 화면에 추가</string>
+    <string name="wst_save">저장</string>
+    <string name="wst_back">뒤로</string>
+    <string name="wst_pin_unsupported">이 휴대폰은 앱에서 위젯 추가를 지원하지 않아요. 홈 화면을 길게 눌러 위젯에서 Dezzy를 선택해 주세요.</string>
+    <string name="wst_play">재생</string>
+    <string name="wst_pause">일시정지</string>
+    <string name="wst_like">좋아요</string>
+    <string name="wst_shuffle">셔플</string>
+    <string name="wst_recent_title">계속 듣기</string>
+    <string name="wst_recent_hint">탭해서 재생하세요</string>
+    <string name="wst_idle_title">재생 중인 곡 없음</string>
+    <string name="wst_idle_hint">탭해서 %1$s 이어 듣기</string>
+</resources>

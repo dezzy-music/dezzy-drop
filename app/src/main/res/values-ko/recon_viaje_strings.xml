@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="recon_about_song">곡 정보</string>
+    <string name="recon_attempt_body">%2$d번 중 %1$d번째 시도예요. 아무것도 하지 않으셔도 돼요.</string>
+    <string name="recon_blocked">그 앱은 소리 감지를 허용하지 않아요</string>
+    <string name="recon_blocked_body">또는 아무것도 재생되지 않았어요. 스피커가 켜져 있으면 마이크로 들을 수 있어요.</string>
+    <string name="recon_by_words">가사로 검색</string>
+    <string name="recon_go_on">Dezzy에서 계속하기</string>
+    <string name="recon_go_on_from">%1$s부터 계속 듣기</string>
+    <string name="recon_keep">계속 기다리기</string>
+    <string name="recon_listen_other">다른 곡 듣기</string>
+    <string name="recon_listening_body">벌써 찾는 중이에요. 소리가 또렷하면 몇 초 안에 찾아요.</string>
+    <string name="recon_match_most">거의 다 일치해요</string>
+    <string name="recon_match_part">일부가 일치해요</string>
+    <string name="recon_no_lyrics">이 곡의 가사를 찾지 못했어요</string>
+    <string name="recon_noisy_title">소음이 있어 걸러내는 중이에요</string>
+    <string name="recon_none_title">이번에는 인식하지 못했어요</string>
+    <string name="recon_none_body">%1$d초 동안 %2$d번 시도했어요. 스피커에 더 가까이 대고 주변 소음을 피해 보세요.</string>
+    <string name="recon_offline_body">연결이 없고 다운로드 목록에도 없어요.</string>
+    <string name="recon_party_discard">버리기</string>
+    <string name="recon_party_empty">아직 들린 곡이 없어요. 화면을 잠가도 계속 듣고 있어요.</string>
+    <string name="recon_party_finish">종료하고 플레이리스트 저장</string>
+    <string name="recon_party_go_on">계속 듣기</string>
+    <string name="recon_party_hours_short">%1$d시간</string>
+    <string name="recon_party_intro">들리는 곡을 시간과 함께 기록해서 끝에 플레이리스트로 만들어 드려요. 듣는 동안 알림이 표시되며 마이크와 배터리를 조금 사용해요.</string>
+    <string name="recon_party_list">파티 %1$s</string>
+    <string name="recon_party_not_saved">플레이리스트를 저장하지 못했어요. 곡은 남아 있으니 인터넷 연결 후 다시 시도해 주세요.</string>
+    <string name="recon_party_notice">파티 모드가 듣는 중이에요</string>
+    <string name="recon_party_over">파티가 끝났어요</string>
+    <string name="recon_party_since">%1$s부터 듣는 중 · %2$s에 종료</string>
+    <string name="recon_party_start">파티 시작</string>
+    <string name="recon_party_title">파티 모드</string>
+    <string name="recon_party_turns_off">자동 종료 시간</string>
+    <string name="recon_party_until">%1$s에 종료</string>
+    <string name="recon_phone_body">마이크 없이 인식해요. 일부 앱은 허용하지 않아요.</string>
+    <string name="recon_phone_title">다른 앱에서 재생 중이에요</string>
+    <string name="recon_source_around">주변</string>
+    <string name="recon_to_dj">DJ에게 보내기</string>
+    <string name="recon_use_mic">마이크 사용</string>
+    <string name="recon_waiting_found">%1$s · 대기하던 소리 중 하나였어요</string>
+    <string name="recon_waiting_title">나중을 위해 보관됨</string>
+    <string name="recon_words_again">다시 말하기</string>
+    <string name="recon_words_body">정확하지 않아도 가사 몇 단어면 충분해요.</string>
+    <string name="recon_words_example">기억나는 가사를 알려 주세요</string>
+    <string name="recon_words_failed">검색하지 못했어요. 인터넷을 확인하고 다시 시도해 주세요.</string>
+    <string name="recon_words_found">이 중에 있나요?</string>
+    <string name="recon_words_none">그 단어로 찾은 곡이 없어요</string>
+    <string name="recon_words_say">말하기</string>
+    <string name="recon_words_title">한 소절 알려 주세요</string>
+    <string name="recon_words_write">입력하기</string>
+    <plurals name="recon_found_in">
+        <item quantity="other">%d초 만에 찾았어요</item>
+    </plurals>
+    <plurals name="recon_party_more_hours">
+        <item quantity="other">%d시간 더 듣기</item>
+    </plurals>
+    <plurals name="recon_party_saved">
+        <item quantity="other">%2$s에 %1$d곡 저장했어요</item>
+    </plurals>
+    <plurals name="recon_party_songs">
+        <item quantity="other">%d곡</item>
+    </plurals>
+    <plurals name="recon_waiting_count">
+        <item quantity="other">대기 중인 소리 %d개가 있어요. 연결되면 알아서 찾아볼게요.</item>
+    </plurals>
+</resources>

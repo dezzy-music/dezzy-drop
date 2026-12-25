@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dispositivos_btn_searching">Cihazlar aranıyor</string>
+    <string name="dispositivos_btn_lost">Bağlantı koptu. Tekrar denemek için dokun</string>
+    <string name="dispositivos_retry">Tekrar denemek için dokun</string>
+    <string name="dispositivos_switch_note">Şarkı aynı saniyeden devam eder.</string>
+    <string name="dispositivos_failed">%1$s cihazına bağlanılamadı. %2$s cihazına dönüldü.</string>
+    <string name="dispositivos_notice_text">Telefonun kumanda</string>
+</resources>

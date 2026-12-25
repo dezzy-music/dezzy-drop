@@ -199,6 +199,7 @@ class CastConnectionHandler(
 
     private var queueState = ChromecastQueuePolicy.State()
     private var queuedServed: CastMediaProxy.ServedTrack? = null
+    private var queuedCoverUrl: String? = null
     private var queuedMetadata: AppMediaMetadata? = null
     private var queuedItem: MediaItem? = null
     private var queueInsertJob: Job? = null
@@ -591,6 +592,7 @@ class CastConnectionHandler(
                         plan.tvMessages.forEach { (key, json) -> target.tvMessage(key, json) }
                     }
                     target.load(plan.media.copy(autoplay = wantsPlayback, loadId = load), plan.startMs)
+                    if (target is ChromecastRenderer && plan.tvMessages.none { (_, json) -> "\"marca\":" in json }) sendBrandMark(target)
                     musicService.onCastStateChanged()
                 }
             } catch (e: CancellationException) {
@@ -742,6 +744,7 @@ class CastConnectionHandler(
                         plan.tvMessages.forEach { (key, json) -> target.tvMessage(key, json) }
                     }
                     target.load(plan.media.copy(autoplay = wantsPlayback), plan.startMs)
+                    if (target is ChromecastRenderer && plan.tvMessages.none { (_, json) -> "\"marca\":" in json }) sendBrandMark(target)
                     tvMediaId = metadata.id
                     plan.followUp?.invoke()
                 }
@@ -844,7 +847,7 @@ class CastConnectionHandler(
             title = metadata.title,
             artist = artist,
             durationMs = durationMs,
-            coverUrl = cover?.track?.url,
+            coverUrl = coverUrlFor(tv, cover?.track?.url, metadata),
             kind = source.tvType,
             live = source.live,
             tinyCoverUrl = cover?.tinyUrl,
@@ -1132,9 +1135,10 @@ class CastConnectionHandler(
         } else {
             served
         }
+        val coverUrl = coverUrlFor(tv, cover?.track?.url, metadata)
         val blurBaseUrl = lyricBlurTrack?.url?.removeSuffix("/letra/ok.txt").orEmpty()
         val messages = buildList {
-            addAll(tvMessagesFor(metadata, cover?.track?.url, cover?.tinyUrl, durationMs, lines, view.wire, beatMapTrack?.url, markTrack?.url))
+            addAll(tvMessagesFor(metadata, coverUrl, cover?.tinyUrl, durationMs, lines, view.wire, beatMapTrack?.url, markTrack?.url))
             if (tv is RokuRenderer) add("letra_blur" to "{\"url\":${TvLyrics.quote(blurBaseUrl)}}")
         }
         return LoadPlan(
@@ -1143,7 +1147,7 @@ class CastConnectionHandler(
             startMs = lastLoadStartMs,
             tvMessages = messages,
             followUp = if (raw == null) {
-                { lateLyrics(tv, metadata, cover?.track?.url, cover?.tinyUrl, durationMs, offset, load) }
+                { lateLyrics(tv, metadata, coverUrl, cover?.tinyUrl, durationMs, offset, load) }
             } else {
                 null
             },
@@ -1295,6 +1299,26 @@ class CastConnectionHandler(
         "v" to "{\"v\":$view}",
         "sub" to "{\"sub\":$tvSubtitles}",
     )
+
+    // a cover that wasn't ready in time is fetched by the page itself, or the song before would leave the screen bare
+    private fun coverUrlFor(tv: RemoteRenderer, served: String?, metadata: AppMediaMetadata): String? =
+        served ?: metadata.thumbnailUrl?.takeIf { tv is ChromecastRenderer && it.startsWith("https://", ignoreCase = true) }?.resize(720, 720)
+
+    // the icon picked in the app: whatever is loaded without it (a station, a film, a channel, a song that couldn't wait) gets it here
+    private fun sendBrandMark(target: RemoteRenderer) {
+        scope.launch {
+            try {
+                val mark = prepareBrandMark(target) ?: return@launch
+                if (renderer !== target) return@launch
+                mediaProxy.keepActiveAlso(mark)
+                target.tvMessage("marca", "{\"marca\":${TvLyrics.quote(mark.url)}}")
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                Timber.tag("DezzyCast").d("Brand mark failed: %s", e.javaClass.simpleName)
+            }
+        }
+    }
 
     private fun songJson(
         metadata: AppMediaMetadata,
@@ -1917,6 +1941,7 @@ class CastConnectionHandler(
                     // Detach from prefetched so clearPrefetch won't discard a track now held by the TV queue.
                     if (prefetched?.track === served) prefetched = null
                     queuedServed = fullServed
+                    queuedCoverUrl = cover?.track?.url
                     queuedMetadata = nextMeta
                     queuedItem = nextItem
                 } else {
@@ -1942,6 +1967,7 @@ class CastConnectionHandler(
         val nextMeta = queuedMetadata?.takeIf { it.id == advancedMediaId } ?: return
         val nextItem = queuedItem ?: return
         val nextServed = queuedServed
+        val coverUrl = coverUrlFor(target, queuedCoverUrl.takeIf { nextServed != null }, nextMeta)
         queuedServed = null
         queuedMetadata = null
         queuedItem = null
@@ -1996,7 +2022,8 @@ class CastConnectionHandler(
                 val raw = lyricsRaw(nextMeta, fetch = false)
                 val lines = linesFor(raw, VideoTimeline.same(offset))
                 val view = if (tvStyle == TvStyle.VIDEO) TvStyle.COVER else tvStyle
-                val coverUrl = nextServed?.children?.lastOrNull()?.url
+                // another song may have gone to the tv while this one's lyrics were read
+                if (renderer !== target || revision != newRev) return@launch
                 tvMessagesFor(nextMeta, coverUrl, null, durationMs, lines, view.wire).forEach { (key, json) ->
                     runCatching { target.tvMessage(key, json) }
                 }
@@ -2429,11 +2456,7 @@ class CastConnectionHandler(
             try {
                 com.mochyy.mochymusic.utils.AppIcons.markChangeFlow(context).collect {
                     val target = renderer?.takeIf { it.deviceFormatProfile().supportsTvScreens } ?: return@collect
-                    val markTrack = prepareBrandMark(target) ?: return@collect
-                    mediaProxy.keepActiveAlso(markTrack)
-                    runCatching {
-                        target.tvMessage("marca", "{\"marca\":${TvLyrics.quote(markTrack.url)}}")
-                    }
+                    sendBrandMark(target)
                 }
             } catch (e: CancellationException) {
                 throw e

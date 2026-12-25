@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mapv2_today">HÔM NAY TRÊN THẾ GIỚI</string>
+    <string name="mapv2_progress">trên %1$d quốc gia</string>
+    <string name="mapv2_number_ones">Các bài hạng 1</string>
+    <string name="mapv2_your_music">Nhạc của bạn · %1$d</string>
+    <string name="mapv2_checking_music">Đang tìm nhạc của bạn trên bảng xếp hạng…</string>
+    <string name="mapv2_no_matches">Bài hát của bạn chưa có trên các bảng xếp hạng này. Hãy khám phá các bài hạng 1 thế giới.</string>
+    <string name="mapv2_unavailable">Bảng xếp hạng không khả dụng</string>
+    <string name="mapv2_try_later">Bảng xếp hạng quốc gia sẽ xuất hiện khi có kết nối mạng.</string>
+    <string name="mapv2_saved">Đang hiện bảng xếp hạng đã lưu. Sẽ cập nhật khi có mạng trở lại.</string>
+    <string name="mapv2_country_rank">%1$s · Hạng %2$d</string>
+    <string name="mapv2_country_empty">Chưa có bảng xếp hạng cho quốc gia này.</string>
+    <string name="mapv2_youtube_music">YouTube Music</string>
+    <string name="mapv2_country_top">TOP %1$d · HÔM NAY</string>
+    <string name="mapv2_preparing">Đang tải bài hát…</string>
+    <string name="mapv2_unplayable">Không tìm thấy một số bài hát để phát.</string>
+    <string name="mapv2_artist_streams">%1$s · %2$s lượt nghe vào ngày gần nhất</string>
+    <string name="expv2_duration">%1$d giờ %2$d phút</string>
+    <string name="expv2_top_song">Hạng 1 tại %1$s: %2$s</string>
+    <string name="expv2_one_year">1 năm trước</string>
+    <string name="expv2_no_past">Những gì bạn nghe một năm trước sẽ xuất hiện ở đây.</string>
+    <string name="expv2_no_week">Hãy nghe thêm một chút để xem tuần của bạn ở đây.</string>
+    <string name="expv2_no_book">Hãy bắt đầu một cuốn sách rồi quay lại đây để nghe tiếp.</string>
+    <string name="expv2_resume">TIẾP TỤC NGHE</string>
+    <string name="expv2_today_experience">HÔM NAY · %1$s</string>
+    <string name="expv2_world_headline">Đang phát\ntại %1$d quốc gia</string>
+</resources>

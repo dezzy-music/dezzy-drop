@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="module_section_books">Sesli kitaplar</string>
+    <string name="module_section_movies">Film ve TV</string>
+    <string name="module_section_sources">Kaynaklar</string>
+    <string name="module_movie_repo_error">Film deposu açılamadı.</string>
+    <string name="module_movie_repo_added">Depo Film ve TV bölümüne eklendi.</string>
+</resources>

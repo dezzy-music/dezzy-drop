@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="exp_header_subtitle">%1$s · 今日のコンテンツ %2$d 件</string>
+    <string name="exp_countries_count">%1$d か国</string>
+    <string name="exp_more_no1">他 %1$d 件の1位</string>
+    <string name="exp_continue_audiobook">続き · オーディオブック</string>
+    <string name="exp_chapter_short">第 %1$d 章</string>
+    <string name="exp_min_left">残り %1$d 分</string>
+    <string name="exp_soon_badge">近日</string>
+    <string name="exp_sub_map">世界で今聴かれている曲</string>
+    <string name="exp_sub_time_machine">これまでの年を旅する</string>
+    <string name="exp_title_dna">ソングDNA</string>
+    <string name="exp_sub_dna">音楽のルーツを見る</string>
+    <string name="exp_sub_dna_empty">まず何か聴いてみてください</string>
+    <string name="exp_title_audiobooks">オーディオブック</string>
+    <string name="exp_sub_audiobooks">LibriVoxで無料</string>
+    <string name="exp_sub_podcasts">あなたの番組</string>
+    <string name="exp_sub_your_week_empty">今週の再生はありません</string>
+    <string name="exp_title_roulette">ルーレット</string>
+    <string name="exp_sub_roulette">運に任せて選ぶ</string>
+    <string name="exp_sub_dj">曲をかけて解説してくれます</string>
+    <string name="map_your_music_plays_in">あなたの音楽が聴かれている国</string>
+    <string name="map_countries_plural">か国</string>
+    <string name="map_country_singular">か国</string>
+    <string name="map_mode_no1">1位</string>
+    <string name="map_chip_world">世界</string>
+    <string name="map_top50_hours_ago">トップ50 · %1$d時間前</string>
+    <string name="map_top50_today">トップ50 · 今日</string>
+    <string name="map_source_apple_kworb">Apple Musicチャート · kworb経由のSpotify再生数</string>
+    <string name="map_source_apple">Apple Musicチャート</string>
+    <string name="map_source_yt">YouTube Musicトップソング</string>
+    <string name="map_source_kworb">kworb経由のSpotify再生数</string>
+    <string name="map_streams_today_delta">今日の再生数 %1$s · %2$s</string>
+    <string name="map_streams_today">今日の再生数 %1$s</string>
+    <string name="map_search_hint">国または曲を検索</string>
+    <string name="map_loading">世界チャートを読み込み中…</string>
+    <string name="where_plays_menu">聴かれている国</string>
+    <string name="where_plays_label">聴かれている国</string>
+    <string name="where_plays_countries_in_top">トップ入りの国</string>
+    <string name="where_plays_consecutive_days">連続日数</string>
+    <string name="where_plays_streams_today">今日の再生数</string>
+    <string name="where_plays_on_map">地図で見る</string>
+    <string name="where_plays_greener_better">緑が濃いほど高順位</string>
+    <string name="where_plays_rank_today">今日 #%1$d</string>
+    <string name="where_plays_empty">今日この曲はDezzyが確認する %1$d か国のトップに入っていません</string>
+    <string name="where_plays_disclaimer">Apple Music順位およびSpotify再生数（kworb）。1日1回更新。</string>
+    <string name="roulette_you_got">当たりました</string>
+    <string name="roulette_spin_again">もう一度回す</string>
+    <string name="roulette_empty">ルーレットを回すにはまず何曲か聴いてください</string>
+    <string name="roulette_empty_liked">まだ高評価の曲がありません。ハートをタップして追加しましょう</string>
+    <string name="roulette_liked">高評価</string>
+    <string name="roulette_spin">回す</string>
+    <string name="roulette_skip">アニメーションをスキップ</string>
+    <string name="roulette_needle_title">針を落とす</string>
+    <string name="roulette_needle_body">アームをレコードへドラッグして、どの曲か確認しましょう。</string>
+    <string name="roulette_groove">溝に針が落ちます</string>
+    <string name="roulette_never_title">初再生</string>
+    <string name="roulette_never_body">まだ一度も再生していません。今回が初めてになります。</string>
+    <string name="roulette_times_body">過去30日間。積み重なったレコード1枚が1回の再生です。前回は %1$s でした。</string>
+    <string name="roulette_before_title">以前当たった曲</string>
+    <string name="roulette_before_body">%2$s の %1$s。ボックスをスワイプして他の曲も見てみましょう。</string>
+    <plurals name="roulette_count_recent">
+        <item quantity="other">最近の曲 %d 曲</item>
+    </plurals>
+    <plurals name="roulette_count_liked">
+        <item quantity="other">お気に入りの曲 %d 曲</item>
+    </plurals>
+    <plurals name="roulette_count_all">
+        <item quantity="other">あなたの曲 %d 曲</item>
+    </plurals>
+    <plurals name="roulette_times">
+        <item quantity="other">%d 回</item>
+    </plurals>
+</resources>

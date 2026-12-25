@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fcast_drm">Bộ phim này được bảo vệ nên không thể gửi lên TV. Phim tiếp tục phát trên điện thoại của bạn.</string>
+    <string name="fcast_torrent">Liên kết này là torrent và Dezzy không thể gửi loại đó lên TV. Phim tiếp tục phát trên điện thoại.</string>
+    <string name="fcast_torrent_preparing">Đang chuẩn bị torrent…</string>
+    <string name="fcast_torrent_status">Đang chuẩn bị torrent · %1$s · %2$d ngang hàng</string>
+    <string name="fcast_torrent_no_seeds">Hiện không ai chia sẻ torrent này. Hãy thử nguồn khác hoặc tiếp tục xem trên điện thoại.</string>
+    <string name="fcast_torrent_failed">Dezzy không thể tải torrent này cho TV. Hãy thử nguồn khác hoặc tiếp tục xem trên điện thoại.</string>
+    <string name="fcast_no_link">Không có liên kết video để gửi lên TV. Phim tiếp tục phát trên điện thoại.</string>
+    <string name="fcast_no_address">Dezzy không thể kết nối TV qua mạng Wi-Fi này. Phim tiếp tục phát trên điện thoại.</string>
+    <string name="fcast_trying_other">Nguồn đó không hoạt động trên TV. Đang thử nguồn khác.</string>
+    <string name="fcast_fail_video_format">Dezzy không thể chuẩn bị hình ảnh cho TV. Hãy thử nguồn khác hoặc tiếp tục xem trên điện thoại.</string>
+    <string name="fcast_fail_video_big">Dezzy không thể chuẩn bị hình ảnh này cho TV. Hãy thử bản nhẹ hơn hoặc tiếp tục xem trên điện thoại.</string>
+    <string name="fcast_fail_audio">Dezzy không thể chuẩn bị âm thanh cho TV. Hãy thử nguồn khác hoặc tiếp tục xem trên điện thoại.</string>
+    <string name="fcast_fail_source">TV không thể mở bộ phim này và các nguồn khác cũng lỗi. Phim quay lại phát trên điện thoại.</string>
+    <string name="fcast_video_local_format">Dezzy không thể chuẩn bị video này cho TV. Hãy thử mở trên điện thoại hoặc tải lại.</string>
+    <string name="fcast_video_none">Dezzy không lấy được bản video nào TV phát được. Video vẫn ở trên điện thoại.</string>
+    <string name="fcast_video_ended">Video đã kết thúc trên TV.</string>
+    <string name="fcast_video_preparing">Đang chuẩn bị video cho TV…</string>
+    <string name="fcast_video_lower_quality">Dezzy đã giảm chất lượng để video tiếp tục phát mượt trên TV.</string>
+    <string name="fcast_video_slow">Điện thoại chuẩn bị video hơi chậm. Dezzy sẽ đệm thêm vài giây trước khi bắt đầu.</string>
+    <string name="fcast_video_missing_start">Bản tải xuống bị thiếu phần đầu. Hãy tải lại video bằng Dezzy.</string>
+    <string name="fcast_video_prepare_failed">Dezzy không thể chuẩn bị video này cho TV. Hãy thử mở trên điện thoại hoặc tải lại.</string>
+    <string name="fcast_video_picture_failed">Dezzy không thể chuẩn bị hình ảnh cho TV. Hãy thử nguồn khác hoặc tiếp tục xem trên điện thoại.</string>
+    <string name="fcast_video_size_failed">Dezzy không thể chuẩn bị hình ảnh cho TV. Hãy thử bản nhẹ hơn hoặc tiếp tục xem trên điện thoại.</string>
+    <string name="fcast_video_sound_failed">Dezzy không thể chuẩn bị âm thanh cho TV. Hãy thử nguồn khác hoặc tiếp tục xem trên điện thoại.</string>
+</resources>

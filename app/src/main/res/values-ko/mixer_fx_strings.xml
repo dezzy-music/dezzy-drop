@@ -125,7 +125,7 @@
     <string name="fx_kind_transient_shaper">트랜지언트 셰이퍼</string>
     <string name="fx_about_brings_hits_forward_or_tucks_them_in_and_stretches_or_shortens_their_tail">타격음을 앞으로 끌어내거나 뒤로 물리고, 잔향을 늘리거나 줄여요</string>
     <string name="fx_knob_sustain">서스테인</string>
-    <string name="fx_kind_saturation">새츄레이션</string>
+    <string name="fx_kind_saturation">채도</string>
     <string name="fx_about_tape_tube_or_hard_clipping_kept_clean_of_aliasing">에일리어싱 없이 깨끗한 테이프, 튜브, 하드 클리핑</string>
     <string name="fx_category_colour">색채</string>
     <string name="fx_choice_tape">테이프</string>

@@ -29,7 +29,7 @@
     <string name="cipher_status_not_loaded">Non chargé</string>
     <string name="cipher_status_stale">Obsolète — actualisation à la prochaine lecture</string>
     <string name="cipher_status_ready">Prêt</string>
-    <string name="cipher_card_description">YouTube signe ses URL de flux avec un script de lecteur qui change périodiquement. mochy met ce script en cache et le retélécharge automatiquement.</string>
+    <string name="cipher_card_description">YouTube signe ses URL de flux avec un script de lecteur qui change périodiquement. Dezzy met ce script en cache et le retélécharge automatiquement.</string>
     <string name="cipher_player_id">ID du lecteur</string>
     <string name="cipher_last_updated">Dernière mise à jour</string>
     <string name="cipher_script_size">Taille du script</string>

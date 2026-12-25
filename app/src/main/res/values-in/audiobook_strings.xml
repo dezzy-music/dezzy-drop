@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ab_tab_audiobooks">Buku audio</string>
+    <string name="ab_search_podcasts">Cari podcast</string>
+    <string name="ab_search_audiobooks">Cari buku audio</string>
+    <string name="ab_podcasts_coming_soon">Segera hadir</string>
+    <string name="ab_continue_reading">Lanjutkan membaca</string>
+    <string name="ab_chapter_of">Bab %1$d dari %2$d · tersisa %3$s</string>
+    <string name="ab_your_shelf">Rak Anda</string>
+    <string name="ab_free_librivox">Gratis di LibriVox</string>
+    <string name="ab_in_english">Dalam bahasa Inggris</string>
+    <string name="ab_add_from_files">Tambah dari file Anda</string>
+    <string name="ab_import_file">Impor EPUB / audio</string>
+    <string name="ab_shelf_empty">Impor EPUB 3 dengan audio atau file .m4b/.mp3</string>
+    <string name="ab_offline_empty">Tidak dapat memuat LibriVox. Periksa koneksi Anda.</string>
+    <string name="ab_narrated_by">%1$s · dibacakan oleh %2$s</string>
+    <string name="ab_stat_chapters">bab</string>
+    <string name="ab_stat_hours">total</string>
+    <string name="ab_stat_pages">halaman</string>
+    <string name="ab_listen_and_read">Dengar &amp; baca</string>
+    <string name="ab_listen_only">Dengarkan</string>
+    <string name="ab_chapter_short">Bab %1$d</string>
+    <string name="ab_chapter_remaining">tersisa %1$s</string>
+    <string name="ab_footer_page_cap_speed">hal. %1$d · bab %2$d · %3$s</string>
+    <string name="ab_footer_sleep_in">Tidur dalam %1$d mnt</string>
+    <string name="ab_footer_sleep_chapter">Tidur di akhir bab</string>
+    <string name="ab_index">Indeks</string>
+    <string name="ab_sleep">Tidur</string>
+    <string name="ab_sleep_minutes">%1$d mnt</string>
+    <string name="ab_sleep_end_chapter">Akhir bab</string>
+    <string name="ab_approx_sync_notice">Sinkronisasi perkiraan</string>
+    <string name="ab_voice_is_here">Suara di sini</string>
+    <string name="ab_voice_is_here_hint">Ketuk kalimat yang Anda dengar saat ini</string>
+    <string name="ab_reading_light">Lampu baca</string>
+    <string name="ab_hours_fmt">%1$d j</string>
+    <string name="ab_minutes_fmt">%1$d mnt</string>
+    <string name="ab_mini_remaining">Bab %1$d · tersisa %2$s</string>
+    <string name="ab_import_success">Ditambahkan ke rak Anda</string>
+    <string name="ab_import_error">Tidak dapat membuka file</string>
+</resources>

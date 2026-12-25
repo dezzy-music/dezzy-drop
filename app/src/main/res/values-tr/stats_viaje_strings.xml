@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="stats_viaje_tab_days">Günler</string>
+    <string name="stats_viaje_best_day">en iyi günün</string>
+    <string name="stats_viaje_best_month">en iyi ayın</string>
+    <string name="stats_viaje_streak">en uzun seri</string>
+    <plurals name="stats_viaje_days">
+        <item quantity="one">%1$s gün</item>
+        <item quantity="other">%1$s gün</item>
+    </plurals>
+    <string name="stats_viaje_vs">%1$s kıyasla</string>
+    <string name="stats_viaje_vs_so_far">şimdiye kadar %1$s kıyasla</string>
+    <string name="stats_viaje_night">gece dinlendi</string>
+    <string name="stats_viaje_other_hour">diğer saatin</string>
+    <string name="stats_viaje_rare">neredeyse hiç</string>
+    <string name="stats_viaje_marbles">Müziğin, misket misket</string>
+    <string name="stats_viaje_open_artist">%1$s aç</string>
+</resources>

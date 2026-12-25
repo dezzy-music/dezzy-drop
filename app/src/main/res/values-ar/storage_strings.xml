@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="storage_legend_mochy">mochy</string>
+    <string name="storage_legend_mochy">Dezzy</string>
     <string name="storage_free">%1$s المساحة الفارغة</string>
     <string name="storage_or">أو</string>
     <string name="storage_place_choose_folder">اختر مجلداً</string>

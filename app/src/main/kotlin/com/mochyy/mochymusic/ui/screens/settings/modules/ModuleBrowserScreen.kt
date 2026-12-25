@@ -71,6 +71,7 @@ import com.mochyy.mochymusic.constants.ModuleStoreTermsKey
 import com.mochyy.mochymusic.constants.UsernameKey
 import com.mochyy.mochymusic.core.updater.DiscordUrl
 import com.mochyy.mochymusic.modules.ModuleEntry
+import com.mochyy.mochymusic.modules.ModuleOrigin
 import com.mochyy.mochymusic.modules.ModuleRegistry.LinkCheck
 import com.mochyy.mochymusic.modules.browser.FeedInstall
 import com.mochyy.mochymusic.modules.browser.FeedModule
@@ -504,6 +505,8 @@ internal class AddedModules(
     val installedAt: Map<String, Long>,
     val updatable: Set<String>,
     val linkEntries: Map<String, String>,
+    /** which module each compiled pack brought, by the pack's own id */
+    val packEntries: Map<String, String>,
 ) {
     /** the installed module a store module is, or null while it isn't in; a web page or a whole pack never is */
     fun entryFor(module: FeedModule): String? = when (module.install) {
@@ -519,7 +522,7 @@ internal class AddedModules(
 
     // a zip look is added as "local." and its own id, made safe; a module with code keeps its id as it is
     private fun zipEntry(moduleId: String?): String? =
-        moduleId?.let { id -> listOf("local." + id.lowercase().replace(UnsafeIdChars, "-"), id).firstOrNull { it in versions } }
+        moduleId?.let { id -> listOf("local." + id.lowercase().replace(UnsafeIdChars, "-"), id).firstOrNull { it in versions } ?: packEntries[id] }
 }
 
 private val UnsafeIdChars = Regex("[^a-z0-9._-]")
@@ -528,6 +531,7 @@ internal fun addedModules(entries: List<ModuleEntry>) = AddedModules(
     versions = entries.associate { it.id to it.module.info.version },
     installedAt = entries.mapNotNull { entry -> entry.installedAt?.let { entry.id to it } }.toMap(),
     updatable = entries.filter { it.update != null }.map { it.id }.toSet(),
+    packEntries = entries.mapNotNull { entry -> (entry.origin as? ModuleOrigin.Pack)?.let { it.packId to entry.id } }.toMap(),
     linkEntries = entries.mapNotNull { entry -> entry.source?.link?.let { linkKey(it) to entry.id } }.toMap(),
 )
 
@@ -545,7 +549,7 @@ internal fun actionFor(module: FeedModule, added: AddedModules): BrowserAction {
         // a pack's modules are added one by one from its page
         FeedInstall.Pack -> BrowserAction.View
         FeedInstall.Link -> linkedAction(added.entryFor(module), added)
-        FeedInstall.Zip -> zipAction(added.entryFor(module), module.version, module.updated, added)
+        FeedInstall.Zip -> zipAction(added.entryFor(module), module.version, module.zipPosted, added)
     }
 }
 
@@ -553,7 +557,7 @@ internal fun actionFor(module: FeedModule, added: AddedModules): BrowserAction {
 internal fun actionFor(module: FeedModule, item: PackItem, added: AddedModules): BrowserAction {
     if (module.locked) return BrowserAction.Locked
     val entry = added.entryFor(item)
-    return if (item.isLink) linkedAction(entry, added) else zipAction(entry, item.version, module.updated, added)
+    return if (item.isLink) linkedAction(entry, added) else zipAction(entry, item.version, module.zipPosted.takeIf { item.version == null }, added)
 }
 
 // a linked module's newer copies are found by the app's own update check, at its link
@@ -562,6 +566,9 @@ private fun linkedAction(entry: String?, added: AddedModules): BrowserAction = w
     entry in added.updatable -> BrowserAction.Update
     else -> BrowserAction.Added
 }
+
+// a catalog only knows when its project last changed, which says nothing about the zip when the zip has its own version
+private val FeedModule.zipPosted: Long? get() = updated.takeIf { fromCatalog == null || version == null }
 
 // a zip posted after this copy went in is newer even when its maker kept or left out the version; a different version says so too
 private fun zipAction(entry: String?, version: String?, updated: Long?, added: AddedModules): BrowserAction {

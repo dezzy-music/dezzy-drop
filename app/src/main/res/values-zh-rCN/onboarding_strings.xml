@@ -121,7 +121,7 @@
 
     <!-- hello / done -->
     <string name="onb_hello">你好！</string>
-    <string name="onb_welcome_to_mochy">欢迎来到 mochy！</string>
+    <string name="onb_welcome_to_mochy">欢迎来到 Dezzy！</string>
     <string name="onb_all_good">一切就绪</string>
 
     <!-- blur warning -->
@@ -214,7 +214,7 @@
     <string name="tutorial_song_one">Blue Afternoon</string>
     <string name="tutorial_song_two">Coffee Run</string>
     <string name="tutorial_artist">Dezzy</string>
-    <string name="tutorial_lyric">and the whole city hums along</string>
+    <string name="tutorial_lyric">整座城市也跟着轻声哼唱</string>
     <string name="tutorial_slide_card">上下滑动底部卡片进行切换</string>
     <string name="tutorial_swipe_up_lyrics">在控制区上滑打开歌词</string>
     <string name="tutorial_tap_cover_close">点按封面，或在播放器区域下滑即可关闭</string>

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cbg_source_gallery">Galeri</string>
+    <string name="cbg_source_pinterest">Pinterest</string>
+    <string name="cbg_pick_media">Pilih foto atau video</string>
+    <string name="cbg_frame">Bingkai</string>
+    <string name="cbg_vertical_only_hint">Hanya vertikal (9:16). Video: pangkas 3–8 d, bisu, 720p.</string>
+    <string name="cbg_horizontal_rejected">Hanya gambar dan video vertikal (9:16) yang diterima</string>
+    <string name="cbg_pinterest_hint">Tempelkan tautan pin Pinterest (gambar atau video vertikal)</string>
+    <string name="cbg_pinterest_placeholder">https://pin.it/…</string>
+    <string name="cbg_pinterest_apply">Terapkan pin</string>
+    <string name="cbg_pinterest_error">Tidak dapat memuat gambar atau video vertikal dari pin tersebut</string>
+    <string name="cbg_clip_coming_soon">Segera hadir</string>
+    <string name="cbg_clip_coming_soon_desc">Gunakan Klip vertikal pendek atau loop Canvas lagu langsung di sini segera.</string>
+    <string name="cbg_scrim_title">Gelapkan di belakang teks</string>
+    <string name="cbg_glass_title">Kaca kartu</string>
+    <string name="cbg_colors_title">Warna dari latar belakang</string>
+    <string name="cbg_colors_desc">Tombol dan bilah mengambil rona foto</string>
+    <string name="cbg_breathing_title">Napas musik</string>
+    <string name="cbg_breathing_desc">Denyut cahaya lembut mengikuti ketukan (mati saat kurangi gerakan)</string>
+    <string name="cbg_frame_title">Bingkai &amp; pangkas vertikal</string>
+    <string name="cbg_frame_tap_hint">Ketuk titik fokus agar tidak pernah tertutup</string>
+    <string name="cbg_trim_label">Pangkas video (3–8 d · bisu)</string>
+    <string name="cbg_apply">Terapkan latar belakang</string>
+    <string name="cbg_vertical_badge">Hanya vertikal · 9:16</string>
+    <string name="cbg_mode_image">Gambar saya</string>
+    <string name="cbg_from">Dari mana asalnya?</string>
+    <string name="cbg_source_canvas">Canvas lagu</string>
+    <string name="cbg_photo">Foto</string>
+    <string name="cbg_video">Video</string>
+    <string name="cbg_mood">Suasana</string>
+    <string name="cbg_mood_crisp">Tajam</string>
+    <string name="cbg_mood_balanced">Seimbang</string>
+    <string name="cbg_mood_cinema">Sinema</string>
+    <string name="cbg_mood_glass">Kaca</string>
+    <string name="cbg_mood_soft">Lembut</string>
+    <string name="cbg_mood_vivid">Hidup</string>
+    <string name="cbg_mood_full">Penuh</string>
+    <string name="cbg_fine_tune">Penyetelan halus</string>
+    <string name="cbg_fine_tune_summary">Bayangan teks %1$d%%, kaca %2$d%%</string>
+</resources>

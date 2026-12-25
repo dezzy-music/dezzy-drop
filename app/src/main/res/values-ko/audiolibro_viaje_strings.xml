@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="audiolibro_viaje_shelf">내 책장</string>
+    <string name="audiolibro_viaje_pick">스와이프로 책을 고르고 탭해서 여세요</string>
+    <string name="audiolibro_viaje_resume">%1$d장에서 계속 듣기</string>
+    <plurals name="audiolibro_viaje_chapters">
+        <item quantity="other">챕터 %1$d개</item>
+    </plurals>
+</resources>

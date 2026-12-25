@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="customise_font">Font</string>
+    <string name="customise_font_open_customizer">Buka penyesuai font</string>
+    <string name="customise_font_default">Default</string>
+    <string name="customise_font_sample">Sedang diputar · ABC 123</string>
+    <string name="customise_font_import">Impor font</string>
+    <string name="customise_font_file_help">Pilih file .ttf atau .otf hingga 32 MB.</string>
+    <string name="customise_font_missing">Font impor tidak tersedia di perangkat ini. Impor ulang untuk menggunakannya lagi.</string>
+    <string name="customise_font_invalid">File ini bukan font yang didukung. Pilih file .ttf atau .otf.</string>
+    <string name="customise_font_too_large">Ukuran font melebihi batas 32 MB.</string>
+    <string name="customise_font_storage_error">Tidak dapat membuka pemilih file atau menyimpan setelan font.</string>
+    <string name="customise_font_role_heading">Judul</string>
+    <string name="customise_font_role_subheading">Subjudul</string>
+    <string name="customise_font_role_global">Global</string>
+    <string name="customise_font_follow_global">Sama dengan Global</string>
+    <string name="customise_font_following_value">%1$s · Global</string>
+    <string name="customise_font_picker_title">Font %1$s</string>
+    <string name="customise_font_reset_role">Atur ulang font %1$s</string>
+    <string name="customise_font_style_bold">Tebal</string>
+    <string name="customise_font_style_italic">Miring</string>
+    <string name="customise_font_kind_variable">Variabel</string>
+    <string name="customise_font_single_style">Hanya reguler</string>
+    <string name="customise_font_meta_pair">%1$s · %2$s</string>
+    <string name="customise_font_summary_custom">%1$s · peran kustom</string>
+    <string name="customise_font_preview_heading">Halo</string>
+    <string name="customise_font_preview_subheading">Baru diputar</string>
+    <string name="customise_font_preview_track_1">Midnight Echoes</string>
+    <string name="customise_font_preview_artist_1">Dezzy Mix</string>
+    <string name="customise_font_preview_track_2">Velvet Horizon</string>
+    <string name="customise_font_preview_artist_2">Night Drive</string>
+    <string name="customise_font_preview_track_3">Soft Static</string>
+    <string name="customise_font_preview_artist_3">Lo-Fi Sessions</string>
+</resources>

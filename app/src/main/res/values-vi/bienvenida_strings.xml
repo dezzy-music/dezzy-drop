@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="intro_lang_title">Chúng ta dùng ngôn ngữ nào?</string>
+    <string name="intro_lang_sub">Bạn có thể đổi bất cứ lúc nào.</string>
+    <string name="intro_lang_phone">Ngôn ngữ điện thoại của bạn</string>
+    <string name="intro_face_title">Bạn muốn giao diện nào?</string>
+    <string name="intro_face_sub">Cùng một ứng dụng, cùng kho nhạc. Chỉ khác thiết kế. Cả hai đều dùng được với hình nền ảnh.</string>
+    <string name="intro_face_mochy_desc">Đen, hiệu ứng kính, thanh nổi</string>
+    <string name="intro_face_dezzy_desc">Ấm áp, theo màu sắc bản nhạc của bạn</string>
+    <string name="intro_face_use_mochy">Dùng Mochy</string>
+    <string name="intro_face_use_dezzy">Dùng Dezzy</string>
+    <string name="intro_face_full_hint">Chạm một mẫu để xem toàn màn hình</string>
+    <string name="intro_face_swipe">Vuốt để xem giao diện còn lại.</string>
+    <string name="intro_look_title">Tùy biến theo ý bạn</string>
+    <string name="intro_look_sub">Hình nền và màu sắc. Hoặc bỏ qua và tiếp tục.</string>
+    <string name="intro_look_image">Ảnh của bạn</string>
+    <string name="intro_look_image_failed">Không thể dùng ảnh đó. Hãy thử ảnh khác.</string>
+</resources>

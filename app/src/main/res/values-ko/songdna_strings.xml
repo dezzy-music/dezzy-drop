@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="songdna_title">곡 DNA</string>
+    <string name="songdna_menu_subtitle">이 곡과의 이야기와 닮은 곡</string>
+    <string name="songdna_unavailable">이 곡은 이용할 수 없어요</string>
+    <string name="songdna_local_note">기기에 있는 곡이라 아는 정보만 보여 드려요.</string>
+    <string name="songdna_story_title">이 곡과의 이야기</string>
+    <string name="songdna_stat_times">회</string>
+    <string name="songdna_stat_listened">들음</string>
+    <string name="songdna_stat_month">가장 많이 들은 달</string>
+    <string name="songdna_see_story">이 곡과의 이야기 보기</string>
+    <string name="songdna_never_title">아직 들어 보지 않았어요</string>
+    <string name="songdna_never_body">몇 번 들어 보면 횟수와 시기가 여기에 표시돼요.</string>
+    <string name="songdna_similar">닮은 곡</string>
+    <string name="songdna_mix_title">닮은 곡</string>
+    <string name="songdna_your_artist">내 아티스트</string>
+    <string name="songdna_related_artist">관련 아티스트</string>
+    <string name="songdna_change_cd">관련 아티스트 바꾸기</string>
+    <string name="songdna_change_title">관련 아티스트 변경</string>
+    <string name="songdna_change_note">YouTube Music이 %1$s에 대해 반환한 아티스트만 표시돼요.</string>
+    <string name="songdna_affinity_1">YouTube Music에서 가장 가까운 아티스트</string>
+    <string name="songdna_affinity_2">두 번째로 가까운 아티스트</string>
+    <string name="songdna_affinity_3">세 번째로 가까운 아티스트</string>
+    <string name="songdna_affinity_n">YouTube Music 관련 아티스트</string>
+    <string name="songdna_mix_numbers">관련 아티스트 %1$d명 · 믹스 %2$d곡</string>
+    <string name="songdna_saved">"%1$s"(으)로 저장했어요</string>
+    <string name="songdna_reason_artist">같은 아티스트</string>
+    <string name="songdna_reason_related">관련 아티스트</string>
+    <string name="songdna_reason_genre">같은 장르</string>
+    <string name="songdna_helix_cd">두 아티스트를 잇는 이중 나선</string>
+    <string name="songdna_searching">닮은 아티스트를 찾는 중…</string>
+    <string name="songdna_no_internet">인터넷 없음</string>
+    <string name="songdna_offline_title">연결 없음</string>
+    <string name="songdna_offline_body">이 곡과의 이야기는 남아 있어요. 믹스에는 인터넷이 필요해요.</string>
+    <string name="songdna_no_mix">아직 비슷한 곡을 찾지 못했어요.</string>
+    <string name="songdna_local_label">내 휴대폰의 곡</string>
+    <string name="songdna_local_file">내 휴대폰의 파일</string>
+    <string name="songdna_local_body">YouTube Music에 없는 곡이라 믹스가 없어요. 감상 기록은 그대로 저장돼요.</string>
+    <string name="songdna_story_seen">이미 들어 본 곡이에요</string>
+    <string name="songdna_story_rank_first">%1$s의 곡 중 가장 많이 들은 곡이에요.</string>
+    <string name="songdna_story_rank">%2$s의 곡 중 %1$d번째로 많이 들은 곡이에요.</string>
+    <string name="songdna_story_only_this">이 곡만으로</string>
+    <string name="songdna_first_label">처음 들은 날</string>
+    <string name="songdna_last_time">마지막 재생</string>
+    <string name="songdna_story_tap">탭해서 계속</string>
+    <string name="songdna_story_strong">가장 많이 들었던 달</string>
+    <string name="songdna_story_window">최근 12개월. %1$s %2$d년부터 들어 왔어요.</string>
+    <string name="songdna_story_share_title">공유하기</string>
+    <string name="songdna_open_mix">믹스 열기</string>
+    <string name="songdna_see_in_tm">타임머신에서 %1$s 보기</string>
+    <string name="songdna_dur_h">%1$d시간</string>
+    <string name="songdna_unit_hm">시간 %1$d분</string>
+    <plurals name="songdna_plays">
+        <item quantity="other">%d회</item>
+    </plurals>
+    <plurals name="songdna_story_times_dot">
+        <item quantity="other">회.</item>
+    </plurals>
+    <plurals name="songdna_story_in_one_month">
+        <item quantity="other">한 달 동안 %d회.</item>
+    </plurals>
+    <string name="songdna_card_badge">곡 DNA</string>
+    <string name="songdna_card_similar">%1$s 느낌과 닮음</string>
+    <string name="songdna_card_cd">곡 DNA 카드: %1$s</string>
+    <string name="songdna_show_name">내 이름 표시</string>
+    <string name="songdna_show_name_desc">카드에 내 이름이 들어가요</string>
+    <string name="songdna_to_friend">친구에게</string>
+    <string name="songdna_to_wall">내 담벼락에</string>
+    <string name="songdna_save_image">이미지 저장</string>
+    <string name="songdna_pick_friend">친구 선택</string>
+    <string name="songdna_no_friends">아직 친구가 없어요</string>
+    <string name="songdna_share_failed">공유하지 못했어요</string>
+    <string name="songdna_posted">게시했어요</string>
+    <string name="songdna_image_saved">이미지를 저장했어요</string>
+    <string name="songdna_share_text">%1$s, Dezzy 곡 DNA</string>
+    <string name="songdna_family_body">%1$s, 관련 아티스트, 같은 장르의 곡들이에요.</string>
+    <string name="songdna_first_body">처음 들은 시각: %1$s.</string>
+    <string name="songdna_hear_family">패밀리 재생</string>
+    <string name="songdna_hear_mix">믹스 재생</string>
+    <string name="songdna_listened_with_you">함께한 시간</string>
+    <string name="songdna_moment_dawn">새벽에 어울리는 곡</string>
+    <string name="songdna_moment_morning">아침에 어울리는 곡</string>
+    <string name="songdna_moment_afternoon">오후에 어울리는 곡</string>
+    <string name="songdna_moment_night">밤에 어울리는 곡</string>
+    <string name="songdna_moment_body">%1$s %2$s이(가) 가장 자주 찾은 시간이에요.</string>
+    <string name="songdna_month_yours">%1$s은(는) 이 곡으로 가득했어요</string>
+    <string name="songdna_number">나의 %1$d위</string>
+    <string name="songdna_number_two_body">%1$s의 곡 중에서는 %2$s만 앞서 있어요.</string>
+    <string name="songdna_number_body">%1$s의 곡 중에서예요. 1위는 %2$s이에요.</string>
+    <string name="songdna_other_artist">다른 아티스트</string>
+    <string name="songdna_partner_body">%1$s 느낌과 비슷해요.</string>
+    <string name="songdna_save_photo">사진 저장</string>
+    <string name="songdna_week_of">%1$s 주간</string>
+    <string name="songdna_week_one_day">모두 같은 날에 들었어요: %1$s.</string>
+    <plurals name="songdna_family_count">
+        <item quantity="other">연관 곡 %d개</item>
+    </plurals>
+    <plurals name="songdna_month_body">
+        <item quantity="other">그 달에 %d회. 칸이 두꺼울수록 더 자주 들었어요.</item>
+    </plurals>
+    <plurals name="songdna_partner_yours">
+        <item quantity="other">이미 %d곡이 보관함에 있어요.</item>
+    </plurals>
+    <plurals name="songdna_times_word">
+        <item quantity="other">회</item>
+    </plurals>
+    <plurals name="songdna_week_best">
+        <item quantity="other">그중 %1$d회는 %2$s에 들었어요.</item>
+    </plurals>
+    <plurals name="songdna_with_you">
+        <item quantity="other">함께 %d회</item>
+    </plurals>
+</resources>

@@ -122,7 +122,8 @@ class CatalogFeed @Inject constructor(
                 val url = safeUrl(item?.optString("url").orEmpty())?.toString() ?: return@mapNotNull null
                 val format = item?.optString("format").orEmpty()
                 if (format !in setOf("manifest", "pack", "zip")) return@mapNotNull null
-                PackItem(url, format == "manifest", item?.optString("name")?.take(100) ?: repo, null, null, null, null, url)
+                fun said(key: String) = item?.optString(key)?.trim()?.take(100)?.takeIf(String::isNotEmpty)
+                PackItem(url, format == "manifest", said("module") ?: said("name") ?: repo, said("moduleId"), said("version"), null, null, url)
             }
             val kind = row.optString("kind")
             val isMovieRepo = kind == "cloudstream" || kind == "stream_repo"
@@ -132,7 +133,9 @@ class CatalogFeed @Inject constructor(
                     .plus((0 until minOf(assets.length(), 24)).asSequence().map { assets.optJSONObject(it)?.optString("url").orEmpty() })
                     .mapNotNull(::movieRepositoryAddress).firstOrNull()
             } else null
-            val available = if (isMovieRepo) movieRepository != null else row.optBoolean("available") && items.isNotEmpty()
+            // some modules can't be added from here (they are an app of their own or need a server), their project page says how
+            val pageOnly = !isMovieRepo && items.isEmpty()
+            val available = if (isMovieRepo) movieRepository != null else row.optBoolean("available") || pageOnly
             val asset = items.singleOrNull()
             val labels = row.optJSONArray("modules") ?: JSONArray()
             val modules = List(minOf(labels.length(), 24)) { labels.optString(it).take(80) }.filter(String::isNotBlank)
@@ -141,7 +144,7 @@ class CatalogFeed @Inject constructor(
             FeedModule(
                 id = (repo + path.takeIf(String::isNotEmpty)?.let { "/$it" }.orEmpty()).lowercase().replace(Regex("[^a-z0-9._-]"), "~"),
                 name = modules.singleOrNull() ?: row.optString("name", repo).take(100),
-                moduleId = null, version = null, author = row.optString("author", repo.substringBefore('/')).take(80),
+                moduleId = asset?.moduleId, version = asset?.version, author = row.optString("author", repo.substringBefore('/')).take(80),
                 description = details.joinToString("\n\n"), blurb = summary.ifBlank { modules.joinToString(", ") },
                 kind = when (kind) { "theme" -> FeedKind.Look; "source" -> FeedKind.Source; else -> FeedKind.Other },
                 tags = listOf(context.getString(when (kind) {
@@ -158,6 +161,7 @@ class CatalogFeed @Inject constructor(
                 icon = safeUrl(row.optString("image"))?.toString(), banner = null, previews = emptyList(),
                 install = when {
                     isMovieRepo -> FeedInstall.Link
+                    pageOnly -> FeedInstall.Web
                     items.size > 1 -> FeedInstall.Pack
                     asset?.isLink == true -> FeedInstall.Link
                     else -> FeedInstall.Zip

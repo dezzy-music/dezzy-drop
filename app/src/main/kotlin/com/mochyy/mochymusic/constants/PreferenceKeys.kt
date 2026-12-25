@@ -305,6 +305,8 @@ val InfiniteQueueKey = booleanPreferencesKey("infiniteQueue")
 
 val SetupCompletedKey = booleanPreferencesKey("setupCompleted")
 /** the terms of use version agreed to on the first page after the welcome */
+/** how late the sound is heard in Rebound, in ms, for wireless headphones */
+val ReboundSyncKey = intPreferencesKey("reboundSyncMs")
 val AppTermsAcceptedKey = intPreferencesKey("appTermsAccepted")
 /** the essential pack picked while setting up (a pack id, or a module id from a plain zip); it rides along in backups so a restore knows it has one */
 val EssentialPackKey = stringPreferencesKey("essentialPack")

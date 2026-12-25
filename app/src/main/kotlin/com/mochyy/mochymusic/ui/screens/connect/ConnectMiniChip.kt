@@ -80,7 +80,7 @@ fun MiniConnectChipView(chip: MiniConnectChip, x: Dp, pillHeight: Dp, progress: 
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Box(Modifier.size(8.dp).clip(CircleShape).background(Color(0xFFFFC2A3)))
-            ConnectText(chip.name, Modifier.padding(start = 8.dp), size = 12.sp, weight = FontWeight.SemiBold, maxLines = 1)
+            ConnectText(chip.name, Modifier.padding(start = 8.dp), size = 12.sp, weight = FontWeight.SemiBold, color = Color.White, maxLines = 1)
         }
     }
 }

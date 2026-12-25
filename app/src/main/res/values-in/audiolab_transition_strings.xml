@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="xmix_title">Crossfade</string>
+    <string name="xmix_off_desc">Membosankan sekali</string>
+    <string name="xmix_auto">Crossfade Otomatis</string>
+    <string name="xmix_auto_desc">Paduan halus %1$d detik dari setiap lagu ke lagu berikutnya</string>
+    <string name="xmix_manual">Crossfade Manual</string>
+    <string name="xmix_manual_desc">Atur crossfade kustom</string>
+    <string name="xmix_crossmix">CrossMix</string>
+    <string name="xmix_crossmix_desc">Gaya DJ: membaca tempo, ketukan, kunci nada, energi, dan letak vokal tiap lagu, lalu memilih 1 dari 27 transisi yang pas agar dua vokal tidak saling bertumpuk</string>
+    <string name="xmix_crossmix_desc_unavailable">Masih disetel, jadi belum bisa diaktifkan. Mix gaya DJ yang membaca tempo, ketukan, kunci nada, dan vokal tiap lagu</string>
+    <string name="xmix_gapless">Pertahankan album tanpa jeda</string>
+    <string name="xmix_gapless_desc">Trek album yang menyambung langsung diputar utuh tanpa dicampur</string>
+    <string name="xmix_art_transition">Transisi sampul</string>
+    <string name="xmix_art_transition_desc">Sampul memudar perlahan saat lagu bercampur</string>
+    <string name="xmix_mini_art_transition">Transisi sampul di pemutar mini</string>
+    <string name="xmix_mini_art_transition_desc">Hal yang sama di pemutar mini</string>
+    <string name="xmix_transport_title">Transisi jeda, putar, maju, dan mundur</string>
+    <string name="xmix_fade_enable">Aktifkan fade</string>
+    <string name="xmix_fade_enable_desc">Memelankan musik saat jeda atau lewati, lalu menguatkannya saat diputar</string>
+    <string name="xmix_layered_effect">Efek berlapis</string>
+    <string name="xmix_layered_effect_desc">Efek CrossMix di atas fade, seperti jejak gema atau piringan berputar balik</string>
+    <string name="xmix_choose_effect">Pilih efek</string>
+    <string name="xmix_effect_echo">Gema</string>
+    <string name="xmix_effect_rewind">Putar balik</string>
+    <string name="xmix_effect_tape_stop">Berhenti pita</string>
+    <string name="xmix_effect_far_away">Memudar ke jauh</string>
+    <string name="xmix_effect_reverb">Sapuan reverb</string>
+    <string name="xmix_effect_filter">Sapuan filter</string>
+    <string name="xmix_test_title">Uji pada lagu ini</string>
+</resources>

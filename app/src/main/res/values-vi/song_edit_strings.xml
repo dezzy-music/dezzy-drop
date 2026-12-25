@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="song_edit_lyrics_lines">
+        <item quantity="other">%1$s · %2$d dòng</item>
+    </plurals>
+    <string name="song_edit_lyrics_source">%1$s · %2$s</string>
+    <string name="song_edit_speed_value">%1$s×</string>
+    <string name="song_edit_speed_min">0.25×</string>
+    <string name="song_edit_speed_max">5×</string>
+    <string name="song_edit_album">Album</string>
+    <string name="song_edit_video">Video</string>
+    <string name="song_edit_video_auto">Dezzy tự tìm</string>
+    <string name="video_pick_auto">Để Dezzy tự tìm</string>
+</resources>

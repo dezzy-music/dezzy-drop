@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="livetv_tv_opening">Membuka di TV…</string>
+    <string name="livetv_tv_timeout">TV terlalu lama membuka saluran ini. Saluran tetap diputar di ponselmu.</string>
+    <string name="livetv_tv_close">Tutup</string>
+</resources>

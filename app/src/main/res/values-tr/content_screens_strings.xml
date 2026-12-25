@@ -28,7 +28,7 @@
     <string name="update_status_failed">Güncellemeler denetlenemedi</string>
     <string name="update_status_offline">Çevrimdışı mı?</string>
     <string name="update_action_try_again">TEKRAR DENE</string>
-    <string name="update_install_permission_error">mochy için \"Bilinmeyen uygulamaları yükle\" iznini ver, sonra buradaki Yükle\'ye tekrar dokun.</string>
+    <string name="update_install_permission_error">Dezzy için \"Bilinmeyen uygulamaları yükle\" iznini ver, sonra buradaki Yükle\'ye tekrar dokun.</string>
     <string name="update_back_desc">Geri</string>
     <string name="update_changelog">Değişiklikler</string>
     <string name="update_to_be_installed">Yüklenecek -</string>
@@ -98,6 +98,31 @@
     <string name="album_more_by_this_artist">Bu sanatçıdan daha fazla</string>
     <string name="album_other_versions">Diğer sürümler</string>
     <string name="album_releases_for_you">Senin için çıkanlar</string>
-    <string name="album_explicit_tag">Açık sözlü</string>
+    <string name="album_explicit_tag">Sansürsüz</string>
     <string name="album_load_failed">Bu albüm yüklenemedi. Tekrar denemek için dokun</string>
+    <string name="about_license_offline_title">GNU General Public License v3.0</string>
+    <string name="about_license_offline_subtitle">GPL-3.0 lisansının tamamını çevrimdışı oku</string>
+    <string name="about_license_loading">Lisans metni yükleniyor…</string>
+    <string name="about_license_open_online">GitHub\'da görüntüle →</string>
+    <string name="about_license_failed">Gömülü lisans dosyası okunamadı.</string>
+    <string name="playlist_menu_duplicates">Yinelenenleri kaldır</string>
+    <string name="playlist_menu_duplicates_desc">Burada birden fazla kez bulunan şarkıları incele</string>
+    <string name="duplicates_looking">İki kez bulunan şarkılar aranıyor…</string>
+    <string name="duplicates_none">Bu çalma listesindeki her şarkı yalnızca bir kez yer alıyor.</string>
+    <string name="duplicates_hint">İşaretli kopyalar kaldırılır. Aynı şarkının tekrarı senin için işaretlenir; müzik videosu gibi diğer sürümler işaretlemedikçe kalır.</string>
+    <string name="duplicates_group">%1$s · %2$s</string>
+    <string name="duplicates_row_first">Listede ilk · #%1$d</string>
+    <string name="duplicates_row_same">Aynı şarkı tekrar · #%1$d</string>
+    <string name="duplicates_row_video">Müzik videosu · #%1$d</string>
+    <string name="duplicates_row_version">Başka sürüm · #%1$d</string>
+    <string name="duplicates_nothing_ticked">Kaldırmak için bir kopya işaretle</string>
+    <string name="duplicates_removing">Kaldırılıyor…</string>
+    <plurals name="duplicates_remove">
+        <item quantity="one">%d şarkıyı kaldır</item>
+        <item quantity="other">%d şarkıyı kaldır</item>
+    </plurals>
+    <plurals name="duplicates_removed">
+        <item quantity="one">%2$s içinden %1$d yineleme kaldırıldı</item>
+        <item quantity="other">%2$s içinden %1$d yineleme kaldırıldı</item>
+    </plurals>
 </resources>

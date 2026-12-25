@@ -32,6 +32,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -124,6 +125,7 @@ class LiveChannelActivity : ComponentActivity() {
         }
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
+                LiveOnTv.watching = url
                 CastHub.channelOpened(url, name, logo)
                 LiveOnTv.url.collect {
                     onTv = it == url
@@ -136,6 +138,8 @@ class LiveChannelActivity : ComponentActivity() {
     @Composable
     private fun Page() {
         var controls by remember { mutableStateOf(true) }
+        val tvPlaying by LiveOnTv.playing.collectAsState()
+        val failure by LiveOnTv.failure.collectAsState()
         // each touch counts again
         var touched by remember { mutableStateOf(0) }
         val stay = !seen || failed || onTv || !playing
@@ -166,8 +170,10 @@ class LiveChannelActivity : ComponentActivity() {
                 if (seen) ShimmerBone(Modifier.align(Alignment.BottomCenter).safeDrawingPadding().padding(bottom = 22.dp).width(120.dp).height(5.dp), CircleShape)
                 else ShimmerBone(Modifier.align(Alignment.Center).fillMaxWidth().aspectRatio(16f / 9f), RectangleShape)
             }
-            if (onTv) Notice(R.string.livetv_on_tv, R.string.livetv_watch_here) { LiveOnTv.backToPhone() }
+            if (onTv) Notice(if (tvPlaying) R.string.livetv_on_tv else R.string.livetv_tv_opening, R.string.livetv_watch_here) { LiveOnTv.backToPhone() }
             else if (failed) Notice(R.string.livetv_channel_failed, R.string.livetv_retry) { retry() }
+
+            failure?.takeIf { it.url == url && !onTv }?.let { TvFailure(it.text) }
 
             AnimatedVisibility(controls || stay, enter = fadeIn(), exit = fadeOut()) {
                 Box(Modifier.fillMaxSize()) {
@@ -223,6 +229,26 @@ class LiveChannelActivity : ComponentActivity() {
                 stringResource(action), color = Color.Black, fontSize = 14.sp, fontWeight = FontWeight.SemiBold,
                 modifier = Modifier.padding(top = 14.dp).clip(CircleShape).background(Color.White).clickable(onClick = onClick).padding(horizontal = 20.dp, vertical = 12.dp),
             )
+        }
+    }
+
+    // the tv couldn't open it: said here, over the channel that goes on on the phone
+    @Composable
+    private fun androidx.compose.foundation.layout.BoxScope.TvFailure(text: Int) {
+        Row(
+            Modifier.align(Alignment.BottomCenter).safeDrawingPadding().padding(horizontal = 16.dp, vertical = 40.dp)
+                .clip(androidx.compose.foundation.shape.RoundedCornerShape(22.dp)).background(Color(0xF01C1C20)).padding(start = 18.dp, top = 8.dp, bottom = 8.dp, end = 4.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text(stringResource(text), color = Color.White, fontSize = 14.sp, modifier = Modifier.weight(1f, fill = false))
+            Text(
+                stringResource(R.string.livetv_retry), color = Color.Black, fontSize = 13.sp, fontWeight = FontWeight.SemiBold,
+                modifier = Modifier.padding(start = 12.dp).clip(CircleShape).background(Color.White).clickable {
+                    LiveOnTv.forgetFailure()
+                    if (!CastHub.channelAgain(url, name, logo)) CastHub.castChannel(this@LiveChannelActivity, url, name, logo)
+                }.padding(horizontal = 16.dp, vertical = 12.dp),
+            )
+            Round(R.drawable.close, R.string.livetv_tv_close) { LiveOnTv.forgetFailure() }
         }
     }
 
@@ -386,12 +412,16 @@ class LiveChannelActivity : ComponentActivity() {
     }
 
     override fun onStop() {
+        if (LiveOnTv.watching == url) LiveOnTv.watching = null
         release()
         super.onStop()
     }
 
     override fun onDestroy() {
-        if (isFinishing) CastHub.channelClosed(url)
+        if (isFinishing) {
+            CastHub.channelClosed(url)
+            LiveOnTv.forgetFailure()
+        }
         super.onDestroy()
     }
 

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mapv2_today">BUGÜN DÜNYADA</string>
+    <string name="mapv2_progress">%1$d ülke içinden</string>
+    <string name="mapv2_number_ones">Birinciler</string>
+    <string name="mapv2_your_music">Müziğin · %1$d</string>
+    <string name="mapv2_checking_music">Müziğin listelerde aranıyor…</string>
+    <string name="mapv2_no_matches">Şarkıların henüz bu listelerde yok. Dünyanın birincilerini keşfet.</string>
+    <string name="mapv2_unavailable">Listeler kullanılamıyor</string>
+    <string name="mapv2_offline">Çevrimdışı</string>
+    <string name="mapv2_try_later">Bağlantı olduğunda ülke listeleri burada görünecek.</string>
+    <string name="mapv2_saved">Kayıtlı listeler gösteriliyor. Tekrar erişildiğinde güncellenecek.</string>
+    <string name="mapv2_country_rank">%1$s · No. %2$d</string>
+    <string name="mapv2_country_empty">Bu ülke için henüz liste yok.</string>
+    <string name="mapv2_youtube_music">YouTube Music</string>
+    <string name="mapv2_country_top">TOP %1$d · BUGÜN</string>
+    <string name="mapv2_preparing">Şarkılar getiriliyor…</string>
+    <string name="mapv2_unplayable">Bazı şarkılar çalınmak için bulunamadı.</string>
+    <string name="mapv2_artist_streams">%1$s · son gün %2$s dinleme</string>
+    <string name="expv2_duration">%1$d sa %2$d dk</string>
+    <string name="expv2_top_song">%1$s birincisi: %2$s</string>
+    <string name="expv2_one_year">1 yıl önce</string>
+    <string name="expv2_no_past">Bir yıl önce dinlediklerin burada görünecek.</string>
+    <string name="expv2_no_week">Haftanı görmek için biraz dinle.</string>
+    <string name="expv2_no_book">Bir kitaba başla ve devam etmek için buraya dön.</string>
+    <string name="expv2_resume">DİNLEMEYE DEVAM ET</string>
+    <string name="expv2_today_experience">BUGÜN · %1$s</string>
+    <string name="expv2_world_headline">%1$d ülkede\nneler çalıyor</string>
+</resources>

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dj_card_tagline">DJ\'in · %1$s</string>
+    <string name="dj_card_today">Bugün %1$s çalıyorum.</string>
+    <string name="dj_card_join3">%1$s, %2$s ve %3$s</string>
+    <string name="dj_card_today_none">Oturumunu dinlediklerinden oluşturuyorum.</string>
+    <string name="dj_card_today_short">Bugün: %1$s ve %2$d tane daha</string>
+    <string name="dj_card_today_short_one">Bugün: %1$s</string>
+    <string name="dj_card_mood_cd">Bir ruh hali seç, şu an %1$s</string>
+    <string name="dj_card_open_cd">DJ\'in, kabini aç</string>
+    <string name="dj_card_on_air">Yayında · %1$s</string>
+    <string name="dj_card_open">Kabini aç</string>
+    <string name="dj_card_of">%1$d / %2$d</string>
+    <string name="dj_card_follows">Sıradaki: %1$s.</string>
+    <plurals name="dj_card_talk_in">
+        <item quantity="one">%1$d şarkı sonra tekrar konuşacağım.</item>
+        <item quantity="other">%1$d şarkı sonra tekrar konuşacağım.</item>
+    </plurals>
+    <string name="dj_card_end_title">Oturum bitirilsin mi?</string>
+    <string name="dj_card_end_body">Müzik çalmaya devam eder, DJ sadece konuşmayı bırakır.</string>
+    <string name="dj_card_keep">Devam et</string>
+    <string name="dj_card_first_label">DJ\'inle tanış</string>
+    <string name="dj_card_first_title">Merhaba, ben\nsenin DJ\'inim</string>
+    <string name="dj_card_first_body">Dinlediklerinden oturumlar oluşturup şarkılar arasında konuşurum. Kendi anahtarlarını getirirsin.</string>
+    <string name="dj_card_first_short">Kendi anahtarlarınla</string>
+    <string name="dj_card_meet">Tanış</string>
+    <string name="dj_card_offline_tag">DJ\'in · %1$s · çevrimdışı</string>
+    <string name="dj_card_offline_title">Bağlantı yok</string>
+    <string name="dj_card_offline_body">Kayıtlı müziğini çalarım, ağ geldiğinde sesimle geri dönerim.</string>
+    <string name="dj_card_offline_start">Kayıtlı müzikle başla</string>
+    <string name="dj_card_offline_none">DJ\'in oturumunu kurabilmesi için bağlan</string>
+    <string name="dj_card_offline_short">Kayıtlı müziğin çalmaya devam ediyor</string>
+</resources>

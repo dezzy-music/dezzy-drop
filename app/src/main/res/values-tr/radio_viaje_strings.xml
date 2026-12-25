@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="radio_viaje_enter">%1$s ülkesine gir</string>
+    <string name="radio_viaje_tap_country">Dünyayı döndür ve bir ülkeye dokun</string>
+    <string name="radio_viaje_spin_hint">Gezegeni döndürmek için sürükle. Bıraktığında ortadaki ülke işaretlenir.</string>
+    <string name="radio_viaje_antenna_hint">Antenler arasında geçmek için kaydır, dinlemek için birine dokun</string>
+    <string name="radio_viaje_city">%1$s şehrini keşfet</string>
+    <string name="radio_viaje_all">Tam liste</string>
+    <string name="radio_viaje_map">Harita</string>
+    <string name="radio_viaje_menu">Menü</string>
+    <plurals name="radio_viaje_stations">
+        <item quantity="one">%1$s istasyon</item>
+        <item quantity="other">%1$s istasyon</item>
+    </plurals>
+</resources>

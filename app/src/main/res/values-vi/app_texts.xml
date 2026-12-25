@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="txt_all_time_history_is_up">Lịch sử mọi thời đại đã cập nhật (%1$d lượt nghe đã lưu trữ).</string>
+    <string name="txt_another_import_is_still_running">Một lần nhập khác vẫn đang chạy.</string>
+    <string name="txt_audiobook_playing">Đang phát sách nói</string>
+    <string name="txt_backdrop">Phông nền</string>
+    <string name="txt_beat_matched">, khớp nhịp</string>
+    <string name="txt_bloom">Nở rộ</string>
+    <string name="txt_cheerful">Vui tươi</string>
+    <string name="txt_cinema_poster">Áp phích phim</string>
+    <string name="txt_classic_preview_line_1">Dưới ánh đèn thành phố</string>
+    <string name="txt_classic_preview_line_2">Tôi tìm em trong màn đêm</string>
+    <string name="txt_classic_preview_line_3">Và chẳng thấy bóng em đâu</string>
+    <string name="txt_classic_preview_line_4">Người của đêm khuya, hãy quay về</string>
+    <string name="txt_compact_75">Gọn (75%)</string>
+    <string name="txt_deep_announcer">Phát thanh viên trầm</string>
+    <string name="txt_downlifter">Hạ cao trào</string>
+    <string name="txt_dub">Dub</string>
+    <string name="txt_elevenlabs_isn_t_responding">ElevenLabs không phản hồi (%1$d)</string>
+    <string name="txt_everything_is_up_to_date">Mọi thứ đã cập nhật (%1$d lượt nghe đã lưu trữ).</string>
+    <string name="txt_fade_to_far">Mờ dần ra xa</string>
+    <string name="txt_failed_to_load_charts">Không thể tải bảng xếp hạng: %1$s</string>
+    <string name="txt_failed_to_load_more">Không thể tải thêm: %1$s</string>
+    <string name="txt_flagship">Chủ lực</string>
+    <string name="txt_friendly">Thân thiện</string>
+    <string name="txt_full_video">Video đầy đủ</string>
+    <string name="txt_genre_desc_african">Âm nhạc của cả một lục địa, không chỉ một thanh âm: Afrobeats từ Lagos và Accra, amapiano từ Nam Phi, highlife, soukous và Afrobeat chính gốc — phong cách kèn đồng mang tính chính trị mà Fela Kuti xây dựng ở Nigeria thập niên 1970.</string>
+    <string name="txt_genre_desc_arabic">Từ tarab giao hưởng của Umm Kulthum và Abdel Halim Hafez đến pop Khaleeji hiện đại và mahraganat Ai Cập. Xây dựng trên maqam — hệ thống điệu thức với các quãng nhỏ hơn nửa cung phương Tây.</string>
+    <string name="txt_genre_desc_chill">Nhịp độ chậm, nhẹ nhàng — downtempo điện tử, indie êm dịu, soul tĩnh lặng và nhịp lo-fi. Ý tưởng bắt nguồn từ phòng chill-out của các câu lạc bộ thập niên 90 bên cạnh sàn nhảy.</string>
+    <string name="txt_genre_desc_dance_electronic">Âm nhạc làm từ máy móc cho những căn phòng đông người — house Chicago và techno Detroit thập niên 80, tiếp đến là rave, trance, garage, dubstep và mọi thứ từ các lễ hội âm nhạc.</string>
+    <string name="txt_genre_desc_decades">Danh mục theo từng thời kỳ. Mỗi thập niên gom lại những bài từng lên bảng xếp hạng và những ca khúc sống mãi với thời gian.</string>
+    <string name="txt_genre_desc_energize">Những bản nhạc nhanh, giàu năng lượng khi bạn cần vực dậy tinh thần — dance, pop-punk, điện tử sân khấu lớn và hip-hop nhịp nhanh.</string>
+    <string name="txt_genre_desc_feel_good">Âm nhạc ấm áp, điệu trưởng, vui vẻ chân thành từ soul, funk, disco và pop tươi sáng qua nhiều thập niên.</string>
+    <string name="txt_genre_desc_folk_acoustic">Ca khúc dẫn dắt bởi giọng hát và nhạc cụ mộc, từ ballad truyền thống qua làn sóng hồi sinh thập niên 60 — Dylan, Baez, Nick Drake — đến các ca sĩ-nhạc sĩ hiện đại.</string>
+    <string name="txt_genre_desc_gaming">Nhạc đồng hành cho các phiên chơi dài — điện tử, synthwave, metal, phonk và nhạc nền trò chơi giao hưởng.</string>
+    <string name="txt_genre_desc_hip_hop">Từ các bữa tiệc đường phố ở Bronx thập niên 1970 nơi DJ Kool Herc lặp lại đoạn break của đĩa funk, vươn lên thành dòng nhạc đại chúng số một thế giới.</string>
+    <string name="txt_genre_desc_j_pop">Nhạc đại chúng Nhật Bản như một hệ sinh thái riêng biệt — nhóm thần tượng, nhạc anime và phim truyền hình, sự trở lại của city pop thập niên 80.</string>
+    <string name="txt_genre_desc_latin">Reggaeton, salsa, bachata, cumbia, nhạc vùng miền Mexico và pop Latin — truyền thống vùng Caribe, Nam Mỹ và Mexico nay đứng vững trên bảng xếp hạng toàn cầu.</string>
+    <string name="txt_genre_desc_party">Nhạc sàn nhảy: house, hip-hop, Latin, Afrobeats và pop mà ai cũng thuộc lời. Xếp bài cho cả căn phòng chứ không chỉ cho tai nghe.</string>
+    <string name="txt_genre_desc_pop">Bất cứ thứ gì đang là xu hướng chính thống. Được định nghĩa bằng mục đích tiếp cận tối đa, xây dựng trên giai điệu bắt tai và luôn hấp thu tinh hoa từ các thể loại khác.</string>
+    <string name="txt_genre_desc_r_b_soul">Rhythm and blues từ thập niên 1940, rồi soul mang kỹ thuật gospel vào nhạc thế tục — Motown, Stax, Philadelphia. R&amp;B đương đại giữ chất giọng truyền thống trên nền điện tử chậm hơn.</string>
+    <string name="txt_genre_desc_sad">Âm nhạc để ngồi lại với nỗi buồn thay vì xua đi — ballad, nhạc thất tình, slowcore và indie u sầu.</string>
+    <string name="txt_genre_desc_soundtracks_musicals">Âm nhạc viết để phục vụ tác phẩm khác — nhạc phim, nhạc kịch sân khấu và nhạc nền trò chơi.</string>
+    <string name="txt_genre_desc_workout">Nhạc theo nhịp để tập luyện — thường 120–150 BPM, gần với nhịp chạy bộ của đa số mọi người. Hip-hop, EDM, hard rock và drill.</string>
+    <string name="txt_global_usa">Toàn cầu (Mỹ)</string>
+    <string name="txt_google_isn_t_responding">Google không phản hồi (%1$d)</string>
+    <string name="txt_gradient_title_below">Chuyển sắc, tiêu đề bên dưới</string>
+    <string name="txt_home_style_mochyy">Mochyy</string>
+    <string name="txt_hpf">HPF</string>
+    <string name="txt_landing_on_of_the_next">, đáp xuống %1$s của bài tiếp</string>
+    <string name="txt_lo_fi">Lo-Fi</string>
+    <string name="txt_lpf">LPF</string>
+    <string name="txt_mix_it">, Mix It</string>
+    <string name="txt_native_100">Gốc (100%)</string>
+    <string name="txt_no_connection_try_again">Không có kết nối. Hãy thử lại</string>
+    <string name="txt_no_key_needed">Không cần khóa</string>
+    <string name="txt_no_transition_2">Không chuyển bài</string>
+    <string name="txt_no_voice_2">Không có giọng</string>
+    <string name="txt_offline_history_sync_will_resume">Ngoại tuyến — đồng bộ lịch sử sẽ tiếp tục khi có mạng.</string>
+    <string name="txt_openai_isn_t_responding">OpenAI không phản hồi (%1$d)</string>
+    <string name="txt_played_in_dezzy">Đã phát trên Dezzy</string>
+    <string name="txt_playing_on">%1$s · đang phát%2$s trên %3$s</string>
+    <string name="txt_recognize_bubble">Bong bóng nhận diện</string>
+    <string name="txt_recognize_bubble_close">Đóng bong bóng nhận diện</string>
+    <string name="txt_removed_imported_from">Đã xóa %1$s nhập từ %2$s</string>
+    <string name="txt_removed_the_files_are_still">Đã xóa %1$s. Các tệp vẫn còn trên điện thoại của bạn.</string>
+    <string name="txt_removed_you_imported">Đã xóa %1$s bạn đã nhập</string>
+    <string name="txt_reverb_wash">Làn vang dội</string>
+    <string name="txt_server_error">lỗi máy chủ %1$s</string>
+    <string name="txt_similar_to">tương tự</string>
+    <string name="txt_slightly_compact_85">Hơi gọn (85%)</string>
+    <string name="txt_started_radio_songs">Đã bật Radio %1$s (%2$d bài hát)</string>
+    <string name="txt_started_radio_tracks">Đã bật Radio %1$s (%2$d bài hát)</string>
+    <string name="txt_stopped">Đã dừng.</string>
+    <string name="txt_storyteller">Người kể chuyện</string>
+    <string name="txt_style_1_s_rise_without">Đà tăng của Kiểu 1, không có phát sáng</string>
+    <string name="txt_style_2_s_sweep_without">Cú quét của Kiểu 2, không có phát sáng hoặc sóng</string>
+    <string name="txt_switch_provider">[ĐỔI NGUỒN]</string>
+    <string name="txt_that_key_isn_t_valid">Khóa đó không hợp lệ</string>
+    <string name="txt_tidal_album">Album Tidal</string>
+    <string name="txt_tidal_playlist">Danh sách phát Tidal</string>
+    <string name="txt_timeline">Dòng thời gian</string>
+    <string name="txt_ultra_compact_55">Siêu gọn (55%)</string>
+    <string name="txt_undid_your_last_import_removed">Đã hoàn tác lần nhập cuối: đã xóa %1$s</string>
+    <string name="txt_undid_your_last_local_import">Đã hoàn tác lần nhập nội bộ cuối: đã xóa %1$s</string>
+    <string name="txt_unexpected_state">Trạng thái không mong muốn</string>
+    <string name="txt_valid_key">Khóa hợp lệ</string>
+    <string name="txt_valid_key_characters_left">Khóa hợp lệ · còn %1$s ký tự</string>
+    <string name="txt_very_compact_65">Rất gọn (65%)</string>
+    <string name="txt_voices_kept_apart">, tách riêng giọng hát</string>
+    <string name="txt_waiting_for_provider">ĐANG CHỜ NGUỒN...</string>
+    <string name="txt_warm_and_clear">Ấm và rõ</string>
+    <string name="txt_you_said_no_on_discord">Bạn đã từ chối trên trang Discord nên Dezzy chưa được kết nối.</string>
+    <string name="txt_you_ve_reached_today_s">Bạn đã dùng hết giới hạn miễn phí hôm nay</string>
+    <string name="txt_your_openai_account_has_no">Tài khoản OpenAI của bạn không còn tín dụng</string>
+    <string name="txt_your_pick">, lựa chọn của bạn</string>
+    <plurals name="txt_added_new_listens">
+        <item quantity="other">Đã thêm %1$d lượt nghe mới (tổng cộng %2$d đã lưu trữ).</item>
+    </plurals>
+    <plurals name="txt_added_songs_to_queue">
+        <item quantity="other">Đã thêm %1$d bài vào Hàng đợi</item>
+    </plurals>
+    <plurals name="txt_brought_back_covers">
+        <item quantity="other">Đã khôi phục %1$d ảnh bìa</item>
+    </plurals>
+    <plurals name="txt_cancelled_downloads">
+        <item quantity="other">Đã hủy %1$d bản tải xuống</item>
+    </plurals>
+    <plurals name="txt_copied_new_plays">
+        <item quantity="other">Đã sao chép %1$d lượt phát mới từ YouTube Music.</item>
+    </plurals>
+    <plurals name="txt_imported_songs_to_dezzy">
+        <item quantity="other">Đã nhập %1$d bài vào Dezzy</item>
+    </plurals>
+    <plurals name="txt_liked_songs_synced">
+        <item quantity="other">Đã đồng bộ %1$d bài đã thích</item>
+    </plurals>
+    <plurals name="txt_new_listens_archived">
+        <item quantity="other">Đã lưu trữ %1$d lượt nghe mới</item>
+    </plurals>
+    <plurals name="txt_playlists_updated">
+        <item quantity="other">Đã cập nhật %1$d danh sách phát</item>
+    </plurals>
+    <plurals name="txt_removed_songs_from_queue">
+        <item quantity="other">Đã xóa %1$d bài khỏi hàng đợi</item>
+    </plurals>
+    <plurals name="txt_songs_count">
+        <item quantity="other">%1$d bài hát</item>
+    </plurals>
+    <plurals name="txt_synced_new_plays">
+        <item quantity="other">Đã đồng bộ. Thêm %1$d lượt phát mới từ lịch sử YouTube.</item>
+    </plurals>
+    <plurals name="txt_uploaded_playlists_to_yt">
+        <item quantity="other">Đã tải %1$d danh sách phát lên YouTube Music.</item>
+    </plurals>
+    <plurals name="txt_welcome_back_missing_songs">
+        <item quantity="other">Chào mừng trở lại! Thư viện đã sẵn sàng, nhưng không tìm thấy %1$d bài nội bộ trên máy này.</item>
+    </plurals>
+    <string name="listen_together_session_expired">Phiên đã hết hạn. Vui lòng mở lại ứng dụng và kết nối lại.</string>
+    <string name="import_step_liked_songs">Bài hát đã thích</string>
+    <string name="import_step_library_songs">Bài hát thư viện</string>
+    <string name="yt_sync_error">Đã xảy ra lỗi: %1$s</string>
+    <plurals name="mixit_beats_count">
+        <item quantity="other">%1$d nhịp</item>
+    </plurals>
+    <string name="term_unknown_track">BÀI_HÁT_KHÔNG_RÕ</string>
+    <string name="term_fetching_lyrics">ĐANG TẢI LUỒNG LỜI BÀI HÁT</string>
+    <string name="term_no_lyrics_found">LỖI 404: KHÔNG TÌM THẤY LỜI</string>
+    <string name="tree_root">GỐC: /%1$s</string>
+    <string name="tree_history">LỊCH_SỬ</string>
+    <string name="tree_now_playing">ĐANG_PHÁT</string>
+    <string name="tree_up_next">TIẾP_THEO</string>
+    <string name="tree_empty">(TRỐNG)</string>
+    <string name="recap_id_card_marquee">THẺ CỦA %1$s</string>
+    <string name="recap_receipt_total">TỔNG CỘNG</string>
+    <string name="recap_receipt_minutes">%1$s PHÚT</string>
+    <string name="roku_err_no_lan">Không có địa chỉ LAN để kết nối Roku</string>
+    <string name="roku_err_not_installed">Kênh Dezzy chưa được cài trên Roku này</string>
+    <string name="roku_err_timeout">Kênh Dezzy trên Roku không phản hồi kịp</string>
+    <string name="mm_genre_other">Khác</string>
+    <string name="mm_genre_regional_mexican">Nhạc vùng miền Mexico</string>
+    <string name="mm_genre_urban_latin">Urban Latin</string>
+    <string name="mm_genre_latin_pop">Pop Latin</string>
+    <string name="mm_genre_hip_hop_rap">Hip-hop &amp; rap</string>
+    <string name="mm_genre_rnb_soul">R&amp;B &amp; soul</string>
+    <string name="mm_genre_electronic">Điện tử</string>
+    <string name="mm_genre_rock_alt">Rock và alternative</string>
+    <string name="mm_genre_indian">Nhạc Ấn Độ</string>
+    <string name="mm_genre_brazilian">Nhạc Brazil</string>
+    <string name="mm_genre_cumbia">Cumbia</string>
+    <string name="mm_genre_tropical">Nhiệt đới</string>
+    <string name="mm_genre_latin">Latin</string>
+    <string name="mm_genre_country">Đồng quê</string>
+    <string name="mm_genre_christian">Thánh ca</string>
+    <string name="mm_genre_arabic">Ả Rập</string>
+    <string name="mm_genre_turkish_pop">Pop Thổ Nhĩ Kỳ</string>
+    <string name="mm_err_throttled">iTunes tạm giới hạn yêu cầu</string>
+</resources>

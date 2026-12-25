@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rebound_sync">소리 동기화: %dms</string>
+    <string name="rebound_sync_hint">소리가 늦나요? +를 누르세요</string>
+    <string name="rebound_sync_less">지연 줄이기</string>
+    <string name="rebound_sync_more">지연 늘리기</string>
+</resources>

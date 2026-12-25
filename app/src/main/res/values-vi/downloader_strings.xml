@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="link_download_detect">Gợi ý liên kết từ bộ nhớ tạm</string>
+    <string name="link_download_link">Liên kết công khai</string>
+    <string name="link_download_inspect">Xem tùy chọn</string>
+    <string name="link_download_private">Liên kết này là riêng tư</string>
+    <string name="link_download_unsupported">Không hỗ trợ tải xuống không hình mờ cho liên kết này</string>
+    <string name="link_download_network">Không có kết nối. Quá trình tải sẽ tiếp tục khi có mạng lại.</string>
+    <string name="link_download_waiting">Đang chờ tải xuống</string>
+    <string name="link_download_no_space">Không đủ dung lượng</string>
+    <string name="link_download_storage">Cho phép truy cập bộ nhớ để lưu tệp</string>
+    <string name="link_download_progress">Đang tải: %1$d · %2$d %%</string>
+    <string name="link_download_mp3">MP3 320</string>
+    <string name="link_download_m4a">M4A</string>
+    <string name="link_download_opus">Opus</string>
+    <string name="link_download_photos">Ảnh</string>
+    <string name="link_download_remember">Nhớ lựa chọn của tôi</string>
+    <string name="link_download_save_song">Lưu thành bài hát</string>
+    <string name="link_download_flow">Video tải xuống</string>
+    <string name="link_download_wallpaper">Đặt làm hình nền</string>
+    <string name="link_download_wallpaper_ok">Đã áp dụng hình nền</string>
+    <string name="link_download_your_videos">Video của bạn</string>
+    <string name="link_download_import">Nhập tệp</string>
+    <string name="link_download_scan">Quét lại</string>
+    <string name="link_download_pick_files">Chọn tệp</string>
+    <string name="link_download_import_video">Nhập video</string>
+    <string name="link_download_import_music">Nhập nhạc</string>
+    <string name="link_download_copied">Đã nhập video</string>
+</resources>

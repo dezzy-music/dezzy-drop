@@ -115,4 +115,16 @@
     <string name="audiopass_offer_title">Birkaç şey önünde duruyor</string>
     <string name="audiopass_offer_body">Doğrudan geçiş, sesi değiştiren hiçbir şey olmadığında şarkıları alır. Şu an bunlar açık:</string>
     <string name="audiopass_offer_keep">Açık bırak</string>
+    <string name="audiopass_resampler_desc">Yalnızca hoparlör ve kulaklık girişi. Şarkılar Android\'inkinden daha temiz bir filtreyle telefonun kendi hızına getirilir.</string>
+    <string name="audiopass_mode_native">Doğal</string>
+    <string name="audiopass_mode_native_desc">Dezzy FLAC\'ı libFLAC ile kendi çözer ve her şarkıyı DAC\'a kendi hızında gönderir; telefonunun en iyi yolu budur. Yalnızca DAC bir hızı kabul etmezse Dezzy\'nin kendi filtresi dönüştürür.</string>
+    <string name="audiopass_blocker_mix_it">Çalan listede Mix It açık (o listenin ayarlarından kapat)</string>
+    <string name="audiopass_usb_driver">USB sürücüsü</string>
+    <string name="audiopass_usb_driver_mochy">Dezzy\'nin kendi sürücüsü</string>
+    <string name="audiopass_usb_driver_libusb">libusb</string>
+    <string name="audiopass_usb_driver_desc">Dezzy\'nin sürücüsü DAC ile doğrudan konuşur. libusb birçok USB ses oynatıcısının kullandığı açık kaynak kütüphanedir; bir DAC çıtırdıyor, sessiz kalıyor veya başlamıyorsa onu dene, daha iyi değilse geri dön.</string>
+    <string name="audiopass_now_converted">%1$s için özel · %2$s → %3$s kHz · %4$s-bit. DAC şarkının kendi hızını desteklemiyor, bu yüzden Dezzy\'nin filtresi dönüştürüyor.</string>
+    <string name="audiopass_now_scaled">%1$s için özel · %2$s kHz · %3$s-bit, ancak telefon sesi tam değilken Android örnekleri ölçekleyebilir. Bit-perfect için amfini kıs ve telefonu sonuna kadar aç.</string>
+    <string name="audiopass_every_rate">Her hız, DAC listelemese bile</string>
+    <string name="audiopass_every_rate_desc">DAC oynatamayacağını söylese bile şarkıyı kendi hızında gönderir. Bazı DAC\'lar kusursuz çalar, bazıları cızırdar. Dene ve kötü gelirse kapat.</string>
 </resources>

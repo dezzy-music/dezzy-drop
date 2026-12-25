@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="livetv_back">Kembali</string>
+    <string name="livetv_pick_title">Apa yang ingin Anda tonton?</string>
+    <string name="livetv_pick_body">Kami menebaknya dari ponsel Anda. Ubah jika diinginkan.</string>
+    <string name="livetv_country">Negara</string>
+    <string name="livetv_language">Bahasa konten</string>
+    <string name="livetv_other">Lainnya</string>
+    <string name="livetv_continue">Lanjutkan</string>
+    <string name="livetv_see_all">Lihat semua, tanpa filter</string>
+    <string name="livetv_search">Cari</string>
+    <string name="livetv_everything">Semua saluran</string>
+    <string name="livetv_change">Ubah</string>
+    <string name="livetv_from_country">Langsung dari negara Anda</string>
+    <string name="livetv_same_language">Juga dalam bahasa %1$s</string>
+    <string name="livetv_failed">Daftar tidak dapat dimuat. Periksa koneksi Anda.</string>
+    <string name="livetv_retry">Coba lagi</string>
+    <string name="livetv_none">Tidak ada saluran dengan filter tersebut.</string>
+    <string name="livetv_channel_failed">Saluran ini tidak merespons saat ini atau tidak dapat ditonton dari negara Anda.</string>
+    <string name="livetv_source_title">Butuh sumber? Tambahkan di sini</string>
+    <string name="livetv_source_body">Tempelkan tautannya atau cari di wiki komunitas</string>
+    <string name="livetv_about">Daftar saluran berasal dari proyek iptv-org. Dezzy tidak menghosting saluran tersebut dan tidak dapat menjamin semuanya berfungsi.</string>
+    <string name="livetv_wiki_body">Tempelkan tautannya di bawah. Komunitas CloudStream menyimpan daftar di wikinya. Itu bukan milik kami dan belum diperiksa keamanannya, jadi Anda yang menentukan apa yang ditambahkan.</string>
+    <string name="livetv_wiki_open">Buka wiki</string>
+    <string name="livetv_group_movies">Film</string>
+    <string name="livetv_group_series">Serial</string>
+    <string name="livetv_group_news">Berita</string>
+    <string name="livetv_group_music">Musik</string>
+    <string name="livetv_group_kids">Anak-anak</string>
+    <string name="livetv_group_culture">Budaya</string>
+    <string name="livetv_live_title">Saluran langsung</string>
+    <string name="livetv_live_body">Buka saluran berdasarkan negara dan bahasa</string>
+    <string name="livetv_cast">Kirim ke TV</string>
+    <string name="livetv_on_tv">Saluran ini sedang diputar di TV Anda</string>
+    <string name="livetv_watch_here">Tonton di ponsel ini</string>
+    <string name="livetv_channel_tv_failed">Saluran ini tidak dapat dikirim ke TV. Tetap diputar di ponsel Anda.</string>
+</resources>

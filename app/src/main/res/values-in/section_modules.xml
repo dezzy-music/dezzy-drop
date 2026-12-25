@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="module_section_radio">Radio</string>
+    <string name="module_section_books">Buku audio</string>
+    <string name="module_section_movies">Film dan TV</string>
+    <string name="module_section_sources">Sumber</string>
+    <string name="module_movie_repo_error">Tidak dapat membuka repositori film.</string>
+    <string name="module_movie_repo_added">Repositori ditambahkan ke Film dan TV.</string>
+</resources>

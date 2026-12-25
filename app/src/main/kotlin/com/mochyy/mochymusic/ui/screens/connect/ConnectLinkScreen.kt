@@ -38,6 +38,9 @@ import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.foundation.clickable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
@@ -82,7 +85,21 @@ import com.mochyy.mochymusic.ui.screens.devices.DeviceDimBg
 import com.mochyy.mochymusic.ui.screens.devices.DevicePrimary
 import com.mochyy.mochymusic.ui.screens.devices.GroupLabel
 import com.mochyy.mochymusic.ui.screens.devices.LinkPicture
-import com.mochyy.mochymusic.ui.screens.devices.LookingDots
+import com.mochyy.mochymusic.ui.screens.devices.DetectedRow
+import com.mochyy.mochymusic.ui.screens.devices.PairAttempt
+import com.mochyy.mochymusic.ui.screens.devices.PairUi
+import com.mochyy.mochymusic.ui.screens.devices.PairingCodeBlock
+import com.mochyy.mochymusic.ui.screens.devices.isProblem
+import com.mochyy.mochymusic.ui.screens.devices.note
+import com.mochyy.mochymusic.ui.screens.devices.rememberDevicesLink
+import com.mochyy.mochymusic.ui.screens.devices.showPairCode
+import com.mochyy.mochymusic.link.LinkIdentity
+import com.mochyy.mochymusic.link.LinkWire
+import com.mochyy.mochymusic.link.discoverPeers
+import com.mochyy.mochymusic.ui.component.LocalZoomOutOverlayState
+import com.mochyy.mochymusic.ui.component.SkeletonMark
+import com.mochyy.mochymusic.ui.component.SkeletonRows
+import com.mochyy.mochymusic.ui.component.TopToaster
 import com.mochyy.mochymusic.ui.screens.devices.Muted
 import com.mochyy.mochymusic.ui.screens.devices.PillButton
 import com.mochyy.mochymusic.ui.screens.devices.SheetButton
@@ -360,14 +377,14 @@ private fun LinkRow(icon: ImageVector, title: String, detail: String?, danger: B
     }
 }
 
-/** how the link is going: moving dots while it looks for the other one, the reason when it failed */
+/** how the link is going: a skeleton while it looks for the other one, the reason when it failed */
 @Composable
 private fun LinkStatus(connecting: Boolean, failure: String?) {
     if (!connecting && failure == null) return
     Spacer(Modifier.height(20.dp))
     GroupLabel(stringResource(R.string.connect_status_label))
     if (connecting) {
-        LinkRow(Icons.Rounded.Link, stringResource(R.string.connect_linking), stringResource(R.string.connect_linking_detail)) { LookingDots() }
+        LinkRow(Icons.Rounded.Link, stringResource(R.string.connect_linking), stringResource(R.string.connect_linking_detail)) { SkeletonMark(Modifier.size(24.dp), color = DevicePrimary) }
     } else {
         LinkRow(Icons.Rounded.ErrorOutline, failure.orEmpty(), null, danger = true)
     }
@@ -425,23 +442,89 @@ private fun CodeField(code: String, onCode: (String) -> Unit, enabled: Boolean =
 
 @Composable
 private fun ChooseStep(onClose: () -> Unit, onComputer: () -> Unit, onCode: (String) -> Unit, onPhone: () -> Unit) {
+    val context = LocalContext.current
+    val sheets = LocalZoomOutOverlayState.current
+    val pairs = rememberDevicesLink()
+    val mine by pairs.pairing.code.collectAsStateWithLifecycle()
+    val paired by pairs.host.devices.collectAsStateWithLifecycle()
+    // devices only show up here while their own "add device" is open, so the list is live
+    val nearby by remember { discoverPeers(context, LinkWire.PairServiceType) }.collectAsState(initial = emptyList())
+    val myId = remember { LinkIdentity.id(context) }
+    val detected = nearby.filter { peer -> peer.id != myId && paired.none { it.id == peer.id } }
+    val detectedNow by rememberUpdatedState(detected)
+    val attempt = remember { PairAttempt(pairs.host) }
     var typed by rememberSaveable { mutableStateOf("") }
-    Page(title = stringResource(R.string.connect_link_device), onBack = onClose, close = true) {
-        GroupLabel(stringResource(R.string.connect_card_computer))
-        LinkRow(Icons.Rounded.QrCodeScanner, stringResource(R.string.connect_scan_their_code), stringResource(R.string.connect_scan_body)) {
-            PillButton(stringResource(R.string.connect_scan), bright = true, onClick = onComputer)
+
+    // this phone can be found by the others exactly as long as this page is open
+    DisposableEffect(Unit) {
+        pairs.pairing.open()
+        onDispose { pairs.pairing.close() }
+    }
+    LaunchedEffect(Unit) {
+        pairs.pairing.paired.collect { TopToaster.show(context.getString(R.string.devices_paired_with, it.name), iconRes = R.drawable.cast_connected) }
+    }
+    LaunchedEffect(attempt.state) {
+        (attempt.state as? PairUi.Done)?.let { TopToaster.show(context.getString(R.string.devices_paired_with, it.name), iconRes = R.drawable.cast_connected) }
+    }
+    // six digits are a device nearby; eight letters and digits are Dezzy on a computer or another phone,
+    // so six digits wait a moment in case two more are coming
+    LaunchedEffect(typed) {
+        if (typed.length == 6 && typed.all(Char::isDigit)) {
+            delay(800)
+            attempt.pair(detectedNow, typed)
         }
-        Spacer(Modifier.height(8.dp))
+    }
+
+    Page(title = stringResource(R.string.devices_add_title), onBack = onClose, close = true) {
+        GroupLabel(stringResource(R.string.devices_detected))
+        detected.forEach { peer ->
+            DetectedRow(peer) { sheets.showPairCode(pairs, peer) }
+            Spacer(Modifier.height(8.dp))
+        }
+        if (detected.isEmpty()) {
+            Box(Modifier.fillMaxWidth().clip(CardShape).background(MenuRowSurface).padding(vertical = 10.dp)) { SkeletonRows(count = 1, color = DevicePrimary) }
+            Note(stringResource(R.string.devices_looking_detail))
+        }
+
+        Spacer(Modifier.height(20.dp))
+        GroupLabel(stringResource(R.string.connect_code_field))
         // a whole code only opens the check screen: nothing is linked without a tap on Link
         CodeField(typed, onCode = { value ->
             typed = value
             DesktopLink.parseCode(value)?.let(onCode)
         })
-        Spacer(Modifier.height(20.dp))
-        GroupLabel(stringResource(R.string.connect_other_phone))
+        attempt.state.note?.let { note ->
+            ConnectText(
+                stringResource(note), size = 12.sp, lineHeight = 17.sp,
+                color = if (attempt.state.isProblem) DeviceDanger else Muted,
+                modifier = Modifier.padding(start = 4.dp, top = 8.dp),
+            )
+        }
+        // for a wi-fi that hides devices from each other: the tv shows its address under the code
+        ConnectText(
+            stringResource(R.string.tv_pair_sheet_by_address), size = 13.sp, weight = FontWeight.SemiBold, color = Muted,
+            modifier = Modifier
+                .padding(top = 6.dp)
+                .clip(CircleShape)
+                .clickable { sheets.showPairCode(pairs, null) }
+                .padding(horizontal = 4.dp, vertical = 12.dp),
+        )
+
+        Spacer(Modifier.height(12.dp))
+        GroupLabel(stringResource(R.string.devices_hub_from_other))
+        LinkRow(Icons.Rounded.QrCodeScanner, stringResource(R.string.connect_scan_their_code), stringResource(R.string.connect_scan_body)) {
+            PillButton(stringResource(R.string.connect_scan), bright = true, onClick = onComputer)
+        }
+        Spacer(Modifier.height(8.dp))
         LinkRow(Icons.Rounded.Smartphone, stringResource(R.string.connect_show_my_code), stringResource(R.string.connect_card_phone_sub)) {
             PillButton(stringResource(R.string.connect_show), onClick = onPhone)
         }
+
+        Spacer(Modifier.height(20.dp))
+        GroupLabel(stringResource(R.string.devices_pairing_code))
+        PairingCodeBlock(mine)
+        Spacer(Modifier.height(10.dp))
+        Note(stringResource(R.string.devices_hub_tv_note))
     }
 }
 

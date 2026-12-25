@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rebound_sync">Sinkronisasi suara: %d md</string>
+    <string name="rebound_sync_hint">Suaranya terlambat? Ketuk +</string>
+    <string name="rebound_sync_less">Kurangi jeda</string>
+    <string name="rebound_sync_more">Tambah jeda</string>
+</resources>

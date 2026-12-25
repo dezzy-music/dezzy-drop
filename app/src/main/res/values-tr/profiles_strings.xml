@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="profiles_whos_listening">Kim Dinliyor?</string>
+    <string name="profiles_create_new">Yeni profil oluştur</string>
+    <string name="profiles_unnamed">Henüz ad yok</string>
+    <string name="profiles_locked_cd">Şifresi var</string>
+    <string name="profiles_enter_passcode">Şifreyi gir</string>
+    <plurals name="profiles_wrong_passcode">
+        <item quantity="one">Bu değil. Kısa beklemeden önce %1$d deneme hakkın kaldı.</item>
+        <item quantity="other">Bu değil. Kısa beklemeden önce %1$d deneme hakkın kaldı.</item>
+    </plurals>
+    <string name="profiles_wait">Çok fazla deneme. %1$s sonra tekrar dene.</string>
+    <plurals name="profiles_seconds">
+        <item quantity="one">%1$d saniye</item>
+        <item quantity="other">%1$d saniye</item>
+    </plurals>
+    <string name="profiles_forgot">Şifreni mi unuttun?</string>
+    <string name="profiles_answer_hint">Cevabın</string>
+    <string name="profiles_answer_wrong">Bu cevap eşleşmiyor.</string>
+    <string name="profiles_answer_wait">Çok fazla deneme. Biraz bekle ve tekrar dene.</string>
+    <string name="profiles_passcode_removed">Şifre kaldırıldı. Profili düzenle bölümünden yenisini ayarlayabilirsin.</string>
+    <string name="profiles_create_title">Yeni bir profil oluştur</string>
+    <string name="profiles_passcode">Şifre</string>
+    <string name="profiles_passcode_optional">İsteğe bağlı, 6 hane. İstemiyorsan boş bırak.</string>
+    <string name="profiles_mochy_page">Dezzy sayfası</string>
+    <string name="profiles_edit_home">Ana sayfayı düzenle</string>
+    <string name="profiles_switch_to">şuna geç</string>
+    <string name="edit_home_subtitle">Sıralamak için sürükle, kaldırmak için sola kaydır</string>
+    <string name="edit_home_hidden">Geri ekle</string>
+    <string name="edit_home_remove_cd">Kategoriyi kaldır</string>
+    <string name="edit_home_add_cd">Kategoriyi geri ekle</string>
+    <string name="edit_home_reorder_cd">Sıralamak için sürükle</string>
+    <string name="home_section_recommendations">Senin için seçildi</string>
+    <string name="home_section_discover_feed">Keşfet akışı</string>
+    <string name="profiles_exported">Profil dışa aktarıldı</string>
+    <string name="profiles_delete_body">Kitaplığı, geçmişi, ayarları, girişleri ve indirmeleri bu telefondan silinir. Bu işlem geri alınamaz.</string>
+    <string name="profiles_delete_last_body">Bu son profil. Her şey silinir ve Dezzy kuruluma sıfırdan başlar. Bu işlem geri alınamaz.</string>
+    <string name="profiles_delete_passcode">Silmek için şifresini gir</string>
+    <string name="profiles_set_passcode">Şifre ayarla</string>
+    <string name="profiles_change_passcode">Şifreyi değiştir</string>
+    <string name="profiles_remove_passcode">Şifreyi kaldır</string>
+    <string name="profiles_add_backup_question">Yedek soru ekle</string>
+    <string name="profiles_change_backup_question">Yedek soruyu değiştir</string>
+    <string name="profiles_passcode_current">Geçerli şifreni gir</string>
+    <string name="profiles_passcode_new">6 haneli bir şifre seç</string>
+    <string name="profiles_passcode_repeat">Tekrar yaz</string>
+    <string name="profiles_passcode_mismatch">Bunlar eşleşmedi. Tekrar dene.</string>
+    <string name="profiles_passcode_saved">Şifre kaydedildi</string>
+    <string name="profiles_passcode_removed_plain">Şifre kaldırıldı</string>
+    <string name="profiles_backup_title">Yedek soru</string>
+    <string name="profiles_backup_body">Şifreni unutursan doğru cevap seni geri içeri alır.</string>
+    <string name="profiles_backup_question_hint">Yalnızca senin cevaplayabileceğin bir soru</string>
+    <string name="profiles_backup_saved">Yedek soru kaydedildi</string>
+</resources>

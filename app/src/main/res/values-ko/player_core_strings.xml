@@ -123,7 +123,7 @@
     <string name="pc_resync_open_playlist">재생목록을 열고 메뉴에서 다시 동기화하세요.</string>
     <string name="pc_resync_busy">가져오기가 진행 중입니다. 완료 후 다시 시도하세요.</string>
     <string name="pc_resync_nothing">음악 서비스에서 가져온 재생목록이 없어 다시 동기화할 항목이 없습니다.</string>
-    <string name="pc_resync_link_hint">이 재생목록을 가져올 때는 Mochy가 출처를 저장하지 않았습니다. 다시 동기화하려면 재생목록 링크가 필요합니다.</string>
+    <string name="pc_resync_link_hint">이 재생목록을 가져올 때는 Dezzy가 출처를 저장하지 않았습니다. 다시 동기화하려면 재생목록 링크가 필요합니다.</string>
     <string name="pc_search_playlist_songs">재생목록의 곡 검색</string>
     <string name="pc_search_songs_here">여기에서 곡 검색</string>
     <string name="pc_lock_order">순서 잠금</string>

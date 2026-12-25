@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cbg_source_gallery">Galeri</string>
+    <string name="cbg_source_pinterest">Pinterest</string>
+    <string name="cbg_pick_media">Fotoğraf veya video seç</string>
+    <string name="cbg_frame">Çerçeve</string>
+    <string name="cbg_vertical_only_hint">Yalnızca dikey (9:16). Videolar: 3–8 sn kırpma, sessiz, 720p.</string>
+    <string name="cbg_horizontal_rejected">Yalnızca dikey görseller ve videolar (9:16) kabul edilir</string>
+    <string name="cbg_pinterest_hint">Bir Pinterest pin bağlantısı yapıştır (görsel veya dikey video)</string>
+    <string name="cbg_pinterest_placeholder">https://pin.it/…</string>
+    <string name="cbg_pinterest_apply">Pini uygula</string>
+    <string name="cbg_pinterest_error">Bu pinden dikey bir görsel veya video yüklenemedi</string>
+    <string name="cbg_clip_coming_soon">Yakında</string>
+    <string name="cbg_clip_coming_soon_desc">Yakında burada kısa dikey Klipler veya şarkı Canvas döngüleri kullanabilirsin.</string>
+    <string name="cbg_scrim_title">Metin arkasını karart</string>
+    <string name="cbg_glass_title">Kart camı</string>
+    <string name="cbg_colors_title">Arka plandan renkler</string>
+    <string name="cbg_colors_desc">Düğmeler ve çubuklar fotoğrafın tonunu alır</string>
+    <string name="cbg_breathing_title">Müzik nefesi</string>
+    <string name="cbg_breathing_desc">Ritimle hafif ışık nabzı (hareket azaltmada kapalı)</string>
+    <string name="cbg_frame_title">Dikey çerçeve ve kırpma</string>
+    <string name="cbg_frame_tap_hint">Hiç kapanmasın diye odak noktasına dokun</string>
+    <string name="cbg_trim_label">Video kırpma (3–8 sn · sessiz)</string>
+    <string name="cbg_apply">Arka planı uygula</string>
+    <string name="cbg_vertical_badge">Yalnızca dikey · 9:16</string>
+    <string name="cbg_mode_image">Benim görselim</string>
+    <string name="cbg_from">Nereden gelsin?</string>
+    <string name="cbg_source_canvas">Şarkı canvas\'ı</string>
+    <string name="cbg_photo">Fotoğraf</string>
+    <string name="cbg_video">Video</string>
+    <string name="cbg_mood">Atmosfer</string>
+    <string name="cbg_mood_crisp">Canlı</string>
+    <string name="cbg_mood_balanced">Dengeli</string>
+    <string name="cbg_mood_cinema">Sinema</string>
+    <string name="cbg_mood_glass">Cam</string>
+    <string name="cbg_mood_soft">Yumuşak</string>
+    <string name="cbg_mood_vivid">Parlak</string>
+    <string name="cbg_mood_full">Tam</string>
+    <string name="cbg_fine_tune">İnce ayar</string>
+    <string name="cbg_fine_tune_summary">Metin gölgesi %%%1$d, cam %%%2$d</string>
+</resources>

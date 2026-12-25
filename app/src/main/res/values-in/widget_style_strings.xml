@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="customise_widgets">Widget</string>
+    <string name="wst_open">Pilih widget</string>
+    <string name="wst_open_desc">Letakkan musik Anda di layar utama dengan gaya pilihan Anda</string>
+    <string name="wst_title">Gaya widget</string>
+    <string name="wst_subtitle">Menampilkan yang sedang diputar</string>
+    <string name="wst_preview_hint">Begini tampilannya di layar Anda</string>
+    <string name="wst_size_large">Besar</string>
+    <string name="wst_size_square">Persegi</string>
+    <string name="wst_size_bar">Bilah</string>
+    <string name="wst_lyrics">Lirik</string>
+    <string name="wst_disc">Piringan</string>
+    <string name="wst_full_cover">Sampul penuh</string>
+    <string name="wst_controls">Kontrol</string>
+    <string name="wst_polaroid">Polaroid</string>
+    <string name="wst_recent">Terbaru</string>
+    <string name="wst_vinyl">Vinil</string>
+    <string name="wst_cover">Sampul</string>
+    <string name="wst_mini">Mini</string>
+    <string name="wst_background">Latar belakang</string>
+    <string name="wst_bg_cover">Sampul</string>
+    <string name="wst_bg_light">Terang</string>
+    <string name="wst_bg_dark">Gelap</string>
+    <string name="wst_bg_clear">Transparan</string>
+    <string name="wst_like_button">Tombol suka</string>
+    <string name="wst_progress_bar">Bilah progres</string>
+    <string name="wst_continue">Lanjutkan</string>
+    <string name="wst_add">Pasang di layar utama</string>
+    <string name="wst_save">Simpan</string>
+    <string name="wst_back">Kembali</string>
+    <string name="wst_pin_unsupported">Ponsel Anda tidak mengizinkan aplikasi menambahkan widget. Tekan dan tahan layar utama, buka Widget, lalu pilih Dezzy.</string>
+    <string name="wst_play">Putar</string>
+    <string name="wst_pause">Jeda</string>
+    <string name="wst_like">Suka</string>
+    <string name="wst_shuffle">Acak</string>
+    <string name="wst_recent_title">Lanjutkan mendengarkan</string>
+    <string name="wst_recent_hint">Ketuk salah satu untuk memutarnya</string>
+    <string name="wst_idle_title">Tidak ada yang diputar</string>
+    <string name="wst_idle_hint">Ketuk untuk lanjut dengan %1$s</string>
+</resources>

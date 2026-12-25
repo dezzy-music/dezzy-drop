@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="timemachine_title">Mesin waktu</string>
+    <string name="timemachine_mode_month">Per bulan</string>
+    <string name="timemachine_mode_year">Setahun penuh</string>
+    <string name="timemachine_month_of_year">%1$s %2$d</string>
+    <plurals name="timemachine_months_ago">
+        <item quantity="other">%d bulan lalu</item>
+    </plurals>
+    <string name="timemachine_stat_time">musik</string>
+    <string name="timemachine_stat_artists">artis</string>
+    <string name="timemachine_dur_h">%1$d j</string>
+    <string name="timemachine_dur_hm">%1$d j %2$d mnt</string>
+    <string name="timemachine_dur_m">%1$d mnt</string>
+    <string name="timemachine_empty_title">Belum ada musik Anda di sini</string>
+    <string name="timemachine_empty_since">Dezzy mulai menyimpan riwayat dengar Anda pada %1$s. Sebelum tanggal itu tidak ada yang ditampilkan.</string>
+    <string name="timemachine_empty_gap">Anda tidak mendengarkan apa pun dengan Dezzy pada periode ini.</string>
+    <string name="timemachine_empty_none">Belum ada yang tersimpan. Dengarkan sesuatu lalu kembali ke sini.</string>
+    <string name="timemachine_go_to_month">Pergi ke %1$s %2$d</string>
+    <string name="timemachine_go_to_year">Pergi ke %1$d</string>
+    <string name="timemachine_hits_button">Hit tahun %1$d</string>
+    <string name="timemachine_hits_error">Kami tidak dapat mencari daftar hit. Periksa koneksi Anda.</string>
+    <string name="timemachine_result_label">Mesin waktu</string>
+    <plurals name="timemachine_plays">
+        <item quantity="other">%d putaran</item>
+    </plurals>
+    <string name="timemachine_totals">%1$s · %2$s</string>
+    <string name="timemachine_play_list">Putar daftar</string>
+    <string name="timemachine_save_list">Simpan daftar</string>
+    <plurals name="timemachine_times">
+        <item quantity="other">%d kali</item>
+    </plurals>
+    <string name="timemachine_artist_top_month">Artis bulan ini</string>
+    <string name="timemachine_artist_top_year">Artis tahun ini</string>
+    <string name="timemachine_play_artist">Putar lagu mereka</string>
+    <string name="timemachine_playlist_month">Diputar pada %1$s %2$d</string>
+    <string name="timemachine_playlist_year">Diputar pada %1$d</string>
+    <string name="timemachine_playlist_hits">Hit tahun %1$d</string>
+    <string name="timemachine_saved">Playlist disimpan: %1$s</string>
+    <string name="timemachine_save_failed">Playlist tidak dapat disimpan.</string>
+    <string name="timemachine_nothing_to_play">Tidak ada lagu untuk diputar.</string>
+    <string name="timemachine_card_month">Beginilah suara bulan saya</string>
+    <string name="timemachine_card_year">Beginilah suara tahun saya</string>
+    <string name="timemachine_me">Saya</string>
+    <string name="timemachine_show_name">Tampilkan nama saya</string>
+    <string name="timemachine_show_name_desc">Menambahkan \"oleh %1$s\" ke kartu</string>
+    <string name="timemachine_to_friend">Ke teman</string>
+    <string name="timemachine_to_wall">Ke dinding saya</string>
+    <string name="timemachine_other_apps">Aplikasi lain</string>
+    <string name="timemachine_pick_friend">Pilih teman</string>
+    <string name="timemachine_no_friends">Anda belum punya teman untuk dikirimi ini.</string>
+    <string name="timemachine_sent">Terkirim</string>
+    <string name="timemachine_posted">Diposting di dinding Anda</string>
+    <string name="timemachine_share_failed">Tidak dapat membagikan. Coba lagi.</string>
+    <string name="timemachine_share_text">%1$s di Dezzy: %2$s. Lagu teratas: %3$s</string>
+    <string name="timemachine_card_cd">Kartu: %1$s</string>
+    <string name="timemachine_ago_label">Setahun lalu</string>
+    <string name="timemachine_ago_song">Anda sering memutar \"%1$s\" oleh %2$s</string>
+    <string name="timemachine_ago_go">Kembali ke momen itu</string>
+    <string name="timemachine_home_setting">Kartu \"Setahun lalu\" di Beranda</string>
+    <string name="timemachine_home_setting_desc">Menampilkan apa yang Anda dengarkan setahun lalu, hanya jika ada riwayatnya</string>
+    <string name="timemachine_stats_row">Mesin waktu</string>
+    <string name="timemachine_stats_row_desc">Apa yang Anda dengarkan di tanggal lain</string>
+    <string name="timemachine_decade">%1$s · %2$s</string>
+    <string name="timemachine_decade_years">Tahun %1$s-an</string>
+    <string name="timemachine_era_vinyl">Vinil</string>
+    <string name="timemachine_era_cassette">Kaset</string>
+    <string name="timemachine_era_cd">CD</string>
+    <string name="timemachine_era_mp3">Pemutar MP3</string>
+    <string name="timemachine_era_phone">Ponsel pintar</string>
+    <string name="timemachine_era_speaker">Speaker pintar</string>
+    <string name="timemachine_era_line">%1$s · %2$s</string>
+    <string name="timemachine_ago_now">bulan ini</string>
+    <string name="timemachine_ago_year_now">tahun ini</string>
+    <plurals name="timemachine_years_ago">
+        <item quantity="other">%d tahun lalu</item>
+    </plurals>
+    <plurals name="timemachine_unit_years">
+        <item quantity="other">%d tahun</item>
+    </plurals>
+    <plurals name="timemachine_unit_months">
+        <item quantity="other">%d bulan</item>
+    </plurals>
+    <string name="timemachine_ago_ym">%1$s dan %2$s lalu</string>
+    <string name="timemachine_traveling_to">Menuju ke</string>
+    <string name="timemachine_travel_month">Pergi ke %1$s %2$d</string>
+    <string name="timemachine_travel_year">Pergi ke %1$d</string>
+    <string name="timemachine_busiest">Bulan tersibuk Anda adalah %1$s, dengan %2$s.</string>
+    <string name="timemachine_ruler_month_cd">Penggaris bulan. Tiap tanda adalah satu hari dan tingginya menunjukkan seberapa lama Anda mendengarkan. Dipilih: %1$s.</string>
+    <string name="timemachine_ruler_year_cd">Penggaris tahun. Tiap grup adalah satu tahun dengan satu tanda per bulan. Dipilih: %1$d.</string>
+    <string name="timemachine_ruler_earlier">Lebih awal</string>
+    <string name="timemachine_ruler_later">Lebih baru</string>
+    <string name="timemachine_story_close">Tutup cerita</string>
+    <string name="timemachine_story_card_cd">Kartu %1$d dari %2$d</string>
+    <string name="timemachine_story_intro">Beginilah suaranya</string>
+    <string name="timemachine_story_listened">Anda mendengarkan</string>
+    <plurals name="timemachine_story_hours_min">
+        <item quantity="other">jam dan %1$d mnt musik.</item>
+    </plurals>
+    <plurals name="timemachine_story_hours_only">
+        <item quantity="other">jam musik.</item>
+    </plurals>
+    <plurals name="timemachine_story_minutes_only">
+        <item quantity="other">menit musik.</item>
+    </plurals>
+    <string name="timemachine_story_rank_first">Bulan dengan musik terbanyak sejak Anda mulai!</string>
+    <string name="timemachine_story_rank">Itu bulan nomor %1$d Anda dengan musik terbanyak sejak mulai.</string>
+    <string name="timemachine_story_busiest_day">Hari tersibuk: tanggal %1$d, %2$s</string>
+    <string name="timemachine_song_top_month">Lagu bulan ini</string>
+    <string name="timemachine_song_top_year">Lagu tahun ini</string>
+    <string name="timemachine_story_also">Juga: %1$s</string>
+    <string name="timemachine_story_final">Inilah yang sedang Anda dengarkan</string>
+    <string name="timemachine_story_see_list">Lihat daftar</string>
+    <string name="timemachine_hits_source">Dari YouTube Music</string>
+    <string name="timemachine_unit_h">j</string>
+    <string name="timemachine_artists_total">%1$d artis</string>
+</resources>

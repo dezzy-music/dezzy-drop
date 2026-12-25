@@ -49,13 +49,17 @@ internal fun ReboundDialog(connection: PlayerConnection, onClose: () -> Unit) {
     val density = LocalDensity.current.density
     var frame by remember { mutableLongStateOf(0L) }
     var remaining by remember { mutableIntStateOf(0) }
-    var streak by remember { mutableIntStateOf(0) }
     var escapedShown by remember { mutableStateOf(false) }
     var half by remember { mutableDoubleStateOf(0.0) }
     var round by remember { mutableIntStateOf(0) }
     var songId by remember { mutableStateOf(player.currentMediaItem?.mediaId) }
-    val sim = remember(round, half) {
-        if (half > 0.0) ReboundSim(half, player.duration.coerceAtLeast(0L), player.currentPosition, density) else null
+    var length by remember { mutableLongStateOf(player.duration.coerceAtLeast(0L)) }
+    // what the headphones add, set by ear: the picture waits for the sound
+    var syncMs by com.mochyy.mochymusic.utils.rememberPreference(com.mochyy.mochymusic.constants.ReboundSyncKey, 0)
+    val sim = remember(round, half, length) {
+        if (half > 0.0) {
+            ReboundSim(half, length, songId?.let(connection.service::reboundBeats) ?: LongArray(0), player.currentPosition, density)
+        } else null
     }
 
     DisposableEffect(lab) { onDispose { lab.setReboundAtmosphere(null) } }
@@ -74,17 +78,18 @@ internal fun ReboundDialog(connection: PlayerConnection, onClose: () -> Unit) {
                 // the song's real place sets the pace, and the ball rests while the song is paused
                 val at = player.currentPosition
                 val speed = player.playbackParameters.speed.toDouble()
-                active.look(at, player.duration.coerceAtLeast(0L), speed)
+                // the length can turn up after the game began
+                player.duration.coerceAtLeast(0L).let { if (it > 0L && abs(it - length) > 500L) length = it }
+                active.look(at, speed, syncMs)
                 if (active.update(dt, player.isPlaying)) frame = nanos
                 val left = active.total - active.broken
                 if (left != remaining) remaining = left
-                if (active.streak != streak) streak = active.streak
                 val shown = active.escaped && active.escT > 0.45
                 if (shown != escapedShown) escapedShown = shown
 
                 if (active.escaped) {
                     lab.setReboundAtmosphere(null)
-                } else if (nanos - lastSent > 40_000_000L) {
+                } else if (nanos - lastSent > 200_000_000L) {
                     // the sound is prepared before it is heard: the game goes ahead of the picture and says what is coming
                     lastSent = nanos
                     lab.setReboundAtmosphere(
@@ -108,7 +113,8 @@ internal fun ReboundDialog(connection: PlayerConnection, onClose: () -> Unit) {
             Canvas(Modifier.fillMaxSize()) {
                 if (frame >= 0L) sim?.draw(drawContext.canvas.nativeCanvas, size.width, size.height)
             }
-            ReboundCounter(sim?.total ?: 0, { remaining }, { streak }, Modifier.align(Alignment.Center))
+            ReboundCounter({ remaining }, Modifier.align(Alignment.Center))
+            ReboundSync(syncMs, { syncMs = it }, Modifier.align(Alignment.BottomCenter).padding(bottom = 18.dp))
             if (escapedShown) {
                 Column(Modifier.align(Alignment.Center), horizontalAlignment = Alignment.CenterHorizontally) {
                     Text(
@@ -144,23 +150,30 @@ internal fun ReboundDialog(connection: PlayerConnection, onClose: () -> Unit) {
     }
 }
 
-/** Reads the numbers itself, so a ring breaking redraws two texts and not the whole screen. */
+/** For wireless headphones: they play the sound late, and how late only the ear can tell. */
 @Composable
-private fun ReboundCounter(total: Int, remaining: () -> Int, streak: () -> Int, modifier: Modifier) {
+private fun ReboundSync(ms: Int, change: (Int) -> Unit, modifier: Modifier) {
+    Column(modifier, horizontalAlignment = Alignment.CenterHorizontally) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            ReboundButton(R.drawable.remove, R.string.rebound_sync_less) { change((ms - 20).coerceAtLeast(-200)) }
+            Text(
+                stringResource(R.string.rebound_sync, ms), color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.Bold,
+                modifier = Modifier.padding(horizontal = 14.dp),
+            )
+            ReboundButton(R.drawable.add, R.string.rebound_sync_more) { change((ms + 20).coerceAtMost(500)) }
+        }
+        Spacer(Modifier.height(6.dp))
+        Text(stringResource(R.string.rebound_sync_hint), color = Color.White.copy(alpha = 0.6f), fontSize = 12.sp)
+    }
+}
+
+/** Reads the numbers itself, so a ring breaking redraws one text and not the whole screen. */
+@Composable
+private fun ReboundCounter(remaining: () -> Int, modifier: Modifier) {
     val left = remaining()
     if (left <= 0) return
     val format = remember { NumberFormat.getIntegerInstance() }
-    Column(modifier, horizontalAlignment = Alignment.CenterHorizontally) {
-        Text(format.format(left), color = Color.White, fontSize = 44.sp, fontWeight = FontWeight.ExtraBold, maxLines = 1)
-        if (streak() >= 2) {
-            Text(
-                stringResource(R.string.rebound_streak, streak()),
-                color = Color(hsl(hueAt((total - left).toDouble() / total), 0.9f, 0.75f)),
-                fontSize = 14.sp,
-                fontWeight = FontWeight.ExtraBold,
-            )
-        }
-    }
+    Text(format.format(left), modifier, color = Color.White, fontSize = 44.sp, fontWeight = FontWeight.ExtraBold, maxLines = 1)
 }
 
 @Composable
@@ -169,17 +182,13 @@ private fun ReboundButton(icon: Int, description: Int, onClick: () -> Unit) {
         Modifier.size(44.dp).clip(CircleShape).background(Color.White.copy(alpha = 0.12f)).clickable(onClick = onClick),
         contentAlignment = Alignment.Center,
     ) {
-        Icon(painterResource(icon), stringResource(description), tint = Color.Unspecified, modifier = Modifier.size(22.dp))
+        Icon(painterResource(icon), stringResource(description), tint = Color.White, modifier = Modifier.size(22.dp))
     }
 }
 
 private const val TWO_PI = 2 * PI
 private const val MAX_PARTS = 400
 private const val MAX_FLASH = 6
-
-/** how many steps ahead of the picture the game is played: longer than any sound already prepared */
-private const val AHEAD = 480
-private const val TIMELINE_STEPS = 2
 
 /** the filter takes about this long to open, so it starts that much earlier and is open when the ring goes */
 private const val OPENING_MS = 14.0
@@ -224,92 +233,49 @@ private fun hsl(hue: Float, s: Float, l: Float): Int {
 
 /**
  * Draws the [game]. The sparks, the trail and the confetti have a life of their own.
- * The same game is also played a moment ahead, step by step with the same song positions, so what the ball is about to
- * break is known before it is seen. Every step belongs to a place of the song: the picture shows it when the song gets
- * there and the sound changes at that same place, so a slow frame can't pull them apart.
+ * Where the ball is comes only from the place of the song the picture is showing, the same clock the sound follows, so a
+ * slow frame can't pull them apart.
  */
-private class ReboundSim(half: Double, durationMs: Long, positionMs: Long, val d: Float) {
-    private val seed = Random.nextLong()
-    val game = ReboundGame(half, Random(seed), durationMs, positionMs)
-    private val ahead = ReboundGame(half, Random(seed), durationMs, positionMs)
-
-    // the steps [ahead] has taken and [game] hasn't: the place of the song each belongs to, the song's position and length
-    // the game was told, and the effect that came out
-    private val stepPlace = DoubleArray(AHEAD)
-    private val stepAt = LongArray(AHEAD)
-    private val stepLength = LongArray(AHEAD)
-    private val stepWater = FloatArray(AHEAD)
-    private var stepHead = 0
+private class ReboundSim(half: Double, durationMs: Long, beatsMs: LongArray, positionMs: Long, val d: Float) {
+    val game = ReboundGame(half, Random.nextLong(), durationMs, beatsMs)
     private var place = positionMs.toDouble()
-    private var lastPlace = place
     private var songAt = positionMs
-    private var songLength = 0L
     private var songSpeed = 1.0
+    private var syncMs = 0
 
     init {
-        for (i in 0 until AHEAD) lookStep(i, durationMs)
+        game.seek(place)
     }
 
-    private fun lookStep(slot: Int, length: Long) {
-        lastPlace += ReboundGame.STEP * 1000 * songSpeed
-        stepPlace[slot] = lastPlace
-        val at = lastPlace.toLong()
-        stepAt[slot] = at
-        stepLength[slot] = length
-        ahead.setDuration(length)
-        ahead.sync(at)
-        ahead.step(ReboundGame.STEP)
-        stepWater[slot] = ahead.water.toFloat()
-    }
-
-    fun look(positionMs: Long, lengthMs: Long, speed: Double) {
+    fun look(positionMs: Long, speed: Double, syncMs: Int) {
         songAt = positionMs
-        songLength = lengthMs
         songSpeed = speed.coerceAtLeast(0.1)
+        this.syncMs = syncMs
     }
 
-    /** takes the picture to where the song is after [dt], and the game ahead by the same steps */
+    /** takes the picture to where the song is after [dt] */
     private fun advance(dt: Double) {
-        val target = songAt + SCREEN_MS * songSpeed
+        val target = songAt + (SCREEN_MS - syncMs) * songSpeed
         val on = dt * 1000 * songSpeed
         val off = target - (place + on)
-        if (abs(off) > MOVED_MS) {
-            // the song jumped: the same steps now belong to where it went
-            val moved = target - place
-            for (i in 0 until AHEAD) stepPlace[i] += moved
-            lastPlace += moved
-            place = target
-        } else {
-            // the player says its position in small jumps, so the picture leans towards it and never goes back
-            place += (on + off * min(1.0, dt * 6)).coerceAtLeast(0.0)
-        }
-        while (stepPlace[stepHead] <= place) {
-            game.setDuration(stepLength[stepHead])
-            game.sync(stepAt[stepHead])
-            game.step(ReboundGame.STEP)
-            lookStep(stepHead, songLength)
-            stepHead = (stepHead + 1) % AHEAD
-        }
+        // the player says its position in small jumps, so the picture leans towards it and never goes back
+        place = if (abs(off) > MOVED_MS) target else place + (on + off * min(1.0, dt * 6)).coerceAtLeast(0.0)
+        game.seek(place.coerceAtLeast(0.0))
     }
 
-    /** the effect of the next moments, each at its place of the song */
+    /** where the effect lifts, a touch early because the filter takes a moment to open */
     fun timeline(speed: Double): ReboundTimeline {
-        val n = AHEAD / TIMELINE_STEPS
-        return ReboundTimeline(
-            DoubleArray(n) { stepPlace[(stepHead + it * TIMELINE_STEPS) % AHEAD] - OPENING_MS * speed },
-            FloatArray(n) { stepWater[(stepHead + it * TIMELINE_STEPS) % AHEAD] },
-            if (ahead.free) 0f else 1f,
-        )
+        val (from, to) = game.openings()
+        val early = OPENING_MS * speed
+        for (i in from.indices) { from[i] -= early; to[i] -= early }
+        return ReboundTimeline(from, to, game.freeAtMs - early)
     }
 
     val total: Int get() = game.total
     val broken: Int get() = game.broken
-    var streak = 0
     var escaped = false
     var escT = 0.0
     private var started = false
-    private var time = 0.0
-    private var lastExit = -9.0
     private val trail = FloatArray(28)
     private var trailN = 0
 
@@ -340,17 +306,12 @@ private class ReboundSim(half: Double, durationMs: Long, positionMs: Long, val d
             return true
         }
         if (!moving) return true
-        time += dt
         val before = broken
         advance(dt)
         val x = game.x.toFloat()
         val y = game.y.toFloat()
-        val single = broken - before
-        for (i in before until broken) exitRing(i, x, y)
-        if (single > 0) {
-            streak = if (time - lastExit < 2.5) streak + single else single
-            lastExit = time
-        } else if (time - lastExit > 2.5) streak = 0
+        // more than one at once is only the song being moved
+        if (broken - before == 1) exitRing(before, x, y)
         if (game.free) escape()
         if (trailN >= 14) { System.arraycopy(trail, 2, trail, 0, 26); trailN = 13 }
         trail[trailN * 2] = x; trail[trailN * 2 + 1] = y; trailN++
@@ -379,7 +340,6 @@ private class ReboundSim(half: Double, durationMs: Long, positionMs: Long, val d
     private fun escape() {
         escaped = true
         escT = 0.0
-        streak = 0
         if (pn > 140) pn = 140
         for (i in 0 until 260) {
             val a = Random.nextDouble() * TWO_PI

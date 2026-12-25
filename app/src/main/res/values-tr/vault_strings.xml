@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vault_title">Kasa</string>
+    <string name="vault_unlock_title">Kasanın kilidini aç</string>
+    <string name="vault_unlock_subtitle">Özel videolarını görmek için sen olduğunu doğrula.</string>
+    <string name="vault_unlock_failed">Kasanın kilidi açılamadı.</string>
+    <string name="vault_locked_hint">Kasa kilitli. Kilidini açtığında yalnızca Dezzy açabilir.</string>
+    <string name="vault_empty_title">Kasan boş</string>
+    <string name="vault_empty_body">Hiçbir dosya yöneticisinin, galerinin veya başka uygulamanın göremeyeceği videoları burada sakla. Bir videonun menüsünde \"Kasaya taşı\" seçeneğini kullan.</string>
+    <string name="vault_data_warning">Dezzy\'nin verilerini temizlersen veya uygulamayı kaldırırsan kasadaki videolar kaybolur. Yedeklemelere dahil edilmezler.</string>
+    <string name="vault_pin_create_title">Kasa için bir PIN oluştur</string>
+    <string name="vault_pin_create_body">Telefonunda ekran kilidi yok, bu yüzden kasa kendi PIN\'ini kullanacak (en az 4 rakam).</string>
+    <string name="vault_pin_enter_title">Kasa PIN\'i</string>
+    <string name="vault_pin_label">PIN</string>
+    <string name="vault_pin_confirm_label">PIN\'i tekrarla</string>
+    <string name="vault_pin_wrong">Yanlış PIN.</string>
+    <string name="vault_pin_mismatch">PIN\'ler eşleşmiyor veya çok kısa.</string>
+    <string name="vault_take_out">Kasadan çıkar</string>
+    <string name="vault_delete_title">Bu video silinsin mi?</string>
+    <string name="vault_delete_body">Kasadan kalıcı olarak silinir. Geri alınamaz.</string>
+    <string name="vault_taken_out">Tamam: video Movies/Dezzy klasöründe.</string>
+    <string name="vault_take_out_failed">Video çıkarılamadı. Hâlâ kasada.</string>
+    <string name="vault_deleted">Video kasadan silindi.</string>
+    <string name="vault_play_failed">Bu video oynatılamadı.</string>
+    <string name="vault_move_to">Kasaya taşı</string>
+    <string name="vault_move_supporting">Şifrelenir ve galeriden kaldırılır</string>
+    <string name="vault_moved">Video kasaya taşındı.</string>
+    <string name="vault_moved_original_kept">Video kasada ancak orijinal silinemedi.</string>
+    <string name="vault_move_failed">Kasaya taşınamadı. Orijinal olduğu yerde kalıyor.</string>
+    <string name="vault_moved_count">Kasaya taşınan videolar: %1$d.</string>
+    <string name="vault_save_downloads_title">İndirmeleri doğrudan kasaya kaydet</string>
+    <string name="vault_save_downloads_body">İndirilen videolar şifrelenir ve galeride görünmez.</string>
+</resources>

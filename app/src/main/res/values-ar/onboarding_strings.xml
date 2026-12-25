@@ -2,7 +2,7 @@
 <resources>
     <string name="onb_done">تم</string>
     <string name="onb_selected">محدد</string>
-    <string name="tutorial_artist">mochy</string>
+    <string name="tutorial_artist">Dezzy</string>
     <string name="onb_card_profile_usr">الملف الشخصي USR#%1$s</string>
     <string name="onb_link_source_songs">%1$s · %2$s</string>
     <string name="onb_sign_in_again">سجّل الدخول مرة أخرى</string>

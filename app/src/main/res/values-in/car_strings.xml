@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="car_tab_recent">Terbaru</string>
+    <string name="car_home_empty">Putar beberapa lagu di ponsel Anda dan pilihan Anda akan muncul di sini!</string>
+    <string name="car_recent_lists">Album dan playlist</string>
+    <string name="car_recent_empty">Lagu yang Anda putar akan muncul di sini.</string>
+    <string name="car_list_empty">Belum ada apa pun di sini.</string>
+    <string name="car_couldnt_load">Tidak dapat memuat ini. Periksa koneksi Anda lalu coba lagi.</string>
+    <string name="car_lyrics_none">Tidak ada lirik untuk lagu ini.</string>
+    <string name="car_lyrics_player_on">Lirik sekarang dapat tampil di pemutar saat Anda berkendara — masih beta!</string>
+    <string name="car_lyrics_player_off">Lirik di pemutar sedang nonaktif.</string>
+    <string name="car_pair_code">Kode pasangan</string>
+    <string name="car_pair_status">Status</string>
+    <string name="car_pair_how">Cara memasangkan</string>
+    <string name="car_pair_steps">Di ponsel lain, buka Dezzy lalu masuk ke Setelan › Integrasi perangkat › Tambah perangkat, kemudian ketik kode ini. Kedua ponsel harus terhubung ke Wi-Fi yang sama.</string>
+    <string name="car_pair_waiting">Tidak terhubung. Menunggu ponsel untuk dipasangkan.</string>
+    <string name="car_pair_connected">Terhubung ke %1$s</string>
+    <plurals name="car_pair_connected_more">
+        <item quantity="other">Terhubung ke %1$s dan %2$d ponsel lainnya</item>
+    </plurals>
+    <string name="car_pair_getting_code">Menyiapkan kode…</string>
+</resources>

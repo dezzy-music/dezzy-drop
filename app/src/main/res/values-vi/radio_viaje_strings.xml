@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="radio_viaje_enter">Vào %1$s</string>
+    <string name="radio_viaje_tap_country">Xoay địa cầu và nhấn vào một quốc gia</string>
+    <string name="radio_viaje_spin_hint">Kéo để xoay hành tinh. Khi thả tay, quốc gia ở chính giữa sẽ được chọn.</string>
+    <string name="radio_viaje_antenna_hint">Vuốt để chuyển giữa các ăng-ten, nhấn một cái để nghe</string>
+    <string name="radio_viaje_city">Khám phá %1$s</string>
+    <string name="radio_viaje_all">Danh sách đầy đủ</string>
+    <string name="radio_viaje_map">Bản đồ</string>
+    <string name="radio_viaje_menu">Menu</string>
+    <string name="radio_viaje_player">Mở trình phát</string>
+    <plurals name="radio_viaje_stations">
+        <item quantity="other">%1$s đài</item>
+    </plurals>
+</resources>

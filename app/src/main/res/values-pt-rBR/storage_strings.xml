@@ -66,7 +66,7 @@
     <string name="storage_place_move_action">Mover e reiniciar</string>
 
     <string name="storage_export_sheet_title">Exportar músicas baixadas</string>
-    <string name="storage_export_note">Elas serão copiadas para uma pasta mochy-preserve no local escolhido. Seus downloads permanecerão onde estão.</string>
+    <string name="storage_export_note">Elas serão copiadas para uma pasta Dezzy-preserve no local escolhido. Seus downloads permanecerão onde estão.</string>
     <string name="storage_export_layout_playlists">Músicas e playlists</string>
     <string name="storage_export_layout_playlists_detail">Uma pasta para cada playlist e para as músicas curtidas; as demais vão para Música</string>
     <string name="storage_export_layout_albums">Álbuns</string>
@@ -111,7 +111,7 @@
     <string name="storage_clear_local_covers_action">Limpar capas</string>
     <string name="storage_export_destination">Onde exportar</string>
     <string name="storage_export_to_card">Exportar para %1$s</string>
-    <string name="storage_export_card_detail">Salva na pasta mochy-preserve do cartão de memória</string>
+    <string name="storage_export_card_detail">Salva na pasta Dezzy-preserve do cartão de memória</string>
     <string name="storage_export_pick_folder">Outra pasta</string>
     <string name="storage_export_pick_folder_detail">Escolha qualquer pasta neste celular ou em um cartão de memória</string>
 </resources>

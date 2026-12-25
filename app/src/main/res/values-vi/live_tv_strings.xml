@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="livetv_back">Quay lại</string>
+    <string name="livetv_pick_title">Bạn muốn xem gì?</string>
+    <string name="livetv_pick_body">Chúng tôi đoán dựa trên điện thoại của bạn. Bạn có thể đổi nếu muốn.</string>
+    <string name="livetv_country">Quốc gia</string>
+    <string name="livetv_language">Ngôn ngữ nội dung</string>
+    <string name="livetv_other">Khác</string>
+    <string name="livetv_continue">Tiếp tục</string>
+    <string name="livetv_see_all">Xem tất cả, không lọc</string>
+    <string name="livetv_search">Tìm kiếm</string>
+    <string name="livetv_everything">Tất cả kênh</string>
+    <string name="livetv_change">Đổi</string>
+    <string name="livetv_from_country">Trực tiếp từ quốc gia của bạn</string>
+    <string name="livetv_same_language">Cũng bằng %1$s</string>
+    <string name="livetv_failed">Không tải được danh sách. Hãy kiểm tra kết nối của bạn.</string>
+    <string name="livetv_retry">Thử lại</string>
+    <string name="livetv_none">Không có kênh nào khớp bộ lọc đó.</string>
+    <string name="livetv_channel_failed">Kênh này hiện không phản hồi hoặc không xem được từ quốc gia của bạn.</string>
+    <string name="livetv_source_title">Cần nguồn phát? Thêm tại đây</string>
+    <string name="livetv_source_body">Dán liên kết hoặc tìm một nguồn trên wiki cộng đồng</string>
+    <string name="livetv_about">Danh sách kênh đến từ dự án iptv-org. Dezzy không lưu trữ kênh nào và không đảm bảo mọi kênh đều hoạt động.</string>
+    <string name="livetv_wiki_body">Dán liên kết bên dưới. Cộng đồng CloudStream duy trì một danh sách trên wiki của họ. Đây không phải của chúng tôi và chưa ai kiểm tra an toàn, nên bạn tự quyết định muốn thêm gì.</string>
+    <string name="livetv_wiki_open">Mở wiki</string>
+    <string name="livetv_group_movies">Phim</string>
+    <string name="livetv_group_series">Phim bộ</string>
+    <string name="livetv_group_news">Tin tức</string>
+    <string name="livetv_group_music">Âm nhạc</string>
+    <string name="livetv_group_kids">Thiếu nhi</string>
+    <string name="livetv_group_culture">Văn hóa</string>
+    <string name="livetv_live_title">Kênh trực tiếp</string>
+    <string name="livetv_live_body">Kênh mở theo quốc gia và ngôn ngữ</string>
+    <string name="livetv_cast">Gửi lên TV</string>
+    <string name="livetv_on_tv">Kênh này đang phát trên TV của bạn</string>
+    <string name="livetv_watch_here">Xem trên điện thoại này</string>
+    <string name="livetv_channel_tv_failed">Không thể gửi kênh này lên TV. Kênh vẫn ở lại trên điện thoại.</string>
+</resources>

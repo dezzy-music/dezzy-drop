@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="copia_toggle_title">Salinan seluruh ponsel saya</string>
+    <string name="copia_toggle_sub">Playlist, lagu tersimpan, album, artis, riwayat, radio, podcast, dan buku audio disalin ke komputer Anda, lalu selanjutnya hanya perubahannya. Tidak pernah kata sandi atau kunci.</string>
+    <string name="copia_off">Nonaktif. Tidak ada yang disalin.</string>
+    <string name="copia_running">Menyalin… %1$d dari %2$d</string>
+    <string name="copia_failed">Terputus. Akan dilanjutkan saat komputer Anda kembali.</string>
+    <string name="copia_never">Menunggu salinan pertama</string>
+    <string name="copia_last">Salinan terakhir: %1$s</string>
+    <string name="copia_counts">%1$d playlist, %2$d lagu</string>
+    <string name="copia_now">Salin sekarang</string>
+    <string name="sigue_moved_title">Dipindahkan ke PC Anda</string>
+    <string name="sigue_moved_sub">Ketuk untuk mengembalikannya</string>
+</resources>

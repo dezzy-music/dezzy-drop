@@ -118,4 +118,10 @@
     <string name="import_component_mirror_yt_title">YouTube\'da da oluştur</string>
     <string name="import_component_mirror_yt_desc">Çalma listeleri ve beğeniler YouTube hesabına da eklenir.</string>
     <string name="import_component_mirror_yt_sync_likes">YouTube senkronu beğenileri iki tarafta aynı tutar, yani bu beğeniler bir sonraki senkronda yine de YouTube\'a eklenecek.</string>
+    <string name="import_sync_export_csv_desc">Beğenilen şarkılar ve çalma listeleri</string>
+    <string name="import_sync_export_csv_detail">Beğenilen şarkılar ve çalma listeleri; İçe aktar → Dezzy yedeği üzerinden geri al</string>
+    <string name="yt_sync_pull_history_desc">Diğer cihazlarındaki dinlemeler her eşitlemede Dezzy geçmişine eklenir</string>
+    <string name="yt_sync_pull_history_now_desc">Yalnızca Dezzy\'de henüz olmayan dinlemeleri ekler</string>
+    <string name="import_mochy_backup_desc">Dezzy CSV\'ye Dışa Aktar dosyasından. Şarkıları birebir geri yükler</string>
+    <string name="import_tunemymusic_csv_desc">Özel çalma listeleri, beğenilen şarkılar ve diğer tüm servisler</string>
 </resources>

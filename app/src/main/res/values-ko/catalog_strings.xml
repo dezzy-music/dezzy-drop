@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="catalog_kind_theme">테마</string>
+    <string name="catalog_unavailable">지금은 이용할 수 없어요</string>
+    <string name="catalog_unavailable_short">이용 불가</string>
+    <string name="catalog_from">카탈로그: %1$s</string>
+    <string name="catalog_sources_title">카탈로그 소스</string>
+    <string name="catalog_sources_body">스토어에서 이 GitHub 카탈로그들의 모듈을 중복 없이 모아 보여 줘요. 기본 카탈로그는 끌 수 있지만 삭제할 수는 없어요.</string>
+    <string name="catalog_factory">기본 카탈로그</string>
+    <string name="catalog_add_hint">다른 catalog.json 주소</string>
+    <string name="catalog_add_rejected">작동하지 않거나 이미 목록에 있는 주소이거나, 허용된 최대 카탈로그 수에 도달했어요.</string>
+    <string name="catalog_add">카탈로그 추가</string>
+</resources>

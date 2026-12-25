@@ -29,8 +29,8 @@
     <string name="ap_tab_home">வீடு</string>
     <string name="ap_tab_library">நூலகம்</string>
     <string name="ap_tab_search">தேடல்</string>
-    <string name="app_icon_palette_2">ஃப்ளோ</string>
-    <string name="app_name">ஃப்ளோ</string>
+    <string name="app_icon_palette_2">Dezzy</string>
+    <string name="app_name">Dezzy</string>
     <string name="appearance_high">உயர்ந்த</string>
     <string name="appearance_low">குறைந்த</string>
     <string name="aq_quality_auto">தானி</string>
@@ -101,7 +101,7 @@
     <string name="diary_edit">தொகு</string>
     <string name="diary_save">சேமி</string>
     <string name="discord_integration_settings">முரண்பாடு ஒருங்கிணைப்பு</string>
-    <string name="discord_ph_app">ஃப்ளோ</string>
+    <string name="discord_ph_app">Dezzy</string>
     <string name="discord_ph_artist">கலைஞரின் பெயர்</string>
     <string name="discord_section_options">விருப்பங்கள்</string>
     <string name="dj_models_all">அனைத்தும்</string>
@@ -132,7 +132,7 @@
     <string name="extras_alarm_liked">பாடல்கள் விரும்பின</string>
     <string name="extras_back">பின்செல்</string>
     <string name="firma_account">கணக்கு</string>
-    <string name="firma_app_face_firma">ஃப்ளோ</string>
+    <string name="firma_app_face_firma">Dezzy</string>
     <string name="firma_back">பின்செல்</string>
     <string name="firma_copied">இடைநிலைப்பலகைக்கு நகலெடுக்கப்பட்டது</string>
     <string name="firma_copy">நகலெடு</string>
@@ -184,7 +184,7 @@
     <string name="fx_state_unknown">தெரியவில்லை</string>
     <string name="fx_title_audio">ஆடியோ</string>
     <string name="graph_delete">நீக்கு</string>
-    <string name="graph_mochy">ஃப்ளோ</string>
+    <string name="graph_mochy">Dezzy</string>
     <string name="graph_on">ஆன்</string>
     <string name="graph_port_artist">கலைஞர்</string>
     <string name="graph_port_home">வீடு</string>
@@ -248,7 +248,7 @@
     <string name="mixit_edit_pill">தொகு</string>
     <string name="mixit_reset">மீட்டமை</string>
     <string name="mixit_save">சேமி</string>
-    <string name="mochy_music_title">ஃப்ளோ</string>
+    <string name="mochy_music_title">Dezzy</string>
     <string name="module_adds_songs">பாடல்கள்</string>
     <string name="module_browser_all">அனைத்தும்</string>
     <string name="module_browser_search">தேடல்</string>
@@ -437,7 +437,7 @@
     <string name="storage_cache_unlimited">வரம்பற்றது</string>
     <string name="storage_export_layout_albums">ஆல்பம்</string>
     <string name="storage_legend_cache">கேச்</string>
-    <string name="storage_legend_mochy">ஃப்ளோ</string>
+    <string name="storage_legend_mochy">Dezzy</string>
     <string name="storage_manage_all">அனைத்தும்</string>
     <string name="streaming_share_share">பங்கு</string>
     <string name="subscribers">பின்தொடர்பவர்கள்</string>
@@ -454,12 +454,12 @@
     <string name="timemachine_tab_artists">கலைஞர்கள்</string>
     <string name="timemachine_tab_songs">பாடல்கள்</string>
     <string name="transition_manual_length">நீளம்</string>
-    <string name="tutorial_artist">ஃப்ளோ</string>
+    <string name="tutorial_artist">Dezzy</string>
     <string name="tv_cached">பதுக்கம் செய்யப்பட்ட</string>
     <string name="tv_info_about">பற்றி</string>
     <string name="tv_library">நூலகம்</string>
     <string name="tv_like">போன்ற</string>
-    <string name="tv_mochy">ஃப்ளோ</string>
+    <string name="tv_mochy">Dezzy</string>
     <string name="tv_off">அணை</string>
     <string name="tv_on">ஆன்</string>
     <string name="tv_tab_all">அனைத்தும்</string>
@@ -494,9 +494,9 @@
     <string name="vid_add_to_queue">வரிசையில் சேர்க்கவும்</string>
     <string name="vid_add_video_to_queue">வரிசையில் சேர்க்கவும்</string>
     <string name="vid_ai_hidden_artists_header">கலைஞர்கள்</string>
-    <string name="vid_ai_list_source_default">ஃப்ளோ</string>
+    <string name="vid_ai_list_source_default">Flow</string>
     <string name="vid_ai_report_name_hint">பெயர்</string>
-    <string name="vid_app_name">ஃப்ளோ</string>
+    <string name="vid_app_name">Dezzy</string>
     <string name="vid_appearance_category_all">அனைத்தும்</string>
     <string name="vid_appearance_customizer_reset">மீட்டமை</string>
     <string name="vid_appearance_title">தோற்றம்</string>
@@ -838,7 +838,7 @@
     <string name="widget_np_preview_artist">கலைஞர்</string>
     <string name="widget_np_preview_title">பாடல் தலைப்பு</string>
     <string name="wrapped_create_playlist">பிளேலிச்ட்டை உருவாக்கவும்</string>
-    <string name="wrapped_intro_title">ஃப்ளோ</string>
+    <string name="wrapped_intro_title">Dezzy</string>
     <string name="xmix_length">நீளம்</string>
     <string name="xmix_off">அணை</string>
     <string name="yt_integration_chip_albums">ஆல்பம்</string>

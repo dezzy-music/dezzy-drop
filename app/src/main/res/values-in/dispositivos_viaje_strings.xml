@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dispositivos_btn_searching">Mencari perangkat</string>
+    <string name="dispositivos_btn_lost">Koneksi terputus. Ketuk untuk coba lagi</string>
+    <string name="dispositivos_retry">Ketuk untuk coba lagi</string>
+    <string name="dispositivos_here">Diputar di sini</string>
+    <string name="dispositivos_switch_note">Lagu berlanjut dari detik yang sama.</string>
+    <string name="dispositivos_failed">Tidak dapat terhubung ke %1$s. Kembali ke %2$s.</string>
+    <string name="dispositivos_play_on">Putar di %1$s</string>
+    <string name="dispositivos_notice_text">Ponsel Anda adalah remote</string>
+</resources>

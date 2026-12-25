@@ -28,4 +28,9 @@
     <string name="aq_status_sign_in_again">Đăng nhập lại</string>
     <string name="aq_status_on">Đang bật</string>
     <string name="aq_status_off_tap">Đang tắt, chạm để bật</string>
+    <string name="aq_youtube_tier">YouTube · %1$s</string>
+    <string name="aq_quality_lossless">Lossless</string>
+    <string name="aq_fmt_high">~160 kbps · Opus</string>
+    <string name="aq_fmt_medium">~128 kbps · AAC</string>
+    <string name="aq_fmt_low">~50–70 kbps · Opus</string>
 </resources>

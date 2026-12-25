@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="builtin_module_apple_description">Memutar langganan Apple Music Anda di Dezzy dalam AAC 256 dengan semua efek Audio Lab</string>
+    <string name="builtin_module_monochrome_description">FLAC lossless untuk setiap lagu yang dimiliki Monochrome, tanpa akun, dengan semua efek Audio Lab</string>
+    <string name="builtin_module_jiosaavn_description">Katalog JioSaavn dalam AAC hingga 320 kbps, tanpa akun. Paling lengkap untuk musik India</string>
+    <string name="builtin_module_stream">Aliran</string>
+    <string name="builtin_module_apple_aac_description">Aliran stereo standar Apple Music</string>
+    <string name="builtin_module_apple_he_description">Seperempat data, untuk jaringan lambat atau terbatas</string>
+    <string name="builtin_module_saavn_320_description">Terbaik dari JioSaavn, 160 untuk lagu yang tidak memilikinya</string>
+    <string name="builtin_module_saavn_160_description">Setengah data, tetap jernih</string>
+    <string name="builtin_module_saavn_96_description">Untuk jaringan lambat atau terbatas</string>
+    <string name="builtin_module_region">Wilayah</string>
+    <string name="builtin_module_account_region">Milik akun Anda</string>
+    <string name="builtin_module_account_region_description">Mencari katalog negara akun Apple Anda</string>
+    <string name="builtin_module_region_description">Mencari katalog %1$s. Lagu yang tidak berlisensi di negara akun Anda mungkin tetap ditolak</string>
+    <string name="builtin_module_spotify_description">Menghubungkan akun Spotify Anda untuk playlist, album tersimpan, riwayat dengar, salin tautan, dan Canvas</string>
+</resources>

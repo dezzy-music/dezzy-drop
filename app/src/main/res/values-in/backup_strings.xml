@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="integration_backup_desc">Jaga koleksi dan statistik Anda tetap aman di cloud pribadi</string>
+    <string name="backup_page_subtitle">Playlist, suka, statistik dengar, rekap, profil, setelan, dan video Anda di cloud pribadi.</string>
+    <string name="backup_group_where">Cadangkan ke</string>
+    <string name="backup_not_set_up">Belum dikonfigurasi di versi ini</string>
+    <string name="backup_webdav_connected">Mencadangkan ke %1$s</string>
+    <string name="backup_waiting_browser">Selesaikan masuk di browser Anda</string>
+    <string name="backup_no_browser">Tidak ada browser di ponsel ini untuk masuk.</string>
+    <string name="backup_dropbox_notice">Cadangan Dropbox masih dalam tahap uji coba. Hanya 500 orang pertama yang bisa terhubung, dan Dropbox mungkin menghentikan pendaftaran baru lebih awal hingga menyetujui Dezzy. Jika Dropbox menolak, WebDAV tidak ada batas.</string>
+    <string name="backup_connected_toast">Terhubung. Cadangan Anda sekarang disimpan ke %1$s.</string>
+    <string name="backup_group_backups">Cadangan</string>
+    <string name="backup_now">Cadangkan sekarang</string>
+    <string name="backup_last">Cadangan terakhir %1$s · %2$s</string>
+    <string name="backup_connect_first">Hubungkan layanan cloud di atas terlebih dahulu</string>
+    <string name="backup_packing">Mengemas… %1$d%%</string>
+    <string name="backup_uploading">Mengunggah… %1$d%%</string>
+    <string name="backup_unpacking">Membongkar… %1$d%%</string>
+    <string name="backup_restored">Dipulihkan. Dezzy sedang dimulai ulang…</string>
+    <string name="backup_done_toast">Dicadangkan ke %1$s</string>
+    <string name="backup_last_failed">Cadangan otomatis terakhir gagal. %1$s</string>
+    <string name="backup_auto_title">Cadangkan otomatis</string>
+    <string name="backup_auto_desc">Berjalan di latar belakang saat ada koneksi, dan dilewati bila tidak ada yang berubah</string>
+    <string name="backup_every">Seberapa sering</string>
+    <string name="backup_keep">Simpan di cloud</string>
+    <string name="backup_keep_note">Setelah tiap pencadangan, cadangan tertua ponsel ini dihapus agar jumlahnya tetap sesuai pilihan. Cadangan ponsel lain tidak disentuh.</string>
+    <plurals name="backup_every_minutes">
+        <item quantity="other">Setiap %d menit</item>
+    </plurals>
+    <plurals name="backup_every_hours">
+        <item quantity="other">Setiap %d jam</item>
+    </plurals>
+    <plurals name="backup_every_days">
+        <item quantity="other">Setiap %d hari</item>
+    </plurals>
+    <plurals name="backup_every_weeks">
+        <item quantity="other">Setiap %d minggu</item>
+    </plurals>
+    <plurals name="backup_keep_count">
+        <item quantity="other">%d cadangan</item>
+    </plurals>
+    <string name="backup_restore_body">Pilih salah satu. Koleksi, statistik, dan setelan Anda akan diganti dengan isi cadangan tersebut, lalu Dezzy dimulai ulang. Lagu yang diunduh tetap seperti semula.</string>
+    <string name="backup_restore_loading">Mencari di cloud Anda…</string>
+    <string name="backup_restore_empty">Belum ada cadangan di sana.</string>
+    <string name="backup_restore_item">%1$s · %2$s</string>
+    <string name="backup_restore_this">Pulihkan dan mulai ulang</string>
+    <string name="webdav_title">Hubungkan server WebDAV</string>
+    <string name="webdav_body">Cadangan disimpan di folder Dezzy Backups pada alamat ini. Kata sandi tetap di ponsel ini dan tidak pernah masuk ke cadangan.</string>
+    <string name="webdav_address_hint">https://cloud.example.com/remote.php/dav/files/you/</string>
+    <string name="webdav_username_hint">Nama pengguna Anda</string>
+    <string name="webdav_password_hint">Kata sandi Anda, atau kata sandi aplikasi</string>
+    <string name="cloud_problem_offline">Tidak dapat menjangkau cloud. Periksa koneksi Anda lalu coba lagi.</string>
+    <string name="cloud_problem_signed_out">Dezzy tidak lagi masuk di sana. Masuk kembali untuk terus mencadangkan.</string>
+    <string name="cloud_problem_wrong_login">Server menolak nama pengguna atau kata sandi tersebut.</string>
+    <string name="cloud_problem_bad_address">Itu tidak terlihat seperti alamat server.</string>
+    <string name="cloud_problem_not_found">Folder tersebut tidak ditemukan di server. Periksa alamatnya.</string>
+    <string name="cloud_problem_not_webdav">Alamat tersebut tidak merespons seperti server WebDAV. Periksa lalu coba lagi.</string>
+    <string name="cloud_problem_full">Cloud Anda penuh. Kosongkan sebagian ruang lalu coba lagi.</string>
+    <string name="cloud_problem_no_room">Tidak dapat mengemas cadangan. Pastikan ponsel ini memiliki ruang kosong lalu coba lagi.</string>
+    <string name="cloud_problem_busy">Layanan cloud sedang sibuk. Coba lagi sebentar lagi.</string>
+    <string name="cloud_problem_denied">Anda menolak di halaman masuk, jadi tidak ada yang terhubung.</string>
+    <string name="cloud_problem_expired">Tautan masuk tersebut telah kedaluwarsa. Coba masuk lagi.</string>
+    <string name="backup_what_title">Yang dicadangkan</string>
+    <string name="backup_what_data_music">Musik: playlist, suka, statistik, profil, dan setelan</string>
+    <string name="backup_what_data_videos">Video: langganan, suka, riwayat, playlist, dan catatan</string>
+    <string name="backup_what_downloads_title">Sertakan unduhan</string>
+    <string name="backup_what_downloads_sizes">Lagu %1$s · Video %2$s</string>
+    <string name="backup_what_downloads_webdav_only">Unduhan hanya dicadangkan ke WebDAV (server atau NAS Anda): Dropbox dan OneDrive gratis tidak memiliki cukup ruang.</string>
+    <string name="backup_wifi_charging_title">Hanya saat Wi-Fi dan mengisi daya</string>
+    <string name="backup_wifi_charging_desc">Menghemat data seluler dan baterai Anda</string>
+    <string name="backup_uploading_downloads">Mengunggah unduhan</string>
+    <string name="backup_downloading_downloads">Mengunduh unduhan</string>
+    <string name="backup_downloads_progress">%1$d dari %2$d file · tetap berjalan meski Anda menutup aplikasi</string>
+    <string name="backup_downloads_bytes">%1$s / %2$s</string>
+    <string name="backup_downloads_notif_channel">Unduhan cloud</string>
+    <string name="backup_downloads_notif_upload">Mencadangkan unduhan</string>
+    <string name="backup_downloads_notif_download">Memulihkan unduhan</string>
+    <string name="backup_downloads_notif_restart">Mulai ulang Dezzy untuk menyelesaikan pemulihan lagu unduhan Anda</string>
+    <string name="backup_downloads_restore_offer_title">Unduhan ditemukan di WebDAV</string>
+    <string name="backup_downloads_restore_offer_desc">Kembalikan lagu dan video cadangan Anda ke ponsel ini di latar belakang.</string>
+    <string name="backup_downloads_restore_offer_btn">Pulihkan unduhan</string>
+</resources>

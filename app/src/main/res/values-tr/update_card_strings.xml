@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="upc_new_version">Yeni sürüm</string>
+    <string name="upc_you_have">Sende %1$s var</string>
+    <string name="upc_you_now_have">Şimdi sende</string>
+    <string name="upc_update">Güncelle</string>
+    <string name="upc_update_size">Güncelle · %1$s</string>
+    <string name="upc_use_data_size">Verimi kullan · %1$s</string>
+    <string name="upc_metered_note">Mobil veridesin. İzin vermedikçe güncellemeler yalnızca Wi-Fi üzerinden indirilir.</string>
+    <string name="upc_later">Daha sonra</string>
+    <string name="upc_install">Yükle</string>
+    <string name="upc_section_new">Yeni</string>
+    <string name="upc_section_improved">İyileştirildi</string>
+    <string name="upc_section_fixed">Düzeltildi</string>
+    <string name="upc_expand">Yeniliklerin tümünü gör</string>
+    <string name="upc_collapse">Karta dön</string>
+    <string name="upc_downloading">%1$s indiriliyor</string>
+    <string name="upc_progress_of">%2$d MB üzerinden %1$d</string>
+    <string name="upc_ready_title">%1$s hazır</string>
+    <string name="upc_ready_text">Müziğin ve çalma listelerin kalır</string>
+    <string name="upc_failed_title">İndirilemedi</string>
+    <string name="upc_failed_text">Bağlantını kontrol edip tekrar dene.</string>
+    <string name="upc_retry">Tekrar dene</string>
+    <string name="upc_cancel_download">İndirmeyi iptal et</string>
+    <string name="upc_close">Kapat</string>
+    <string name="upc_perm_title">Dezzy\'nin kendini güncellemesine izin ver</string>
+    <string name="upc_perm_text">Android bu izni bir kez sorar. Aç ve yüklemek için buraya geri dön.</string>
+    <string name="upc_perm_grant">İzin ver</string>
+    <string name="upc_perm_not_now">Şimdi değil</string>
+    <string name="upc_try_now">Şimdi dene</string>
+    <string name="upc_settings_title">Uygulama güncellemeleri</string>
+    <string name="upc_status_latest">En son sürüme sahipsin</string>
+    <string name="upc_status_available">Yeni bir sürüm çıktı: %1$s</string>
+    <string name="upc_status_offline">Bağlantı yok</string>
+    <string name="upc_check_now">Şimdi kontrol et</string>
+    <string name="upc_see_news">Yenilikleri gör</string>
+    <string name="upc_notify_open">Uygulamayı açtığımda söyle</string>
+    <string name="upc_notify_open_desc">Sürüm başına bir kez</string>
+    <string name="upc_wifi_only">Yalnızca Wi-Fi üzerinden indir</string>
+    <string name="upc_wifi_only_desc">Verini kullanmaz</string>
+    <string name="upc_this_version">Bu sürümdeki yenilikler</string>
+    <string name="upc_past_versions">Önceki sürümler</string>
+    <string name="upc_past_versions_desc">Her birinin getirdikleri</string>
+    <string name="upc_no_past">Önceki sürüm bulunamadı</string>
+    <string name="upc_mark_desc">Uygulama simgesi</string>
+</resources>

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vault_title">Két sắt</string>
+    <string name="vault_unlock_title">Mở khóa két sắt</string>
+    <string name="vault_unlock_subtitle">Xác nhận là bạn để xem video riêng tư.</string>
+    <string name="vault_unlock_button">Mở khóa</string>
+    <string name="vault_unlock_failed">Không mở khóa được két sắt.</string>
+    <string name="vault_locked_hint">Két sắt đang khóa. Chỉ Dezzy mở được sau khi bạn mở khóa.</string>
+    <string name="vault_empty_title">Két sắt đang trống</string>
+    <string name="vault_empty_body">Giữ những video mà không trình quản lý tệp, thư viện hay ứng dụng nào khác xem được. Dùng \"Chuyển vào két sắt\" trong menu của video.</string>
+    <string name="vault_data_warning">Nếu bạn xóa dữ liệu Dezzy hoặc gỡ ứng dụng, video trong két sắt sẽ mất. Chúng không nằm trong bản sao lưu.</string>
+    <string name="vault_pin_create_title">Tạo mã PIN cho két sắt</string>
+    <string name="vault_pin_create_body">Điện thoại chưa có khóa màn hình nên két sắt sẽ dùng mã PIN riêng (ít nhất 4 chữ số).</string>
+    <string name="vault_pin_enter_title">Mã PIN két sắt</string>
+    <string name="vault_pin_label">PIN</string>
+    <string name="vault_pin_confirm_label">Nhập lại mã PIN</string>
+    <string name="vault_pin_wrong">Sai mã PIN.</string>
+    <string name="vault_pin_mismatch">Mã PIN không khớp hoặc quá ngắn.</string>
+    <string name="vault_ok">OK</string>
+    <string name="vault_take_out">Đưa ra khỏi két sắt</string>
+    <string name="vault_delete_title">Xóa video này?</string>
+    <string name="vault_delete_body">Video sẽ bị xóa vĩnh viễn khỏi két sắt và không thể khôi phục.</string>
+    <string name="vault_taken_out">Xong: video đã nằm trong Movies/Dezzy.</string>
+    <string name="vault_take_out_failed">Không đưa được video ra. Video vẫn ở trong két sắt.</string>
+    <string name="vault_deleted">Đã xóa video khỏi két sắt.</string>
+    <string name="vault_play_failed">Không phát được video này.</string>
+    <string name="vault_move_to">Chuyển vào két sắt</string>
+    <string name="vault_move_supporting">Được mã hóa và xóa khỏi thư viện ảnh</string>
+    <string name="vault_moved">Đã chuyển video vào két sắt.</string>
+    <string name="vault_moved_original_kept">Video đã vào két sắt nhưng chưa xóa được bản gốc.</string>
+    <string name="vault_move_failed">Không chuyển được vào két sắt. Bản gốc vẫn giữ nguyên.</string>
+    <string name="vault_moved_count">Số video đã chuyển vào két sắt: %1$d.</string>
+    <string name="vault_save_downloads_title">Lưu tệp tải xuống thẳng vào két sắt</string>
+    <string name="vault_save_downloads_body">Video đã tải sẽ được mã hóa và không hiện trong thư viện ảnh.</string>
+</resources>

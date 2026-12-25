@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="link_download_paste">Bağlantı yapıştır</string>
+    <string name="link_download_detect">Panodaki bağlantıları öner</string>
+    <string name="link_download_link">Herkese açık bağlantı</string>
+    <string name="link_download_inspect">Seçenekleri gör</string>
+    <string name="link_download_private">Bu bağlantı özel</string>
+    <string name="link_download_unsupported">Bu bağlantı için desteklenen, filigransız indirme yok</string>
+    <string name="link_download_network">Bağlantı yok. İndirme bağlantı gelince devam eder.</string>
+    <string name="link_download_waiting">İndirmek için bekleniyor</string>
+    <string name="link_download_no_space">Yeterli alan yok</string>
+    <string name="link_download_storage">Dosyayı kaydetmek için depolama erişimine izin ver</string>
+    <string name="link_download_progress">İndirilenler: %1$d · %%%2$d</string>
+    <string name="link_download_mp3">MP3 320</string>
+    <string name="link_download_m4a">M4A</string>
+    <string name="link_download_opus">Opus</string>
+    <string name="link_download_photos">Fotoğraflar</string>
+    <string name="link_download_remember">Seçimimi hatırla</string>
+    <string name="link_download_save_song">Şarkı olarak kaydet</string>
+    <string name="link_download_flow">Video indirmeleri</string>
+    <string name="link_download_wallpaper">Duvar kağıdı yap</string>
+    <string name="link_download_wallpaper_ok">Duvar kağıdı uygulandı</string>
+    <string name="link_download_your_videos">Videoların</string>
+    <string name="link_download_import">Dosya içe aktar</string>
+    <string name="link_download_scan">Tekrar tara</string>
+    <string name="link_download_pick_files">Dosya seç</string>
+    <string name="link_download_import_video">Video içe aktar</string>
+    <string name="link_download_import_music">Müzik içe aktar</string>
+    <string name="link_download_copied">Videolar içe aktarıldı</string>
+</resources>

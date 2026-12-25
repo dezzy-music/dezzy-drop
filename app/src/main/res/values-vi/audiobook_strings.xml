@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ab_tab_audiobooks">Sách nói</string>
+    <string name="ab_search_podcasts">Tìm podcast</string>
+    <string name="ab_search_audiobooks">Tìm sách nói</string>
+    <string name="ab_podcasts_coming_soon">Sắp ra mắt</string>
+    <string name="ab_continue_reading">Tiếp tục đọc</string>
+    <string name="ab_chapter_of">Chương %1$d / %2$d · còn %3$s</string>
+    <string name="ab_your_shelf">Kệ sách của bạn</string>
+    <string name="ab_free_librivox">Miễn phí trên LibriVox</string>
+    <string name="ab_in_english">Bằng tiếng Anh</string>
+    <string name="ab_add_from_files">Thêm từ tệp của bạn</string>
+    <string name="ab_import_file">Nhập EPUB / âm thanh</string>
+    <string name="ab_shelf_empty">Nhập EPUB 3 có âm thanh hoặc tệp .m4b/.mp3</string>
+    <string name="ab_offline_empty">Không thể tải LibriVox. Hãy kiểm tra kết nối.</string>
+    <string name="ab_narrated_by">%1$s · người đọc: %2$s</string>
+    <string name="ab_stat_chapters">chương</string>
+    <string name="ab_stat_hours">tổng cộng</string>
+    <string name="ab_stat_pages">trang</string>
+    <string name="ab_listen_and_read">Nghe &amp; đọc</string>
+    <string name="ab_listen_only">Nghe</string>
+    <string name="ab_chapter_short">Ch. %1$d</string>
+    <string name="ab_chapter_remaining">còn %1$s</string>
+    <string name="ab_footer_page_cap_speed">tr. %1$d · ch. %2$d · %3$s</string>
+    <string name="ab_footer_sleep_in">Tắt sau %1$d phút</string>
+    <string name="ab_footer_sleep_chapter">Tắt khi hết chương</string>
+    <string name="ab_index">Mục lục</string>
+    <string name="ab_sleep">Hẹn giờ</string>
+    <string name="ab_sleep_minutes">%1$d phút</string>
+    <string name="ab_sleep_end_chapter">Hết chương</string>
+    <string name="ab_approx_sync_notice">Đồng bộ xấp xỉ</string>
+    <string name="ab_voice_is_here">Giọng đọc đang ở đây</string>
+    <string name="ab_voice_is_here_hint">Chạm câu bạn đang nghe lúc này</string>
+    <string name="ab_reading_light">Đèn đọc sách</string>
+    <string name="ab_hours_fmt">%1$d giờ</string>
+    <string name="ab_minutes_fmt">%1$d phút</string>
+    <string name="ab_mini_remaining">Ch. %1$d · còn %2$s</string>
+    <string name="ab_import_success">Đã thêm vào kệ sách</string>
+    <string name="ab_import_error">Không thể mở tệp</string>
+</resources>

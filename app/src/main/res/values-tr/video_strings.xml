@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="videos_coming_soon">Çok yakında</string>
+    <string name="videos_credit_flow">A-EDev\'in Flow projesini temel alan videolar</string>
+    <string name="videos_drawer_menu">Menü</string>
+    <string name="videos_drawer_shorts">Shorts</string>
+    <string name="videos_drawer_channels">Kanalların</string>
+    <string name="videos_drawer_settings">Video ayarları</string>
+    <string name="watch_in_videos">Videolar\'da izle</string>
+    <string name="watch_in_videos_not_found">Bu şarkı için video bulunamadı</string>
+    <string name="artist_view_channel">Kanalı gör</string>
+    <string name="channel_open_in_music">Müzik\'te aç</string>
+    <string name="search_see_more_in_videos">Videolar\'da daha fazlasını gör</string>
+    <string name="library_downloaded_videos">İndirilen videolar</string>
+    <string name="library_downloaded_videos_search">İndirilen videolarda ara</string>
+    <string name="vid_import_youtube_account_header">YouTube Hesabı</string>
+    <string name="vid_import_youtube_account_title">YouTube hesabımdan getir</string>
+    <string name="vid_import_youtube_account_summary">Abonelikleri, çalma listelerini, beğenileri, daha sonra izle listesini ve isteğe bağlı geçmişi kopyala</string>
+    <string name="vid_import_youtube_account_not_signed_in">Önce Ayarlar → Hesap bölümünden YouTube hesabına giriş yap.</string>
+    <string name="vid_import_youtube_account_history">YouTube geçmişi</string>
+    <string name="vid_import_youtube_account_importing">YouTube\'dan içe aktarılıyor…</string>
+    <string name="vid_import_youtube_account_done">İçe aktarıldı: %1$s</string>
+</resources>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vid_description_started_streaming">Yayın başladı</string>
+    <string name="vid_live_watching_now">Şu an izliyor</string>
+    <string name="vid_live_watching_short_template">%1$s izliyor</string>
+    <string name="vid_settings_quality_sizes">Kalite menüsünde boyutları göster</string>
+    <string name="vid_settings_quality_sizes_summary">Her kalitenin yaklaşık ne kadar veri kullandığı</string>
+    <string name="vid_error_servers_unreachable">YouTube\'un video sunucularına ulaşılamadı</string>
+    <string name="vid_error_servers_unreachable_hint">Bağlantın çalışıyor ancak bu sunucular yanıt vermedi. Tekrar dene\'ye dokun veya ağ değiştir.</string>
+    <string name="vid_settings_resume_rewind_title">Devam ederken geri sar</string>
+    <string name="vid_settings_resume_rewind_summary">Duraklatılan bir video yeniden oynadığında geri atla</string>
+    <string name="vid_settings_resume_rewind_min_pause_title">Minimum duraklatma</string>
+    <string name="vid_settings_resume_rewind_min_pause_summary">Yalnızca bu kadar uzun bir duraklatmadan sonra geri sar</string>
+    <string name="vid_settings_resume_rewind_any_pause">Herhangi bir duraklatma</string>
+    <string name="vid_duration_minutes_seconds">%1$d dk %2$d sn</string>
+</resources>

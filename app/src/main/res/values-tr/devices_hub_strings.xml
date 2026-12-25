@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="devices_hub_title">Cihazlar</string>
+    <string name="devices_hub_here">Burada çalıyor</string>
+    <string name="devices_hub_bluetooth">Bluetooth ile de</string>
+    <string name="devices_hub_bluetooth_here">Bu telefona bağlı</string>
+    <string name="devices_hub_remote_off">Seçenekler\'den uzaktan kumandayı açın</string>
+    <string name="devices_hub_back_here">Bu telefona dön</string>
+    <string name="devices_hub_from_other">Ya da diğer cihazdan</string>
+    <string name="devices_hub_tv_note">Chromecast ve Roku TV\'lerin koda ihtiyacı yoktur. Radarda kendiliğinden görünürler.</string>
+    <string name="devices_hub_open_detail">Telefonlar, bilgisayarlar ve TV\'ler tek yerde</string>
+</resources>

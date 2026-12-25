@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="videos_coming_soon">Segera hadir</string>
+    <string name="videos_credit_flow">Videos based on Flow by A-EDev</string>
+    <string name="videos_drawer_menu">Menu</string>
+    <string name="videos_drawer_shorts">Shorts</string>
+    <string name="videos_drawer_subscriptions">Langganan</string>
+    <string name="videos_drawer_channels">Saluran Anda</string>
+    <string name="videos_drawer_settings">Setelan video</string>
+    <string name="watch_in_videos">Tonton di Video</string>
+    <string name="watch_in_videos_not_found">Tidak ada video ditemukan untuk lagu ini</string>
+    <string name="artist_view_channel">Lihat saluran</string>
+    <string name="channel_open_in_music">Buka di Musik</string>
+    <string name="search_see_more_in_videos">Lihat selengkapnya di Video</string>
+    <string name="library_downloaded_videos">Video terunduh</string>
+    <string name="library_downloaded_videos_search">Cari video terunduh</string>
+    <string name="vid_import_youtube_account_header">Akun YouTube</string>
+    <string name="vid_import_youtube_account_title">Impor dari akun YouTube saya</string>
+    <string name="vid_import_youtube_account_summary">Salin langganan, playlist, suka, tonton nanti, dan riwayat opsional</string>
+    <string name="vid_import_youtube_account_not_signed_in">Masuk ke akun YouTube Anda di Setelan → Akun terlebih dahulu.</string>
+    <string name="vid_import_youtube_account_subscriptions">Langganan</string>
+    <string name="vid_import_youtube_account_history">Riwayat YouTube</string>
+    <string name="vid_import_youtube_account_importing">Mengimpor dari YouTube…</string>
+    <string name="vid_import_youtube_account_done">Diimpor: %1$s</string>
+</resources>

@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="timemachine_mode_month">月別</string>
+    <string name="timemachine_mode_year">年間</string>
+    <string name="timemachine_month_of_year">%2$d年 %1$s</string>
+    <plurals name="timemachine_months_ago">
+        <item quantity="other">%d か月前</item>
+    </plurals>
+    <string name="timemachine_stat_plays">回再生</string>
+    <string name="timemachine_stat_time">の音楽</string>
+    <string name="timemachine_stat_artists">アーティスト</string>
+    <string name="timemachine_dur_h">%1$d 時間</string>
+    <string name="timemachine_empty_title">ここにはまだ音楽の記録がありません</string>
+    <string name="timemachine_empty_since">Dezzyは %1$s から聴取履歴の記録を始めました。それ以前のデータはありません。</string>
+    <string name="timemachine_empty_gap">この期間にDezzyで再生した記録はありません。</string>
+    <string name="timemachine_empty_none">まだ記録がありません。何か聴いて戻ってきてください。</string>
+    <string name="timemachine_go_to_month">%2$d年 %1$s へ移動</string>
+    <string name="timemachine_go_to_year">%1$d年 へ移動</string>
+    <string name="timemachine_hits_button">%1$d年のヒット曲</string>
+    <string name="timemachine_hits_error">ヒット曲を検索できませんでした。接続を確認してください。</string>
+    <plurals name="timemachine_plays">
+        <item quantity="other">%d 回再生</item>
+    </plurals>
+    <string name="timemachine_totals">%1$s · %2$s</string>
+    <string name="timemachine_play_list">リストを再生</string>
+    <string name="timemachine_save_list">リストを保存</string>
+    <plurals name="timemachine_times">
+        <item quantity="other">%d 回</item>
+    </plurals>
+    <string name="timemachine_artist_top_month">今月のトップアーティスト</string>
+    <string name="timemachine_play_artist">曲を再生</string>
+    <string name="timemachine_playlist_month">%2$d年 %1$s に聴いていた曲</string>
+    <string name="timemachine_playlist_hits">%1$d年のヒット曲</string>
+    <string name="timemachine_saved">プレイリストを保存しました: %1$s</string>
+    <string name="timemachine_save_failed">プレイリストを保存できませんでした。</string>
+    <string name="timemachine_nothing_to_play">再生できる曲がありません。</string>
+    <string name="timemachine_card_month">今月の私のサウンド</string>
+    <string name="timemachine_card_year">今年の私のサウンド</string>
+    <string name="timemachine_me">自分</string>
+    <string name="timemachine_show_name">名前を表示</string>
+    <string name="timemachine_show_name_desc">カードに「by %1$s」を追加します</string>
+    <string name="timemachine_to_friend">フレンドへ</string>
+    <string name="timemachine_to_wall">ウォールへ</string>
+    <string name="timemachine_other_apps">他のアプリ</string>
+    <string name="timemachine_save_image">画像を保存</string>
+    <string name="timemachine_pick_friend">フレンドを選択</string>
+    <string name="timemachine_no_friends">送信できるフレンドがまだいません。</string>
+    <string name="timemachine_posted">ウォールに投稿しました</string>
+    <string name="timemachine_share_failed">共有できませんでした。再試行してください。</string>
+    <string name="timemachine_image_saved">画像を保存しました</string>
+    <string name="timemachine_share_text">Dezzyでの %1$s: %2$s。トップ曲: %3$s</string>
+    <string name="timemachine_card_cd">カード: %1$s</string>
+    <string name="timemachine_ago_label">1年前</string>
+    <string name="timemachine_ago_song">%2$s の「%1$s」をよく聴いていました</string>
+    <string name="timemachine_ago_go">あの瞬間に戻る</string>
+    <string name="timemachine_home_setting">ホームに「1年前」カードを表示</string>
+    <string name="timemachine_home_setting_desc">当時の履歴がある場合のみ、1年前に聴いていた曲を表示します</string>
+    <string name="timemachine_stats_row_desc">別の日に聴いていた音楽</string>
+    <string name="timemachine_decade">%1$s · %2$s</string>
+    <string name="timemachine_decade_years">%1$s年代</string>
+    <string name="timemachine_era_vinyl">レコード</string>
+    <string name="timemachine_era_cassette">カセット</string>
+    <string name="timemachine_era_cd">CD</string>
+    <string name="timemachine_era_mp3">MP3プレーヤー</string>
+    <string name="timemachine_era_speaker">スマートスピーカー</string>
+    <string name="timemachine_era_line">%1$s · %2$s</string>
+    <string name="timemachine_ago_now">今月</string>
+    <string name="timemachine_ago_year_now">今年</string>
+    <plurals name="timemachine_years_ago">
+        <item quantity="other">%d 年前</item>
+    </plurals>
+    <plurals name="timemachine_unit_years">
+        <item quantity="other">%d 年</item>
+    </plurals>
+    <plurals name="timemachine_unit_months">
+        <item quantity="other">%d か月</item>
+    </plurals>
+    <string name="timemachine_ago_ym">%1$s %2$s前</string>
+    <string name="timemachine_traveling_to">タイムトラベル先</string>
+    <string name="timemachine_travel_month">%2$d年 %1$s へタイムトラベル</string>
+    <string name="timemachine_busiest">最もよく聴いた月は %1$s（%2$s）でした。</string>
+    <string name="timemachine_ruler_month_cd">月の目盛り。各印は1日で、高さが再生量です。選択中: %1$s。</string>
+    <string name="timemachine_ruler_year_cd">年の目盛り。各グループは1年で、月ごとに印があります。選択中: %1$d年。</string>
+    <string name="timemachine_ruler_earlier">過去へ</string>
+    <string name="timemachine_ruler_later">未来へ</string>
+    <string name="timemachine_story_close">ストーリーを閉じる</string>
+    <string name="timemachine_story_card_cd">カード %1$d / %2$d</string>
+    <string name="timemachine_story_intro">当時のサウンド</string>
+    <string name="timemachine_story_listened">あなたの再生時間</string>
+    <plurals name="timemachine_story_hours_min">
+        <item quantity="other">時間 %1$d 分の音楽。</item>
+    </plurals>
+    <plurals name="timemachine_story_hours_only">
+        <item quantity="other">時間の音楽。</item>
+    </plurals>
+    <plurals name="timemachine_story_minutes_only">
+        <item quantity="other">分の音楽。</item>
+    </plurals>
+    <string name="timemachine_story_rank_first">これまでで最も音楽を聴いた月でした！</string>
+    <string name="timemachine_story_rank">これまでで %1$d 番目に音楽を聴いた月でした。</string>
+    <string name="timemachine_story_busiest_day">最も聴いた日: %1$d日（%2$s）</string>
+    <string name="timemachine_song_top_month">今月の1位</string>
+    <string name="timemachine_story_also">ほかに: %1$s</string>
+    <string name="timemachine_story_final">これがそのとき聴いていた音楽です</string>
+    <string name="timemachine_story_see_list">リストを見る</string>
+    <string name="timemachine_hits_source">YouTube Music提供</string>
+    <string name="timemachine_unit_h">時間</string>
+    <string name="timemachine_artists_total">%1$d アーティスト</string>
+</resources>

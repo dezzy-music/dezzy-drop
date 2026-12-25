@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dezzy_author_of">Dezzy\'nin yazarı</string>
+    <string name="dezzy_author_role">Yazar ve baş geliştirici</string>
+    <string name="dezzy_support_dezzy">Dezzy\'yi destekle</string>
+    <string name="dezzy_support_paypal">Bizi PayPal ile destekle</string>
+    <string name="dezzy_support_creators">Mochy Music\'in yaratıcılarını destekle</string>
+    <string name="dezzy_welcome">Hoş geldin</string>
+    <string name="library_card_saved_videos">Kayıtlı videolar</string>
+    <string name="library_card_audiobooks">Sesli kitaplar</string>
+    <string name="library_card_radios">Favori radyolar</string>
+</resources>

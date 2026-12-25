@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="module_adds_canvas">Canvas</string>
+    <string name="byos_no_pack_body">Dezzy chạy ngoại tuyến cho tới khi bạn thêm gói nguồn .mochypck để phát trực tuyến, tìm kiếm, tải ảnh bìa hoặc lời bài hát.</string>
+    <string name="byos_import_pack">Nhập .mochypck</string>
+    <string name="modules_pack_trust_body">Gói .mochypck này không được ký bằng khóa của Dezzy. Mã của nó chạy trong hộp cát cô lập, tách khỏi tệp, thông tin đăng nhập và khóa của bạn, nhưng vẫn thấy những gì Dezzy yêu cầu như bài hát bạn tìm. Chỉ thêm gói từ người bạn tin tưởng.</string>
+    <string name="modules_pack_fingerprint">SHA-256: %1$s</string>
+    <string name="modules_pack_invalid">Không thể xác minh tệp .mochypck đó: %1$s</string>
+    <string name="modules_choose_pack_or_zip">Chọn tệp .mochypck hoặc .zip</string>
+    <plurals name="modules_pack_brings">
+        <item quantity="other">Cũng thêm %d mô-đun</item>
+    </plurals>
+    <plurals name="modules_pack_remove_modules">
+        <item quantity="other">Cũng xóa %d mô-đun mà gói đã thêm</item>
+    </plurals>
+    <string name="cipher_byos_desc">Mã giải mã luồng phát và tập lệnh trình phát nằm bên trong gói .mochypck bạn đã cài thay vì trong lõi Dezzy.</string>
+</resources>

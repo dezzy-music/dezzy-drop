@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="songdna_title">ソングDNA</string>
+    <string name="songdna_menu_subtitle">この曲との思い出と似ている音楽</string>
+    <string name="songdna_unavailable">この曲は利用できません</string>
+    <string name="songdna_local_note">このスマホ内の曲のため、判明している情報のみ表示します。</string>
+    <string name="songdna_story_title">この曲とのストーリー</string>
+    <string name="songdna_stat_times">回</string>
+    <string name="songdna_stat_listened">再生</string>
+    <string name="songdna_stat_month">最も聴いた月</string>
+    <string name="songdna_see_story">ストーリーを見る</string>
+    <string name="songdna_never_title">まだ再生していません</string>
+    <string name="songdna_never_body">何度か再生すると、回数や時期がここに表示されます。</string>
+    <string name="songdna_similar">似ている音楽</string>
+    <string name="songdna_mix_title">似ている音楽</string>
+    <string name="songdna_your_artist">あなたのアーティスト</string>
+    <string name="songdna_related_artist">関連アーティスト</string>
+    <string name="songdna_change_cd">関連アーティストを変更</string>
+    <string name="songdna_change_title">関連アーティストを変更</string>
+    <string name="songdna_change_note">YouTube Musicが %1$s に対して返すアーティストのみ表示します。</string>
+    <string name="songdna_affinity_1">YouTube Musicで最も関連が高い</string>
+    <string name="songdna_affinity_2">2番目に関連が高い</string>
+    <string name="songdna_affinity_3">3番目に関連が高い</string>
+    <string name="songdna_affinity_n">YouTube Musicで関連あり</string>
+    <string name="songdna_mix_numbers">関連アーティスト %1$d 人 · ミックス内 %2$d 曲</string>
+    <string name="songdna_saved">「%1$s」として保存しました</string>
+    <string name="songdna_reason_artist">同じアーティスト</string>
+    <string name="songdna_reason_related">関連アーティスト</string>
+    <string name="songdna_reason_genre">同じジャンル</string>
+    <string name="songdna_helix_cd">2人のアーティストを繋ぐ二重らせん</string>
+    <string name="songdna_loading_cd">読み込み中</string>
+    <string name="songdna_loading">読み込み中</string>
+    <string name="songdna_searching">似ている音楽を探しています…</string>
+    <string name="songdna_no_internet">インターネットなし</string>
+    <string name="songdna_offline_title">接続なし</string>
+    <string name="songdna_offline_body">曲とのストーリーはここに残っています。ミックスにはネット接続が必要です。</string>
+    <string name="songdna_no_mix">似ている曲はまだ見つかっていません。</string>
+    <string name="songdna_local_label">このスマホの曲</string>
+    <string name="songdna_local_file">このスマホのファイル</string>
+    <string name="songdna_local_body">YouTube Musicにない曲のためミックスは作れませんが、ストーリーは保存されています。</string>
+    <string name="songdna_story_seen">すでに再生したことがあります</string>
+    <string name="songdna_story_rank_first">%1$s の中で最もよく聴いた曲です。</string>
+    <string name="songdna_story_rank">%2$s の中で %1$d 番目によく聴いた曲です。</string>
+    <string name="songdna_story_only_this">この曲だけで</string>
+    <string name="songdna_first_label">初めて聴いた日</string>
+    <string name="songdna_last_time">最後に聴いた日</string>
+    <string name="songdna_story_tap">タップして続ける</string>
+    <string name="songdna_story_strong">最も聴いた月</string>
+    <string name="songdna_story_window">過去12か月間。%2$d年 %1$s から聴いています。</string>
+    <string name="songdna_story_share_title">共有する</string>
+    <string name="songdna_open_mix">ミックスを開く</string>
+    <string name="songdna_see_in_tm">タイムマシンで %1$s を見る</string>
+    <string name="songdna_dur_h">%1$d 時間</string>
+    <string name="songdna_unit_hm">時間 %1$d 分</string>
+    <string name="songdna_unit_h">時間</string>
+    <plurals name="songdna_plays">
+        <item quantity="other">%d 回</item>
+    </plurals>
+    <plurals name="songdna_story_times_dot">
+        <item quantity="other">回。</item>
+    </plurals>
+    <plurals name="songdna_story_in_one_month">
+        <item quantity="other">1か月で %d 回。</item>
+    </plurals>
+    <string name="songdna_card_badge">ソングDNA</string>
+    <string name="songdna_card_similar">%1$s に似ています</string>
+    <string name="songdna_card_cd">ソングDNAカード: %1$s</string>
+    <string name="songdna_show_name">名前を表示</string>
+    <string name="songdna_show_name_desc">カードにあなたの名前を表示します</string>
+    <string name="songdna_to_friend">フレンドへ</string>
+    <string name="songdna_to_wall">ウォールへ</string>
+    <string name="songdna_other_apps">他のアプリ</string>
+    <string name="songdna_save_image">画像を保存</string>
+    <string name="songdna_pick_friend">フレンドを選択</string>
+    <string name="songdna_no_friends">まだフレンドがいません</string>
+    <string name="songdna_share_failed">共有できませんでした</string>
+    <string name="songdna_posted">投稿しました</string>
+    <string name="songdna_image_saved">画像を保存しました</string>
+    <string name="songdna_share_text">%1$s、DezzyのソングDNA</string>
+    <string name="songdna_family_body">%1$s、関連アーティスト、同じジャンルの曲で構成。</string>
+    <string name="songdna_first_body">初めて聴いたのは %1$s でした。</string>
+    <string name="songdna_hear_family">ファミリーを再生</string>
+    <string name="songdna_hear_mix">ミックスを再生</string>
+    <string name="songdna_listened_with_you">一緒に</string>
+    <string name="songdna_moment_dawn">深夜から明け方にぴったりの曲</string>
+    <string name="songdna_moment_morning">朝にぴったりの曲</string>
+    <string name="songdna_moment_afternoon">午後にぴったりの曲</string>
+    <string name="songdna_moment_night">夜にぴったりの曲</string>
+    <string name="songdna_moment_body">%1$s の %2$s ごろがお気に入りの時間です。</string>
+    <string name="songdna_month_yours">%1$s はこの曲一色でした</string>
+    <string name="songdna_number">あなたの %1$d 位</string>
+    <string name="songdna_number_two_body">%1$s の曲でこれより上なのは %2$s だけです。</string>
+    <string name="songdna_number_body">%1$s の曲の中で。1位は %2$s です。</string>
+    <string name="songdna_other_artist">別のアーティスト</string>
+    <string name="songdna_partner_body">%1$s に似た響きです。</string>
+    <string name="songdna_save_photo">写真を保存</string>
+    <string name="songdna_week_of">%1$s の週</string>
+    <string name="songdna_week_one_day">すべて同じ日: %1$s。</string>
+    <plurals name="songdna_family_count">
+        <item quantity="other">関連 %d 件</item>
+    </plurals>
+    <plurals name="songdna_month_body">
+        <item quantity="other">その月は %d 回。線が太いほどその週によく聴きました。</item>
+    </plurals>
+    <plurals name="songdna_partner_yours">
+        <item quantity="other">すでに %d 曲持っています。</item>
+    </plurals>
+    <plurals name="songdna_times_word">
+        <item quantity="other">回</item>
+    </plurals>
+    <plurals name="songdna_week_best">
+        <item quantity="other">うち %1$d 回が %2$s。</item>
+    </plurals>
+    <plurals name="songdna_with_you">
+        <item quantity="other">一緒に %d 回</item>
+    </plurals>
+</resources>

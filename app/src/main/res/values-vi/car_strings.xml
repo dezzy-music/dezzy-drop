@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="car_pair_steps">Trên điện thoại còn lại, mở Dezzy và vào Cài đặt › Tích hợp thiết bị › Thêm thiết bị rồi nhập mã này. Cả hai máy cần chung mạng Wi-Fi.</string>
+    <plurals name="car_pair_connected_more">
+        <item quantity="other">Đã kết nối với %1$s và %2$d điện thoại khác</item>
+    </plurals>
+</resources>

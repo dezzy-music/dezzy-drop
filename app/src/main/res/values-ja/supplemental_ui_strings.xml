@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="supplemental_support_title">Mochyの開発を支援してください！</string>
+    <string name="supplemental_support_body">お試しいただきありがとうございます！Mochy Musicはこれからもずっと無料です！ &lt;3\n\nどんなに小さくても開発者へのご支援はとても励みになります！！ &lt;3\nMochyのリポジトリにスターを付けていただくだけでも十分です。改めてありがとうございます！</string>
+    <string name="supplemental_support_donate">寄付する！</string>
+    <string name="supplemental_support_star">リポジトリにスター！</string>
+    <string name="supplemental_support_dismiss">いいえ、閉じます</string>
+    <string name="supplemental_coming_soon">近日公開</string>
+    <string name="supplemental_coming_soon_detail">%1$s は現在開発中です。</string>
+    <string name="supplemental_adding">追加中…</string>
+    <string name="supplemental_search_all_songs">すべての曲を検索</string>
+    <string name="supplemental_playlist_recommended">このプレイリストへのおすすめ</string>
+    <string name="supplemental_online_search_failed">オンライン検索できませんでした。接続を確認して再試行してください。</string>
+    <string name="supplemental_search_nothing">「%1$s」は見つかりませんでした。</string>
+    <string name="supplemental_playlist_suggestions_empty">先に数曲追加すると、合う曲をおすすめします。</string>
+    <string name="supplemental_playlist_suggestions_failed">現在おすすめを表示できません。接続を確認するか、上から曲を検索してください。</string>
+    <string name="supplemental_library_search_empty">ライブラリは空です。上から検索して曲を見つけてください。</string>
+    <string name="supplemental_add_songs_failed">曲を追加できませんでした。もう一度お試しください。</string>
+    <string name="supplemental_update_personal">%1$s さん、アップデートがあります！</string>
+    <string name="supplemental_update_changes">%1$s の変更点</string>
+    <string name="supplemental_update_install_target">インストール対象 -</string>
+    <string name="supplemental_update_no_apk">このリリースにはAPKがありません</string>
+    <string name="supplemental_install_here">ここでインストール</string>
+    <string name="supplemental_update_open_web">ウェブを開く</string>
+    <string name="supplemental_update_snooze">24時間後にリマインド</string>
+    <string name="supplemental_install_permission">Dezzyの「不明なアプリのインストール」を許可してから、もう一度「ここでインストール」をタップしてください。</string>
+    <string name="supplemental_featured_playlist">注目プレイリスト</string>
+    <string name="supplemental_featured_songs">注目の曲</string>
+    <string name="supplemental_artist_new_releases">最新リリース</string>
+    <string name="supplemental_nothing_here">まだ表示するものはありません</string>
+    <string name="supplemental_start_of_line">先頭です</string>
+    <plurals name="supplemental_add_song_count">
+        <item quantity="other">%1$d 曲を追加</item>
+    </plurals>
+    <string name="supplemental_artist_top_songs">%1$s の人気曲</string>
+    <string name="supplemental_artist_category">%1$s %2$s</string>
+    <string name="supplemental_kind_songs">曲</string>
+    <string name="supplemental_kind_albums">アルバム</string>
+    <string name="supplemental_kind_videos">動画</string>
+    <string name="supplemental_kind_playlists">プレイリスト</string>
+    <string name="supplemental_kind_artists">アーティスト</string>
+    <string name="supplemental_count_songs">%1$s 曲</string>
+    <string name="supplemental_count_albums">%1$s アルバム</string>
+    <string name="supplemental_count_videos">%1$s 動画</string>
+    <string name="supplemental_count_playlists">%1$s プレイリスト</string>
+    <string name="supplemental_count_artists">%1$s アーティスト</string>
+    <string name="supplemental_items_retry">このページを読み込めませんでした。タップして再試行</string>
+    <plurals name="supplemental_song_count">
+        <item quantity="other">%1$d 曲</item>
+    </plurals>
+</resources>

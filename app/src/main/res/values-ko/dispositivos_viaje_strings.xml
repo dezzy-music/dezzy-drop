@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dispositivos_btn_searching">기기 찾는 중</string>
+    <string name="dispositivos_btn_lost">연결이 끊어졌어요. 탭해서 다시 시도하세요</string>
+    <string name="dispositivos_retry">탭해서 다시 시도</string>
+    <string name="dispositivos_switch_note">같은 초부터 곡이 계속 이어져요.</string>
+    <string name="dispositivos_failed">%1$s에 연결하지 못했어요. %2$s(으)로 돌아가요.</string>
+    <string name="dispositivos_notice_text">이 휴대폰이 리모컨이에요</string>
+</resources>

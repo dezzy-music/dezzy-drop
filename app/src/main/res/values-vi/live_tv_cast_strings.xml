@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="livetv_tv_opening">Đang mở trên TV…</string>
+    <string name="livetv_tv_timeout">TV mất quá nhiều thời gian để mở kênh này. Kênh sẽ tiếp tục trên điện thoại của bạn.</string>
+    <string name="livetv_tv_close">Đóng</string>
+</resources>

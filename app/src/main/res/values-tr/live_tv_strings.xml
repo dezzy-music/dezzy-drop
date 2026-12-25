@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="livetv_back">Geri</string>
+    <string name="livetv_pick_title">Ne izlemek istersin?</string>
+    <string name="livetv_pick_body">Telefonundan tahmin ettik. İstersen değiştirebilirsin.</string>
+    <string name="livetv_country">Ülke</string>
+    <string name="livetv_language">İçerik dili</string>
+    <string name="livetv_other">Diğer</string>
+    <string name="livetv_continue">Devam et</string>
+    <string name="livetv_see_all">Filtresiz her şeyi gör</string>
+    <string name="livetv_search">Ara</string>
+    <string name="livetv_everything">Tüm kanallar</string>
+    <string name="livetv_change">Değiştir</string>
+    <string name="livetv_from_country">Ülkenden canlı</string>
+    <string name="livetv_same_language">%1$s dilinde de</string>
+    <string name="livetv_failed">Liste yüklenemedi. Bağlantını kontrol et.</string>
+    <string name="livetv_retry">Tekrar dene</string>
+    <string name="livetv_none">Bu filtreyle kanal yok.</string>
+    <string name="livetv_channel_failed">Bu kanal şu an yanıt vermiyor veya ülkenden izlenemiyor.</string>
+    <string name="livetv_source_title">Kaynak mı lazım? Buradan ekle</string>
+    <string name="livetv_source_body">Bağlantısını yapıştır veya topluluk wikisinde bul</string>
+    <string name="livetv_about">Kanal listesi iptv-org projesinden gelir. Dezzy kanalları barındırmaz ve hepsinin çalışacağını garanti edemez.</string>
+    <string name="livetv_wiki_body">Bağlantısını aşağı yapıştır. CloudStream topluluğu wikisinde bir liste tutar. Bize ait değildir ve güvenliği kontrol edilmemiştir; ne ekleyeceğine sen karar ver.</string>
+    <string name="livetv_wiki_open">Wiki\'yi aç</string>
+    <string name="livetv_group_movies">Filmler</string>
+    <string name="livetv_group_series">Diziler</string>
+    <string name="livetv_group_news">Haberler</string>
+    <string name="livetv_group_music">Müzik</string>
+    <string name="livetv_group_kids">Çocuk</string>
+    <string name="livetv_group_culture">Kültür</string>
+    <string name="livetv_live_title">Canlı kanallar</string>
+    <string name="livetv_live_body">Ülke ve dile göre açık kanallar</string>
+    <string name="livetv_cast">TV\'ye gönder</string>
+    <string name="livetv_on_tv">Bu kanal TV\'nde oynuyor</string>
+    <string name="livetv_watch_here">Bu telefonda izle</string>
+    <string name="livetv_channel_tv_failed">Bu kanal TV\'ye gönderilemiyor. Telefonunda kalıyor.</string>
+</resources>

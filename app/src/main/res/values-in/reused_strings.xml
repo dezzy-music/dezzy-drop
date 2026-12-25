@@ -68,7 +68,7 @@
     <string name="ap_section_buttons">Tombol pemutar</string>
     <string name="ap_section_canvas">Sampul animasi</string>
     <string name="ap_section_mini">Pemutar mini</string>
-    <string name="ap_sl_circular">Surat Edaran</string>
+    <string name="ap_sl_circular">Melingkar</string>
     <string name="ap_sl_simple">Sederhana</string>
     <string name="ap_sl_standard">Standar</string>
     <string name="ap_sl_thick">Tebal</string>
@@ -177,7 +177,7 @@
     <string name="car_shuffle">Acak</string>
     <string name="car_tab_home">Beranda</string>
     <string name="car_tab_library">Pustaka</string>
-    <string name="car_tab_remote">Online</string>
+    <string name="car_tab_remote">Jarak jauh</string>
     <string name="cast_connecting">Menghubungkan…</string>
     <string name="cast_mute">Bisu</string>
     <string name="cast_tv_preparing">Menyiapkan…</string>
@@ -276,7 +276,7 @@
     <string name="discord_playing_prefix">Sedang Diputar</string>
     <string name="discord_section_buttons">Tombol</string>
     <string name="discord_section_options">Pilihan</string>
-    <string name="discord_settings_title">Perselisihan</string>
+    <string name="discord_settings_title">Discord</string>
     <string name="discord_status_connecting">Menghubungkan ke Discord…</string>
     <string name="discord_status_signing_in">Sedang masuk…</string>
     <string name="dispositivos_btn_connected">Diputar di %1$s</string>
@@ -328,7 +328,7 @@
     <string name="eqx_preset_electronic">Elektronik</string>
     <string name="eqx_preset_flat">Datar</string>
     <string name="eqx_preset_loudness">Kelantangan</string>
-    <string name="eqx_presets">Template</string>
+    <string name="eqx_presets">Prasetel</string>
     <string name="eqx_remove">Hapus</string>
     <string name="eqx_reset">Atur ulang</string>
     <string name="eqx_save">Simpan</string>
@@ -382,7 +382,7 @@
     <string name="firma_home_notifications">Notifikasi</string>
     <string name="firma_home_playing">Sedang diputar</string>
     <string name="firma_home_resume">Lanjutkan</string>
-    <string name="firma_home_speed_dial">Putar cepat</string>
+    <string name="firma_home_speed_dial">Akses cepat</string>
     <string name="firma_home_your_mixes">Direkomendasikan</string>
     <string name="firma_lib_cached">Di-cache</string>
     <string name="firma_lib_downloaded">Unduhan</string>
@@ -424,7 +424,7 @@
     <string name="firma_theme_explore">Jelajahi</string>
     <string name="firma_theme_library">Pustaka</string>
     <string name="firma_theme_primary">Utama</string>
-    <string name="firma_theme_tertiary">Tingkat tiga</string>
+    <string name="firma_theme_tertiary">Tersier</string>
     <string name="flagship_repeat">Ulangi</string>
     <string name="flair_sign_in">Masuk</string>
     <string name="flair_sign_in_again">Masuk lagi</string>
@@ -444,7 +444,7 @@
     <string name="fx_knob_type">Jenis</string>
     <string name="fx_loudness_gentle">Lembut</string>
     <string name="fx_loudness_title">Kelantangan</string>
-    <string name="fx_presets">Template</string>
+    <string name="fx_presets">Prasetel</string>
     <string name="fx_reset">Atur ulang</string>
     <string name="fx_reverb_custom">Kustom</string>
     <string name="fx_rg_track">Lagu</string>
@@ -604,7 +604,7 @@
     <string name="mixer_focus_right">Kanan</string>
     <string name="mixer_loudness">Kelantangan</string>
     <string name="mixer_loudness_reset">Atur ulang</string>
-    <string name="mixer_mixes">Template</string>
+    <string name="mixer_mixes">Prasetel</string>
     <string name="mixer_move_down">Pindah ke bawah</string>
     <string name="mixer_move_up">Pindah ke atas</string>
     <string name="mixer_mute">Jt</string>
@@ -617,7 +617,7 @@
     <string name="mixer_save_mix">Simpan</string>
     <string name="mixer_save_mix_hint">Nama prasetel</string>
     <string name="mixit_edit_pill">Ubah</string>
-    <string name="mixit_presets">Template</string>
+    <string name="mixit_presets">Prasetel</string>
     <string name="mixit_reset">Atur ulang</string>
     <string name="mixit_save">Simpan</string>
     <string name="mixit_select">Pilih</string>
@@ -670,7 +670,7 @@
     <string name="module_update">Pembaruan</string>
     <string name="module_update_check">Periksa pembaruan</string>
     <string name="module_update_title">Pembaruan</string>
-    <string name="module_updates_row_done">terbaru</string>
+    <string name="module_updates_row_done">diperbarui</string>
     <string name="modules_add_or">atau</string>
     <string name="modules_blocked_title">Diblokir</string>
     <string name="navidrome_connecting">Menghubungkan…</string>
@@ -805,7 +805,7 @@
     <string name="podcast_title">Podcast</string>
     <string name="podcast_today">Hari ini</string>
     <string name="podcast_transcript">Transkrip</string>
-    <string name="podcast_transcript_search">Mencari transkrip</string>
+    <string name="podcast_transcript_search">Cari di transkrip</string>
     <string name="podcast_viaje_enter">Buka</string>
     <string name="podcast_viaje_page_desc">Halaman %1$d dari %2$d</string>
     <string name="podcast_viaje_word_play">Putar</string>
@@ -816,7 +816,7 @@
     <string name="practice_speed">Kecepatan</string>
     <string name="preset_sheet_name">Nama prasetel</string>
     <string name="profile_capsule_update">Pembaruan</string>
-    <string name="profile_discord_cd">Perselisihan</string>
+    <string name="profile_discord_cd">Discord</string>
     <string name="profile_done">Selesai</string>
     <string name="profile_edit_button">Edit profil</string>
     <string name="profile_edit_title">Edit profil</string>
@@ -853,7 +853,7 @@
     <string name="ps_action_sleep_timer">Pengatur waktu tidur</string>
     <string name="ps_action_speed">Kecepatan pemutaran</string>
     <string name="ps_cover_timestamp_matching">Pencocokan waktu</string>
-    <string name="ps_cover_turntable">Meja putar</string>
+    <string name="ps_cover_turntable">Pemutar piringan hitam</string>
     <string name="ps_device_automatic">Otomatis</string>
     <string name="ps_device_headphone_jack">Colokan headphone</string>
     <string name="ps_device_play_on">Putar di</string>
@@ -889,7 +889,7 @@
     <string name="ps_studio_bg_solid">Polos</string>
     <string name="ps_studio_edit">Ubah</string>
     <string name="ps_studio_end_time">Waktu selesai</string>
-    <string name="ps_studio_seek_bar">Bilah pencarian</string>
+    <string name="ps_studio_seek_bar">Bilah geser</string>
     <string name="ps_translate_api_url">Alamat server</string>
     <string name="ps_word_glow">Cahaya</string>
     <string name="queue_next_in_queue">Berikutnya dalam antrean</string>
@@ -992,7 +992,7 @@
     <string name="seal_network">Jaringan</string>
     <string name="seal_none">Tidak ada</string>
     <string name="seal_opt_chapters">Bab</string>
-    <string name="seal_opt_subtitles">Terjemahan</string>
+    <string name="seal_opt_subtitles">Subtitel</string>
     <string name="seal_proxy">Proksi</string>
     <string name="seal_quality_high">Tinggi</string>
     <string name="seal_quality_low">Rendah</string>
@@ -1446,7 +1446,7 @@
     <string name="vid_appearance_role_surface_dim">Permukaan Redup</string>
     <string name="vid_appearance_role_surface_tint">Corak Permukaan</string>
     <string name="vid_appearance_role_surface_variant">Varian Permukaan</string>
-    <string name="vid_appearance_role_tertiary">Tingkat tiga</string>
+    <string name="vid_appearance_role_tertiary">Tersier</string>
     <string name="vid_appearance_role_tertiary_container">Kontainer Tersier</string>
     <string name="vid_appearance_selected">Dipilih</string>
     <string name="vid_appearance_subtitle">Personalisasi pengalaman Dezzy Anda</string>
@@ -1986,7 +1986,7 @@
     <string name="vid_desc_add_topic">Tambah topik</string>
     <string name="vid_desc_more">...lebih lanjut</string>
     <string name="vid_desc_remove_topic">Hapus %1$s</string>
-    <string name="vid_desc_see_less">Sembunyikan lebih banyak</string>
+    <string name="vid_desc_see_less">Lihat lebih sedikit</string>
     <string name="vid_desc_see_more">Lihat lebih banyak</string>
     <string name="vid_desc_unblock_topic">Buka blokir %1$s</string>
     <string name="vid_description">Deskripsi</string>
@@ -2325,7 +2325,7 @@
     <string name="vid_eq_preset_flat">Datar</string>
     <string name="vid_eq_preset_saved">Preset tersimpan</string>
     <string name="vid_eq_preset_vocal">Vokal dan podcast</string>
-    <string name="vid_eq_presets">Template</string>
+    <string name="vid_eq_presets">Prasetel</string>
     <string name="vid_eq_q_range">0,1 hingga 20</string>
     <string name="vid_eq_remove_band">Hapus band</string>
     <string name="vid_eq_rename">Ganti nama</string>
@@ -2499,10 +2499,10 @@
     <string name="vid_filter_oldest">Terlama</string>
     <string name="vid_filter_podcasts">Podcast</string>
     <string name="vid_filter_popular">Populer</string>
-    <string name="vid_filter_profiles">Profile</string>
+    <string name="vid_filter_profiles">Profil</string>
     <string name="vid_filter_songs">Lagu</string>
     <string name="vid_filter_sort_by">Urutkan berdasarkan</string>
-    <string name="vid_filter_subtitles">Terjemahan</string>
+    <string name="vid_filter_subtitles">Subtitel</string>
     <string name="vid_filter_timed">Berbasis Waktu</string>
     <string name="vid_filter_top">Teratas</string>
     <string name="vid_filter_upload_date">Tanggal unggah</string>
@@ -2529,8 +2529,8 @@
     <string name="vid_frequency_dialog_title">Frekuensi</string>
     <string name="vid_fullscreen">Layar Penuh</string>
     <string name="vid_genre_mix_template">Campuran %1$s</string>
-    <string name="vid_gesture_overlay_style_circular">Surat Edaran</string>
-    <string name="vid_gesture_overlay_style_minimal">Minimum</string>
+    <string name="vid_gesture_overlay_style_circular">Melingkar</string>
+    <string name="vid_gesture_overlay_style_minimal">Minimalis</string>
     <string name="vid_gesture_overlay_style_vertical">Vertikal</string>
     <string name="vid_github_subtitle">Kode sumber &amp; Masalah</string>
     <string name="vid_global_loop">Ulangi Video Global</string>
@@ -2554,8 +2554,8 @@
     <string name="vid_history_no_results_body">Coba pencarian atau filter yang berbeda</string>
     <string name="vid_history_sort_newest">Terbaru terlebih dahulu</string>
     <string name="vid_history_sort_oldest">Terlama terlebih dahulu</string>
-    <string name="vid_history_tab_local_music">Musik bawaan</string>
-    <string name="vid_history_tab_local_videos">Video bawaan</string>
+    <string name="vid_history_tab_local_music">Musik lokal</string>
+    <string name="vid_history_tab_local_videos">Video lokal</string>
     <string name="vid_history_tab_videos">Video</string>
     <string name="vid_home_chip_all">Semua</string>
     <string name="vid_home_chip_description">Tampilkan %1$s di Beranda</string>
@@ -2595,7 +2595,7 @@
     <string name="vid_icon_name_expressive_pill">Pil</string>
     <string name="vid_icon_name_expressive_scallop">Kerang</string>
     <string name="vid_icon_name_expressive_segmented">F tersegmentasi</string>
-    <string name="vid_icon_name_flow_play">Flow mainkan</string>
+    <string name="vid_icon_name_flow_play">Flow Play</string>
     <string name="vid_icon_name_flow_red">Flow Merah</string>
     <string name="vid_icon_name_ghost">Hantu</string>
     <string name="vid_icon_name_monochrome">Monokrom</string>
@@ -2730,7 +2730,7 @@
     <string name="vid_library_empty_title">Pustaka Anda kosong</string>
     <string name="vid_library_history_label">Riwayat</string>
     <string name="vid_library_liked_videos_label">Suka</string>
-    <string name="vid_library_local_media_label">Media bawaan</string>
+    <string name="vid_library_local_media_label">Media lokal</string>
     <string name="vid_library_local_media_subtitle">Putar video dan musik di perangkat ini</string>
     <string name="vid_library_manage_data_label">Kelola Data</string>
     <string name="vid_library_manage_data_subtitle">Hapus cache dan riwayat</string>
@@ -2877,7 +2877,7 @@
     <string name="vid_linked_profile_switch">Beralih untuk menyinkronkan</string>
     <string name="vid_linked_profile_switch_body">Hanya profil yang sedang digunakan yang dapat memulai sinkronisasi, sehingga Dezzy akan dimulai ulang dengan profil tersebut terlebih dahulu. Setelah itu, aktifkan sinkronisasi di profil tersebut.</string>
     <string name="vid_linked_profile_unnamed">Profil tanpa nama</string>
-    <string name="vid_linked_profiles">Profile</string>
+    <string name="vid_linked_profiles">Profil</string>
     <string name="vid_linked_profiles_none">Pilih profil untuk disinkronkan di perangkat ini</string>
     <string name="vid_linked_recovery_due_body">Perangkat yang menetapkan kunci pemulihan Anda telah keluar dari grup. Hingga Anda membuat kata pemulihan baru di salah satu perangkat Anda, perangkat ini hanya menerima perubahan tanpa mengirimkannya.</string>
     <string name="vid_linked_recovery_due_title">Buat kata pemulihan baru</string>
@@ -2984,7 +2984,7 @@
     <string name="vid_local_media_permission_title">Izin diperlukan</string>
     <string name="vid_local_media_rescan">Pindai ulang</string>
     <string name="vid_local_media_scanning">Memindai perangkat Anda …</string>
-    <string name="vid_local_media_title">Media bawaan</string>
+    <string name="vid_local_media_title">Media lokal</string>
     <string name="vid_local_menu_delete_permanent">Menghapusnya dari perangkat ini</string>
     <string name="vid_local_menu_delete_trash">Memindahkannya ke sampah selama 30 hari</string>
     <string name="vid_local_menu_hide_folder">Sembunyikan folder ini</string>
@@ -3332,7 +3332,7 @@
     <string name="vid_note_copied">Catatan disalin</string>
     <string name="vid_note_copy_text">Salin teks</string>
     <string name="vid_note_deleted">Catatan dihapus</string>
-    <string name="vid_note_edit">Catatan pengeditan</string>
+    <string name="vid_note_edit">Edit catatan</string>
     <string name="vid_note_edited">Diedit %1$s</string>
     <string name="vid_note_edited_just_now">Baru saja diedit</string>
     <string name="vid_note_insert_time">Sisipkan %1$s</string>
@@ -3644,7 +3644,7 @@
     <string name="vid_player_appearance_paid_promotion_title">Tampilkan label promosi berbayar</string>
     <string name="vid_player_appearance_plain_control_colors_app">Tema aplikasi</string>
     <string name="vid_player_appearance_plain_control_colors_monochrome">Hitam putih</string>
-    <string name="vid_player_appearance_plain_control_colors_title">Kontrol warna</string>
+    <string name="vid_player_appearance_plain_control_colors_title">Warna kontrol</string>
     <string name="vid_player_appearance_remember_brightness_subtitle">Simpan tingkat kecerahan terakhir untuk video berikutnya</string>
     <string name="vid_player_appearance_remember_brightness_title">Ingat Kecerahan</string>
     <string name="vid_player_appearance_scrub_preview_frame">Bingkai tunggal</string>
@@ -3666,7 +3666,7 @@
     <string name="vid_player_appearance_volume_gesture_subtitle">Geser tepi kanan saat layar penuh untuk mengatur volume</string>
     <string name="vid_player_appearance_volume_gesture_title">Gestur Volume</string>
     <string name="vid_player_background_style_black">Hitam Sejati</string>
-    <string name="vid_player_background_style_blur">Karya Seni Diburamkan</string>
+    <string name="vid_player_background_style_blur">Sampul diburamkan</string>
     <string name="vid_player_background_style_blur_gradient">Blur + Gradien</string>
     <string name="vid_player_background_style_default">Permukaan Bawaan</string>
     <string name="vid_player_background_style_gradient">Gradien Palet</string>
@@ -3965,7 +3965,7 @@
     <string name="vid_profiles_switch_refused_car">Putuskan koneksi ke mobil untuk beralih profil</string>
     <string name="vid_profiles_switch_refused_sync">Tunggu hingga sinkronisasi selesai untuk beralih profil</string>
     <string name="vid_profiles_switching_to">Beralih ke %1$s</string>
-    <string name="vid_profiles_title">Profile</string>
+    <string name="vid_profiles_title">Profil</string>
     <string name="vid_profiles_whos_watching">Siapa yang menonton?</string>
     <string name="vid_proxy_settings_bypass_vpn">Lewati proxy saat menggunakan VPN</string>
     <string name="vid_proxy_settings_bypass_vpn_subtitle">Hubungkan langsung saat VPN aktif</string>
@@ -4024,7 +4024,7 @@
     <string name="vid_recap_insight_explorer_body">Anda menemukan banyak channel dan artis baru</string>
     <string name="vid_recap_insight_loyal">Penonton setia</string>
     <string name="vid_recap_insight_loyal_body">Satu channel mendapatkan sebagian besar waktu Anda</string>
-    <string name="vid_recap_insight_marathon">Pelari maraton</string>
+    <string name="vid_recap_insight_marathon">Penonton maraton</string>
     <string name="vid_recap_insight_marathon_body">Setidaknya satu hari berlangsung lebih dari tiga jam</string>
     <string name="vid_recap_insight_night_owl">Burung hantu malam</string>
     <string name="vid_recap_insight_night_owl_body">Sebagian besar waktu Anda dihabiskan larut malam</string>
@@ -4297,7 +4297,7 @@
     <string name="vid_search_filter_unwatched">Belum ditonton</string>
     <string name="vid_search_filter_watch_any">Sudah atau belum ditonton</string>
     <string name="vid_search_filter_watched">Sudah ditonton</string>
-    <string name="vid_search_filters_apply">Daftar</string>
+    <string name="vid_search_filters_apply">Terapkan</string>
     <string name="vid_search_filters_reset">Atur ulang</string>
     <string name="vid_search_filters_title">Filter</string>
     <string name="vid_search_hint">Cari</string>
@@ -4348,7 +4348,7 @@
     <string name="vid_section_new_releases">Rilis terbaru</string>
     <string name="vid_section_on_repeat">Diputar Berulang</string>
     <string name="vid_section_options">Pilihan</string>
-    <string name="vid_section_other_performances">Performa lainnya</string>
+    <string name="vid_section_other_performances">Penampilan lainnya</string>
     <string name="vid_section_other_versions">Versi lainnya</string>
     <string name="vid_section_popular_artists">Artis populer</string>
     <string name="vid_section_quick_picks">Pilihan cepat</string>
@@ -4361,7 +4361,7 @@
     <string name="vid_section_rotation_night">Rotasi larut malam Anda</string>
     <string name="vid_section_similar_to">Mirip dengan %1$s</string>
     <string name="vid_section_singles">Single</string>
-    <string name="vid_section_speed_dial">Putar cepat</string>
+    <string name="vid_section_speed_dial">Akses cepat</string>
     <string name="vid_section_top_albums">Album Teratas</string>
     <string name="vid_section_top_artists_global">Artis teratas di seluruh dunia</string>
     <string name="vid_section_top_artists_in">Artis teratas di %1$s</string>
@@ -4450,7 +4450,7 @@
     <string name="vid_settings_custom_theme_export">Ekspor ke file</string>
     <string name="vid_settings_custom_theme_export_all">Ekspor semua</string>
     <string name="vid_settings_custom_theme_export_failed">Tema tidak dapat disimpan</string>
-    <string name="vid_settings_custom_theme_exported">Tema di eksport</string>
+    <string name="vid_settings_custom_theme_exported">Tema diekspor</string>
     <string name="vid_settings_custom_theme_import">Impor</string>
     <string name="vid_settings_custom_theme_import_failed">Tidak ada tema yang valid dalam file tersebut</string>
     <string name="vid_settings_custom_theme_in_use">Sedang digunakan</string>
@@ -4674,7 +4674,7 @@
     <string name="vid_settings_section_proxy_sign_in">Masuk</string>
     <string name="vid_settings_section_report">Laporan</string>
     <string name="vid_settings_section_resolution">Resolusi</string>
-    <string name="vid_settings_section_seek_bar">Bilah pencarian</string>
+    <string name="vid_settings_section_seek_bar">Bilah geser</string>
     <string name="vid_settings_section_sharing">Berbagi</string>
     <string name="vid_settings_section_shorts_player">Pemutar Shorts</string>
     <string name="vid_settings_section_speed">Kecepatan</string>
@@ -4740,7 +4740,7 @@
     <string name="vid_settings_topics_tab_blocked">Diblokir</string>
     <string name="vid_settings_topics_title">Minat &amp; topik yang diblokir</string>
     <string name="vid_settings_topics_your_topics">Topik Anda</string>
-    <string name="vid_settings_translation_header">Terjemahan</string>
+    <string name="vid_settings_translation_header">Terjemahkan</string>
     <string name="vid_settings_translation_server_summary">Belum diatur</string>
     <string name="vid_settings_video_card_style_full_width">Lebar penuh</string>
     <string name="vid_settings_view_analytics">Lihat Analitik</string>
@@ -5288,12 +5288,12 @@
     <string name="vid_transcript_save_failed">Tidak dapat menyimpan transkrip</string>
     <string name="vid_transcript_save_file">Simpan sebagai file teks</string>
     <string name="vid_transcript_saved">Transkrip disimpan</string>
-    <string name="vid_transcript_search_hint">Mencari transkrip</string>
+    <string name="vid_transcript_search_hint">Cari di transkrip</string>
     <string name="vid_transcript_show">Tampilkan transkrip</string>
     <string name="vid_transcript_subtitle">Ikuti penjelasannya dengan menggunakan transkrip ini.</string>
     <string name="vid_transcript_too_long_to_copy">Terlalu panjang untuk disalin. Simpan sebagai file</string>
     <string name="vid_transcript_unavailable">Transkrip untuk video ini tidak tersedia</string>
-    <string name="vid_translate">Terjemahan</string>
+    <string name="vid_translate">Terjemahkan</string>
     <string name="vid_translate_to_content_language">Bahasa konten</string>
     <string name="vid_translation_server_url_hint">Alamat server</string>
     <string name="vid_trending">Sedang Tren</string>
@@ -5446,7 +5446,7 @@
     <string name="vid_watch_later_unsave">Batalkan Simpan Tonton Nanti</string>
     <string name="vid_welcome_to_flow">Selamat Datang di Dezzy</string>
     <string name="vid_whats_new_in_flow">Yang baru di Flow</string>
-    <string name="vid_widget_artwork">Karya seni album</string>
+    <string name="vid_widget_artwork">Sampul album</string>
     <string name="vid_widget_browse_downloads">Telusuri unduhan</string>
     <string name="vid_widget_choose_playlist">Pilih playlist</string>
     <string name="vid_widget_config_playlist">Daftar putar Anda</string>
@@ -5486,7 +5486,7 @@
     <string name="vid_widget_refresh">Segarkan</string>
     <string name="vid_widget_shuffle">Acak</string>
     <string name="vid_widget_turntable_description">Musik Anda sebagai piringan yang berputar</string>
-    <string name="vid_widget_turntable_label">Meja putar</string>
+    <string name="vid_widget_turntable_label">Pemutar piringan hitam</string>
     <string name="vid_widget_unlike">Hapus dari yang disukai</string>
     <string name="vid_widget_week_description">Aktivitas menonton dan mendengarkan Anda selama tujuh hari terakhir</string>
     <string name="vid_widget_week_label">Minggu Anda</string>

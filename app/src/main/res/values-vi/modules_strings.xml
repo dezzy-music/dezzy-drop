@@ -125,4 +125,126 @@
     <string name="skin_customise_title">Tùy chỉnh</string>
     <string name="skin_customise_body">Các mục này thay đổi diện mạo của %1$s. Chúng là cùng các cài đặt như ở trang của module.</string>
     <string name="skin_customise_empty">Hãy bật module để thay đổi các mục này.</string>
+    <string name="modules_beta">BETA</string>
+    <string name="module_local_network_desc">Cho phép mô-đun này truy cập máy chủ trên mạng gia đình hoặc Tailscale, chẳng hạn máy chủ bạn tự lưu trữ. Nó vẫn không thể truy cập điện thoại này hay chính Dezzy. Chỉ bật tính năng này cho mô-đun bạn tin cậy.</string>
+    <string name="web_quality_lossless">Lossless</string>
+    <string name="web_quality_hires">Hi-Res</string>
+    <string name="web_mix">Dolby Atmos</string>
+    <string name="web_mix_stereo">Stereo</string>
+    <string name="web_mix_atmos">Atmos</string>
+    <string name="skin_audio_lossy">Có nén</string>
+    <string name="skin_audio_lossless">Không nén</string>
+    <string name="module_update_never">Dezzy kiểm tra bản mới vài lần mỗi ngày.</string>
+    <string name="module_browser_sign_in_body">Các mô-đun này đến từ Mochy\'s Bar trên Discord, nên bạn cần đăng nhập và tham gia máy chủ để xem.</string>
+    <string name="module_browser_join_title">Hãy tham gia Mochy\'s Bar trước</string>
+    <string name="module_browser_join_body">Bạn chưa tham gia Mochy\'s Bar. Hãy tham gia rồi quay lại đây kiểm tra nhé.</string>
+    <string name="module_browser_join_body_named">Bạn đã đăng nhập là %1$s, nhưng chưa ở trong Mochy\'s Bar. Hãy tham gia rồi quay lại đây kiểm tra nhé.</string>
+    <string name="module_browser_join">Tham gia Mochy\'s Bar</string>
+    <string name="module_browser_warming">Trình duyệt đang đọc Mochy\'s Bar lần đầu tiên. Hãy chờ một phút.</string>
+    <string name="module_browser_locked_note">%1$s là mô-đun trả phí. Hãy lấy trên Mochy\'s Bar rồi quay lại thêm vào.</string>
+    <plurals name="module_updates_available">
+        <item quantity="other">Có %d bản cập nhật mô-đun</item>
+    </plurals>
+    <string name="module_store_minigame">Trò chơi nhỏ</string>
+    <string name="module_store_welcome_body">Chào %1$s, rất vui được đón tiếp! Chúng tôi muốn làm Dezzy tốt hơn và dễ dùng hơn, nên đã tạo nơi tìm mô-đun từ cộng đồng. Có một lưu ý: bạn cần tham gia Discord của chúng tôi để dùng kho này. Trước khi tiếp tục, vui lòng đọc các điều khoản dưới đây, bao gồm dữ liệu chúng tôi lấy từ tài khoản Discord của bạn.</string>
+    <string-array name="module_store_terms">
+        <item>Những gì chúng tôi lấy từ tài khoản Discord của bạn</item>
+        <item>Khi bạn đăng nhập, cửa hàng yêu cầu Discord cung cấp ID người dùng, tên, ảnh đại diện, thông tin bạn có ở trong Mochy\'s Bar hay không và các vai trò của bạn ở đó. Chỉ vậy thôi. Chúng tôi không bao giờ thấy tin nhắn, tin nhắn riêng, bạn bè, email hay mật khẩu của bạn.</item>
+        <item>Những gì chúng tôi lưu trữ</item>
+        <item>Máy chủ cửa hàng giữ thông tin đăng nhập Discord để kiểm tra vài phút một lần rằng bạn vẫn ở trong máy chủ. Điện thoại bạn chỉ lưu mã phiên ngẫu nhiên. Đăng xuất ở cuối trang cửa hàng sẽ xóa phiên đó.</item>
+        <item>Ở lại Mochy\'s Bar</item>
+        <item>Cửa hàng dành cho thành viên của Mochy\'s Bar. Nếu bạn rời máy chủ hoặc bị xóa, bạn sẽ mất quyền truy cập cửa hàng. Các mô-đun bạn đã thêm vẫn tiếp tục hoạt động.</item>
+        <item>Mô-đun cộng đồng</item>
+        <item>Mô-đun do cộng đồng tạo ra, không phải do Dezzy. Chỉ thêm mô-đun bạn tin cậy; Dezzy không chịu trách nhiệm về hành vi của mô-đun.</item>
+        <item>Mô-đun trả phí</item>
+        <item>Mô-đun trả phí được tác giả bán trên Discord. Bạn có thể tải khi Discord xác nhận bạn có quyền truy cập.</item>
+        <item>Chỉ dành cho bản chính thức</item>
+        <item>Cửa hàng chỉ hoạt động trên bản build chính thức của Dezzy. Bản fork và bản chỉnh sửa không dùng được.</item>
+        <item>Thay đổi</item>
+        <item>Các điều khoản này có thể thay đổi. Nếu có, chúng tôi sẽ hỏi lại trước lần truy cập tiếp theo của bạn.</item>
+    </string-array>
+    <string name="module_store_next">Tiếp theo</string>
+    <string name="module_store_fork_body">Bản Dezzy này không phải bản chính thức, nên Kho Mô-đun đã từ chối.</string>
+    <string name="module_store_fork_users">Bạn không thể mở Kho Mô-đun trên bản này. Mọi thứ khác vẫn hoạt động bình thường, kể cả mô-đun bạn tự thêm. Để dùng kho, hãy tải Dezzy từ các bản phát hành chính thức.</string>
+    <string name="module_store_fork_devs_title">Bạn đang tự build Mochy?</string>
+    <string name="module_store_open_local_modules">Cài đặt hoặc quản lý mô-đun (.zip / Liên kết)</string>
+    <string name="module_store_fork_get">Tải Mochy chính thức</string>
+    <string name="module_store_update_versions">%1$s → %2$s</string>
+    <string name="module_store_install_zip">.Zip</string>
+    <string name="module_store_install_web">Web</string>
+    <string name="module_page_original">Mở trang của Dezzy</string>
+    <string name="module_script_warn_body">Tập lệnh chạy mã bên thứ ba do người khác viết, không phải Dezzy. Hãy đảm bảo bạn tin tưởng nguồn gốc trước khi thêm.</string>
+    <string name="module_script_sandbox_title">Những gì Dezzy khóa lại</string>
+    <string name="module_script_blocked_title">Đã chặn — thử hay đấy</string>
+    <string name="module_script_blocked_body">Dezzy đã dừng tệp này trước khi chạy vì nó cố truy cập dữ liệu được bảo vệ, địa chỉ mạng nội bộ hoặc thành phần nội bộ của ứng dụng.</string>
+    <string name="module_items_blocked">Đã chặn vì lý do bảo mật: mục này cố truy cập dữ liệu riêng tư của Dezzy hoặc địa chỉ mạng nội bộ.</string>
+    <string name="skin_surface_other_loaded">Một trình hiển thị khác đang chạy. Hãy khởi động lại Dezzy để chuyển đổi.</string>
+    <string name="skin_surface_btn_menu">ESC</string>
+    <string name="skin_surface_btn_map">MAP</string>
+    <string name="skin_surface_btn_run">RUN</string>
+    <string name="skin_surface_btn_yes">Y</string>
+    <string name="skin_surface_btn_strafe_l">SL</string>
+    <string name="skin_surface_btn_strafe_r">SR</string>
+    <string name="skin_surface_btn_action">ACT</string>
+    <string name="skin_surface_btn_use">USE</string>
+    <string name="skin_surface_btn_enter">OK</string>
+    <string name="skin_surface_btn_slot">S%1$d</string>
+    <string name="flair_lossless">Lossless</string>
+    <string name="slot_canvas">Canvas</string>
+    <string name="slot_artist_banner">Biểu ngữ</string>
+    <plurals name="module_manager_count">
+        <item quantity="other">%d mô-đun</item>
+    </plurals>
+    <plurals name="graph_loose_count">
+        <item quantity="other">%d mô-đun</item>
+    </plurals>
+    <plurals name="graph_pack_summary">
+        <item quantity="other">%1$s, %2$s và %3$d mục nữa</item>
+    </plurals>
+    <plurals name="graph_stacked">
+        <item quantity="other">%d đã xếp chồng</item>
+    </plurals>
+    <string name="graph_socket_banner">biểu ngữ</string>
+    <string name="graph_socket_video">video</string>
+    <string name="graph_socket_album">album</string>
+    <plurals name="graph_split_sources">
+        <item quantity="other">Tách · %d nguồn</item>
+    </plurals>
+    <string name="template_default">Mặc định Dezzy</string>
+    <plurals name="template_plugged">
+        <item quantity="other">Đã cắm %d khe</item>
+    </plurals>
+    <plurals name="modules_links_check">
+        <item quantity="other">Kiểm tra %d liên kết</item>
+    </plurals>
+    <plurals name="modules_batch_all_ready">
+        <item quantity="other">Tất cả %d mục đều sẵn sàng thêm.</item>
+    </plurals>
+    <plurals name="modules_batch_add">
+        <item quantity="other">Thêm %d mô-đun</item>
+    </plurals>
+    <plurals name="modules_batch_added">
+        <item quantity="other">Đã thêm %d mô-đun</item>
+    </plurals>
+    <string name="modules_pack_unreadable">Dezzy không thể mở tệp đó. Hãy thử chọn lại.</string>
+    <string name="modules_pack_too_big">Gói đó quá lớn đối với Dezzy.</string>
+    <string name="modules_pack_too_new">Gói đó được tạo cho phiên bản Dezzy mới hơn. Hãy cập nhật Dezzy rồi thử lại.</string>
+    <string name="modules_pack_too_old">Gói đó được tạo cho phiên bản Dezzy cũ hơn. Hãy nhờ tác giả cấp bản cập nhật.</string>
+    <string name="modules_pack_unsafe">Gói đó chứa tệp mà Dezzy không mở, nên đã không được thêm.</string>
+    <string name="modules_pack_empty">Gói đó không có gì Dezzy có thể chạy.</string>
+    <string name="modules_pack_native">Gói này mang mã gốc riêng, chỉ những gói do Dezzy ký mới làm được điều đó.</string>
+    <string name="modules_pack_unknown_problem">Dezzy không thể kiểm tra gói đó nên đã không thêm. Hãy thử tải lại.</string>
+    <plurals name="module_browser_downloads">
+        <item quantity="other">%s lượt tải</item>
+    </plurals>
+    <string name="module_chart_minigames_blurb">Các trò chơi nhỏ chạy ngay trong Dezzy.</string>
+    <string name="modules_rules_heading">Mô-đun cần tuân theo một số quy tắc</string>
+    <string name="modules_rule_1">1. Không cho phép HTTP — chúng tôi chỉ chọn HTTPS</string>
+    <string name="modules_rule_2">2. Cần tệp manifest.json tương thích</string>
+    <string name="modules_rule_3">3. Cần cùng khóa ký nếu có chứa tập lệnh</string>
+    <string name="modules_rule_4">4. Nếu là mô-đun nội bộ, hãy bật HTTP nội bộ trong cài đặt Bảo mật &amp; Quyền riêng tư</string>
+    <string name="modules_rule_5">5. Làm theo mochy.fun/wiki/#modules-trouble</string>
+    <string name="modules_rules_footnote">Đừng la hét với đội dev Mochy nếu nó không chạy nhé.</string>
+    <string name="modules_blocked_not_signed_body">Mô-đun này chạy tập lệnh riêng và khóa ký không khớp với phiên bản ứng dụng này.</string>
+    <string name="modules_blocked_dev_url">https://mochy.dev</string>
 </resources>

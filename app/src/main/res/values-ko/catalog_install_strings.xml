@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tv_channels">TV 채널</string>
+    <string name="ext_paste">붙여넣기</string>
+    <string name="ext_install_all">전체 카탈로그 설치 (%1$d)</string>
+    <string name="ext_installing">%2$d개 중 %1$d개 설치 중</string>
+    <string name="ext_installing_body">완료되면 영화와 시리즈가 자동으로 열려요.</string>
+    <string name="ext_install_some">%2$d개 중 %1$d개 설치됐어요. 나머지는 다시 시도할 수 있어요.</string>
+    <string name="ext_install_failed">아무것도 설치하지 못했어요. 연결을 확인하고 다시 시도해 주세요.</string>
+    <string name="ext_watch">영화 및 시리즈 보기</string>
+    <string name="ext_catalog_empty">이 카탈로그에는 설치할 확장 프로그램이 없어요.</string>
+    <string name="ext_adult_left_out">성인 콘텐츠가 포함된 확장 프로그램은 제외돼요.</string>
+    <string name="ext_not_installed">이 카탈로그는 아직 설치되지 않았어요</string>
+</resources>

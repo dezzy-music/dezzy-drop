@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="upc_new_version">새 버전</string>
+    <string name="upc_you_have">현재 버전: %1$s</string>
+    <string name="upc_you_now_have">이제 최신 버전:</string>
+    <string name="upc_update">업데이트</string>
+    <string name="upc_update_size">업데이트 · %1$s</string>
+    <string name="upc_use_data_size">데이터 사용 · %1$s</string>
+    <string name="upc_metered_note">모바일 데이터를 사용 중이에요. 허용하지 않으면 Wi-Fi에서만 받아요.</string>
+    <string name="upc_later">나중에</string>
+    <string name="upc_install">설치</string>
+    <string name="upc_section_new">신규</string>
+    <string name="upc_section_improved">개선</string>
+    <string name="upc_section_fixed">수정</string>
+    <string name="upc_expand">새 기능 모두 보기</string>
+    <string name="upc_collapse">카드로 돌아가기</string>
+    <string name="upc_downloading">%1$s 다운로드 중</string>
+    <string name="upc_progress_of">%2$d MB 중 %1$d MB</string>
+    <string name="upc_ready_title">%1$s 준비 완료</string>
+    <string name="upc_ready_text">음악과 플레이리스트는 그대로 유지돼요</string>
+    <string name="upc_failed_title">다운로드 실패</string>
+    <string name="upc_failed_text">연결을 확인하고 다시 시도해 주세요.</string>
+    <string name="upc_retry">다시 시도</string>
+    <string name="upc_cancel_download">다운로드 취소</string>
+    <string name="upc_close">닫기</string>
+    <string name="upc_perm_title">Dezzy 자동 업데이트 허용</string>
+    <string name="upc_perm_text">Android에서 한 번만 요청해요. 켜고 돌아오면 바로 설치할 수 있어요.</string>
+    <string name="upc_perm_grant">허용</string>
+    <string name="upc_perm_not_now">지금 안 함</string>
+    <string name="upc_try_now">지금 해 보기</string>
+    <string name="upc_settings_title">앱 업데이트</string>
+    <string name="upc_status_latest">최신 버전이에요</string>
+    <string name="upc_status_available">새 버전 출시: %1$s</string>
+    <string name="upc_status_offline">연결 없음</string>
+    <string name="upc_check_now">지금 확인</string>
+    <string name="upc_see_news">새 소식 보기</string>
+    <string name="upc_notify_open">앱을 열 때 알림</string>
+    <string name="upc_notify_open_desc">버전당 한 번만</string>
+    <string name="upc_wifi_only">Wi-Fi에서만 다운로드</string>
+    <string name="upc_wifi_only_desc">모바일 데이터를 쓰지 않아요</string>
+    <string name="upc_this_version">이번 버전의 변경 사항</string>
+    <string name="upc_past_versions">이전 버전</string>
+    <string name="upc_past_versions_desc">버전별 변경 내용</string>
+    <string name="upc_no_past">이전 버전을 찾지 못했어요</string>
+    <string name="upc_mark_desc">앱 마크</string>
+</resources>

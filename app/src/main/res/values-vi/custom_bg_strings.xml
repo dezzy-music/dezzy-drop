@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cbg_source_gallery">Thư viện</string>
+    <string name="cbg_source_pinterest">Pinterest</string>
+    <string name="cbg_pick_media">Chọn ảnh hoặc video</string>
+    <string name="cbg_frame">Khung hình</string>
+    <string name="cbg_vertical_only_hint">Chỉ dọc (9:16). Video: cắt 3–8 giây, tắt tiếng, 720p.</string>
+    <string name="cbg_horizontal_rejected">Chỉ chấp nhận ảnh và video dọc (9:16)</string>
+    <string name="cbg_pinterest_hint">Dán liên kết ghim Pinterest (ảnh hoặc video dọc)</string>
+    <string name="cbg_pinterest_placeholder">https://pin.it/…</string>
+    <string name="cbg_pinterest_apply">Áp dụng ghim</string>
+    <string name="cbg_pinterest_error">Không thể tải ảnh hoặc video dọc từ ghim đó</string>
+    <string name="cbg_clip_coming_soon">Sắp ra mắt</string>
+    <string name="cbg_clip_coming_soon_desc">Sắp tới bạn có thể dùng Clip dọc ngắn hoặc vòng lặp Canvas của bài hát ngay tại đây.</string>
+    <string name="cbg_scrim_title">Làm tối sau chữ</string>
+    <string name="cbg_glass_title">Kính thẻ</string>
+    <string name="cbg_colors_title">Màu từ hình nền</string>
+    <string name="cbg_colors_desc">Nút và thanh sẽ lấy tông màu của ảnh</string>
+    <string name="cbg_breathing_title">Nhịp thở theo nhạc</string>
+    <string name="cbg_breathing_desc">Ánh sáng đập nhẹ theo nhịp (tắt khi giảm chuyển động)</string>
+    <string name="cbg_frame_title">Khung dọc &amp; cắt video</string>
+    <string name="cbg_frame_tap_hint">Nhấn vào điểm chính để nó không bao giờ bị che</string>
+    <string name="cbg_trim_label">Cắt video (3–8 giây · tắt tiếng)</string>
+    <string name="cbg_apply">Áp dụng hình nền</string>
+    <string name="cbg_vertical_badge">Chỉ dọc · 9:16</string>
+    <string name="cbg_mode_image">Ảnh của tôi</string>
+    <string name="cbg_from">Lấy từ đâu?</string>
+    <string name="cbg_source_canvas">Canvas bài hát</string>
+    <string name="cbg_photo">Ảnh</string>
+    <string name="cbg_video">Video</string>
+    <string name="cbg_mood">Tâm trạng</string>
+    <string name="cbg_mood_crisp">Sắc nét</string>
+    <string name="cbg_mood_balanced">Cân bằng</string>
+    <string name="cbg_mood_cinema">Điện ảnh</string>
+    <string name="cbg_mood_glass">Kính</string>
+    <string name="cbg_mood_soft">Dịu nhẹ</string>
+    <string name="cbg_mood_vivid">Sống động</string>
+    <string name="cbg_mood_full">Đầy đủ</string>
+    <string name="cbg_fine_tune">Tinh chỉnh</string>
+    <string name="cbg_fine_tune_summary">Đổ bóng chữ %1$d%%, kính %2$d%%</string>
+</resources>

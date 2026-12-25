@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="audiolibro_viaje_shelf">Rak Anda</string>
+    <string name="audiolibro_viaje_pick">Geser untuk memilih buku, ketuk untuk membukanya</string>
+    <string name="audiolibro_viaje_resume">Lanjutkan di bab %1$d</string>
+    <plurals name="audiolibro_viaje_chapters">
+        <item quantity="other">%1$d bab</item>
+    </plurals>
+</resources>

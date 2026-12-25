@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="integration_navidrome_name">Navidrome</string>
+    <string name="yt_integration_premium_badge">Premium</string>
+    <string name="yt_integration_pull_history_desc">Sao chép lịch sử nghe YouTube Music vào Dezzy</string>
+    <string name="yt_integration_clear_dialog_body">Thao tác này xóa các lượt thích, mục thư viện và danh sách phát YouTube đã đồng bộ khỏi Dezzy. Không có gì bị xóa khỏi tài khoản YouTube Music của bạn.</string>
+    <string name="svc_integration_signed_out_hint">Đăng nhập một lần để duyệt danh sách phát, album đã lưu, lịch sử nghe, sao chép liên kết chia sẻ và nhập thẳng vào Dezzy.</string>
+    <string name="svc_integration_import_playlist">Nhập vào Dezzy</string>
+    <string name="svc_integration_sign_out_body">Xóa phiên %1$s đã lưu khỏi Dezzy. Danh sách phát bạn đã nhập vẫn nằm trong thư viện.</string>
+    <string name="svc_pack_missing_body">%1$s chạy dưới dạng gói mô-đun .mochypck riêng biệt để giữ Dezzy nhẹ và linh hoạt.</string>
+    <string name="navidrome_auth_token">Token (MD5 + salt)</string>
+    <string name="svc_integration_local_play_tag">Đã phát trên Dezzy</string>
+    <plurals name="integration_music_accounts_more">
+        <item quantity="other">%1$s, %2$s và %3$d tài khoản khác, trong Trình quản lý ứng dụng</item>
+    </plurals>
+</resources>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cast_tv_no_video">이 곡에는 공식 뮤직비디오가 없어요</string>
+    <string name="cast_tv_no_sync">이 동영상과 가사를 동기화하지 못했어요</string>
+    <string name="cast_tv_unsupported">TV에서 재생할 수 없는 파일이라 건너뛰었어요</string>
+    <string name="cast_tv_radio_codec">TV에서 이 방송을 재생할 수 없어 여기서 계속 틀게요</string>
+    <string name="cast_tv_radio_dropped">TV에서 방송이 멈춰 여기서 계속 재생해요</string>
+    <string name="cast_tv_external_failed">%1$s에서 재생하지 못했어요</string>
+    <string name="cast_roku_open_channel">Roku가 제한 모드예요. 연결하려면 TV에서 Dezzy 채널을 열어 주세요.</string>
+    <string name="cast_roku_not_installed">이 Roku에 Dezzy 채널이 설치되어 있지 않아요.</string>
+</resources>

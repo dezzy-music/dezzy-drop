@@ -70,6 +70,8 @@ object CastHub {
 
     fun channelOpened(url: String, name: String, logo: String?): Boolean = false
 
+    fun channelAgain(url: String, name: String, logo: String?): Boolean = false
+
     fun channelClosed(url: String) = Unit
 
     fun castChannel(activity: Activity, url: String, name: String, logo: String?) = Unit

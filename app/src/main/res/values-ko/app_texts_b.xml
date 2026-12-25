@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="txt_b_flac_lossless">FLAC · 무손실</string>
+    <string name="txt_b_original_lossless">원본 · 무손실</string>
+    <string name="txt_b_kbps">%1$d Kbps</string>
+    <string name="txt_b_not_available">없음</string>
+    <string name="txt_b_resample_failed">오디오 리샘플링에 실패했어요: %1$s</string>
+    <string name="txt_b_fingerprint_failed">핑거프린트 생성에 실패했어요: %1$s</string>
+    <string name="txt_b_shader_missing">모듈에 %1$s 파일이 없어요</string>
+    <string name="txt_b_shader_too_big">%1$s이(가) %2$d KB보다 커요</string>
+    <string name="txt_b_shader_convert_failed">%1$s: 이 Android 버전에 맞게 셰이더를 변환하지 못했어요</string>
+    <string name="txt_b_shader_nested">%1$s: 중첩 셰이더 입력은 Android 13 이상이 필요해요</string>
+    <string name="txt_b_engine_error">엔진 오류</string>
+    <string name="txt_b_listenbrainz_answered">ListenBrainz 응답: %1$d</string>
+    <string name="txt_b_navidrome_not_installed">Navidrome 팩이 설치되어 있지 않아요.</string>
+    <string name="txt_b_navidrome_unreachable">Navidrome 서버에 연결하지 못했어요.</string>
+    <string name="txt_b_asking_license">이 기기에서 라이선스를 요청하는 중…</string>
+    <string name="txt_b_decoding_start">곡의 시작 부분을 음소거 상태로 디코딩하는 중…</string>
+    <string name="txt_b_asking_lyrics">%1$s에 가사를 요청하는 중…</string>
+    <string name="txt_b_no_lyrics_for">"%1$s"의 가사가 없어요</string>
+    <string name="txt_b_asking_about_song">%1$s에 곡 정보를 요청하는 중…</string>
+    <string name="txt_b_nothing_about">"%1$s"에 대한 정보가 없어요</string>
+    <string name="txt_b_written_by">작성자: %1$s</string>
+    <string name="txt_b_says_about">곡 설명 제공</string>
+    <string name="txt_b_empty_answer">비어 있는 응답</string>
+    <plurals name="txt_b_timed_lines">
+        <item quantity="other">싱크 가사 %1$d줄 · "%2$s"</item>
+    </plurals>
+    <plurals name="txt_b_plain_lines">
+        <item quantity="other">일반 가사 %1$d줄 · "%2$s"</item>
+    </plurals>
+    <plurals name="txt_b_licensed">
+        <item quantity="other">이 기기에서 라이선스 인증됨 (Widevine %1$s, 키 %2$d개)</item>
+    </plurals>
+</resources>

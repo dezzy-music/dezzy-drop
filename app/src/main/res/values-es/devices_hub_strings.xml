@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="devices_hub_title">Dispositivos</string>
+    <string name="devices_hub_here">Suena aquí</string>
+    <string name="devices_hub_bluetooth">También por Bluetooth</string>
+    <string name="devices_hub_bluetooth_here">Conectado a este teléfono</string>
+    <string name="devices_hub_remote_off">Activa el control remoto en Opciones</string>
+    <string name="devices_hub_back_here">Volver a este teléfono</string>
+    <string name="devices_hub_from_other">O desde el otro dispositivo</string>
+    <string name="devices_hub_tv_note">Las teles Chromecast y Roku no necesitan código. Aparecen solas en el radar.</string>
+    <string name="devices_hub_open_detail">Teléfonos, computadoras y teles en un solo lugar</string>
+</resources>

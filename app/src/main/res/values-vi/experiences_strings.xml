@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="exp_tab_experiences">Trải nghiệm</string>
+    <string name="exp_header_subtitle">%1$s · %2$d gợi ý cho hôm nay</string>
+    <string name="exp_countries_count">%1$d quốc gia</string>
+    <string name="exp_more_no1">+%1$d vị trí #1</string>
+    <string name="exp_continue_audiobook">Tiếp tục · Sách nói</string>
+    <string name="exp_chapter_short">Chương %1$d</string>
+    <string name="exp_min_left">Còn %1$d phút</string>
+    <string name="exp_soon_badge">Sắp có</string>
+    <string name="exp_title_map">Bản đồ âm nhạc</string>
+    <string name="exp_sub_map">Thế giới đang nghe gì</string>
+    <string name="exp_title_time_machine">Cỗ máy thời gian</string>
+    <string name="exp_sub_time_machine">Du hành qua các năm của bạn</string>
+    <string name="exp_title_dna">DNA bài hát</string>
+    <string name="exp_sub_dna">Nguồn gốc của nó</string>
+    <string name="exp_sub_dna_empty">Hãy nghe một bài trước</string>
+    <string name="exp_title_audiobooks">Sách nói</string>
+    <string name="exp_sub_audiobooks">Miễn phí trên LibriVox</string>
+    <string name="exp_sub_podcasts">Chương trình của bạn</string>
+    <string name="exp_sub_your_week_empty">Chưa có lượt nghe nào tuần này</string>
+    <string name="exp_title_roulette">Vòng quay</string>
+    <string name="exp_sub_roulette">Để may mắn quyết định</string>
+    <string name="exp_title_dj">DJ Dezzy</string>
+    <string name="exp_sub_dj">Mở nhạc &amp; trò chuyện với bạn</string>
+    <string name="map_your_music_plays_in">Nhạc bạn nghe đang phổ biến tại</string>
+    <string name="map_countries_plural">quốc gia</string>
+    <string name="map_country_singular">quốc gia</string>
+    <string name="map_mode_your_music">Nhạc của bạn</string>
+    <string name="map_mode_no1">#1</string>
+    <string name="map_mode_nearby">Gần bạn</string>
+    <string name="map_chip_world">Thế giới</string>
+    <string name="map_chip_near_you">Gần bạn</string>
+    <string name="map_top50_hours_ago">Top 50 · %1$d giờ trước</string>
+    <string name="map_top50_today">Top 50 · hôm nay</string>
+    <string name="map_source_apple_kworb">Bảng xếp hạng Apple Music · lượt nghe Spotify qua kworb</string>
+    <string name="map_source_apple">Bảng xếp hạng Apple Music</string>
+    <string name="map_source_yt">Bài hát hàng đầu trên YouTube Music</string>
+    <string name="map_source_kworb">Lượt nghe Spotify qua kworb</string>
+    <string name="map_streams_today_delta">%1$s lượt nghe hôm nay · %2$s</string>
+    <string name="map_streams_today">%1$s lượt nghe hôm nay</string>
+    <string name="map_search_hint">Tìm quốc gia hoặc bài hát</string>
+    <string name="map_loading">Đang tải bảng xếp hạng thế giới…</string>
+    <string name="where_plays_menu">Đang phát ở đâu</string>
+    <string name="where_plays_label">Đang phát ở đâu</string>
+    <string name="where_plays_countries_in_top">quốc gia lọt top</string>
+    <string name="where_plays_consecutive_days">ngày liên tiếp</string>
+    <string name="where_plays_streams_today">lượt nghe hôm nay</string>
+    <string name="where_plays_on_map">Trên bản đồ</string>
+    <string name="where_plays_greener_better">Càng xanh = hạng càng cao</string>
+    <string name="where_plays_rank_today">#%1$d hôm nay</string>
+    <string name="where_plays_empty">Hôm nay bài này chưa có trong bảng xếp hạng của %1$d quốc gia Dezzy theo dõi</string>
+    <string name="where_plays_disclaimer">Thứ hạng Apple Music và lượt nghe Spotify (kworb). Cập nhật mỗi ngày một lần.</string>
+    <string name="roulette_spin_again">Quay lại</string>
+    <string name="roulette_empty">Hãy nghe vài bài trước khi quay vòng quay</string>
+    <string name="roulette_empty_liked">Bạn chưa thích bài hát nào. Nhấn vào trái tim trên một bài để quay ở đây</string>
+    <string name="roulette_spin">Quay</string>
+    <string name="roulette_skip">Bỏ qua hiệu ứng</string>
+    <string name="roulette_needle_title">Đặt kim đĩa</string>
+    <string name="roulette_needle_body">Kéo cần lên đĩa để khám phá xem đó là bài nào.</string>
+    <string name="roulette_groove">Bạn bước vào rãnh đĩa của bài này</string>
+    <string name="roulette_never_title">Mới toanh</string>
+    <string name="roulette_never_body">Bạn chưa từng nghe bài này. Đây sẽ là lần đầu tiên.</string>
+    <string name="roulette_times_body">Trong 30 ngày. Mỗi đĩa xếp chồng là một lần bạn nghe. Lần gần nhất là %1$s.</string>
+    <string name="roulette_before_title">Những bài trước đó</string>
+    <string name="roulette_before_body">%1$s, của %2$s. Vuốt hộp để xem các bài khác.</string>
+    <plurals name="roulette_count_recent">
+        <item quantity="other">%d bài gần đây</item>
+    </plurals>
+    <plurals name="roulette_count_liked">
+        <item quantity="other">%d bài bạn thích</item>
+    </plurals>
+    <plurals name="roulette_count_all">
+        <item quantity="other">%d bài của bạn</item>
+    </plurals>
+    <plurals name="roulette_times">
+        <item quantity="other">%d lần</item>
+    </plurals>
+</resources>

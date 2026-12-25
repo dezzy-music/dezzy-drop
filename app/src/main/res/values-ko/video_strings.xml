@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="videos_coming_soon">곧 공개</string>
+    <string name="videos_credit_flow">Videos based on Flow by A-EDev</string>
+    <string name="videos_drawer_shorts">Shorts</string>
+    <string name="videos_drawer_channels">내 채널</string>
+    <string name="videos_drawer_settings">동영상 설정</string>
+    <string name="watch_in_videos">동영상에서 보기</string>
+    <string name="watch_in_videos_not_found">이 곡의 동영상을 찾지 못했어요</string>
+    <string name="artist_view_channel">채널 보기</string>
+    <string name="channel_open_in_music">음악에서 열기</string>
+    <string name="search_see_more_in_videos">동영상에서 더 보기</string>
+    <string name="library_downloaded_videos">다운로드한 동영상</string>
+    <string name="library_downloaded_videos_search">다운로드한 동영상 검색</string>
+    <string name="vid_import_youtube_account_header">YouTube 계정</string>
+    <string name="vid_import_youtube_account_title">내 YouTube 계정에서 가져오기</string>
+    <string name="vid_import_youtube_account_summary">구독, 플레이리스트, 좋아요, 나중에 볼 동영상, 기록 복사</string>
+    <string name="vid_import_youtube_account_not_signed_in">먼저 설정 → 계정에서 YouTube에 로그인해 주세요.</string>
+    <string name="vid_import_youtube_account_playlists">동영상 플레이리스트</string>
+    <string name="vid_import_youtube_account_history">YouTube 기록</string>
+    <string name="vid_import_youtube_account_importing">YouTube에서 가져오는 중…</string>
+    <string name="vid_import_youtube_account_done">가져옴: %1$s</string>
+</resources>

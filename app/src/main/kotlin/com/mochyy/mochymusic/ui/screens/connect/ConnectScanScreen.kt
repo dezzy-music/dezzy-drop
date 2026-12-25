@@ -61,7 +61,6 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.LocalLifecycleOwner
-import androidx.navigation.NavBackStackEntry
 import androidx.navigation.NavController
 import com.mochyy.mochymusic.R
 import com.mochyy.mochymusic.ui.screens.listentogether.DezzyGirl
@@ -124,7 +123,8 @@ fun ConnectScanScreen(
         navController.navigateUp()
         Unit
     }
-    if (hasCamera) {
+    // over the camera everything stays white on dark
+    androidx.compose.runtime.CompositionLocalProvider(LocalConnectAlwaysDark provides true) { if (hasCamera) {
         ScannerView(
             title = title,
             accept = accept,
@@ -147,6 +147,7 @@ fun ConnectScanScreen(
                 runCatching { context.startActivity(intent) }
             },
         )
+    }
     }
 }
 

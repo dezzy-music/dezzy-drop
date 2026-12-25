@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="intro_lang_title">Hangi dili konuşalım?</string>
+    <string name="intro_lang_sub">İstediğin zaman değiştirebilirsin.</string>
+    <string name="intro_lang_phone">Telefonunun dili</string>
+    <string name="intro_face_title">Nasıl görmek istersin?</string>
+    <string name="intro_face_sub">Aynı uygulama, aynı müzik. Sadece tasarım değişir. İki görünüm de resimli arka planla çalışır.</string>
+    <string name="intro_face_mochy_desc">Siyah, camsı, yüzen çubuklu</string>
+    <string name="intro_face_dezzy_desc">Sıcak, müziğinin renkleriyle</string>
+    <string name="intro_face_use_mochy">Mochy\'yi kullan</string>
+    <string name="intro_face_use_dezzy">Dezzy\'yi kullan</string>
+    <string name="intro_face_full_hint">Tam ekran görmek için birine dokun</string>
+    <string name="intro_face_swipe">Diğerini görmek için kaydır.</string>
+    <string name="intro_look_title">Kendine göre ayarla</string>
+    <string name="intro_look_sub">Arka plan ve renk. Ya da atlayıp devam et.</string>
+    <string name="intro_look_image">Resmin</string>
+    <string name="intro_look_image_failed">Bu resim kullanılamadı. Başka bir tane dene.</string>
+</resources>

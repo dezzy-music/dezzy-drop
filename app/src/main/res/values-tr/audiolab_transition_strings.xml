@@ -28,4 +28,9 @@
     <string name="xmix_effect_reverb">Yankı dalgası</string>
     <string name="xmix_effect_filter">Filtre süpürmesi</string>
     <string name="xmix_test_title">Bu şarkıda test et</string>
+    <string name="xmix_gapless_desc">Birbirine kesintisiz bağlanan albüm parçaları karıştırılmadan çalınır</string>
+    <string name="xmix_art_transition">Kapak geçişi</string>
+    <string name="xmix_art_transition_desc">Şarkılar karışırken kapak yavaşça belirir</string>
+    <string name="xmix_mini_art_transition">Mini oynatıcıda kapak geçişi</string>
+    <string name="xmix_mini_art_transition_desc">Mini oynatıcıda aynı efekt</string>
 </resources>

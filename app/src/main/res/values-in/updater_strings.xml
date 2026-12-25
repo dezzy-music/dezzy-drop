@@ -35,7 +35,7 @@
     <string name="mobile_network_warning">Mengunduh pembaruan melalui jaringan seluler atau saat roaming dapat menimbulkan biaya tambahan.</string>
     <string name="update_size">Ukuran pembaruan: %1$s MB</string>
     <string name="check_internet_connection">Periksa koneksi internet dan coba lagi.</string>
-    <string name="mochy_music_version">mochy MUSIC versi %1$s</string>
+    <string name="mochy_music_version">Dezzy versi %1$s</string>
     <string name="last_checked">Terakhir diperiksa: %1$s</string>
     <string name="install">Instal</string>
     <string name="check_for_update">Periksa pembaruan</string>
@@ -51,7 +51,7 @@
     <string name="update_notifications_subtitle">Tampilkan notifikasi saat pembaruan baru ditemukan</string>
     <string name="settings_check_updates_title">Periksa pembaruan</string>
     <string name="later">Nanti</string>
-    <string name="mochy_music_title">mochy MUSIC</string>
+    <string name="mochy_music_title">Dezzy</string>
     <string name="developer_section">PENGEMBANG</string>
     <string name="collaborator_section">KOLABORATOR</string>
     <string name="app_info_section">INFO APLIKASI</string>
@@ -78,4 +78,14 @@
     <string name="new_update">Pembaruan baru</string>
     <string name="release_date_v">Dirilis pada: %1$s</string>
     <string name="update_size_v">Ukuran: %1$s MB</string>
+    <string name="channel_switch_to_nightly">Beralih ke nightly</string>
+    <string name="channel_switch_to_release">Beralih ke rilis</string>
+    <string name="channel_release_waits">Memerlukan rilis lebih baru</string>
+    <string name="channel_nightly_title">Ganti\nJalur</string>
+    <string name="channel_nightly_tagline">wah, lihat fitur tampilan baru ini! semoga berjalan… yah.. semoga saja.</string>
+    <string name="channel_nightly_warning">Build nightly bisa tidak stabil dan Anda mungkin menerima hingga 5 pembaruan sehari, walau kemungkinannya kecil. Tapi begitulah adanya. Kembali ke rilis lama juga dapat merusak data Anda.</string>
+    <string name="channel_release_title">Kembali ke\nrilis</string>
+    <string name="channel_release_tagline">rilis yang lebih baru dari nightly Anda sudah keluar, jadi Anda bisa kembali.</string>
+    <string name="channel_release_warning">Anda akan menerima rilis berikutnya sebagai pembaruan dan nightly berhenti muncul.</string>
+    <string name="update_allow_unknown_apps">Izinkan Dezzy menginstal aplikasi tidak dikenal di Setelan, lalu kembali dan tekan Instal di sini lagi.</string>
 </resources>

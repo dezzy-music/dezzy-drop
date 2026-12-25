@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dj_card_tagline">DJ Anda · %1$s</string>
+    <string name="dj_card_today">Hari ini saya memutar %1$s.</string>
+    <string name="dj_card_join3">%1$s, %2$s, dan %3$s</string>
+    <string name="dj_card_today_none">Saya menyusun sesi Anda dari musik yang Anda dengarkan.</string>
+    <string name="dj_card_today_short">Hari ini: %1$s dan %2$d lainnya</string>
+    <string name="dj_card_today_short_one">Hari ini: %1$s</string>
+    <string name="dj_card_mood_cd">Pilih suasana hati, saat ini %1$s</string>
+    <string name="dj_card_open_cd">DJ Anda, buka stan</string>
+    <string name="dj_card_on_air">Mengudara · %1$s</string>
+    <string name="dj_card_open">Buka stan</string>
+    <string name="dj_card_follows">Berikutnya: %1$s.</string>
+    <plurals name="dj_card_talk_in">
+        <item quantity="other">Saya akan bicara lagi dalam %1$d lagu.</item>
+    </plurals>
+    <string name="dj_card_end_title">Akhiri sesi?</string>
+    <string name="dj_card_end_body">Musik tetap diputar, DJ hanya berhenti bicara.</string>
+    <string name="dj_card_keep">Lanjutkan</string>
+    <string name="dj_card_first_label">Kenali DJ Anda</string>
+    <string name="dj_card_first_title">Hai, saya\nDJ Anda</string>
+    <string name="dj_card_first_body">Saya menyusun sesi dari musik yang Anda dengarkan dan bicara di antara lagu. Anda membawa kunci sendiri.</string>
+    <string name="dj_card_first_short">Dengan kunci Anda sendiri</string>
+    <string name="dj_card_meet">Kenalan</string>
+    <string name="dj_card_offline_tag">DJ Anda · %1$s · offline</string>
+    <string name="dj_card_offline_title">Tidak ada koneksi</string>
+    <string name="dj_card_offline_body">Saya memutar musik tersimpan Anda dan kembali bersuara saat jaringan tersedia.</string>
+    <string name="dj_card_offline_start">Mulai dengan musik tersimpan</string>
+    <string name="dj_card_offline_none">Hubungkan internet agar DJ bisa menyusun sesi Anda</string>
+    <string name="dj_card_offline_short">Musik tersimpan Anda tetap diputar</string>
+</resources>

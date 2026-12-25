@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rebound_title">Nảy</string>
+    <string name="rebound_streak">CHUỖI x%d</string>
+    <string name="rebound_escaped">ĐÃ THOÁT!</string>
+    <string name="atmosphere_title">Bầu không khí</string>
+    <string name="atmosphere_underwater">Dưới nước</string>
+    <string name="atmosphere_next_room">Phòng bên cạnh</string>
+    <string name="atmosphere_ethereal">Mơ màng</string>
+    <string name="atmosphere_muffled">Nghẹt tiếng</string>
+</resources>

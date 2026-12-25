@@ -391,4 +391,18 @@ Programado; pasan las 21 pruebas (12 del aleatorio, 9 del descargador). Falta pr
 - [x] Código subido a `dezzy-music/dezzy-drop` (main, `c035fb456`) y versión v9.0.0 publicada con `Dezzy-9.0.0-arm64.apk`.
 - [ ] Rebote: bolita y efecto siguen el mismo segundo de la canción, sonido en trozos de 4 ms y regreso más corto. Falta oírlo en el teléfono.
 - [x] Chromecast, estilos Anillo y Pulso: `e123` aprobado y publicado en la página de la tele. Falta verlos en la tele real.
-- [ ] Versión 9.0.1 (77) para probar una actualización real desde la 9.0.0. Aprobada, compilando.
+- [x] Versión 9.0.1 (77) publicada en dezzy-drop. Falta probar que la 9.0.0 avise y se actualice en el teléfono.
+
+## Versión 9.1.0 (78): programado el 24-dic-2026, falta probar en teléfono y teles
+
+1. **Dispositivos en una sola pantalla** (boceto e124 aprobado). Todo entra por la ruta `connect` (`ui/screens/connect/DevicesHub.kt`, `DevicesSheet.kt`). Falta probar: vincular, controlar, pasar música, teles, las dos caras y los tres fondos.
+2. **Canales en vivo al transmitir.** Límite de 45 s cargando, aviso en la página del canal con "Reintentar" y "Abriendo en tu tele…". Causa probable de la carga infinita: a Chromecast se le pedía el segundo 0 del canal, un trozo que ya no existe; ahora empieza en lo que va en vivo. Falta confirmarlo en Chromecast y Roku reales.
+3. **Novedades en el idioma elegido.** `novedades.json` en los 15 idiomas completos y `empaquetar.py` ya los exige. La notificación usa las novedades en el idioma de la app. Al decidir el número de versión: ponerlo en `version` del JSON, correr `design/novedades/empaquetar.py` y subir `novedades.zip` con el APK.
+4. **Botón del Discord oculto** (`ShowDiscordCard` en `ProfileScreen.kt`).
+5. **Idiomas:** 15 completos y corregidos; faltan 38 (encargo 81, sigue italiano). Los textos de `devices_hub_strings.xml` y `live_tv_cast_strings.xml` también les faltan a esos 38.
+6. **Rebote rehecho:** el efecto entra justo al romper el anillo y se quita enseguida; bolita más lenta y ajuste de sincronía. Falta oírlo en el teléfono.
+7. **Icono principal:** estrella morada sobre negro.
+8. **Tienda Orion:** `design/tienda/` (icono, 8 láminas, descripción EN/ES y `orion-store.json`). Los enlaces funcionan solo cuando se suba a GitHub. No enviado.
+9. **Catálogo de módulos.** El catálogo leía solo la última publicación de cada autor; ahora junta todos sus módulos con su versión, así la app marca los que ya están puestos. Los que solo se instalan desde su página dicen "Abrir" en vez de candado. Falta verlo en el teléfono.
+10. **Chromecast: carátula y letra.** La página cambia al volver a una canción reciente, borra la letra anterior si la nueva no tiene y busca la carátula por su cuenta si el teléfono tarda. Página publicada en dezzy-tele y probada en navegador; falta la tele real.
+11. **Chromecast: icono de la app** como en Roku, también en radio, películas y canales. Falta la tele real.

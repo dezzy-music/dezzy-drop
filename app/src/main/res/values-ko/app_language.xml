@@ -49,4 +49,10 @@
     <string name="settings_lyrics_order_override_on">내가 정한 순서 사용 중, %1$s 먼저</string>
     <string name="lyrics_sort_title">가사 제공처 순서</string>
     <string name="lyrics_sort_done">완료</string>
+    <string name="settings_sync_lyrics_video_desc">동영상 자체 자막에 가사를 맞춰요</string>
+    <string name="settings_sync_lyrics_video_detail">가사는 보통 앨범 버전 기준이에요. 뮤직비디오에서는 불러온 자막에 맞춰 시간을 조정해요</string>
+    <string name="settings_lyrics_order_override_desc">듀엣이나 단어 싱크 등 기능이 많은 가사를 우선해요</string>
+    <string name="settings_lyrics_order_override_detail">Dezzy가 곡 언어와 맞는 가사를 찾은 뒤 듀엣, 단어별 싱크, 백보컬 순으로 가장 풍부한 가사를 골라요. 이 옵션을 켜면 내 제공자 순서를 대신 사용해요.</string>
+    <string name="settings_youtube_plays_desc">들은 곡이 YouTube 재생 횟수에 반영돼요</string>
+    <string name="settings_youtube_plays_detail">기록에 남을 만큼 재생하면 YouTube Music 앱처럼 YouTube에 알려요. 로그인 상태면 YouTube 기록에도 표시되며, 건너뛴 곡·로컬 파일·오프라인 재생은 보내지 않아요</string>
 </resources>

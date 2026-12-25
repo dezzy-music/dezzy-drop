@@ -86,4 +86,35 @@
     <string name="rc_story_there_you_go">Đây rồi</string>
     <string name="rc_story_thats_your">Đây là Re\'cap\n%1$s của bạn!</string>
     <string name="rc_story_tap_finish">CHẠM ĐỂ KẾT THÚC</string>
+    <plurals name="rc_stats_repeat_times">
+        <item quantity="other">%1$d lần vào %2$s</item>
+    </plurals>
+    <plurals name="rc_stats_new_songs">
+        <item quantity="other">%1$d bài hát mới</item>
+    </plurals>
+    <plurals name="rc_stats_habit_streak_value">
+        <item quantity="other">%1$d ngày</item>
+    </plurals>
+    <plurals name="rc_new_plays_word">
+        <item quantity="other">Lượt nghe</item>
+    </plurals>
+    <string name="rc_new_share_video">Video</string>
+    <string name="rc_new_share_chooser">Chia sẻ Recap Dezzy của bạn</string>
+    <string name="rw_brand_name">Rewrap</string>
+    <plurals name="rw_plays_this_year">
+        <item quantity="other">%1$s lượt nghe năm nay</item>
+    </plurals>
+    <plurals name="rw_minutes_count">
+        <item quantity="other">%1$s phút</item>
+    </plurals>
+    <plurals name="rw_songs_this_year">
+        <item quantity="other">bài hát năm nay</item>
+    </plurals>
+    <plurals name="rw_song_plays">
+        <item quantity="other">%1$s lượt nghe</item>
+    </plurals>
+    <plurals name="rw_album_plays">
+        <item quantity="other">%1$s lượt nghe</item>
+    </plurals>
+    <string name="rw_card_brand">rewrap</string>
 </resources>

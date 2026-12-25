@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="stats_viaje_tab_days">Ngày</string>
+    <string name="stats_viaje_best_day">ngày đỉnh nhất của bạn</string>
+    <string name="stats_viaje_best_month">tháng đỉnh nhất của bạn</string>
+    <string name="stats_viaje_streak">chuỗi dài nhất</string>
+    <plurals name="stats_viaje_days">
+        <item quantity="other">%1$s ngày</item>
+    </plurals>
+    <string name="stats_viaje_vs">so với %1$s</string>
+    <string name="stats_viaje_vs_so_far">so với %1$s tính tới giờ</string>
+    <string name="stats_viaje_night">vào ban đêm</string>
+    <string name="stats_viaje_other_hour">khung giờ kia của bạn</string>
+    <string name="stats_viaje_rare">hầu như không bao giờ</string>
+    <string name="stats_viaje_marbles">Nhạc của bạn, từng viên bi một</string>
+</resources>

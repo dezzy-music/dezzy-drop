@@ -50,7 +50,7 @@ internal val SettingsCategoriesCatalog: List<SettingsCategoryDef> = listOf(
     SettingsCategoryDef("storage", "storage_settings", R.string.storage, R.drawable.storage),
     SettingsCategoryDef("security", SecuritySettingsRoute, R.string.security_settings, R.drawable.security),
     SettingsCategoryDef("integrations", IntegrationsRoute, R.string.integrations, R.drawable.integration),
-    SettingsCategoryDef("devices", DeviceIntegrationRoute, R.string.devices_title, R.drawable.cast_connected),
+    SettingsCategoryDef("devices", DeviceIntegrationRoute, R.string.devices_hub_title, R.drawable.cast_connected),
     SettingsCategoryDef("modules", "modules", R.string.settings_modules_category, R.drawable.library_add),
     SettingsCategoryDef("module_store", ModuleBrowserRoute, R.string.settings_module_store, R.drawable.puzzle),
 )

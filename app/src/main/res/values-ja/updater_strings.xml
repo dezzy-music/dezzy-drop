@@ -32,7 +32,7 @@
     <string name="mobile_network_warning">モバイルネットワーク経由、またはローミング中にアップデートをダウンロードすると、追加料金が発生する場合があります</string>
     <string name="update_size">更新容量: %1$s MB</string>
     <string name="check_internet_connection">ネット接続を確認してください</string>
-    <string name="mochy_music_version">mochy MUSIC バージョン %1$s</string>
+    <string name="mochy_music_version">Dezzy バージョン %1$s</string>
     <string name="install">インストール</string>
     <string name="check_for_update">更新チェック</string>
     <string name="no_changelog_available">利用可能なアップデートはありません</string>
@@ -51,7 +51,7 @@
     <string name="app_info_section">アプリ情報</string>
     <string name="community_section">コミニュティ</string>
     <string name="app_developer">主任開発者</string>
-    <string name="website">サイト</string>
+    <string name="website">ウェブサイト</string>
     <string name="collaborator_role">協力者</string>
     <string name="installed_date_title">インストールした日</string>
     <string name="view_version_history">バージョン履歴を見る</string>
@@ -60,7 +60,7 @@
     <string name="see_community_heroes">私達のボランティアを見る</string>
     <string name="report_issue_title_about">問題を報告</string>
     <string name="bugs_feedback">バグ &amp; フィードバック</string>
-    <string name="donate">送信</string>
+    <string name="donate">寄付する</string>
     <string name="support_development">開発者を支援する</string>
     <string name="beta_updates">早期アップデート</string>
     <string name="beta_updates_subtitle">早期アップデートを受け取りたいなら有効にしてください (e.g. b5.0.1)</string>

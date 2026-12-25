@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="upc_new_version">Phiên bản mới</string>
+    <string name="upc_you_have">Bạn đang dùng %1$s</string>
+    <string name="upc_you_now_have">Giờ bạn đã có</string>
+    <string name="upc_update">Cập nhật</string>
+    <string name="upc_update_size">Cập nhật · %1$s</string>
+    <string name="upc_use_data_size">Dùng dữ liệu di động · %1$s</string>
+    <string name="upc_metered_note">Bạn đang dùng dữ liệu di động. Bản cập nhật chỉ tải qua Wi-Fi trừ khi bạn cho phép.</string>
+    <string name="upc_later">Để sau</string>
+    <string name="upc_install">Cài đặt</string>
+    <string name="upc_section_new">Mới</string>
+    <string name="upc_section_improved">Cải thiện</string>
+    <string name="upc_section_fixed">Đã sửa</string>
+    <string name="upc_expand">Xem mọi điểm mới</string>
+    <string name="upc_collapse">Quay lại thẻ</string>
+    <string name="upc_downloading">Đang tải %1$s</string>
+    <string name="upc_progress_of">%1$d/%2$d MB</string>
+    <string name="upc_ready_title">%1$s đã sẵn sàng</string>
+    <string name="upc_ready_text">Nhạc và danh sách phát của bạn vẫn giữ nguyên</string>
+    <string name="upc_failed_title">Không tải xuống được</string>
+    <string name="upc_failed_text">Hãy kiểm tra kết nối rồi thử lại.</string>
+    <string name="upc_retry">Thử lại</string>
+    <string name="upc_cancel_download">Hủy tải xuống</string>
+    <string name="upc_close">Đóng</string>
+    <string name="upc_perm_title">Cho phép Dezzy tự cập nhật</string>
+    <string name="upc_perm_text">Android chỉ hỏi quyền này một lần. Bật lên rồi bạn quay lại đây để cài đặt.</string>
+    <string name="upc_perm_grant">Cho phép</string>
+    <string name="upc_perm_not_now">Để sau</string>
+    <string name="upc_try_now">Thử ngay</string>
+    <string name="upc_settings_title">Cập nhật ứng dụng</string>
+    <string name="upc_status_latest">Bạn đang dùng phiên bản mới nhất</string>
+    <string name="upc_status_available">Có phiên bản mới: %1$s</string>
+    <string name="upc_status_offline">Không có kết nối</string>
+    <string name="upc_check_now">Kiểm tra ngay</string>
+    <string name="upc_see_news">Xem có gì mới</string>
+    <string name="upc_notify_open">Báo cho tôi khi mở ứng dụng</string>
+    <string name="upc_notify_open_desc">Mỗi phiên bản một lần</string>
+    <string name="upc_wifi_only">Chỉ tải qua Wi-Fi</string>
+    <string name="upc_wifi_only_desc">Không tốn dữ liệu di động</string>
+    <string name="upc_this_version">Điểm mới ở phiên bản này</string>
+    <string name="upc_past_versions">Các phiên bản trước</string>
+    <string name="upc_past_versions_desc">Những gì từng bản mang lại</string>
+    <string name="upc_no_past">Không tìm thấy phiên bản cũ hơn</string>
+    <string name="upc_mark_desc">Biểu tượng ứng dụng</string>
+</resources>

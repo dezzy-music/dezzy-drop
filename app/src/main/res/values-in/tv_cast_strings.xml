@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cast_tv_no_video">Lagu ini tidak memiliki video resmi</string>
+    <string name="cast_tv_no_sync">Tidak dapat menyinkronkan lirik dengan video ini</string>
+    <string name="cast_tv_unsupported">TV tidak dapat memutar file ini, jadi dilewati</string>
+    <string name="cast_tv_radio_codec">TV tidak dapat memutar stasiun ini, tetap diputar di sini</string>
+    <string name="cast_tv_radio_dropped">Stasiun berhenti di TV, tetap diputar di sini</string>
+    <string name="cast_tv_external_failed">%1$s tidak dapat memutar ini</string>
+    <string name="cast_roku_open_channel">Roku Anda dalam mode Terbatas. Buka saluran Dezzy di TV Anda untuk terhubung.</string>
+    <string name="cast_roku_not_installed">Saluran Dezzy belum terpasang di Roku ini.</string>
+</resources>

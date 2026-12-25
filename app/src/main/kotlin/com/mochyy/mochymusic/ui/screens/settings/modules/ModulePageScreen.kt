@@ -87,7 +87,6 @@ import com.mochyy.mochymusic.ui.component.GlassPillBackground
 import com.mochyy.mochymusic.ui.component.GlassState
 import com.mochyy.mochymusic.ui.component.LocalMenuState
 import com.mochyy.mochymusic.ui.component.LocalPlayerBottomSheetState
-import com.mochyy.mochymusic.ui.component.LocalZoomOutOverlayState
 import com.mochyy.mochymusic.ui.component.ProgressiveGlassBackground
 import com.mochyy.mochymusic.ui.component.SubSettingsScaffold
 import com.mochyy.mochymusic.ui.component.glassRoot
@@ -117,8 +116,6 @@ import com.mochyy.mochymusic.ui.player.styles.iconForSheet
 import com.mochyy.mochymusic.ui.player.video.VideoQualitySheet
 import com.mochyy.mochymusic.ui.player.video.YouTubeVideoSessions
 import com.mochyy.mochymusic.ui.screens.audiolab.LabColors
-import com.mochyy.mochymusic.ui.screens.devices.rememberDevicesLink
-import com.mochyy.mochymusic.ui.screens.devices.showDeviceIntegration
 import com.mochyy.mochymusic.ui.screens.search.searchRoute
 import com.mochyy.mochymusic.ui.screens.settings.devspace.openDevUrl
 import com.mochyy.mochymusic.ui.theme.CircleShape
@@ -529,8 +526,6 @@ internal fun rememberPageActionRunner(page: PageContext): (ActionTarget) -> Unit
     val downloadUtil = LocalDownloadUtil.current
     val menuState = LocalMenuState.current
     val playerSheet = LocalPlayerBottomSheetState.current
-    val zoomSheets = LocalZoomOutOverlayState.current
-    val devices = rememberDevicesLink()
     val scope = rememberCoroutineScope()
     val likeBurst = com.mochyy.mochymusic.ui.player.LocalLikeBurst.current
 
@@ -574,7 +569,7 @@ internal fun rememberPageActionRunner(page: PageContext): (ActionTarget) -> Unit
                             }
                         }
                     }
-                    SheetKind.Devices -> zoomSheets.showDeviceIntegration(devices)
+                    SheetKind.Devices -> openRoute(com.mochyy.mochymusic.ui.screens.devices.DeviceIntegrationRoute)
                     SheetKind.Share -> playing?.let { SongShare.open(it) }
                     SheetKind.SongMenu -> playing?.let { openSongMenuSheet(it, database, page.navController, menuState, scope) }
                     SheetKind.PlaylistMenu -> page.subject.playlistEntity?.let { pl ->
@@ -671,7 +666,7 @@ internal fun rememberPageActionRunner(page: PageContext): (ActionTarget) -> Unit
                     ButtonKind.VideoQuality -> page.onRequestSheet(SheetKind.VideoQuality)
                     ButtonKind.CanvasQuality -> page.onRequestSheet(SheetKind.CanvasQuality)
                     ButtonKind.VideoPicker -> page.onRequestSheet(SheetKind.VideoPicker)
-                    ButtonKind.Devices -> zoomSheets.showDeviceIntegration(devices)
+                    ButtonKind.Devices -> openRoute(com.mochyy.mochymusic.ui.screens.devices.DeviceIntegrationRoute)
                     ButtonKind.OtherMenu, ButtonKind.Menu -> page.onRequestSheet(SheetKind.PlayerMenu)
                     ButtonKind.Lyrics, ButtonKind.Queue, ButtonKind.EditPlayer, ButtonKind.Customise, ButtonKind.Editor, ButtonKind.FullVideo, ButtonKind.Rotate -> {
                         if (playing != null) playerSheet?.expandSoft()

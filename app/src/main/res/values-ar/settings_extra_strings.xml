@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="experimental_haptic_sensitivity_medium">متوسطة</string>
-    <string name="discord_ph_app">mochy</string>
+    <string name="discord_ph_app">Dezzy</string>
     <string name="cipher_in_duration">في %1$s</string>
     <string name="experimental_haptic_focus_balance">التوازن</string>
     <string name="discord_status_signing_in">جارٍ تسجيل الدخول…</string>

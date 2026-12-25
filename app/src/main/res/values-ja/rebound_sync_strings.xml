@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rebound_sync">音の同期：%d ミリ秒</string>
+    <string name="rebound_sync_hint">音が遅れますか？ + をタップ</string>
+    <string name="rebound_sync_less">遅延を減らす</string>
+    <string name="rebound_sync_more">遅延を増やす</string>
+</resources>

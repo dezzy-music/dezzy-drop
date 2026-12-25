@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="module_section_books">Sách nói</string>
+    <string name="module_section_movies">Phim và TV</string>
+    <string name="module_movie_repo_error">Không mở được kho phim.</string>
+    <string name="module_movie_repo_added">Đã thêm kho vào Phim và TV.</string>
+</resources>

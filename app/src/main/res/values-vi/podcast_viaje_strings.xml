@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="podcast_viaje_word_detective">Trinh thám</string>
+    <string name="podcast_viaje_word_onair">Đang phát sóng</string>
+    <string name="podcast_viaje_word_scene">Cảnh</string>
+    <string name="podcast_viaje_word_take">Cảnh quay</string>
+    <string name="podcast_viaje_word_tape">Cấm vượt qua</string>
+    <string name="podcast_viaje_terror">Kinh dị lúc nửa đêm</string>
+    <string name="podcast_viaje_terror_sub">Chỉ dành cho người gan dạ</string>
+    <string name="podcast_viaje_terror_query">kinh dị</string>
+    <string name="podcast_viaje_wall">Tất cả cánh cửa</string>
+    <string name="podcast_viaje_classic">Danh sách cổ điển</string>
+    <string name="podcast_viaje_doors">Quay lại các cánh cửa</string>
+    <string name="podcast_viaje_hint">Vuốt để đổi cửa, nhấn để mở</string>
+    <string name="podcast_viaje_wall_hint">Nhấn vào một cửa để chọn, vuốt để xem thêm</string>
+    <string name="podcast_viaje_menu">Menu</string>
+    <string name="podcast_viaje_door_desc">Cửa: %1$s</string>
+</resources>

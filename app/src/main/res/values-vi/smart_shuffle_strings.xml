@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="smart_shuffle_off_text">Phát theo đúng thứ tự danh sách.</string>
+    <string name="smart_shuffle_normal_text">Chỉ trộn bài hát của bạn.</string>
+    <string name="smart_shuffle_smart">Thông minh</string>
+    <string name="smart_shuffle_smart_text">Trộn bài của bạn với các bài mới hợp danh sách.</string>
+    <string name="smart_shuffle_offline">Cần kết nối internet. Sẽ tự hoạt động lại khi có mạng.</string>
+    <string name="smart_shuffle_amount">Bài hát mới</string>
+    <string name="smart_shuffle_amount_text">1 bài mới mỗi %1$d bài của bạn</string>
+    <string name="smart_shuffle_few">Ít</string>
+    <string name="smart_shuffle_on_toast">Đã bật trộn thông minh</string>
+    <string name="smart_shuffle_for_list">Cho danh sách này</string>
+    <string name="smart_shuffle_mixing">Đang trộn với danh sách của bạn</string>
+    <string name="smart_shuffle_add">Thêm vào danh sách</string>
+    <string name="smart_shuffle_remove">Đừng gợi ý cho danh sách này</string>
+    <string name="smart_shuffle_added">Đã thêm vào %1$s</string>
+    <string name="smart_shuffle_removed">Sẽ không gợi ý cho danh sách này nữa</string>
+</resources>

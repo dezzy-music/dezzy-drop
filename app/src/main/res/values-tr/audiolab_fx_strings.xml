@@ -74,4 +74,6 @@
     <string name="fx_width">Genişlik</string>
     <string name="fx_pre_delay">Ön gecikme</string>
     <string name="fx_low_cut">Alçak kesim</string>
+    <string name="fx_atmos_sub">5.1, 7.1 ve Atmos kanallarını stereoya katlamak yerine Dezzy\'nin baş modeliyle her kulaklıkta 3B ses olarak çalar. Sonraki şarkıdan itibaren.</string>
+    <string name="fx_preset_hint">Gece sürüşü</string>
 </resources>

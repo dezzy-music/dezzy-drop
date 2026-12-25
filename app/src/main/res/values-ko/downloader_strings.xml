@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="link_download_detect">클립보드 링크 제안</string>
+    <string name="link_download_link">공개 링크</string>
+    <string name="link_download_inspect">옵션 보기</string>
+    <string name="link_download_private">비공개 링크예요</string>
+    <string name="link_download_unsupported">이 링크는 워터마크 없는 다운로드를 지원하지 않아요</string>
+    <string name="link_download_network">연결이 없어요. 연결되면 다운로드를 다시 시작해요.</string>
+    <string name="link_download_waiting">다운로드 대기 중</string>
+    <string name="link_download_no_space">저장 공간이 부족해요</string>
+    <string name="link_download_storage">파일을 저장하려면 저장소 권한을 허용해 주세요</string>
+    <string name="link_download_progress">다운로드: %1$d · %2$d %%</string>
+    <string name="link_download_mp3">MP3 320</string>
+    <string name="link_download_m4a">M4A</string>
+    <string name="link_download_opus">Opus</string>
+    <string name="link_download_photos">사진</string>
+    <string name="link_download_remember">선택 기억하기</string>
+    <string name="link_download_save_song">곡으로 저장</string>
+    <string name="link_download_flow">동영상 다운로드</string>
+    <string name="link_download_wallpaper">배경화면으로 설정</string>
+    <string name="link_download_wallpaper_ok">배경화면을 적용했어요</string>
+    <string name="link_download_your_videos">내 동영상</string>
+    <string name="link_download_import">파일 가져오기</string>
+    <string name="link_download_scan">다시 스캔</string>
+    <string name="link_download_pick_files">파일 선택</string>
+    <string name="link_download_import_video">동영상 가져오기</string>
+    <string name="link_download_import_music">음악 가져오기</string>
+    <string name="link_download_copied">동영상을 가져왔어요</string>
+</resources>

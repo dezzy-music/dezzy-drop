@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vault_password_button">Buka dengan kata sandi brankas</string>
+    <string name="vault_password_locked">Brankas terkunci. Gunakan kata sandinya atau biometrik jika diaktifkan.</string>
+    <string name="vault_password_create">Buat kata sandi brankas</string>
+    <string name="vault_password_change">Ubah kata sandi</string>
+    <string name="vault_password_help">Pilih PIN atau kata sandi khusus untuk brankas Anda. Gunakan minimal 4 karakter.</string>
+    <string name="vault_password_current">Kata sandi saat ini</string>
+    <string name="vault_password_label">PIN atau kata sandi brankas</string>
+    <string name="vault_password_repeat">Ulangi kata sandi</string>
+    <string name="vault_password_invalid">Gunakan minimal 4 karakter dan masukkan kata sandi yang sama dua kali.</string>
+    <string name="vault_password_wrong">Kata sandi brankas salah.</string>
+    <string name="vault_password_save_error">Perubahan brankas tidak dapat disimpan. Coba lagi.</string>
+    <string name="vault_password_forgot">Lupa kata sandi?</string>
+    <string name="vault_reset_title">Hapus brankas</string>
+    <string name="vault_reset_body">Kata sandi Anda tidak dapat dipulihkan. Menghapus brankas akan menghapus permanen semua video di dalamnya. Setelah itu Anda dapat mengatur kata sandi baru.</string>
+    <string name="vault_biometric">Buka dengan biometrik</string>
+    <string name="vault_biometric_enable">Izinkan biometrik kuat</string>
+    <string name="open_map_unavailable">Peta tidak tersedia</string>
+</resources>

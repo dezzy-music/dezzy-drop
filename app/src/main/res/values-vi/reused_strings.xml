@@ -157,7 +157,7 @@
     <string name="ai_music_menu">Đây là nhạc AI</string>
     <string name="album_explicit_tag">Nội dung nhạy cảm</string>
     <string name="ap_btn_default">Bình thường</string>
-    <string name="ap_btn_tertiary">Kiểu màu thứ cấp (phụ)</string>
+    <string name="ap_btn_tertiary">Phụ</string>
     <string name="ap_canvas_none">Tắt</string>
     <string name="ap_dark_auto">Hệ thống</string>
     <string name="ap_dark_dark">Tối</string>
@@ -170,7 +170,7 @@
     <string name="ap_lyrics_pos_left">Trái</string>
     <string name="ap_lyrics_pos_right">Phải</string>
     <string name="ap_mini_bg_blur">Làm mờ</string>
-    <string name="ap_mini_bg_gradient">Độ phủ màu</string>
+    <string name="ap_mini_bg_gradient">Chuyển màu</string>
     <string name="ap_mini_compact">Gọn</string>
     <string name="ap_mini_pill">Viên thuốc</string>
     <string name="ap_pbg_blur">Làm mờ</string>
@@ -178,7 +178,7 @@
     <string name="ap_pbg_custom">Tùy chỉnh</string>
     <string name="ap_pbg_default">Chủ đề</string>
     <string name="ap_pbg_glow">Phát sáng</string>
-    <string name="ap_pbg_gradient">Độ phủ màu</string>
+    <string name="ap_pbg_gradient">Chuyển màu</string>
     <string name="ap_pl_cached">Đã cache</string>
     <string name="ap_pl_downloaded">Đã tải xuống</string>
     <string name="ap_pl_liked">Bài hát đã thích</string>
@@ -207,14 +207,14 @@
     <string name="ap_wallpaper_portrait">Dọc</string>
     <string name="app_icon_palette_0">Gốc</string>
     <string name="app_icon_palette_1">Đêm khuya</string>
-    <string name="app_icon_palette_2">Dòng chảy</string>
+    <string name="app_icon_palette_2">Dezzy</string>
     <string name="app_icon_palette_3">Xanh lá mạ</string>
     <string name="app_icon_palette_4">Đại dương</string>
     <string name="app_icon_palette_5">San hô</string>
     <string name="app_icon_palette_6">Xanh rừng</string>
     <string name="app_icon_svg_transparent">Trong suốt</string>
     <string name="app_manager">Quản lý ứng dụng</string>
-    <string name="app_name">Dòng chảy</string>
+    <string name="app_name">Dezzy</string>
     <string name="app_nodes">Nút ứng dụng</string>
     <string name="appearance_lyrics_soft_light">Lời bài hát nhuộm màu</string>
     <string name="apple_integration_subtitle">Thư viện, đồng bộ, tìm kiếm và đài phát</string>
@@ -608,7 +608,7 @@
     <string name="discord_image_apple_cover">Ảnh bìa động Apple Music</string>
     <string name="discord_image_canvas_or_apple">Spotify Canvas hoặc Ảnh bìa động Apple Music</string>
     <string name="discord_login_note">Mở trang đăng nhập của chính Discord trong trình duyệt của bạn. Mật khẩu của bạn vẫn do Discord quản lý.</string>
-    <string name="discord_ph_app">Dòng chảy</string>
+    <string name="discord_ph_app">Dezzy</string>
     <string name="discord_placeholder_example_result">Đang nghe Fake Plastic Trees của Radiohead trong The Bends</string>
     <string name="discord_target_apple_music">Kiểu Apple Music</string>
     <string name="discord_target_spotify">Xanh Spotify</string>
@@ -738,7 +738,7 @@
     <string name="extras_torch_on">Bật</string>
     <string name="extras_torch_warn_ok">Tôi đã hiểu, tiếp tục</string>
     <string name="fcast_cancel">Hủy</string>
-    <string name="firma_app_face_firma">Dòng chảy</string>
+    <string name="firma_app_face_firma">Dezzy</string>
     <string name="firma_back">Quay lại</string>
     <string name="firma_close">Đóng</string>
     <string name="firma_home_community">Cộng đồng</string>
@@ -794,7 +794,7 @@
     <string name="firma_theme_creator_hue">Tông màu</string>
     <string name="firma_theme_creator_primary_short">Chính</string>
     <string name="firma_theme_creator_resume">Tiếp tục</string>
-    <string name="firma_theme_creator_secondary_short">Kiểu màu thứ cấp (phụ)</string>
+    <string name="firma_theme_creator_secondary_short">Phụ</string>
     <string name="firma_theme_creator_selected">Đã chọn</string>
     <string name="firma_theme_explore">Khám phá</string>
     <string name="firma_theme_library">Thư viện</string>
@@ -977,7 +977,7 @@
     <string name="graph_installed">Đã cài</string>
     <string name="graph_loose_modules">Module khác</string>
     <string name="graph_manage">quản lý</string>
-    <string name="graph_mochy">Dòng chảy</string>
+    <string name="graph_mochy">Dezzy</string>
     <string name="graph_mochy_local_badge">Sẵn sàng</string>
     <string name="graph_mochy_local_desc">Phát các bài hát được lưu trên thiết bị này</string>
     <string name="graph_mochy_local_row">Trên máy &amp; đã tải xuống</string>
@@ -1314,7 +1314,7 @@
     <string name="mixit_stem_voice">Giọng</string>
     <string name="mixit_tempo_sync_mode">Chế độ đồng bộ</string>
     <string name="mixit_unconfigured_heading">Các đoạn chuyển chưa cấu hình</string>
-    <string name="mochy_music_title">Dòng chảy</string>
+    <string name="mochy_music_title">Dezzy</string>
     <string name="module_adds_audio">Hiệu ứng âm thanh</string>
     <string name="module_adds_catalog">Danh mục &amp; tìm kiếm</string>
     <string name="module_adds_cover">Ảnh bìa</string>
@@ -1550,7 +1550,7 @@
     <string name="op_bg_default">Dựa theo chủ đề</string>
     <string name="op_bg_done">Xong</string>
     <string name="op_bg_glow">Phát sáng</string>
-    <string name="op_bg_gradient">Độ phủ màu</string>
+    <string name="op_bg_gradient">Chuyển màu</string>
     <string name="op_bg_title">Nền trình phát</string>
     <string name="op_lyrics">Lời bài hát</string>
     <string name="op_this_phone">Điện thoại này</string>
@@ -2526,7 +2526,7 @@
     <string name="storage_export_pick_folder_detail">Chọn bất kỳ thư mục nào trên điện thoại này hoặc thẻ nhớ</string>
     <string name="storage_export_to_card">Xuất sang %1$s</string>
     <string name="storage_legend_local_covers">Ảnh bìa bài hát trên máy</string>
-    <string name="storage_legend_mochy">Dòng chảy</string>
+    <string name="storage_legend_mochy">Dezzy</string>
     <string name="storage_local_covers_detail">%1$s ảnh đã lưu từ các tệp nhạc của bạn</string>
     <string name="streaming_share_another">Chọn dịch vụ khác</string>
     <string name="streaming_share_approximate">Gần đúng: thao tác này mở trang tìm kiếm trên %1$s, không phải bài hát chính xác</string>
@@ -2660,7 +2660,7 @@
     <string name="transition_selected">Đã chọn</string>
     <string name="transition_title">Chuyển bài</string>
     <string name="transition_transport_heading">Chuyển bài khi tạm dừng, phát, tua tới và tua lùi</string>
-    <string name="tutorial_artist">Dòng chảy</string>
+    <string name="tutorial_artist">Dezzy</string>
     <string name="tutorial_editor_label">trình chỉnh sửa trình phát</string>
     <string name="tutorial_finish">Hoàn tất</string>
     <string name="tutorial_gesture_label">cử chỉ trình phát</string>
@@ -2687,7 +2687,7 @@
     <string name="tv_go_to_playlists">Đến danh sách phát</string>
     <string name="tv_hii">chào nha!</string>
     <string name="tv_lyrics_provider">Nguồn lời bài hát</string>
-    <string name="tv_mochy">Dòng chảy</string>
+    <string name="tv_mochy">Dezzy</string>
     <string name="tv_style_live">Trực tiếp</string>
     <string name="tvc_disconnect">Ngắt kết nối</string>
     <string name="tvc_live">Trực tiếp</string>
@@ -2836,7 +2836,7 @@
     <string name="txt_hype_loop_roll">Lặp vòng bùng nổ</string>
     <string name="txt_import_order">Thứ tự nhập</string>
     <string name="txt_imports_as_liked_songs">Nhập thành bài hát đã thích</string>
-    <string name="txt_in">sau %1$s</string>
+    <string name="txt_in"> tại %1$s</string>
     <string name="txt_in_this_playlist">Trong danh sách phát này · %1$s</string>
     <string name="txt_latest_release">Bản phát hành mới nhất</string>
     <string name="txt_library_songs">Bài hát trong thư viện</string>
@@ -3076,14 +3076,14 @@
     <string name="vid_ai_hidden_artists_header">Nghệ sĩ</string>
     <string name="vid_ai_hidden_channels_header">Kênh</string>
     <string name="vid_ai_hidden_show">Hiện</string>
-    <string name="vid_ai_list_source_default">Dòng chảy</string>
+    <string name="vid_ai_list_source_default">Flow</string>
     <string name="vid_ai_list_source_url_hint">URL máy chủ</string>
     <string name="vid_ai_list_status_title">Danh sách</string>
     <string name="vid_ai_music_block_title">Ẩn nhạc AI</string>
     <string name="vid_ai_report_name_hint">Tên</string>
     <string name="vid_ai_report_name_unset">Chưa thiết lập</string>
     <string name="vid_ai_report_send">Báo cáo</string>
-    <string name="vid_album_art">Cài đặt widget</string>
+    <string name="vid_album_art">Ảnh bìa album</string>
     <string name="vid_algorithm_insights">Góc nhìn thuật toán</string>
     <string name="vid_algorithm_insights_subtitle">Bên trong hệ thống</string>
     <string name="vid_already_downloaded_toast">Đã tải xuống rồi</string>
@@ -3091,7 +3091,7 @@
     <string name="vid_app_icon_picker_subtitle">Chọn kiểu biểu tượng khởi chạy. Thay đổi có hiệu lực ngay và màn hình chính sẽ tải lại trong giây lát.</string>
     <string name="vid_app_icon_picker_warning">Việc đổi biểu tượng có thể tạm thời gỡ Dezzy khỏi màn hình chính. Nếu cần, hãy thêm lại từ ngăn kéo ứng dụng.</string>
     <string name="vid_app_logo_desc">Logo ứng dụng</string>
-    <string name="vid_app_name">Dòng chảy</string>
+    <string name="vid_app_name">Dezzy</string>
     <string name="vid_appearance_applied_toast">Đã áp dụng: %1$s</string>
     <string name="vid_appearance_category_all">Tất cả</string>
     <string name="vid_appearance_category_custom">Tùy chỉnh</string>
@@ -3133,7 +3133,7 @@
     <string name="vid_appearance_role_primary">Chính</string>
     <string name="vid_appearance_role_primary_container">Vùng chứa màu chính</string>
     <string name="vid_appearance_role_scrim">Lớp phủ mờ</string>
-    <string name="vid_appearance_role_secondary">Kiểu màu thứ cấp (phụ)</string>
+    <string name="vid_appearance_role_secondary">Phụ</string>
     <string name="vid_appearance_role_secondary_container">Vùng chứa màu phụ</string>
     <string name="vid_appearance_role_surface">Bề mặt</string>
     <string name="vid_appearance_role_surface_bright">Bề mặt sáng</string>
@@ -3184,7 +3184,7 @@
     <string name="vid_auto_backup_frequency_none">Không</string>
     <string name="vid_auto_backup_frequency_weekly">Hàng tuần</string>
     <string name="vid_auto_backup_last_run">Sao lưu lần cuối: %s</string>
-    <string name="vid_auto_backup_last_run_label">Lần cuối</string>
+    <string name="vid_auto_backup_last_run_label">Bản sao lưu gần nhất</string>
     <string name="vid_auto_backup_never_run">Chưa có bản sao lưu</string>
     <string name="vid_auto_backup_no_folder">Chưa chọn thư mục</string>
     <string name="vid_auto_backup_notification_channel">Sao lưu tự động</string>
@@ -3333,7 +3333,7 @@
     <string name="vid_channel_about_more_info">Thông tin thêm</string>
     <string name="vid_channel_about_videos">Video</string>
     <string name="vid_channel_add_to_group">Thêm vào nhóm</string>
-    <string name="vid_channel_affinity_balanced">Tiêu chuẩn</string>
+    <string name="vid_channel_affinity_balanced">Cân bằng</string>
     <string name="vid_channel_affinity_cooling">Nguội dần</string>
     <string name="vid_channel_affinity_score">điểm thân thiết</string>
     <string name="vid_channel_affinity_strong">Mạnh</string>
@@ -3874,7 +3874,7 @@
     <string name="vid_downloads_recovered_none">Không tìm thấy nội dung tải xuống nào từ lần cài đặt trước</string>
     <string name="vid_downloads_search_hint">Tìm bản tải xuống</string>
     <string name="vid_downloads_section_downloaded">Đã tải xuống</string>
-    <string name="vid_downloads_section_in_progress">Đang phát triển</string>
+    <string name="vid_downloads_section_in_progress">Đang tiến hành</string>
     <string name="vid_downloads_sort_channel">Kênh</string>
     <string name="vid_downloads_sort_largest">Lớn nhất</string>
     <string name="vid_downloads_sort_newest">Mới nhất</string>
@@ -4470,7 +4470,7 @@
     <string name="vid_linked_error_admin_refused">Máy chủ từ chối mã quản trị. Kiểm tra lại: sau 5 lần sai, máy chủ sẽ chặn mạng này trong 15 phút.</string>
     <string name="vid_linked_error_already_linked">Thiết bị này đã ở trong một nhóm.</string>
     <string name="vid_linked_error_busy">Máy chủ đang bận. Chờ một phút rồi thử lại.</string>
-    <string name="vid_linked_error_declined">Mã xác minh chưa được xác nhận.</string>
+    <string name="vid_linked_error_declined">Hai mã khác nhau nên chưa có gì được chia sẻ. Hãy bắt đầu lại với mã mới. Nếu điều này lại xảy ra, có thể ai đó đang can thiệp, vì vậy hãy dừng lại và kiểm tra máy chủ hoặc mạng của bạn.</string>
     <string name="vid_linked_error_group_missing">Máy chủ không còn nhóm này. Nhóm có thể đã bị đặt lại, hoặc địa chỉ giờ trỏ đến máy chủ khác.</string>
     <string name="vid_linked_error_insecure">Máy chủ phải dùng HTTPS trừ khi nằm trên mạng cục bộ của bạn.</string>
     <string name="vid_linked_error_instance_changed">Đây không phải máy chủ mà thiết bị này đã liên kết qua.</string>
@@ -4975,7 +4975,7 @@
     <string name="vid_notes_search_placeholder">Tìm ghi chú</string>
     <string name="vid_notes_select">Chọn ghi chú</string>
     <string name="vid_notes_sort">Sắp xếp ghi chú</string>
-    <string name="vid_notes_sort_custom">Tuỳ chỉnh bộ lọc</string>
+    <string name="vid_notes_sort_custom">Thứ tự tùy chỉnh</string>
     <string name="vid_notes_sort_oldest">Cũ nhất trước</string>
     <string name="vid_notes_sort_recent">Sửa gần đây</string>
     <string name="vid_notes_sort_title">Tiêu đề</string>
@@ -5017,7 +5017,7 @@
     <string name="vid_notification_channel_downloads">Tải xuống</string>
     <string name="vid_notification_channel_downloads_description">Hiển thị tiến trình và hoàn tất tải xuống</string>
     <string name="vid_notification_channel_downloads_name">Tải xuống Dezzy</string>
-    <string name="vid_notification_channel_general">Nâng cao</string>
+    <string name="vid_notification_channel_general">Chung</string>
     <string name="vid_notification_channel_general_description">Thông báo chung</string>
     <string name="vid_notification_channel_import_description">Hiển thị tiến trình nhập đăng ký hoặc lịch sử</string>
     <string name="vid_notification_channel_imports">Nhập dữ liệu</string>
@@ -5485,7 +5485,7 @@
     <string name="vid_playlists_reorder">Sắp xếp lại danh sách phát</string>
     <string name="vid_playlists_show_grid">Hiển thị dạng lưới</string>
     <string name="vid_playlists_show_list">Hiển thị dạng danh sách</string>
-    <string name="vid_playlists_sort_custom">Tuỳ chỉnh bộ lọc</string>
+    <string name="vid_playlists_sort_custom">Thứ tự tùy chỉnh</string>
     <string name="vid_playlists_sort_name">Tên</string>
     <string name="vid_playlists_sort_newest">Mới nhất</string>
     <string name="vid_playlists_sort_oldest">Cũ nhất</string>
@@ -5803,7 +5803,7 @@
     <string name="vid_sb_on_for_video">Đã bật SponsorBlock cho video này</string>
     <string name="vid_sb_segment_notice">Phân đoạn %1$s</string>
     <string name="vid_sb_segments_header">Hành động phân đoạn SponsorBlock</string>
-    <string name="vid_sb_settings_general_header">Nâng cao</string>
+    <string name="vid_sb_settings_general_header">Chung</string>
     <string name="vid_sb_settings_subtitle">Hành động cho phân đoạn, điều khiển DeArrow và cài đặt lượt không thích</string>
     <string name="vid_sb_skip_segment">Bỏ qua %1$s</string>
     <string name="vid_sb_skip_style_compact">Gọn</string>
@@ -6307,7 +6307,7 @@
     <string name="vid_settings_translation_header">Dịch</string>
     <string name="vid_settings_translation_server_summary">Chưa thiết lập</string>
     <string name="vid_settings_video_card_style_full_width">Toàn chiều rộng</string>
-    <string name="vid_settings_video_card_style_rounded">Đã làm tròn</string>
+    <string name="vid_settings_video_card_style_rounded">Bo tròn</string>
     <string name="vid_settings_view_analytics">Xem phân tích</string>
     <string name="vid_settings_wellbeing_summary">Thời gian xem và nhắc nghỉ</string>
     <string name="vid_settings_wellbeing_title">Sức khỏe số</string>
@@ -6616,7 +6616,7 @@
     <string name="vid_taste_card_loading">Đang đọc hồ sơ của bạn</string>
     <string name="vid_taste_channel_block">Chặn kênh</string>
     <string name="vid_taste_channels_header">Các kênh được ưu tiên</string>
-    <string name="vid_taste_chart_now">Thao tác ngay</string>
+    <string name="vid_taste_chart_now">Bây giờ</string>
     <string name="vid_taste_chart_profile">Hồ sơ</string>
     <string name="vid_taste_complexity">Độ phức tạp</string>
     <string name="vid_taste_data_header">Dữ liệu của bạn</string>
@@ -6772,7 +6772,7 @@
     <string name="vid_thumbnail_quality_off_desc">Không tải ảnh nào, trừ bản tải xuống và tệp trên thiết bị</string>
     <string name="vid_time_bucket_complexity">Độ phức tạp</string>
     <string name="vid_time_bucket_duration">Thời lượng</string>
-    <string name="vid_time_bucket_label_now">Thao tác ngay</string>
+    <string name="vid_time_bucket_label_now">Bây giờ</string>
     <string name="vid_time_bucket_no_topics">Không có chủ đề nào được ghi lại</string>
     <string name="vid_time_bucket_pace">Nhịp độ</string>
     <string name="vid_time_bucket_top_topics">Chủ đề hàng đầu</string>
@@ -7088,7 +7088,7 @@
     <string name="webdav_username_hint">Tên đăng nhập của bạn</string>
     <string name="welcome_lets_listen">Bắt đầu nghe nhạc thôi!</string>
     <string name="welcome_tap_anywhere">Nhấn bất kỳ đâu để tiếp tục</string>
-    <string name="where_plays_in_country">sau %1$s</string>
+    <string name="where_plays_in_country">tại %1$s</string>
     <string name="where_plays_this_week">Tuần này</string>
     <string name="widget_np_2x2">Đang phát 2×2</string>
     <string name="widget_np_4x1">Đang phát 4×1</string>
@@ -7104,7 +7104,7 @@
     <string name="widget_np_preview_title_artist">Tên bài hát - Nghệ sĩ</string>
     <string name="widget_np_previous">Trước</string>
     <string name="widget_np_repeat">Lặp lại</string>
-    <string name="wrapped_intro_title">Dòng chảy</string>
+    <string name="wrapped_intro_title">Dezzy</string>
     <string name="xmix_title">Chuyển bài mượt mà</string>
     <string name="yt_integration_albums_desc">Đồng bộ album đã đánh dấu và đã tải lên từ YouTube Music</string>
     <string name="yt_integration_albums_title">Album đã lưu</string>

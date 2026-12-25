@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="timemachine_mode_month">월별</string>
+    <string name="timemachine_mode_year">연간</string>
+    <string name="timemachine_month_of_year">%2$d년 %1$s</string>
+    <plurals name="timemachine_months_ago">
+        <item quantity="other">%d개월 전</item>
+    </plurals>
+    <string name="timemachine_stat_time">음악 감상</string>
+    <string name="timemachine_dur_h">%1$d시간</string>
+    <string name="timemachine_empty_title">아직 여기엔 음악 기록이 없어요</string>
+    <string name="timemachine_empty_since">Dezzy는 %1$s부터 기록을 저장했어요. 그 이전 기록은 없어요.</string>
+    <string name="timemachine_empty_gap">이 기간에는 Dezzy로 들은 기록이 없어요.</string>
+    <string name="timemachine_empty_none">아직 저장된 기록이 없어요. 곡을 듣고 다시 와 주세요.</string>
+    <string name="timemachine_go_to_month">%2$d년 %1$s(으)로 이동</string>
+    <string name="timemachine_go_to_year">%1$d년으로 이동</string>
+    <string name="timemachine_hits_button">%1$d년 히트곡</string>
+    <string name="timemachine_hits_error">히트곡을 찾지 못했어요. 연결을 확인해 주세요.</string>
+    <plurals name="timemachine_plays">
+        <item quantity="other">재생 %d회</item>
+    </plurals>
+    <string name="timemachine_totals">%1$s · %2$s</string>
+    <string name="timemachine_play_list">목록 재생</string>
+    <string name="timemachine_save_list">목록 저장</string>
+    <plurals name="timemachine_times">
+        <item quantity="other">%d회</item>
+    </plurals>
+    <string name="timemachine_artist_top_month">이달의 아티스트</string>
+    <string name="timemachine_play_artist">아티스트 곡 재생</string>
+    <string name="timemachine_playlist_month">%2$d년 %1$s에 들은 곡</string>
+    <string name="timemachine_playlist_hits">%1$d년 히트곡</string>
+    <string name="timemachine_saved">플레이리스트 저장됨: %1$s</string>
+    <string name="timemachine_save_failed">플레이리스트를 저장하지 못했어요.</string>
+    <string name="timemachine_nothing_to_play">재생할 곡이 없어요.</string>
+    <string name="timemachine_card_month">이번 달 내 음악은 이랬어요</string>
+    <string name="timemachine_card_year">올해 내 음악은 이랬어요</string>
+    <string name="timemachine_me">나</string>
+    <string name="timemachine_show_name">내 이름 표시</string>
+    <string name="timemachine_show_name_desc">카드에 "by %1$s" 추가</string>
+    <string name="timemachine_to_friend">친구에게</string>
+    <string name="timemachine_to_wall">내 담벼락에</string>
+    <string name="timemachine_save_image">이미지 저장</string>
+    <string name="timemachine_pick_friend">친구 선택</string>
+    <string name="timemachine_no_friends">아직 보낼 친구가 없어요.</string>
+    <string name="timemachine_posted">담벼락에 게시했어요</string>
+    <string name="timemachine_share_failed">공유하지 못했어요. 다시 시도해 주세요.</string>
+    <string name="timemachine_image_saved">이미지를 저장했어요</string>
+    <string name="timemachine_share_text">Dezzy의 %1$s: %2$s. 인기 곡: %3$s</string>
+    <string name="timemachine_card_cd">카드: %1$s</string>
+    <string name="timemachine_ago_label">1년 전</string>
+    <string name="timemachine_ago_song">%2$s의 "%1$s"을(를) 정말 많이 들었어요</string>
+    <string name="timemachine_ago_go">그 순간으로 돌아가기</string>
+    <string name="timemachine_home_setting">홈에 "1년 전" 카드 표시</string>
+    <string name="timemachine_home_setting_desc">그때 기록이 있을 때만 1년 전 음악을 보여 줘요</string>
+    <string name="timemachine_stats_row_desc">다른 날짜에 들었던 음악</string>
+    <string name="timemachine_decade">%1$s · %2$s</string>
+    <string name="timemachine_decade_years">%1$s년대</string>
+    <string name="timemachine_era_vinyl">바이닐</string>
+    <string name="timemachine_era_cassette">카세트</string>
+    <string name="timemachine_era_cd">CD</string>
+    <string name="timemachine_era_mp3">MP3 플레이어</string>
+    <string name="timemachine_era_speaker">스마트 스피커</string>
+    <string name="timemachine_era_line">%1$s · %2$s</string>
+    <plurals name="timemachine_years_ago">
+        <item quantity="other">%d년 전</item>
+    </plurals>
+    <plurals name="timemachine_unit_years">
+        <item quantity="other">%d년</item>
+    </plurals>
+    <plurals name="timemachine_unit_months">
+        <item quantity="other">%d개월</item>
+    </plurals>
+    <string name="timemachine_ago_ym">%1$s %2$s 전</string>
+    <string name="timemachine_traveling_to">여행지</string>
+    <string name="timemachine_travel_month">%2$d년 %1$s(으)로 여행</string>
+    <string name="timemachine_busiest">가장 많이 들은 달은 %1$s(%2$s)였어요.</string>
+    <string name="timemachine_ruler_month_cd">월간 눈금자. 막대 높이는 감상량이에요. 선택됨: %1$s.</string>
+    <string name="timemachine_ruler_year_cd">연간 눈금자. 월별 막대예요. 선택됨: %1$d년.</string>
+    <string name="timemachine_ruler_earlier">이전으로</string>
+    <string name="timemachine_ruler_later">다음으로</string>
+    <string name="timemachine_story_close">스토리 닫기</string>
+    <string name="timemachine_story_card_cd">%2$d장 중 %1$d번째 카드</string>
+    <string name="timemachine_story_intro">그때의 사운드</string>
+    <string name="timemachine_story_listened">들은 시간</string>
+    <plurals name="timemachine_story_hours_min">
+        <item quantity="other">시간 %1$d분의 음악.</item>
+    </plurals>
+    <plurals name="timemachine_story_hours_only">
+        <item quantity="other">시간의 음악.</item>
+    </plurals>
+    <plurals name="timemachine_story_minutes_only">
+        <item quantity="other">분의 음악.</item>
+    </plurals>
+    <string name="timemachine_story_rank_first">시작 이후 가장 많이 들은 달이에요!</string>
+    <string name="timemachine_story_rank">시작 이후 %1$d번째로 많이 들은 달이었어요.</string>
+    <string name="timemachine_story_busiest_day">가장 많이 들은 날: %1$d일, %2$s</string>
+    <string name="timemachine_song_top_month">이달의 곡</string>
+    <string name="timemachine_story_also">함께 들음: %1$s</string>
+    <string name="timemachine_story_final">그때 듣고 있던 음악이에요</string>
+    <string name="timemachine_story_see_list">목록 보기</string>
+    <string name="timemachine_hits_source">YouTube Music 제공</string>
+    <string name="timemachine_artists_total">아티스트 %1$d명</string>
+</resources>

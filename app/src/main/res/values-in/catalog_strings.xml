@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="catalog_kind_source">Sumber</string>
+    <string name="catalog_kind_theme">Tema</string>
+    <string name="catalog_unavailable">Tidak tersedia untuk saat ini</string>
+    <string name="catalog_unavailable_short">TIDAK TERSEDIA</string>
+    <string name="catalog_from">Katalog: %1$s</string>
+    <string name="catalog_sources_title">Sumber katalog</string>
+    <string name="catalog_sources_body">Toko menggabungkan modul dari katalog GitHub ini tanpa duplikasi. Katalog bawaan dapat dimatikan, tetapi tidak dapat dihapus.</string>
+    <string name="catalog_factory">Katalog bawaan</string>
+    <string name="catalog_add_hint">Alamat catalog.json lain</string>
+    <string name="catalog_add_rejected">Alamat tersebut tidak berfungsi, sudah ada di daftar, atau Anda telah mencapai batas maksimum katalog.</string>
+    <string name="catalog_add">Tambah katalog</string>
+</resources>

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="backup_page_subtitle">Danh sách phát, lượt thích, thống kê nghe, tổng kết, hồ sơ, cài đặt và video trên đám mây cá nhân của bạn.</string>
+    <string name="backup_dropbox_notice">Sao lưu Dropbox đang thử nghiệm. Chỉ 500 người đầu tiên có thể kết nối và Dropbox có thể ngừng đăng nhập mới sớm hơn cho đến khi duyệt Dezzy. Nếu không vào được, WebDAV không bị giới hạn.</string>
+    <string name="backup_restored">Đã khôi phục. Dezzy đang khởi động lại…</string>
+    <plurals name="backup_every_minutes">
+        <item quantity="other">Mỗi %d phút</item>
+    </plurals>
+    <plurals name="backup_every_hours">
+        <item quantity="other">Mỗi %d giờ</item>
+    </plurals>
+    <plurals name="backup_every_days">
+        <item quantity="other">Mỗi %d ngày</item>
+    </plurals>
+    <plurals name="backup_every_weeks">
+        <item quantity="other">Mỗi %d tuần</item>
+    </plurals>
+    <plurals name="backup_keep_count">
+        <item quantity="other">%d bản sao lưu</item>
+    </plurals>
+    <string name="backup_restore_body">Chọn một bản. Thư viện, thống kê và cài đặt sẽ được thay bằng bản đó rồi Dezzy khởi động lại. Bài đã tải giữ nguyên.</string>
+    <string name="backup_restore_item">%1$s · %2$s</string>
+    <string name="webdav_body">Bản sao lưu nằm trong thư mục Dezzy Backups tại địa chỉ này. Mật khẩu chỉ ở trên máy này và không bao giờ đưa vào bản sao lưu.</string>
+    <string name="webdav_address_hint">https://cloud.example.com/remote.php/dav/files/you/</string>
+    <string name="cloud_problem_signed_out">Dezzy đã đăng xuất khỏi đó. Hãy đăng nhập lại để tiếp tục sao lưu.</string>
+    <string name="backup_what_title">Nội dung sao lưu</string>
+    <string name="backup_what_data_music">Âm nhạc: danh sách phát, lượt thích, thống kê, hồ sơ và cài đặt</string>
+    <string name="backup_what_data_videos">Video: đăng ký, lượt thích, lịch sử, danh sách phát và ghi chú</string>
+    <string name="backup_what_downloads_title">Bao gồm bản tải xuống</string>
+    <string name="backup_what_downloads_sizes">Bài hát %1$s · Video %2$s</string>
+    <string name="backup_what_downloads_webdav_only">Bản tải xuống chỉ sao lưu qua WebDAV (máy chủ hoặc NAS của bạn): Dropbox và OneDrive miễn phí không đủ dung lượng.</string>
+    <string name="backup_wifi_charging_title">Chỉ khi dùng Wi-Fi và đang sạc</string>
+    <string name="backup_wifi_charging_desc">Tiết kiệm dữ liệu di động và pin</string>
+    <string name="backup_uploading_downloads">Đang tải lên bản tải xuống</string>
+    <string name="backup_downloading_downloads">Đang tải về bản tải xuống</string>
+    <string name="backup_downloads_progress">%1$d / %2$d tệp · vẫn chạy ngay cả khi đóng ứng dụng</string>
+    <string name="backup_downloads_bytes">%1$s / %2$s</string>
+    <string name="backup_downloads_notif_channel">Bản tải trên đám mây</string>
+    <string name="backup_downloads_notif_upload">Đang sao lưu bản tải xuống</string>
+    <string name="backup_downloads_notif_download">Đang khôi phục bản tải xuống</string>
+    <string name="backup_downloads_notif_restart">Khởi động lại Dezzy để hoàn tất khôi phục bài đã tải</string>
+    <string name="backup_downloads_restore_offer_title">Tìm thấy bản tải trên WebDAV</string>
+    <string name="backup_downloads_restore_offer_desc">Đưa các bài hát và video đã sao lưu trở lại máy trong nền.</string>
+    <string name="backup_downloads_restore_offer_btn">Khôi phục bản tải</string>
+</resources>

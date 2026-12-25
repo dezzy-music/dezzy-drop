@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rebound_sync">Đồng bộ âm thanh: %d ms</string>
+    <string name="rebound_sync_hint">Âm thanh bị trễ? Nhấn +</string>
+    <string name="rebound_sync_less">Giảm độ trễ</string>
+    <string name="rebound_sync_more">Tăng độ trễ</string>
+</resources>

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="recognize_tile_label">曲認識</string>
+    <string name="recognize_channel_listening">音楽を認識中</string>
+    <string name="recognize_channel_result">認識した曲</string>
+    <string name="recognize_listening_hint">スマホを音楽に近づけてください</string>
+    <string name="recognize_not_found">認識できませんでした</string>
+    <string name="recognize_offline">接続なし</string>
+    <string name="recognize_needs_permission">音楽を聴くにはマイク権限が必要です</string>
+    <string name="recognize_bubble_hint">タップしてDezzyで開く</string>
+    <string name="recognize_bubble_cd_listening">音楽を認識中。ドラッグで移動、×にドロップしてキャンセル。</string>
+    <string name="recognize_bubble_cd_found">%2$s の %1$s。タップしてDezzyで開きます。</string>
+    <string name="recognize_found">見つかりました</string>
+    <string name="recognize_another">もう一度</string>
+    <string name="recognize_released">リリース</string>
+    <string name="recognize_label">レーベル</string>
+    <string name="recognize_genre">ジャンル</string>
+    <string name="recognize_open_shazam">Shazamで開く</string>
+    <string name="recognize_open_spotify">Spotifyで開く</string>
+    <string name="recognize_open_apple_music">Apple Musicで開く</string>
+    <string name="recognize_share_text">%1$s – %2$s</string>
+    <string name="recognize_result_missing">この結果はもう存在しません</string>
+    <string name="recognize_tips_title">ヒント</string>
+    <string name="recognize_tip_volume">音量を上げる</string>
+    <string name="recognize_tip_closer">スピーカーに近づく</string>
+    <string name="recognize_tip_noise">周囲の声や雑音を避ける</string>
+    <string name="recognize_search_words">歌詞で検索</string>
+    <string name="recognize_error_body">現在この曲を検索できませんでした。しばらくしてからもう一度お試しください。</string>
+    <string name="recognize_permission_title">マイクへのアクセス</string>
+    <string name="recognize_permission_body">曲を見つけるために最大20秒間聴き取ります。送信するのは音の短い特徴データのみで、音声そのものは送信しません。オフライン時は検索できるまで端末に一時保持し、検索後に削除されます。</string>
+    <string name="recognize_permission_allow">マイクを許可</string>
+    <string name="recognize_permission_denied_hint">マイクへのアクセスがオフです。アプリ設定からオンにしてください。</string>
+    <string name="recognize_history_title">認識した曲</string>
+    <string name="recognize_history_search">認識した曲を検索</string>
+    <string name="recognize_history_empty">まだありません。曲を認識するとここに表示されます。</string>
+    <string name="recognize_history_no_matches">一致なし</string>
+    <string name="recognize_clear_title">認識した曲をすべて削除しますか？</string>
+    <string name="recognize_tile_card_title">クイック設定に追加</string>
+    <string name="recognize_tile_card_body">どのアプリからでもワンタップで曲を認識できます。</string>
+    <string name="recognize_bubble_card_title">認識中にバブルを表示</string>
+    <string name="recognize_bubble_card_body">他のアプリの上にフローティングバブルを表示します。「他のアプリの上に重ねて表示」の権限が必要です。</string>
+    <string name="recognize_listening_cd">音楽を聴き取り中</string>
+</resources>

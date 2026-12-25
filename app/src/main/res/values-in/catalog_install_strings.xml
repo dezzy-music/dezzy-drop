@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tv_channels">Saluran TV</string>
+    <string name="ext_paste">Tempel</string>
+    <string name="ext_install_all">Pasang seluruh katalog (%1$d)</string>
+    <string name="ext_installing">Memasang %1$d dari %2$d</string>
+    <string name="ext_installing_body">Saat selesai, film dan serial akan terbuka sendiri.</string>
+    <string name="ext_install_some">%1$d dari %2$d berhasil dipasang. Anda dapat mencoba sisanya lagi.</string>
+    <string name="ext_install_failed">Tidak ada yang dapat dipasang. Periksa koneksi Anda lalu coba lagi.</string>
+    <string name="ext_watch">Tonton film dan serial</string>
+    <string name="ext_catalog_empty">Katalog ini tidak memiliki ekstensi untuk dipasang.</string>
+    <string name="ext_adult_left_out">Ekstensi dengan konten dewasa dilewati.</string>
+    <string name="ext_not_installed">Katalognya belum terpasang</string>
+</resources>

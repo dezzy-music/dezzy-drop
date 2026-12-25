@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="platform_generated_empty">Tidak ada di sini yang cocok dengan \"%1$s\"</string>
+    <string name="platform_duration_minutes">%1$dm</string>
+    <string name="platform_stats_pair">%1$s · %2$s</string>
+    <string name="platform_artist_subscribers">%1$s pelanggan</string>
+    <string name="platform_artist_monthly_listeners">%1$s pendengar bulanan</string>
+    <string name="platform_stats_ruler_description">Menampilkan %1$s. Seret untuk memilih lainnya.</string>
+    <string name="platform_volume_level">Level volume</string>
+    <string name="platform_audio_available">Tersedia</string>
+    <string name="platform_external_speaker">Speaker eksternal</string>
+    <string name="platform_audio_load_failed">Gagal memuat perangkat: %1$s</string>
+    <string name="platform_cast_play_first">Putar lagu terlebih dahulu untuk melakukan cast</string>
+    <string name="platform_cast_stop">Hentikan cast</string>
+    <string name="platform_cast_target">Cast ke</string>
+    <string name="platform_cast_none">Tidak ada perangkat Cast ditemukan</string>
+    <string name="platform_cast_same_wifi">Pastikan perangkat Anda terhubung ke jaringan Wi-Fi yang sama</string>
+</resources>

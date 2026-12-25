@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="livetv_tv_opening">आपके टीवी पर खुल रहा है…</string>
+    <string name="livetv_tv_timeout">टीवी ने यह चैनल खोलने में बहुत समय लगाया। यह आपके फ़ोन पर चलता रहेगा।</string>
+    <string name="livetv_tv_close">बंद करें</string>
+</resources>

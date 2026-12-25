@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="aq_title_first">Audio</string>
+    <string name="aq_nothing_on">Tidak ada yang aktif</string>
+    <string name="aq_turn_provider_on">Aktifkan penyedia</string>
+    <string name="aq_youtube_tier">YouTube · %1$s</string>
+    <string name="aq_section_streaming">Streaming</string>
+    <string name="aq_youtube_status_on">Memutar apa yang tidak dimiliki layanan lain</string>
+    <string name="aq_youtube_status_off_none">Nonaktif, dan tidak ada layanan lain yang aktif, jadi lagu tidak akan diputar</string>
+    <string name="aq_youtube_status_off">Nonaktif: lagu yang tidak dimiliki layanan lain akan dilewati</string>
+    <string name="aq_quality_lossless">Lossless</string>
+    <string name="aq_desc_auto">Tinggi di Wi-Fi, Sedang di data seluler</string>
+    <string name="aq_desc_high">Terbaik dari layanan streaming: kompresi lebih rendah, data lebih banyak</string>
+    <string name="aq_desc_medium">Sekitar 128 kbps, hemat data</string>
+    <string name="aq_desc_low">Aliran terkecil, untuk koneksi lambat</string>
+    <string name="aq_fmt_high">~160 kbps · Opus</string>
+    <string name="aq_fmt_medium">~128 kbps · AAC</string>
+    <string name="aq_fmt_low">~50–70 kbps · Opus</string>
+    <string name="aq_desc_monochrome_lossless">FLAC dari Monochrome: kualitas CD atau lebih baik</string>
+    <string name="aq_module_settings">Setelan %1$s</string>
+    <string name="aq_dl_desc_high">Terbaik dari YouTube: ~160 kbps Opus</string>
+    <string name="aq_dl_desc_medium">Sekitar 128 kbps, setengah ruang</string>
+    <string name="aq_dl_desc_low">File terkecil, ~50–70 kbps</string>
+    <string name="aq_status_sign_in">Masuk untuk memutar darinya</string>
+    <string name="aq_status_off_tap">Nonaktif, ketuk untuk aktifkan</string>
+</resources>

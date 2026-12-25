@@ -35,8 +35,8 @@ extensions.configure<ApplicationExtension> {
         applicationId = "com.dezzy.app"
         minSdk = 24
         targetSdk = 37
-        versionCode = 77
-        versionName = "9.0.1"
+        versionCode = 78
+        versionName = "9.1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables.useSupportLibrary = true

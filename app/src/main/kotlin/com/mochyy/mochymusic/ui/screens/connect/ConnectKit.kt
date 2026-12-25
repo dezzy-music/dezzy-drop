@@ -58,6 +58,8 @@ import com.mochyy.mochymusic.ui.screens.listentogether.LtGlass
 import com.mochyy.mochymusic.ui.screens.listentogether.LtIconButton
 import com.mochyy.mochymusic.ui.screens.listentogether.LtText
 import com.mochyy.mochymusic.ui.screens.listentogether.ltTopInset
+import com.mochyy.mochymusic.ui.screens.listentogether.rememberCoverRequest
+import com.mochyy.mochymusic.ui.theme.AppThemeState
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 
@@ -67,7 +69,8 @@ internal object ConnectRoutes {
     const val Session = "connect/session"
     const val Link = "connect/link"
     const val Scan = "connect/scan"
-    fun device(id: String) = "connect/device/$id"
+    // a tv's id has colons and dots in it, so it goes escaped
+    fun device(id: String) = "connect/device/${android.net.Uri.encode(id)}"
 
     /** where the scanner leaves the code it read, for the link screen to pick up */
     const val ScannedKey = "connect_scanned"
@@ -100,22 +103,69 @@ internal fun rememberPhase(periodMs: Int, reverse: Boolean = false): State<Float
 
 /* ---------------- looks ---------------- */
 
-/** the page's colours from a cover's 24 px copy, darkened toward the edges so the text reads */
+/** on for the screens drawn over the camera, which stay dark whatever the theme is */
+internal val LocalConnectAlwaysDark = androidx.compose.runtime.staticCompositionLocalOf { false }
+
+/** the light theme is on (and this screen follows it) */
+internal val ConnectLight: Boolean
+    @Composable get() = !LocalConnectAlwaysDark.current && !AppThemeState.palette.isDark
+
+/** text and icons on the page */
+internal val ConnectInk: Color
+    @Composable get() = if (LocalConnectAlwaysDark.current) Color.White else AppThemeState.palette.primary
+
+/** the see-through box behind a row, a tile or a round button */
+internal val ConnectGlass: Color
+    @Composable get() = if (ConnectLight) Color.White.copy(alpha = 0.72f) else LtGlass
+
+/** the one solid button: white on dark, dark on light */
+internal val ConnectSolid: Color @Composable get() = if (ConnectLight) AppThemeState.palette.primary else Color.White
+internal val ConnectOnSolid: Color @Composable get() = if (ConnectLight) Color.White else Color(0xFF1A0A04)
+
+/** is the person's own picture behind the whole app */
+@Composable
+internal fun rememberWallpaperOn(): Boolean {
+    val wallpaper by com.mochyy.mochymusic.ui.theme.CustomBackgroundStore.config.collectAsState()
+    return wallpaper.enabled && !wallpaper.localFilePath.isNullOrBlank()
+}
+
+/** the page's colours from a cover's 24 px copy, darkened (or washed out, in the light theme) so the text reads; the person's own picture is left to show */
 @Composable
 internal fun ConnectBackdrop(coverUrl: String?, vignette: Float = 0.7f) {
-    Box(Modifier.fillMaxSize()) {
-        CoverWash(coverUrl, Modifier.fillMaxSize())
-        Box(
-            Modifier.fillMaxSize().background(
-                Brush.radialGradient(
-                    0.12f to Color.Transparent,
-                    0.58f to Color.Black.copy(alpha = vignette * 0.7f),
-                    1f to Color.Black.copy(alpha = vignette),
+    val page = AppThemeState.palette.page
+    when {
+        !LocalConnectAlwaysDark.current && rememberWallpaperOn() -> Box(Modifier.fillMaxSize().background(page.copy(alpha = 0.58f)))
+        ConnectLight -> Box(Modifier.fillMaxSize().background(page)) {
+            val tiny = rememberCoverRequest(coverUrl, 64, fixed = 24)
+            if (tiny != null) {
+                coil3.compose.AsyncImage(
+                    tiny, null,
+                    contentScale = androidx.compose.ui.layout.ContentScale.Crop,
+                    alpha = 0.34f,
+                    modifier = Modifier.fillMaxSize(),
+                )
+            }
+            Box(Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(page.copy(alpha = 0.35f), page.copy(alpha = 0.2f), page.copy(alpha = 0.75f)))))
+        }
+        else -> Box(Modifier.fillMaxSize()) {
+            CoverWash(coverUrl, Modifier.fillMaxSize())
+            Box(
+                Modifier.fillMaxSize().background(
+                    Brush.radialGradient(
+                        0.12f to Color.Transparent,
+                        0.58f to Color.Black.copy(alpha = vignette * 0.7f),
+                        1f to Color.Black.copy(alpha = vignette),
+                    ),
                 ),
-            ),
-        )
+            )
+        }
     }
 }
+
+/** the round glass button of these screens, in the theme's ink */
+@Composable
+internal fun ConnectIconButton(icon: Int, description: String, onClick: () -> Unit) =
+    LtIconButton(icon = icon, description = description, onClick = onClick, container = ConnectGlass, tint = ConnectInk)
 
 @Composable
 internal fun ConnectTopBar(
@@ -133,7 +183,7 @@ internal fun ConnectTopBar(
 
 @Composable
 internal fun ConnectBack(onClick: () -> Unit, close: Boolean = false) =
-    LtIconButton(
+    ConnectIconButton(
         icon = if (close) R.drawable.close else R.drawable.arrow_back,
         description = stringResource(if (close) R.string.connect_close else R.string.connect_back),
         onClick = onClick,
@@ -146,11 +196,12 @@ internal fun ConnectTitle(text: String, sub: String? = null, modifier: Modifier 
             text,
             size = size.sp,
             weight = FontWeight.ExtraBold,
+            color = ConnectInk,
             letterSpacing = (-size * 0.015f).sp,
             lineHeight = (size * 1.12f).sp,
         )
         if (sub != null) {
-            LtText(sub, size = 16.sp, color = Color.White.copy(alpha = 0.78f), lineHeight = 22.sp, modifier = Modifier.padding(top = 8.dp))
+            LtText(sub, size = 16.sp, color = ConnectInk.copy(alpha = 0.78f), lineHeight = 22.sp, modifier = Modifier.padding(top = 8.dp))
         }
     }
 }
@@ -165,12 +216,12 @@ internal fun ConnectButton(
     enabled: Boolean = true,
     icon: ImageVector? = null,
 ) {
-    val fg = if (filled) Color.Black else Color.White
+    val fg = if (filled) ConnectOnSolid else ConnectInk
     Row(
         modifier
             .heightIn(min = 56.dp)
             .clip(RoundedCornerShape(28.dp))
-            .background(if (filled) Color.White.copy(alpha = if (enabled) 1f else 0.4f) else LtGlass)
+            .background(if (filled) ConnectSolid.copy(alpha = if (enabled) 1f else 0.4f) else ConnectGlass)
             .clickable(enabled = enabled, role = androidx.compose.ui.semantics.Role.Button, onClick = onClick)
             .padding(horizontal = 18.dp, vertical = 8.dp),
         horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
@@ -206,7 +257,7 @@ internal fun ConnectNoticeHost(modifier: Modifier = Modifier) {
                 .padding(horizontal = 16.dp, vertical = 12.dp)
                 .semantics { liveRegion = LiveRegionMode.Polite },
         ) {
-            LtText(message, size = 14.sp, lineHeight = 19.sp)
+            LtText(message, color = Color.White, size = 14.sp, lineHeight = 19.sp)
         }
     }
 }
@@ -260,7 +311,7 @@ internal fun ConnectText(
     modifier: Modifier = Modifier,
     size: androidx.compose.ui.unit.TextUnit = 15.sp,
     weight: FontWeight = FontWeight.Medium,
-    color: Color = Color.White,
+    color: Color = ConnectInk,
     maxLines: Int = Int.MAX_VALUE,
     align: androidx.compose.ui.text.style.TextAlign = androidx.compose.ui.text.style.TextAlign.Start,
     lineHeight: androidx.compose.ui.unit.TextUnit = androidx.compose.ui.unit.TextUnit.Unspecified,

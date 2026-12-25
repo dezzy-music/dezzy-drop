@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="radio_viaje_enter">%1$s 들어가기</string>
+    <string name="radio_viaje_tap_country">지구를 돌려 국가를 탭하세요</string>
+    <string name="radio_viaje_spin_hint">드래그해서 지구를 돌리세요. 손을 떼면 가운데 국가가 선택돼요.</string>
+    <string name="radio_viaje_antenna_hint">스와이프해 안테나를 바꾸고 탭해서 들으세요</string>
+    <string name="radio_viaje_all">전체 목록</string>
+    <string name="radio_viaje_player">플레이어 열기</string>
+    <plurals name="radio_viaje_stations">
+        <item quantity="other">방송국 %1$s개</item>
+    </plurals>
+</resources>

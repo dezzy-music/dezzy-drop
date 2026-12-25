@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="recon_about_song">Về bài hát</string>
+    <string name="recon_attempt_body">Lần thử %1$d/%2$d. Bạn không cần làm gì cả.</string>
+    <string name="recon_blocked">Ứng dụng đó không cho phép thu âm</string>
+    <string name="recon_blocked_body">Hoặc không có gì đang phát. Nếu bật loa ngoài điện thoại, micrô có thể nghe được.</string>
+    <string name="recon_by_words">Tìm theo lời bài hát</string>
+    <string name="recon_go_on">Tiếp tục trong Dezzy</string>
+    <string name="recon_go_on_from">Tiếp tục từ %1$s</string>
+    <string name="recon_keep">Tiếp tục chờ</string>
+    <string name="recon_listen_other">Nghe bài khác</string>
+    <string name="recon_listening_body">Mình đang tìm rồi. Nếu rõ tiếng thì chỉ mất vài giây thôi.</string>
+    <string name="recon_match_most">khớp gần như toàn bộ</string>
+    <string name="recon_match_part">khớp một phần</string>
+    <string name="recon_no_lyrics">Mình không tìm được lời bài hát này</string>
+    <string name="recon_noisy_title">Có tạp âm, mình đang lọc bớt</string>
+    <string name="recon_none_title">Lần này mình chưa nhận diện được</string>
+    <string name="recon_none_body">Mình đã nghe %1$d giây và thử %2$d lần. Hãy đưa lại gần loa hơn, vặn to lên và tránh xa tiếng nói ồn ào.</string>
+    <string name="recon_offline_body">Không có kết nối và bài này không có trong tệp đã tải của bạn.</string>
+    <string name="recon_party_discard">Hủy bỏ</string>
+    <string name="recon_party_empty">Chưa có bài nào phát lên. Bạn có thể khóa màn hình, mình vẫn tiếp tục nghe.</string>
+    <string name="recon_party_finish">Kết thúc và lưu danh sách</string>
+    <string name="recon_party_go_on">Tiếp tục nghe</string>
+    <string name="recon_party_hours_short">%1$d giờ</string>
+    <string name="recon_party_intro">Mình sẽ ghi lại mọi bài hát vang lên kèm thời gian và để lại danh sách phát cho bạn khi kết thúc. Trong lúc nghe sẽ luôn có thông báo. Tính năng này dùng micrô và một ít pin.</string>
+    <string name="recon_party_list">Tiệc %1$s</string>
+    <string name="recon_party_not_saved">Không lưu được danh sách phát. Các bài của bạn vẫn ở đây, hãy thử lại khi có mạng.</string>
+    <string name="recon_party_notice">Chế độ tiệc đang lắng nghe</string>
+    <string name="recon_party_over">Bữa tiệc kết thúc rồi</string>
+    <string name="recon_party_save">Lưu danh sách phát</string>
+    <string name="recon_party_since">Đang nghe từ %1$s · tắt lúc %2$s</string>
+    <string name="recon_party_start">Bắt đầu bữa tiệc</string>
+    <string name="recon_party_stop">Dừng</string>
+    <string name="recon_party_title">Chế độ tiệc</string>
+    <string name="recon_party_turns_off">Tự tắt sau</string>
+    <string name="recon_party_until">tắt lúc %1$s</string>
+    <string name="recon_phone_body">Mình nhận diện không cần micrô. Một số ứng dụng không cho phép việc này.</string>
+    <string name="recon_phone_title">Đang phát trong ứng dụng khác</string>
+    <string name="recon_source_around">Xung quanh</string>
+    <string name="recon_source_party">Tiệc</string>
+    <string name="recon_to_dj">Chuyển cho DJ</string>
+    <string name="recon_use_mic">Dùng micrô</string>
+    <string name="recon_waiting_found">%1$s · là một trong các đoạn âm chờ của bạn</string>
+    <string name="recon_waiting_title">Giữ lại để tìm sau</string>
+    <string name="recon_words_again">Nói lại</string>
+    <string name="recon_words_body">Chỉ cần vài từ trong lời bài hát, dù không chính xác hoàn toàn.</string>
+    <string name="recon_words_example">kể cho mình vài từ bạn nhớ</string>
+    <string name="recon_words_failed">Không tìm kiếm được. Hãy kiểm tra mạng rồi thử lại.</string>
+    <string name="recon_words_found">Có phải một trong số này không?</string>
+    <string name="recon_words_none">Không tìm thấy gì với những từ đó</string>
+    <string name="recon_words_say">Nói</string>
+    <string name="recon_words_title">Đọc cho mình một đoạn</string>
+    <string name="recon_words_write">Gõ chữ</string>
+    <plurals name="recon_found_in">
+        <item quantity="other">Đã tìm thấy sau %d giây</item>
+    </plurals>
+    <plurals name="recon_party_more_hours">
+        <item quantity="other">Nghe thêm %d giờ</item>
+    </plurals>
+    <plurals name="recon_party_saved">
+        <item quantity="other">Đã lưu %1$d bài vào %2$s</item>
+    </plurals>
+    <plurals name="recon_party_songs">
+        <item quantity="other">%d bài hát</item>
+    </plurals>
+    <plurals name="recon_waiting_count">
+        <item quantity="other">Mình có %d đoạn âm đang chờ và sẽ tự tìm khi có mạng.</item>
+    </plurals>
+</resources>

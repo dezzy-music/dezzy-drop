@@ -93,4 +93,18 @@
     <string name="album_other_versions">Các phiên bản khác</string>
     <string name="album_releases_for_you">Phát hành dành cho bạn</string>
     <string name="album_load_failed">Không thể tải album này. Nhấn để thử lại</string>
+    <string name="about_mochy_music_version">Dezzy | %1$s</string>
+    <string name="about_license_offline_title">GNU General Public License v3.0</string>
+    <string name="item_kind_album">Album</string>
+    <string name="item_kind_video">Video</string>
+    <string name="search_category_video">Video</string>
+    <string name="search_category_album">Album</string>
+    <string name="donate_thank_you_title">Arigatou! :3</string>
+    <string name="duplicates_group">%1$s · %2$s</string>
+    <plurals name="duplicates_remove">
+        <item quantity="other">Xóa %d bài hát</item>
+    </plurals>
+    <plurals name="duplicates_removed">
+        <item quantity="other">Đã xóa %1$d mục trùng lặp khỏi %2$s</item>
+    </plurals>
 </resources>

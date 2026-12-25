@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mapv2_today">오늘의 세계</string>
+    <string name="mapv2_progress">총 %1$d개국 중</string>
+    <string name="mapv2_number_ones">1위 곡</string>
+    <string name="mapv2_your_music">내 음악 · %1$d</string>
+    <string name="mapv2_checking_music">차트에서 내 음악을 찾는 중…</string>
+    <string name="mapv2_no_matches">아직 이 차트에 내 곡이 없어요. 세계 1위 곡을 둘러보세요.</string>
+    <string name="mapv2_unavailable">차트를 이용할 수 없어요</string>
+    <string name="mapv2_try_later">연결되면 국가별 차트가 표시돼요.</string>
+    <string name="mapv2_saved">저장된 차트를 표시하고 있어요. 다시 연결되면 업데이트돼요.</string>
+    <string name="mapv2_country_rank">%1$s · %2$d위</string>
+    <string name="mapv2_country_empty">이 국가의 차트가 아직 없어요.</string>
+    <string name="mapv2_youtube_music">YouTube Music</string>
+    <string name="mapv2_country_top">오늘의 TOP %1$d</string>
+    <string name="mapv2_preparing">곡을 가져오는 중…</string>
+    <string name="mapv2_unplayable">일부 곡은 재생용으로 찾지 못했어요.</string>
+    <string name="mapv2_artist_streams">%1$s · 최근 일일 스트림 %2$s</string>
+    <string name="expv2_top_song">%1$s 1위: %2$s</string>
+    <string name="expv2_one_year">1년 전</string>
+    <string name="expv2_no_past">1년 전에 들었던 곡이 여기에 나타나요.</string>
+    <string name="expv2_no_week">조금만 들어 보면 이번 주 기록이 여기에 표시돼요.</string>
+    <string name="expv2_no_book">오디오북을 시작하고 여기서 이어 들어 보세요.</string>
+    <string name="expv2_resume">이어서 듣기</string>
+    <string name="expv2_today_experience">오늘 · %1$s</string>
+    <string name="expv2_world_headline">%1$d개국에서\n지금 재생 중</string>
+</resources>

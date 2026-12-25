@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="copia_toggle_title">Tüm telefonumun kopyası</string>
+    <string name="copia_toggle_sub">Çalma listeleri, kayıtlı şarkılar, albümler, sanatçılar, geçmiş, radyo, podcast\'ler ve sesli kitaplar bilgisayarına kopyalanır, sonra yalnızca değişiklikler gönderilir. Parola veya anahtar asla gönderilmez.</string>
+    <string name="copia_off">Kapalı. Hiçbir şey kopyalanmıyor.</string>
+    <string name="copia_running">Kopyalanıyor… %1$d / %2$d</string>
+    <string name="copia_failed">Kesildi. Bilgisayarın geri döndüğünde devam eder.</string>
+    <string name="copia_never">İlk kopya bekleniyor</string>
+    <string name="copia_last">Son kopya: %1$s</string>
+    <string name="copia_counts">%1$d çalma listesi, %2$d şarkı</string>
+    <string name="copia_now">Şimdi kopyala</string>
+    <string name="sigue_moved_title">Bilgisayarına taşındı</string>
+    <string name="sigue_moved_sub">Geri getirmek için dokun</string>
+</resources>

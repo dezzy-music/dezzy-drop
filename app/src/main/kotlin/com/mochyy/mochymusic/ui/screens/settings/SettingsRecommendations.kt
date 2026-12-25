@@ -305,7 +305,7 @@ private val RecommendedOptions = listOf(
     ),
     RecommendedSetting(
         titleRes = R.string.settings_rec_devices,
-        pageRes = R.string.devices_title,
+        pageRes = R.string.devices_hub_title,
         route = DeviceIntegrationRoute,
         icon = { painterResource(R.drawable.cast_connected) },
     ),

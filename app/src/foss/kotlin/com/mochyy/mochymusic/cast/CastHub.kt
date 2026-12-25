@@ -211,6 +211,12 @@ object CastHub {
         return true
     }
 
+    /** the tv couldn't open it and the person asks again; false when no tv is connected any more */
+    fun channelAgain(url: String, name: String, logo: String?): Boolean {
+        sentChannel = null
+        return channelOpened(url, name, logo)
+    }
+
     /** the channel's page was closed: opening it again sends it again */
     fun channelClosed(url: String) {
         if (sentChannel == url) sentChannel = null

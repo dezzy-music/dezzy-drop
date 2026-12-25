@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="devices_hub_title">Thiết bị</string>
+    <string name="devices_hub_here">Đang phát ở đây</string>
+    <string name="devices_hub_bluetooth">Cả qua Bluetooth</string>
+    <string name="devices_hub_bluetooth_here">Đã kết nối với điện thoại này</string>
+    <string name="devices_hub_remote_off">Bật điều khiển từ xa trong Tùy chọn</string>
+    <string name="devices_hub_back_here">Quay lại điện thoại này</string>
+    <string name="devices_hub_from_other">Hoặc từ thiết bị kia</string>
+    <string name="devices_hub_tv_note">TV Chromecast và Roku không cần mã. Chúng tự hiện trên radar.</string>
+    <string name="devices_hub_open_detail">Điện thoại, máy tính và TV ở cùng một nơi</string>
+</resources>

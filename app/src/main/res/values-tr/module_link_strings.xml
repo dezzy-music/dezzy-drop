@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="modules_link_json_no_purpose">Bu bağlantı bir JSON dosyası ama ne işe yaradığını söylemiyor. Bir modülün kaynaklara (şarkı sözleri, arama veya akış gibi), bir görünüme ya da ses efektlerine ihtiyacı var.</string>
+    <string name="modules_link_json_list">Bu bağlantı bir bağlantı listesi. Hepsini tek seferde eklemek için tek başına aç.</string>
+</resources>

@@ -243,6 +243,8 @@ class FilmForCast(
     @Volatile private var advancing = false
     @Volatile private var needNextSource = false
     @Volatile private var liveActive = false
+    @Volatile private var watching = false
+    @Volatile private var channelSeen = false
     @Volatile private var usingConverter = false
     @Volatile private var activeTorrentHash: String? = null
     @Volatile private var torrentDeniedMessage: String? = null
@@ -316,6 +318,7 @@ class FilmForCast(
         if (channel) {
             started = true
             LiveOnTv.show(snap.url) { handler.disconnect(keepPlaying = true) }
+            watchChannel()
         } else if (!started) {
             val pre = onMain { MoviesPlayback.snapshot() } ?: return stop(R.string.fcast_no_link)
             if (pre.isDrm) return stop(R.string.fcast_drm)
@@ -466,6 +469,29 @@ class FilmForCast(
                 "sub" to "{\"sub\":false}",
             ),
         )
+    }
+
+    // a channel that neither plays nor fails would leave the tv loading for ever, so there is a limit to how long it may try
+    private fun watchChannel() {
+        if (watching) return
+        watching = true
+        scope.launch(Dispatchers.Main) {
+            var aliveAt = SystemClock.elapsedRealtime()
+            while (true) {
+                delay(1_000L)
+                val now = SystemClock.elapsedRealtime()
+                val stuck = !channelSeen || reloading || handler.castIsBuffering.value
+                if (!stuck || handler.isReconnecting.value) {
+                    aliveAt = now
+                    continue
+                }
+                if (now - aliveAt < ChannelGiveUpMs) continue
+                castLog("channel given up: the tv kept loading for ${(now - aliveAt) / 1000}s, seen=$channelSeen")
+                finish(0L, play = true, notice = R.string.livetv_tv_timeout)
+                handler.abandonExternalReload(this@FilmForCast)
+                return@launch
+            }
+        }
     }
 
     // a channel's address often only points to another one, and the pieces of its list are named from where the list really is
@@ -1009,6 +1035,10 @@ class FilmForCast(
         // (a channel's position isn't counted from the load, so there it is time that tells)
         val good = if (channel) now - loadedAt >= ChannelGoodMs else positionMs - loadStartPos >= 3_000L
         if (playing && good) retries.reset()
+        if (channel && playing) {
+            channelSeen = true
+            LiveOnTv.nowPlaying(snap.url)
+        }
         if (paused || (playing && now - lastSaveAt >= SaveEveryMs)) {
             lastSaveAt = now
             save(positionMs, durationMs)
@@ -1143,8 +1173,9 @@ class FilmForCast(
         val keepTorrentForPhone = play && MoviesPlayback.hasAttachedPlayer()
         releaseActiveTorrent(keepForPhone = keepTorrentForPhone)
         detach()
-        if (notice != null) castNotice(context, notice)
-        else if (!textNotice.isNullOrBlank()) castNoticeText(context, textNotice)
+        if (notice != null) {
+            if (!channel || !LiveOnTv.fail(snap.url, notice)) castNotice(context, notice)
+        } else if (!textNotice.isNullOrBlank()) castNoticeText(context, textNotice)
         if (channel) LiveOnTv.clear(snap.url)
         else main.post {
             try { MoviesPlayback.returnToPhone(positionMs.coerceAtLeast(0L), play) } catch (e: Exception) { castLog("return failed: " + e.javaClass.simpleName) }
@@ -1241,6 +1272,7 @@ class FilmForCast(
         const val MaxSubtitles = 6
         const val ChannelRetryMs = 1_500L
         const val ChannelGoodMs = 30_000L
+        const val ChannelGiveUpMs = 45_000L
         const val SaveEveryMs = 10_000L
         const val SegmentBytes = 48 * 1024 * 1024
         const val SubtitleBytes = 4 * 1024 * 1024

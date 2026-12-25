@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="platform_generated_empty">Burada \"%1$s\" ile eşleşen bir şey yok</string>
+    <string name="platform_stats_pair">%1$s · %2$s</string>
+    <string name="platform_artist_monthly_listeners">Aylık %1$s dinleyici</string>
+    <string name="platform_stats_ruler_description">%1$s gösteriliyor. Başka birini seçmek için sürükle.</string>
+    <string name="platform_volume_level">Ses seviyesi</string>
+    <string name="platform_audio_available">Kullanılabilir</string>
+    <string name="platform_external_speaker">Harici hoparlör</string>
+    <string name="platform_audio_load_failed">Cihazlar yüklenemedi: %1$s</string>
+    <string name="platform_cast_play_first">Yansıtmak için önce bir şarkı çal</string>
+    <string name="platform_cast_stop">Yansıtmayı durdur</string>
+    <string name="platform_cast_target">Şuraya yansıt</string>
+    <string name="platform_cast_none">Yansıtma cihazı bulunamadı</string>
+    <string name="platform_cast_same_wifi">Cihazının aynı Wi-Fi ağında olduğundan emin ol</string>
+</resources>

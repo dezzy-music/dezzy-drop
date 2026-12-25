@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="livetv_tv_opening">TV에서 여는 중…</string>
+    <string name="livetv_tv_timeout">TV가 이 채널을 여는 데 너무 오래 걸렸습니다. 휴대전화에서 계속 재생됩니다.</string>
+    <string name="livetv_tv_close">닫기</string>
+</resources>

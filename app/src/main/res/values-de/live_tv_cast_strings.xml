@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="livetv_tv_opening">Wird auf dem Fernseher geöffnet …</string>
+    <string name="livetv_tv_timeout">Der Fernseher hat zu lange gebraucht, um diesen Sender zu öffnen. Er läuft auf deinem Handy weiter.</string>
+    <string name="livetv_tv_close">Schließen</string>
+</resources>

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="livetv_back">뒤로</string>
+    <string name="livetv_pick_title">무엇을 볼까요?</string>
+    <string name="livetv_pick_body">기기 설정을 기준으로 추측했어요. 원하면 바꿀 수 있어요.</string>
+    <string name="livetv_country">국가</string>
+    <string name="livetv_language">콘텐츠 언어</string>
+    <string name="livetv_other">기타</string>
+    <string name="livetv_continue">계속</string>
+    <string name="livetv_see_all">필터 없이 모두 보기</string>
+    <string name="livetv_search">검색</string>
+    <string name="livetv_everything">모든 채널</string>
+    <string name="livetv_change">변경</string>
+    <string name="livetv_from_country">내 국가 라이브</string>
+    <string name="livetv_same_language">%1$s 콘텐츠도 보기</string>
+    <string name="livetv_failed">목록을 불러오지 못했어요. 연결을 확인해 주세요.</string>
+    <string name="livetv_retry">다시 시도</string>
+    <string name="livetv_none">해당 필터에 맞는 채널이 없어요.</string>
+    <string name="livetv_channel_failed">이 채널이 지금 응답하지 않거나 내 국가에서는 볼 수 없어요.</string>
+    <string name="livetv_source_title">소스가 필요하세요? 여기서 추가하세요</string>
+    <string name="livetv_source_body">링크를 붙여 넣거나 커뮤니티 위키에서 찾아보세요</string>
+    <string name="livetv_about">채널 목록은 iptv-org 프로젝트에서 가져와요. Dezzy는 채널을 직접 호스팅하지 않으며 모든 채널의 작동을 보장할 수 없어요.</string>
+    <string name="livetv_wiki_body">아래에 링크를 붙여 넣으세요. CloudStream 커뮤니티가 위키에 목록을 관리하고 있어요. 안전성은 검증되지 않았으니 직접 판단해서 추가해 주세요.</string>
+    <string name="livetv_wiki_open">위키 열기</string>
+    <string name="livetv_group_movies">영화</string>
+    <string name="livetv_group_series">시리즈</string>
+    <string name="livetv_group_news">뉴스</string>
+    <string name="livetv_group_music">음악</string>
+    <string name="livetv_group_kids">키즈</string>
+    <string name="livetv_group_culture">문화</string>
+    <string name="livetv_live_title">라이브 채널</string>
+    <string name="livetv_live_body">국가와 언어별로 채널 열기</string>
+    <string name="livetv_cast">TV로 보내기</string>
+    <string name="livetv_on_tv">이 채널이 TV에서 재생 중이에요</string>
+    <string name="livetv_watch_here">이 휴대폰에서 보기</string>
+    <string name="livetv_channel_tv_failed">이 채널은 TV로 보낼 수 없어요. 휴대폰에서 계속 재생할게요.</string>
+</resources>

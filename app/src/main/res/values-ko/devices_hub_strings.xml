@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="devices_hub_title">기기</string>
+    <string name="devices_hub_here">여기서 재생 중</string>
+    <string name="devices_hub_bluetooth">블루투스로도</string>
+    <string name="devices_hub_bluetooth_here">이 휴대전화에 연결됨</string>
+    <string name="devices_hub_remote_off">옵션에서 원격 제어를 켜세요</string>
+    <string name="devices_hub_back_here">이 휴대전화로 돌아오기</string>
+    <string name="devices_hub_from_other">또는 다른 기기에서</string>
+    <string name="devices_hub_tv_note">Chromecast와 Roku TV는 코드가 필요 없습니다. 레이더에 저절로 나타납니다.</string>
+    <string name="devices_hub_open_detail">휴대전화, 컴퓨터, TV를 한곳에서</string>
+</resources>

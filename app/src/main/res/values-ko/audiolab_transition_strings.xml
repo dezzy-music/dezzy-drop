@@ -28,4 +28,9 @@
     <string name="xmix_effect_reverb">풍성한 잔향</string>
     <string name="xmix_effect_filter">필터 스윕</string>
     <string name="xmix_test_title">이 곡에서 테스트</string>
+    <string name="xmix_gapless_desc">이어지는 앨범 트랙은 믹스 없이 자연스럽게 연결해요</string>
+    <string name="xmix_art_transition">커버 전환</string>
+    <string name="xmix_art_transition_desc">곡이 섞이는 동안 커버가 서서히 바뀌어요</string>
+    <string name="xmix_mini_art_transition">미니 플레이어 커버 전환</string>
+    <string name="xmix_mini_art_transition_desc">미니 플레이어에도 같은 효과를 적용해요</string>
 </resources>

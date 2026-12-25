@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dezzy_author_of">Dezzy 제작자</string>
+    <string name="dezzy_author_role">제작자 및 리드 개발자</string>
+    <string name="dezzy_support_dezzy">Dezzy 후원하기</string>
+    <string name="dezzy_support_paypal">PayPal로 후원하기</string>
+    <string name="dezzy_support_creators">Mochy Music 제작자 후원하기</string>
+    <string name="library_card_saved_videos">저장한 동영상</string>
+    <string name="library_card_video_playlists">동영상 플레이리스트</string>
+    <string name="library_card_audiobooks">오디오북</string>
+    <string name="library_card_radios">즐겨찾는 라디오</string>
+</resources>

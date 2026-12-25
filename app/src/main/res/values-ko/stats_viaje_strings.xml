@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="stats_viaje_tab_days">일별</string>
+    <string name="stats_viaje_best_day">최고의 날</string>
+    <string name="stats_viaje_best_month">최고의 달</string>
+    <string name="stats_viaje_streak">최장 연속</string>
+    <plurals name="stats_viaje_days">
+        <item quantity="other">%1$s일</item>
+    </plurals>
+    <string name="stats_viaje_vs">%1$s 대비</string>
+    <string name="stats_viaje_vs_so_far">현재 %1$s 대비</string>
+    <string name="stats_viaje_night">밤 시간 비율</string>
+    <string name="stats_viaje_other_hour">자주 듣는 다른 시간</string>
+    <string name="stats_viaje_rare">거의 없음</string>
+    <string name="stats_viaje_marbles">구슬 하나로 보는 내 음악</string>
+</resources>

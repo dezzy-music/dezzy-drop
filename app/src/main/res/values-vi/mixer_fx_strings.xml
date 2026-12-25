@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fx_category_reverb">Tiếng vang</string>
+    <string name="fx_preset_plate">Tấm vang</string>
+    <string name="fx_kind_progenitor">Progenitor</string>
+    <string name="fx_choice_1x">1x</string>
+    <string name="fx_choice_2x">2x</string>
+    <string name="fx_choice_12_db">12 dB</string>
+    <string name="fx_choice_24_db">24 dB</string>
+    <string name="fx_choice_rms">RMS</string>
+    <string name="fx_knob_ping_pong">Ping-pong</string>
+    <string name="fx_knob_wow">Wow</string>
+    <string name="fx_kind_chorus">Chorus</string>
+    <string name="fx_choice_flanger">Flanger</string>
+    <string name="fx_choice_vibrato">Vibrato</string>
+    <string name="fx_knob_stereo">Stereo</string>
+    <string name="fx_knob_mid">Mid</string>
+    <string name="fx_knob_side">Side</string>
+    <string name="fx_knob_haas">Haas</string>
+    <string name="fx_knob_pan">Pan</string>
+</resources>

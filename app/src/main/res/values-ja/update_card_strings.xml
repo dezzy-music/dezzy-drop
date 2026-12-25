@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="upc_new_version">新しいバージョン</string>
+    <string name="upc_you_have">現在: %1$s</string>
+    <string name="upc_you_now_have">現在のバージョン</string>
+    <string name="upc_update">アップデート</string>
+    <string name="upc_update_size">アップデート · %1$s</string>
+    <string name="upc_use_data_size">モバイルデータで実行 · %1$s</string>
+    <string name="upc_metered_note">モバイルデータ通信中です。許可しない限りWi-Fi接続時のみダウンロードします。</string>
+    <string name="upc_later">あとで</string>
+    <string name="upc_install">インストール</string>
+    <string name="upc_section_new">新機能</string>
+    <string name="upc_section_improved">改善</string>
+    <string name="upc_section_fixed">修正</string>
+    <string name="upc_expand">すべての変更を見る</string>
+    <string name="upc_collapse">カードに戻る</string>
+    <string name="upc_downloading">%1$s をダウンロード中</string>
+    <string name="upc_progress_of">%1$d / %2$d MB</string>
+    <string name="upc_ready_title">%1$s の準備ができました</string>
+    <string name="upc_ready_text">音楽とプレイリストはそのまま残ります</string>
+    <string name="upc_failed_title">ダウンロードできませんでした</string>
+    <string name="upc_failed_text">接続を確認してもう一度お試しください。</string>
+    <string name="upc_retry">再試行</string>
+    <string name="upc_cancel_download">ダウンロードを中止</string>
+    <string name="upc_close">閉じる</string>
+    <string name="upc_perm_title">Dezzyの自動更新を許可</string>
+    <string name="upc_perm_text">Androidがこの権限を一度だけ求めます。オンにするとここに戻ってインストールできます。</string>
+    <string name="upc_perm_grant">許可する</string>
+    <string name="upc_perm_not_now">今はしない</string>
+    <string name="upc_try_now">今すぐ試す</string>
+    <string name="upc_settings_title">アプリのアップデート</string>
+    <string name="upc_status_latest">最新バージョンです</string>
+    <string name="upc_status_available">新バージョンがあります: %1$s</string>
+    <string name="upc_status_offline">接続なし</string>
+    <string name="upc_check_now">今すぐ確認</string>
+    <string name="upc_see_news">変更点を見る</string>
+    <string name="upc_notify_open">アプリを開いたときに通知</string>
+    <string name="upc_notify_open_desc">バージョンごとに1回</string>
+    <string name="upc_wifi_only">Wi-Fi接続時のみダウンロード</string>
+    <string name="upc_wifi_only_desc">モバイルデータを消費しません</string>
+    <string name="upc_this_version">このバージョンの新機能</string>
+    <string name="upc_past_versions">以前のバージョン</string>
+    <string name="upc_past_versions_desc">各バージョンの変更内容</string>
+    <string name="upc_no_past">以前のバージョンが見つかりませんでした</string>
+    <string name="upc_mark_desc">アプリマーク</string>
+</resources>

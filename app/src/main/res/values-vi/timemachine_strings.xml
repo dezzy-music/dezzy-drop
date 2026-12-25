@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="timemachine_title">Cỗ máy thời gian</string>
+    <string name="timemachine_mode_month">Theo tháng</string>
+    <string name="timemachine_mode_year">Cả năm</string>
+    <string name="timemachine_month_of_year">%1$s %2$d</string>
+    <plurals name="timemachine_months_ago">
+        <item quantity="other">%d tháng trước</item>
+    </plurals>
+    <string name="timemachine_stat_time">nghe nhạc</string>
+    <string name="timemachine_dur_h">%1$d giờ</string>
+    <string name="timemachine_dur_hm">%1$d giờ %2$d phút</string>
+    <string name="timemachine_dur_m">%1$d phút</string>
+    <string name="timemachine_empty_title">Chưa có nhạc của bạn ở đây</string>
+    <string name="timemachine_empty_since">Dezzy bắt đầu lưu những gì bạn nghe vào ngày %1$s. Trước ngày đó không có dữ liệu để hiện.</string>
+    <string name="timemachine_empty_gap">Bạn đã không nghe gì bằng Dezzy trong khoảng thời gian này.</string>
+    <string name="timemachine_empty_none">Chưa có gì được lưu. Hãy nghe gì đó rồi quay lại.</string>
+    <string name="timemachine_go_to_month">Tới %1$s %2$d</string>
+    <string name="timemachine_go_to_year">Tới năm %1$d</string>
+    <string name="timemachine_hits_button">Hit năm %1$d</string>
+    <string name="timemachine_hits_error">Không tra cứu được các bản hit. Kiểm tra kết nối mạng.</string>
+    <string name="timemachine_result_label">Cỗ máy thời gian</string>
+    <plurals name="timemachine_plays">
+        <item quantity="other">%d lượt phát</item>
+    </plurals>
+    <string name="timemachine_totals">%1$s · %2$s</string>
+    <string name="timemachine_play_list">Phát danh sách</string>
+    <string name="timemachine_save_list">Lưu danh sách</string>
+    <plurals name="timemachine_times">
+        <item quantity="other">%d lần</item>
+    </plurals>
+    <string name="timemachine_artist_top_month">Nghệ sĩ của tháng</string>
+    <string name="timemachine_artist_top_year">Nghệ sĩ của năm</string>
+    <string name="timemachine_play_artist">Phát nhạc của họ</string>
+    <string name="timemachine_playlist_month">Đang nghe vào %1$s %2$d</string>
+    <string name="timemachine_playlist_year">Đang nghe năm %1$d</string>
+    <string name="timemachine_playlist_hits">Hit năm %1$d</string>
+    <string name="timemachine_saved">Đã lưu danh sách: %1$s</string>
+    <string name="timemachine_save_failed">Không lưu được danh sách phát.</string>
+    <string name="timemachine_nothing_to_play">Không có bài hát nào để phát.</string>
+    <string name="timemachine_card_month">Tháng này của tôi nghe như thế</string>
+    <string name="timemachine_card_year">Năm nay của tôi nghe như thế</string>
+    <string name="timemachine_me">Tôi</string>
+    <string name="timemachine_show_name">Hiện tên tôi</string>
+    <string name="timemachine_show_name_desc">Thêm \"của %1$s\" vào thẻ</string>
+    <string name="timemachine_to_friend">Gửi bạn bè</string>
+    <string name="timemachine_to_wall">Đăng lên tường</string>
+    <string name="timemachine_save_image">Lưu ảnh</string>
+    <string name="timemachine_pick_friend">Chọn một người bạn</string>
+    <string name="timemachine_no_friends">Bạn chưa có bạn bè nào để gửi.</string>
+    <string name="timemachine_sent">Đã gửi</string>
+    <string name="timemachine_posted">Đã đăng lên tường của bạn</string>
+    <string name="timemachine_share_failed">Không chia sẻ được. Hãy thử lại.</string>
+    <string name="timemachine_image_saved">Đã lưu ảnh</string>
+    <string name="timemachine_share_text">%1$s trên Dezzy: %2$s. Bài hàng đầu: %3$s</string>
+    <string name="timemachine_card_cd">Thẻ: %1$s</string>
+    <string name="timemachine_ago_label">Một năm trước</string>
+    <string name="timemachine_ago_song">Bạn đã nghe \"%1$s\" của %2$s rất nhiều</string>
+    <string name="timemachine_ago_go">Quay về khoảnh khắc đó</string>
+    <string name="timemachine_home_setting">Thẻ \"Một năm trước\" trên Trang chủ</string>
+    <string name="timemachine_home_setting_desc">Hiện những gì bạn nghe một năm trước, chỉ khi có lịch sử từ lúc đó</string>
+    <string name="timemachine_stats_row">Cỗ máy thời gian</string>
+    <string name="timemachine_stats_row_desc">Những gì bạn nghe vào một ngày khác</string>
+    <string name="timemachine_decade">%1$s · %2$s</string>
+    <string name="timemachine_decade_years">Thập niên %1$s</string>
+    <string name="timemachine_era_vinyl">Đĩa than</string>
+    <string name="timemachine_era_cassette">Cassette</string>
+    <string name="timemachine_era_cd">CD</string>
+    <string name="timemachine_era_mp3">Máy MP3</string>
+    <string name="timemachine_era_phone">Điện thoại thông minh</string>
+    <string name="timemachine_era_speaker">Loa thông minh</string>
+    <string name="timemachine_era_line">%1$s · %2$s</string>
+    <plurals name="timemachine_years_ago">
+        <item quantity="other">%d năm trước</item>
+    </plurals>
+    <plurals name="timemachine_unit_years">
+        <item quantity="other">%d năm</item>
+    </plurals>
+    <plurals name="timemachine_unit_months">
+        <item quantity="other">%d tháng</item>
+    </plurals>
+    <string name="timemachine_ago_ym">%1$s và %2$s trước</string>
+    <string name="timemachine_traveling_to">Đang du hành tới</string>
+    <string name="timemachine_travel_month">Du hành tới %1$s %2$d</string>
+    <string name="timemachine_travel_year">Du hành tới năm %1$d</string>
+    <string name="timemachine_busiest">Tháng nghe nhiều nhất là %1$s, với %2$s.</string>
+    <string name="timemachine_ruler_month_cd">Thước đo tháng. Mỗi vạch là một ngày, chiều cao là mức độ bạn nghe. Đã chọn: %1$s.</string>
+    <string name="timemachine_ruler_year_cd">Thước đo năm. Mỗi nhóm là một năm, mỗi tháng một vạch. Đã chọn: %1$d.</string>
+    <string name="timemachine_ruler_earlier">Lùi lại</string>
+    <string name="timemachine_ruler_later">Tiến tới</string>
+    <string name="timemachine_story_close">Đóng câu chuyện</string>
+    <string name="timemachine_story_card_cd">Thẻ %1$d/%2$d</string>
+    <string name="timemachine_story_intro">Nó đã vang lên ra sao</string>
+    <string name="timemachine_story_listened">Bạn đã nghe</string>
+    <plurals name="timemachine_story_hours_min">
+        <item quantity="other">giờ %1$d phút âm nhạc.</item>
+    </plurals>
+    <plurals name="timemachine_story_hours_only">
+        <item quantity="other">giờ âm nhạc.</item>
+    </plurals>
+    <plurals name="timemachine_story_minutes_only">
+        <item quantity="other">phút âm nhạc.</item>
+    </plurals>
+    <string name="timemachine_story_rank_first">Tháng bạn nghe nhiều nhạc nhất từ trước tới nay!</string>
+    <string name="timemachine_story_rank">Đây là tháng nghe nhiều thứ %1$d của bạn từ khi bắt đầu.</string>
+    <string name="timemachine_story_busiest_day">Ngày sôi động nhất: ngày %1$d, %2$s</string>
+    <string name="timemachine_song_top_month">Bài hát của tháng</string>
+    <string name="timemachine_song_top_year">Bài hát của năm</string>
+    <string name="timemachine_story_also">Ngoài ra: %1$s</string>
+    <string name="timemachine_story_final">Đây là những gì bạn từng nghe</string>
+    <string name="timemachine_story_see_list">Xem danh sách</string>
+    <string name="timemachine_hits_source">Từ YouTube Music</string>
+    <string name="timemachine_artists_total">%1$d nghệ sĩ</string>
+</resources>

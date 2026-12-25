@@ -108,16 +108,17 @@ class AppIcon private constructor(
 ) {
     companion object {
         val Default = AppIcon(
-            name = "Default",
-            alias = "IconDefault",
-            family = AppIconFamily.DPlay,
-            foreground = R.drawable.ic_app_fg_d_0,
-            background = R.color.app_icon_bg_0,
-            label = R.string.app_icon_palette_0,
+            name = "Star1",
+            alias = "IconStar1",
+            family = AppIconFamily.Star,
+            foreground = R.drawable.ic_app_fg_star_1,
+            background = R.color.app_icon_bg_1,
+            label = R.string.app_icon_palette_1,
         )
 
         private val dPlayPresets: List<AppIcon> = listOf(
-            Default,
+            // the first icon the app had, still saved under that name
+            AppIcon("Default", "IconDefault", AppIconFamily.DPlay, R.drawable.ic_app_fg_d_0, R.color.app_icon_bg_0, R.string.app_icon_palette_0),
             AppIcon("DPlay1", "IconD1", AppIconFamily.DPlay, R.drawable.ic_app_fg_d_1, R.color.app_icon_bg_1, R.string.app_icon_palette_1),
             AppIcon("DPlay2", "IconD2", AppIconFamily.DPlay, R.drawable.ic_app_fg_d_2, R.color.app_icon_bg_2, R.string.app_icon_palette_2),
             AppIcon("DPlay3", "IconD3", AppIconFamily.DPlay, R.drawable.ic_app_fg_d_3, R.color.app_icon_bg_3, R.string.app_icon_palette_3),
@@ -132,7 +133,7 @@ class AppIcon private constructor(
 
         private val starPresets: List<AppIcon> = listOf(
             AppIcon("Star0", "IconStar0", AppIconFamily.Star, R.drawable.ic_app_fg_star_0, R.color.app_icon_bg_0, R.string.app_icon_palette_0),
-            AppIcon("Star1", "IconStar1", AppIconFamily.Star, R.drawable.ic_app_fg_star_1, R.color.app_icon_bg_1, R.string.app_icon_palette_1),
+            Default,
             AppIcon("Star2", "IconStar2", AppIconFamily.Star, R.drawable.ic_app_fg_star_2, R.color.app_icon_bg_2, R.string.app_icon_palette_2),
             AppIcon("Star3", "IconStar3", AppIconFamily.Star, R.drawable.ic_app_fg_star_3, R.color.app_icon_bg_3, R.string.app_icon_palette_3),
             AppIcon("Star4", "IconStar4", AppIconFamily.Star, R.drawable.ic_app_fg_star_4, R.color.app_icon_bg_4, R.string.app_icon_palette_4),
@@ -518,8 +519,8 @@ object AppIcons {
             // Use the neutral starting theme so the launcher never flashes the wrong preset icon.
             isCustomSvgActive(activity) -> R.style.Theme_App_Starting
             icon.family == AppIconFamily.Anime -> R.style.Theme_App_Starting_Icon
-            icon.family == AppIconFamily.Star -> R.style.Theme_App_Starting_Star
-            icon.family == AppIconFamily.DPlay -> R.style.Theme_App_Starting
+            icon.family == AppIconFamily.Star -> R.style.Theme_App_Starting
+            icon.family == AppIconFamily.DPlay -> R.style.Theme_App_Starting_D
             else -> R.style.Theme_App_Starting
         }
         runCatching { activity.splashScreen.setSplashScreenTheme(theme) }

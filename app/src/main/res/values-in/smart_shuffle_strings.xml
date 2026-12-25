@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="smart_shuffle_off_text">Lagu sesuai urutan daftar.</string>
+    <string name="smart_shuffle_normal_text">Hanya mengacak lagu Anda.</string>
+    <string name="smart_shuffle_smart">Cerdas</string>
+    <string name="smart_shuffle_smart_text">Mencampur lagu Anda dengan lagu baru yang cocok dengan daftar.</string>
+    <string name="smart_shuffle_offline">Memerlukan internet. Akan aktif kembali otomatis saat terhubung.</string>
+    <string name="smart_shuffle_amount">Lagu baru</string>
+    <string name="smart_shuffle_amount_text">1 untuk setiap %1$d lagu Anda</string>
+    <string name="smart_shuffle_few">Sedikit</string>
+    <string name="smart_shuffle_some">Normal</string>
+    <string name="smart_shuffle_on_toast">Acak cerdas aktif</string>
+    <string name="smart_shuffle_for_list">Untuk daftar ini</string>
+    <string name="smart_shuffle_mixing">Mencampur dengan daftar Anda</string>
+    <string name="smart_shuffle_add">Tambahkan ke daftar</string>
+    <string name="smart_shuffle_remove">Jangan sarankan untuk daftar ini</string>
+    <string name="smart_shuffle_added">Ditambahkan ke %1$s</string>
+    <string name="smart_shuffle_removed">Tidak akan disarankan untuk daftar ini lagi</string>
+</resources>

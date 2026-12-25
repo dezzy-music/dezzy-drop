@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="profile_greeting_hello_again">お帰りなさい</string>
+    <string name="profile_greeting_hey">こんにちは</string>
+    <string name="profile_greeting_welcome_back">ようこそ</string>
+    <string name="profile_greeting_good_to_see_you">また会えましたね</string>
+    <string name="profile_greeting_fallback">ゲストさん</string>
+    <string name="profile_greeting_format">%1$s、%2$s！</string>
+    <string name="profile_card_usr">USR  #%1$s</string>
+    <string name="profile_joined_at">参加日 %1$s</string>
+    <string name="profile_pull_down_cd">下に引く</string>
+    <string name="profile_swipe_down_hint">ここを下にスワイプ！</string>
+    <string name="profile_scratch_hint">削ってください！</string>
+    <string name="profile_come_back_later">また後で来てください</string>
+    <string name="profile_swipe_up_to_close">上にスワイプして閉じる</string>
+    <string name="profile_section_what_to_do">何をしますか？</string>
+    <string name="profile_section_mochy_stuff">dezzy メニュー</string>
+    <string name="profile_module_store">モジュールストア</string>
+    <string name="profile_version_label">バージョン</string>
+    <string name="profile_join_bar_eyebrow">一緒に楽しみましょう！</string>
+    <string name="profile_join_bar_title">mochy bar に参加！</string>
+    <string name="profile_app_info_contributors">アプリ情報と貢献者</string>
+    <string name="profile_support_project">プロジェクトを\n支援する</string>
+    <string name="profile_developer_playground">開発者\nプレイグラウンド</string>
+    <string name="profile_total_listening_time">"合計再生\n時間"</string>
+    <string name="profile_view_stats">"統計を見る  &gt;"</string>
+    <string name="profile_unit_hour_short">時間</string>
+    <string name="profile_unit_minute_short">分</string>
+    <string name="profile_version_about_app">バージョンとアプリ情報</string>
+    <string name="profile_capsule_about">アプリについて</string>
+    <string name="profile_meet_dev_contributors">開発者と貢献者を見る :3</string>
+    <string name="profile_join_discord">DezzyのDiscordサーバーに参加！</string>
+    <string name="profile_discord_cd">Discord</string>
+    <string name="profile_data_privacy_hint">Dezzyはあなたのデータをオンラインに保存しません！</string>
+    <string name="profile_username_label">ユーザー名</string>
+    <string name="profile_username_placeholder">ユーザー名</string>
+    <string name="profile_picture_label">プロフィール写真</string>
+    <string name="profile_picture_cd">プロフィール写真</string>
+    <string name="profile_picture_add_cd">プロフィール写真を追加</string>
+    <string name="profile_tag">プロフィール USR#%1$s</string>
+    <string name="profile_total_listens">合計再生回数</string>
+    <plurals name="profile_unit_songs">
+        <item quantity="other">曲</item>
+    </plurals>
+    <plurals name="profile_unit_minutes">
+        <item quantity="other">分</item>
+    </plurals>
+    <plurals name="profile_unit_hours">
+        <item quantity="other">時間</item>
+    </plurals>
+    <string name="profile_listening_to">再生中</string>
+    <string name="profile_recent_empty">再生した曲がここに表示されます。</string>
+    <string name="profile_top_artists_empty">よく聴くアーティストがここに表示されます。</string>
+    <string name="profile_view_full">プロフィール全体を見る</string>
+    <string name="profile_stats_summary">投稿 %1$d 件 · フォロワー %2$d 人</string>
+    <string name="profile_create_social">ソーシャルプロフィールを作成</string>
+    <string name="profile_edit_photo_and_cover">写真とカバー</string>
+    <string name="profile_edit_privacy_label">プライバシー</string>
+    <string name="profile_edit_private_subtitle">フォロワーのみがあなたの音楽と投稿を見られます</string>
+    <string name="profile_edit_create_social_hint">カバーを使うにはソーシャルプロフィールを作成してください</string>
+    <string name="profile_followers_tab">フォロワー</string>
+    <string name="profile_posts_empty">まだ投稿はありません</string>
+    <string name="home_recommended_eyebrow">あなた向け</string>
+    <string name="home_recommended_for_user">%1$s さんへのおすすめ</string>
+    <string name="search_top_matches">ベストマッチ</string>
+    <string name="search_recommended_songs">おすすめの曲</string>
+    <string name="playback_queue_moods">キュームード</string>
+    <string name="playback_queue_moods_desc">「次に再生」にムード・発見フィルターチップを表示します</string>
+</resources>

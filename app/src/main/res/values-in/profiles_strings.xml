@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="profiles_whos_listening">Siapa yang Mendengarkan?</string>
+    <string name="profiles_create_new">Buat profil baru</string>
+    <string name="profiles_unnamed">Belum ada nama</string>
+    <string name="profiles_locked_cd">Memiliki kode sandi</string>
+    <string name="profiles_enter_passcode">Masukkan kode sandi</string>
+    <plurals name="profiles_wrong_passcode">
+        <item quantity="other">Salah. %1$d percobaan lagi sebelum jeda singkat.</item>
+    </plurals>
+    <string name="profiles_wait">Terlalu banyak percobaan. Coba lagi dalam %1$s.</string>
+    <plurals name="profiles_seconds">
+        <item quantity="other">%1$d detik</item>
+    </plurals>
+    <string name="profiles_forgot">Lupa kode sandi?</string>
+    <string name="profiles_answer_hint">Jawaban Anda</string>
+    <string name="profiles_answer_wrong">Jawaban itu tidak cocok.</string>
+    <string name="profiles_answer_wait">Terlalu banyak percobaan. Tunggu sebentar lalu coba lagi.</string>
+    <string name="profiles_passcode_removed">Kode sandi dihapus. Anda dapat mengatur yang baru di Edit profil.</string>
+    <string name="profiles_create_title">Buat profil baru</string>
+    <string name="profiles_username_hint">Siapa nama panggilan Anda?</string>
+    <string name="profiles_passcode">Kode sandi</string>
+    <string name="profiles_passcode_optional">Opsional, 6 digit. Biarkan kosong jika tidak diperlukan.</string>
+    <string name="profiles_mochy_page">Halaman Dezzy</string>
+    <string name="profiles_edit_home">Edit beranda</string>
+    <string name="profiles_switch_to">beralih ke</string>
+    <string name="edit_home_subtitle">Seret untuk mengurutkan ulang, geser ke kiri untuk menghapus</string>
+    <string name="edit_home_hidden">Tambahkan kembali</string>
+    <string name="edit_home_remove_cd">Hapus kategori</string>
+    <string name="edit_home_add_cd">Tambahkan kategori kembali</string>
+    <string name="edit_home_reorder_cd">Seret untuk mengurutkan ulang</string>
+    <string name="home_section_recommendations">Pilihan untuk Anda</string>
+    <string name="home_section_discover_feed">Umpan penemuan</string>
+    <string name="profiles_exported">Profil diekspor</string>
+    <string name="profiles_delete_body">Koleksi, riwayat, setelan, info masuk, dan unduhan mereka dihapus dari ponsel ini. Tindakan ini tidak dapat dibatalkan.</string>
+    <string name="profiles_delete_last_body">Ini profil terakhir. Semuanya dihapus dan Dezzy dimulai dari penyiapan awal. Tindakan ini tidak dapat dibatalkan.</string>
+    <string name="profiles_delete_passcode">Masukkan kode sandi mereka untuk menghapus</string>
+    <string name="profiles_set_passcode">Atur kode sandi</string>
+    <string name="profiles_change_passcode">Ubah kode sandi</string>
+    <string name="profiles_remove_passcode">Hapus kode sandi</string>
+    <string name="profiles_add_backup_question">Tambah pertanyaan cadangan</string>
+    <string name="profiles_change_backup_question">Ubah pertanyaan cadangan</string>
+    <string name="profiles_passcode_current">Masukkan kode sandi saat ini</string>
+    <string name="profiles_passcode_new">Pilih kode sandi 6 digit</string>
+    <string name="profiles_passcode_repeat">Ketik lagi</string>
+    <string name="profiles_passcode_mismatch">Tidak cocok. Coba lagi.</string>
+    <string name="profiles_passcode_saved">Kode sandi disimpan</string>
+    <string name="profiles_passcode_removed_plain">Kode sandi dihapus</string>
+    <string name="profiles_backup_title">Pertanyaan cadangan</string>
+    <string name="profiles_backup_body">Jika Anda lupa kode sandi, jawaban yang tepat memungkinkan Anda masuk kembali.</string>
+    <string name="profiles_backup_question_hint">Pertanyaan yang hanya Anda yang tahu jawabannya</string>
+    <string name="profiles_backup_saved">Pertanyaan cadangan disimpan</string>
+</resources>

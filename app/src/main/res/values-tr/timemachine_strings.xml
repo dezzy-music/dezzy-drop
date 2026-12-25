@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="timemachine_title">Zaman makinesi</string>
+    <string name="timemachine_mode_month">Aya göre</string>
+    <string name="timemachine_mode_year">Tüm yıl</string>
+    <string name="timemachine_month_of_year">%1$s %2$d</string>
+    <plurals name="timemachine_months_ago">
+        <item quantity="one">%d ay önce</item>
+        <item quantity="other">%d ay önce</item>
+    </plurals>
+    <string name="timemachine_stat_time">müzik</string>
+    <string name="timemachine_stat_artists">sanatçı</string>
+    <string name="timemachine_dur_h">%1$d sa</string>
+    <string name="timemachine_dur_hm">%1$d sa %2$d dk</string>
+    <string name="timemachine_dur_m">%1$d dk</string>
+    <string name="timemachine_empty_title">Burada henüz müziğin yok</string>
+    <string name="timemachine_empty_since">Dezzy dinlediklerini %1$s tarihinde kaydetmeye başladı. Bu tarihten öncesi için gösterilecek bir şey yok.</string>
+    <string name="timemachine_empty_gap">Bu dönemde Dezzy ile hiçbir şey dinlemedin.</string>
+    <string name="timemachine_empty_none">Henüz kayıtlı bir şey yok. Bir şeyler dinle ve geri gel.</string>
+    <string name="timemachine_go_to_month">%1$s %2$d dönemine git</string>
+    <string name="timemachine_go_to_year">%1$d yılına git</string>
+    <string name="timemachine_hits_button">%1$d hitleri</string>
+    <string name="timemachine_hits_error">Hitleri arayamadık. Bağlantını kontrol et.</string>
+    <string name="timemachine_result_label">Zaman makinesi</string>
+    <plurals name="timemachine_plays">
+        <item quantity="one">%d dinleme</item>
+        <item quantity="other">%d dinleme</item>
+    </plurals>
+    <string name="timemachine_totals">%1$s · %2$s</string>
+    <string name="timemachine_play_list">Listeyi çal</string>
+    <string name="timemachine_save_list">Listeyi kaydet</string>
+    <plurals name="timemachine_times">
+        <item quantity="one">%d kez</item>
+        <item quantity="other">%d kez</item>
+    </plurals>
+    <string name="timemachine_artist_top_month">Ayın sanatçısı</string>
+    <string name="timemachine_artist_top_year">Yılın sanatçısı</string>
+    <string name="timemachine_play_artist">Şarkılarını çal</string>
+    <string name="timemachine_playlist_month">%1$s %2$d çalınanlar</string>
+    <string name="timemachine_playlist_year">%1$d çalınanlar</string>
+    <string name="timemachine_playlist_hits">%1$d hitleri</string>
+    <string name="timemachine_saved">Çalma listesi kaydedildi: %1$s</string>
+    <string name="timemachine_save_failed">Çalma listesi kaydedilemedi.</string>
+    <string name="timemachine_nothing_to_play">Çalacak şarkı yok.</string>
+    <string name="timemachine_card_month">Ayım böyle duyuluyordu</string>
+    <string name="timemachine_card_year">Yılım böyle duyuluyordu</string>
+    <string name="timemachine_me">Ben</string>
+    <string name="timemachine_show_name">Adımı göster</string>
+    <string name="timemachine_show_name_desc">Karta \"%1$s tarafından\" ekler</string>
+    <string name="timemachine_to_friend">Bir arkadaşa</string>
+    <string name="timemachine_to_wall">Duvarıma</string>
+    <string name="timemachine_pick_friend">Bir arkadaş seç</string>
+    <string name="timemachine_no_friends">Bunu gönderebileceğin henüz arkadaşın yok.</string>
+    <string name="timemachine_sent">Gönderildi</string>
+    <string name="timemachine_posted">Duvarında paylaşıldı</string>
+    <string name="timemachine_share_failed">Paylaşılamadı. Tekrar dene.</string>
+    <string name="timemachine_share_text">Dezzy\'de %1$s: %2$s. En iyi şarkılar: %3$s</string>
+    <string name="timemachine_card_cd">Kart: %1$s</string>
+    <string name="timemachine_ago_label">Bir yıl önce</string>
+    <string name="timemachine_ago_song">%2$s – \"%1$s\" şarkısını çok çaldın</string>
+    <string name="timemachine_ago_go">O ana geri dön</string>
+    <string name="timemachine_home_setting">Ana Sayfa\'da \"Bir yıl önce\" kartı</string>
+    <string name="timemachine_home_setting_desc">Yalnızca o zamandan geçmiş varsa bir yıl önce ne dinlediğini gösterir</string>
+    <string name="timemachine_stats_row">Zaman makinesi</string>
+    <string name="timemachine_stats_row_desc">Başka bir tarihte ne dinlediğin</string>
+    <string name="timemachine_decade">%1$s · %2$s</string>
+    <string name="timemachine_decade_years">%1$s\'ler</string>
+    <string name="timemachine_era_vinyl">Plak</string>
+    <string name="timemachine_era_cassette">Kaset</string>
+    <string name="timemachine_era_cd">CD</string>
+    <string name="timemachine_era_mp3">MP3 çalar</string>
+    <string name="timemachine_era_phone">Akıllı telefon</string>
+    <string name="timemachine_era_speaker">Akıllı hoparlör</string>
+    <string name="timemachine_era_line">%1$s · %2$s</string>
+    <string name="timemachine_ago_now">bu ay</string>
+    <string name="timemachine_ago_year_now">bu yıl</string>
+    <plurals name="timemachine_years_ago">
+        <item quantity="one">%d yıl önce</item>
+        <item quantity="other">%d yıl önce</item>
+    </plurals>
+    <plurals name="timemachine_unit_years">
+        <item quantity="one">%d yıl</item>
+        <item quantity="other">%d yıl</item>
+    </plurals>
+    <plurals name="timemachine_unit_months">
+        <item quantity="one">%d ay</item>
+        <item quantity="other">%d ay</item>
+    </plurals>
+    <string name="timemachine_ago_ym">%1$s ve %2$s önce</string>
+    <string name="timemachine_traveling_to">Yolculuk hedefi</string>
+    <string name="timemachine_travel_month">%1$s %2$d tarihine git</string>
+    <string name="timemachine_travel_year">%1$d yılına git</string>
+    <string name="timemachine_busiest">En yoğun ayın %2$s ile %1$s oldu.</string>
+    <string name="timemachine_ruler_month_cd">Aylar cetveli. Her işaret bir gündür ve yüksekliği ne kadar dinlediğini gösterir. Seçili: %1$s.</string>
+    <string name="timemachine_ruler_year_cd">Yıllar cetveli. Her grup bir yıldır, her ay için bir işaret vardır. Seçili: %1$d.</string>
+    <string name="timemachine_ruler_earlier">Daha eskiye git</string>
+    <string name="timemachine_ruler_later">Daha ileriye git</string>
+    <string name="timemachine_story_close">Hikâyeyi kapat</string>
+    <string name="timemachine_story_card_cd">Kart %1$d / %2$d</string>
+    <string name="timemachine_story_intro">Nasıl duyuldu</string>
+    <string name="timemachine_story_listened">Dinledin</string>
+    <plurals name="timemachine_story_hours_min">
+        <item quantity="one">saat ve %1$d dk müzik.</item>
+        <item quantity="other">saat ve %1$d dk müzik.</item>
+    </plurals>
+    <plurals name="timemachine_story_hours_only">
+        <item quantity="one">saat müzik.</item>
+        <item quantity="other">saat müzik.</item>
+    </plurals>
+    <plurals name="timemachine_story_minutes_only">
+        <item quantity="one">dakika müzik.</item>
+        <item quantity="other">dakika müzik.</item>
+    </plurals>
+    <string name="timemachine_story_rank_first">Başladığından beri en çok müzik dinlediğin ay!</string>
+    <string name="timemachine_story_rank">Başladığından beri en çok müzik dinlediğin %1$d. ay.</string>
+    <string name="timemachine_story_busiest_day">En yoğun gün: %1$d, %2$s</string>
+    <string name="timemachine_song_top_month">Ayın şarkısı</string>
+    <string name="timemachine_song_top_year">Yılın şarkısı</string>
+    <string name="timemachine_story_also">Ayrıca: %1$s</string>
+    <string name="timemachine_story_final">Dinlediğin bunlardı</string>
+    <string name="timemachine_story_see_list">Listeyi gör</string>
+    <string name="timemachine_hits_source">YouTube Music kaynaklı</string>
+    <string name="timemachine_artists_total">%1$d sanatçı</string>
+</resources>

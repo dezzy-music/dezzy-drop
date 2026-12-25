@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="songdna_title">DNA bài hát</string>
+    <string name="songdna_menu_subtitle">Câu chuyện của bạn với bài này và nó giống gì</string>
+    <string name="songdna_unavailable">Bài hát này không khả dụng</string>
+    <string name="songdna_local_note">Bài này ở trên điện thoại của bạn nên chúng tôi chỉ hiện những gì biết về nó.</string>
+    <string name="songdna_story_title">Câu chuyện của bạn với bài này</string>
+    <string name="songdna_stat_times">lần</string>
+    <string name="songdna_stat_listened">đã nghe</string>
+    <string name="songdna_stat_month">tháng nghe nhiều nhất</string>
+    <string name="songdna_see_story">Xem câu chuyện của bạn</string>
+    <string name="songdna_never_title">Bạn chưa nghe bài này bao giờ</string>
+    <string name="songdna_never_body">Khi bạn nghe vài lần, số lần và thời điểm sẽ hiện ở đây.</string>
+    <string name="songdna_similar">Giống với</string>
+    <string name="songdna_mix_title">Giống với</string>
+    <string name="songdna_your_artist">Nghệ sĩ của bạn</string>
+    <string name="songdna_related_artist">Nghệ sĩ liên quan</string>
+    <string name="songdna_change_cd">Đổi nghệ sĩ liên quan</string>
+    <string name="songdna_change_title">Đổi nghệ sĩ liên quan</string>
+    <string name="songdna_change_note">Chỉ những nghệ sĩ YouTube Music trả về cho %1$s.</string>
+    <string name="songdna_affinity_1">Liên quan nhất trên YouTube Music</string>
+    <string name="songdna_affinity_2">Liên quan thứ hai</string>
+    <string name="songdna_affinity_3">Liên quan thứ ba</string>
+    <string name="songdna_affinity_n">Liên quan trên YouTube Music</string>
+    <string name="songdna_mix_numbers">%1$d nghệ sĩ liên quan · %2$d bài trong bản mix</string>
+    <string name="songdna_play_mix">Phát bản mix</string>
+    <string name="songdna_saved">Đã lưu thành \"%1$s\"</string>
+    <string name="songdna_reason_artist">Cùng nghệ sĩ</string>
+    <string name="songdna_reason_related">Nghệ sĩ liên quan</string>
+    <string name="songdna_reason_genre">Cùng thể loại</string>
+    <string name="songdna_helix_cd">Chuỗi xoắn kép nối hai nghệ sĩ</string>
+    <string name="songdna_searching">Đang tìm xem bài này giống gì…</string>
+    <string name="songdna_no_internet">Không có internet</string>
+    <string name="songdna_offline_title">Không có kết nối</string>
+    <string name="songdna_offline_body">Câu chuyện của bạn vẫn ở đây. Bản mix cần có internet.</string>
+    <string name="songdna_no_mix">Chúng tôi chưa tìm thấy bài tương tự nào.</string>
+    <string name="songdna_local_label">Bài hát trên điện thoại</string>
+    <string name="songdna_local_file">Tệp trên điện thoại</string>
+    <string name="songdna_local_body">Không có bản mix cho bài này vì YouTube Music không biết đến nó. Câu chuyện của bạn vẫn được lưu.</string>
+    <string name="songdna_history_title">Câu chuyện của bạn</string>
+    <string name="songdna_story_seen">Bạn đã từng nghe bài này</string>
+    <string name="songdna_story_rank_first">Đây là bài của %1$s bạn nghe nhiều nhất.</string>
+    <string name="songdna_story_rank">Đây là bài đứng thứ %1$d trong các bài của %2$s bạn nghe nhiều nhất.</string>
+    <string name="songdna_story_only_this">chỉ riêng bài này</string>
+    <string name="songdna_first_label">Lần đầu tiên</string>
+    <string name="songdna_last_time">Lần gần nhất</string>
+    <string name="songdna_story_tap">Nhấn để tiếp tục</string>
+    <string name="songdna_story_strong">Tháng bạn nghe bài này nhiều nhất</string>
+    <string name="songdna_story_window">12 tháng qua. Bạn đã nghe bài này từ %1$s %2$d.</string>
+    <string name="songdna_story_share_title">Chia sẻ</string>
+    <string name="songdna_open_mix">Mở bản mix</string>
+    <string name="songdna_see_in_tm">Xem %1$s trong Cỗ máy thời gian</string>
+    <string name="songdna_dur_hm">%1$d giờ %2$d phút</string>
+    <string name="songdna_dur_h">%1$d giờ</string>
+    <string name="songdna_dur_m">%1$d phút</string>
+    <string name="songdna_unit_hm">giờ %1$d phút</string>
+    <plurals name="songdna_plays">
+        <item quantity="other">%d lần</item>
+    </plurals>
+    <plurals name="songdna_story_times_dot">
+        <item quantity="other">lần.</item>
+    </plurals>
+    <plurals name="songdna_story_in_one_month">
+        <item quantity="other">%d lần chỉ trong một tháng.</item>
+    </plurals>
+    <string name="songdna_card_badge">DNA bài hát</string>
+    <string name="songdna_card_similar">Giống với %1$s</string>
+    <string name="songdna_card_cd">Thẻ DNA bài hát: %1$s</string>
+    <string name="songdna_show_name">Hiện tên tôi</string>
+    <string name="songdna_show_name_desc">Tên của bạn sẽ hiện trên thẻ</string>
+    <string name="songdna_to_friend">Gửi bạn bè</string>
+    <string name="songdna_to_wall">Đăng lên tường</string>
+    <string name="songdna_save_image">Lưu ảnh</string>
+    <string name="songdna_pick_friend">Chọn một người bạn</string>
+    <string name="songdna_no_friends">Bạn chưa có bạn bè nào</string>
+    <string name="songdna_share_failed">Không chia sẻ được</string>
+    <string name="songdna_sent">Đã gửi</string>
+    <string name="songdna_posted">Đã đăng</string>
+    <string name="songdna_image_saved">Đã lưu ảnh</string>
+    <string name="songdna_share_text">%1$s, DNA bài hát trên Dezzy</string>
+    <string name="songdna_family_body">Của %1$s, các nghệ sĩ liên quan và cùng thể loại.</string>
+    <string name="songdna_first_body">Lần đầu tiên bạn nghe bài này, lúc %1$s.</string>
+    <string name="songdna_hear_family">Phát gia đình bài hát</string>
+    <string name="songdna_hear_mix">Phát bản mix</string>
+    <string name="songdna_listened_with_you">cùng bạn</string>
+    <string name="songdna_moment_dawn">Thuộc về lúc rạng sáng</string>
+    <string name="songdna_moment_morning">Thuộc về buổi sáng</string>
+    <string name="songdna_moment_afternoon">Thuộc về buổi chiều</string>
+    <string name="songdna_moment_night">Thuộc về ban đêm</string>
+    <string name="songdna_moment_body">%1$s lúc %2$s là khung giờ yêu thích của bài này.</string>
+    <string name="songdna_month_yours">%1$s xoay quanh bài này</string>
+    <string name="songdna_number">Số %1$d của bạn</string>
+    <string name="songdna_number_two_body">Trong mọi bài của %1$s, chỉ có %2$s đứng trên bài này.</string>
+    <string name="songdna_number_body">Trong các bài của %1$s. Đứng đầu là %2$s.</string>
+    <string name="songdna_other_artist">Nghệ sĩ khác</string>
+    <string name="songdna_partner_body">Nghe giống %1$s.</string>
+    <string name="songdna_save_photo">Lưu ảnh</string>
+    <string name="songdna_week_of">Tuần %1$s</string>
+    <string name="songdna_week_one_day">Tất cả đều trong cùng một ngày: %1$s.</string>
+    <plurals name="songdna_family_count">
+        <item quantity="other">%d họ hàng</item>
+    </plurals>
+    <plurals name="songdna_month_body">
+        <item quantity="other">%d lần trong tháng đó. Bậc càng dày, tuần đó nghe càng nhiều.</item>
+    </plurals>
+    <plurals name="songdna_partner_yours">
+        <item quantity="other">Bạn đã có %d bài của họ.</item>
+    </plurals>
+    <plurals name="songdna_times_word">
+        <item quantity="other">lần</item>
+    </plurals>
+    <plurals name="songdna_week_best">
+        <item quantity="other">%1$d lần trong đó vào %2$s.</item>
+    </plurals>
+    <plurals name="songdna_with_you">
+        <item quantity="other">%d lần cùng bạn</item>
+    </plurals>
+</resources>

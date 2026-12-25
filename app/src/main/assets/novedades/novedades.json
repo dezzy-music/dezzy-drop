@@ -1,187 +1,455 @@
 {
- "format": 1,
- "version": "9.0.0",
- "cards": [
-  {
-   "image": {
-    "dark": "widgets-oscuro.webp",
-    "light": "widgets-claro.webp"
-   },
-   "icon": "grid_view",
-   "open": "customisation_settings",
-   "title": {
-    "en": "Widgets with style",
-    "es": "Widgets con estilo",
-    "ru": "Стильные виджеты",
-    "de": "Widgets mit Stil",
-    "az": "Üslublu vidcetlər"
-   },
-   "text": {
-    "en": "Your music on the home screen, with a record, lyrics or a polaroid.",
-    "es": "Tu música en la pantalla de inicio, con disco, letra o polaroid.",
-    "ru": "Ваша музыка на главном экране: с пластинкой, текстом или полароидом.",
-    "de": "Deine Musik auf dem Startbildschirm: als Platte, Songtext oder Polaroid.",
-    "az": "Musiqiniz ana ekranda: val, mahnı sözləri və ya polaroid ilə."
-   },
-   "action": {
-    "title": {
-     "en": "Add a widget",
-     "es": "Poner un widget",
-     "ru": "Добавить виджет",
-     "de": "Widget hinzufügen",
-     "az": "Vidcet əlavə et"
-    },
-    "text": {
-     "en": "Pick your style",
-     "es": "Elige tu estilo",
-     "ru": "Выберите свой стиль",
-     "de": "Wähle deinen Stil",
-     "az": "Üslubunuzu seçin"
-    }
-   }
-  },
-  {
-   "image": {
-    "dark": "arrastrar-oscuro.webp",
-    "light": "arrastrar-claro.webp"
-   },
-   "icon": "playlist_add",
-   "open": "library",
-   "title": {
-    "en": "Drag songs",
-    "es": "Arrastra canciones",
-    "ru": "Перетаскивайте песни",
-    "de": "Songs verschieben",
-    "az": "Mahnıları sürükləyin"
-   },
-   "text": {
-    "en": "Pick up several covers and drop them in a playlist.",
-    "es": "Levanta varias portadas y suéltalas en una lista.",
-    "ru": "Возьмите несколько обложек и отпустите их в плейлист.",
-    "de": "Nimm mehrere Cover auf und lege sie in einer Playlist ab.",
-    "az": "Bir neçə üz qabığını götürüb pleylistə buraxın."
-   },
-   "action": {
-    "title": {
-     "en": "Drag songs",
-     "es": "Arrastrar canciones",
-     "ru": "Перетащить песни",
-     "de": "Songs verschieben",
-     "az": "Mahnıları sürüklə"
-    },
-    "text": {
-     "en": "Open your library",
-     "es": "Abre tu biblioteca",
-     "ru": "Откройте медиатеку",
-     "de": "Öffne deine Bibliothek",
-     "az": "Kitabxananızı açın"
-    }
-   }
-  },
-  {
-   "image": {
-    "dark": "idiomas-oscuro.webp",
-    "light": "idiomas-claro.webp"
-   },
-   "icon": "language",
-   "open": "general_settings",
-   "title": {
-    "en": "Dezzy in your language",
-    "es": "Dezzy en tu idioma",
-    "ru": "Dezzy на вашем языке",
-    "de": "Dezzy in deiner Sprache",
-    "az": "Dezzy sizin dilinizdə"
-   },
-   "text": {
-    "en": "Pick yours in Settings. Every version translates more.",
-    "es": "Elige el tuyo en Ajustes. Cada versión traduce más.",
-    "ru": "Выберите свой в настройках. С каждой версией перевод полнее.",
-    "de": "Wähle deine in den Einstellungen. Jede Version übersetzt mehr.",
-    "az": "Öz dilinizi Ayarlarda seçin. Hər versiyada tərcümə artır."
-   },
-   "action": {
-    "title": {
-     "en": "Change the language",
-     "es": "Cambiar el idioma",
-     "ru": "Сменить язык",
-     "de": "Sprache ändern",
-     "az": "Dili dəyiş"
-    },
-    "text": {
-     "en": "Open Settings",
-     "es": "Abre Ajustes",
-     "ru": "Откройте настройки",
-     "de": "Öffne die Einstellungen",
-     "az": "Ayarları açın"
-    }
-   }
-  }
- ],
- "sections": [
-  {
-   "kind": "new",
-   "items": [
+  "format": 1,
+  "version": "9.1.0",
+  "cards": [
     {
-     "icon": "grid_view",
-     "text": {
-      "en": "Styled widgets for your home screen",
-      "es": "Widgets con estilo para tu pantalla de inicio",
-      "ru": "Стильные виджеты для главного экрана",
-      "de": "Widgets mit Stil für deinen Startbildschirm",
-      "az": "Ana ekran üçün üslublu vidcetlər"
-     }
+      "image": {
+        "dark": "idiomas-oscuro.webp",
+        "light": "idiomas-claro.webp"
+      },
+      "icon": "language",
+      "open": "general_settings",
+      "title": {
+        "en": "Dezzy in your language",
+        "es": "Dezzy en tu idioma",
+        "ru": "Dezzy на вашем языке",
+        "de": "Dezzy in deiner Sprache",
+        "az": "Dezzy sizin dilinizdə",
+        "fr": "Dezzy dans votre langue",
+        "pt": "Dezzy no seu idioma",
+        "zh-CN": "Dezzy 说你的语言",
+        "hi": "Dezzy आपकी भाषा में",
+        "ar": "Dezzy بلغتك",
+        "ja": "Dezzyをあなたの言語で",
+        "ko": "내 언어로 쓰는 Dezzy",
+        "id": "Dezzy dalam bahasamu",
+        "vi": "Dezzy bằng ngôn ngữ của bạn",
+        "tr": "Dezzy sizin dilinizde"
+      },
+      "text": {
+        "en": "15 languages are now complete. Pick yours in Settings; the rest get filled in with each version.",
+        "es": "Ya hay 15 idiomas completos. Elige el tuyo en Ajustes; los demás se completan en cada versión.",
+        "ru": "Уже 15 языков переведены полностью. Выберите свой в настройках, остальные дополняются с каждой версией.",
+        "de": "15 Sprachen sind jetzt vollständig. Wähle deine in den Einstellungen; die übrigen wachsen mit jeder Version.",
+        "az": "Artıq 15 dil tam hazırdır. Öz dilinizi Ayarlarda seçin, qalanları hər versiyada tamamlanır.",
+        "fr": "15 langues sont désormais complètes. Choisissez la vôtre dans les Réglages ; les autres se complètent à chaque version.",
+        "pt": "Já são 15 idiomas completos. Escolha o seu em Configurações; os outros são completados a cada versão.",
+        "zh-CN": "现已有 15 种语言完整可用。在设置中选择你的语言，其余语言会随每个版本逐步补全。",
+        "hi": "अब 15 भाषाएँ पूरी हैं। सेटिंग में अपनी भाषा चुनें; बाकी हर संस्करण के साथ पूरी होती जाएँगी।",
+        "ar": "أصبحت 15 لغة مكتملة. اختر لغتك من الإعدادات، وتكتمل بقية اللغات مع كل إصدار.",
+        "ja": "15言語が完全対応になりました。設定で選べます。ほかの言語もバージョンごとに充実します。",
+        "ko": "이제 15개 언어가 완성되었습니다. 설정에서 언어를 고르세요. 나머지는 버전마다 채워집니다.",
+        "id": "Kini 15 bahasa sudah lengkap. Pilih bahasamu di Setelan; sisanya dilengkapi di setiap versi.",
+        "vi": "Đã có 15 ngôn ngữ hoàn chỉnh. Chọn ngôn ngữ của bạn trong Cài đặt; các ngôn ngữ khác được bổ sung qua từng phiên bản.",
+        "tr": "Artık 15 dil eksiksiz. Dilinizi Ayarlar'dan seçin; diğerleri her sürümde tamamlanıyor."
+      },
+      "action": {
+        "title": {
+          "en": "Change the language",
+          "es": "Cambiar el idioma",
+          "ru": "Сменить язык",
+          "de": "Sprache ändern",
+          "az": "Dili dəyiş",
+          "fr": "Changer la langue",
+          "pt": "Mudar o idioma",
+          "zh-CN": "更改语言",
+          "hi": "भाषा बदलें",
+          "ar": "تغيير اللغة",
+          "ja": "言語を変更",
+          "ko": "언어 변경",
+          "id": "Ganti bahasa",
+          "vi": "Đổi ngôn ngữ",
+          "tr": "Dili değiştir"
+        },
+        "text": {
+          "en": "Open Settings",
+          "es": "Abre Ajustes",
+          "ru": "Откройте настройки",
+          "de": "Öffne die Einstellungen",
+          "az": "Ayarları açın",
+          "fr": "Ouvrir les Réglages",
+          "pt": "Abra as Configurações",
+          "zh-CN": "打开设置",
+          "hi": "सेटिंग खोलें",
+          "ar": "افتح الإعدادات",
+          "ja": "設定を開く",
+          "ko": "설정 열기",
+          "id": "Buka Setelan",
+          "vi": "Mở Cài đặt",
+          "tr": "Ayarlar'ı açın"
+        }
+      }
     },
     {
-     "icon": "playlist_add",
-     "text": {
-      "en": "Drag several songs into a playlist",
-      "es": "Arrastra varias canciones a una lista",
-      "ru": "Перетаскивайте несколько песен в плейлист",
-      "de": "Ziehe mehrere Songs in eine Playlist",
-      "az": "Bir neçə mahnını pleylistə sürükləyin"
-     }
+      "image": {
+        "dark": "widgets-oscuro.webp",
+        "light": "widgets-claro.webp"
+      },
+      "icon": "grid_view",
+      "open": "customisation_settings",
+      "title": {
+        "en": "Widgets with style",
+        "es": "Widgets con estilo",
+        "ru": "Стильные виджеты",
+        "de": "Widgets mit Stil",
+        "az": "Üslublu vidcetlər",
+        "fr": "Des widgets avec du style",
+        "pt": "Widgets com estilo",
+        "zh-CN": "有格调的小组件",
+        "hi": "स्टाइलिश विजेट",
+        "ar": "أدوات أنيقة للشاشة الرئيسية",
+        "ja": "おしゃれなウィジェット",
+        "ko": "감각적인 위젯",
+        "id": "Widget penuh gaya",
+        "vi": "Tiện ích đầy phong cách",
+        "tr": "Şık widget'lar"
+      },
+      "text": {
+        "en": "Your music on the home screen, with a record, lyrics or a polaroid.",
+        "es": "Tu música en la pantalla de inicio, con disco, letra o polaroid.",
+        "ru": "Ваша музыка на главном экране: с пластинкой, текстом или полароидом.",
+        "de": "Deine Musik auf dem Startbildschirm: als Platte, Songtext oder Polaroid.",
+        "az": "Musiqiniz ana ekranda: val, mahnı sözləri və ya polaroid ilə.",
+        "fr": "Votre musique sur l'écran d'accueil, avec un vinyle, des paroles ou un polaroid.",
+        "pt": "Sua música na tela inicial, com disco, letra ou polaroid.",
+        "zh-CN": "把音乐放上主屏幕：唱片、歌词或拍立得样式。",
+        "hi": "होम स्क्रीन पर आपका संगीत: रिकॉर्ड, बोल या पोलरॉइड के साथ।",
+        "ar": "موسيقاك على الشاشة الرئيسية، مع أسطوانة أو كلمات أو صورة بولارويد.",
+        "ja": "ホーム画面に音楽を。レコード、歌詞、ポラロイドから選べます。",
+        "ko": "홈 화면에서 만나는 내 음악. 레코드, 가사, 폴라로이드 중에서 고르세요.",
+        "id": "Musikmu di layar utama, dengan piringan hitam, lirik, atau polaroid.",
+        "vi": "Âm nhạc của bạn trên màn hình chính, với đĩa than, lời bài hát hoặc ảnh polaroid.",
+        "tr": "Müziğiniz ana ekranda: plak, şarkı sözü ya da polaroid ile."
+      },
+      "action": {
+        "title": {
+          "en": "Add a widget",
+          "es": "Poner un widget",
+          "ru": "Добавить виджет",
+          "de": "Widget hinzufügen",
+          "az": "Vidcet əlavə et",
+          "fr": "Ajouter un widget",
+          "pt": "Adicionar um widget",
+          "zh-CN": "添加小组件",
+          "hi": "विजेट जोड़ें",
+          "ar": "إضافة أداة",
+          "ja": "ウィジェットを追加",
+          "ko": "위젯 추가",
+          "id": "Tambahkan widget",
+          "vi": "Thêm tiện ích",
+          "tr": "Widget ekle"
+        },
+        "text": {
+          "en": "Pick your style",
+          "es": "Elige tu estilo",
+          "ru": "Выберите свой стиль",
+          "de": "Wähle deinen Stil",
+          "az": "Üslubunuzu seçin",
+          "fr": "Choisissez votre style",
+          "pt": "Escolha seu estilo",
+          "zh-CN": "选择你的风格",
+          "hi": "अपना स्टाइल चुनें",
+          "ar": "اختر أسلوبك",
+          "ja": "スタイルを選ぶ",
+          "ko": "스타일을 고르세요",
+          "id": "Pilih gayamu",
+          "vi": "Chọn phong cách của bạn",
+          "tr": "Tarzınızı seçin"
+        }
+      }
     },
     {
-     "icon": "language",
-     "text": {
-      "en": "More languages",
-      "es": "Más idiomas",
-      "ru": "Больше языков",
-      "de": "Mehr Sprachen",
-      "az": "Daha çox dil"
-     }
+      "image": {
+        "dark": "arrastrar-oscuro.webp",
+        "light": "arrastrar-claro.webp"
+      },
+      "icon": "playlist_add",
+      "open": "library",
+      "title": {
+        "en": "Drag songs",
+        "es": "Arrastra canciones",
+        "ru": "Перетаскивайте песни",
+        "de": "Songs verschieben",
+        "az": "Mahnıları sürükləyin",
+        "fr": "Glissez des chansons",
+        "pt": "Arraste músicas",
+        "zh-CN": "拖动歌曲",
+        "hi": "गाने खींचें",
+        "ar": "اسحب الأغاني",
+        "ja": "曲をドラッグ",
+        "ko": "노래 끌어다 놓기",
+        "id": "Seret lagu",
+        "vi": "Kéo bài hát",
+        "tr": "Şarkıları sürükleyin"
+      },
+      "text": {
+        "en": "Pick up several covers and drop them in a playlist.",
+        "es": "Levanta varias portadas y suéltalas en una lista.",
+        "ru": "Возьмите несколько обложек и отпустите их в плейлист.",
+        "de": "Nimm mehrere Cover auf und lege sie in einer Playlist ab.",
+        "az": "Bir neçə üz qabığını götürüb pleylistə buraxın.",
+        "fr": "Attrapez plusieurs pochettes et déposez-les dans une playlist.",
+        "pt": "Pegue várias capas e solte em uma playlist.",
+        "zh-CN": "一次拿起多张封面，放进播放列表。",
+        "hi": "कई कवर उठाएँ और उन्हें प्लेलिस्ट में छोड़ दें।",
+        "ar": "التقط عدة أغلفة وأفلتها في قائمة تشغيل.",
+        "ja": "いくつものジャケットをまとめて、プレイリストにドロップ。",
+        "ko": "커버 여러 개를 집어 재생목록에 놓으세요.",
+        "id": "Angkat beberapa sampul lalu lepaskan di playlist.",
+        "vi": "Nhấc nhiều ảnh bìa rồi thả vào danh sách phát.",
+        "tr": "Birkaç kapağı alıp bir çalma listesine bırakın."
+      },
+      "action": {
+        "title": {
+          "en": "Drag songs",
+          "es": "Arrastrar canciones",
+          "ru": "Перетащить песни",
+          "de": "Songs verschieben",
+          "az": "Mahnıları sürüklə",
+          "fr": "Glisser des chansons",
+          "pt": "Arrastar músicas",
+          "zh-CN": "拖动歌曲",
+          "hi": "गाने खींचें",
+          "ar": "سحب الأغاني",
+          "ja": "曲をドラッグ",
+          "ko": "노래 끌어다 놓기",
+          "id": "Seret lagu",
+          "vi": "Kéo bài hát",
+          "tr": "Şarkı sürükle"
+        },
+        "text": {
+          "en": "Open your library",
+          "es": "Abre tu biblioteca",
+          "ru": "Откройте медиатеку",
+          "de": "Öffne deine Bibliothek",
+          "az": "Kitabxananızı açın",
+          "fr": "Ouvrez votre bibliothèque",
+          "pt": "Abra sua biblioteca",
+          "zh-CN": "打开你的音乐库",
+          "hi": "अपनी लाइब्रेरी खोलें",
+          "ar": "افتح مكتبتك",
+          "ja": "ライブラリを開く",
+          "ko": "보관함 열기",
+          "id": "Buka koleksimu",
+          "vi": "Mở thư viện của bạn",
+          "tr": "Kitaplığınızı açın"
+        }
+      }
     }
-   ]
-  },
-  {
-   "kind": "improved",
-   "items": [
+  ],
+  "sections": [
     {
-     "icon": "graphic_eq",
-     "text": {
-      "en": "Cleaner DJ transitions",
-      "es": "Transiciones del DJ más limpias",
-      "ru": "Более чистые переходы диджея",
-      "de": "Sauberere DJ-Übergänge",
-      "az": "Daha təmiz DJ keçidləri"
-     }
-    }
-   ]
-  },
-  {
-   "kind": "fixed",
-   "items": [
+      "kind": "new",
+      "items": [
+        {
+          "text": {
+            "en": "New app icon: the purple star",
+            "es": "Nuevo icono de la app: la estrella morada",
+            "ru": "Новый значок приложения: фиолетовая звезда",
+            "de": "Neues App-Symbol: der lila Stern",
+            "az": "Yeni tətbiq ikonu: bənövşəyi ulduz",
+            "fr": "Nouvelle icône de l’app : l’étoile violette",
+            "pt": "Novo ícone do app: a estrela roxa",
+            "zh-CN": "全新应用图标：紫色星星",
+            "hi": "ऐप का नया आइकन: बैंगनी सितारा",
+            "ar": "أيقونة جديدة للتطبيق: النجمة البنفسجية",
+            "ja": "アプリの新しいアイコン：紫の星",
+            "ko": "새 앱 아이콘: 보라색 별",
+            "id": "Ikon aplikasi baru: bintang ungu",
+            "vi": "Biểu tượng ứng dụng mới: ngôi sao tím",
+            "tr": "Yeni uygulama simgesi: mor yıldız"
+          }
+        },
+        {
+          "icon": "cast",
+          "text": {
+            "en": "All your devices on one screen: phones, computers and TVs",
+            "es": "Todos tus dispositivos en una sola pantalla: teléfonos, computadoras y teles",
+            "ru": "Все устройства на одном экране: телефоны, компьютеры и телевизоры",
+            "de": "Alle Geräte auf einem Bildschirm: Handys, Computer und Fernseher",
+            "az": "Bütün cihazlarınız bir ekranda: telefonlar, kompüterlər və televizorlar",
+            "fr": "Tous vos appareils sur un seul écran : téléphones, ordinateurs et téléviseurs",
+            "pt": "Todos os seus dispositivos em uma só tela: celulares, computadores e TVs",
+            "zh-CN": "所有设备集中在一个页面：手机、电脑和电视",
+            "hi": "आपके सभी डिवाइस एक ही स्क्रीन पर: फ़ोन, कंप्यूटर और टीवी",
+            "ar": "كل أجهزتك في شاشة واحدة: الهواتف وأجهزة الكمبيوتر والتلفاز",
+            "ja": "スマホ、パソコン、テレビ、すべてのデバイスをひとつの画面に",
+            "ko": "휴대전화, 컴퓨터, TV까지 모든 기기를 한 화면에",
+            "id": "Semua perangkatmu di satu layar: ponsel, komputer, dan TV",
+            "vi": "Mọi thiết bị trên một màn hình: điện thoại, máy tính và TV",
+            "tr": "Tüm cihazlarınız tek ekranda: telefonlar, bilgisayarlar ve TV'ler"
+          }
+        },
+        {
+          "icon": "language",
+          "text": {
+            "en": "Update notes in your language",
+            "es": "Las novedades de cada versión, en tu idioma",
+            "ru": "Новости каждой версии на вашем языке",
+            "de": "Neuigkeiten jeder Version in deiner Sprache",
+            "az": "Hər versiyanın yenilikləri öz dilinizdə",
+            "fr": "Les nouveautés de chaque version dans votre langue",
+            "pt": "As novidades de cada versão no seu idioma",
+            "zh-CN": "用你的语言查看每个版本的更新内容",
+            "hi": "हर संस्करण की नई बातें आपकी भाषा में",
+            "ar": "جديد كل إصدار بلغتك",
+            "ja": "各バージョンの新着情報をあなたの言語で",
+            "ko": "버전마다 새 소식을 내 언어로",
+            "id": "Kabar terbaru setiap versi dalam bahasamu",
+            "vi": "Điểm mới của mỗi phiên bản bằng ngôn ngữ của bạn",
+            "tr": "Her sürümün yenilikleri kendi dilinizde"
+          }
+        },
+        {
+          "icon": "cast",
+          "text": {
+            "en": "Live TV channels can now be sent to Chromecast and Roku",
+            "es": "Los canales de TV en vivo ya se pueden mandar a Chromecast y Roku",
+            "ru": "Каналы прямого эфира теперь можно отправлять на Chromecast и Roku",
+            "de": "Live-TV-Sender lassen sich jetzt an Chromecast und Roku senden",
+            "az": "Canlı TV kanallarını artıq Chromecast və Roku-ya göndərmək olar",
+            "fr": "Les chaînes TV en direct peuvent désormais être envoyées vers Chromecast et Roku",
+            "pt": "Agora dá para enviar canais de TV ao vivo para o Chromecast e o Roku",
+            "zh-CN": "电视直播频道现在可以投放到 Chromecast 和 Roku",
+            "hi": "लाइव टीवी चैनल अब Chromecast और Roku पर भेजे जा सकते हैं",
+            "ar": "يمكن الآن إرسال قنوات البث المباشر إلى Chromecast وRoku",
+            "ja": "ライブTVチャンネルをChromecastとRokuに送れるようになりました",
+            "ko": "이제 실시간 TV 채널을 Chromecast와 Roku로 보낼 수 있습니다",
+            "id": "Saluran TV langsung kini bisa dikirim ke Chromecast dan Roku",
+            "vi": "Giờ đây có thể gửi kênh TV trực tiếp tới Chromecast và Roku",
+            "tr": "Canlı TV kanalları artık Chromecast ve Roku'ya gönderilebiliyor"
+          }
+        }
+      ]
+    },
     {
-     "icon": "check",
-     "text": {
-      "en": "The bottom bar no longer overlaps",
-      "es": "La barra de abajo ya no se encima",
-      "ru": "Нижняя панель больше не накладывается",
-      "de": "Die untere Leiste überlappt nicht mehr",
-      "az": "Alt panel artıq üst-üstə düşmür"
-     }
+      "kind": "improved",
+      "items": [
+        {
+          "text": {
+            "en": "Bounce: the effect sounds exactly when the ball breaks a ring, then goes away",
+            "es": "Rebote: el efecto suena justo cuando la bolita rompe un anillo y se quita enseguida",
+            "ru": "Отскок: эффект звучит ровно в момент, когда шарик разбивает кольцо, и сразу исчезает",
+            "de": "Abprall: Der Effekt erklingt genau dann, wenn der Ball einen Ring zerbricht, und verschwindet sofort wieder",
+            "az": "Sıçrayış: effekt məhz top halqanı qıranda səslənir və dərhal itir",
+            "fr": "Rebond : l’effet se déclenche pile quand la balle brise un anneau, puis disparaît aussitôt",
+            "pt": "Quique: o efeito toca bem na hora em que a bolinha quebra um anel e some em seguida",
+            "zh-CN": "弹跳：小球打破圆环的瞬间响起音效，随后立即消失",
+            "hi": "उछाल: गेंद जैसे ही छल्ला तोड़ती है, इफ़ेक्ट उसी पल बजता है और तुरंत हट जाता है",
+            "ar": "ارتداد: يُسمع التأثير لحظة كسر الكرة للحلقة تمامًا ثم يختفي فورًا",
+            "ja": "バウンス：ボールがリングを壊した瞬間にエフェクトが鳴り、すぐに消えます",
+            "ko": "바운스: 공이 고리를 깨는 바로 그 순간 효과가 울리고 곧바로 사라져요",
+            "id": "Pantul: efek berbunyi tepat saat bola memecahkan cincin, lalu langsung hilang",
+            "vi": "Nảy: hiệu ứng vang lên đúng lúc bóng phá vòng rồi tắt ngay",
+            "tr": "Sekme: efekt tam top halkayı kırdığında duyulur ve hemen kaybolur"
+          }
+        },
+        {
+          "icon": "cast",
+          "text": {
+            "en": "If a TV can't open a live channel, Dezzy tells you and lets you try again",
+            "es": "Si la tele no puede abrir un canal en vivo, Dezzy te avisa y te deja reintentar",
+            "ru": "Если телевизор не может открыть прямой эфир, Dezzy сообщит об этом и предложит повторить",
+            "de": "Kann der Fernseher einen Live-Sender nicht öffnen, sagt Dezzy Bescheid und du kannst es erneut versuchen",
+            "az": "Televizor canlı kanalı aça bilmirsə, Dezzy xəbər verir və yenidən cəhd etməyə imkan yaradır",
+            "fr": "Si la télé n'arrive pas à ouvrir une chaîne en direct, Dezzy vous prévient et vous pouvez réessayer",
+            "pt": "Se a TV não conseguir abrir um canal ao vivo, o Dezzy avisa e você pode tentar de novo",
+            "zh-CN": "如果电视无法打开直播频道，Dezzy 会提醒你并可重试",
+            "hi": "अगर टीवी कोई लाइव चैनल नहीं खोल पाता, तो Dezzy बताता है और दोबारा कोशिश करने देता है",
+            "ar": "إذا تعذّر على التلفاز فتح قناة مباشرة، ينبهك Dezzy ويتيح لك المحاولة مجددًا",
+            "ja": "テレビがライブチャンネルを開けないときはお知らせし、再試行できます",
+            "ko": "TV가 라이브 채널을 열지 못하면 Dezzy가 알려 주고 다시 시도할 수 있습니다",
+            "id": "Jika TV tidak bisa membuka saluran langsung, Dezzy memberi tahu dan kamu bisa mencoba lagi",
+            "vi": "Nếu TV không mở được kênh trực tiếp, Dezzy sẽ báo và cho bạn thử lại",
+            "tr": "TV bir canlı kanalı açamazsa Dezzy size haber verir ve yeniden denemenizi sağlar"
+          }
+        },
+        {
+          "icon": "palette",
+          "text": {
+            "en": "The icon you pick for the app also shows on Chromecast",
+            "es": "El icono que elijas para la app también aparece en el Chromecast",
+            "ru": "Выбранный значок приложения теперь виден и на Chromecast",
+            "de": "Das gewählte App-Symbol erscheint jetzt auch auf dem Chromecast",
+            "az": "Tətbiq üçün seçdiyiniz ikon Chromecast-da da görünür",
+            "fr": "L’icône choisie pour l’app s’affiche aussi sur le Chromecast",
+            "pt": "O ícone que você escolhe para o app também aparece no Chromecast",
+            "zh-CN": "你为应用选择的图标也会显示在 Chromecast 上",
+            "hi": "ऐप के लिए चुना गया आइकन अब Chromecast पर भी दिखता है",
+            "ar": "الأيقونة التي تختارها للتطبيق تظهر أيضًا على Chromecast",
+            "ja": "選んだアプリのアイコンがChromecastにも表示されます",
+            "ko": "선택한 앱 아이콘이 Chromecast에도 표시됩니다",
+            "id": "Ikon aplikasi pilihanmu juga tampil di Chromecast",
+            "vi": "Biểu tượng bạn chọn cho ứng dụng cũng hiện trên Chromecast",
+            "tr": "Uygulama için seçtiğiniz simge Chromecast'te de görünüyor"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "fixed",
+      "items": [
+        {
+          "icon": "check",
+          "text": {
+            "en": "Many translations corrected",
+            "es": "Muchas traducciones corregidas",
+            "ru": "Исправлено множество переводов",
+            "de": "Viele Übersetzungen korrigiert",
+            "az": "Bir çox tərcümə düzəldildi",
+            "fr": "De nombreuses traductions corrigées",
+            "pt": "Muitas traduções corrigidas",
+            "zh-CN": "修正了许多翻译",
+            "hi": "कई अनुवाद सुधारे गए",
+            "ar": "تصحيح الكثير من الترجمات",
+            "ja": "多くの翻訳を修正",
+            "ko": "많은 번역을 바로잡음",
+            "id": "Banyak terjemahan diperbaiki",
+            "vi": "Sửa nhiều bản dịch",
+            "tr": "Birçok çeviri düzeltildi"
+          }
+        },
+        {
+          "icon": "lyrics",
+          "text": {
+            "en": "Chromecast: the cover and lyrics always match the song that is playing",
+            "es": "Chromecast: la carátula y la letra siempre son las de la canción que suena",
+            "ru": "Chromecast: обложка и текст всегда соответствуют играющей песне",
+            "de": "Chromecast: Cover und Songtext passen immer zum laufenden Titel",
+            "az": "Chromecast: üz qabığı və sözlər həmişə səslənən mahnıya uyğundur",
+            "fr": "Chromecast : la pochette et les paroles correspondent toujours au titre en cours",
+            "pt": "Chromecast: a capa e a letra são sempre as da música que está tocando",
+            "zh-CN": "Chromecast：封面和歌词始终与正在播放的歌曲一致",
+            "hi": "Chromecast: कवर और बोल हमेशा चल रहे गाने के ही होते हैं",
+            "ar": "Chromecast: الغلاف والكلمات يطابقان دائمًا الأغنية التي تعمل",
+            "ja": "Chromecast：ジャケットと歌詞が常に再生中の曲と一致します",
+            "ko": "Chromecast: 커버와 가사가 항상 재생 중인 곡과 일치합니다",
+            "id": "Chromecast: sampul dan lirik selalu sesuai dengan lagu yang diputar",
+            "vi": "Chromecast: ảnh bìa và lời luôn khớp với bài đang phát",
+            "tr": "Chromecast: kapak ve sözler her zaman çalan şarkıya ait"
+          }
+        },
+        {
+          "icon": "grid_view",
+          "text": {
+            "en": "The module catalog shows every module, opens the ones with their own page and marks the ones you have",
+            "es": "El catálogo de módulos los muestra todos, abre los que tienen página propia y marca los que ya tienes",
+            "ru": "Каталог модулей показывает все модули, открывает те, у которых есть своя страница, и отмечает уже добавленные",
+            "de": "Der Modulkatalog zeigt alle Module, öffnet die mit eigener Seite und markiert die, die du schon hast",
+            "az": "Modul kataloqu bütün modulları göstərir, öz səhifəsi olanları açır və sizdə olanları işarələyir",
+            "fr": "Le catalogue de modules les affiche tous, ouvre ceux qui ont leur propre page et signale ceux que vous avez déjà",
+            "pt": "O catálogo mostra todos os módulos, abre os que têm página própria e marca os que você já tem",
+            "zh-CN": "模块目录会显示全部模块，可打开有独立页面的模块，并标记你已添加的模块",
+            "hi": "मॉड्यूल कैटलॉग सभी मॉड्यूल दिखाता है, जिनका अपना पेज है उन्हें खोलता है और जो आपके पास हैं उन्हें चिह्नित करता है",
+            "ar": "يعرض كتالوج الوحدات جميع الوحدات، ويفتح ما له صفحة خاصة، ويميّز ما لديك منها",
+            "ja": "モジュールカタログにすべてのモジュールが表示され、専用ページのあるものは開け、追加済みのものには印が付きます",
+            "ko": "모듈 카탈로그가 모든 모듈을 보여 주고, 자체 페이지가 있는 모듈은 열어 주며, 이미 추가한 모듈을 표시합니다",
+            "id": "Katalog modul menampilkan semua modul, membuka yang punya halaman sendiri, dan menandai yang sudah kamu miliki",
+            "vi": "Danh mục mô-đun hiển thị mọi mô-đun, mở những mô-đun có trang riêng và đánh dấu những mô-đun bạn đã có",
+            "tr": "Modül kataloğu tüm modülleri gösterir, kendi sayfası olanları açar ve sizde olanları işaretler"
+          }
+        }
+      ]
     }
-   ]
-  }
- ]
+  ]
 }

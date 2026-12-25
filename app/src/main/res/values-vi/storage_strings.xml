@@ -57,7 +57,7 @@
     <string name="storage_place_move_cache_message">Bộ nhớ đệm hiện tại sẽ bị xóa và Dezzy khởi động lại, sau đó các bài hát bạn phát sẽ được giữ ở nơi mới.</string>
     <string name="storage_place_move_action">Chuyển và khởi động lại</string>
     <string name="storage_export_sheet_title">Xuất bài hát đã tải xuống</string>
-    <string name="storage_export_note">Chúng được sao chép vào thư mục mochy-preserve ở nơi bạn chọn. Các bài đã tải xuống vẫn ở nguyên chỗ cũ.</string>
+    <string name="storage_export_note">Chúng được sao chép vào thư mục Dezzy-preserve ở nơi bạn chọn. Các bài đã tải xuống vẫn ở nguyên chỗ cũ.</string>
     <string name="storage_export_layout_playlists">Nhạc và danh sách phát</string>
     <string name="storage_export_layout_playlists_detail">Mỗi danh sách phát và bài hát đã thích có một thư mục, phần còn lại nằm trong Music</string>
     <string name="storage_export_layout_albums">Album</string>
@@ -90,4 +90,8 @@
     <string name="storage_import_title">Thay thế thư viện của bạn?</string>
     <string name="storage_import_message">Mọi thứ hiện có trong Dezzy sẽ được thay bằng nội dung trong bản xuất, gồm thư viện, lịch sử, bài hát đã tải xuống và cài đặt. Thông tin đăng nhập của bạn giữ nguyên. Dezzy khởi động lại một lần để hoàn tất.</string>
     <string name="storage_import_action">Chọn tệp .zip</string>
+    <string name="storage_cache_mb">%1$d MB</string>
+    <string name="storage_cache_gb">%1$d GB</string>
+    <string name="storage_clear_local_covers_message">Các ảnh bìa Dezzy lưu từ tệp nhạc sẽ bị xóa. Bài hát và tệp gốc không bị đụng tới. Bài hát sẽ có lại ảnh bìa khi phát, và Thư viện → Nội bộ → Quét lại sẽ khôi phục tất cả.</string>
+    <string name="storage_export_card_detail">Lưu vào Dezzy-preserve trên thẻ nhớ của bạn</string>
 </resources>

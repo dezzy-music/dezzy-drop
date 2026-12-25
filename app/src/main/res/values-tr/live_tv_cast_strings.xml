@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="livetv_tv_opening">TV\'nizde açılıyor…</string>
+    <string name="livetv_tv_timeout">TV bu kanalı açmakta çok gecikti. Kanal telefonunuzda devam ediyor.</string>
+    <string name="livetv_tv_close">Kapat</string>
+</resources>

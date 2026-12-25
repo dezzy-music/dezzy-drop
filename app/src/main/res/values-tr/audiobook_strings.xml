@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ab_tab_audiobooks">Sesli kitaplar</string>
+    <string name="ab_search_podcasts">Podcast ara</string>
+    <string name="ab_search_audiobooks">Sesli kitap ara</string>
+    <string name="ab_podcasts_coming_soon">Yakında</string>
+    <string name="ab_continue_reading">Okumaya devam et</string>
+    <string name="ab_chapter_of">Bölüm %1$d/%2$d · %3$s kaldı</string>
+    <string name="ab_your_shelf">Rafın</string>
+    <string name="ab_free_librivox">LibriVox\'ta ücretsiz</string>
+    <string name="ab_in_english">İngilizce</string>
+    <string name="ab_add_from_files">Dosyalarından ekle</string>
+    <string name="ab_import_file">EPUB / ses içe aktar</string>
+    <string name="ab_shelf_empty">Sesli bir EPUB 3 veya .m4b/.mp3 dosyası içe aktar</string>
+    <string name="ab_offline_empty">LibriVox yüklenemedi. Bağlantını kontrol et.</string>
+    <string name="ab_narrated_by">%1$s · seslendiren: %2$s</string>
+    <string name="ab_stat_chapters">bölüm</string>
+    <string name="ab_stat_hours">toplam</string>
+    <string name="ab_stat_pages">sayfa</string>
+    <string name="ab_listen_and_read">Dinle ve oku</string>
+    <string name="ab_listen_only">Dinle</string>
+    <string name="ab_chapter_short">Böl. %1$d</string>
+    <string name="ab_chapter_remaining">%1$s kaldı</string>
+    <string name="ab_footer_page_cap_speed">s. %1$d · böl. %2$d · %3$s</string>
+    <string name="ab_footer_sleep_in">%1$d dk sonra uyku</string>
+    <string name="ab_footer_sleep_chapter">Bölüm sonunda uyku</string>
+    <string name="ab_index">Dizin</string>
+    <string name="ab_sleep_minutes">%1$d dk</string>
+    <string name="ab_sleep_end_chapter">Bölüm sonu</string>
+    <string name="ab_approx_sync_notice">Yaklaşık eşitleme</string>
+    <string name="ab_voice_is_here">Ses burada</string>
+    <string name="ab_voice_is_here_hint">Şu an duyduğun cümleye dokun</string>
+    <string name="ab_reading_light">Okuma ışığı</string>
+    <string name="ab_hours_fmt">%1$d sa</string>
+    <string name="ab_minutes_fmt">%1$d dk</string>
+    <string name="ab_mini_remaining">Böl. %1$d · %2$s kaldı</string>
+    <string name="ab_import_success">Rafına eklendi</string>
+    <string name="ab_import_error">Dosya açılamadı</string>
+</resources>

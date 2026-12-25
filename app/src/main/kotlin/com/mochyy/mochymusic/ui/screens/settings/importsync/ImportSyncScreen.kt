@@ -25,8 +25,7 @@ import com.mochyy.mochymusic.ui.component.SettingsGroup
 import com.mochyy.mochymusic.ui.component.SettingsGroupStyle
 import com.mochyy.mochymusic.ui.component.SettingsItem
 import com.mochyy.mochymusic.ui.component.SubSettingsScaffold
-import com.mochyy.mochymusic.ui.screens.devices.rememberDevicesLink
-import com.mochyy.mochymusic.ui.screens.devices.showDeviceIntegration
+import com.mochyy.mochymusic.ui.screens.devices.DeviceIntegrationRoute
 import com.mochyy.mochymusic.ui.theme.CircleShape
 import com.mochyy.mochymusic.viewmodels.ImportSyncViewModel
 import java.time.LocalDate
@@ -42,7 +41,6 @@ fun ImportSyncScreen(
     val exportMessage by viewModel.exportMessage.collectAsState()
     val signedIn = rememberYouTubeSignedIn()
     val sheets = LocalZoomOutOverlayState.current
-    val devices = rememberDevicesLink()
 
     val exportLauncher = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("text/csv")) { uri ->
         if (uri != null) viewModel.export(uri)
@@ -123,11 +121,11 @@ fun ImportSyncScreen(
                     onClick = { navController.navigate(YouTubeSyncRoute) },
                 ),
                 SettingsItem(
-                    title = { Text(stringResource(R.string.devices_title)) },
+                    title = { Text(stringResource(R.string.devices_hub_title)) },
                     highlightKey = "Device integration",
                     icon = painterResource(R.drawable.smartphone),
                     iconShape = CircleShape,
-                    onClick = { sheets.showDeviceIntegration(devices) },
+                    onClick = { navController.navigate(DeviceIntegrationRoute) },
                 ),
                 SettingsItem(
                     title = { Text(stringResource(R.string.import_sync_tunemymusic_title)) },

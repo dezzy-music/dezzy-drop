@@ -14,7 +14,7 @@
     <string name="experimental_haptic_sensitivity_medium">Orta</string>
     <string name="experimental_haptic_sensitivity_high">Yüksek</string>
     <string name="experimental_haptic_focus_title">Titreşim odağı</string>
-    <string name="experimental_haptic_focus_balance">Dengeli</string>
+    <string name="experimental_haptic_focus_balance">Denge</string>
     <string name="experimental_haptic_focus_vocal">Vokale odaklan</string>
     <string name="experimental_haptic_focus_vibe">Atmosfere odaklan</string>
     <string name="experimental_haptic_focus_bass">Basa odaklan</string>
@@ -25,7 +25,7 @@
     <string name="cipher_status_not_loaded">Yüklenmedi</string>
     <string name="cipher_status_stale">Eski — sonraki oynatmada yenilenir</string>
     <string name="cipher_status_ready">Hazır</string>
-    <string name="cipher_card_description">YouTube akış URL\'lerini düzenli olarak değişen bir oynatıcı betiğiyle imzalar. mochy bu betiği önbelleğe alır ve kendiliğinden yeniden indirir.</string>
+    <string name="cipher_card_description">YouTube akış URL\'lerini düzenli olarak değişen bir oynatıcı betiğiyle imzalar. Dezzy bu betiği önbelleğe alır ve kendiliğinden yeniden indirir.</string>
     <string name="cipher_player_id">Oynatıcı kimliği</string>
     <string name="cipher_last_updated">Son güncellenme</string>
     <string name="cipher_script_size">Betik boyutu</string>
@@ -163,4 +163,25 @@
     <string name="discord_playing_prefix">Şunu çalıyor:</string>
     <string name="discord_time_elapsed">%1$s geçti</string>
     <string name="discord_cd_avatar">Discord resmin</string>
+    <string name="experimental_force_recap_desc">Özetin kilidini erken aç</string>
+    <string name="experimental_force_recap_detail">3\'ünden veya 10 şarkıdan önce Dezzy kartının arkasındaki özetin kilidini şimdi aç</string>
+    <string name="experimental_rewarp_title">Rewrap</string>
+    <string name="discord_image_spotify_canvas">Spotify Canvas</string>
+    <string name="discord_image_apple_cover">Apple Music Hareketli Kapak</string>
+    <string name="discord_image_canvas_or_apple">Spotify Canvas veya Apple Music Hareketli Kapak</string>
+    <string name="discord_canvas_size">Görsel boyutu</string>
+    <string name="discord_canvas_note">Discord video oynatamaz, bu yüzden Dezzy ondan döngülü bir GIF yapar ve ücretsiz bir dosya sunucusuna yükler (uguu.se, üç saat sonra siler). Daha yüksek fps ve daha büyük görseller, yüklenmesi daha uzun süren daha büyük bir GIF oluşturur; bu sırada sabit kapak görünür. 4 MB üzerindeki bir GIF her ikinci kareyi kaybeder. Şarkı bitmeden tamamlanmazsa, GIF arka planda devam eder ve bir dahaki sefere hazır olur.</string>
+    <string name="discord_canvas_idle">Bir GIF oluşturulurken ilerleme burada görünür</string>
+    <string name="discord_canvas_making">%1$s için GIF oluşturuluyor</string>
+    <string name="discord_canvas_ready">%1$s için GIF hazır</string>
+    <string name="discord_canvas_failed">%1$s için GIF oluşturulamadı</string>
+    <string name="discord_canvas_ready_detail">Tamamlandı, şimdi durumunda görünüyor</string>
+    <string name="discord_canvas_failed_detail">Birkaç dakika içinde tekrar denenecek, bu sırada sabit kapak görünür</string>
+    <string name="discord_canvas_eta_seconds">yaklaşık %1$d sn kaldı</string>
+    <string name="discord_canvas_eta_minutes">yaklaşık %1$d dk kaldı</string>
+    <string name="discord_canvas_stage_find">Video aranıyor</string>
+    <string name="discord_canvas_stage_download">Video indiriliyor</string>
+    <string name="discord_canvas_stage_frames">Kareler kesiliyor</string>
+    <string name="discord_canvas_stage_encode">GIF oluşturuluyor</string>
+    <string name="discord_canvas_stage_upload">Yükleniyor</string>
 </resources>

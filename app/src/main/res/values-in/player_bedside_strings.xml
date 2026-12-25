@@ -17,4 +17,9 @@
     <string name="bedside_keep_awake_caption">Ponsel tidak akan tidur selama ini terbuka</string>
     <string name="bedside_lock_screen">Tampilkan di layar kunci</string>
     <string name="bedside_lock_screen_caption">Kunci ponsel saat ini terbuka, dan jam tetap ada saat layar menyala lagi</string>
+    <string name="bedside_lock_ask_title">Tampilkan jam di layar kunci Anda?</string>
+    <string name="bedside_lock_ask_body">Ponsel Anda membatasi aplikasi di layar kunci hingga Anda mengizinkannya. Di layar berikutnya, aktifkan \"Tampilkan di layar kunci\".</string>
+    <string name="bedside_lock_blocked">Ponsel Anda memblokir ini</string>
+    <string name="bedside_lock_blocked_caption">Ketuk untuk mengaktifkan \"Tampilkan di layar kunci\" untuk Dezzy</string>
+    <string name="bedside_lock_blocked_tag">PERBAIKI</string>
 </resources>

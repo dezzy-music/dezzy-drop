@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="devices_hub_title">डिवाइस</string>
+    <string name="devices_hub_here">यहाँ चल रहा है</string>
+    <string name="devices_hub_bluetooth">ब्लूटूथ से भी</string>
+    <string name="devices_hub_bluetooth_here">इस फ़ोन से जुड़ा है</string>
+    <string name="devices_hub_remote_off">विकल्प में रिमोट कंट्रोल चालू करें</string>
+    <string name="devices_hub_back_here">इस फ़ोन पर वापस लाएँ</string>
+    <string name="devices_hub_from_other">या दूसरे डिवाइस से</string>
+    <string name="devices_hub_tv_note">Chromecast और Roku टीवी को कोड की ज़रूरत नहीं। वे रडार पर अपने आप दिख जाते हैं।</string>
+    <string name="devices_hub_open_detail">फ़ोन, कंप्यूटर और टीवी, सब एक ही जगह</string>
+</resources>

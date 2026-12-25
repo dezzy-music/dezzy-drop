@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="radio_title">Radio</string>
+    <string name="radio_experience_detail">Stasiun siaran langsung dari seluruh dunia</string>
+    <string name="radio_search">Cari radio</string>
+    <string name="radio_search_hint">Nama, kota, atau genre</string>
+    <string name="radio_favorites">Favorit Anda</string>
+    <string name="radio_favorites_empty">Ketuk hati pada stasiun untuk menyimpannya di sini.</string>
+    <string name="radio_popular">Populer di %1$s</string>
+    <string name="radio_see_all">Lihat semua ›</string>
+    <string name="radio_recent">Stasiun terbaru</string>
+    <string name="radio_country">Pilih negara</string>
+    <string name="radio_country_label">%1$s %2$s</string>
+    <string name="radio_stations">Stasiun</string>
+    <string name="radio_stations_for">Stasiun untuk %1$s</string>
+    <string name="radio_catalog_credit">Lebih dari 50.000 stasiun dari radio-browser.info</string>
+    <string name="radio_vote_counts">%1$s ♥ · %2$s putaran</string>
+    <string name="radio_bitrate">%1$d kbps</string>
+    <string name="radio_offline">Tidak ada koneksi internet.</string>
+    <string name="radio_catalog_error">Direktori radio tidak dapat dimuat.</string>
+    <string name="radio_station_down">Stasiun ini tidak tersedia. Coba yang lain.</string>
+    <string name="radio_empty">Tidak ada stasiun ditemukan.</string>
+    <string name="radio_favorite">Favorit</string>
+    <string name="radio_sleep">Tidur</string>
+    <string name="radio_search_song">Cari lagu di Dezzy</string>
+    <string name="radio_track_history">Yang pernah diputar</string>
+    <string name="radio_history_empty">Lagu muncul di sini saat stasiun mengirimkan judulnya.</string>
+    <string name="radio_save_song">+ Simpan</string>
+    <string name="radio_song_saved">Disimpan ke Lagu yang disukai</string>
+    <string name="radio_song_missing">Tidak ada lagu yang cocok di Dezzy.</string>
+    <string name="radio_song_error">Tidak dapat menyimpan lagu. Coba lagi.</string>
+    <string name="radio_on_station">di %1$s</string>
+    <string name="radio_loading">Memuat stasiun</string>
+    <string name="radio_online">Online</string>
+    <string name="radio_genre_pop">Pop</string>
+    <string name="radio_genre_rock">Rock</string>
+    <string name="radio_genre_lofi">Lo-fi</string>
+    <string name="radio_genre_jazz">Jazz</string>
+</resources>

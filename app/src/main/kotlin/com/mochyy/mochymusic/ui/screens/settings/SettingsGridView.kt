@@ -294,23 +294,13 @@ internal fun SettingsGridContent(
                 )
             }
 
-            // Device integration opens as an overlay sheet, so it does not use a page container transform
+            // Devices opens on its own radar, so it does not use a page container transform
             SettingsGridCard(
-                title = stringResource(R.string.devices_title),
+                title = stringResource(R.string.devices_hub_title),
                 iconRes = R.drawable.cast_connected,
                 selected = false,
                 transformKey = null,
                 onClick = { open(DeviceIntegrationRoute) },
-                modifier = Modifier.fillMaxWidth(),
-                artwork = { DeviceIntegrationCardArtwork() },
-            )
-
-            SettingsGridCard(
-                title = stringResource(R.string.connect_title),
-                iconRes = R.drawable.cast_connected,
-                selected = selected == "connect",
-                transformKey = null,
-                onClick = { open("connect") },
                 modifier = Modifier.fillMaxWidth(),
                 artwork = { DeviceIntegrationCardArtwork() },
             )

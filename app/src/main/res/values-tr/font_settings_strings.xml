@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="customise_font_open_customizer">Yazı tipi düzenleyiciyi aç</string>
+    <string name="customise_font_sample">Şimdi çalıyor · ABC 123</string>
+    <string name="customise_font_import">Yazı tipi içe aktar</string>
+    <string name="customise_font_file_help">En fazla 32 MB bir .ttf veya .otf dosyası seç.</string>
+    <string name="customise_font_missing">İçe aktarılan yazı tipi bu cihazda yok. Tekrar kullanmak için bir yazı tipi içe aktar.</string>
+    <string name="customise_font_invalid">Bu dosya desteklenen bir yazı tipi değil. Bir .ttf veya .otf dosyası seç.</string>
+    <string name="customise_font_too_large">Yazı tipi 32 MB sınırını aşıyor.</string>
+    <string name="customise_font_storage_error">Dosya seçici açılamadı veya yazı tipi ayarı kaydedilemedi.</string>
+    <string name="customise_font_role_heading">Başlık</string>
+    <string name="customise_font_role_subheading">Alt başlık</string>
+    <string name="customise_font_role_global">Genel</string>
+    <string name="customise_font_follow_global">Genel ile aynı</string>
+    <string name="customise_font_following_value">%1$s · Genel</string>
+    <string name="customise_font_picker_title">%1$s yazı tipi</string>
+    <string name="customise_font_reset_role">%1$s yazı tipini sıfırla</string>
+    <string name="customise_font_style_bold">Kalın</string>
+    <string name="customise_font_style_italic">İtalik</string>
+    <string name="customise_font_kind_variable">Değişken</string>
+    <string name="customise_font_single_style">Yalnızca normal</string>
+    <string name="customise_font_meta_pair">%1$s · %2$s</string>
+    <string name="customise_font_summary_custom">%1$s · özel roller</string>
+    <string name="customise_font_preview_heading">Merhaba</string>
+    <string name="customise_font_preview_track_1">Midnight Echoes</string>
+    <string name="customise_font_preview_artist_1">Dezzy Mix</string>
+    <string name="customise_font_preview_track_2">Velvet Horizon</string>
+    <string name="customise_font_preview_artist_2">Night Drive</string>
+    <string name="customise_font_preview_track_3">Soft Static</string>
+    <string name="customise_font_preview_artist_3">Lo-Fi Sessions</string>
+</resources>

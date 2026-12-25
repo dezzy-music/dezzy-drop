@@ -25,7 +25,7 @@
     <string name="cipher_status_not_loaded">불러오지 않음</string>
     <string name="cipher_status_stale">오래됨 · 다음 재생 시 갱신됩니다</string>
     <string name="cipher_status_ready">준비됨</string>
-    <string name="cipher_card_description">YouTube는 주기적으로 변경되는 플레이어 스크립트로 스트림 URL에 서명합니다. Mochy는 이 스크립트를 캐시하고 자동으로 다시 다운로드합니다.</string>
+    <string name="cipher_card_description">YouTube는 주기적으로 변경되는 플레이어 스크립트로 스트림 URL에 서명합니다. Dezzy는 이 스크립트를 캐시하고 자동으로 다시 다운로드합니다.</string>
     <string name="cipher_player_id">플레이어 ID</string>
     <string name="cipher_last_updated">마지막 업데이트</string>
     <string name="cipher_script_size">스크립트 크기</string>
@@ -129,7 +129,7 @@
     <string name="discord_cd_close">닫기</string>
     <string name="discord_spin_full_turn">한 바퀴 회전 시간</string>
     <string name="discord_spin_smoothness">부드러움</string>
-    <string name="discord_spin_note">계속 회전합니다. Discord는 웹의 이미지만 표시할 수 있으므로 Mochy가 아트워크를 GIF로 만들어 무료 파일 호스트인 uguu.se에 업로드합니다. 파일은 3시간 후 삭제됩니다. 더 느리고 부드러운 회전은 GIF 크기가 커져 표시되는 데 조금 더 걸립니다. 그동안 정지 이미지를 표시합니다. GIF가 지원하는 최대 부드러움은 50 fps입니다.</string>
+    <string name="discord_spin_note">계속 회전합니다. Discord는 웹의 이미지만 표시할 수 있으므로 Dezzy가 아트워크를 GIF로 만들어 무료 파일 호스트인 uguu.se에 업로드합니다. 파일은 3시간 후 삭제됩니다. 더 느리고 부드러운 회전은 GIF 크기가 커져 표시되는 데 조금 더 걸립니다. 그동안 정지 이미지를 표시합니다. GIF가 지원하는 최대 부드러움은 50 fps입니다.</string>
     <string name="discord_placeholder_list_title">자리표시자 목록</string>
     <string name="discord_placeholder_example_title">예를 들어 이 활동 이름은</string>
     <string name="discord_placeholder_shows_up_as">다음과 같이 표시됩니다</string>
@@ -169,7 +169,7 @@
     <string name="discord_image_canvas_or_apple">스포티파이 캔버스 또는 애플 뮤직 움직이는 커버</string>
     <string name="discord_canvas_smoothness">부드러움</string>
     <string name="discord_canvas_size">그림 크기</string>
-    <string name="discord_canvas_note">디스코드는 영상을 못 틀어서 Mochy가 반복되는 GIF로 만들어 무료 파일 호스팅(uguu.se, 3시간 뒤 삭제)에 올려요. fps가 높고 그림이 클수록 GIF가 커져서 나타나기까지 오래 걸리고, 그동안은 정지 이미지가 대신 보여요. 4MB가 넘는 GIF는 프레임을 하나씩 건너뛰어요. 다 만들기 전에 곡이 끝나도 백그라운드에서 계속 만들어서 다음에 바로 쓸 수 있어요.</string>
+    <string name="discord_canvas_note">디스코드는 영상을 못 틀어서 Dezzy가 반복되는 GIF로 만들어 무료 파일 호스팅(uguu.se, 3시간 뒤 삭제)에 올려요. fps가 높고 그림이 클수록 GIF가 커져서 나타나기까지 오래 걸리고, 그동안은 정지 이미지가 대신 보여요. 4MB가 넘는 GIF는 프레임을 하나씩 건너뛰어요. 다 만들기 전에 곡이 끝나도 백그라운드에서 계속 만들어서 다음에 바로 쓸 수 있어요.</string>
     <string name="discord_canvas_idle">GIF를 만드는 동안 여기에 진행 상황이 보여요</string>
     <string name="discord_canvas_making">%1$s GIF 만드는 중</string>
     <string name="discord_canvas_ready">%1$s GIF 준비됨</string>
@@ -183,4 +183,6 @@
     <string name="discord_canvas_stage_frames">프레임 자르는 중</string>
     <string name="discord_canvas_stage_encode">GIF 만드는 중</string>
     <string name="discord_canvas_stage_upload">올리는 중</string>
+    <string name="experimental_force_recap_desc">요약 미리 잠금 해제</string>
+    <string name="experimental_force_recap_detail">3일이나 10곡을 기다리지 않고 Dezzy 카드 뒤의 요약을 지금 바로 열어요</string>
 </resources>

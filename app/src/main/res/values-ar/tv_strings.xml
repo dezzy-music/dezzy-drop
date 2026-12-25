@@ -2,7 +2,7 @@
 <resources>
     <string name="tv_done">تم</string>
     <string name="tv_paused">متوقف</string>
-    <string name="tv_mochy">mochy</string>
+    <string name="tv_mochy">Dezzy</string>
     <string name="tv_queue_play_now">تشغيل الأن</string>
     <string name="tv_local_and_downloaded">محلي ومُنزَّل</string>
     <string name="tv_link_status_connected">متصل بـ %1$s</string>

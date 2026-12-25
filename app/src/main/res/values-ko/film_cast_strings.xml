@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fcast_drm">보호된 영상이라 TV로 보낼 수 없어요. 휴대폰에서 계속 재생돼요.</string>
+    <string name="fcast_torrent">토렌트 링크는 TV로 보낼 수 없어요. 휴대폰에서 계속 재생돼요.</string>
+    <string name="fcast_torrent_preparing">토렌트 준비 중…</string>
+    <string name="fcast_torrent_status">토렌트 준비 중 · %1$s · 피어 %2$d명</string>
+    <string name="fcast_torrent_no_seeds">지금 공유 중인 피어가 없어요. 다른 소스를 시도하거나 휴대폰에서 보세요.</string>
+    <string name="fcast_torrent_failed">TV용 토렌트를 불러오지 못했어요. 다른 소스를 시도하거나 휴대폰에서 보세요.</string>
+    <string name="fcast_no_link">TV로 보낼 영상 링크가 없어요. 휴대폰에서 계속 재생돼요.</string>
+    <string name="fcast_no_address">이 Wi-Fi에서는 TV에 연결할 수 없어요. 휴대폰에서 계속 재생돼요.</string>
+    <string name="fcast_trying_other">TV에서 해당 소스가 작동하지 않아 다른 소스를 시도해요.</string>
+    <string name="fcast_fail_video_format">TV용 영상을 준비하지 못했어요. 다른 소스를 시도하거나 휴대폰에서 보세요.</string>
+    <string name="fcast_fail_video_big">TV에 맞게 영상을 준비하지 못했어요. 더 작은 파일로 시도하거나 휴대폰에서 보세요.</string>
+    <string name="fcast_fail_audio">TV용 소리를 준비하지 못했어요. 다른 소스를 시도하거나 휴대폰에서 보세요.</string>
+    <string name="fcast_fail_source">TV에서 영상을 열지 못해 다른 소스도 실패했어요. 휴대폰으로 돌아가요.</string>
+    <string name="fcast_video_local_format">TV용으로 이 동영상을 준비하지 못했어요. 휴대폰에서 열거나 다시 다운로드해 보세요.</string>
+    <string name="fcast_video_none">TV에서 재생할 수 있는 버전을 찾지 못했어요. 휴대폰에 유지해요.</string>
+    <string name="fcast_video_ended">TV에서 동영상이 끝났어요.</string>
+    <string name="fcast_video_preparing">TV용 동영상 준비 중…</string>
+    <string name="fcast_video_lower_quality">TV에서 끊김 없이 재생되도록 화질을 낮췄어요.</string>
+    <string name="fcast_video_slow">동영상 준비가 조금 느려요. 몇 초 더 버퍼링 후 시작할게요.</string>
+    <string name="fcast_video_missing_start">다운로드 파일의 시작 부분이 없어요. Dezzy로 다시 다운로드해 주세요.</string>
+    <string name="fcast_video_prepare_failed">TV용으로 이 동영상을 준비하지 못했어요. 휴대폰에서 열거나 다시 다운로드해 주세요.</string>
+    <string name="fcast_video_picture_failed">TV용 화면을 준비하지 못했어요. 다른 소스를 시도하거나 휴대폰에서 보세요.</string>
+    <string name="fcast_video_size_failed">TV용 화면을 준비하지 못했어요. 더 작은 복사본을 시도하거나 휴대폰에서 보세요.</string>
+    <string name="fcast_video_sound_failed">TV용 소리를 준비하지 못했어요. 다른 소스를 시도하거나 휴대폰에서 보세요.</string>
+</resources>
