@@ -1,148 +1,126 @@
-<img width="1799" height="927" alt="Frame 420" src="https://github.com/user-attachments/assets/27c15815-ac02-4785-99b8-9dc9d7ffd4a2" />
+<img width="1800" alt="Everything Dezzy" src="design/tienda/portada.png" />
 
 <div align="center">
 
-  <h1>Dezzy</h1>
+  <h1>Everything Dezzy</h1>
   <sub>Built on top of <a href="https://github.com/realidkroo/mochy-music">Mochy Music</a> by realidkroo (GPL-3.0).</sub>
+  <br/><br/>
+  <b>Everything you play. One app.</b>
   <br/>
-  <sub>What is Mochy Music? its a sleek modern cool music player for android, open source, packed with features and doesn’t collect ur data >_< !! oh and, still in beta! so please expect some bug :)</sub>
-  <br/>
-<p align="center">
-<a href="https://trendshift.io/repositories/305501?utm_source=repository-badge&amp;utm_medium=badge&amp;utm_campaign=badge-repository-305501" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/repositories/305501" alt="realidkroo%2FMochy-Music | Trendshift" width="250" height="55"/>
-</a>
+  Music, videos, movies, live TV, radio, podcasts and audiobooks on Android. Free, no ads, open source.
+  <br/><br/>
 
-<br/>
-<p align="center">
+  <a href="https://github.com/dezzy-music/dezzy-drop/releases/latest"><img src="https://shieldcn.dev/github/release/dezzy-music/dezzy-drop.svg?mode=dark&radius=999&font=geist&split=true&height=28&fontSize=13&labelColor=17121f&labelTextColor=ffffff&color=7c3aed&valueColor=ffffff&logoColor=ffffff" alt="Latest release"></a>
+  <a href="https://github.com/dezzy-music/dezzy-drop/releases"><img src="https://shieldcn.dev/github/downloads/dezzy-music/dezzy-drop.svg?mode=dark&radius=999&font=geist&split=true&height=28&fontSize=13&labelColor=17121f&labelTextColor=ffffff&color=7c3aed&valueColor=ffffff&logoColor=ffffff" alt="Downloads"></a>
+  <a href="https://github.com/dezzy-music/dezzy-drop/stargazers"><img src="https://shieldcn.dev/github/stars/dezzy-music/dezzy-drop.svg?mode=dark&radius=999&font=geist&split=true&height=28&fontSize=13&labelColor=17121f&labelTextColor=ffffff&color=7c3aed&valueColor=ffffff&logoColor=ffffff" alt="Stars"></a>
+  <a href="https://github.com/dezzy-music/dezzy-drop/releases/latest"><img src="https://shieldcn.dev/badge/Android-8.0%2B-7c3aed.svg?mode=dark&radius=999&font=geist&split=true&height=28&fontSize=13&labelColor=17121f&labelTextColor=ffffff&color=7c3aed&valueColor=ffffff&logoColor=ffffff" alt="Android 8.0+"></a>
+  <a href="LICENSE"><img src="https://shieldcn.dev/badge/License-GPL--3.0-7c3aed.svg?mode=dark&radius=999&font=geist&split=true&height=28&fontSize=13&labelColor=17121f&labelTextColor=ffffff&color=7c3aed&valueColor=ffffff&logoColor=ffffff" alt="GPL-3.0"></a>
 
-<a href="https://github.com/realidkroo/mochy-music/releases">
-    <img src="https://shieldcn.dev/github/downloads/realidkroo/mochy-music.svg?mode=dark&radius=999&font=geist&split=true&height=28&fontSize=13&labelColor=1e1e2e&labelTextColor=ffffff&color=313244&valueColor=ffffff&logoColor=fab387" alt="Downloads">
-</a>
-  <a href="https://github.com/realidkroo/mochy-music/stargazers">
-    <img src="https://shieldcn.dev/github/stars/realidkroo/mochy-music.svg?mode=dark&radius=999&font=geist&split=true&height=28&fontSize=13&labelColor=1e1e2e&labelTextColor=ffffff&color=313244&valueColor=ffffff&logoColor=f9e2af" alt="Stars">
-  </a>
-  <a href="https://github.com/realidkroo/mochy-music/network/members">
-    <img src="https://shieldcn.dev/github/forks/realidkroo/mochy-music.svg?mode=dark&radius=999&font=geist&split=true&height=28&fontSize=13&labelColor=1e1e2e&labelTextColor=ffffff&color=313244&valueColor=ffffff&logoColor=89b4fa" alt="Forks">
-      <a href="https://github.com/realidkroo/mochy-music/releases">
-    <img src="https://shieldcn.dev/badge/Android-8.0%2B-313244.svg?mode=dark&radius=999&font=geist&split=true&height=28&fontSize=13&labelColor=1e1e2e&labelTextColor=ffffff&color=313244&valueColor=ffffff&logo=android&logoColor=94e2d5" alt="Android 8.0+">
-  </a>
-  <a href="https://github.com/realidkroo/mochy-music/releases/latest">
-    <img src="https://shieldcn.dev/github/release/realidkroo/mochy-music.svg?mode=dark&radius=999&font=geist&split=true&height=28&fontSize=13&labelColor=1e1e2e&labelTextColor=ffffff&color=313244&valueColor=ffffff&logoColor=cba6f7" alt="Release">
-  </a>
-  <a href="https://www.figma.com/board/NWTElXRZ21LaaJotjuOe8D/Untitled?node-id=0-1&t=bMsq80RJXYybjXsh-1">
-    <img src="https://shieldcn.dev/badge/Roadmap-View-313244.svg?mode=dark&radius=999&font=geist&split=true&height=28&fontSize=13&labelColor=1e1e2e&labelTextColor=ffffff&color=313244&valueColor=ffffff&logoColor=b4befe" alt="Roadmap">
-  </a>
-  <a href="https://discord.gg/4DAafDMxZb">
-  <img src="https://shieldcn.dev/badge/Discord-Join%20Server-313244.svg?mode=dark&radius=999&font=geist&split=true&height=28&fontSize=13&labelColor=1e1e2e&labelTextColor=ffffff&color=313244&valueColor=ffffff&logo=discord&logoColor=b4befe" alt="Mochy's Bar">
-</a>
-
-</a>
-</p>
 </div>
 
-
 ## Download Dezzy / Descargar Dezzy
+
+**[Get the latest APK](https://github.com/dezzy-music/dezzy-drop/releases/latest)** · **[Descargar la última versión](https://github.com/dezzy-music/dezzy-drop/releases/latest)**
 
 Dezzy for Android is only published in [this repository's releases](https://github.com/dezzy-music/dezzy-drop/releases). Any other site offering it is not ours.
 
 Dezzy para Android solo se publica en [las versiones de este repositorio](https://github.com/dezzy-music/dezzy-drop/releases). Cualquier otra página que la ofrezca no es nuestra.
 
-**Languages finished:** English, Español, Français, Português (Brasil), Deutsch, Русский, 简体中文, हिन्दी, العربية, Azərbaycanca. The other languages are not complete yet and will be updated from time to time.
-
-> [!WARNING]
-> Mochy is still in beta, expect some bugs! Reporting them helps a lot.
-
-> [!WARNING]
-> Only download from here or [Mochy web](https://mochy.fun) if you are visiting or from [Mochy.app-inpersonator](https://mochy.app) **This is not our site!!! if you are the owner please contact me, that just blatant mispersonating.. We DONT provide Flac/Hi res sources OFFICIALLY!**
-
-**Full documentation:** [mochy.fun/wiki](https://mochy.fun/wiki/),
+**Languages finished:** English, Español, Français, Português (Brasil), Deutsch, Русский, 简体中文, हिन्दी, العربية, Azərbaycanca. **Finished and coming in the next version:** 日本語, 한국어, Bahasa Indonesia, Tiếng Việt, Türkçe. The other languages are not complete yet and will be updated from time to time.
 
 ---
 
-## Hhhh-how to install? :3
+## What it looks like
 
-1. On your phone, open the [latest release](https://github.com/realidkroo/mochy-music/releases/latest).
-2. Download the `.apk` that matches your phone. If you are not sure, pick **arm64**, that is almost every phone from the last 8 years. The **universal** one works everywhere but is bigger.
-3. Open the downloaded file. Android will ask you to allow installs from your browser or file manager, say yes (you can turn it off again after).
-4. Open Mochy. It walks you through a username, importing (you can skip it) and a blur check. No account needed to start listening.
+<div align="center">
 
-Updating works the same way: install the new apk over the old one and your library stays. Mochy also tells you inside the app when there is a new one.
+<img width="24%" src="design/tienda/1.png" alt="Five apps, now one" />
+<img width="24%" src="design/tienda/2.png" alt="DJ Dezzy" />
+<img width="24%" src="design/tienda/3.png" alt="Roulette" />
+<img width="24%" src="design/tienda/4.png" alt="Player designs" />
 
-| Build | Use it when |
+<img width="24%" src="design/tienda/5.png" alt="World radio" />
+<img width="24%" src="design/tienda/6.png" alt="Casting to the TV" />
+<img width="24%" src="design/tienda/7.png" alt="Time machine" />
+<img width="24%" src="design/tienda/8.png" alt="Everything Dezzy plays" />
+
+</div>
+
+## What it does
+
+| | |
 |---|---|
-| **arm64** | Almost every phone. Pick this one. |
-| **Universal** | You are not sure, or you use an emulator. Bigger. |
-| **F-Droid flavor** | You want no self-update permission and no Play Services. |
+| **Listen** | Songs and music videos, synced lyrics, equalizer, smooth transitions, your own files and offline downloads |
+| **Play with your music** | A 3D DJ booth, Roulette, Time machine, Song DNA, Music map and Bounce |
+| **Watch** | Live TV sorted by country and language, short videos, and movies and series through the extensions you add |
+| **Explore** | A 3D globe of live radio, podcasts and audiobooks |
+| **Make it yours** | Whole player designs, two complete looks, light, dark and see-through backgrounds, widgets |
+| **On your TV** | Songs, lyrics and artwork on Chromecast and Roku |
+
+Good to know: the DJ's voice needs your own API key. Live channels come from public, community-kept lists, so some may be blocked in your country or offline at times.
+
+## The Dezzy family
+
+| Project | What it is |
+|---|---|
+| **[Dezzy for Android](https://github.com/dezzy-music/dezzy-drop)** | This repository. The main app. |
+| **[Dezzy Desktop](https://github.com/dezzy-music/dezzy-desktop)** | Dezzy for the computer. |
+| **[Module catalog](https://github.com/dezzy-music/mochy-module-catalog)** | Free add-ons for the app, open to anyone. |
+| **[The first Dezzy](https://github.com/dezzy-music/Dezzy)** | The original app, where the name comes from. |
+
+---
+
+## How to install
+
+1. On your phone, open the [latest release](https://github.com/dezzy-music/dezzy-drop/releases/latest).
+2. Download the `arm64` file. It works on almost every phone from the last 8 years.
+3. Open it. Android will ask you to allow installs from your browser or file manager: say yes. You can turn it off again after.
+4. Open Dezzy and follow the welcome steps. You don't need an account to start listening.
+
+To update, install the new version over the old one. Your library stays, and Dezzy tells you inside the app when there is a new one.
 
 > [!TIP]
-> Only download Mochy from the releases page of this repo. A random mediafire or telegram link could be a modified app, and then your logins would not be safe, pls avoid those.
+> Avoid copies from Mediafire, Telegram or other sites. They could be modified, and then your logins would not be safe.
 
 > [!NOTE]
-> Mochy officially supports Android 8.0 and newer. Android 7 works unofficially.
+> Dezzy officially supports Android 8.0 and newer.
 
 ---
 
-## Some Prview
+## FAQ
 
-<img width="1799" height="927" alt="Frame 289" src="https://github.com/user-attachments/assets/c4c122ed-b86c-44e4-a618-417f5287bc98" />
-<img width="1799" height="927" alt="Frame 287" src="https://github.com/user-attachments/assets/186be8ac-ff3e-4e2a-ab7e-ae80bc9da7e7" />
-<img width="1799" height="927" alt="Frame 290" src="https://github.com/user-attachments/assets/c394603c-7aa7-4d78-8688-38a6c6e42232" />
-<img width="1799" height="927" alt="Frame 288" src="https://github.com/user-attachments/assets/06f5c13a-b8f1-4ecf-85aa-b17d020db5c8" />
-<img width="1799" height="927" alt="Frame 331" src="https://github.com/user-attachments/assets/71c5ee7e-75c1-479f-8075-039bab4f7fe7" />
-<img width="1799" height="927" alt="Frame 332" src="https://github.com/user-attachments/assets/e8c2084f-68ec-4959-a881-03a3b93df292" />
-<img width="1799" height="927" alt="Frame 333" src="https://github.com/user-attachments/assets/50580702-6bc9-4204-8665-b7d6c6390f78" />
+**Q: Is it safe to log in?**
 
-——-
-
-# FAQ
-
-**Q: Is it safe to log in? (read this before signing in)**
-
-A: You never have to log in to use this thing btw. Search, play, lyrics and downloads work without an account. Signing in is only for syncing your YouTube Music library, importing playlists from Spotify / Apple Music / Tidal, and Discord status.
+A: You never have to. Search, play, lyrics and downloads work without an account. Signing in is only for syncing your YouTube Music library, importing playlists from other services, and Discord status.
 
 **How the sign-in works**
-- Mochy opens the real login page of the service (for example accounts.google.com or open.spotify.com) inside the app. You type your password into **their** page, not into a Mochy form.
+- Dezzy opens the real login page of the service (for example accounts.google.com or open.spotify.com) inside the app. You type your password into **their** page, not into a Dezzy form.
 - After you log in, the app keeps the session token or cookie that the service gives out, so you stay signed in. Your password is not what gets saved.
-- That session stays on your phone, in the app's private storage. Mochy has no account system of its own and does not run a server that collects logins.
+- That session stays on your phone, in the app's private storage. Dezzy has no account system of its own and does not run a server that collects logins.
 - The tokens are meant to be used only to talk to the service you signed in to (for example Spotify's own site to read your playlists).
 - The app is open source under GPL-3.0 so you do not have to take my word for it, you can always read exactly what it does with them :)
 
-**Q: Pls add liquid glass**
+**Q: Is it really free?**
 
-A: Not in the app itself, but it is possible as a module. See the [Liquid Glass example](https://mochy.fun/wiki/#modules-interface-example).
+A: Yes. No ads, no subscription, no locked features.
 
-**Q: Monochrome/flac stream doesnt work**
+**Q: Movies and series are empty, why?**
 
-A: The server is down, it's on their side, not ours. Use other available sources, and join our discord.
+A: They come from extensions, and you choose which ones to add.
 
-**Q: App too laggy, how to fix?**
+**Q: The app feels slow, how do I fix it?**
 
-A: Turning blur off, or setting it to low, helps a lot.
+A: Turn blur off or set it to low. It helps a lot.
 
-**Q: Animation is too slow, can you speed it up?**
+**Q: Is there a desktop app?**
 
-A: You can speed it up on the customise page.
-
-**Q: Can you add less spacing for the player?**
-
-A: You can customise it yourself.
-
-**Q: Official Desktop app?**
-
-A: Later.
-
-**Q: Can I contribute?**
-
-A: Ofc! See [Contributing](#contributing).
-
-**Q: I hate this app, I dont want to use it**
-
-A: Nobody is forcing you to use this.
+A: Yes, [Dezzy Desktop](https://github.com/dezzy-music/dezzy-desktop).
 
 ---
 
 ## How to build it yourself
 
-You only need this if you want to change the code. If you just want to use the app, use the install steps above. The same guide with more detail is in the [wiki](https://mochy.fun/wiki/#build).
+You only need this if you want to change the code. To just use the app, follow the install steps above.
 
 ### What you need
 
@@ -155,8 +133,8 @@ You only need this if you want to change the code. If you just want to use the a
 ### Steps
 
 ```bash
-git clone https://github.com/realidkroo/mochy-music.git
-cd mochy-music
+git clone https://github.com/dezzy-music/dezzy-drop.git
+cd dezzy-drop
 ```
 
 1. Open the folder in Android Studio once and let it finish syncing. This also creates `local.properties` with your SDK path.
@@ -185,7 +163,7 @@ Use **debug** while you are playing around, it builds much much faster. A debug 
 
 ### Optional keys
 
-Mochy builds fine without these, only the matching feature is switched off. Put them in `local.properties` (it is never committed):
+Dezzy builds fine without these, only the matching feature is switched off. Put them in `local.properties` (it is never committed):
 
 ```properties
 LASTFM_API_KEY=...
@@ -207,7 +185,7 @@ Never commit your keys. Libre.fm works without any key.
 - `Unresolved reference` or Hilt errors that make no sense: delete the `build/` folders and `.gradle/` and build again.
 - Stuck or weird Gradle: `./build.sh -k`, then try again.
 - Wrong Java: make sure Gradle uses JDK 21 (Android Studio → Settings → Build Tools → Gradle → Gradle JDK).
-- Still stuck? Open an [issue](https://github.com/realidkroo/mochy-music/issues) with the error text.
+- Still stuck? Open an [issue](https://github.com/dezzy-music/dezzy-drop/issues) with the error text.
 
 ---
 
@@ -224,25 +202,25 @@ The module store reads a public, free catalog kept in its own repo, [dezzy-music
 Want to send a fix? Read [CONTRIBUTING](.github/CONTRIBUTING.md) first. The short version:
 
 1. Fork, make a short branch, keep one fix or feature per pull request.
-2. Match the code around you, and guard newer Android APIs with `SDK_INT` (Mochy supports Android 8+).
+2. Match the code around you, and guard newer Android APIs with `SDK_INT` (Dezzy supports Android 8+).
 3. Don't trade a feature or animation for speed. Show before/after screenshots for UI changes.
 4. Test it on a device, then open the pull request.
 
 > [!NOTE]
 > AI written code is fine, blind AI slop is not. Read it, run it and understand it before you send it.
 
-Found a bug? Report it on [issues](https://github.com/realidkroo/mochy-music/issues) with your Mochy version, Android version, device, and what happened. Logs (`adb logcat`) and a screenshot help a lot.
+Found a bug? Report it on [issues](https://github.com/dezzy-music/dezzy-drop/issues) with your Dezzy version, Android version, device, and what happened. Logs (`adb logcat`) and a screenshot help a lot.
 
 ---
 
 ## Disclaimer
 
-Mochy is an independent, unofficial project made for personal and educational use. It is provided as is, without warranty of any kind.
+Dezzy is an independent, unofficial project made for personal and educational use. It is provided as is, without warranty of any kind.
 
-- Mochy is a fully open source project that is created purely for educational and personal use. That's why we don't sell this software or monetize it. We do not have any intent to add commercial values in the future. Thanks!
-- We deeply respect the hard work of artists, musicians and content creators. Without them there is also no Mochy: I strongly suggest that you, as a user, subscribe to Apple Music or YouTube Premium, to support the creators you listen to. I do not intend to hurt creators with this app.
+- Dezzy is a fully open source project that is created purely for educational and personal use. That's why we don't sell this software or monetize it. We do not have any intent to add commercial values in the future. Thanks!
+- We deeply respect the hard work of artists, musicians and content creators. Without them there is also no Dezzy: I strongly suggest that you, as a user, subscribe to Apple Music or YouTube Premium, to support the creators you listen to. I do not intend to hurt creators with this app.
 - It is **not affiliated with, endorsed by, or sponsored by** YouTube, YouTube Music, Google, Spotify, Apple, Last.fm, Shazam, Discord or any other service it can connect to. All names, logos and brands belong to their respective owners.
-- Mochy does not host, store or distribute any music. Everything is fetched from third-party services when you ask for it, and those services can change or stop working at any time.
+- Dezzy does not host, store or distribute any music. Everything is fetched from third-party services when you ask for it, and those services can change or stop working at any time.
 - You are responsible for how you use the app, including the terms of service of the accounts and services you connect and the copyright laws where you live.
 - Importing from other services (Spotify, etc.) uses your own account. Don't share your login data or tokens with anyone.
 - Importing music MAY need your own account with its password. WE'RE NEVER see your password.
@@ -302,15 +280,9 @@ These are the open source apis and server we get gets its lyrics, streams and da
 ---
 ## Star History
 
-<a href="https://www.star-history.com/?repos=realidkroo%2Fmochy-music&type=date&legend=top-left">
+<a href="https://www.star-history.com/?repos=dezzy-music%2Fdezzy-drop&type=date&legend=top-left">
  <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=realidkroo/mochy-music&type=date&theme=dark&legend=top-left" />
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=realidkroo/mochy-music&type=date&legend=top-left" />
-   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=realidkroo/mochy-music&type=date&legend=top-left" />
+   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=dezzy-music/dezzy-drop&type=date&theme=dark&legend=top-left" />
+   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=dezzy-music/dezzy-drop&type=date&legend=top-left" />
  </picture>
 </a>
-
-<div align="center">
-  <sub>star the repo plssss apreciate it!!!!!</sub>
-</div>
-
