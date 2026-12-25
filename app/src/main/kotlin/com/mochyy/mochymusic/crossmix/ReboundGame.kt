@@ -117,7 +117,8 @@ internal class ReboundGame(half: Double, private val random: Random = Random.Def
         slot > 0 -> GAP
         positionS >= releaseS -> GAP_MAX
         total - broken == 1 -> 0.0
-        else -> min(GAP_MAX, GAP * factor + ((stuck - 2.5) * 0.3).coerceIn(0.0, 1.5))
+        // shut for the first moment: the sound of it was prepared before the game began
+        else -> min(GAP_MAX, GAP * factor + ((stuck - 2.5) * 0.3).coerceIn(0.0, 1.5)) * ((clock - SHUT_S) / 0.4).coerceIn(0.0, 1.0)
     }
 
     private fun unit(i: Int, salt: Int): Double =
@@ -209,14 +210,15 @@ internal class ReboundGame(half: Double, private val random: Random = Random.Def
         const val STEP = 1.0 / 240
         private const val RELEASE = 0.97
         private const val JUMP_S = 3.0
-        private const val HOLD_S = 0.9
+        private const val HOLD_S = 0.35
+        private const val SHUT_S = 0.8
         private const val SHIFT_RATE = 3.0
         private const val GRAVITY = 240.0
         private const val SPEED = 290.0
         private const val GAP = 46 * PI / 180
         private const val GAP_MAX = 5.4
-        private const val OPEN_S = 0.03
-        private const val DIVE_S = 0.4
+        private const val OPEN_S = 0.004
+        private const val DIVE_S = 0.15
         private const val TWO_PI = 2 * PI
         private const val GOLD = -7046029254386353131L
 

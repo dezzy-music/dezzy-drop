@@ -386,3 +386,9 @@ Programado; pasan las 21 pruebas (12 del aleatorio, 9 del descargador). Falta pr
 - [ ] Mundo y radio 3D: planeta sin brillo, nombres más claros, países que se tocan, más nitidez en calma. Falta ver nitidez y fluidez en el Poco.
 - [ ] Experiencias nueva (`e122`, aprobada 24-dic): tarjetas con foto de cada mundo 3D, tres grupos y lista "Más de Dezzy" (`ExperiencesScreen.kt`, `ExperienceCards.kt`, `exp_*.webp`, textos en 10 idiomas). Programada y compila; falta verla en el teléfono en las dos caras y con los tres fondos.
 - [ ] Videos: el botón "Películas y series" ahora es "Canales de TV" y "Extensiones" es "Películas y series". Al pegar un enlace de la wiki sale el catálogo con "Instalar todo el catálogo", avance y entrada directa a su página principal (`CatalogInstaller.kt`, `StreamExtensionsActivity.kt`, textos en 10 idiomas). Programado; falta probar con un enlace real en el teléfono.
+
+## Publicación 9.0.0, Rebote y estilos de Chromecast (24-dic-2026, noche)
+- [x] Código subido a `dezzy-music/dezzy-drop` (main, `c035fb456`) y versión v9.0.0 publicada con `Dezzy-9.0.0-arm64.apk`.
+- [ ] Rebote: bolita y efecto siguen el mismo segundo de la canción, sonido en trozos de 4 ms y regreso más corto. Falta oírlo en el teléfono.
+- [x] Chromecast, estilos Anillo y Pulso: `e123` aprobado y publicado en la página de la tele. Falta verlos en la tele real.
+- [ ] Versión 9.0.1 (77) para probar una actualización real desde la 9.0.0. Aprobada, compilando.

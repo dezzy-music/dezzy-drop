@@ -30,8 +30,8 @@ class VersionAndUpdaterTest {
         assertEquals(listOf(9, 0, 0), versionOf("9.0.0".substringBefore('-')))
         assertTrue(compareVersions(versionOf("9.0.0"), versionOf("v8.5.2.txt")) > 0)
         assertEquals("com.dezzy.app.debug", BuildConfig.APPLICATION_ID)
-        assertEquals("9.0.0", BuildConfig.VERSION_NAME)
-        assertEquals(76, BuildConfig.VERSION_CODE)
+        assertEquals("9.0.1", BuildConfig.VERSION_NAME)
+        assertEquals(77, BuildConfig.VERSION_CODE)
     }
 
     @Test

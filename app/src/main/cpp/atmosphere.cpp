@@ -30,7 +30,7 @@ Java_com_mochyy_mochymusic_eq_audio_AtmosphereNative_process(
     auto& filter = *reinterpret_cast<Muffle*>(handle);
     auto* samples = static_cast<jshort*>(env->GetPrimitiveArrayCritical(pcm, nullptr));
     if (!samples) return filter.amount > 0.f || target > 0.f;
-    const float step = 1.f / (0.055f * filter.rate);
+    const float step = 1.f / (0.02f * filter.rate);
     int index = 0;
     for (int frame = 0; frame < frames; ++frame) {
         filter.amount += std::clamp(target - filter.amount, -step, step);

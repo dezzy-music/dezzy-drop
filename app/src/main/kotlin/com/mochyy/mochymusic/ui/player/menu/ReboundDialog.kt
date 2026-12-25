@@ -33,11 +33,11 @@ import com.mochyy.mochymusic.playback.PlayerConnection
 import kotlinx.coroutines.isActive
 import java.text.NumberFormat
 import kotlin.math.PI
+import kotlin.math.abs
 import kotlin.math.atan2
 import kotlin.math.cos
 import kotlin.math.min
 import kotlin.math.pow
-import kotlin.math.roundToInt
 import kotlin.math.sin
 import kotlin.random.Random
 
@@ -66,7 +66,7 @@ internal fun ReboundDialog(connection: PlayerConnection, onClose: () -> Unit) {
         var lastSent = 0L
         while (isActive) {
             withFrameNanos { nanos ->
-                val dt = if (lastNanos == 0L) 0.0 else ((nanos - lastNanos) / 1e9).coerceIn(0.0, 0.1)
+                val dt = if (lastNanos == 0L) 0.0 else ((nanos - lastNanos) / 1e9).coerceAtLeast(0.0)
                 lastNanos = nanos
                 // a new song starts the game again
                 val now = player.currentMediaItem?.mediaId
@@ -89,7 +89,7 @@ internal fun ReboundDialog(connection: PlayerConnection, onClose: () -> Unit) {
                     lastSent = nanos
                     lab.setReboundAtmosphere(
                         lab.atmosphere.value.let { if (it.enabled) it else AtmosphereSettings.Underwater },
-                        active.timeline(at, speed),
+                        active.timeline(speed),
                     )
                 }
             }
@@ -178,11 +178,17 @@ private const val MAX_PARTS = 400
 private const val MAX_FLASH = 6
 
 /** how many steps ahead of the picture the game is played: longer than any sound already prepared */
-private const val AHEAD = 384
-private const val TIMELINE_STEPS = 4
+private const val AHEAD = 480
+private const val TIMELINE_STEPS = 2
 
 /** the filter takes about this long to open, so it starts that much earlier and is open when the ring goes */
-private const val OPENING_MS = 45.0
+private const val OPENING_MS = 14.0
+
+/** a frame is seen about this long after it is drawn, so it is drawn for that moment of the song */
+private const val SCREEN_MS = 25.0
+
+/** further than this from where the song should be, someone moved the song */
+private const val MOVED_MS = 400.0
 
 /** how long the waves of a ring take to open and fade */
 private const val WAVE_S = 1.1f
@@ -219,28 +225,35 @@ private fun hsl(hue: Float, s: Float, l: Float): Int {
 /**
  * Draws the [game]. The sparks, the trail and the confetti have a life of their own.
  * The same game is also played a moment ahead, step by step with the same song positions, so what the ball is about to
- * break is known before it is seen.
+ * break is known before it is seen. Every step belongs to a place of the song: the picture shows it when the song gets
+ * there and the sound changes at that same place, so a slow frame can't pull them apart.
  */
 private class ReboundSim(half: Double, durationMs: Long, positionMs: Long, val d: Float) {
     private val seed = Random.nextLong()
     val game = ReboundGame(half, Random(seed), durationMs, positionMs)
     private val ahead = ReboundGame(half, Random(seed), durationMs, positionMs)
 
-    // the steps [ahead] has taken and [game] hasn't: the song's position and length in each, and the effect that came out
+    // the steps [ahead] has taken and [game] hasn't: the place of the song each belongs to, the song's position and length
+    // the game was told, and the effect that came out
+    private val stepPlace = DoubleArray(AHEAD)
     private val stepAt = LongArray(AHEAD)
     private val stepLength = LongArray(AHEAD)
     private val stepWater = FloatArray(AHEAD)
     private var stepHead = 0
-    private var owed = 0.0
-    private var songAt = 0L
+    private var place = positionMs.toDouble()
+    private var lastPlace = place
+    private var songAt = positionMs
     private var songLength = 0L
     private var songSpeed = 1.0
 
     init {
-        for (i in 0 until AHEAD) lookStep(i, positionMs + (i * ReboundGame.STEP * 1000).toLong(), durationMs)
+        for (i in 0 until AHEAD) lookStep(i, durationMs)
     }
 
-    private fun lookStep(slot: Int, at: Long, length: Long) {
+    private fun lookStep(slot: Int, length: Long) {
+        lastPlace += ReboundGame.STEP * 1000 * songSpeed
+        stepPlace[slot] = lastPlace
+        val at = lastPlace.toLong()
         stepAt[slot] = at
         stepLength[slot] = length
         ahead.setDuration(length)
@@ -252,29 +265,42 @@ private class ReboundSim(half: Double, durationMs: Long, positionMs: Long, val d
     fun look(positionMs: Long, lengthMs: Long, speed: Double) {
         songAt = positionMs
         songLength = lengthMs
-        songSpeed = speed
+        songSpeed = speed.coerceAtLeast(0.1)
     }
 
-    /** moves the picture on by [dt], and the game ahead by the same steps */
+    /** takes the picture to where the song is after [dt], and the game ahead by the same steps */
     private fun advance(dt: Double) {
-        owed += dt / ReboundGame.STEP
-        val n = owed.roundToInt().coerceAtLeast(0)
-        owed -= n
-        for (i in 0 until n) {
+        val target = songAt + SCREEN_MS * songSpeed
+        val on = dt * 1000 * songSpeed
+        val off = target - (place + on)
+        if (abs(off) > MOVED_MS) {
+            // the song jumped: the same steps now belong to where it went
+            val moved = target - place
+            for (i in 0 until AHEAD) stepPlace[i] += moved
+            lastPlace += moved
+            place = target
+        } else {
+            // the player says its position in small jumps, so the picture leans towards it and never goes back
+            place += (on + off * min(1.0, dt * 6)).coerceAtLeast(0.0)
+        }
+        while (stepPlace[stepHead] <= place) {
             game.setDuration(stepLength[stepHead])
             game.sync(stepAt[stepHead])
             game.step(ReboundGame.STEP)
-            lookStep(stepHead, songAt + (AHEAD * ReboundGame.STEP * 1000 * songSpeed).toLong(), songLength)
+            lookStep(stepHead, songLength)
             stepHead = (stepHead + 1) % AHEAD
         }
     }
 
-    /** the effect of the next moments, starting at the song's [positionMs] */
-    fun timeline(positionMs: Long, speed: Double) = ReboundTimeline(
-        positionMs - OPENING_MS,
-        ReboundGame.STEP * 1000 * TIMELINE_STEPS * speed.coerceAtLeast(0.1),
-        FloatArray(AHEAD / TIMELINE_STEPS) { stepWater[(stepHead + it * TIMELINE_STEPS) % AHEAD] },
-    )
+    /** the effect of the next moments, each at its place of the song */
+    fun timeline(speed: Double): ReboundTimeline {
+        val n = AHEAD / TIMELINE_STEPS
+        return ReboundTimeline(
+            DoubleArray(n) { stepPlace[(stepHead + it * TIMELINE_STEPS) % AHEAD] - OPENING_MS * speed },
+            FloatArray(n) { stepWater[(stepHead + it * TIMELINE_STEPS) % AHEAD] },
+            if (ahead.free) 0f else 1f,
+        )
+    }
 
     val total: Int get() = game.total
     val broken: Int get() = game.broken
@@ -308,9 +334,9 @@ private class ReboundSim(half: Double, durationMs: Long, positionMs: Long, val d
     fun update(dt: Double, moving: Boolean): Boolean {
         if (started && !moving && pn == 0 && fn == 0) return false
         started = true
-        physics(dt)
+        physics(min(dt, 0.1))
         if (escaped) {
-            escT += dt
+            escT += min(dt, 0.1)
             return true
         }
         if (!moving) return true

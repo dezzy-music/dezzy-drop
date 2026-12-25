@@ -86,8 +86,8 @@ class ReboundGameTest {
             time += frame
             since = if (game.broken > before) 0 else since + 1
             // clear almost at once, for as long as rings keep going, and back under water after that
-            if (since in 3..50) assertEquals(0.0, game.water, 1e-9)
-            if (since > 85) assertEquals(1.0, game.water, 1e-9)
+            if (since in 1..19) assertEquals(0.0, game.water, 1e-9)
+            if (since > 34) assertEquals(1.0, game.water, 1e-9)
             if (game.water > 0.99) wet++
         }
         assertTrue(wet > 60)

@@ -63,9 +63,9 @@ class ReverbAudioProcessor(
     private var muffledActive = false
 
     /** the atmosphere for the sound about to be worked on; Rebound opens and closes it at exact points of the song */
-    private fun atmosphereNow(): com.mochyy.mochymusic.eq.AtmosphereSettings? {
+    private fun atmosphereNow(aheadMs: Double = 0.0): com.mochyy.mochymusic.eq.AtmosphereSettings? {
         val base = service.atmosphere ?: return null
-        val water = (service.rebound ?: return base).at(positionMs())
+        val water = (service.rebound ?: return base).at(positionMs() + aheadMs)
         return base.copy(muffled = base.muffled * water, mix = base.mix * water)
     }
 
@@ -88,6 +88,8 @@ class ReverbAudioProcessor(
 
     // skips copying through reverb once the room has faded completely dry
     fun canBypass(): Boolean {
+        // rebound's effect can come in halfway through a buffer
+        if (service.rebound != null) return false
         val atmosphere = atmosphereNow()
         if (channels == 0 || room(atmosphere).enabled || amount != 0f ||
             muffledActive || (atmosphere?.muffled ?: 0f) > 0f
@@ -103,15 +105,28 @@ class ReverbAudioProcessor(
             inputBuffer.position(inputBuffer.limit())
             return
         }
-        val atmosphere = atmosphereNow()
+        val out = replaceOutputBuffer(bytes)
+        val whole = inputBuffer.limit()
+        // for rebound the sound is worked in pieces of a few ms, so the effect lands on the exact spot and not at the next buffer
+        val piece = if (service.rebound != null) PieceFrames * 2 * channels else bytes
+        var done = 0
+        while (done < bytes) {
+            val size = minOf(piece, bytes - done)
+            inputBuffer.limit(inputBuffer.position() + size)
+            work(inputBuffer, out, size, atmosphereNow(done / (2.0 * channels) * 1000.0 / sampleRate))
+            done += size
+            inputBuffer.limit(whole)
+        }
+        out.flip()
+    }
+
+    private fun work(inputBuffer: ByteBuffer, out: ByteBuffer, bytes: Int, atmosphere: com.mochyy.mochymusic.eq.AtmosphereSettings?) {
         val muffled = (atmosphere?.muffled ?: 0f).coerceIn(0f, 1f)
         val params = room(atmosphere)
         val target = if (params.enabled) 1f else 0f
-        val out = replaceOutputBuffer(bytes)
         if (target == 0f && amount == 0f && muffled == 0f && !muffledActive) {
             if (!roomEmpty) clearRoom()
             out.put(inputBuffer)
-            out.flip()
             return
         }
         roomEmpty = false
@@ -128,8 +143,7 @@ class ReverbAudioProcessor(
         if (target == 0f && amount == 0f) {
             if (!roomEmpty) clearRoom()
             out.asShortBuffer().put(pcm, 0, count)
-            out.position(count * 2)
-            out.flip()
+            out.position(out.position() + count * 2)
             return
         }
 
@@ -206,8 +220,7 @@ class ReverbAudioProcessor(
         dryGain = targetDry
         mix = targetMix
         out.asShortBuffer().put(pcm, 0, count)
-        out.position(count * 2)
-        out.flip()
+        out.position(out.position() + count * 2)
     }
 
     private fun clearRoom() {
@@ -348,6 +361,7 @@ class ReverbAudioProcessor(
         private const val MaxPreDelayMs = 150f
         private const val ToggleSeconds = 0.15f
         private const val AntiDenormal = 1e-18f
+        private const val PieceFrames = 192
 
         /** a soft knee above -1 db instead of a hard clip: a full room adds level on loud songs */
         private fun toPcm(sample: Float): Short {
