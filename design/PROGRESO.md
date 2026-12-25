@@ -406,3 +406,4 @@ Programado; pasan las 21 pruebas (12 del aleatorio, 9 del descargador). Falta pr
 9. **Catálogo de módulos.** El catálogo leía solo la última publicación de cada autor; ahora junta todos sus módulos con su versión, así la app marca los que ya están puestos. Los que solo se instalan desde su página dicen "Abrir" en vez de candado. Falta verlo en el teléfono.
 10. **Chromecast: carátula y letra.** La página cambia al volver a una canción reciente, borra la letra anterior si la nueva no tiene y busca la carátula por su cuenta si el teléfono tarda. Página publicada en dezzy-tele y probada en navegador; falta la tele real.
 11. **Chromecast: icono de la app** como en Roku, también en radio, películas y canales. Falta la tele real.
+- [x] Versión 9.1.0 (78) publicada en dezzy-drop el 25-dic-2026 con APK firmado y `novedades.zip`. Falta probar que la 9.0.1 avise y se actualice en el teléfono.
