@@ -426,3 +426,4 @@ Programado; pasan las 21 pruebas (12 del aleatorio, 9 del descargador). Falta pr
 
 - **APK 9.1.1 (79) generado otra vez el 26-dic-2026**, con el asistente por voz y los arreglos de "Editar" en los reproductores y de la tarjeta "Elige tu reproductor". Firma de producción comprobada. La anterior 9.1.1 (sin asistente) es la que está en el Poco.
 - [ ] **Asistente por voz** (encargo 87, `assistant/`): programado, textos en 15 idiomas, órdenes solo en español e inglés. Falta probarlo en el teléfono: micrófono, voz descargada, manos libres (memoria y batería en el Poco), Enséñale, tres fondos y las dos caras. Cuadernos de frases para los otros 13 idiomas: después.
+- **9.1.1 (79) PUBLICADA el 26-dic-2026** en GitHub con APK, `novedades.zip` y tres láminas (`design/tienda/9.1.1/`). Asistente por voz probado por el usuario en el Poco. Falta: probar el aviso de actualización en un teléfono con 9.1.0 o anterior; medir memoria y batería del manos libres.
