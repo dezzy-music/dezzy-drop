@@ -35,8 +35,8 @@ extensions.configure<ApplicationExtension> {
         applicationId = "com.dezzy.app"
         minSdk = 24
         targetSdk = 37
-        versionCode = 78
-        versionName = "9.1.0"
+        versionCode = 79
+        versionName = "9.1.1"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables.useSupportLibrary = true
@@ -437,6 +437,9 @@ dependencies {
     // already inside the line above; named here so the app can also see the providers' own classes (keep both versions equal)
     compileOnly("com.lagradost:library:4.9.1-e873fe0") { isTransitive = false }
     implementation(libs.newpipeextractor)
+    // the assistant hears its name and the orders inside the phone (Vosk, Apache 2.0); jna is what it is called through
+    implementation("com.alphacephei:vosk-android:0.3.75")
+    implementation("net.java.dev.jna:jna:5.18.1@aar")
     implementation("io.github.junkfood02.youtubedl-android:library:0.18.1")
     implementation("io.github.junkfood02.youtubedl-android:ffmpeg:0.18.1")
     implementation(libs.guava)

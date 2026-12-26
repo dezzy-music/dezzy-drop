@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="edit_home_add_cd">Dodaj kategorię z powrotem</string>
+    <string name="edit_home_hidden">Dodaj z powrotem</string>
+    <string name="edit_home_remove_cd">Usuń kategorię</string>
+    <string name="edit_home_reorder_cd">Przeciągnij, żeby zmienić kolejność</string>
+    <string name="edit_home_reset">Resetuj</string>
+    <string name="edit_home_subtitle">Przeciągnij, żeby zmienić kolejność, przesuń w lewo, żeby usunąć</string>
+    <string name="home_section_discover_feed">Kanał odkrywania</string>
+    <string name="home_section_recommendations">Wybrane dla Ciebie</string>
+    <string name="profiles_add_backup_question">Dodaj pytanie pomocnicze</string>
+    <string name="profiles_answer_hint">Twoja odpowiedź</string>
+    <string name="profiles_answer_wait">Zbyt wiele prób. Odczekaj chwilę i spróbuj ponownie.</string>
+    <string name="profiles_answer_wrong">Ta odpowiedź nie pasuje.</string>
+    <string name="profiles_backup_body">Jeśli zapomnisz kodu, odpowiedź pozwoli Ci wrócić.</string>
+    <string name="profiles_backup_question_hint">Pytanie, na które znasz odpowiedź tylko Ty</string>
+    <string name="profiles_backup_saved">Zapisano pytanie pomocnicze</string>
+    <string name="profiles_backup_title">Pytanie pomocnicze</string>
+    <string name="profiles_change_backup_question">Zmień pytanie pomocnicze</string>
+    <string name="profiles_change_passcode">Zmień kod</string>
+    <string name="profiles_create_new">Utwórz nowy profil</string>
+    <string name="profiles_create_title">Utwórz nowy profil</string>
+    <string name="profiles_delete_body">Jego biblioteka, historia, ustawienia, logowania i pobrane pliki zostaną usunięte z tego telefonu. Tej operacji nie można cofnąć.</string>
+    <string name="profiles_delete_last_body">To ostatni profil. Wszystko zostanie usunięte i Dezzy zacznie od nowa. Tej operacji nie można cofnąć.</string>
+    <string name="profiles_delete_passcode">Wpisz jego kod, żeby usunąć</string>
+    <string name="profiles_edit_home">Edytuj główną</string>
+    <string name="profiles_enter_passcode">Wpisz kod</string>
+    <string name="profiles_exported">Profil wyeksportowany</string>
+    <string name="profiles_forgot">Nie pamiętasz kodu?</string>
+    <string name="profiles_locked_cd">Ma kod</string>
+    <string name="profiles_mochy_page">Strona Dezzy</string>
+    <string name="profiles_or">lub</string>
+    <string name="profiles_passcode">Kod</string>
+    <string name="profiles_passcode_current">Wpisz obecny kod</string>
+    <string name="profiles_passcode_mismatch">Kody nie są takie same. Spróbuj ponownie.</string>
+    <string name="profiles_passcode_new">Wybierz 6-cyfrowy kod</string>
+    <string name="profiles_passcode_optional">Opcjonalnie, 6 cyfr. Zostaw puste, jeśli nie chcesz kodu.</string>
+    <string name="profiles_passcode_removed">Kod usunięty. Możesz ustawić nowy w Edycji profilu.</string>
+    <string name="profiles_passcode_removed_plain">Kod usunięty</string>
+    <string name="profiles_passcode_repeat">Wpisz go ponownie</string>
+    <string name="profiles_passcode_saved">Zapisano kod</string>
+    <string name="profiles_remove_passcode">Usuń kod</string>
+    <plurals name="profiles_seconds">
+        <item quantity="one">%1$d sekunda</item>
+        <item quantity="few">%1$d sekundy</item>
+        <item quantity="many">%1$d sekund</item>
+        <item quantity="other">%1$d sekundy</item>
+    </plurals>
+    <string name="profiles_set_passcode">Ustaw kod</string>
+    <string name="profiles_switch_to">przełącz na</string>
+    <string name="profiles_unnamed">Bez nazwy</string>
+    <string name="profiles_username_hint">Jak mamy Cię nazywać?</string>
+    <string name="profiles_wait">Zbyt wiele prób. Spróbuj ponownie za %1$s.</string>
+    <string name="profiles_whos_listening">Kto słucha?</string>
+    <plurals name="profiles_wrong_passcode">
+        <item quantity="one">To nie to. Jeszcze %1$d próba przed krótką przerwą.</item>
+        <item quantity="few">To nie to. Jeszcze %1$d próby przed krótką przerwą.</item>
+        <item quantity="many">To nie to. Jeszcze %1$d prób przed krótką przerwą.</item>
+        <item quantity="other">To nie to. Jeszcze %1$d próby przed krótką przerwą.</item>
+    </plurals>
+</resources>

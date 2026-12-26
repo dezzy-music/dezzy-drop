@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="open_map_unavailable">Mapa indisponível</string>
+    <string name="vault_biometric">Desbloquear com biometria</string>
+    <string name="vault_biometric_enable">Permitir biometria forte</string>
+    <string name="vault_password_button">Desbloquear com palavra-passe do cofre</string>
+    <string name="vault_password_change">Alterar palavra-passe</string>
+    <string name="vault_password_create">Criar palavra-passe do cofre</string>
+    <string name="vault_password_current">Palavra-passe atual</string>
+    <string name="vault_password_forgot">Esqueceste-te da palavra-passe?</string>
+    <string name="vault_password_help">Escolhe um PIN ou palavra-passe só para o cofre. Usa pelo menos 4 caracteres.</string>
+    <string name="vault_password_invalid">Usa pelo menos 4 caracteres e escreve a mesma palavra-passe duas vezes.</string>
+    <string name="vault_password_label">PIN ou palavra-passe do cofre</string>
+    <string name="vault_password_locked">O cofre está bloqueado. Usa a palavra-passe ou a biometria registada, se a ativaste.</string>
+    <string name="vault_password_repeat">Repetir palavra-passe</string>
+    <string name="vault_password_save_error">Não foi possível guardar a alteração do cofre. Tenta novamente.</string>
+    <string name="vault_password_wrong">A palavra-passe do cofre está incorreta.</string>
+    <string name="vault_reset_body">A palavra-passe não pode ser recuperada. Apagar o cofre elimina permanentemente todos os vídeos lá dentro. Depois podes definir uma nova palavra-passe.</string>
+    <string name="vault_reset_title">Apagar cofre</string>
+</resources>

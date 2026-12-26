@@ -81,7 +81,8 @@ import kotlinx.coroutines.launch
 import java.util.concurrent.TimeUnit
 
 internal fun openLiveChannel(context: Context, channel: LiveChannel) = context.startActivity(
-    Intent(context, LiveChannelActivity::class.java).putExtra("url", channel.url).putExtra("name", channel.name).putExtra("logo", channel.logo),
+    Intent(context, LiveChannelActivity::class.java).putExtra("url", channel.url).putExtra("name", channel.name).putExtra("logo", channel.logo)
+        .putExtra("group", channel.groupRes?.let(context::getString)),
 )
 
 /**
@@ -109,6 +110,7 @@ class LiveChannelActivity : ComponentActivity() {
     private val url by lazy { intent.getStringExtra("url").orEmpty() }
     private val name by lazy { intent.getStringExtra("name").orEmpty() }
     private val logo by lazy { intent.getStringExtra("logo") }
+    private val group by lazy { intent.getStringExtra("group") }
 
     override fun attachBaseContext(newBase: Context) {
         super.attachBaseContext(com.mochyy.mochymusic.i18n.AppLanguage.wrapActivityContext(newBase))
@@ -197,6 +199,19 @@ class LiveChannelActivity : ComponentActivity() {
                             Round(if (onTv) R.drawable.cast_connected else R.drawable.cast, R.string.livetv_cast) {
                                 CastHub.castChannel(this@LiveChannelActivity, url, name, logo)
                             }
+                        }
+                        Round(R.drawable.share, R.string.share) {
+                            // the card carries the name, the kind of channel and the logo; never the channel's address or the list's
+                            com.mochyy.mochymusic.ui.player.share.item.ItemShareActivity.open(
+                                this@LiveChannelActivity,
+                                com.mochyy.mochymusic.ui.player.share.item.ShareItem(
+                                    kind = com.mochyy.mochymusic.ui.player.share.item.ShareKind.TV,
+                                    title = name,
+                                    detail = group?.takeIf { it.isNotBlank() },
+                                    imageUrl = logo?.takeIf { it.startsWith("https://") && '?' !in it && '#' !in it && '@' !in it },
+                                    text = name,
+                                ),
+                            )
                         }
                     }
                     if (seen && !failed && !onTv) Box(

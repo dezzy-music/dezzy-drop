@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="flagship_back_ten">Indietro di 10 secondi</string>
+    <string name="flagship_forward_ten">Avanti di 10 secondi</string>
+    <string name="flagship_layout_queue_repeat">Con coda e ripeti</string>
+    <string name="flagship_layout_queue_repeat_caption">Coda e ripeti ai lati, play nel cerchio</string>
+    <string name="flagship_layout_ten">Con salti di 10 secondi</string>
+    <string name="flagship_layout_ten_caption">Salta di 10 secondi avanti o indietro, play nel cerchio</string>
+    <string name="flagship_layout_three">Indietro, play, avanti</string>
+    <string name="flagship_layout_three_caption">Tre grandi pulsanti senza altro intorno</string>
+    <string name="flagship_next">Brano successivo</string>
+    <string name="flagship_output_bluetooth">Bluetooth</string>
+    <string name="flagship_output_change">Cambia dove suona la musica</string>
+    <string name="flagship_output_hdmi">HDMI</string>
+    <string name="flagship_output_speaker">Altoparlante interno</string>
+    <string name="flagship_output_usb">Audio USB</string>
+    <string name="flagship_output_wired">Cuffie con cavo</string>
+    <string name="flagship_previous">Brano precedente</string>
+    <string name="flagship_volume">Volume</string>
+</resources>

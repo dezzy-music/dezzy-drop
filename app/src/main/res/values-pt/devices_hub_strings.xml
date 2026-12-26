@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="devices_hub_back_here">Voltar a este telemóvel</string>
+    <string name="devices_hub_bluetooth">Também por Bluetooth</string>
+    <string name="devices_hub_bluetooth_here">Ligado a este telemóvel</string>
+    <string name="devices_hub_from_other">Ou a partir do outro dispositivo</string>
+    <string name="devices_hub_here">A tocar aqui</string>
+    <string name="devices_hub_open_detail">Telemóveis, computadores e TVs, tudo num só lugar</string>
+    <string name="devices_hub_remote_off">Ativa o controlo remoto em Opções</string>
+    <string name="devices_hub_title">Dispositivos</string>
+    <string name="devices_hub_tv_note">Chromecast e TVs Roku não precisam de código. Aparecem sozinhos no radar.</string>
+</resources>

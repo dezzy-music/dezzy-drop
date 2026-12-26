@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="import_notice_added">
+        <item quantity="one">Aggiunto %1$d nuovo brano a “%2$s”</item>
+        <item quantity="other">Aggiunti %1$d nuovi brani a “%2$s”</item>
+    </plurals>
+    <plurals name="import_notice_added_missing">
+        <item quantity="one">Aggiunto %1$d nuovo brano a “%2$s”. %3$d altro non trovato su YouTube Music</item>
+        <item quantity="other">Aggiunti %1$d nuovi brani a “%2$s”. %3$d altri non trovati su YouTube Music</item>
+    </plurals>
+    <string name="import_notice_channel">Importazione musica</string>
+    <string name="import_notice_finished">Importazione completata</string>
+    <string name="import_notice_many_added">Nuovi brani aggiunti: %1$d; playlist aggiornate: %2$d</string>
+    <plurals name="import_notice_many_current">
+        <item quantity="one">La tua %1$d playlist importata è aggiornata</item>
+        <item quantity="other">Le tue %1$d playlist importate sono aggiornate</item>
+    </plurals>
+    <string name="import_notice_many_failed">Impossibile risincronizzare %1$s</string>
+    <string name="import_notice_matched">Abbinati %1$d su %2$d brani</string>
+    <plurals name="import_notice_missing">
+        <item quantity="one">Impossibile trovare %1$d nuovo brano su YouTube Music</item>
+        <item quantity="other">Impossibile trovare %1$d nuovi brani su YouTube Music</item>
+    </plurals>
+    <string name="import_notice_resync_failed">Impossibile risincronizzare “%1$s”. %2$s</string>
+    <string name="import_notice_up_to_date">“%1$s” è aggiornata</string>
+    <string name="media_info_copied">%1$s copiato</string>
+    <string name="update_notice_available">È uscito Dezzy %1$s</string>
+    <string name="update_notice_details">Tocca per vedere le novità.</string>
+</resources>

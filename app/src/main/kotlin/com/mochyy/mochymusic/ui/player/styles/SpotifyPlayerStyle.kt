@@ -48,7 +48,7 @@ internal fun SpotifyPlayerStyle(actions: StyleActions, modifier: Modifier, previ
             landscape, insets,
             cover = {
                 OpenSquare(Modifier.fillMaxSize()) { _ ->
-                    OpenCover(carousel, track.artwork, Modifier.fillMaxSize().shadow(16.dp, RoundedCornerShape(8.dp)).clip(RoundedCornerShape(8.dp)))
+                    OpenCover(carousel, track.artwork, Modifier.fillMaxSize().squareOnly { shadow(16.dp, RoundedCornerShape(8.dp)).clip(RoundedCornerShape(8.dp)) })
                 }
             },
             controls = {

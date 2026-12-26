@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pe_bg_black">Preto</string>
+    <string name="pe_bg_blur">Capa desfocada</string>
+    <string name="pe_bg_canvas">Capa animada</string>
+    <string name="pe_bg_gradient">Gradiente da capa</string>
+    <string name="pe_buttons_round">Redondos</string>
+    <string name="pe_choice_desc">%1$s, de %2$s</string>
+    <string name="pe_cover_canvas">Capa animada</string>
+    <string name="pe_cover_disc_cover">Disco impresso com a capa</string>
+    <string name="pe_cover_round_disc">Disco com a capa na etiqueta</string>
+    <string name="pe_cover_square">Quadrada</string>
+    <string name="pe_cover_turntable">Gira-discos</string>
+    <string name="pe_extras_icons">Ícones</string>
+    <string name="pe_extras_none">Nenhum</string>
+    <string name="pe_extras_volume">Volume</string>
+    <string name="pe_original">O original</string>
+    <string name="pe_part_desc">%1$s, toca para mudar</string>
+    <string name="pe_reset_all">Repor tudo</string>
+    <string name="pe_slot_background">Fundo</string>
+    <string name="pe_slot_buttons">Botões</string>
+    <string name="pe_slot_cover">Capa</string>
+    <string name="pe_slot_extras">Atalhos</string>
+    <string name="pe_slot_title">Título</string>
+    <string name="pe_tag_dezzy">Dezzy</string>
+    <string name="pe_tag_mochy">Mochy</string>
+    <string name="pe_title_big">Grande</string>
+    <string name="pe_title_center">Centrado</string>
+    <string name="pe_title_left">Esquerda</string>
+</resources>

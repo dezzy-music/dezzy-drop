@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="txt_c_answered">%1$s відповів %2$d</string>
+    <string name="txt_c_asking_for_the_stream">Запит потоку…</string>
+    <string name="txt_c_didn_t_answer">%1$s не відповів</string>
+    <string name="txt_c_find_the_song">Знайти пісню</string>
+    <string name="txt_c_lol_nice_try">ха-ха, гарна спроба</string>
+    <string name="txt_c_no_matching_recording_of">Немає відповідного запису «%1$s»</string>
+    <string name="txt_c_no_matching_recording_on">Немає відповідного запису на %1$s</string>
+    <string name="txt_c_not_on">Немає на %1$s</string>
+    <string name="txt_c_searching">Пошук у %1$s…</string>
+</resources>

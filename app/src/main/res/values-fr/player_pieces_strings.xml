@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="player_double_tap_cover">Double appui sur la pochette</string>
+    <string name="player_double_tap_pause">Pause ou reprise</string>
+    <string name="player_double_tap_like">Aimer le titre</string>
+    <string name="player_double_tap_nothing">Rien</string>
+    <string name="player_double_tap_pause_desc">Met la musique en pause ou la reprend</string>
+    <string name="player_double_tap_like_desc">Envoie un cœur et aime le titre ; ne retire jamais un j’aime</string>
+    <string name="player_double_tap_nothing_desc">Le double appui ne fait rien</string>
+</resources>

@@ -14,6 +14,9 @@ sealed interface QrVerdict {
     /** A valid Dezzy link code, already cleaned (8 characters). */
     data class Code(val code: String) : QrVerdict
 
+    /** A shared card's code (dezzy://open or dezzy-tele.vercel.app/a), already checked; [link] is the text to open. */
+    data class Item(val link: String) : QrVerdict
+
     /** A QR that is not Dezzy's. */
     data object Foreign : QrVerdict
 }
@@ -61,9 +64,10 @@ object ConnectQr {
         return Triple(out, w, h)
     }
 
-    /** Accepts only `dezzy://link?c=CODE` or a bare valid code; any other text is [QrVerdict.Foreign]. */
+    /** Accepts `dezzy://link?c=CODE`, a bare valid code or a shared card's link; any other text is [QrVerdict.Foreign]. */
     fun classify(text: String): QrVerdict {
         val trimmed = text.trim()
+        if (com.mochyy.mochymusic.ui.player.share.item.ShareLinks.parse(trimmed) != null) return QrVerdict.Item(trimmed)
         val isLink = trimmed.startsWith("dezzy://link", ignoreCase = true)
         if (!isLink && "://" in trimmed) return QrVerdict.Foreign
         return DesktopLink.parseCode(trimmed)?.let { QrVerdict.Code(it) } ?: QrVerdict.Foreign

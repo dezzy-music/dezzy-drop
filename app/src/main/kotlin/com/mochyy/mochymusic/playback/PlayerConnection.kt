@@ -491,6 +491,16 @@ class PlayerConnection(
         studioRequests.value = System.nanoTime()
     }
 
+    /** asks the open player to show the song's lyrics; from the assistant */
+    val lyricsRequests = kotlinx.coroutines.flow.MutableStateFlow(0L)
+
+    fun requestLyrics() {
+        lyricsRequests.value = System.nanoTime()
+    }
+
+    /** true while the buttons go to another phone */
+    val steersAway: Boolean get() = steering() != null
+
     /** Crossmix's decisions as they happen, for its test tools */
     val crossmixStatus: kotlinx.coroutines.flow.SharedFlow<String> = service.crossmixStatus
 

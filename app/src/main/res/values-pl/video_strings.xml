@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="artist_view_channel">Zobacz kanał</string>
+    <string name="channel_open_in_music">Otwórz w Muzyce</string>
+    <string name="library_downloaded_videos">Pobrane filmy</string>
+    <string name="library_downloaded_videos_search">Szukaj pobranych filmów</string>
+    <string name="search_see_more_in_videos">Zobacz więcej w Wideo</string>
+    <string name="vid_import_youtube_account_action">Importuj</string>
+    <string name="vid_import_youtube_account_done">Zaimportowano: %1$s</string>
+    <string name="vid_import_youtube_account_header">Konto YouTube</string>
+    <string name="vid_import_youtube_account_history">Historia YouTube</string>
+    <string name="vid_import_youtube_account_importing">Importowanie z YouTube…</string>
+    <string name="vid_import_youtube_account_not_signed_in">Najpierw zaloguj się na konto YouTube w Ustawieniach → Konto.</string>
+    <string name="vid_import_youtube_account_playlists">Playlisty wideo</string>
+    <string name="vid_import_youtube_account_summary">Kopiuj subskrypcje, playlisty, polubienia, Do obejrzenia i opcjonalnie historię</string>
+    <string name="vid_import_youtube_account_title">Przenieś z konta YouTube</string>
+    <string name="videos_coming_soon">Wkrótce</string>
+    <string name="videos_credit_flow">Wideo oparte na Flow autorstwa A-EDev</string>
+    <string name="videos_drawer_channels">Twoje kanały</string>
+    <string name="videos_drawer_downloads">Pobrane</string>
+    <string name="videos_drawer_menu">Menu</string>
+    <string name="videos_drawer_settings">Ustawienia wideo</string>
+    <string name="videos_drawer_shorts">Shorts</string>
+    <string name="watch_in_videos">Obejrzyj w Wideo</string>
+    <string name="watch_in_videos_not_found">Nie znaleziono wideo dla tego utworu</string>
+</resources>

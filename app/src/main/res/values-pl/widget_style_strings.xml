@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="customise_widgets">Widżety</string>
+    <string name="wst_add">Dodaj do ekranu głównego</string>
+    <string name="wst_back">Wstecz</string>
+    <string name="wst_background">Tło</string>
+    <string name="wst_bg_clear">Przezroczyste</string>
+    <string name="wst_bg_cover">Okładka</string>
+    <string name="wst_bg_dark">Ciemne</string>
+    <string name="wst_bg_light">Jasne</string>
+    <string name="wst_continue">Kontynuuj</string>
+    <string name="wst_controls">Sterowanie</string>
+    <string name="wst_cover">Okładka</string>
+    <string name="wst_disc">Płyta</string>
+    <string name="wst_full_cover">Pełna okładka</string>
+    <string name="wst_idle_hint">Stuknij, aby kontynuować z %1$s</string>
+    <string name="wst_idle_title">Nic nie gra</string>
+    <string name="wst_like">Polub</string>
+    <string name="wst_like_button">Przycisk polubienia</string>
+    <string name="wst_lyrics">Tekst</string>
+    <string name="wst_mini">Mini</string>
+    <string name="wst_open">Wybierz widżet</string>
+    <string name="wst_open_desc">Umieść swoją muzykę na ekranie głównym w ulubionym stylu</string>
+    <string name="wst_pause">Pauza</string>
+    <string name="wst_pin_unsupported">Twój telefon nie pozwala aplikacjom dodawać widżetów. Przytrzymaj ekran główny, otwórz Widżety i wybierz Dezzy.</string>
+    <string name="wst_play">Odtwórz</string>
+    <string name="wst_polaroid">Polaroid</string>
+    <string name="wst_preview_hint">Tak będzie wyglądać na Twoim ekranie</string>
+    <string name="wst_progress_bar">Pasek postępu</string>
+    <string name="wst_recent">Ostatnie</string>
+    <string name="wst_recent_hint">Stuknij, aby odtworzyć</string>
+    <string name="wst_recent_title">Słuchaj dalej</string>
+    <string name="wst_save">Zapisz</string>
+    <string name="wst_shuffle">Losowo</string>
+    <string name="wst_size_bar">Pasek</string>
+    <string name="wst_size_large">Duży</string>
+    <string name="wst_size_square">Kwadrat</string>
+    <string name="wst_subtitle">Pokazuje, co gra</string>
+    <string name="wst_title">Styl widżetu</string>
+    <string name="wst_vinyl">Winyl</string>
+</resources>

@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="cbg_change">Dəyiş</string>
-    <string name="cbg_clip_coming_soon">Tezliklə</string>
     <string name="cbg_source_gallery">Qalereya</string>
     <string name="cbg_source_pinterest">Pinterest</string>
     <string name="cbg_pick_media">Şəkil və ya video seç</string>
@@ -12,7 +11,6 @@
     <string name="cbg_pinterest_placeholder">https://pin.it/…</string>
     <string name="cbg_pinterest_apply">Pini tətbiq et</string>
     <string name="cbg_pinterest_error">Bu pindən şaquli şəkil və ya video yükləmək olmadı</string>
-    <string name="cbg_clip_coming_soon_desc">Tezliklə burada qısa şaquli Kliplərdən və ya mahnı Canvas-larından istifadə edə biləcəksiniz.</string>
     <string name="cbg_scrim_title">Mətnin arxasını tündləşdir</string>
     <string name="cbg_glass_title">Kart şüşəsi</string>
     <string name="cbg_colors_title">Rənglər arxa fondan</string>
@@ -26,7 +24,6 @@
     <string name="cbg_vertical_badge">Yalnız şaquli · 9:16</string>
     <string name="cbg_mode_image">Mənim şəklim</string>
     <string name="cbg_from">Haradan götürək?</string>
-    <string name="cbg_source_canvas">Mahnı Canvas-ı</string>
     <string name="cbg_photo">Foto</string>
     <string name="cbg_video">Video</string>
     <string name="cbg_mood">Əhval</string>
@@ -39,4 +36,33 @@
     <string name="cbg_mood_full">Tam</string>
     <string name="cbg_fine_tune">Dəqiq tənzimləmə</string>
     <string name="cbg_fine_tune_summary">Mətn arxası qaraltma %1$d%%, şüşə %2$d%%</string>
+    <string name="cbg_source_canvas">Canvas və kliplər</string>
+    <string name="cbg_live_song">Səslənən mahnı</string>
+    <string name="cbg_live_clip">Sabit bir klip</string>
+    <string name="cbg_live_active">Canvas aktivdir</string>
+    <string name="cbg_live_nothing">Mahnı qoşun və fonu burada görünəcək</string>
+    <string name="cbg_live_has_canvas">Canvas var</string>
+    <string name="cbg_live_searching">Canvas axtarılır…</string>
+    <string name="cbg_live_no_canvas">Canvas yoxdur</string>
+    <string name="cbg_live_waits_wifi">Canvas Wi-Fi ilə yüklənəcək</string>
+    <string name="cbg_live_square">Kvadrat</string>
+    <string name="cbg_live_vertical">Şaquli</string>
+    <string name="cbg_live_fallback">Mahnının Canvas-ı yoxdursa</string>
+    <string name="cbg_live_fallback_cover">Bulanıq üz qabığı</string>
+    <string name="cbg_live_no_image">Hələ şəkil seçməmisiniz. Hələlik bulanıq üz qabığını görəcəksiniz.</string>
+    <string name="cbg_live_wifi">Canvas-ı yalnız Wi-Fi ilə yüklə</string>
+    <string name="cbg_live_wifi_desc">Artıq gördükləriniz telefonda saxlanılır</string>
+    <string name="cbg_live_module_title">Canvas modulu çatışmır</string>
+    <string name="cbg_live_module_desc">Hələlik hərəkət edən bulanıq üz qabığını görəcəksiniz. Hər mahnının videosunu görmək üçün modul quraşdırın.</string>
+    <string name="cbg_live_module_open">Modullara bax</string>
+    <string name="cbg_clip_pick">Klip seç</string>
+    <string name="cbg_clip_change">Klipi dəyiş</string>
+    <string name="cbg_clip_recent">Son kliplər</string>
+    <string name="cbg_clip_trim">3-15 saniyəlik hissəni kəsin</string>
+    <string name="cbg_clip_hint">Kəsik hiss olunmadan və həmişə səssiz təkrarlanır.</string>
+    <string name="cbg_clip_preparing">Klipiniz hazırlanır…</string>
+    <string name="cbg_clip_failed">Bu videonu gətirmək mümkün olmadı</string>
+    <string name="cbg_clip_ready">İndi tətbiqinizin fonudur</string>
+    <string name="cbg_clip_use">Fon kimi istifadə et</string>
+    <string name="cbg_clip_use_desc">Hissəni seçin, vəssalam</string>
 </resources>

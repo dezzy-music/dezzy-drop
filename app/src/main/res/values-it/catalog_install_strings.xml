@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ext_adult_left_out">Le estensioni con contenuti per adulti sono escluse.</string>
+    <string name="ext_catalog_empty">Questo catalogo non ha estensioni da installare.</string>
+    <string name="ext_install_all">Installa tutto il catalogo (%1$d)</string>
+    <string name="ext_install_failed">Impossibile installare nulla. Controlla la connessione e riprova.</string>
+    <string name="ext_install_some">%1$d su %2$d installate. Puoi riprovare con le altre.</string>
+    <string name="ext_installing">Installazione %1$d di %2$d</string>
+    <string name="ext_installing_body">Al termine, film e serie si aprono da soli.</string>
+    <string name="ext_not_installed">Il suo catalogo non è ancora installato</string>
+    <string name="ext_paste">Incolla</string>
+    <string name="ext_watch">Guarda film e serie</string>
+    <string name="tv_channels">Canali TV</string>
+</resources>

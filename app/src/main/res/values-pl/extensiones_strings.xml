@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ext_add_link">Dodaj inne z linku</string>
+    <string name="ext_added">Dodane przez Ciebie</string>
+    <string name="ext_added_ok">Dodano.</string>
+    <string name="ext_author">Autor</string>
+    <string name="ext_banner_down">%1$s nie odpowiada</string>
+    <string name="ext_card_body">Dezzy dodał je za Ciebie. Możesz dowolne wyłączyć.</string>
+    <string name="ext_card_ok">Rozumiem</string>
+    <string name="ext_card_title">Dołączone rozszerzenia są gotowe</string>
+    <string name="ext_catalog_failed">Nie udało się załadować katalogu.</string>
+    <string name="ext_checking">Sprawdzanie…</string>
+    <string name="ext_chip">Rozszerzenia</string>
+    <string name="ext_included">Dołączone</string>
+    <string name="ext_languages">Języki</string>
+    <string name="ext_link_hint">Wklej link do rozszerzenia</string>
+    <string name="ext_link_invalid">Ten link nie jest prawidłowym rozszerzeniem.</string>
+    <string name="ext_no_response">Brak odpowiedzi</string>
+    <string name="ext_none_body">Dezzy nie zawiera treści. Dodaj rozszerzenie z linku, a to, co widzisz, zależy od niego.</string>
+    <string name="ext_none_title">Nic jeszcze nie dołączono</string>
+    <string name="ext_open_stream">Otwórz Stream</string>
+    <plurals name="ext_plugins_count">
+        <item quantity="one">%1$d wtyczka</item>
+        <item quantity="few">%1$d wtyczki</item>
+        <item quantity="many">%1$d wtyczek</item>
+        <item quantity="other">%1$d wtyczki</item>
+    </plurals>
+    <string name="ext_reply_ms">Odpowiedź w %1$d ms</string>
+    <string name="ext_responds">Odpowiada</string>
+    <string name="ext_test">Testuj</string>
+    <string name="ext_title">Rozszerzenia filmów i seriali</string>
+    <string name="ext_turn_off">Wyłącz</string>
+    <string name="ext_view_catalog">Zobacz katalog</string>
+</resources>

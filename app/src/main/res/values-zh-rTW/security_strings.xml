@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="security_allow_http">允許 HTTP</string>
+    <string name="security_allow_http_desc">允許模組以純 HTTP 連線至此手機（如 Termux），或家用區網與 Tailscale 伺服器。網際網路一律維持 HTTPS，且此手機上的模組僅能連線至新增時的單一連接埠。</string>
+    <string name="security_block_audio">封鎖音訊錄製</string>
+    <string name="security_block_audio_desc">螢幕錄影與其他應用程式只會錄到靜音，不會錄到你的音樂。即時字幕仍可運作。</string>
+    <string name="security_passcode_lock">密碼鎖定</string>
+    <string name="security_passcode_lock_desc">每次開啟 Dezzy 時要求輸入個人檔案密碼，通知欄中的音樂會繼續播放。</string>
+    <string name="security_section_lock">鎖定</string>
+    <string name="security_settings">安全性與隱私權</string>
+</resources>

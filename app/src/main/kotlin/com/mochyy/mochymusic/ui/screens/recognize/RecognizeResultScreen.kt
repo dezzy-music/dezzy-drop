@@ -51,6 +51,9 @@ import androidx.navigation.NavController
 import com.mochyy.mochymusic.LocalDatabase
 import com.mochyy.mochymusic.LocalPlayerConnection
 import com.mochyy.mochymusic.R
+import com.mochyy.mochymusic.ui.player.share.item.ItemShare
+import com.mochyy.mochymusic.ui.player.share.item.ShareItem
+import com.mochyy.mochymusic.ui.player.share.item.ShareKind
 import com.mochyy.mochymusic.db.entities.RecognitionHistory
 import com.mochyy.mochymusic.lyrics.LyricsEntry
 import com.mochyy.mochymusic.lyrics.LyricsUtils
@@ -130,8 +133,16 @@ private fun ResultStage(navController: NavController, entry: RecognitionHistory,
             context.getString(R.string.recognize_share_text, entry.title, entry.artist),
             entry.shazamUrl?.takeIf { it.isNotBlank() },
         ).joinToString("\n")
-        val send = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text)
-        runCatching { context.startActivity(Intent.createChooser(send, shareLabel).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
+        ItemShare.open(
+            ShareItem(
+                kind = ShareKind.RECOGNIZED,
+                title = entry.title,
+                subtitle = entry.artist,
+                imageUrl = cover,
+                open = mapOf("q" to "${entry.title} ${entry.artist}".trim().take(150)),
+                text = text,
+            ),
+        )
     }
 
     // where the song outside goes, once a second, until it would have ended

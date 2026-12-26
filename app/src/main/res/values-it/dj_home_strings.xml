@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dj_card_end_body">La musica continua, il DJ smette solo di parlare.</string>
+    <string name="dj_card_end_title">Terminare la sessione?</string>
+    <string name="dj_card_first_body">Creo sessioni da ciò che ascolti e parlo tra i brani. Usi le tue chiavi API.</string>
+    <string name="dj_card_first_label">Conosci il tuo DJ</string>
+    <string name="dj_card_first_short">Con le tue chiavi</string>
+    <string name="dj_card_first_title">Ciao, sono\nil tuo DJ</string>
+    <string name="dj_card_follows">In arrivo: %1$s.</string>
+    <string name="dj_card_join3">%1$s, %2$s e %3$s</string>
+    <string name="dj_card_keep">Continua</string>
+    <string name="dj_card_meet">Conoscimi</string>
+    <string name="dj_card_mood_cd">Scegli umore, ora %1$s</string>
+    <string name="dj_card_offline_body">Riproduco la tua musica salvata e torno con la voce quando c\'è rete.</string>
+    <string name="dj_card_offline_none">Connettiti per far creare la sessione al DJ</string>
+    <string name="dj_card_offline_short">La musica salvata continua</string>
+    <string name="dj_card_offline_start">Inizia con musica salvata</string>
+    <string name="dj_card_offline_tag">Il tuo DJ · %1$s · offline</string>
+    <string name="dj_card_offline_title">Nessuna connessione</string>
+    <string name="dj_card_on_air">In onda · %1$s</string>
+    <string name="dj_card_open">Apri cabina</string>
+    <string name="dj_card_open_cd">Il tuo DJ, apri la cabina</string>
+    <string name="dj_card_tagline">Il tuo DJ · %1$s</string>
+    <plurals name="dj_card_talk_in">
+        <item quantity="one">Parlerò di nuovo tra %1$d brano.</item>
+        <item quantity="other">Parlerò di nuovo tra %1$d brani.</item>
+    </plurals>
+    <string name="dj_card_today">Oggi metto %1$s.</string>
+    <string name="dj_card_today_none">Creo la sessione da ciò che ascolti.</string>
+    <string name="dj_card_today_short">Oggi: %1$s e altri %2$d</string>
+    <string name="dj_card_today_short_one">Oggi: %1$s</string>
+</resources>

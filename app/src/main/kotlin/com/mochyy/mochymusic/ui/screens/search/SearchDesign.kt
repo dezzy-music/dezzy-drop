@@ -114,7 +114,7 @@ object SearchColors {
 
     fun page(pureBlack: Boolean): Color {
         val bgCfg = com.mochyy.mochymusic.ui.theme.CustomBackgroundStore.config.value
-        if (bgCfg.enabled && !bgCfg.localFilePath.isNullOrBlank()) return Color.Transparent
+        if (bgCfg.shows) return Color.Transparent
         return if (pureBlack && com.mochyy.mochymusic.ui.theme.AppThemeState.palette.isDark) Color.Black
         else com.mochyy.mochymusic.ui.theme.AppThemeState.palette.page
     }

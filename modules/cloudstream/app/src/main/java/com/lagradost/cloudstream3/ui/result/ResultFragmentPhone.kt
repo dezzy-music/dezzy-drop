@@ -1032,6 +1032,24 @@ open class ResultFragmentPhone : BaseFragment<FragmentResultSwipeBinding>(
                         }
 
                         resultShare.setOnClickListener {
+                            // the host may show its own share card; it only gets the title, year, length, rating and a poster
+                            val card = ShareCardBridge.open
+                            if (card != null) {
+                                val ctx = root.context
+                                val sent = runCatching {
+                                    card(
+                                        ctx,
+                                        ShareCardInfo(
+                                            title = d.title,
+                                            year = d.yearText?.asStringNull(ctx),
+                                            duration = d.durationText?.asStringNull(ctx),
+                                            rating = d.ratingText?.asStringNull(ctx),
+                                            poster = d.posterImage?.takeIf { d.posterHeaders.isNullOrEmpty() },
+                                        ),
+                                    )
+                                }.getOrDefault(false)
+                                if (sent) return@setOnClickListener
+                            }
                             try {
                                 val i = Intent(Intent.ACTION_SEND)
                                 val nameBase64 =

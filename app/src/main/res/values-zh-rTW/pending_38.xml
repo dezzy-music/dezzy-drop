@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="open_map_unavailable">地圖無法使用</string>
+    <string name="vault_biometric">以生物辨識解鎖</string>
+    <string name="vault_biometric_enable">允許強生物辨識</string>
+    <string name="vault_password_button">以保險庫密碼解鎖</string>
+    <string name="vault_password_change">變更密碼</string>
+    <string name="vault_password_create">建立保險庫密碼</string>
+    <string name="vault_password_current">目前密碼</string>
+    <string name="vault_password_forgot">忘記密碼了嗎？</string>
+    <string name="vault_password_help">為你的保險庫選擇專屬 PIN 碼或密碼（至少 4 個字元）。</string>
+    <string name="vault_password_invalid">請使用至少 4 個字元，並輸入兩次相同的密碼。</string>
+    <string name="vault_password_label">保險庫 PIN 碼或密碼</string>
+    <string name="vault_password_locked">保險庫已鎖定。請輸入密碼，或使用已啟用的生物辨識解鎖。</string>
+    <string name="vault_password_repeat">重複輸入密碼</string>
+    <string name="vault_password_save_error">無法儲存保險庫變更，請再試一次。</string>
+    <string name="vault_password_wrong">保險庫密碼不正確。</string>
+    <string name="vault_reset_body">無法復原密碼。清除保險庫會永久刪除裡面的所有影片，之後可重新設定新密碼。</string>
+    <string name="vault_reset_title">清除保險庫</string>
+</resources>

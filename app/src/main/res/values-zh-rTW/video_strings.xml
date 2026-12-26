@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="artist_view_channel">檢視頻道</string>
+    <string name="channel_open_in_music">在音樂中開啟</string>
+    <string name="library_downloaded_videos">已下載的影片</string>
+    <string name="library_downloaded_videos_search">搜尋已下載的影片</string>
+    <string name="search_see_more_in_videos">在影片中查看更多</string>
+    <string name="vid_import_youtube_account_done">已匯入：%1$s</string>
+    <string name="vid_import_youtube_account_header">YouTube 帳號</string>
+    <string name="vid_import_youtube_account_history">YouTube 觀看記錄</string>
+    <string name="vid_import_youtube_account_importing">正在從 YouTube 匯入…</string>
+    <string name="vid_import_youtube_account_not_signed_in">請先在「設定 → 帳號」登入你的 YouTube 帳號。</string>
+    <string name="vid_import_youtube_account_subscriptions">訂閱內容</string>
+    <string name="vid_import_youtube_account_summary">複製訂閱、播放清單、按讚、稍後觀看與選用觀看記錄</string>
+    <string name="vid_import_youtube_account_title">從我的 YouTube 帳號匯入</string>
+    <string name="videos_coming_soon">即將推出</string>
+    <string name="videos_credit_flow">影片功能基於 A-EDev 的 Flow</string>
+    <string name="videos_drawer_channels">你的頻道</string>
+    <string name="videos_drawer_settings">影片設定</string>
+    <string name="videos_drawer_shorts">Shorts</string>
+    <string name="videos_drawer_subscriptions">訂閱內容</string>
+    <string name="watch_in_videos">在影片中觀看</string>
+    <string name="watch_in_videos_not_found">找不到此歌曲的影片</string>
+</resources>

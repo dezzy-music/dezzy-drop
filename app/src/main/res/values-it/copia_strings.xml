@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="copia_counts">%1$d playlist, %2$d brani</string>
+    <string name="copia_failed">Interrotta. Riprenderà quando il computer torna online.</string>
+    <string name="copia_last">Ultima copia: %1$s</string>
+    <string name="copia_never">In attesa della prima copia</string>
+    <string name="copia_now">Copia ora</string>
+    <string name="copia_off">Spenta. Nulla viene copiato.</string>
+    <string name="copia_running">Copia… %1$d di %2$d</string>
+    <string name="copia_toggle_sub">Playlist, brani salvati, album, artisti, cronologia, radio, podcast e audiolibri vengono copiati sul computer, poi solo le modifiche. Mai password o chiavi.</string>
+    <string name="copia_toggle_title">Copia di tutto il telefono</string>
+    <string name="sigue_moved_sub">Tocca per riportarlo qui</string>
+    <string name="sigue_moved_title">Spostato sul PC</string>
+</resources>

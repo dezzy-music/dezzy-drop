@@ -1716,7 +1716,7 @@
     <string name="vid_content_settings_related_card_full_width_desc">Duża miniatura z tytułem poniżej</string>
     <string name="vid_content_settings_related_card_style_subtitle">Wybierz sposób wyświetlania polecanych filmów w panelu odtwarzacza</string>
     <string name="vid_content_settings_related_card_style_title">Wygląd Polecanych Filmów</string>
-    <string name="vid_content_settings_remove_watched_watch_later_subtitle">Usuń filmy z Watch później, gdy je skończysz</string>
+    <string name="vid_content_settings_remove_watched_watch_later_subtitle">Usuń filmy z Do obejrzenia, gdy je skończysz</string>
     <string name="vid_content_settings_remove_watched_watch_later_title">Usuń obejrzane filmy</string>
     <string name="vid_content_settings_restored_music_mini_player_subtitle">Wznawia i wyświetla ostatnio odtwarzany utwór zaraz po przywróceniu</string>
     <string name="vid_content_settings_restored_music_mini_player_title">Automatyczne wznawianie miniodtwarzacza</string>

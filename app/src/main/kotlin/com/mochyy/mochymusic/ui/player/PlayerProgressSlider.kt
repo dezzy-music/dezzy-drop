@@ -150,15 +150,20 @@ fun PlayerProgressSlider(
     }
     val transport = playerConnection.uiState.transportState.collectAsState()
     val transportState = transport.value
-    val seekBarStyle by com.mochyy.mochymusic.utils.rememberEnumPreference(
+    val savedSeekBarStyle by com.mochyy.mochymusic.utils.rememberEnumPreference(
         com.mochyy.mochymusic.constants.SeekBarStyleKey,
         com.mochyy.mochymusic.ui.component.SeekBarStyle.DEFAULT,
     )
+    // a bar swapped in a design's piece editor wins over the saved one, without writing it
+    val seekBarStyle = com.mochyy.mochymusic.ui.player.pieces.LocalPlayerPieces.current.bar ?: savedSeekBarStyle
 
     // the material 3 bars follow the artwork palette while the plain and default bars stay white so they keep working over any cover
     val artworkColor = com.mochyy.mochymusic.LocalArtworkColor.current
     val isM3Bar = seekBarStyle == com.mochyy.mochymusic.ui.component.SeekBarStyle.M3_EXPRESSIVE ||
-        seekBarStyle == com.mochyy.mochymusic.ui.component.SeekBarStyle.M3_EXPRESSIVE_LINE
+        seekBarStyle == com.mochyy.mochymusic.ui.component.SeekBarStyle.M3_EXPRESSIVE_LINE ||
+        seekBarStyle.isDezzy
+    // the Dezzy star sky and aurora ribbons stay the same for a song
+    val songSeed = playerConnection.mediaMetadata.collectAsState().value?.id.hashCode()
     val barActiveColor = if (isM3Bar) {
         com.mochyy.mochymusic.ui.theme.ArtworkPalette.from(artworkColor).accent
     } else {
@@ -242,6 +247,7 @@ fun PlayerProgressSlider(
                     loading = showBuffering,
                     clockRunning = active,
                     expandProvider = { expand.value },
+                    seed = songSeed,
                 )
             },
             modifier = Modifier
@@ -300,15 +306,21 @@ fun PlayerProgressSlider(
 // the bar at rest with the user's own bar style, for setup's tutorial, where nothing is playing to read a position from
 @Composable
 internal fun SeekBarStill(fraction: Float, elapsed: String, remaining: String, modifier: Modifier = Modifier) {
-    val seekBarStyle by com.mochyy.mochymusic.utils.rememberEnumPreference(
+    val savedSeekBarStyle by com.mochyy.mochymusic.utils.rememberEnumPreference(
         com.mochyy.mochymusic.constants.SeekBarStyleKey,
         com.mochyy.mochymusic.ui.component.SeekBarStyle.DEFAULT,
     )
+    val seekBarStyle = com.mochyy.mochymusic.ui.player.pieces.LocalPlayerPieces.current.bar ?: savedSeekBarStyle
+    val stillColor = if (seekBarStyle.isDezzy) {
+        com.mochyy.mochymusic.ui.theme.ArtworkPalette.from(com.mochyy.mochymusic.LocalArtworkColor.current).accent
+    } else {
+        Color.White
+    }
     Column(modifier = modifier.fillMaxWidth()) {
         com.mochyy.mochymusic.ui.component.SeekBarTrack(
             style = seekBarStyle,
             fraction = fraction,
-            activeColor = Color.White,
+            activeColor = stillColor,
             inactiveColor = Color.White.copy(alpha = 0.24f),
             animateWave = false,
             modifier = Modifier

@@ -115,6 +115,8 @@ fun FirmaLibraryScreen(
 ) {
     val playerConnection = LocalPlayerConnection.current
     val menuState = LocalMenuState.current
+    // the playing song or a clip moves behind the whole app: the page lets it through
+    val appWallpaper by com.mochyy.mochymusic.ui.theme.CustomBackgroundStore.config.collectAsState()
     val cs = MaterialTheme.colorScheme
 
     val songs by viewModel.songs.collectAsState()
@@ -212,7 +214,7 @@ fun FirmaLibraryScreen(
         ),
         modifier = Modifier
             .fillMaxSize()
-            .background(cs.background),
+            .background(if (appWallpaper.showsLive) Color.Transparent else cs.background),
     ) {
         // Header: title + profile avatar
         item(key = "lib_header") {

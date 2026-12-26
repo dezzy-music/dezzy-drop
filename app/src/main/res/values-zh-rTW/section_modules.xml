@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="module_movie_repo_added">已將套件庫加入電影與電視。</string>
+    <string name="module_movie_repo_error">無法開啟電影套件庫。</string>
+    <string name="module_section_books">有聲書</string>
+    <string name="module_section_movies">電影與電視</string>
+    <string name="module_section_sources">來源</string>
+</resources>

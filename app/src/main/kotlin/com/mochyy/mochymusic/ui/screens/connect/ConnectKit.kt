@@ -126,7 +126,7 @@ internal val ConnectOnSolid: Color @Composable get() = if (ConnectLight) Color.W
 @Composable
 internal fun rememberWallpaperOn(): Boolean {
     val wallpaper by com.mochyy.mochymusic.ui.theme.CustomBackgroundStore.config.collectAsState()
-    return wallpaper.enabled && !wallpaper.localFilePath.isNullOrBlank()
+    return wallpaper.shows
 }
 
 /** the page's colours from a cover's 24 px copy, darkened (or washed out, in the light theme) so the text reads; the person's own picture is left to show */

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="catalog_add">新增目錄</string>
+    <string name="catalog_add_hint">其他 catalog.json 的網址</string>
+    <string name="catalog_add_rejected">此網址無效、已在清單中，或已達允許的目錄上限。</string>
+    <string name="catalog_factory">內建目錄</string>
+    <string name="catalog_from">目錄：%1$s</string>
+    <string name="catalog_kind_source">來源</string>
+    <string name="catalog_kind_theme">主題</string>
+    <string name="catalog_sources_body">商店會彙整這些 GitHub 目錄中的模組且不重複。內建目錄可關閉，但無法刪除。</string>
+    <string name="catalog_sources_title">目錄來源</string>
+    <string name="catalog_unavailable">暫時無法使用</string>
+    <string name="catalog_unavailable_short">無法使用</string>
+</resources>

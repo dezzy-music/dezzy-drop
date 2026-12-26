@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="playback_logs_clip_label">Logi odtwarzania</string>
+    <string name="ps_device_usb_audio">USB audio</string>
+    <string name="ps_device_usb_dac">USB DAC</string>
+    <string name="sheet_label_all">wszystkie</string>
+    <string name="sheet_label_recents">ostatnie</string>
+    <string name="sheet_label_results">wyniki</string>
+    <string name="storage_manage_confirm_action">Usuń</string>
+    <string name="storage_manage_confirm_message">Zostaną usunięte z telefonu, ale pozostaną w bibliotece i będą ponownie strumieniowane podczas odtwarzania.</string>
+    <string name="storage_manage_confirm_remove_many">Usunąć %1$d pobranych plików?</string>
+    <string name="storage_manage_confirm_remove_one">Usunąć ten pobrany plik?</string>
+    <string name="storage_manage_done">Gotowe</string>
+    <string name="storage_manage_empty_note">Jeszcze nic nie pobrano. Pobrane utwory pojawią się tutaj.</string>
+    <string name="storage_manage_no_match">Brak pobranych plików pasujących do „%1$s”.</string>
+    <string name="storage_manage_pick_all">Zaznacz wszystko</string>
+    <string name="storage_manage_remove_many">Usuń %1$d utworów · %2$s</string>
+    <string name="storage_manage_remove_one">Usuń 1 utwór · %1$s</string>
+    <string name="storage_manage_search_placeholder">Szukaj w pobranych</string>
+    <string name="storage_manage_shelf_biggest">Największe</string>
+    <string name="storage_manage_shelf_less_listened">Najrzadziej słuchane</string>
+    <string name="storage_manage_shelf_less_listened_sub">Pobrane dawno temu i rzadko odtwarzane</string>
+    <string name="storage_manage_song_plural">utworów</string>
+    <string name="storage_manage_song_single">utwór</string>
+    <string name="storage_manage_sort_by">Sortuj według –</string>
+    <string name="storage_manage_sort_least_played">najrzadziej odtwarzane</string>
+    <string name="storage_manage_sort_most_played">najczęściej odtwarzane</string>
+    <string name="storage_manage_sort_name">nazwa</string>
+    <string name="storage_manage_sort_recent">ostatnio pobrane</string>
+    <string name="storage_manage_sort_size">rozmiar</string>
+    <string name="storage_manage_unpick">Odznacz</string>
+</resources>

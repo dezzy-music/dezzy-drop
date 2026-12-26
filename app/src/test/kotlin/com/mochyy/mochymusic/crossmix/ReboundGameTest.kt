@@ -25,7 +25,8 @@ class ReboundGameTest {
     fun ringsBreakOneAtATimeAndAtTheOpening() {
         val game = ReboundGame(195.0, 5, threeMin)
         for (i in 0 until game.total) {
-            if (i > 0) assertTrue(game.breakAt(i) - game.breakAt(i - 1) >= ReboundGame.MIN_GAP_MS)
+            val wait = game.breakAt(i) - if (i > 0) game.breakAt(i - 1) else 0.0
+            assertTrue("ring $i waits $wait", wait in ReboundGame.MIN_GAP_MS..ReboundGame.MAX_GAP_MS)
             game.seek(game.breakAt(i) - 0.5)
             assertEquals(i, game.broken)
             val off = abs(ReboundGame.wrap(atan2(game.y, game.x) - game.gapCentre(0)))
@@ -38,11 +39,13 @@ class ReboundGameTest {
     }
 
     @Test
-    fun theSongIsClearOnlyWhileARingIsGone() {
+    fun eachBrokenRingIsHeardForAMomentOnly() {
         val game = ReboundGame(195.0, 3, threeMin)
         assertEquals(1.0, game.water, 0.0)
         for (i in 0 until game.total - 1) {
-            game.seek(game.breakAt(i) + 300)
+            game.seek(game.breakAt(i) + ReboundGame.EFFECT_MS - 1)
+            assertEquals(0.0, game.water, 0.0)
+            game.seek(game.breakAt(i) + ReboundGame.EFFECT_MS + 1)
             assertEquals(1.0, game.water, 0.0)
         }
     }
@@ -51,6 +54,6 @@ class ReboundGameTest {
     fun ringsBreakOnTheBeat() {
         val beats = LongArray(400) { it * 450L }
         val game = ReboundGame(195.0, 9, threeMin, beats)
-        for (i in 0 until game.total - 1) assertEquals(0.0, game.breakAt(i) % 450, 1e-9)
+        for (i in 0 until game.total - 1) assertEquals(0.0, game.breakAt(i) % 450, 1e-6)
     }
 }

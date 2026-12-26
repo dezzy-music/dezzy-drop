@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="customise_font_file_help">請選擇 32 MB 以內的 .ttf 或 .otf 檔案。</string>
+    <string name="customise_font_follow_global">跟隨全域字體</string>
+    <string name="customise_font_following_value">%1$s · 全域</string>
+    <string name="customise_font_import">匯入字體</string>
+    <string name="customise_font_invalid">不支援此檔案，請選擇 .ttf 或 .otf 字體檔。</string>
+    <string name="customise_font_kind_variable">可變字體</string>
+    <string name="customise_font_meta_pair">%1$s · %2$s</string>
+    <string name="customise_font_missing">此裝置上找不到已匯入的字體，請重新匯入以繼續使用。</string>
+    <string name="customise_font_open_customizer">開啟字體自訂工具</string>
+    <string name="customise_font_picker_title">%1$s 字體</string>
+    <string name="customise_font_preview_artist_1">Dezzy 混音</string>
+    <string name="customise_font_preview_artist_2">深夜兜風</string>
+    <string name="customise_font_preview_artist_3">Lo-Fi Sessions</string>
+    <string name="customise_font_preview_heading">你好</string>
+    <string name="customise_font_preview_track_1">午夜回音</string>
+    <string name="customise_font_preview_track_2">絲絨地平線</string>
+    <string name="customise_font_preview_track_3">柔和雜訊</string>
+    <string name="customise_font_reset_role">重設 %1$s 字體</string>
+    <string name="customise_font_role_global">全域</string>
+    <string name="customise_font_role_heading">標題</string>
+    <string name="customise_font_role_subheading">副標題</string>
+    <string name="customise_font_sample">正在播放 · ABC 123</string>
+    <string name="customise_font_single_style">僅一般字重</string>
+    <string name="customise_font_storage_error">無法開啟檔案選擇器或儲存字體設定。</string>
+    <string name="customise_font_style_bold">粗體</string>
+    <string name="customise_font_style_italic">斜體</string>
+    <string name="customise_font_summary_custom">%1$s · 自訂角色</string>
+    <string name="customise_font_too_large">字體檔案超過 32 MB 上限。</string>
+</resources>

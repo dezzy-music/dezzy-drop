@@ -194,14 +194,15 @@ fun MochyTheme(
 ) {
     // over the user's wallpaper the small grey texts get lost, so there they come closer to the main text
     val wallpaper by CustomBackgroundStore.config.collectAsState()
-    val overWallpaper = wallpaper.enabled && !wallpaper.localFilePath.isNullOrBlank()
-    val palette = remember(darkTheme, pureBlack, warmPaper, cardBorder, overWallpaper) {
+    val overWallpaper = wallpaper.shows
+    val tint = rememberWallpaperTint(wallpaper)
+    val palette = remember(darkTheme, pureBlack, warmPaper, cardBorder, overWallpaper, tint) {
         val base = AppPalette.create(
             darkTheme = darkTheme,
             pureBlack = pureBlack,
             warmPaper = warmPaper,
             cardBorder = cardBorder,
-        )
+        ).let { if (tint == null) it else it.copy(accent = accentFrom(tint, darkTheme)) }
         when {
             !overWallpaper -> base
             darkTheme -> base.copy(secondary = Color(0xFFC8C8CE), faint = Color(0xFFA0A0A8))

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bedside_keep_awake">保持螢幕恆亮</string>
+    <string name="bedside_keep_awake_caption">開啟此畫面時手機不會休眠</string>
+    <string name="bedside_lock_ask_body">在你允許前，手機不會讓應用程式顯示於鎖定螢幕。請在下一個畫面開啟「顯示在鎖定螢幕上」。</string>
+    <string name="bedside_lock_ask_title">要在鎖定螢幕保留時鐘嗎？</string>
+    <string name="bedside_lock_blocked">你的手機封鎖了此功能</string>
+    <string name="bedside_lock_blocked_caption">點一下為 Dezzy 開啟「顯示在鎖定螢幕上」</string>
+    <string name="bedside_lock_blocked_tag">修正</string>
+    <string name="bedside_lock_screen">顯示在鎖定螢幕上</string>
+    <string name="bedside_lock_screen_caption">開啟此畫面時鎖定手機，喚醒螢幕後仍會停留在這裡</string>
+    <string name="bedside_rest_caption">靜置時</string>
+    <string name="bedside_saver">螢幕保護程式</string>
+    <string name="bedside_saver_caption">偶爾調暗並微微移動，避免螢幕烙印</string>
+    <string name="bedside_sheet_title">床頭模式</string>
+    <string name="bedside_tint_cover">封面色彩</string>
+    <string name="bedside_tint_cover_caption">全部採用歌曲封面的顏色</string>
+    <string name="bedside_tint_off">維持白色</string>
+    <string name="bedside_tint_off_caption">顏色保持不變</string>
+    <string name="bedside_tint_orange">暖橘色</string>
+    <string name="bedside_tint_orange_caption">轉為柔和橘色，夜間護眼</string>
+    <string name="bedside_unlock_to_close">解鎖以關閉播放器</string>
+</resources>

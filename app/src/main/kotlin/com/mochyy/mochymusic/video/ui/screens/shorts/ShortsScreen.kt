@@ -43,6 +43,8 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.mochyy.mochymusic.R
+import com.mochyy.mochymusic.ui.player.share.item.ItemShare
+import com.mochyy.mochymusic.ui.player.share.item.videoShareItem
 import com.mochyy.mochymusic.video.data.local.PlayerPreferences
 import com.mochyy.mochymusic.video.data.model.toVideo
 import com.mochyy.mochymusic.video.data.shorts.queue.ShortsQueueSource
@@ -244,7 +246,7 @@ fun ShortsScreen(
                                     viewModel.loadShortDescription(short.id)
                                     showDescriptionSheet = true
                                 },
-                                onShareClick = { shareVideo(short.id, short.title, true) },
+                                onShareClick = { ItemShare.open(videoShareItem(short.id, short.title, true, "https://youtube.com/shorts/${short.id}")) },
                                 onMoreClick = { settingsSheet.open(page, short.id) },
                                 onVideoEnded = {
                                     scope.launch {
@@ -341,11 +343,16 @@ fun ShortsScreen(
                 onNotInterested = { viewModel.notInterested(settingsShort) },
                 onBlockChannel = { viewModel.blockChannel(settingsShort) },
                 onDownload = { scope.launch { settingsSheet.prepareDownload(settingsShort, viewModel) } },
+                onUseAsBackground = { viewModel.useAsBackground(settingsShort) },
                 onDismiss = settingsSheet::close,
                 expandedHeight = sheetExpandedHeight,
                 onSheetProgressChange = { progress -> sheetInsets.follow(sheetExpandedHeightPx * progress) },
                 bottomContentPadding = bottomNavOverlayPadding,
             )
+        }
+        val backgroundClip by viewModel.backgroundClip.collectAsState()
+        backgroundClip?.let { clip ->
+            com.mochyy.mochymusic.ui.screens.gesture.ClipFrameDialog(clip = clip, onDone = viewModel::backgroundClipDone)
         }
         if (settingsSheet.downloadVideo != null) {
             DisposableEffect(Unit) { onDispose { sheetInsets.release() } }

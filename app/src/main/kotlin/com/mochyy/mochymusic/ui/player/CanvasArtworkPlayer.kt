@@ -76,6 +76,15 @@ private object CanvasVideoCache {
         }
 }
 
+// the whole video is already on the phone, so playing it asks nothing of the network; the ones that come in pieces (hls) never count
+internal suspend fun isCanvasKept(context: Context, url: String): Boolean = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+    runCatching {
+        val cache = CanvasVideoCache.get(context.applicationContext)
+        val length = androidx.media3.datasource.cache.ContentMetadata.getContentLength(cache.getContentMetadata(url.trim()))
+        length > 0L && cache.isCached(url.trim(), 0L, length)
+    }.getOrDefault(false)
+}
+
 // keep animated covers turned off: forgets every song's cover and deletes the kept videos
 internal suspend fun forgetKeptCanvases(context: Context) = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
     CanvasLookupStore.clear(context)
@@ -118,6 +127,10 @@ fun CanvasArtworkPlayer(
     onPlayingSize: ((Int) -> Unit)? = null,
     // shows the whole picture with room round it instead of zooming past the box, for a module's cover that isn't the video's shape
     fit: Boolean = false,
+    // told the picture's width over its height as soon as the video opens
+    onAspect: ((Float) -> Unit)? = null,
+    // behind the whole app the light version is plenty, whatever quality the player's cover uses
+    light: Boolean = false,
 ) {
     val context = LocalContext.current
     val primary = primaryUrl?.takeIf { it.isNotBlank() }
@@ -128,9 +141,10 @@ fun CanvasArtworkPlayer(
     var isVideoReady by remember(initial) { mutableStateOf(false) }
     var playingSide by remember(initial) { mutableIntStateOf(0) }
     val currentOnReadyChange by rememberUpdatedState(onReadyChange)
+    val currentOnAspect by rememberUpdatedState(onAspect)
     val currentOnPlayingSize by rememberUpdatedState(onPlayingSize)
     // data saver keeps covers on the light version even with the sharpest one picked
-    val bestQuality = rememberPreference(CanvasBestQualityKey, defaultValue = true).value && !rememberDataSaverActive()
+    val bestQuality = rememberPreference(CanvasBestQualityKey, defaultValue = true).value && !rememberDataSaverActive() && !light
     val keepCanvases by rememberPreference(KeepCanvasesKey, defaultValue = true)
     // release the canvas decoder and texture surface while the app is backgrounded so media codecs and gl buffers drop to zero
     val lifecycle by LocalLifecycleOwner.current.lifecycle.currentStateAsState()
@@ -214,6 +228,7 @@ fun CanvasArtworkPlayer(
                         aspectRatioFrameLayout.post {
                             aspectRatioFrameLayout.setAspectRatio(videoSize.width.toFloat() / videoSize.height)
                             playingSide = minOf(videoSize.width, videoSize.height)
+                            currentOnAspect?.invoke(videoSize.width.toFloat() / videoSize.height)
                         }
                     }
                 }

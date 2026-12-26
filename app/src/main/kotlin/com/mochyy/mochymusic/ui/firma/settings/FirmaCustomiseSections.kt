@@ -16,17 +16,21 @@ import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -62,6 +66,10 @@ import com.mochyy.mochymusic.constants.FirmaShowHomeCategoryChipsKey
 import com.mochyy.mochymusic.constants.FirmaShowTagsInLibraryKey
 import com.mochyy.mochymusic.constants.FirmaSliderStyle
 import com.mochyy.mochymusic.constants.FirmaSliderStyleKey
+import com.mochyy.mochymusic.constants.CoverDoubleTap
+import com.mochyy.mochymusic.constants.CoverDoubleTapKey
+import com.mochyy.mochymusic.constants.SeekBarStyleKey
+import com.mochyy.mochymusic.ui.component.SeekBarStyle
 import com.mochyy.mochymusic.constants.FirmaUseUnifiedDockKey
 import com.mochyy.mochymusic.constants.FirmaVideoWallpaperEnabledKey
 import com.mochyy.mochymusic.constants.FirmaVideoWallpaperLandscapeUriKey
@@ -109,11 +117,15 @@ import com.mochyy.mochymusic.ui.screens.gesture.BgHeroActions
 import com.mochyy.mochymusic.ui.screens.gesture.BgHeroButton
 import com.mochyy.mochymusic.ui.screens.gesture.BgHeroPreview
 import com.mochyy.mochymusic.ui.screens.gesture.BgIconTile
+import com.mochyy.mochymusic.ui.screens.gesture.BgLookControls
 import com.mochyy.mochymusic.ui.screens.gesture.BgMoodPills
 import com.mochyy.mochymusic.ui.screens.gesture.BgPanelColors
 import com.mochyy.mochymusic.ui.screens.gesture.BgPanelLabel
 import com.mochyy.mochymusic.ui.screens.gesture.BgSlider
+import com.mochyy.mochymusic.ui.screens.gesture.CanvasBackgroundPanel
 import com.mochyy.mochymusic.ui.screens.gesture.nearly
+import com.mochyy.mochymusic.ui.theme.BgLive
+import com.mochyy.mochymusic.ui.theme.CustomBackgroundStore
 import com.mochyy.mochymusic.utils.rememberEnumPreference
 import com.mochyy.mochymusic.utils.rememberPreference
 import kotlin.math.roundToInt
@@ -261,12 +273,15 @@ fun FirmaWallpaperSection() {
 
     // the photo or the video, whichever is on; the panel edits one at a time so they never pile up on Home
     var video by rememberSaveable { mutableStateOf(vidEnabled && !imgEnabled) }
-    val enabled = if (video) vidEnabled else imgEnabled
+    val appWallpaper by CustomBackgroundStore.config.collectAsState()
+    val live = appWallpaper.enabled && appWallpaper.live != BgLive.NONE
+    val enabled = if (live) true else if (video) vidEnabled else imgEnabled
     val portrait = if (video) vidPortrait else imgPortrait
     val landscape = if (video) vidLandscape else imgLandscape
     val opacity = if (video) vidOpacity else imgOpacity
     val setOpacity = if (video) setVidOpacity else setImgOpacity
     fun turn(on: Boolean, toVideo: Boolean = video) {
+        if (live) CustomBackgroundStore.leaveLive(context)
         setImgEnabled(on && !toVideo)
         setVidEnabled(on && toVideo)
     }
@@ -315,7 +330,7 @@ fun FirmaWallpaperSection() {
             }
 
             val shownUri = portrait.ifBlank { landscape }
-            BgHeroPreview(
+            if (!live) BgHeroPreview(
                 model = shownUri.ifBlank { null },
                 imageAlpha = opacity,
                 base = scheme.background,
@@ -349,7 +364,7 @@ fun FirmaWallpaperSection() {
                 BgIconTile(
                     label = stringResource(R.string.cbg_photo),
                     icon = R.drawable.image,
-                    selected = !video,
+                    selected = !live && !video,
                     colors = colors,
                     onClick = {
                         turn(enabled, toVideo = false)
@@ -360,7 +375,7 @@ fun FirmaWallpaperSection() {
                 BgIconTile(
                     label = stringResource(R.string.cbg_video),
                     icon = R.drawable.videocam,
-                    selected = video,
+                    selected = !live && video,
                     colors = colors,
                     onClick = {
                         turn(enabled, toVideo = true)
@@ -368,6 +383,20 @@ fun FirmaWallpaperSection() {
                     },
                     modifier = Modifier.weight(1f).fillMaxHeight(),
                 )
+                BgIconTile(
+                    label = stringResource(R.string.cbg_source_canvas),
+                    icon = R.drawable.slow_motion_video,
+                    selected = live,
+                    colors = colors,
+                    onClick = { if (!live) CustomBackgroundStore.goLive(context, BgLive.SONG) },
+                    modifier = Modifier.weight(1f).fillMaxHeight(),
+                )
+            }
+
+            if (live) {
+                CanvasBackgroundPanel(colors)
+                BgLookControls(appWallpaper, colors)
+                return@Column
             }
 
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -522,33 +551,17 @@ fun FirmaPlayerBackgroundSection() {
 
 @Composable
 fun FirmaSliderSection() {
-    val (raw, setRaw) = rememberPreference(FirmaSliderStyleKey, defaultValue = FirmaSliderStyle.Standard.name)
-    val style = runCatching { FirmaSliderStyle.valueOf(raw) }.getOrDefault(FirmaSliderStyle.Standard)
+    // the same setting every player reads: the app's own bar plus the twelve Dezzy ones
+    val (saved, setSaved) = rememberEnumPreference(SeekBarStyleKey, defaultValue = SeekBarStyle.DEFAULT)
+    val items = remember { listOf(SeekBarStyle.DEFAULT) + SeekBarStyle.entries.filter { it.isDezzy } }
     FirmaStylePagerSection(
         title = stringResource(R.string.ap_section_slider),
-        items = FirmaSliderStyle.entries,
-        selected = style,
-        defaultValue = FirmaSliderStyle.Standard,
-        labelOf = {
-            stringResource(
-                when (it) {
-                    FirmaSliderStyle.Standard -> R.string.ap_sl_standard
-                    FirmaSliderStyle.Wavy -> R.string.ap_sl_wavy
-                    FirmaSliderStyle.Thick -> R.string.ap_sl_thick
-                    FirmaSliderStyle.Circular -> R.string.ap_sl_circular
-                    FirmaSliderStyle.Simple -> R.string.ap_sl_simple
-                    FirmaSliderStyle.NeonGlow -> R.string.ap_sl_neon
-                    FirmaSliderStyle.Capsule -> R.string.ap_sl_capsule
-                    FirmaSliderStyle.DoubleLine -> R.string.ap_sl_double
-                    FirmaSliderStyle.Dotted -> R.string.ap_sl_dotted
-                    FirmaSliderStyle.Waveform -> R.string.ap_sl_waveform
-                    FirmaSliderStyle.ShootingStar -> R.string.ap_sl_star
-                    FirmaSliderStyle.Aurora -> R.string.ap_sl_aurora
-                },
-            )
-        },
-        onSelect = { setRaw(it.name) },
-    ) { item, onScreen -> FirmaSliderPreview(item, onScreen) }
+        items = items,
+        selected = if (saved in items) saved else SeekBarStyle.DEFAULT,
+        defaultValue = SeekBarStyle.DEFAULT,
+        labelOf = { stringResource(it.labelRes) },
+        onSelect = { setSaved(it) },
+    ) { item, onScreen -> FirmaSeekBarPreview(item, onScreen) }
 }
 
 @Composable
@@ -573,7 +586,7 @@ fun FirmaButtonsSection() {
 }
 
 @Composable
-fun FirmaArtworkSection() {
+fun FirmaArtworkSection(onOpenMyPlayers: () -> Unit = {}) {
     val cover = rememberFirmaSampleCover()
     val (radius, setRadius) = rememberPreference(ThumbnailCornerRadiusKey, defaultValue = 25f)
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -587,6 +600,42 @@ fun FirmaArtworkSection() {
             onValueChange = setRadius,
             preview = { onScreen -> FirmaArtworkPreview(false, false, true, radius, cover, onScreen) },
         )
+        // the same setting Mochy's player settings change: what a double tap on the cover does
+        val (doubleTap, setDoubleTap) = rememberEnumPreference(CoverDoubleTapKey, defaultValue = CoverDoubleTap.PAUSE)
+        FirmaStylePagerSection(
+            title = stringResource(R.string.player_double_tap_cover),
+            items = CoverDoubleTap.entries,
+            selected = doubleTap,
+            defaultValue = CoverDoubleTap.PAUSE,
+            labelOf = {
+                stringResource(
+                    when (it) {
+                        CoverDoubleTap.PAUSE -> R.string.player_double_tap_pause
+                        CoverDoubleTap.LIKE -> R.string.player_double_tap_like
+                        CoverDoubleTap.NOTHING -> R.string.player_double_tap_nothing
+                    },
+                )
+            },
+            onSelect = setDoubleTap,
+        ) { item, _ ->
+            androidx.compose.foundation.layout.Box(
+                Modifier.fillMaxSize().background(MaterialTheme.colorScheme.surface),
+                contentAlignment = Alignment.Center,
+            ) {
+                if (item != CoverDoubleTap.NOTHING) {
+                    androidx.compose.material3.Icon(
+                        painter = androidx.compose.ui.res.painterResource(
+                            if (item == CoverDoubleTap.LIKE) R.drawable.ic_untitled_heart else R.drawable.ic_untitled_pause,
+                        ),
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.primary,
+                        modifier = Modifier.size(28.dp),
+                    )
+                }
+            }
+        }
+        // the designs saved or received for the players with pieces to swap, the same page Mochy's player settings open
+        FirmaMiniActionPill(label = stringResource(R.string.pe_my_players), onClick = onOpenMyPlayers)
     }
 }
 

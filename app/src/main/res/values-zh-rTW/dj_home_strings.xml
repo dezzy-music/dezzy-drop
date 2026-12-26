@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dj_card_end_body">音樂會繼續播放，DJ 只是暫停說話。</string>
+    <string name="dj_card_end_title">結束這場 DJ？</string>
+    <string name="dj_card_first_body">我會依你的聆聽習慣安排歌單，並在歌曲之間聊聊天。需使用你自己的金鑰。</string>
+    <string name="dj_card_first_label">認識你的 DJ</string>
+    <string name="dj_card_first_short">使用你自己的金鑰</string>
+    <string name="dj_card_first_title">嗨，我是\n你的 DJ</string>
+    <string name="dj_card_follows">接下來：%1$s。</string>
+    <string name="dj_card_join3">%1$s、%2$s 與 %3$s</string>
+    <string name="dj_card_keep">繼續</string>
+    <string name="dj_card_meet">認識我</string>
+    <string name="dj_card_mood_cd">選擇氛圍，目前為 %1$s</string>
+    <string name="dj_card_offline_body">我會播放你已儲存的音樂，等有網路時再回來獻聲。</string>
+    <string name="dj_card_offline_none">連上網路，DJ 才能為你建立這場播放</string>
+    <string name="dj_card_offline_short">已儲存的音樂會繼續播放</string>
+    <string name="dj_card_offline_start">從已儲存音樂開始</string>
+    <string name="dj_card_offline_tag">你的 DJ · %1$s · 離線</string>
+    <string name="dj_card_offline_title">無連線</string>
+    <string name="dj_card_on_air">播音中 · %1$s</string>
+    <string name="dj_card_open">開啟播音室</string>
+    <string name="dj_card_open_cd">你的 DJ，開啟播音室</string>
+    <string name="dj_card_tagline">你的 DJ · %1$s</string>
+    <plurals name="dj_card_talk_in">
+        <item quantity="other">我會在 %1$d 首歌後再說話。</item>
+    </plurals>
+    <string name="dj_card_today">今天我幫你準備了 %1$s。</string>
+    <string name="dj_card_today_none">我會根據你聽過的音樂來編排。</string>
+    <string name="dj_card_today_short">今天：%1$s 等 %2$d 組</string>
+    <string name="dj_card_today_short_one">今天：%1$s</string>
+</resources>

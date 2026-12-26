@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="atmosphere_cathedral">Katedra</string>
+    <string name="atmosphere_ethereal">Eteryczna kropla</string>
+    <string name="atmosphere_muffled">Stłumione</string>
+    <string name="atmosphere_next_room">Pokój obok</string>
+    <string name="atmosphere_title">Atmosfera</string>
+    <string name="atmosphere_underwater">Pod wodą</string>
+    <string name="rebound_again">Jeszcze raz</string>
+    <string name="rebound_escaped">UCIECZKA!</string>
+    <string name="rebound_streak">SERIA x%d</string>
+    <string name="rebound_title">Odbicie</string>
+</resources>

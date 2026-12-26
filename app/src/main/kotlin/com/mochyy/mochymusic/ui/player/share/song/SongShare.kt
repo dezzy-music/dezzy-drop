@@ -287,7 +287,7 @@ internal fun SongShareSession.choseLines(popup: PopupSheetState) {
 
 // the dialog's window drawn edge to edge, see-through and without its own dim or animation, so its coordinates are the app's and the held line flies from exactly where it sits
 @Composable
-private fun EdgeToEdgeDialogWindow() {
+internal fun EdgeToEdgeDialogWindow() {
     val window = (LocalView.current.parent as? DialogWindowProvider)?.window ?: return
     SideEffect {
         window.run {

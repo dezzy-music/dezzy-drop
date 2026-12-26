@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="open_map_unavailable">Mappa non disponibile</string>
+    <string name="vault_biometric">Sblocca con biometria</string>
+    <string name="vault_biometric_enable">Consenti biometria forte</string>
+    <string name="vault_password_button">Sblocca con password cassaforte</string>
+    <string name="vault_password_change">Cambia password</string>
+    <string name="vault_password_create">Crea password cassaforte</string>
+    <string name="vault_password_current">Password attuale</string>
+    <string name="vault_password_forgot">Password dimenticata?</string>
+    <string name="vault_password_help">Scegli un PIN o password solo per la cassaforte. Almeno 4 caratteri.</string>
+    <string name="vault_password_invalid">Usa almeno 4 caratteri e scrivi la stessa password due volte.</string>
+    <string name="vault_password_label">PIN o password cassaforte</string>
+    <string name="vault_password_locked">La cassaforte è bloccata. Usa la password o la biometria se attiva.</string>
+    <string name="vault_password_repeat">Ripeti password</string>
+    <string name="vault_password_save_error">Impossibile salvare la modifica. Riprova.</string>
+    <string name="vault_password_wrong">Password cassaforte errata.</string>
+    <string name="vault_reset_body">La password non può essere recuperata. Cancellare la cassaforte elimina per sempre tutti i video al suo interno. Poi potrai impostarne una nuova.</string>
+    <string name="vault_reset_title">Cancella cassaforte</string>
+</resources>

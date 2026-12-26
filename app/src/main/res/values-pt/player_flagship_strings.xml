@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="flagship_back_ten">Recuar 10 segundos</string>
+    <string name="flagship_layout_queue_repeat">Com fila e repetição</string>
+    <string name="flagship_layout_queue_repeat_caption">Fila e repetição por fora, reproduzir num círculo</string>
+    <string name="flagship_layout_ten">Com saltos de 10 segundos</string>
+    <string name="flagship_layout_ten_caption">Salta 10 segundos para cada lado, reproduzir num círculo</string>
+    <string name="flagship_layout_three">Anterior, reproduzir, seguinte</string>
+    <string name="flagship_layout_three_caption">Três botões grandes, sem nada à volta</string>
+    <string name="flagship_next">Música seguinte</string>
+    <string name="flagship_output_bluetooth">Bluetooth</string>
+    <string name="flagship_output_change">Mudar onde a música toca</string>
+    <string name="flagship_output_hdmi">HDMI</string>
+    <string name="flagship_output_speaker">Altifalante interno</string>
+    <string name="flagship_output_usb">Áudio USB</string>
+    <string name="flagship_previous">Música anterior</string>
+    <string name="flagship_volume">Volume</string>
+</resources>

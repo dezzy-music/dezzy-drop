@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="import_notice_added">
+        <item quantity="one">Dodano %1$d nowy utwór do „%2$s”</item>
+        <item quantity="few">Dodano %1$d nowe utwory do „%2$s”</item>
+        <item quantity="many">Dodano %1$d nowych utworów do „%2$s”</item>
+        <item quantity="other">Dodano %1$d nowego utworu do „%2$s”</item>
+    </plurals>
+    <plurals name="import_notice_added_missing">
+        <item quantity="one">Dodano %1$d nowy utwór do „%2$s”. Nie znaleziono %3$d kolejnego w YouTube Music</item>
+        <item quantity="few">Dodano %1$d nowe utwory do „%2$s”. Nie znaleziono %3$d kolejnych w YouTube Music</item>
+        <item quantity="many">Dodano %1$d nowych utworów do „%2$s”. Nie znaleziono %3$d kolejnych w YouTube Music</item>
+        <item quantity="other">Dodano %1$d nowego utworu do „%2$s”. Nie znaleziono %3$d kolejnego w YouTube Music</item>
+    </plurals>
+    <string name="import_notice_channel">Import muzyki</string>
+    <string name="import_notice_finished">Import zakończony</string>
+    <string name="import_notice_many_added">Dodane utwory: %1$d; zaktualizowane playlisty: %2$d</string>
+    <plurals name="import_notice_many_current">
+        <item quantity="one">%1$d zaimportowana playlista jest aktualna</item>
+        <item quantity="few">%1$d zaimportowane playlisty są aktualne</item>
+        <item quantity="many">%1$d zaimportowanych playlist jest aktualnych</item>
+        <item quantity="other">%1$d zaimportowanej playlisty jest aktualnej</item>
+    </plurals>
+    <string name="import_notice_many_failed">Nie udało się zsynchronizować ponownie: %1$s</string>
+    <string name="import_notice_matched">Dopasowano %1$d z %2$d utworów</string>
+    <plurals name="import_notice_missing">
+        <item quantity="one">Nie znaleziono %1$d nowego utworu w YouTube Music</item>
+        <item quantity="few">Nie znaleziono %1$d nowych utworów w YouTube Music</item>
+        <item quantity="many">Nie znaleziono %1$d nowych utworów w YouTube Music</item>
+        <item quantity="other">Nie znaleziono %1$d nowego utworu w YouTube Music</item>
+    </plurals>
+    <string name="import_notice_preview_failed">Nie udało się podejrzeć pliku CSV</string>
+    <string name="import_notice_resync_failed">Nie udało się zsynchronizować „%1$s”. %2$s</string>
+    <string name="import_notice_up_to_date">„%1$s” jest aktualna</string>
+    <string name="media_info_copied">Skopiowano: %1$s</string>
+    <string name="update_notice_available">Dezzy %1$s jest już dostępny</string>
+    <string name="update_notice_details">Stuknij, żeby zobaczyć nowości.</string>
+</resources>

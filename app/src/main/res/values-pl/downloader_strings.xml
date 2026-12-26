@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="link_download_audio">Audio</string>
+    <string name="link_download_copied">Zaimportowano wideo</string>
+    <string name="link_download_detect">Sugeruj linki ze schowka</string>
+    <string name="link_download_flow">Pobieranie wideo</string>
+    <string name="link_download_import">Importuj pliki</string>
+    <string name="link_download_import_music">Importuj muzykę</string>
+    <string name="link_download_import_video">Importuj wideo</string>
+    <string name="link_download_inspect">Zobacz opcje</string>
+    <string name="link_download_link">Link publiczny</string>
+    <string name="link_download_m4a">M4A</string>
+    <string name="link_download_mp3">MP3 320</string>
+    <string name="link_download_network">Brak połączenia. Pobieranie wznowi się samo.</string>
+    <string name="link_download_no_space">Za mało miejsca</string>
+    <string name="link_download_opus">Opus</string>
+    <string name="link_download_paste">Wklej link</string>
+    <string name="link_download_photos">Zdjęcia</string>
+    <string name="link_download_pick_files">Wybierz pliki</string>
+    <string name="link_download_pick_folder">Wybierz folder</string>
+    <string name="link_download_private">Ten link jest prywatny</string>
+    <string name="link_download_progress">Pobieranie: %1$d · %2$d%%</string>
+    <string name="link_download_remember">Zapamiętaj wybór</string>
+    <string name="link_download_save_song">Zapisz jako utwór</string>
+    <string name="link_download_scan">Skanuj ponownie</string>
+    <string name="link_download_storage">Zezwól na dostęp do pamięci, aby zapisać plik</string>
+    <string name="link_download_unsupported">Brak obsługiwanego pobierania bez znaku wodnego dla tego linku</string>
+    <string name="link_download_waiting">Oczekiwanie na pobieranie</string>
+    <string name="link_download_wallpaper">Ustaw tapetę</string>
+    <string name="link_download_wallpaper_ok">Tapeta ustawiona</string>
+    <string name="link_download_your_videos">Twoje wideo</string>
+    <string name="link_downloads">Pobrane</string>
+</resources>

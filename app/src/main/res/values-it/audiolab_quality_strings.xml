@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="aq_desc_auto">Alta su Wi-Fi, media su dati mobili</string>
+    <string name="aq_desc_high">La migliore disponibile: meno compressione, più dati</string>
+    <string name="aq_desc_low">Gli stream più leggeri, per connessioni lente</string>
+    <string name="aq_desc_medium">Circa 128 kbps, risparmia dati</string>
+    <string name="aq_desc_monochrome_lossless">FLAC da Monochrome: qualità CD o superiore</string>
+    <string name="aq_dl_desc_high">Il meglio di YouTube: ~160 kbps Opus</string>
+    <string name="aq_dl_desc_low">File più piccoli, ~50–70 kbps</string>
+    <string name="aq_dl_desc_medium">Circa 128 kbps, metà dello spazio</string>
+    <string name="aq_fmt_adaptive">Adattivo</string>
+    <string name="aq_fmt_high">~160 kbps · Opus</string>
+    <string name="aq_fmt_low">~50–70 kbps · Opus</string>
+    <string name="aq_fmt_medium">~128 kbps · AAC</string>
+    <string name="aq_module_settings">Impostazioni %1$s</string>
+    <string name="aq_nothing_on">Nulla attivo</string>
+    <string name="aq_quality_lossless">Lossless</string>
+    <string name="aq_quality_medium">Media</string>
+    <string name="aq_section_streaming">Streaming</string>
+    <string name="aq_status_off_tap">Spento, tocca per attivare</string>
+    <string name="aq_status_sign_in">Accedi per riprodurre</string>
+    <string name="aq_status_sign_in_again">Accedi di nuovo</string>
+    <string name="aq_title_first">Audio</string>
+    <string name="aq_turn_provider_on">Attiva un provider</string>
+    <string name="aq_youtube_status_off">Spento: i brani assenti altrove vengono saltati</string>
+    <string name="aq_youtube_status_off_none">Spento e nessun altro attivo: i brani non partiranno</string>
+    <string name="aq_youtube_status_on">Riproduce ciò che manca altrove</string>
+    <string name="aq_youtube_tier">YouTube · %1$s</string>
+</resources>

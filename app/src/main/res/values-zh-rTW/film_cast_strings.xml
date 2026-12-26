@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fcast_drm">這部影片受保護，無法投放至電視，將繼續在手機上播放。</string>
+    <string name="fcast_fail_audio">Dezzy 無法為電視準備音訊。請換個來源，或繼續在手機上觀看。</string>
+    <string name="fcast_fail_source">電視無法開啟這部影片，其他來源也失敗了，已切回手機播放。</string>
+    <string name="fcast_fail_video_big">Dezzy 無法為電視準備此畫面。請試試較小的版本，或繼續在手機上觀看。</string>
+    <string name="fcast_fail_video_format">Dezzy 無法為電視準備此畫面。請換個來源，或繼續在手機上觀看。</string>
+    <string name="fcast_no_address">Dezzy 無法透過目前 Wi-Fi 連上電視，將繼續在手機上播放。</string>
+    <string name="fcast_no_link">沒有可傳送至電視的影片連結，將繼續在手機上播放。</string>
+    <string name="fcast_torrent">這是 Torrent 連結，Dezzy 無法將其投放至電視，將繼續在手機上播放。</string>
+    <string name="fcast_torrent_failed">Dezzy 無法為電視載入此 Torrent。請換個來源，或繼續在手機上觀看。</string>
+    <string name="fcast_torrent_no_seeds">目前沒有人分享此 Torrent。請換個來源，或繼續在手機上觀看。</string>
+    <string name="fcast_torrent_preparing">正在準備 Torrent…</string>
+    <string name="fcast_torrent_status">正在準備 Torrent · %1$s · %2$d 個節點</string>
+    <string name="fcast_trying_other">該來源在電視上無法播放，正在嘗試其他來源。</string>
+    <string name="fcast_video_ended">影片已在電視上播放完畢。</string>
+    <string name="fcast_video_local_format">Dezzy 無法為電視準備這支影片。請試著在手機上開啟或重新下載。</string>
+    <string name="fcast_video_lower_quality">Dezzy 已調低畫質，讓影片能在電視上順暢播放。</string>
+    <string name="fcast_video_missing_start">此下載檔案缺少開頭部分，請用 Dezzy 重新下載。</string>
+    <string name="fcast_video_none">Dezzy 無法取得電視支援的影片版本，已保留在手機上播放。</string>
+    <string name="fcast_video_picture_failed">Dezzy 無法為電視準備畫面。請換個來源，或繼續在手機上觀看。</string>
+    <string name="fcast_video_prepare_failed">Dezzy 無法為電視準備這支影片。請試著在手機上開啟或重新下載。</string>
+    <string name="fcast_video_preparing">正在為電視準備影片…</string>
+    <string name="fcast_video_size_failed">Dezzy 無法為電視準備畫面。請試試較小的版本，或繼續在手機上觀看。</string>
+    <string name="fcast_video_slow">手機處理影片較慢，Dezzy 會先多緩衝幾秒再開始播放。</string>
+    <string name="fcast_video_sound_failed">Dezzy 無法為電視準備音訊。請換個來源，或繼續在手機上觀看。</string>
+</resources>

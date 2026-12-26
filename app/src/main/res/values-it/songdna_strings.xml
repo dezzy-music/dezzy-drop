@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="songdna_affinity_1">Più correlato su YouTube Music</string>
+    <string name="songdna_affinity_2">Secondo più correlato</string>
+    <string name="songdna_affinity_3">Terzo più correlato</string>
+    <string name="songdna_affinity_n">Correlato su YouTube Music</string>
+    <string name="songdna_card_badge">DNA brano</string>
+    <string name="songdna_card_cd">Scheda DNA brano: %1$s</string>
+    <string name="songdna_card_similar">Somiglia a %1$s</string>
+    <string name="songdna_change_cd">Cambia artista correlato</string>
+    <string name="songdna_change_note">Solo quelli restituiti da YouTube Music per %1$s.</string>
+    <string name="songdna_change_title">Cambia artista correlato</string>
+    <string name="songdna_dur_h">%1$d h</string>
+    <string name="songdna_dur_hm">%1$d h %2$d min</string>
+    <string name="songdna_dur_m">%1$d min</string>
+    <string name="songdna_family_body">Di %1$s, di artisti correlati e dello stesso genere.</string>
+    <plurals name="songdna_family_count">
+        <item quantity="one">%d parente</item>
+        <item quantity="other">%d parenti</item>
+    </plurals>
+    <string name="songdna_first_body">La prima volta che l\'hai ascoltato, alle %1$s.</string>
+    <string name="songdna_first_label">Prima volta</string>
+    <string name="songdna_hear_family">Riproduci la famiglia</string>
+    <string name="songdna_hear_mix">Riproduci il mix</string>
+    <string name="songdna_helix_cd">Doppia elica che unisce i due artisti</string>
+    <string name="songdna_history_title">La tua storia</string>
+    <string name="songdna_image_saved">Immagine salvata</string>
+    <string name="songdna_last_time">Ultima volta</string>
+    <string name="songdna_listened_with_you">con te</string>
+    <string name="songdna_loading">Caricamento</string>
+    <string name="songdna_loading_cd">Caricamento</string>
+    <string name="songdna_local_body">Non c\'è mix per questo brano perché YouTube Music non lo conosce. La tua storia resta comunque salvata.</string>
+    <string name="songdna_local_file">File dal telefono</string>
+    <string name="songdna_local_label">Brano dal telefono</string>
+    <string name="songdna_local_note">Questo brano è sul telefono, quindi mostriamo solo ciò che sappiamo.</string>
+    <string name="songdna_menu_subtitle">La tua storia e a cosa somiglia</string>
+    <string name="songdna_mix_numbers">%1$d artisti correlati · %2$d brani nel mix</string>
+    <string name="songdna_mix_title">Somiglia a</string>
+    <string name="songdna_moment_afternoon">Appartiene al pomeriggio</string>
+    <string name="songdna_moment_body">Il momento preferito è %1$s alle %2$s.</string>
+    <string name="songdna_moment_dawn">Appartiene all\'alba</string>
+    <string name="songdna_moment_morning">Appartiene alla mattina</string>
+    <string name="songdna_moment_night">Appartiene alla notte</string>
+    <plurals name="songdna_month_body">
+        <item quantity="one">%d volta quel mese. Più è spesso il piolo, più ha suonato.</item>
+        <item quantity="other">%d volte quel mese. Più è spesso il piolo, più ha suonato.</item>
+    </plurals>
+    <string name="songdna_month_yours">%1$s era tutto suo</string>
+    <string name="songdna_never_body">Quando l\'avrai ascoltato qualche volta, vedrai qui quante e quando.</string>
+    <string name="songdna_never_title">Non l\'hai ancora ascoltato</string>
+    <string name="songdna_no_friends">Non hai ancora amici</string>
+    <string name="songdna_no_internet">Nessuna connessione</string>
+    <string name="songdna_no_mix">Non abbiamo ancora trovato brani simili.</string>
+    <string name="songdna_number">Il tuo numero %1$d</string>
+    <string name="songdna_number_body">Tra quelli di %1$s. Al primo posto c\'è %2$s.</string>
+    <string name="songdna_number_two_body">Di tutto ciò di %1$s, solo %2$s lo batte.</string>
+    <string name="songdna_offline_body">La tua storia resta qui. Il mix richiede internet.</string>
+    <string name="songdna_offline_title">Nessuna connessione</string>
+    <string name="songdna_open_mix">Apri il mix</string>
+    <string name="songdna_other_apps">Altre app</string>
+    <string name="songdna_other_artist">Un altro artista</string>
+    <string name="songdna_partner_body">Somiglia a %1$s.</string>
+    <plurals name="songdna_partner_yours">
+        <item quantity="one">Hai già %d brano suo.</item>
+        <item quantity="other">Hai già %d brani suoi.</item>
+    </plurals>
+    <string name="songdna_pick_friend">Scegli un amico</string>
+    <string name="songdna_play_mix">Riproduci mix</string>
+    <plurals name="songdna_plays">
+        <item quantity="one">%d ascolto</item>
+        <item quantity="other">%d ascolti</item>
+    </plurals>
+    <string name="songdna_posted">Pubblicato</string>
+    <string name="songdna_reason_artist">Stesso artista</string>
+    <string name="songdna_reason_genre">Stesso genere</string>
+    <string name="songdna_reason_related">Artista correlato</string>
+    <string name="songdna_related_artist">Artista correlato</string>
+    <string name="songdna_save_image">Salva immagine</string>
+    <string name="songdna_save_photo">Salva foto</string>
+    <string name="songdna_saved">Salvato come \"%1$s\"</string>
+    <string name="songdna_searching">Ricerca di chi gli somiglia…</string>
+    <string name="songdna_see_in_tm">Vedi %1$s nella Macchina del tempo</string>
+    <string name="songdna_see_story">Vedi la tua storia con questo brano</string>
+    <string name="songdna_sent">Inviato</string>
+    <string name="songdna_share_failed">Impossibile condividere</string>
+    <string name="songdna_share_text">%1$s, DNA brano su Dezzy</string>
+    <string name="songdna_show_name">Mostra il mio nome</string>
+    <string name="songdna_show_name_desc">Il tuo nome appare sulla scheda</string>
+    <string name="songdna_similar">Somiglia a</string>
+    <string name="songdna_stat_listened">ascoltato</string>
+    <string name="songdna_stat_month">il tuo mese forte</string>
+    <string name="songdna_stat_times">volte</string>
+    <plurals name="songdna_story_in_one_month">
+        <item quantity="one">%d volta in un solo mese.</item>
+        <item quantity="other">%d volte in un solo mese.</item>
+    </plurals>
+    <string name="songdna_story_only_this">solo su questo brano</string>
+    <string name="songdna_story_rank">È il numero %1$d tra i brani di %2$s che ascolti di più.</string>
+    <string name="songdna_story_rank_first">È il brano di %1$s che ascolti di più.</string>
+    <string name="songdna_story_seen">L\'hai già ascoltato</string>
+    <string name="songdna_story_share_title">Condividilo</string>
+    <string name="songdna_story_strong">Il tuo mese forte con lui</string>
+    <string name="songdna_story_tap">Tocca per continuare</string>
+    <plurals name="songdna_story_times_dot">
+        <item quantity="one">volta.</item>
+        <item quantity="other">volte.</item>
+    </plurals>
+    <string name="songdna_story_title">La tua storia con lui</string>
+    <string name="songdna_story_window">Ultimi 12 mesi. Lo ascolti da %1$s %2$d.</string>
+    <plurals name="songdna_times_word">
+        <item quantity="one">volta</item>
+        <item quantity="other">volte</item>
+    </plurals>
+    <string name="songdna_title">DNA brano</string>
+    <string name="songdna_to_friend">A un amico</string>
+    <string name="songdna_to_wall">Sul mio muro</string>
+    <string name="songdna_unavailable">Questo brano non è disponibile</string>
+    <string name="songdna_unit_h">h</string>
+    <string name="songdna_unit_hm">h %1$d min</string>
+    <string name="songdna_unit_m">min</string>
+    <plurals name="songdna_week_best">
+        <item quantity="one">%1$d di questi il %2$s.</item>
+        <item quantity="other">%1$d di questi il %2$s.</item>
+    </plurals>
+    <string name="songdna_week_of">Settimana del %1$s</string>
+    <string name="songdna_week_one_day">Tutti lo stesso giorno: %1$s.</string>
+    <plurals name="songdna_with_you">
+        <item quantity="one">%d volta con te</item>
+        <item quantity="other">%d volte con te</item>
+    </plurals>
+    <string name="songdna_your_artist">Il tuo artista</string>
+</resources>

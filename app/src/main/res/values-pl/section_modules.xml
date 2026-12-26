@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="module_movie_repo_added">Dodano repozytorium do Filmów i seriali.</string>
+    <string name="module_movie_repo_error">Nie udało się otworzyć repozytorium filmów.</string>
+    <string name="module_section_books">Audiobooki</string>
+    <string name="module_section_movies">Filmy i seriale</string>
+    <string name="module_section_radio">Radio</string>
+    <string name="module_section_sources">Źródła</string>
+</resources>

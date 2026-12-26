@@ -62,8 +62,10 @@ import com.mochyy.mochymusic.ui.component.rememberAppMarkPainter
 import com.mochyy.mochymusic.ui.screens.DarkMode
 import com.mochyy.mochymusic.ui.screens.audiolab.LabColors
 import com.mochyy.mochymusic.ui.theme.AppPalette
+import com.mochyy.mochymusic.ui.theme.BgLive
 import com.mochyy.mochymusic.ui.theme.CustomBackgroundConfig
 import com.mochyy.mochymusic.ui.theme.CustomBackgroundStore
+import com.mochyy.mochymusic.ui.theme.SongBackdrop
 import com.mochyy.mochymusic.ui.theme.globalTextStyle
 import com.mochyy.mochymusic.utils.rememberEnumPreference
 import com.mochyy.mochymusic.utils.rememberPreference
@@ -171,7 +173,7 @@ internal fun ThemeSection(
                 selected = isDezzy,
                 onClick = {
                     CustomBackgroundStore.update(context) { it.copy(enabled = true) }
-                    onDarkMode(DarkMode.ON)
+                    if (customBgCfg.live == BgLive.NONE) onDarkMode(DarkMode.ON)
                 },
             ) { ThemeMiniApp(dark, customBgCfg) }
         }
@@ -267,7 +269,9 @@ private fun BoxScope.ThemeMiniApp(palette: AppPalette, image: CustomBackgroundCo
     val ink = if (image == null) palette.primary else Color.White
     Box(Modifier.matchParentSize().background(palette.page))
     if (image != null) {
-        val file = remember(image.localFilePath) { image.localFilePath?.let { File(it) }?.takeIf { it.exists() } }
+        val path = if (image.live == BgLive.CLIP) image.clip?.path else image.localFilePath
+        val saved = remember(path) { path?.let { File(it) }?.takeIf { it.exists() } }
+        val file: Any? = if (image.live == BgLive.SONG) SongBackdrop.song?.cover else saved
         if (file != null) {
             AsyncImage(
                 model = file,

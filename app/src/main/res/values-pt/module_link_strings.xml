@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="modules_link_json_list">Essa ligação é uma lista de ligações. Abre-a sozinha para adicionar todas de uma vez.</string>
+    <string name="modules_link_json_no_purpose">Essa ligação é um ficheiro JSON, mas não diz o que faz. Um módulo precisa de recursos (como letras, pesquisa ou transmissão), um aspeto ou efeitos de áudio.</string>
+</resources>

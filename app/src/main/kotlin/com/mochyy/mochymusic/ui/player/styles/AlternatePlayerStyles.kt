@@ -77,6 +77,10 @@ fun AlternatePlayerStyle(
     modifier: Modifier = Modifier,
     preview: Boolean = false,
 ) {
+    // what was swapped on this design in its piece editor, for the designs that have one; a value provided by hand (a code being previewed) wins
+    val provided = com.mochyy.mochymusic.ui.player.pieces.LocalPlayerPieces.current
+    val worn = if (style.piecesEditable) rememberStylePieces(style, provided) else provided
+    androidx.compose.runtime.CompositionLocalProvider(com.mochyy.mochymusic.ui.player.pieces.LocalPlayerPieces provides worn) {
     when (style) {
         PlayerStyle.POSTER -> PosterPlayerStyle(actions, modifier, preview)
         PlayerStyle.TIMELINE -> TimelinePlayerStyle(actions, modifier, preview)
@@ -95,6 +99,20 @@ fun AlternatePlayerStyle(
         PlayerStyle.MODULE -> ModulePlayerStyle(actions, modifier, preview)
         PlayerStyle.FLAGSHIP, PlayerStyle.TURNTABLE -> Unit
     }
+    }
+}
+
+@Composable
+private fun rememberStylePieces(
+    style: PlayerStyle,
+    provided: com.mochyy.mochymusic.ui.player.pieces.PlayerPieces,
+): com.mochyy.mochymusic.ui.player.pieces.PlayerPieces {
+    val saved by com.mochyy.mochymusic.utils.rememberPreference(com.mochyy.mochymusic.constants.playerPiecesKey(style), defaultValue = "")
+    val example = LocalStyleSample.current != null
+    return remember(style, provided, saved, example) {
+        (if (provided.isEmpty && !example) com.mochyy.mochymusic.ui.player.pieces.PlayerPieces.decode(saved) else provided)
+            .only(com.mochyy.mochymusic.ui.player.pieces.piecesFor(style))
+    }
 }
 
 /** what every alternate style reads from the player */
@@ -102,6 +120,7 @@ internal class StyleTrack(val title: String, val artist: String, val album: Stri
 
 @Composable
 internal fun rememberStyleTrack(): StyleTrack {
+    LocalStyleSample.current?.let { return it }
     val connection = LocalPlayerConnection.current ?: return StyleTrack("", "", "", null)
     val track by connection.uiState.trackInfo.collectAsState()
     return remember(track) { StyleTrack(track.title, track.artist, track.album, track.thumbnailUrl) }
@@ -157,10 +176,18 @@ internal fun StyleFrame(
     content: @Composable BoxScope.(landscape: Boolean, menuOpen: Boolean, setMenuOpen: (Boolean) -> Unit) -> Unit,
 ) {
     val connection = LocalPlayerConnection.current
+    // a double tap on the screen follows the setting: pause, like or nothing
+    val coverDoubleTap = com.mochyy.mochymusic.ui.player.rememberCoverDoubleTap()
     var menuOpen by remember { mutableStateOf(false) }
+    // a design whose background was swapped in the editor draws that one instead
+    val swappedBackground = com.mochyy.mochymusic.ui.player.pieces.LocalPlayerPieces.current.background
+    val shownBackground: (@Composable BoxScope.() -> Unit)? =
+        if (swappedBackground != null) { { PieceBackgroundLayer(swappedBackground) } }
+        else if (LocalStyleSample.current != null && background != null) { { background(); SampleGlow() } }
+        else background
     StyleStage(
         tones = tones,
-        background = background,
+        background = shownBackground,
         modifier = modifier
             .then(
                 if (preview) {
@@ -179,16 +206,18 @@ internal fun StyleFrame(
                 .styleGestures(
                     enabled = !preview && connection != null,
                     interactive = LocalStyleInteractive.current,
-                    onToggle = { connection?.togglePlayPause() },
+                    onToggle = { coverDoubleTap(null) },
                     carousel = rememberStyleCarousel(preview),
                     player = { connection?.player },
                 ),
         ) {
             // Inter and nothing else, in every style
-            androidx.compose.material3.ProvideTextStyle(
-                androidx.compose.ui.text.TextStyle(fontFamily = com.mochyy.mochymusic.ui.theme.InterFontFamily)
-            ) {
-                content(landscape, menuOpen) { menuOpen = it }
+            androidx.compose.runtime.CompositionLocalProvider(LocalStylePreview provides preview) {
+                androidx.compose.material3.ProvideTextStyle(
+                    androidx.compose.ui.text.TextStyle(fontFamily = com.mochyy.mochymusic.ui.theme.InterFontFamily)
+                ) {
+                    content(landscape, menuOpen) { menuOpen = it }
+                }
             }
         }
     }
@@ -223,6 +252,8 @@ internal class StyleInsets(val start: Dp, val top: Dp, val end: Dp, val bottom: 
 
 @Composable
 internal fun styleInsets(landscape: Boolean): StyleInsets {
+    // an example is drawn as on a phone with the usual bars, whatever phone it is drawn on
+    if (LocalStyleSample.current != null) return StyleInsets(0.dp, 28.dp, 0.dp, 16.dp)
     val direction = androidx.compose.ui.platform.LocalLayoutDirection.current
     val sides = WindowInsets.navigationBars.union(WindowInsets.displayCutout).asPaddingValues()
     val status = if (landscape) 0.dp else WindowInsets.stableStatusBars.asPaddingValues().calculateTopPadding()

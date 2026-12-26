@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="devices_hub_back_here">Wróć na ten telefon</string>
+    <string name="devices_hub_bluetooth">Również przez Bluetooth</string>
+    <string name="devices_hub_bluetooth_here">Połączono z tym telefonem</string>
+    <string name="devices_hub_from_other">Lub z drugiego urządzenia</string>
+    <string name="devices_hub_here">Odtwarzanie tutaj</string>
+    <string name="devices_hub_open_detail">Telefony, komputery i telewizory w jednym miejscu</string>
+    <string name="devices_hub_remote_off">Włącz zdalne sterowanie w Opcjach</string>
+    <string name="devices_hub_title">Urządzenia</string>
+    <string name="devices_hub_tv_note">Chromecast i telewizory Roku nie wymagają kodu — pojawią się na radarze same.</string>
+</resources>

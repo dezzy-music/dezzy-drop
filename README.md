@@ -26,9 +26,19 @@ Dezzy for Android is only published in [this repository's releases](https://gith
 
 Dezzy para Android solo se publica en [las versiones de este repositorio](https://github.com/dezzy-music/dezzy-drop/releases). Cualquier otra página que la ofrezca no es nuestra.
 
-**Languages finished:** English, Español, Français, Português (Brasil), Deutsch, Русский, 简体中文, हिन्दी, العربية, Azərbaycanca. **Finished and coming in the next version:** 日本語, 한국어, Bahasa Indonesia, Tiếng Việt, Türkçe. The other languages are not complete yet and will be updated from time to time.
+**Languages finished:** English, Español, Français, Português (Brasil), Deutsch, Русский, 简体中文, हिन्दी, العربية, Azərbaycanca, 日本語, 한국어, Bahasa Indonesia, Tiếng Việt, Türkçe. The other languages are not complete yet and will be updated from time to time.
 
 ---
+
+## New in 9.1.1
+
+<div align="center">
+
+<img width="32%" src="design/tienda/9.1.1/asistente.png" alt="Voice assistant" />
+<img width="32%" src="design/tienda/9.1.1/reproductor.png" alt="Build your own player" />
+<img width="32%" src="design/tienda/9.1.1/compartir.png" alt="Share cards" />
+
+</div>
 
 ## What it looks like
 

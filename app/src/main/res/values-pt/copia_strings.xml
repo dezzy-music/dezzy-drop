@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="copia_counts">%1$d listas, %2$d músicas</string>
+    <string name="copia_failed">Foi interrompida. Retoma quando o computador voltar.</string>
+    <string name="copia_last">Última cópia: %1$s</string>
+    <string name="copia_never">À espera da primeira cópia</string>
+    <string name="copia_now">Copiar agora</string>
+    <string name="copia_off">Desligado. Nada é copiado.</string>
+    <string name="copia_running">A copiar… %1$d de %2$d</string>
+    <string name="copia_toggle_sub">Listas, músicas guardadas, álbuns, artistas, histórico, rádio, podcasts e audiolivros são copiados para o computador e depois só as alterações. Nunca palavras-passe nem chaves.</string>
+    <string name="copia_toggle_title">Cópia de todo o telemóvel</string>
+    <string name="sigue_moved_sub">Toca para a trazer de volta</string>
+    <string name="sigue_moved_title">Movido para o PC</string>
+</resources>

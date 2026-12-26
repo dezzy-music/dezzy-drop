@@ -28,6 +28,8 @@ import androidx.media3.common.PlaybackParameters
 import androidx.media3.common.Player
 import androidx.navigation.NavController
 import com.mochyy.mochymusic.R
+import com.mochyy.mochymusic.ui.player.share.item.ItemShare
+import com.mochyy.mochymusic.ui.player.share.item.audiobookShareItem
 import com.mochyy.mochymusic.audiobook.*
 import com.mochyy.mochymusic.playback.PlayerConnection
 import com.mochyy.mochymusic.podcast.PodcastDirectory
@@ -242,6 +244,10 @@ private fun BookPlayerContent(
                                 menu = false
                                 collapse()
                                 navController.openBook(book)
+                            })
+                            DropdownMenuItem(text = { Text(stringResource(R.string.share)) }, onClick = {
+                                menu = false
+                                ItemShare.open(audiobookShareItem(book))
                             })
                             DropdownMenuItem(text = { Text(stringResource(R.string.book_bookmarks, markers.size)) }, onClick = {
                                 menu = false

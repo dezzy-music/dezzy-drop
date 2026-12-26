@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="builtin_module_account_region">Da tua conta</string>
+    <string name="builtin_module_account_region_description">Pesquisa no catálogo do país da tua conta Apple</string>
+    <string name="builtin_module_apple_aac_description">Transmissão estéreo padrão da Apple Music</string>
+    <string name="builtin_module_apple_description">Reproduz a tua subscrição Apple Music no Dezzy, em AAC 256, com todos os efeitos do Audio Lab</string>
+    <string name="builtin_module_apple_he_description">Um quarto dos dados, para redes lentas ou limitadas</string>
+    <string name="builtin_module_jiosaavn_description">Catálogo do JioSaavn em AAC até 320 kbps, sem conta. Mais forte em música indiana</string>
+    <string name="builtin_module_monochrome_description">FLAC sem perdas para todas as músicas que o Monochrome tem, sem conta, com todos os efeitos do Audio Lab</string>
+    <string name="builtin_module_region">Região</string>
+    <string name="builtin_module_region_description">Pesquisa no catálogo de %1$s. Músicas não licenciadas no país da tua conta podem ser recusadas</string>
+    <string name="builtin_module_saavn_160_description">Metade dos dados, ainda nítido</string>
+    <string name="builtin_module_saavn_320_description">O melhor do JioSaavn, 160 para as músicas que não têm</string>
+    <string name="builtin_module_saavn_96_description">Para redes lentas ou limitadas</string>
+    <string name="builtin_module_spotify_description">Liga a tua conta Spotify para listas, álbuns guardados, histórico, cópia de ligações e Canvas</string>
+    <string name="builtin_module_stream">Transmissão</string>
+</resources>

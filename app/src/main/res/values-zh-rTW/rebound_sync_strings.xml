@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rebound_sync">聲音同步：%d ms</string>
+    <string name="rebound_sync_hint">聲音慢半拍嗎？點 +</string>
+    <string name="rebound_sync_less">減少延遲</string>
+    <string name="rebound_sync_more">增加延遲</string>
+</resources>

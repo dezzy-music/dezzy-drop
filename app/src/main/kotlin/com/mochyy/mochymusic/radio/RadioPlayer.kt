@@ -1,6 +1,5 @@
 package com.mochyy.mochymusic.radio
 
-import android.content.Intent
 import android.net.Uri
 import android.text.format.DateFormat
 import android.widget.Toast
@@ -31,6 +30,10 @@ import androidx.navigation.NavController
 import com.mochyy.mochymusic.LocalDatabase
 import com.mochyy.mochymusic.LocalSyncUtils
 import com.mochyy.mochymusic.R
+import com.mochyy.mochymusic.ui.player.share.item.ItemShare
+import com.mochyy.mochymusic.ui.player.share.item.ShareItem
+import com.mochyy.mochymusic.ui.player.share.item.ShareKind
+import com.mochyy.mochymusic.ui.player.share.item.ShareRow
 import com.mochyy.mochymusic.backend.CatalogBackend
 import com.mochyy.mochymusic.models.toMediaMetadata
 import com.mochyy.mochymusic.module.catalog.SearchFilter
@@ -130,9 +133,21 @@ private fun RadioPlayerContent(
 
     fun share() {
         val link = "https://www.radio-browser.info/history/${Uri.encode(station.id)}"
-        val send = Intent(Intent.ACTION_SEND).setType("text/plain")
-            .putExtra(Intent.EXTRA_TEXT, "${station.name}\n$link")
-        context.startActivity(Intent.createChooser(send, context.getString(R.string.radio_share)))
+        ItemShare.open(
+            ShareItem(
+                kind = ShareKind.RADIO,
+                title = station.name,
+                subtitle = track?.let { listOf(it.title, it.artist).filter(String::isNotBlank).joinToString(" · ") }?.ifBlank { null },
+                detail = listOf(station.location, station.genres.firstOrNull().orEmpty()).filter(String::isNotBlank).joinToString(" · ").ifBlank { null },
+                imageUrl = station.logo,
+                rows = history.take(5).map { ShareRow(it.title, it.artist) },
+                open = buildMap {
+                    put("n", station.name)
+                    if (!station.id.startsWith("module:")) put("id", station.id)
+                },
+                text = "${station.name}\n$link",
+            ),
+        )
     }
 
     fun save(song: RadioTrack) {

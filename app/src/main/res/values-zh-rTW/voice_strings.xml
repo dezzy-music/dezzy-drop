@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="voice_nothing_found">找不到符合「%1$s」的結果，請換個說法試試。</string>
+    <string name="voice_nothing_to_play">沒有可播放的內容，請說一首歌、藝人或播放清單。</string>
+    <string name="voice_offline">無法連線至 YouTube Music，請檢查網路連線後再試一次。</string>
+</resources>

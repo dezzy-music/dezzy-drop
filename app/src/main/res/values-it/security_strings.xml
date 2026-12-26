@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="security_allow_http">Consenti HTTP</string>
+    <string name="security_allow_http_desc">Lascia che i moduli usino http semplice verso server sul telefono (Termux), rete di casa o Tailscale. Internet resta sempre https.</string>
+    <string name="security_block_audio">Blocca registrazione audio</string>
+    <string name="security_block_audio_desc">Registratori schermo e altre app ottengono silenzio invece della musica. I sottotitoli live funzionano ancora.</string>
+    <string name="security_passcode_lock">Blocco con PIN</string>
+    <string name="security_passcode_lock_desc">Chiede il PIN del profilo ogni volta che Dezzy si avvia. La musica continua dalla notifica.</string>
+    <string name="security_section_lock">Blocco</string>
+    <string name="security_section_privacy">Privacy</string>
+    <string name="security_settings">Sicurezza e privacy</string>
+</resources>

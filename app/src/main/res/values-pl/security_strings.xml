@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="security_allow_http">Zezwalaj na HTTP</string>
+    <string name="security_allow_http_desc">Pozwala modułom używać zwykłego http do serwera na tym telefonie (np. w Termuxie) albo w sieci domowej i Tailscale. Internet zawsze używa https, a moduł na telefonie sięga tylko jednego portu.</string>
+    <string name="security_block_audio">Blokuj nagrywanie dźwięku</string>
+    <string name="security_block_audio_desc">Rejestratory ekranu i inne aplikacje dostaną ciszę zamiast muzyki. Napisy na żywo nadal działają.</string>
+    <string name="security_passcode_lock">Blokada kodem</string>
+    <string name="security_passcode_lock_desc">Pyta o kod profilu przy każdym starcie Dezzy. Muzyka gra dalej z powiadomienia.</string>
+    <string name="security_section_lock">Blokada</string>
+    <string name="security_settings">Bezpieczeństwo i prywatność</string>
+</resources>

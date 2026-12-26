@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="player_double_tap_cover">カバーをダブルタップ</string>
+    <string name="player_double_tap_pause">一時停止 / 再開</string>
+    <string name="player_double_tap_like">曲に「いいね」</string>
+    <string name="player_double_tap_nothing">何もしない</string>
+    <string name="player_double_tap_pause_desc">音楽を一時停止または再開します</string>
+    <string name="player_double_tap_like_desc">ハートを飛ばして曲に「いいね」します。「いいね」が外れることはありません</string>
+    <string name="player_double_tap_nothing_desc">ダブルタップしても何も起きません</string>
+</resources>

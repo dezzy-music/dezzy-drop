@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="module_download_source_changed">Il download deve ricominciare perché la fonte è cambiata.</string>
+    <string name="module_lossless_codec">Codec Bluetooth attuale (%1$s)</string>
+    <string name="module_lossless_codec_unknown">Codec Bluetooth sconosciuto</string>
+    <string name="module_lossless_required">Richiede cuffie con cavo, USB o Bluetooth LDAC</string>
+    <string name="module_nearby_permission">Consenti il permesso Dispositivi nelle vicinanze</string>
+    <string name="module_only_bitchord">Questo modulo funziona solo in BitChord</string>
+    <string name="module_streaming_only">Solo streaming</string>
+</resources>

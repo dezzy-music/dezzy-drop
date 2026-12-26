@@ -3,7 +3,6 @@
 package com.mochyy.mochymusic.ui.menu
 
 import android.annotation.SuppressLint
-import android.content.Intent
 import android.content.res.Configuration
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
@@ -57,6 +56,9 @@ import com.mochyy.mochymusic.LocalDatabase
 import com.mochyy.mochymusic.LocalDownloadUtil
 import com.mochyy.mochymusic.LocalPlayerConnection
 import com.mochyy.mochymusic.R
+import com.mochyy.mochymusic.ui.player.share.item.ItemShare
+import com.mochyy.mochymusic.ui.player.share.item.ShareItem
+import com.mochyy.mochymusic.ui.player.share.item.ShareKind
 import com.mochyy.mochymusic.backend.CatalogBackend
 import com.mochyy.mochymusic.constants.ListItemHeight
 import com.mochyy.mochymusic.constants.ListThumbnailSize
@@ -330,12 +332,17 @@ fun YouTubeAlbumMenu(
                         text = stringResource(R.string.share),
                         onClick = {
                             onDismiss()
-                            val intent = Intent().apply {
-                                action = Intent.ACTION_SEND
-                                type = "text/plain"
-                            putExtra(Intent.EXTRA_TEXT, albumItem.shareLink)
-                            }
-                            context.startActivity(Intent.createChooser(intent, null))
+                            ItemShare.open(
+                                ShareItem(
+                                    kind = ShareKind.ALBUM,
+                                    title = albumItem.title,
+                                    subtitle = albumItem.artists?.joinToString(", ") { it.name }?.ifBlank { null },
+                                    detail = albumItem.year?.toString(),
+                                    imageUrl = albumItem.thumbnail,
+                                    publicLink = albumItem.shareLink.ifBlank { null },
+                                    text = albumItem.shareLink,
+                                ),
+                            )
                         }
                     ),
                     NewAction(

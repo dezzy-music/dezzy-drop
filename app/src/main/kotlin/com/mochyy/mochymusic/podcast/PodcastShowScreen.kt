@@ -24,6 +24,11 @@ import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import com.mochyy.mochymusic.ui.screens.songdna.dnaBottomPadding
 import com.mochyy.mochymusic.R
+import com.mochyy.mochymusic.ui.player.share.item.ItemShare
+import com.mochyy.mochymusic.ui.player.share.item.ShareItem
+import com.mochyy.mochymusic.ui.player.share.item.ShareKind
+import com.mochyy.mochymusic.ui.player.share.item.shareableFeed
+import com.mochyy.mochymusic.ui.player.share.item.ShareRow
 import com.mochyy.mochymusic.radio.LocalRadioColors
 import com.mochyy.mochymusic.radio.RadioBackdrop
 import com.mochyy.mochymusic.radio.RadioIconButton
@@ -122,6 +127,22 @@ internal fun PodcastShowScreen(navController: NavController, url: String) {
         }
         Column(Modifier.fillMaxSize().statusBarsPadding()) {
             PodcastHeader(if (show == null) stringResource(R.string.podcast_title) else "", { navController.popBackStack() }) {
+                if (show != null) RadioIconButton(R.drawable.share, R.string.share) {
+                    // only a feed that is surely public goes in the link; a private one has the listener's key in it
+                    val publicFeed = shareableFeed(show.feed)
+                    ItemShare.open(
+                        ShareItem(
+                            kind = ShareKind.PODCAST,
+                            title = show.title,
+                            subtitle = show.author.ifBlank { null },
+                            detail = show.category.ifBlank { null },
+                            imageUrl = show.image,
+                            rows = episodes.take(5).map { ShareRow(it.title) },
+                            open = publicFeed?.let { mapOf("feed" to it) }.orEmpty(),
+                            text = show.title,
+                        ),
+                    )
+                }
                 RadioIconButton(R.drawable.search_outline, R.string.podcast_search_show) {
                     search = !search
                     if (!search) query = ""

@@ -22,6 +22,8 @@ import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import com.mochyy.mochymusic.R
 import com.mochyy.mochymusic.constants.CanvasBestQualityKey
+import com.mochyy.mochymusic.constants.CoverDoubleTap
+import com.mochyy.mochymusic.constants.CoverDoubleTapKey
 import com.mochyy.mochymusic.constants.CanvasThumbnailAnimationKey
 import com.mochyy.mochymusic.constants.CanvasWifiOnlyKey
 import com.mochyy.mochymusic.constants.DisableVideoAutoplayKey
@@ -78,7 +80,7 @@ fun NowPlayingSettingsScreen(navController: NavController) {
         onBack = { navController.navigateUp() },
         searchBar = { SubSettingsSearchBar(query = query, onQueryChange = { query = it }) },
     ) {
-        SettingsSection(stringResource(R.string.settings_on_the_player), badgeItems().matching(query))
+        SettingsSection(stringResource(R.string.settings_on_the_player), (badgeItems() + myPlayersItem(navController)).matching(query))
         SettingsSection(stringResource(R.string.settings_section_lyrics), lyricsItems().matching(query))
         SettingsSection(stringResource(R.string.settings_section_videos), videoItems().matching(query))
         SettingsSection(stringResource(R.string.settings_section_canvas), canvasItems(navController).matching(query))
@@ -107,6 +109,33 @@ private fun badgeItems(): List<SettingsItem> {
             onCheckedChange = onFormatSampleRateChange,
             subOptionOf = formatBadge,
         ),
+        coverDoubleTapItem(),
+    )
+}
+
+// the page of the player designs saved or received
+@Composable
+private fun myPlayersItem(navController: NavController): SettingsItem = linkItem(
+    key = "My players",
+    title = stringResource(R.string.pe_my_players),
+    icon = painterResource(R.drawable.palette),
+    onClick = { navController.navigate(com.mochyy.mochymusic.ui.player.pieces.MyPlayersRoute) },
+)
+
+// what a double tap on the cover does, in every player
+@Composable
+private fun coverDoubleTapItem(): SettingsItem {
+    val (mode, onMode) = rememberEnumPreference(CoverDoubleTapKey, defaultValue = CoverDoubleTap.PAUSE)
+    val overlay = LocalZoomOutOverlayState.current
+    val title = stringResource(R.string.player_double_tap_cover)
+    return SettingsItem(
+        title = { Text(title) },
+        highlightKey = "Double tap on the cover",
+        descriptionText = coverDoubleTapName(mode),
+        searchText = title,
+        icon = painterResource(R.drawable.touch_hold),
+        iconShape = CircleShape,
+        onClick = { overlay.showCoverDoubleTapSheet(selected = mode, onSelect = onMode) },
     )
 }
 

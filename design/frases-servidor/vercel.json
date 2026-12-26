@@ -1,0 +1,1 @@
+{"headers":[{"source":"/(frases/.*|acciones.json)","headers":[{"key":"Cache-Control","value":"public, max-age=3600, s-maxage=86400"},{"key":"Access-Control-Allow-Origin","value":"*"}]},{"source":"/(.*)","headers":[{"key":"X-Content-Type-Options","value":"nosniff"}]}],"functions":{"api/ensenar.js":{"maxDuration":10,"includeFiles":"public/acciones.json"}}}

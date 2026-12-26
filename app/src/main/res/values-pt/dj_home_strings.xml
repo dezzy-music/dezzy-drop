@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dj_card_end_body">A música continua a tocar, o DJ só para de falar.</string>
+    <string name="dj_card_end_title">Terminar a sessão?</string>
+    <string name="dj_card_first_body">Crio sessões com o que ouves e falo entre músicas. Trazes as tuas próprias chaves.</string>
+    <string name="dj_card_first_label">Conhece o teu DJ</string>
+    <string name="dj_card_first_short">Com as tuas chaves</string>
+    <string name="dj_card_first_title">Olá, sou\no teu DJ</string>
+    <string name="dj_card_follows">A seguir: %1$s.</string>
+    <string name="dj_card_join3">%1$s, %2$s e %3$s</string>
+    <string name="dj_card_keep">Continuar</string>
+    <string name="dj_card_meet">Conhece-me</string>
+    <string name="dj_card_mood_cd">Escolhe um ambiente, agora %1$s</string>
+    <string name="dj_card_offline_body">Toco a tua música guardada e volto com voz quando houver rede.</string>
+    <string name="dj_card_offline_none">Liga-te para o DJ montar a sessão</string>
+    <string name="dj_card_offline_short">A tua música guardada continua a tocar</string>
+    <string name="dj_card_offline_start">Começar com música guardada</string>
+    <string name="dj_card_offline_tag">O teu DJ · %1$s · offline</string>
+    <string name="dj_card_offline_title">Sem ligação</string>
+    <string name="dj_card_on_air">No ar · %1$s</string>
+    <string name="dj_card_open">Abrir cabina</string>
+    <string name="dj_card_open_cd">O teu DJ, abrir a cabina</string>
+    <string name="dj_card_tagline">O teu DJ · %1$s</string>
+    <plurals name="dj_card_talk_in">
+        <item quantity="one">Volto a falar dentro de %1$d música.</item>
+        <item quantity="other">Volto a falar dentro de %1$d músicas.</item>
+    </plurals>
+    <string name="dj_card_today">Hoje ponho %1$s.</string>
+    <string name="dj_card_today_none">Crio a sessão com o que ouves.</string>
+    <string name="dj_card_today_short">Hoje: %1$s e mais %2$d</string>
+    <string name="dj_card_today_short_one">Hoje: %1$s</string>
+</resources>

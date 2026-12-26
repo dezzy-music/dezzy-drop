@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vault_data_warning">Jeśli wyczyścisz dane Dezzy lub odinstalujesz aplikację, filmy z sejfu przepadną. Nie są uwzględniane w kopiach.</string>
+    <string name="vault_delete_body">Zostaje usunięte z sejfu na zawsze. Nie da się go odzyskać.</string>
+    <string name="vault_delete_title">Usunąć to wideo?</string>
+    <string name="vault_deleted">Usunięto wideo z sejfu.</string>
+    <string name="vault_empty_body">Przechowuj tu filmy niedostępne dla menedżerów plików, galerii i innych aplikacji. Użyj „Przenieś do sejfu” w menu wideo.</string>
+    <string name="vault_empty_title">Sejf jest pusty</string>
+    <string name="vault_locked_hint">Sejf jest zablokowany. Tylko Dezzy może go otworzyć, gdy go odblokujesz.</string>
+    <string name="vault_move_failed">Nie udało się przenieść do sejfu. Oryginał zostaje na miejscu.</string>
+    <string name="vault_move_supporting">Zostaje zaszyfrowane i usunięte z galerii</string>
+    <string name="vault_move_to">Przenieś do sejfu</string>
+    <string name="vault_moved">Wideo przeniesiono do sejfu.</string>
+    <string name="vault_moved_count">Filmy przeniesione do sejfu: %1$d.</string>
+    <string name="vault_moved_original_kept">Wideo jest w sejfie, ale oryginału nie udało się usunąć.</string>
+    <string name="vault_ok">OK</string>
+    <string name="vault_pin_confirm_label">Powtórz PIN</string>
+    <string name="vault_pin_create_body">Telefon nie ma blokady ekranu, więc sejf użyje własnego PIN-u (co najmniej 4 cyfry).</string>
+    <string name="vault_pin_create_title">Utwórz PIN do sejfu</string>
+    <string name="vault_pin_enter_title">PIN sejfu</string>
+    <string name="vault_pin_label">PIN</string>
+    <string name="vault_pin_mismatch">PIN-y nie pasują lub są za krótkie.</string>
+    <string name="vault_pin_wrong">Błędny PIN.</string>
+    <string name="vault_play_failed">Nie udało się odtworzyć wideo.</string>
+    <string name="vault_save_downloads_body">Pobrane filmy są szyfrowane i nie pojawiają się w galerii.</string>
+    <string name="vault_save_downloads_title">Zapisuj pobrane prosto do sejfu</string>
+    <string name="vault_take_out">Wyjmij z sejfu</string>
+    <string name="vault_take_out_failed">Nie udało się wyjąć wideo. Nadal jest w sejfie.</string>
+    <string name="vault_taken_out">Gotowe: wideo jest w Movies/Dezzy.</string>
+    <string name="vault_title">Sejf</string>
+    <string name="vault_unlock_button">Odblokuj</string>
+    <string name="vault_unlock_failed">Nie udało się odblokować sejfu.</string>
+    <string name="vault_unlock_subtitle">Potwierdź tożsamość, żeby zobaczyć prywatne filmy.</string>
+    <string name="vault_unlock_title">Odblokuj sejf</string>
+</resources>

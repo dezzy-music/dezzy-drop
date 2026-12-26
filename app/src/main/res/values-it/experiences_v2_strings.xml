@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="expv2_duration">%1$d h %2$d min</string>
+    <string name="expv2_no_book">Inizia un libro e torna qui per continuare.</string>
+    <string name="expv2_no_past">Qui comparirà ciò che ascoltavi un anno fa.</string>
+    <string name="expv2_no_week">Ascolta un po\' per vedere qui la tua settimana.</string>
+    <string name="expv2_one_year">1 anno fa</string>
+    <string name="expv2_resume">CONTINUA AD ASCOLTARE</string>
+    <string name="expv2_today_experience">OGGI · %1$s</string>
+    <string name="expv2_top_song">N. 1 in %1$s: %2$s</string>
+    <string name="expv2_world_headline">Cosa si ascolta\nin %1$d paesi</string>
+    <string name="mapv2_artist_streams">%1$s · %2$s ascolti nell\'ultimo giorno</string>
+    <string name="mapv2_checking_music">Ricerca della tua musica nelle classifiche…</string>
+    <string name="mapv2_country_empty">Nessuna classifica disponibile per questo paese.</string>
+    <string name="mapv2_country_rank">%1$s · N. %2$d</string>
+    <string name="mapv2_country_top">TOP %1$d · OGGI</string>
+    <string name="mapv2_no_matches">I tuoi brani non sono ancora in queste classifiche. Esplora i N. 1 del mondo.</string>
+    <string name="mapv2_number_ones">I N. 1</string>
+    <string name="mapv2_offline">Offline</string>
+    <string name="mapv2_preparing">Recupero brani…</string>
+    <string name="mapv2_progress">di %1$d paesi</string>
+    <string name="mapv2_saved">Classifiche salvate. Si aggiorneranno quando saranno di nuovo disponibili.</string>
+    <string name="mapv2_today">OGGI NEL MONDO</string>
+    <string name="mapv2_try_later">Le classifiche nazionali arriveranno quando c\'è connessione.</string>
+    <string name="mapv2_unavailable">Classifiche non disponibili</string>
+    <string name="mapv2_unplayable">Impossibile trovare alcuni brani per la riproduzione.</string>
+    <string name="mapv2_your_music">La tua musica · %1$d</string>
+    <string name="mapv2_youtube_music">YouTube Music</string>
+</resources>

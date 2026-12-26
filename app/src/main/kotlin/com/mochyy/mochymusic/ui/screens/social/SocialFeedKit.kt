@@ -54,6 +54,9 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.mochyy.mochymusic.R
+import com.mochyy.mochymusic.ui.player.share.item.ItemShare
+import com.mochyy.mochymusic.ui.player.share.item.ShareItem
+import com.mochyy.mochymusic.ui.player.share.item.ShareKind
 import com.mochyy.mochymusic.models.toMediaMetadata
 import com.mochyy.mochymusic.playback.PlayerConnection
 import com.mochyy.mochymusic.playback.queues.YouTubeQueue
@@ -445,7 +448,18 @@ internal fun WallPostCard(
 }
 
 /** What Android's share sheet gets: the text of the post and a link to the song. */
-internal fun sharePost(context: Context, item: FeedItem) = shareText(context, PostCodec.shareText(item.post))
+internal fun sharePost(context: Context, item: FeedItem) {
+    val post = item.post
+    ItemShare.open(
+        ShareItem(
+            kind = ShareKind.POST,
+            title = post.text.trim().take(160).ifBlank { post.song?.title.orEmpty() },
+            subtitle = post.song?.let { listOf(it.title, it.artist).filter(String::isNotBlank).joinToString(" - ") }?.ifBlank { null },
+            imageUrl = post.song?.thumbnail,
+            text = PostCodec.shareText(post),
+        ),
+    )
+}
 
 /** The three-dots menu of a post: mine can be deleted; somebody else's can be opened, muted, blocked or reported. */
 @OptIn(ExperimentalMaterial3Api::class)

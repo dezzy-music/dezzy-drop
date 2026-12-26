@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vault_data_warning">若清除 Dezzy 資料或解除安裝，保險庫內的影片會遺失，且不包含在備份中。</string>
+    <string name="vault_delete_body">將從保險庫永久刪除，無法復原。</string>
+    <string name="vault_delete_title">要刪除這支影片嗎？</string>
+    <string name="vault_deleted">已從保險庫刪除影片。</string>
+    <string name="vault_empty_body">將影片存放在這裡，任何檔案管理員、相簿或其他應用程式都看不到。可在影片選單使用「移至保險庫」。</string>
+    <string name="vault_empty_title">你的保險庫是空的</string>
+    <string name="vault_locked_hint">保險庫已鎖定，解鎖後只有 Dezzy 能開啟。</string>
+    <string name="vault_move_failed">無法移至保險庫，原檔會維持在原位。</string>
+    <string name="vault_move_supporting">已加密並從相簿移除</string>
+    <string name="vault_move_to">移至保險庫</string>
+    <string name="vault_moved">影片已移至保險庫。</string>
+    <string name="vault_moved_count">已移至保險庫的影片：%1$d。</string>
+    <string name="vault_moved_original_kept">影片已放入保險庫，但原檔無法刪除。</string>
+    <string name="vault_pin_confirm_label">再輸入一次 PIN 碼</string>
+    <string name="vault_pin_create_body">你的手機沒有螢幕鎖定，因此保險庫會使用獨立 PIN 碼（至少 4 位數）。</string>
+    <string name="vault_pin_create_title">為保險庫建立 PIN 碼</string>
+    <string name="vault_pin_enter_title">保險庫 PIN 碼</string>
+    <string name="vault_pin_label">PIN 碼</string>
+    <string name="vault_pin_mismatch">兩次輸入的 PIN 碼不符或過短。</string>
+    <string name="vault_pin_wrong">PIN 碼錯誤。</string>
+    <string name="vault_play_failed">無法播放此影片。</string>
+    <string name="vault_save_downloads_body">已下載影片會經過加密，不會出現在相簿中。</string>
+    <string name="vault_save_downloads_title">直接將下載儲存至保險庫</string>
+    <string name="vault_take_out">從保險庫取出</string>
+    <string name="vault_take_out_failed">無法取出影片，仍保留在保險庫中。</string>
+    <string name="vault_taken_out">完成：影片位於 Movies/Dezzy。</string>
+    <string name="vault_title">保險庫</string>
+    <string name="vault_unlock_failed">無法解鎖保險庫。</string>
+    <string name="vault_unlock_subtitle">確認身分以查看私人影片。</string>
+    <string name="vault_unlock_title">解鎖保險庫</string>
+</resources>

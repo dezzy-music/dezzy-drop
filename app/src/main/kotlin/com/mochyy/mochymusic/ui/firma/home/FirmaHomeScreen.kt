@@ -327,6 +327,9 @@ fun FirmaHomeScreen(
     )
     val wpUri = (if (isLandscape) wpLandscape.ifBlank { wpPortrait } else wpPortrait.ifBlank { wpLandscape })
     val vidUri = (if (isLandscape) vidWpLandscape.ifBlank { vidWpPortrait } else vidWpPortrait.ifBlank { vidWpLandscape })
+    // the playing song or a clip already moves behind the whole app: here the page only has to let it through
+    val appWallpaper by com.mochyy.mochymusic.ui.theme.CustomBackgroundStore.config.collectAsState()
+    val liveBehind = appWallpaper.showsLive
     val ctx = LocalContext.current
     val powerSave = remember(ctx) {
         (ctx.getSystemService(android.content.Context.POWER_SERVICE) as? android.os.PowerManager)?.isPowerSaveMode == true
@@ -335,7 +338,7 @@ fun FirmaHomeScreen(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(cs.background)
+            .background(if (liveBehind) Color.Transparent else cs.background)
             .pointerInput(inactivityFade) {
                 if (!inactivityFade) return@pointerInput
                 awaitPointerEventScope {
@@ -347,7 +350,7 @@ fun FirmaHomeScreen(
             }
             .graphicsLayer { alpha = homeAlpha },
     ) {
-        if (wpEnabled && wpUri.isNotBlank()) {
+        if (!liveBehind && wpEnabled && wpUri.isNotBlank()) {
             AsyncImage(
                 model = wpUri,
                 contentDescription = null,
@@ -355,7 +358,7 @@ fun FirmaHomeScreen(
                 modifier = Modifier.fillMaxSize().graphicsLayer { alpha = wpOpacity.coerceIn(0f, 1f) },
             )
         }
-        if (vidWpEnabled && vidUri.isNotBlank() && !powerSave) {
+        if (!liveBehind && vidWpEnabled && vidUri.isNotBlank() && !powerSave) {
             val lifecycleOwner = androidx.lifecycle.compose.LocalLifecycleOwner.current
             var videoViewRef by remember { mutableStateOf<android.widget.VideoView?>(null) }
             androidx.compose.runtime.DisposableEffect(lifecycleOwner, videoViewRef) {
@@ -397,7 +400,7 @@ fun FirmaHomeScreen(
                 .height(statusTop + 260.dp)
                 .background(
                     Brush.verticalGradient(
-                        colors = listOf(topWash, if ((wpEnabled && wpUri.isNotBlank()) || (vidWpEnabled && vidUri.isNotBlank())) Color.Transparent else cs.background),
+                        colors = listOf(if (liveBehind) Color.Transparent else topWash, if (liveBehind || (wpEnabled && wpUri.isNotBlank()) || (vidWpEnabled && vidUri.isNotBlank())) Color.Transparent else cs.background),
                     ),
                 ),
         )
@@ -674,6 +677,7 @@ private fun FirmaHomeTopBar(
                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
+        com.mochyy.mochymusic.assistant.ui.AssistantMicButton(tint = MaterialTheme.colorScheme.onSurfaceVariant)
         Box(
             modifier = anchorMod
                 .size(36.dp)

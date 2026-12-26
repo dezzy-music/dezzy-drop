@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="player_double_tap_cover">Подвійне торкання обкладинки</string>
+    <string name="player_double_tap_like">Вподобати пісню</string>
+    <string name="player_double_tap_like_desc">Ставить серце й додає до вподобаних; лайк не знімає</string>
+    <string name="player_double_tap_nothing">Нічого</string>
+    <string name="player_double_tap_nothing_desc">Подвійне торкання нічого не робить</string>
+    <string name="player_double_tap_pause">Пауза або відтворення</string>
+    <string name="player_double_tap_pause_desc">Ставить на паузу або продовжує музику</string>
+</resources>

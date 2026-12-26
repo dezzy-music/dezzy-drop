@@ -74,6 +74,9 @@ import com.google.zxing.BarcodeFormat
 import com.google.zxing.EncodeHintType
 import com.google.zxing.qrcode.QRCodeWriter
 import com.mochyy.mochymusic.R
+import com.mochyy.mochymusic.ui.player.share.item.ItemShare
+import com.mochyy.mochymusic.ui.player.share.item.ShareItem
+import com.mochyy.mochymusic.ui.player.share.item.ShareKind
 import com.mochyy.mochymusic.constants.SocialCardStyleKey
 import com.mochyy.mochymusic.p2p.crypto.Bech32
 import com.mochyy.mochymusic.p2p.crypto.isHex64
@@ -160,7 +163,21 @@ fun SocialCardScreen(navController: NavController, viewModel: SocialCardViewMode
                 Modifier.weight(1f).padding(horizontal = 12.dp),
                 size = 20,
             )
-            if (link != null) SocialIconButton(R.drawable.share, stringResource(R.string.social_share), { shareText(context, link) })
+            if (link != null) SocialIconButton(R.drawable.share, stringResource(R.string.social_share), {
+                user?.let { shown ->
+                    ItemShare.open(
+                        ShareItem(
+                            kind = ShareKind.PROFILE,
+                            title = shown.name.ifBlank { shown.username },
+                            subtitle = shown.username.takeIf { it.isNotBlank() }?.let { "@$it" },
+                            imageUrl = shown.picture,
+                            open = mapOf("pk" to shown.pubkey),
+                            code = null,
+                            text = link,
+                        ),
+                    )
+                }
+            })
         }
         val shown = user
         if (!viewModel.valid || shown == null) {

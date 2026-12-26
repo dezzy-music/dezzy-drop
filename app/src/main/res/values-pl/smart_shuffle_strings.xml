@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="smart_shuffle_add">Dodaj do listy</string>
+    <string name="smart_shuffle_added">Dodano do %1$s</string>
+    <string name="smart_shuffle_amount">Nowe utwory</string>
+    <string name="smart_shuffle_amount_text">1 na każde %1$d Twoich</string>
+    <string name="smart_shuffle_few">Mało</string>
+    <string name="smart_shuffle_for_list">Dla tej listy</string>
+    <string name="smart_shuffle_mixing">Mieszanie z Twoją listą</string>
+    <string name="smart_shuffle_normal_text">Miesza tylko Twoje utwory.</string>
+    <string name="smart_shuffle_off_text">Utwory w kolejności listy.</string>
+    <string name="smart_shuffle_offline">Wymaga internetu. Wróci samo po połączeniu.</string>
+    <string name="smart_shuffle_on_toast">Inteligentne mieszanie włączone</string>
+    <string name="smart_shuffle_remove">Nie sugeruj dla tej listy</string>
+    <string name="smart_shuffle_removed">Nie będzie już sugerowane dla tej listy</string>
+    <string name="smart_shuffle_smart">Inteligentne</string>
+    <string name="smart_shuffle_smart_text">Miesza Twoje z nowymi utworami pasującymi do listy.</string>
+    <string name="smart_shuffle_some">Normalne</string>
+</resources>

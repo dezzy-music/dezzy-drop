@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="local_already_on_phone">Ten utwór jest już na Twoim telefonie</string>
+    <string name="local_error_access_lost">Dezzy nie może już otworzyć tego pliku. Dodaj jego folder ponownie w Bibliotece, żeby go przywrócić.</string>
+    <string name="local_error_damaged">Ten plik wygląda na uszkodzony i nie można go odtworzyć</string>
+    <string name="local_error_file_gone">Pliku tego utworu nie ma już na telefonie. Mógł zostać przeniesiony lub usunięty.</string>
+    <string name="local_error_format">Dezzy nie odtwarza jeszcze tego typu plików</string>
+    <string name="local_error_permission">Dezzy potrzebuje dostępu do Twojej muzyki, żeby odtworzyć ten utwór</string>
+    <string name="local_import_folder_cap">Ten folder ma więcej niż %1$d utworów, więc dodano tylko pierwsze %1$d. Dodawaj podfoldery pojedynczo, żeby dodać resztę.</string>
+    <string name="local_import_pick_folder_hint">Przy tylu utworach lepiej dodać cały folder. Android pamięta dostęp tylko do około 500 pojedynczych plików, potem najstarsze przestają grać.</string>
+    <plurals name="local_import_skipped_formats">
+        <item quantity="one">Pominięto %1$d plik, którego Dezzy jeszcze nie odtwarza (WMA, AIFF, APE, WavPack lub DSD)</item>
+        <item quantity="few">Pominięto %1$d pliki, których Dezzy jeszcze nie odtwarza (WMA, AIFF, APE, WavPack lub DSD)</item>
+        <item quantity="many">Pominięto %1$d plików, których Dezzy jeszcze nie odtwarza (WMA, AIFF, APE, WavPack lub DSD)</item>
+        <item quantity="other">Pominięto %1$d pliku, którego Dezzy jeszcze nie odtwarza (WMA, AIFF, APE, WavPack lub DSD)</item>
+    </plurals>
+    <plurals name="local_missing_files">
+        <item quantity="one">Brakuje pliku dla %1$d utworu na telefonie</item>
+        <item quantity="few">Brakuje plików dla %1$d utworów na telefonie</item>
+        <item quantity="many">Brakuje plików dla %1$d utworów na telefonie</item>
+        <item quantity="other">Brakuje pliku dla %1$d utworu na telefonie</item>
+    </plurals>
+    <string name="local_missing_remove">Usuń</string>
+</resources>

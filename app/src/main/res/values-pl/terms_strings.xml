@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="terms_of_use_accept">Rozumiem</string>
+    <string name="terms_of_use_body">Dezzy to darmowa aplikacja open-source tworzona przez społeczność — każdy może przeczytać jej kod, sprawdzić działanie i zaproponować zmiany. Nie jest tworzona, wspierana ani powiązana z żadnym serwisem muzycznym, wytwórnią ani artystą. Dezzy nie hostuje, nie przechowuje ani nie posiada żadnej muzyki, filmów, tekstów ani okładek. Wszystko pochodzi z zewnętrznych serwisów, a ich właściciele zachowują wszystkie prawa. Korzystasz z Dezzy na własną odpowiedzialność, zgodnie z prawem i regulaminami serwisów. Moduły tworzą inne osoby, nie my — dodawaj tylko te, którym ufasz. Dezzy jest udostępniany „tak jak jest”, bez gwarancji. Nie ponosimy odpowiedzialności za straty lub problemy wynikające z jego używania. Biblioteka, ustawienia i historia zostają na telefonie; nie sprzedajemy danych ani nie śledzimy, czego słuchasz. Te zasady mogą się zmieniać wraz z rozwojem Dezzy — wtedy pokażemy je ponownie. Korzystając z Dezzy, akceptujesz to wszystko.</string>
+    <string name="terms_of_use_title">Warunki korzystania</string>
+</resources>

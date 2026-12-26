@@ -801,6 +801,13 @@ private fun ColumnScope.CreditsSheetContent() {
                 showArrow = true,
                 onClick = { context.openUrl("https://github.com/recloudstream/cloudstream") },
             )
+            PersonRow(
+                name = "Vosk",
+                subtitle = stringResource(R.string.asst_vosk_credit),
+                avatarUrl = githubAvatarUrl("alphacep"),
+                showArrow = true,
+                onClick = { context.openUrl("https://github.com/alphacep/vosk-api") },
+            )
             (BaseCredits + MoreCredits).forEach { credit ->
                 PersonRow(
                     name = credit.name,

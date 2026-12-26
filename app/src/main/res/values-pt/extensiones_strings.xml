@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ext_add_link">Adicionar outra com ligação</string>
+    <string name="ext_added">Adicionadas por ti</string>
+    <string name="ext_added_ok">Adicionado.</string>
+    <string name="ext_author">Autor</string>
+    <string name="ext_banner_down">%1$s não responde</string>
+    <string name="ext_card_body">O Dezzy adicionou-as por ti. Podes desligar qualquer uma.</string>
+    <string name="ext_card_title">Extensões incluídas prontas</string>
+    <string name="ext_catalog_failed">Não foi possível carregar o catálogo.</string>
+    <string name="ext_included">Incluídas</string>
+    <string name="ext_languages">Idiomas</string>
+    <string name="ext_link_hint">Cola a ligação da extensão</string>
+    <string name="ext_link_invalid">Essa ligação não é uma extensão válida.</string>
+    <string name="ext_no_response">Não responde</string>
+    <string name="ext_none_body">O Dezzy vem sem conteúdo. Adiciona uma extensão com a sua ligação e o que vês depende dela.</string>
+    <string name="ext_none_title">Nada incluído ainda</string>
+    <string name="ext_open_stream">Abrir transmissão</string>
+    <plurals name="ext_plugins_count">
+        <item quantity="one">%1$d extensão</item>
+        <item quantity="other">%1$d extensões</item>
+    </plurals>
+    <string name="ext_reply_ms">Resposta em %1$d ms</string>
+    <string name="ext_responds">Responde</string>
+    <string name="ext_title">Extensões de filmes e séries</string>
+    <string name="ext_turn_off">Desligar</string>
+    <string name="ext_view_catalog">Ver catálogo</string>
+</resources>

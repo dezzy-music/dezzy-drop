@@ -25,6 +25,7 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.mochyy.mochymusic.R
+import com.mochyy.mochymusic.constants.FirmaSliderStyle
 import kotlin.math.sin
 
 // seek bar appearance chosen per player style, the wavy variants are drawn as a path and not a shader so they animate the same on every supported android version
@@ -34,9 +35,63 @@ enum class SeekBarStyle(val displayName: String, @StringRes val labelRes: Int) {
     M3_EXPRESSIVE("Material 3 Expressive 1", R.string.pc_seek_m3_expressive_1),
     M3_EXPRESSIVE_LINE("Material 3 Expressive slider 2", R.string.pc_seek_m3_expressive_2),
     PLAIN("plain", R.string.pc_seek_plain),
+
+    // the twelve Dezzy bars, drawn by DezzySeekBars.kt
+    DEZZY_STANDARD("Standard", R.string.ap_sl_standard),
+    DEZZY_WAVY("Wavy", R.string.ap_sl_wavy),
+    DEZZY_THICK("Thick", R.string.ap_sl_thick),
+    DEZZY_CIRCULAR("Circular", R.string.ap_sl_circular),
+    DEZZY_SIMPLE("Simple", R.string.ap_sl_simple),
+    DEZZY_NEON("Neon glow", R.string.ap_sl_neon),
+    DEZZY_CAPSULE("Capsule", R.string.ap_sl_capsule),
+    DEZZY_DOUBLE_LINE("Double line", R.string.ap_sl_double),
+    DEZZY_DOTTED("Dotted", R.string.ap_sl_dotted),
+    DEZZY_WAVEFORM("Waveform", R.string.ap_sl_waveform),
+    DEZZY_SHOOTING_STAR("Shooting star", R.string.ap_sl_star),
+    DEZZY_AURORA("Aurora", R.string.ap_sl_aurora),
+    ;
+
+    val isDezzy: Boolean get() = ordinal >= DEZZY_STANDARD.ordinal
+
+    /** The same bar under the old Dezzy picker's name, null for the bars that are not Dezzy's. */
+    fun toFirmaSliderStyle(): FirmaSliderStyle? = when (this) {
+        DEZZY_STANDARD -> FirmaSliderStyle.Standard
+        DEZZY_WAVY -> FirmaSliderStyle.Wavy
+        DEZZY_THICK -> FirmaSliderStyle.Thick
+        DEZZY_CIRCULAR -> FirmaSliderStyle.Circular
+        DEZZY_SIMPLE -> FirmaSliderStyle.Simple
+        DEZZY_NEON -> FirmaSliderStyle.NeonGlow
+        DEZZY_CAPSULE -> FirmaSliderStyle.Capsule
+        DEZZY_DOUBLE_LINE -> FirmaSliderStyle.DoubleLine
+        DEZZY_DOTTED -> FirmaSliderStyle.Dotted
+        DEZZY_WAVEFORM -> FirmaSliderStyle.Waveform
+        DEZZY_SHOOTING_STAR -> FirmaSliderStyle.ShootingStar
+        DEZZY_AURORA -> FirmaSliderStyle.Aurora
+        else -> null
+    }
+
+    companion object {
+        fun fromFirmaSliderStyle(style: FirmaSliderStyle): SeekBarStyle = when (style) {
+            FirmaSliderStyle.Standard -> DEZZY_STANDARD
+            FirmaSliderStyle.Wavy -> DEZZY_WAVY
+            FirmaSliderStyle.Thick -> DEZZY_THICK
+            FirmaSliderStyle.Circular -> DEZZY_CIRCULAR
+            FirmaSliderStyle.Simple -> DEZZY_SIMPLE
+            FirmaSliderStyle.NeonGlow -> DEZZY_NEON
+            FirmaSliderStyle.Capsule -> DEZZY_CAPSULE
+            FirmaSliderStyle.DoubleLine -> DEZZY_DOUBLE_LINE
+            FirmaSliderStyle.Dotted -> DEZZY_DOTTED
+            FirmaSliderStyle.Waveform -> DEZZY_WAVEFORM
+            FirmaSliderStyle.ShootingStar -> DEZZY_SHOOTING_STAR
+            FirmaSliderStyle.Aurora -> DEZZY_AURORA
+        }
+    }
 }
 
 private const val WaveSpeedMillis = 1400
+
+// the Dezzy bars read time in seconds, wrapped so the number stays small enough for a float to keep its precision
+private const val DezzyClockWrapMillis = 600_000L
 private val WaveLength = 22.dp
 private val WaveAmplitude = 3.5.dp
 
@@ -64,6 +119,8 @@ fun SeekBarTrack(
     active: Boolean = false,
     /** The track is still loading: a light sweeps along the bar instead of the wave moving. */
     loading: Boolean = false,
+    /** Any number that stays the same for a song, so its Dezzy bar sky and ribbons always look the same. */
+    seed: Int = 0,
 ) {
     SeekBarTrack(
         style = style,
@@ -74,6 +131,7 @@ fun SeekBarTrack(
         animateWave = animateWave,
         active = active,
         loading = loading,
+        seed = seed,
     )
 }
 
@@ -91,8 +149,11 @@ fun SeekBarTrack(
     clockRunning: Boolean = true,
     // how far the bar has opened under the finger, 0 to 1; without it the bar springs open on its own while active
     expandProvider: (() -> Float)? = null,
+    seed: Int = 0,
 ) {
     val wavy = style == SeekBarStyle.M3_EXPRESSIVE || style == SeekBarStyle.M3_EXPRESSIVE_LINE
+    // the Dezzy bars that move by themselves share the wave's clock and its calm-down when paused
+    val moves = wavy || style.dezzyMoves
     val ownExpand = animateFloatAsState(
         targetValue = if (active) 1f else 0f,
         animationSpec = SeekBarExpandSpring,
@@ -113,14 +174,15 @@ fun SeekBarTrack(
     )
 
     // derived so animating waveScale or loadingAlpha redraws the canvas without recomposing the track at 120 hz
-    val needsClock by remember(wavy, animateWave, active, loading) {
+    val needsClock by remember(moves, animateWave, active, loading) {
         androidx.compose.runtime.derivedStateOf {
-            (wavy && waveScaleState.value > 0f) || (wavy && animateWave && !active && !loading) ||
+            (moves && waveScaleState.value > 0f) || (moves && animateWave && !active && !loading) ||
                 loading || loadingAlphaState.value > 0f
         }
     }
     val clockMs = remember { mutableLongStateOf(0L) }
     val wavePath = remember { Path() }
+    val dezzySpecs = rememberDezzySpecs(style, seed, activeColor)
     LaunchedEffect(needsClock, clockRunning) {
         if (!needsClock || !clockRunning) return@LaunchedEffect
         // the clock is absolute time, so catch up now instead of showing the old phase for a frame
@@ -135,6 +197,7 @@ fun SeekBarTrack(
         SeekBarStyle.DEFAULT -> 16.dp
         SeekBarStyle.M3_EXPRESSIVE, SeekBarStyle.M3_EXPRESSIVE_LINE -> 20.dp
         SeekBarStyle.PLAIN -> 16.dp
+        else -> 28.dp
     }
 
     Canvas(
@@ -151,7 +214,19 @@ fun SeekBarTrack(
         } else {
             0f
         }
-        when (style) {
+        if (style.isDezzy) {
+            drawDezzyTrack(
+                style = style,
+                fraction = f,
+                open = open,
+                tSec = (clockMs.longValue % DezzyClockWrapMillis) / 1000f,
+                alive = waveScale,
+                active = activeColor,
+                inactive = inactiveColor,
+                specs = dezzySpecs,
+                path = wavePath,
+            )
+        } else when (style) {
             SeekBarStyle.DEFAULT -> drawDefaultTrack(f, open, activeColor, inactiveColor)
             SeekBarStyle.PLAIN -> drawPlainTrack(f, open, activeColor, inactiveColor)
             SeekBarStyle.M3_EXPRESSIVE -> drawWavyTrack(
@@ -174,6 +249,7 @@ fun SeekBarTrack(
                 inactiveColor = inactiveColor,
                 thumb = ThumbShape.LINE,
             )
+            else -> Unit
         }
         if (loadingAlpha > 0.005f) {
             val t = (clockMs.longValue % LoadingSweepMillis) / LoadingSweepMillis.toFloat()

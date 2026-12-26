@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="link_resolvers_add">Adicionar resolvedor</string>
+    <string name="link_resolvers_custom_endpoint">Endereço, como https://kurl.example.workers.dev</string>
+    <string name="link_resolvers_custom_title">Resolvedor compatível com Kurl</string>
+    <string name="link_resolvers_failed">Falhou, testar novamente</string>
+    <string name="link_resolvers_kurl_public">Instância pública Kurl</string>
+    <string name="link_resolvers_restore">Repor predefinições</string>
+    <string name="link_resolvers_self_host">Alojar o teu próprio Kurl (GitHub)</string>
+    <string name="link_resolvers_sheet_hint">Testados de cima para baixo até um encontrar a faixa. Mantém premido e arrasta para reordenar.</string>
+    <string name="link_resolvers_sheet_title">Resolvedores de ligações</string>
+    <string name="link_resolvers_testing">A testar…</string>
+    <string name="link_resolvers_works">Funciona</string>
+    <string name="settings_link_resolvers_desc">%1$d de %2$d ativos, testados de cima para baixo</string>
+    <string name="settings_link_resolvers_title">Resolvedores de ligações</string>
+    <string name="settings_share_streaming_desc">Adiciona uma linha à folha de partilha. Envia a ligação da faixa aos resolvedores que escolheste abaixo.</string>
+    <string name="settings_share_streaming_title">Partilhar para aplicações de streaming</string>
+    <string name="streaming_share_another">Escolher outro serviço</string>
+    <string name="streaming_share_approximate">Aproximado: isto abre uma pesquisa em %1$s, não a faixa exata</string>
+    <string name="streaming_share_copied">Ligação de %1$s copiada</string>
+    <string name="streaming_share_finding">A encontrar esta faixa…</string>
+    <string name="streaming_share_found_by">Encontrado por %1$s</string>
+    <string name="streaming_share_local_file">As ligações de streaming não estão disponíveis para ficheiros locais. Escolhe uma faixa com fonte online.</string>
+    <string name="streaming_share_no_resolver">Nenhum resolvedor está ativo. Ativa um em Definições, em Partilhar para aplicações de streaming.</string>
+    <string name="streaming_share_not_found">Não foi possível encontrar esta faixa em %1$s.</string>
+    <string name="streaming_share_offline">Não é possível aceder aos resolvedores. Verifica a tua ligação e tenta novamente.</string>
+    <string name="streaming_share_subtitle">Encontra esta faixa noutro serviço de música</string>
+    <string name="streaming_share_tile">Aplicação de streaming</string>
+    <string name="streaming_share_tile_hint">Spotify, Apple Music e mais</string>
+    <string name="streaming_share_title">Partilhar para aplicação de streaming</string>
+</resources>

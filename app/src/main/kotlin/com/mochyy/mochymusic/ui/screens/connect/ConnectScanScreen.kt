@@ -82,7 +82,14 @@ fun ConnectScanScreen(
     navController: NavController,
     title: String,
     /** turns the text of a scanned QR into what is handed back, or null when the QR is not the one wanted (Connect's own check by default) */
-    accept: (String) -> String? = { (ConnectQr.classify(it) as? QrVerdict.Code)?.code },
+    accept: (String) -> String? = {
+        when (val verdict = ConnectQr.classify(it)) {
+            is QrVerdict.Code -> verdict.code
+            // a shared card's code: handed to the app's own link opener instead of the previous screen
+            is QrVerdict.Item -> ItemMark + verdict.link
+            else -> null
+        }
+    },
     /** the saved-state key the result is left under on the previous screen */
     resultKey: String = ConnectRoutes.ScannedKey,
     /** replaces the heading and the line under it (the social network scans people, not computers) */
@@ -90,6 +97,7 @@ fun ConnectScanScreen(
     hint: String? = null,
 ) {
     val context = LocalContext.current
+    val scope = androidx.compose.runtime.rememberCoroutineScope()
     var hasCamera by remember { mutableStateOf(cameraGranted(context)) }
     var asked by rememberSaveable { mutableStateOf(false) }
     var denied by rememberSaveable { mutableStateOf(false) }
@@ -131,8 +139,14 @@ fun ConnectScanScreen(
             prompt = prompt,
             hint = hint,
             onCode = { code ->
-                handle?.set(resultKey, code)
-                navController.navigateUp()
+                if (code.startsWith(ItemMark)) {
+                    // back to where the scan began, then the card's link goes where any shared link goes
+                    navController.navigateUp()
+                    com.mochyy.mochymusic.ui.player.share.item.ItemShareOpen.handle(context, navController, scope, code.removePrefix(ItemMark))
+                } else {
+                    handle?.set(resultKey, code)
+                    navController.navigateUp()
+                }
             },
             onBack = { navController.navigateUp() },
             onWrite = write,
@@ -150,6 +164,9 @@ fun ConnectScanScreen(
     }
     }
 }
+
+// marks a scan result as a shared card's link, so it can't be mistaken for a link code
+private const val ItemMark = "\u0000item:"
 
 private fun cameraGranted(context: Context) =
     ContextCompat.checkSelfPermission(context, Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED

@@ -326,7 +326,7 @@ fun VideosScreen(
                 val customBackground by CustomBackgroundStore.config.collectAsStateWithLifecycle()
                 val home by homeViewModel.uiState.collectAsStateWithLifecycle()
                 val pureBlack by rememberPreference(PureBlackKey, false)
-                val hasCustom = customBackground.enabled && !customBackground.localFilePath.isNullOrBlank()
+                val hasCustom = customBackground.shows
                 val module = ActiveSkin.appBackground
                 val hasModule = module != null &&
                     (module.background.screens.isEmpty() || "videos" in module.background.screens)

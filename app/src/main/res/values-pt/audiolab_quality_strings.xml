@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="aq_desc_auto">Alta em Wi-Fi, Média em dados móveis</string>
+    <string name="aq_desc_high">O melhor que o serviço tem: menos compressão, mais dados</string>
+    <string name="aq_desc_low">As transmissões mais leves, para ligações lentas</string>
+    <string name="aq_desc_medium">Cerca de 128 kbps, poupa dados</string>
+    <string name="aq_desc_monochrome_lossless">FLAC, como o Monochrome fornece: qualidade de CD ou superior</string>
+    <string name="aq_dl_desc_high">O melhor do YouTube: ~160 kbps Opus</string>
+    <string name="aq_dl_desc_low">Os ficheiros mais pequenos, ~50–70 kbps</string>
+    <string name="aq_dl_desc_medium">Cerca de 128 kbps, metade do espaço</string>
+    <string name="aq_fmt_adaptive">Adaptativa</string>
+    <string name="aq_fmt_high">~160 kbps · Opus</string>
+    <string name="aq_fmt_low">~50–70 kbps · Opus</string>
+    <string name="aq_fmt_medium">~128 kbps · AAC</string>
+    <string name="aq_module_settings">Definições de %1$s</string>
+    <string name="aq_nothing_on">Nada está ligado</string>
+    <string name="aq_quality_lossless">Sem perdas</string>
+    <string name="aq_section_streaming">Transmissão</string>
+    <string name="aq_status_off_tap">Desligado, toca para ligar</string>
+    <string name="aq_status_sign_in">Inicia sessão para reproduzir</string>
+    <string name="aq_status_sign_in_again">Inicia sessão novamente</string>
+    <string name="aq_turn_provider_on">Ativa um fornecedor</string>
+    <string name="aq_youtube_status_off">Desligado: as músicas que os outros não têm são saltadas</string>
+    <string name="aq_youtube_status_off_none">Desligado e mais nada está ligado, por isso as músicas não vão tocar</string>
+    <string name="aq_youtube_status_on">Reproduz o que os outros não têm</string>
+    <string name="aq_youtube_tier">YouTube · %1$s</string>
+</resources>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="player_double_tap_cover">Doppio tocco sulla copertina</string>
+    <string name="player_double_tap_like">Metti Mi piace</string>
+    <string name="player_double_tap_like_desc">Invia un cuore e mette Mi piace; non lo rimuove mai</string>
+    <string name="player_double_tap_nothing">Niente</string>
+    <string name="player_double_tap_nothing_desc">Il doppio tocco non fa nulla</string>
+    <string name="player_double_tap_pause">Pausa o riprendi</string>
+    <string name="player_double_tap_pause_desc">Mette in pausa o riprende la musica</string>
+</resources>

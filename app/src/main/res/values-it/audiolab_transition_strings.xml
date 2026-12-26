@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="xmix_art_transition">Transizione copertina</string>
+    <string name="xmix_art_transition_desc">La copertina sfuma gradualmente durante il mix</string>
+    <string name="xmix_auto">Dissolvenza automatica</string>
+    <string name="xmix_auto_desc">Mix morbido di %1$d secondi tra ogni brano e il successivo</string>
+    <string name="xmix_back">Audio Lab</string>
+    <string name="xmix_choose_effect">Scegli un effetto</string>
+    <string name="xmix_crossmix">CrossMix</string>
+    <string name="xmix_crossmix_desc">Da DJ: legge tempo, battute, tonalità, energia e voce di ogni brano, poi sceglie una delle 27 transizioni più adatte per non sovrapporre le voci</string>
+    <string name="xmix_crossmix_desc_unavailable">Ancora in taratura, quindi non ancora attivabile. Mix DJ che leggono tempo, battute, tonalità e voce</string>
+    <string name="xmix_effect_echo">Eco</string>
+    <string name="xmix_effect_far_away">Dissolvenza in lontananza</string>
+    <string name="xmix_effect_filter">Sweep filtro</string>
+    <string name="xmix_effect_reverb">Onda riverbero</string>
+    <string name="xmix_effect_rewind">Riavvolgi</string>
+    <string name="xmix_effect_tape_stop">Arresto nastro</string>
+    <string name="xmix_fade_enable">Attiva dissolvenza</string>
+    <string name="xmix_fade_enable_desc">Attenua la musica in pausa o salto e la riporta quando riprendi</string>
+    <string name="xmix_gapless">Mantieni album continui</string>
+    <string name="xmix_gapless_desc">I brani legati di un album scorrono senza mix</string>
+    <string name="xmix_layered_effect">Effetto sovrapposto</string>
+    <string name="xmix_layered_effect_desc">Un effetto CrossMix sopra la dissolvenza, come eco o riavvolgimento</string>
+    <string name="xmix_manual">Dissolvenza manuale</string>
+    <string name="xmix_manual_desc">Imposta una dissolvenza personalizzata</string>
+    <string name="xmix_mini_art_transition">Transizione copertina nel mini-lettore</string>
+    <string name="xmix_mini_art_transition_desc">Lo stesso nel mini-lettore</string>
+    <string name="xmix_off_desc">Noioso noioso noioso</string>
+    <string name="xmix_test_title">Prova su questo brano</string>
+    <string name="xmix_transport_title">Transizione pausa, play, avanti e indietro</string>
+</resources>

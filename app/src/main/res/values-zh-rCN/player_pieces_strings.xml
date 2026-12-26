@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="player_double_tap_cover">双击封面</string>
+    <string name="player_double_tap_pause">暂停或继续</string>
+    <string name="player_double_tap_like">喜欢这首歌</string>
+    <string name="player_double_tap_nothing">无操作</string>
+    <string name="player_double_tap_pause_desc">暂停或继续播放音乐</string>
+    <string name="player_double_tap_like_desc">发出一颗爱心并喜欢这首歌，不会取消喜欢</string>
+    <string name="player_double_tap_nothing_desc">双击不执行任何操作</string>
+</resources>

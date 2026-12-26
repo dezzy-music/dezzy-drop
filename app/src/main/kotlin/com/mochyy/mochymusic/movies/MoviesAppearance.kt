@@ -128,7 +128,7 @@ internal fun StreamBackground(artwork: String?) {
     val module = ActiveSkin.appBackground
     val showModule = module != null &&
         (module.background.screens.isEmpty() || route in module.background.screens)
-    val showCustom = background.enabled && !background.localFilePath.isNullOrBlank()
+    val showCustom = background.shows
     MochyTheme(
         darkTheme = palette.isDark,
         pureBlack = palette.pureBlack,

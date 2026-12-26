@@ -28,7 +28,6 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.mochyy.mochymusic.LocalArtworkColor
-import com.mochyy.mochymusic.LocalPlayerConnection
 import com.mochyy.mochymusic.R
 import com.mochyy.mochymusic.constants.BedsideClockFace
 import com.mochyy.mochymusic.constants.BedsideClockFaceKey
@@ -90,13 +89,13 @@ private fun BedsideLayout(
 ) {
     val context = LocalContext.current
     val sheet = LocalPlayerBottomSheetState.current
-    val connection = LocalPlayerConnection.current
     val interactive = LocalStyleInteractive.current
     val rest = night.rest
     val ink = night.ink
     val close = remember(context, sheet) { { context.unlockThen { sheet?.collapseSoft() } } }
     val gated = remember(actions, context) { actions.unlockedFirst(context) }
-    val toggle = remember(connection) { { connection?.togglePlayPause(); Unit } }
+    val coverDoubleTap = com.mochyy.mochymusic.ui.player.rememberCoverDoubleTap()
+    val toggle = remember(coverDoubleTap) { { coverDoubleTap(null) } }
     var menuOpen by remember { mutableStateOf(false) }
     // a menu left open doesn't stay lit all night
     LaunchedEffect(rest) { snapshotFlow { rest.resting }.collect { if (it) menuOpen = false } }

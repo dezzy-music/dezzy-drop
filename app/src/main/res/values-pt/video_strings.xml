@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="artist_view_channel">Ver canal</string>
+    <string name="channel_open_in_music">Abrir em Música</string>
+    <string name="library_downloaded_videos">Vídeos transferidos</string>
+    <string name="library_downloaded_videos_search">Pesquisar vídeos transferidos</string>
+    <string name="search_see_more_in_videos">Ver mais em Vídeos</string>
+    <string name="vid_import_youtube_account_done">Importado: %1$s</string>
+    <string name="vid_import_youtube_account_header">Conta do YouTube</string>
+    <string name="vid_import_youtube_account_history">Histórico do YouTube</string>
+    <string name="vid_import_youtube_account_importing">A importar do YouTube…</string>
+    <string name="vid_import_youtube_account_not_signed_in">Inicia sessão na tua conta do YouTube em Definições → Conta primeiro.</string>
+    <string name="vid_import_youtube_account_subscriptions">Subscrições</string>
+    <string name="vid_import_youtube_account_summary">Copia subscrições, listas, gostos, ver mais tarde e histórico opcional</string>
+    <string name="vid_import_youtube_account_title">Trazer da minha conta do YouTube</string>
+    <string name="videos_coming_soon">Em breve</string>
+    <string name="videos_credit_flow">Vídeos baseados em Flow por A-EDev</string>
+    <string name="videos_drawer_channels">Os teus canais</string>
+    <string name="videos_drawer_settings">Definições de vídeo</string>
+    <string name="videos_drawer_shorts">Shorts</string>
+    <string name="videos_drawer_subscriptions">Subscrições</string>
+    <string name="watch_in_videos">Ver em Vídeos</string>
+    <string name="watch_in_videos_not_found">Não foi encontrado vídeo para esta música</string>
+</resources>

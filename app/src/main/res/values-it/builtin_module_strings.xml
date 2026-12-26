@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="builtin_module_account_region">Del tuo account</string>
+    <string name="builtin_module_account_region_description">Cerca nel catalogo del paese del tuo account Apple</string>
+    <string name="builtin_module_apple_aac_description">Stream stereo standard di Apple Music</string>
+    <string name="builtin_module_apple_description">Riproduce il tuo abbonamento Apple Music in Dezzy, in AAC 256, con tutti gli effetti Audio Lab</string>
+    <string name="builtin_module_apple_he_description">Un quarto dei dati, per reti lente o a consumo</string>
+    <string name="builtin_module_jiosaavn_description">Catalogo JioSaavn in AAC fino a 320 kbps, senza account. Ottimo per musica indiana</string>
+    <string name="builtin_module_monochrome_description">FLAC lossless per ogni brano di Monochrome, senza account, con tutti gli effetti Audio Lab</string>
+    <string name="builtin_module_region">Regione</string>
+    <string name="builtin_module_region_description">Cerca nel catalogo %1$s. I brani non concessi in licenza nel tuo paese possono essere rifiutati</string>
+    <string name="builtin_module_saavn_160_description">Metà dei dati, ancora nitido</string>
+    <string name="builtin_module_saavn_320_description">Il meglio di JioSaavn, 160 per i brani che non ce l\'hanno</string>
+    <string name="builtin_module_saavn_96_description">Per reti lente o a consumo</string>
+    <string name="builtin_module_spotify_description">Collega il tuo account Spotify per playlist, album salvati, cronologia, copia link e Canvas</string>
+    <string name="builtin_module_stream">Stream</string>
+</resources>

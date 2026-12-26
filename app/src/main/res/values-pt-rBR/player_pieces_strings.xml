@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="player_double_tap_cover">Toque duplo na capa</string>
+    <string name="player_double_tap_pause">Pausar ou retomar</string>
+    <string name="player_double_tap_like">Curtir a música</string>
+    <string name="player_double_tap_nothing">Nada</string>
+    <string name="player_double_tap_pause_desc">Pausa ou retoma a música</string>
+    <string name="player_double_tap_like_desc">Envia um coração e curte a música; nunca remove uma curtida</string>
+    <string name="player_double_tap_nothing_desc">O toque duplo não faz nada</string>
+</resources>

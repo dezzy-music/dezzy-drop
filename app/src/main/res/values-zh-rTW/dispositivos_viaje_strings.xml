@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dispositivos_btn_lost">連線中斷，輕觸重試</string>
+    <string name="dispositivos_btn_searching">正在搜尋裝置</string>
+    <string name="dispositivos_failed">無法連線至 %1$s，已切回 %2$s。</string>
+    <string name="dispositivos_notice_text">你的手機就是遙控器</string>
+    <string name="dispositivos_play_on">在 %1$s 上播放</string>
+    <string name="dispositivos_retry">輕觸重試</string>
+    <string name="dispositivos_switch_note">歌曲會從同一秒繼續播放。</string>
+</resources>

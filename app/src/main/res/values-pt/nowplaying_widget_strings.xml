@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_np_2x2">A tocar agora 2×2</string>
+    <string name="widget_np_4x1">A tocar agora 4×1</string>
+    <string name="widget_np_4x2">A tocar agora 4×2</string>
+    <string name="widget_np_description">Cartão A tocar agora com anterior, reproduzir e seguinte</string>
+    <string name="widget_np_lyrics_loading">A procurar letras…</string>
+    <string name="widget_np_lyrics_not_synced">A letra não está sincronizada para esta música</string>
+    <string name="widget_np_pill_description">Barra compacta com controlos de gosto, reprodução e repetição</string>
+    <string name="widget_np_preview_title_artist">Título da música - Artista</string>
+    <string name="widget_np_time_zero">00:00</string>
+</resources>

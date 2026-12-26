@@ -58,5 +58,10 @@ class ConnectQrTest {
         assertEquals(QrVerdict.Foreign, ConnectQr.classify("https://example.com/?c=7KQ4M2XD"))
         assertEquals(QrVerdict.Foreign, ConnectQr.classify("hello world"))
         assertEquals(QrVerdict.Foreign, ConnectQr.classify("dezzy://link?c=short"))
+        assertEquals(
+            QrVerdict.Item("https://dezzy-tele.vercel.app/a/#k=room&c=ABC123"),
+            ConnectQr.classify("https://dezzy-tele.vercel.app/a/#k=room&c=ABC123"),
+        )
+        assertEquals(QrVerdict.Foreign, ConnectQr.classify("https://dezzy-tele.vercel.app/a/#k=album"))
     }
 }

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="aq_desc_auto">Wysoka na Wi-Fi, średnia na danych mobilnych</string>
+    <string name="aq_desc_high">Najlepsza w serwisie: mniejsza kompresja, więcej danych</string>
+    <string name="aq_desc_low">Najmniejsze strumienie, na wolne łącza</string>
+    <string name="aq_desc_medium">Około 128 kbps, oszczędza dane</string>
+    <string name="aq_desc_monochrome_lossless">FLAC z Monochrome: jakość CD lub wyższa</string>
+    <string name="aq_dl_desc_high">Najlepsza jakość YouTube: ~160 kbps Opus</string>
+    <string name="aq_dl_desc_low">Najmniejsze pliki, ~50–70 kbps</string>
+    <string name="aq_dl_desc_medium">Około 128 kbps, połowa miejsca</string>
+    <string name="aq_fmt_adaptive">Adaptacyjna</string>
+    <string name="aq_fmt_high">~160 kbps · Opus</string>
+    <string name="aq_fmt_low">~50–70 kbps · Opus</string>
+    <string name="aq_fmt_medium">~128 kbps · AAC</string>
+    <string name="aq_module_settings">Ustawienia: %1$s</string>
+    <string name="aq_nothing_on">Nic nie jest włączone</string>
+    <string name="aq_quality_lossless">Bezstratna</string>
+    <string name="aq_quality_medium">Średnia</string>
+    <string name="aq_section_provider">Dostawca</string>
+    <string name="aq_section_streaming">Strumieniowanie</string>
+    <string name="aq_status_off_tap">Wył., stuknij, aby włączyć</string>
+    <string name="aq_status_sign_in">Zaloguj się, aby odtwarzać</string>
+    <string name="aq_status_sign_in_again">Zaloguj się ponownie</string>
+    <string name="aq_title_first">Audio</string>
+    <string name="aq_turn_provider_on">Włącz dostawcę</string>
+    <string name="aq_youtube_status_off">Wył.: utwory niedostępne gdzie indziej są pomijane</string>
+    <string name="aq_youtube_status_off_none">Wył., a nic innego nie działa, więc utwory nie zagrają</string>
+    <string name="aq_youtube_status_on">Gra to, czego nie mają inni</string>
+    <string name="aq_youtube_tier">YouTube · %1$s</string>
+</resources>

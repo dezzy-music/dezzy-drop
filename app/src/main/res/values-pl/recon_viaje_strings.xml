@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="recon_about_song">O utworze</string>
+    <string name="recon_attempt_body">Próba %1$d z %2$d. Nie musisz nic robić.</string>
+    <string name="recon_blocked">Ta aplikacja nie pozwala się słuchać</string>
+    <string name="recon_blocked_body">Albo nic nie grało. Jeśli głośnik telefonu jest włączony, mikrofon to usłyszy.</string>
+    <string name="recon_by_words">Szukaj po tekście</string>
+    <plurals name="recon_found_in">
+        <item quantity="one">Znalazłem w %d sekundę</item>
+        <item quantity="few">Znalazłem w %d sekundy</item>
+        <item quantity="many">Znalazłem w %d sekund</item>
+        <item quantity="other">Znalazłem w %d sekundy</item>
+    </plurals>
+    <string name="recon_go_on">Idź dalej w Dezzy</string>
+    <string name="recon_go_on_from">Idź dalej od %1$s</string>
+    <string name="recon_keep">Czekaj dalej</string>
+    <string name="recon_listen_other">Posłuchaj innego</string>
+    <string name="recon_listening_body">Już go szukam. Jeśli jest wyraźnie, zajmie to sekundy.</string>
+    <string name="recon_match_most">prawie wszystko pasuje</string>
+    <string name="recon_match_part">część pasuje</string>
+    <string name="recon_no_lyrics">Nie znalazłem tekstu tego utworu</string>
+    <string name="recon_noisy_title">Jest hałas, wyciszam go</string>
+    <string name="recon_none_body">Słuchałem %1$d sekund i próbowałem %2$d razy. Podejdź bliżej głośnika, zrób głośniej i unikaj hałasu.</string>
+    <string name="recon_none_title">Tym razem nie rozpoznałem</string>
+    <string name="recon_offline_body">Brak połączenia i nie ma go w pobranych.</string>
+    <string name="recon_party_discard">Odrzuć</string>
+    <string name="recon_party_empty">Nic jeszcze nie zagrało. Możesz zablokować telefon, słucham dalej.</string>
+    <string name="recon_party_finish">Zakończ i zapisz playlistę</string>
+    <string name="recon_party_go_on">Słuchaj dalej</string>
+    <string name="recon_party_hours_short">%1$d godz.</string>
+    <string name="recon_party_intro">Zapisuję każdy utwór z godziną i na koniec zostawiam playlistę. Podczas nasłuchiwania widać powiadomienie. Używa mikrofonu i baterii.</string>
+    <string name="recon_party_list">Impreza %1$s</string>
+    <plurals name="recon_party_more_hours">
+        <item quantity="one">Słuchaj %d godzinę dłużej</item>
+        <item quantity="few">Słuchaj %d godziny dłużej</item>
+        <item quantity="many">Słuchaj %d godzin dłużej</item>
+        <item quantity="other">Słuchaj %d godziny dłużej</item>
+    </plurals>
+    <string name="recon_party_not_saved">Nie udało się zapisać playlisty. Utwory nadal tu są, spróbuj z internetem.</string>
+    <string name="recon_party_notice">Tryb imprezy słucha</string>
+    <string name="recon_party_over">Impreza się skończyła</string>
+    <string name="recon_party_save">Zapisz playlistę</string>
+    <plurals name="recon_party_saved">
+        <item quantity="one">Zapisano %1$d utwór w %2$s</item>
+        <item quantity="few">Zapisano %1$d utwory w %2$s</item>
+        <item quantity="many">Zapisano %1$d utworów w %2$s</item>
+        <item quantity="other">Zapisano %1$d utworu w %2$s</item>
+    </plurals>
+    <string name="recon_party_saving">Zapisywanie…</string>
+    <string name="recon_party_since">Słucham od %1$s · wyłączy się o %2$s</string>
+    <plurals name="recon_party_songs">
+        <item quantity="one">%d utwór</item>
+        <item quantity="few">%d utwory</item>
+        <item quantity="many">%d utworów</item>
+        <item quantity="other">%d utworu</item>
+    </plurals>
+    <string name="recon_party_start">Zacznij imprezę</string>
+    <string name="recon_party_stop">Zatrzymaj</string>
+    <string name="recon_party_title">Tryb imprezy</string>
+    <string name="recon_party_turns_off">Wyłączy się za</string>
+    <string name="recon_party_until">wyłączy się o %1$s</string>
+    <string name="recon_phone_body">Rozpoznaję bez mikrofonu. Niektóre aplikacje na to nie pozwalają.</string>
+    <string name="recon_phone_title">Gra w innej aplikacji</string>
+    <string name="recon_source_around">Wokół</string>
+    <string name="recon_source_party">Impreza</string>
+    <string name="recon_to_dj">Do DJ-a</string>
+    <string name="recon_use_mic">Użyj mikrofonu</string>
+    <plurals name="recon_waiting_count">
+        <item quantity="one">Mam %d czekający dźwięk i sam go wyszukam, gdy wróci internet.</item>
+        <item quantity="few">Mam %d czekające dźwięki i sam je wyszukam, gdy wróci internet.</item>
+        <item quantity="many">Mam %d czekających dźwięków i sam je wyszukam, gdy wróci internet.</item>
+        <item quantity="other">Mam %d czekającego dźwięku i sam go wyszukam, gdy wróci internet.</item>
+    </plurals>
+    <string name="recon_waiting_found">%1$s · to jeden z czekających dźwięków</string>
+    <string name="recon_waiting_title">Zapisane na później</string>
+    <string name="recon_words_again">Powiedz jeszcze raz</string>
+    <string name="recon_words_body">Wystarczy kilka słów tekstu, nawet niedokładnych.</string>
+    <string name="recon_words_example">powiedz słowa, które pamiętasz</string>
+    <string name="recon_words_failed">Nie udało się wyszukać. Sprawdź internet i spróbuj ponownie.</string>
+    <string name="recon_words_found">Czy to któryś z nich?</string>
+    <string name="recon_words_none">Nic nie znalazłem z tymi słowami</string>
+    <string name="recon_words_say">Powiedz to</string>
+    <string name="recon_words_title">Powiedz kawałek</string>
+    <string name="recon_words_write">Napisz</string>
+</resources>

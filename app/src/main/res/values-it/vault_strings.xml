@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vault_data_warning">Se cancelli i dati di Dezzy o disinstalli l\'app, i video nella cassaforte vanno persi. Non rientrano nei backup.</string>
+    <string name="vault_delete_body">Viene eliminato dalla cassaforte per sempre e non è recuperabile.</string>
+    <string name="vault_delete_title">Eliminare questo video?</string>
+    <string name="vault_deleted">Video eliminato dalla cassaforte.</string>
+    <string name="vault_empty_body">Conserva qui video che nessun file manager, galleria o altra app può vedere. Usa \"Sposta nella cassaforte\" nel menu del video.</string>
+    <string name="vault_empty_title">La cassaforte è vuota</string>
+    <string name="vault_locked_hint">La cassaforte è bloccata. Solo Dezzy può aprirla dopo lo sblocco.</string>
+    <string name="vault_move_failed">Impossibile spostare nella cassaforte. L\'originale resta dov\'era.</string>
+    <string name="vault_move_supporting">Viene cifrato e rimosso dalla galleria</string>
+    <string name="vault_move_to">Sposta nella cassaforte</string>
+    <string name="vault_moved">Video spostato nella cassaforte.</string>
+    <string name="vault_moved_count">Video spostati nella cassaforte: %1$d.</string>
+    <string name="vault_moved_original_kept">Il video è nella cassaforte, ma l\'originale non è stato eliminato.</string>
+    <string name="vault_pin_confirm_label">Ripeti il PIN</string>
+    <string name="vault_pin_create_body">Il telefono non ha blocco schermo, quindi la cassaforte userà un PIN proprio (almeno 4 cifre).</string>
+    <string name="vault_pin_create_title">Crea un PIN per la cassaforte</string>
+    <string name="vault_pin_enter_title">PIN cassaforte</string>
+    <string name="vault_pin_label">PIN</string>
+    <string name="vault_pin_mismatch">I PIN non coincidono o sono troppo corti.</string>
+    <string name="vault_pin_wrong">PIN errato.</string>
+    <string name="vault_play_failed">Impossibile riprodurre questo video.</string>
+    <string name="vault_save_downloads_body">I video scaricati vengono cifrati e non appaiono in galleria.</string>
+    <string name="vault_save_downloads_title">Salva download direttamente nella cassaforte</string>
+    <string name="vault_take_out">Togli dalla cassaforte</string>
+    <string name="vault_take_out_failed">Impossibile togliere il video. È ancora nella cassaforte.</string>
+    <string name="vault_taken_out">Fatto: il video è in Movies/Dezzy.</string>
+    <string name="vault_title">Cassaforte</string>
+    <string name="vault_unlock_button">Sblocca</string>
+    <string name="vault_unlock_failed">Impossibile sbloccare la cassaforte.</string>
+    <string name="vault_unlock_subtitle">Conferma la tua identità per vedere i video privati.</string>
+    <string name="vault_unlock_title">Sblocca la cassaforte</string>
+</resources>

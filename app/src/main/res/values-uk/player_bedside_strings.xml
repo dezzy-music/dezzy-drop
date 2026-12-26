@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bedside_close">Закрити плеєр</string>
+    <string name="bedside_keep_awake">Не вимикати екран</string>
+    <string name="bedside_keep_awake_caption">Телефон не засинатиме, поки це відкрито</string>
+    <string name="bedside_lock_ask_allow">Дозволити</string>
+    <string name="bedside_lock_ask_body">Ваш телефон не пускає застосунки на екран блокування без дозволу. На наступному екрані ввімкніть «Показувати на екрані блокування».</string>
+    <string name="bedside_lock_ask_title">Лишати годинник на екрані блокування?</string>
+    <string name="bedside_lock_blocked">Ваш телефон блокує це</string>
+    <string name="bedside_lock_blocked_caption">Торкніться, щоб увімкнути показ на екрані блокування для Dezzy</string>
+    <string name="bedside_lock_blocked_tag">ВИПРАВИТИ</string>
+    <string name="bedside_lock_screen">Показувати на екрані блокування</string>
+    <string name="bedside_lock_screen_caption">Заблокуйте телефон із цим екраном, і він залишиться при пробудженні</string>
+    <string name="bedside_rest_caption">Коли телефон не чіпають</string>
+    <string name="bedside_saver">Заставка</string>
+    <string name="bedside_saver_caption">Трохи приглушує й зсуває картинку, щоб екран не вигорав</string>
+    <string name="bedside_sheet_title">Біля ліжка</string>
+    <string name="bedside_tint_cover">Колір обкладинки</string>
+    <string name="bedside_tint_cover_caption">Усе набуває кольору обкладинки пісні</string>
+    <string name="bedside_tint_off">Лишатися білим</string>
+    <string name="bedside_tint_off_caption">Кольори не змінюються</string>
+    <string name="bedside_tint_orange">Теплий помаранчевий</string>
+    <string name="bedside_tint_orange_caption">Усе стає м’яко помаранчевим, приємним для сонних очей</string>
+    <string name="bedside_unlock_to_close">Розблокуйте, щоб закрити плеєр</string>
+</resources>

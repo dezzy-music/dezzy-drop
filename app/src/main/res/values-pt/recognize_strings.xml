@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="recognize_another">Outra</string>
+    <string name="recognize_bubble_card_body">Mostra uma bolha flutuante sobre outras aplicações. Precisa de permissão para aparecer sobre outras aplicações.</string>
+    <string name="recognize_bubble_card_title">Bolha ao reconhecer</string>
+    <string name="recognize_bubble_cd_found">%1$s de %2$s. Toca para abrir no Dezzy.</string>
+    <string name="recognize_bubble_cd_listening">A reconhecer música. Arrasta para mover, larga no X para cancelar.</string>
+    <string name="recognize_bubble_hint">Toca para abrir no Dezzy</string>
+    <string name="recognize_channel_listening">A reconhecer música</string>
+    <string name="recognize_channel_result">Músicas reconhecidas</string>
+    <string name="recognize_clear_title">Eliminar todas as músicas reconhecidas?</string>
+    <string name="recognize_error_body">Não foi possível procurar a música agora. Tenta novamente dentro de instantes.</string>
+    <string name="recognize_found">Encontrada</string>
+    <string name="recognize_genre">Género</string>
+    <string name="recognize_history_empty">Ainda não há nada aqui. Reconhece uma música e aparece aqui.</string>
+    <string name="recognize_history_no_matches">Sem correspondências</string>
+    <string name="recognize_history_search">Pesquisar nas tuas músicas reconhecidas</string>
+    <string name="recognize_history_title">Músicas reconhecidas</string>
+    <string name="recognize_label">Editora</string>
+    <string name="recognize_listening_cd">A ouvir música</string>
+    <string name="recognize_listening_hint">Aproxima o telemóvel da música</string>
+    <string name="recognize_needs_permission">O Dezzy precisa do microfone para ouvir</string>
+    <string name="recognize_not_found">Não foi possível reconhecer</string>
+    <string name="recognize_offline">Sem ligação</string>
+    <string name="recognize_open_apple_music">Abrir na Apple Music</string>
+    <string name="recognize_open_shazam">Abrir no Shazam</string>
+    <string name="recognize_open_spotify">Abrir no Spotify</string>
+    <string name="recognize_permission_allow">Permitir microfone</string>
+    <string name="recognize_permission_body">O Dezzy ouve até 20 segundos para encontrar a música. Só envia uma pequena impressão digital do som, nunca o áudio. Sem internet, o som espera neste telemóvel até poder ser pesquisado e depois é eliminado.</string>
+    <string name="recognize_permission_denied_hint">O acesso ao microfone está desligado. Ativa-o nas definições da aplicação.</string>
+    <string name="recognize_permission_title">Acesso ao microfone</string>
+    <string name="recognize_released">Lançamento</string>
+    <string name="recognize_result_missing">Este resultado já não está aqui</string>
+    <string name="recognize_search_words">Pesquisar com palavras</string>
+    <string name="recognize_share_text">%1$s – %2$s</string>
+    <string name="recognize_tile_card_body">Reconhece música de qualquer aplicação com um toque.</string>
+    <string name="recognize_tile_card_title">Adicionar às definições rápidas</string>
+    <string name="recognize_tile_label">Reconhecer</string>
+    <string name="recognize_tip_closer">Aproxima-te da coluna</string>
+    <string name="recognize_tip_noise">Evita vozes e ruído à volta</string>
+    <string name="recognize_tip_volume">Aumenta o volume da música</string>
+    <string name="recognize_tips_title">Dicas</string>
+</resources>

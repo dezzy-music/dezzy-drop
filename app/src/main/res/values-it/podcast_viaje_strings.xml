@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="podcast_viaje_classic">Lista classica</string>
+    <string name="podcast_viaje_door_desc">Porta: %1$s</string>
+    <string name="podcast_viaje_doors">Torna alle porte</string>
+    <string name="podcast_viaje_hint">Scorri per cambiare porta, tocca per aprirla</string>
+    <string name="podcast_viaje_menu">Menu</string>
+    <string name="podcast_viaje_terror">Terrore a mezzanotte</string>
+    <string name="podcast_viaje_terror_query">horror</string>
+    <string name="podcast_viaje_terror_sub">Solo per i coraggiosi</string>
+    <string name="podcast_viaje_wall">Tutte le porte</string>
+    <string name="podcast_viaje_wall_hint">Tocca una porta per sceglierla, scorri per altro</string>
+    <string name="podcast_viaje_word_detective">Detective</string>
+    <string name="podcast_viaje_word_onair">In onda</string>
+    <string name="podcast_viaje_word_roll">Ciak</string>
+    <string name="podcast_viaje_word_scene">Scena</string>
+    <string name="podcast_viaje_word_take">Ripresa</string>
+    <string name="podcast_viaje_word_tape">Non oltrepassare</string>
+</resources>

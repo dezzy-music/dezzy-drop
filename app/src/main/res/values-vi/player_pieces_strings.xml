@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="player_double_tap_cover">Nhấn đúp vào ảnh bìa</string>
+    <string name="player_double_tap_pause">Tạm dừng hoặc tiếp tục</string>
+    <string name="player_double_tap_like">Thích bài hát</string>
+    <string name="player_double_tap_nothing">Không làm gì</string>
+    <string name="player_double_tap_pause_desc">Tạm dừng hoặc tiếp tục phát nhạc</string>
+    <string name="player_double_tap_like_desc">Gửi một trái tim và thích bài hát; không bao giờ bỏ thích</string>
+    <string name="player_double_tap_nothing_desc">Nhấn đúp không làm gì cả</string>
+</resources>

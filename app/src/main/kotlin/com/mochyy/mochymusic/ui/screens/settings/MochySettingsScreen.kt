@@ -446,6 +446,13 @@ fun MochySettingsScreen(navController: NavController, pane: SettingsPane? = null
                                     )
 
                                     CategoryBubble(
+                                        title = stringResource(R.string.asst_title),
+                                        iconRes = R.drawable.mic,
+                                        selected = selected == com.mochyy.mochymusic.assistant.ui.AssistantRoute,
+                                        onClick = { open(com.mochyy.mochymusic.assistant.ui.AssistantRoute) }
+                                    )
+
+                                    CategoryBubble(
                                         title = stringResource(R.string.integrations),
                                         iconRes = R.drawable.integration,
                                         selected = selected == IntegrationsRoute,

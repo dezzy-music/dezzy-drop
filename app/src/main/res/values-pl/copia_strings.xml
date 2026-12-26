@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="copia_counts">%1$d playlist, %2$d utworów</string>
+    <string name="copia_failed">Przerwano. Wznowi się, gdy komputer wróci.</string>
+    <string name="copia_last">Ostatnia kopia: %1$s</string>
+    <string name="copia_never">Oczekiwanie na pierwszą kopię</string>
+    <string name="copia_now">Kopiuj teraz</string>
+    <string name="copia_off">Wyłączone. Nic nie jest kopiowane.</string>
+    <string name="copia_running">Kopiowanie… %1$d z %2$d</string>
+    <string name="copia_toggle_sub">Playlisty, zapisane utwory, albumy, wykonawcy, historia, radio, podcasty i audiobooki są kopiowane na komputer, a potem tylko zmiany. Nigdy hasła ani klucze.</string>
+    <string name="copia_toggle_title">Kopia całego telefonu</string>
+    <string name="sigue_moved_sub">Stuknij, aby przywrócić</string>
+    <string name="sigue_moved_title">Przeniesiono na PC</string>
+</resources>

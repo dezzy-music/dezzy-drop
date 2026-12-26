@@ -333,6 +333,23 @@ internal fun FirmaPlayerBgPreview(style: FirmaPlayerBackgroundStyle, coverUrl: S
     }
 }
 
+/** The real bar, drawn by the player's own SeekBarTrack, gliding along while the card is on screen. */
+@Composable
+internal fun FirmaSeekBarPreview(style: com.mochyy.mochymusic.ui.component.SeekBarStyle, onScreen: Boolean) {
+    val scheme = MaterialTheme.colorScheme
+    val phase = rememberFirmaPreviewPhase(onScreen, periodSeconds = 2.6f)
+    Box(Modifier.fillMaxSize().background(scheme.surface).padding(10.dp), contentAlignment = Alignment.Center) {
+        com.mochyy.mochymusic.ui.component.SeekBarTrack(
+            style = style,
+            fractionProvider = { 0.25f + 0.55f * phase.value },
+            activeColor = scheme.primary,
+            inactiveColor = scheme.onSurface.copy(alpha = 0.24f),
+            animateWave = onScreen,
+            clockRunning = onScreen,
+        )
+    }
+}
+
 @Composable
 internal fun FirmaSliderPreview(style: FirmaSliderStyle, onScreen: Boolean) {
     val scheme = MaterialTheme.colorScheme

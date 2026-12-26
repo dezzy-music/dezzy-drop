@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ab_add_from_files">從檔案新增</string>
+    <string name="ab_approx_sync_notice">約略同步</string>
+    <string name="ab_chapter_of">第 %1$d 章，共 %2$d 章 · 剩餘 %3$s</string>
+    <string name="ab_chapter_short">第 %1$d 章</string>
+    <string name="ab_continue_reading">繼續閱讀</string>
+    <string name="ab_footer_page_cap_speed">第 %1$d 頁 · 第 %2$d 章 · %3$s</string>
+    <string name="ab_footer_sleep_chapter">本章結束時停止</string>
+    <string name="ab_footer_sleep_in">%1$d 分鐘後停止</string>
+    <string name="ab_free_librivox">LibriVox 免費收聽</string>
+    <string name="ab_hours_fmt">%1$d 小時</string>
+    <string name="ab_import_error">無法開啟檔案</string>
+    <string name="ab_import_file">匯入 EPUB／音訊</string>
+    <string name="ab_import_success">已加入書架</string>
+    <string name="ab_in_english">英語</string>
+    <string name="ab_index">目錄</string>
+    <string name="ab_listen_and_read">邊聽邊讀</string>
+    <string name="ab_mini_remaining">第 %1$d 章 · 剩餘 %2$s</string>
+    <string name="ab_narrated_by">%1$s · 朗讀：%2$s</string>
+    <string name="ab_offline_empty">無法載入 LibriVox，請檢查網路連線。</string>
+    <string name="ab_podcasts_coming_soon">即將推出</string>
+    <string name="ab_reading_light">閱讀燈光</string>
+    <string name="ab_reading_light_always">始終開啟</string>
+    <string name="ab_search_audiobooks">搜尋有聲書</string>
+    <string name="ab_search_podcasts">搜尋 Podcast</string>
+    <string name="ab_shelf_empty">匯入含音訊的 EPUB 3 或 .m4b／.mp3 檔案</string>
+    <string name="ab_sleep_end_chapter">本章結束</string>
+    <string name="ab_stat_chapters">章</string>
+    <string name="ab_stat_hours">總長</string>
+    <string name="ab_stat_pages">頁</string>
+    <string name="ab_tab_audiobooks">有聲書</string>
+    <string name="ab_voice_is_here">語音位置在此</string>
+    <string name="ab_voice_is_here_hint">輕觸你目前聽到的句子</string>
+    <string name="ab_your_shelf">你的書架</string>
+</resources>

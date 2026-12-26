@@ -1,7 +1,6 @@
 // Adapted from Flow by A-EDev (https://github.com/Flow-Tube/Flow), GPL-3.0
 package com.mochyy.mochymusic.video.ui.screens.channel
 
-import android.content.Intent
 import android.util.Log
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
@@ -88,6 +87,9 @@ import androidx.paging.compose.LazyPagingItems
 import androidx.paging.compose.collectAsLazyPagingItems
 import coil3.compose.AsyncImage
 import com.mochyy.mochymusic.R
+import com.mochyy.mochymusic.ui.player.share.item.ItemShare
+import com.mochyy.mochymusic.ui.player.share.item.ShareItem
+import com.mochyy.mochymusic.ui.player.share.item.ShareKind
 import com.mochyy.mochymusic.video.data.model.Video
 import com.mochyy.mochymusic.video.innertube.pages.channel.ChannelHeader
 import com.mochyy.mochymusic.video.innertube.pages.channel.ChannelTabKind
@@ -207,12 +209,15 @@ fun ChannelScreen(
                         // channelUrl may already be a full URL, so it must be normalized rather than
                         // pasted behind /channel/ — that produced a nested, unopenable share link.
                         val shareUrl = youtubeChannelUrl(uiState.header?.id ?: channelUrl) ?: channelUrl
-                        val shareIntent =
-                            Intent(Intent.ACTION_SEND).apply {
-                                type = "text/plain"
-                                putExtra(Intent.EXTRA_TEXT, shareUrl)
-                            }
-                        context.startActivity(Intent.createChooser(shareIntent, null))
+                        ItemShare.open(
+                            ShareItem(
+                                kind = ShareKind.ARTIST,
+                                title = uiState.header?.title.orEmpty().ifBlank { shareUrl },
+                                imageUrl = uiState.header?.avatarUrl?.ifBlank { null },
+                                publicLink = shareUrl,
+                                text = shareUrl,
+                            ),
+                        )
                     }) {
                         Icon(
                             imageVector = Icons.Default.Share,

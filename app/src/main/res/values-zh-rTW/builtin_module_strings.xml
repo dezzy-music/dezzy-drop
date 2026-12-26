@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="builtin_module_account_region">你的帳號地區</string>
+    <string name="builtin_module_account_region_description">搜尋你 Apple 帳號所在國家的曲庫</string>
+    <string name="builtin_module_apple_aac_description">Apple Music 標準立體聲串流</string>
+    <string name="builtin_module_apple_description">在 Dezzy 中播放你的 Apple Music 訂閱內容（AAC 256），並支援所有 Audio Lab 音效</string>
+    <string name="builtin_module_apple_he_description">僅需四分之一流量，適合慢速或計量網路</string>
+    <string name="builtin_module_jiosaavn_description">JioSaavn 曲庫，最高 AAC 320 kbps，無需帳號，印度音樂最齊全</string>
+    <string name="builtin_module_monochrome_description">Monochrome 所有歌曲皆提供無損 FLAC，無需帳號，並支援所有 Audio Lab 音效</string>
+    <string name="builtin_module_region">地區</string>
+    <string name="builtin_module_region_description">搜尋 %1$s 曲庫。帳號所在國家未授權的歌曲仍可能被拒絕</string>
+    <string name="builtin_module_saavn_160_description">流量減半，音質依然清晰</string>
+    <string name="builtin_module_saavn_320_description">JioSaavn 最高音質；無 320 版本時自動改用 160</string>
+    <string name="builtin_module_saavn_96_description">適合慢速或計量網路</string>
+    <string name="builtin_module_spotify_description">連接你的 Spotify 帳號以同步播放清單、已儲存專輯、聆聽記錄、複製連結與 Canvas</string>
+    <string name="builtin_module_stream">串流</string>
+</resources>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="atmosphere_cathedral">Cattedrale</string>
+    <string name="atmosphere_ethereal">Drop etereo</string>
+    <string name="atmosphere_muffled">Ovattato</string>
+    <string name="atmosphere_next_room">Stanza accanto</string>
+    <string name="atmosphere_title">Atmosfera</string>
+    <string name="atmosphere_underwater">Sott\'acqua</string>
+    <string name="rebound_again">Ancora</string>
+    <string name="rebound_escaped">FUGGITO!</string>
+    <string name="rebound_streak">SERIE x%d</string>
+    <string name="rebound_title">Rimbalzo</string>
+</resources>

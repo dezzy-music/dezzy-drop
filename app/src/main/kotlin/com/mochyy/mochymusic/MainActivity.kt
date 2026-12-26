@@ -348,6 +348,7 @@ class MainActivity : FragmentActivity() {
         override fun onServiceDisconnected(name: ComponentName?) {
             com.mochyy.mochymusic.connect.DezzyConnectSession.bind(null)
             com.mochyy.mochymusic.link.LinkPlayer.release(playerConnection)
+            com.mochyy.mochymusic.assistant.AssistantHost.screen = null
             playerConnection?.dispose()
             playerConnection = null
         }
@@ -361,6 +362,7 @@ class MainActivity : FragmentActivity() {
             it.isUiVisible.value = lifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.STARTED)
             // another phone steering this one plays through it
             com.mochyy.mochymusic.link.LinkPlayer.connection = it
+            com.mochyy.mochymusic.assistant.AssistantHost.screen = it
         }
         com.mochyy.mochymusic.link.LinkPlayer.release(previous)
         previous?.dispose()
@@ -375,6 +377,7 @@ class MainActivity : FragmentActivity() {
             }.onFailure { Timber.w(it, "Could not schedule podcast refresh") }
         }
         playerConnection?.isUiVisible?.value = true
+        com.mochyy.mochymusic.assistant.AssistantHost.visible.value = true
         com.mochyy.mochymusic.connect.DezzyConnect.setForeground(true)
         // paired phones are checked on only when at least one device is paired, keeping PhoneLinkHost lazy otherwise
         if (!isTelevision() && com.mochyy.mochymusic.link.phone.PhoneLinkHost.hasPairedDevices(this)) {
@@ -396,6 +399,7 @@ class MainActivity : FragmentActivity() {
 
     override fun onStop() {
         playerConnection?.isUiVisible?.value = false
+        com.mochyy.mochymusic.assistant.AssistantHost.visible.value = false
         com.mochyy.mochymusic.connect.DezzyConnect.setForeground(false)
         if (!isTelevision() && com.mochyy.mochymusic.link.phone.PhoneLinkHost.hasPairedDevices(this)) {
             phoneLink.get().appHidden()
@@ -442,6 +446,9 @@ class MainActivity : FragmentActivity() {
         // the service outlives us, so take our listener off its player or a recreate leaves the old one firing
         com.mochyy.mochymusic.connect.DezzyConnectSession.bind(null)
         com.mochyy.mochymusic.link.LinkPlayer.release(playerConnection)
+        com.mochyy.mochymusic.assistant.AssistantHost.screen?.let { if (it === playerConnection) com.mochyy.mochymusic.assistant.AssistantHost.screen = null }
+        com.mochyy.mochymusic.assistant.AssistantHost.navigate = null
+        com.mochyy.mochymusic.assistant.AssistantHost.expandPlayer = null
         playerConnection?.dispose()
         playerConnection = null
         // closed for good while the music plays on: the covers decoded for this screen have nothing left to show on
@@ -504,6 +511,10 @@ class MainActivity : FragmentActivity() {
             openUpdateRequests++
             return
         }
+        if (intent.action == com.mochyy.mochymusic.assistant.ear.HandsFreeService.ActionSettings) {
+            com.mochyy.mochymusic.assistant.AssistantHost.pendingRoute.value = com.mochyy.mochymusic.assistant.ui.AssistantRoute
+            return
+        }
         if (::navController.isInitialized) {
             handleDeepLinkIntent(intent, navController)
         } else {
@@ -534,6 +545,9 @@ class MainActivity : FragmentActivity() {
                 LaunchGate.awaitIntro()
                 com.mochyy.mochymusic.ui.component.TopToaster.show(note, iconRes = R.drawable.backup, durationMs = 5000L)
             }
+        }
+        if (savedInstanceState == null && intent?.action == com.mochyy.mochymusic.assistant.ear.HandsFreeService.ActionSettings) {
+            com.mochyy.mochymusic.assistant.AssistantHost.pendingRoute.value = com.mochyy.mochymusic.assistant.ui.AssistantRoute
         }
         if (savedInstanceState == null && intent?.action == com.mochyy.mochymusic.ui.screens.update.ActionOpenUpdate) {
             openUpdateRequests++
@@ -1515,7 +1529,7 @@ class MainActivity : FragmentActivity() {
                                         (moduleBackground.screens.isEmpty() || currentRoute in moduleBackground.screens ||
                                             routeFamily in moduleBackground.screens)
                                     val experienceWallpaper = (hasModuleWallpaper ||
-                                        wallpaperConfig.enabled && !wallpaperConfig.localFilePath.isNullOrBlank()) &&
+                                        wallpaperConfig.shows) &&
                                         routeFamily in setOf(
                                             Screens.Experiences.route, "music_map", "where_plays", "radio", "podcasts",
                                             "podcast", "audiobooks", "audiobook", "roulette", "song_dna", "recognize",
@@ -1545,6 +1559,7 @@ class MainActivity : FragmentActivity() {
                                     )
                                     // handed over unread: reading it here rebuilt the whole page host on every play, pause and song change
                                     val isMusicPlayingNow = playerConnection?.isPlaying?.collectAsState() ?: remember { mutableStateOf(false) }
+                                    com.mochyy.mochymusic.ui.theme.SongBackdropFeed(playerConnection)
                                     com.mochyy.mochymusic.ui.theme.CustomBackgroundOverlay(
                                         isMusicPlaying = { isMusicPlayingNow.value },
                                         modifier = Modifier.fillMaxSize().then(
@@ -1692,6 +1707,9 @@ class MainActivity : FragmentActivity() {
                     // "share song" from any menu opens here, over the app and the player
                     com.mochyy.mochymusic.ui.player.share.song.SongShareHost()
 
+                    // "share" with a card from an album, a radio, a room... opens here the same way
+                    com.mochyy.mochymusic.ui.player.share.item.ItemShareHost()
+
                     HomeUpdatePrompt(
                         currentRoute = currentRoute,
                         blocked = !setupCompleted || !onboardedHere || forceShowSetup || finishingSetup || showModulePackPrompt || choosingProfile,
@@ -1768,6 +1786,16 @@ class MainActivity : FragmentActivity() {
                         }
                     }
 
+                    // the voice assistant's sheet, over the app and the player
+                    com.mochyy.mochymusic.assistant.ui.AssistantHostSheet(
+                        connection = playerConnection,
+                        navController = navController,
+                        isFirma = isFirma,
+                        dark = useDarkTheme,
+                        blocked = !setupCompleted || choosingProfile,
+                        expandPlayer = { open -> if (open) playerBottomSheetState.expandSoft() else if (playerBottomSheetState.isExpandedOrExpanding) playerBottomSheetState.collapseSoft() },
+                    )
+
                     // Single global heart/thumb burst overlay above every sheet, menu and player.
                     com.mochyy.mochymusic.ui.player.LikeBurstOverlay(state = globalLikeBurst)
 
@@ -1778,13 +1806,15 @@ class MainActivity : FragmentActivity() {
                 val firmaMetadata = playerConnection?.mediaMetadata?.collectAsState()?.value
                 val firmaCoverUrl = if (firmaDynamicTheme) firmaMetadata?.thumbnailUrl else null
                 val firmaCoverColor by com.mochyy.mochymusic.ui.theme.rememberCoverThemeColor(firmaCoverUrl)
+                val firmaWallpaper by com.mochyy.mochymusic.ui.theme.CustomBackgroundStore.config.collectAsState()
+                val firmaTint = com.mochyy.mochymusic.ui.theme.rememberWallpaperTint(firmaWallpaper)
                 com.mochyy.mochymusic.ui.firma.theme.FirmaTheme(
                     darkTheme = useDarkTheme,
                     pureBlack = firmaPureBlackEnabled && useDarkTheme,
                     paletteId = firmaPaletteId,
                     customThemeValue = firmaCustomTheme,
-                    dynamicColorEnabled = firmaDynamicTheme,
-                    coverThemeColor = firmaCoverColor,
+                    dynamicColorEnabled = firmaDynamicTheme || firmaTint != null,
+                    coverThemeColor = firmaTint ?: firmaCoverColor,
                     randomThemeOnLaunch = firmaRandomTheme,
                     content = firmaBody,
                 )
@@ -2056,6 +2086,13 @@ class MainActivity : FragmentActivity() {
                 com.mochyy.mochymusic.clips.loops.LoopsCallback.offer(uri)
                 navController.navigate("clips/loops-login") { launchSingleTop = true }
             }
+            return
+        }
+        // a shared card's link (dezzy://open or dezzy-tele.vercel.app/a) takes the person to that screen; what is in it is checked first and nothing starts by itself
+        if (com.mochyy.mochymusic.ui.player.share.item.ShareLinks.parse(uri.toString()) != null) {
+            intent.data = null
+            intent.removeExtra(Intent.EXTRA_TEXT)
+            com.mochyy.mochymusic.ui.player.share.item.ItemShareOpen.handle(this, navController, lifecycle.coroutineScope, uri.toString())
             return
         }
         // dezzy://link?c=CODE only hands the code to the linking screen; nothing is linked without the person confirming

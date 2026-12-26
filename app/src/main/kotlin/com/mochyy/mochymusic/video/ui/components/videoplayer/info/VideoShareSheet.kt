@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Image
 import androidx.compose.material.icons.outlined.Apps
 import androidx.compose.material.icons.outlined.Link
 import androidx.compose.material3.MaterialTheme
@@ -28,6 +29,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import com.mochyy.mochymusic.R
+import com.mochyy.mochymusic.ui.player.share.item.ItemShare
+import com.mochyy.mochymusic.ui.player.share.item.videoShareItem
 import com.mochyy.mochymusic.video.platform.ShareTargetChosenReceiver
 import com.mochyy.mochymusic.video.ui.components.shared.FlowNavRow
 import com.mochyy.mochymusic.video.ui.components.shared.FlowSheetHeader
@@ -96,6 +99,22 @@ internal fun VideoShareSheet(
             title = null,
             rows =
                 listOf(
+                    QuickActionRow("card") { shape ->
+                        FlowNavRow(
+                            title = stringResource(R.string.share_item_card),
+                            leadingIcon = Icons.Outlined.Image,
+                            onClick = {
+                                haptics.performHapticFeedback(HapticFeedbackType.ContextClick)
+                                val link = if (subject.isShort) youtubeShortsUrl(subject.videoId) else youtubeWatchUrl(subject.videoId)
+                                sheet.hideThen {
+                                    ItemShare.open(videoShareItem(subject.videoId, subject.title, subject.isShort, link, subject.startSeconds))
+                                    onDismiss()
+                                }
+                            },
+                            showChevron = false,
+                            shape = shape,
+                        )
+                    },
                     QuickActionRow("copy_link") { shape ->
                         FlowNavRow(
                             title = stringResource(R.string.vid_player_action_copy_link),

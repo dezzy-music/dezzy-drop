@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="customise_font_file_help">Escolhe um ficheiro .ttf ou .otf até 32 MB.</string>
+    <string name="customise_font_follow_global">Igual ao Global</string>
+    <string name="customise_font_following_value">%1$s · Global</string>
+    <string name="customise_font_import">Importar tipo de letra</string>
+    <string name="customise_font_invalid">Este ficheiro não é um tipo de letra suportado. Escolhe um ficheiro .ttf ou .otf.</string>
+    <string name="customise_font_kind_variable">Variável</string>
+    <string name="customise_font_meta_pair">%1$s · %2$s</string>
+    <string name="customise_font_missing">O tipo de letra importado não está disponível neste dispositivo. Importa um tipo de letra para o usar novamente.</string>
+    <string name="customise_font_open_customizer">Abrir personalizador de tipos de letra</string>
+    <string name="customise_font_picker_title">Tipo de letra %1$s</string>
+    <string name="customise_font_preview_artist_1">Dezzy Mix</string>
+    <string name="customise_font_preview_artist_2">Passeio Noturno</string>
+    <string name="customise_font_preview_artist_3">Lo-Fi Sessions</string>
+    <string name="customise_font_preview_heading">Olá</string>
+    <string name="customise_font_preview_track_1">Ecos da Meia-Noite</string>
+    <string name="customise_font_preview_track_2">Horizonte de Veludo</string>
+    <string name="customise_font_preview_track_3">Estática Suave</string>
+    <string name="customise_font_reset_role">Repor tipo de letra %1$s</string>
+    <string name="customise_font_role_global">Global</string>
+    <string name="customise_font_role_heading">Título</string>
+    <string name="customise_font_role_subheading">Subtítulo</string>
+    <string name="customise_font_sample">A tocar agora · ABC 123</string>
+    <string name="customise_font_single_style">Apenas regular</string>
+    <string name="customise_font_storage_error">Não foi possível abrir o seletor de ficheiros ou guardar a definição de tipo de letra.</string>
+    <string name="customise_font_style_bold">Negrito</string>
+    <string name="customise_font_style_italic">Itálico</string>
+    <string name="customise_font_summary_custom">%1$s · funções personalizadas</string>
+    <string name="customise_font_too_large">O tipo de letra excede o limite de 32 MB.</string>
+</resources>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="flagship_back_ten">Cofnij 10 sekund</string>
+    <string name="flagship_forward_ten">Do przodu 10 sekund</string>
+    <string name="flagship_layout_queue_repeat">Z kolejką i powtarzaniem</string>
+    <string name="flagship_layout_queue_repeat_caption">Kolejka i powtarzanie na zewnątrz, odtwarzanie w kółku</string>
+    <string name="flagship_layout_ten">Ze skokiem o 10 sekund</string>
+    <string name="flagship_layout_ten_caption">Skok o 10 sekund w obie strony, odtwarzanie w kółku</string>
+    <string name="flagship_layout_three">Wstecz, graj, dalej</string>
+    <string name="flagship_layout_three_caption">Trzy duże przyciski bez dodatków</string>
+    <string name="flagship_next">Następny utwór</string>
+    <string name="flagship_output_bluetooth">Bluetooth</string>
+    <string name="flagship_output_change">Zmień wyjście dźwięku</string>
+    <string name="flagship_output_hdmi">HDMI</string>
+    <string name="flagship_output_speaker">Głośnik telefonu</string>
+    <string name="flagship_output_usb">USB audio</string>
+    <string name="flagship_output_wired">Słuchawki przewodowe</string>
+    <string name="flagship_pause">Pauza</string>
+    <string name="flagship_previous">Poprzedni utwór</string>
+</resources>

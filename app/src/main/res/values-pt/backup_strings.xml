@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="backup_auto_desc">Corre em segundo plano sempre que há ligação e salta a vez se nada mudou</string>
+    <string name="backup_auto_title">Cópia automática</string>
+    <string name="backup_connect_first">Liga primeiro uma nuvem acima</string>
+    <string name="backup_connected_toast">Ligado. As tuas cópias vão agora para %1$s.</string>
+    <string name="backup_disconnect">Desligar</string>
+    <string name="backup_done_toast">Cópia feita em %1$s</string>
+    <string name="backup_downloading">A transferir… %1$d%%</string>
+    <string name="backup_downloading_downloads">A transferir transferências</string>
+    <string name="backup_downloads_bytes">%1$s / %2$s</string>
+    <string name="backup_downloads_notif_channel">Transferências na nuvem</string>
+    <string name="backup_downloads_notif_download">A restaurar transferências</string>
+    <string name="backup_downloads_notif_restart">Reinicia o Dezzy para concluir o restauro das tuas músicas transferidas</string>
+    <string name="backup_downloads_notif_upload">A fazer cópia das transferências</string>
+    <string name="backup_downloads_progress">%1$d de %2$d ficheiros · continua mesmo que feches a aplicação</string>
+    <string name="backup_downloads_restore_offer_btn">Restaurar transferências</string>
+    <string name="backup_downloads_restore_offer_desc">Traz as tuas músicas e vídeos com cópia de volta para este telemóvel em segundo plano.</string>
+    <string name="backup_downloads_restore_offer_title">Transferências encontradas no WebDAV</string>
+    <string name="backup_dropbox_notice">A cópia no Dropbox ainda está em testes. Só as primeiras 500 pessoas se podem ligar e o Dropbox pode travar novos inícios de sessão até aprovar o Dezzy. Se o Dropbox não te deixar entrar, o WebDAV não tem limite.</string>
+    <string name="backup_every">Frequência</string>
+    <plurals name="backup_every_days">
+        <item quantity="one">Todos os dias</item>
+        <item quantity="other">A cada %d dias</item>
+    </plurals>
+    <plurals name="backup_every_hours">
+        <item quantity="one">A cada hora</item>
+        <item quantity="other">A cada %d horas</item>
+    </plurals>
+    <plurals name="backup_every_minutes">
+        <item quantity="one">A cada minuto</item>
+        <item quantity="other">A cada %d minutos</item>
+    </plurals>
+    <plurals name="backup_every_weeks">
+        <item quantity="one">Todas as semanas</item>
+        <item quantity="other">A cada %d semanas</item>
+    </plurals>
+    <string name="backup_finishing_sign_in">A iniciar sessão…</string>
+    <string name="backup_group_backups">Cópias de segurança</string>
+    <string name="backup_group_where">Fazer cópia para</string>
+    <string name="backup_keep">Manter na nuvem</string>
+    <plurals name="backup_keep_count">
+        <item quantity="one">%d cópia</item>
+        <item quantity="other">%d cópias</item>
+    </plurals>
+    <string name="backup_keep_note">Após cada cópia, as mais antigas deste telemóvel são eliminadas para ficarem apenas estas. As cópias de outros telemóveis não são tocadas.</string>
+    <string name="backup_last">Última cópia %1$s · %2$s</string>
+    <string name="backup_last_failed">A última cópia automática falhou. %1$s</string>
+    <string name="backup_no_browser">Não há navegador neste telemóvel para iniciar sessão.</string>
+    <string name="backup_not_set_up">Não configurado nesta compilação</string>
+    <string name="backup_now">Fazer cópia agora</string>
+    <string name="backup_packing">A empacotar… %1$d%%</string>
+    <string name="backup_page_subtitle">As tuas listas, gostos, estatísticas, resumo, perfil, definições e vídeos na tua nuvem pessoal.</string>
+    <string name="backup_restore_body">Escolhe uma. A tua biblioteca, estatísticas e definições são trocadas pelas dela e o Dezzy reinicia. As músicas transferidas mantêm-se como estão.</string>
+    <string name="backup_restore_empty">Ainda não há cópias aí.</string>
+    <string name="backup_restore_item">%1$s · %2$s</string>
+    <string name="backup_restore_loading">A procurar na tua nuvem…</string>
+    <string name="backup_restore_this">Restaurar e reiniciar</string>
+    <string name="backup_restored">Restaurado. O Dezzy está a reiniciar…</string>
+    <string name="backup_unpacking">A desempacotar… %1$d%%</string>
+    <string name="backup_uploading">A enviar… %1$d%%</string>
+    <string name="backup_uploading_downloads">A enviar transferências</string>
+    <string name="backup_waiting_browser">Termina o início de sessão no teu navegador</string>
+    <string name="backup_webdav_connected">A fazer cópia para %1$s</string>
+    <string name="backup_what_data_music">Música: listas, gostos, estatísticas, perfil e definições</string>
+    <string name="backup_what_data_videos">Vídeos: subscrições, gostos, histórico, listas e notas</string>
+    <string name="backup_what_downloads_sizes">Músicas %1$s · Vídeos %2$s</string>
+    <string name="backup_what_downloads_title">Incluir transferências</string>
+    <string name="backup_what_downloads_webdav_only">As transferências só têm cópia no WebDAV (o teu servidor ou NAS): o Dropbox e OneDrive gratuitos não têm espaço suficiente.</string>
+    <string name="backup_what_title">O que copiar</string>
+    <string name="backup_wifi_charging_desc">Poupa dados móveis e bateria</string>
+    <string name="backup_wifi_charging_title">Apenas em Wi-Fi e a carregar</string>
+    <string name="cloud_problem_bad_address">Isso não parece ser um endereço de servidor.</string>
+    <string name="cloud_problem_busy">A nuvem está ocupada. Tenta novamente dentro de instantes.</string>
+    <string name="cloud_problem_denied">Recusaste na página de início de sessão, por isso nada está ligado.</string>
+    <string name="cloud_problem_expired">Essa ligação de início de sessão expirou. Tenta iniciar sessão novamente.</string>
+    <string name="cloud_problem_full">A tua nuvem está cheia. Liberta algum espaço e tenta novamente.</string>
+    <string name="cloud_problem_no_room">Não foi possível empacotar a cópia. Certifica-te de que este telemóvel tem espaço livre e tenta novamente.</string>
+    <string name="cloud_problem_not_found">Não foi possível encontrar essa pasta no servidor. Verifica o endereço.</string>
+    <string name="cloud_problem_not_webdav">Esse endereço não responde como um servidor WebDAV. Verifica-o e tenta novamente.</string>
+    <string name="cloud_problem_offline">Não foi possível aceder à nuvem. Verifica a tua ligação e tenta novamente.</string>
+    <string name="cloud_problem_signed_out">O Dezzy já não tem sessão iniciada aí. Inicia sessão novamente para continuar a fazer cópias.</string>
+    <string name="cloud_problem_wrong_login">O servidor recusou esse nome de utilizador ou palavra-passe.</string>
+    <string name="integration_backup_desc">Mantém a tua biblioteca e estatísticas em segurança na tua própria nuvem</string>
+    <string name="webdav_address_hint">https://cloud.example.com/remote.php/dav/files/you/</string>
+    <string name="webdav_body">As cópias vão para uma pasta Dezzy Backups neste endereço. A tua palavra-passe fica neste telemóvel e nunca vai para uma cópia.</string>
+    <string name="webdav_password_hint">A tua palavra-passe ou uma palavra-passe de aplicação</string>
+    <string name="webdav_title">Ligar um servidor WebDAV</string>
+    <string name="webdav_username_hint">O teu nome de utilizador</string>
+</resources>

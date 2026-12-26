@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="livetv_about">頻道清單來自 iptv-org 專案。Dezzy 不託管任何頻道，也無法保證全部都能正常播放。</string>
+    <string name="livetv_back">返回</string>
+    <string name="livetv_cast">投放至電視</string>
+    <string name="livetv_change">變更</string>
+    <string name="livetv_channel_failed">此頻道目前無回應，或無法在你所在國家觀看。</string>
+    <string name="livetv_channel_tv_failed">此頻道無法投放至電視，已保留在手機上播放。</string>
+    <string name="livetv_continue">繼續</string>
+    <string name="livetv_country">國家</string>
+    <string name="livetv_everything">所有頻道</string>
+    <string name="livetv_failed">無法載入清單，請檢查網路連線。</string>
+    <string name="livetv_from_country">你所在國家的直播</string>
+    <string name="livetv_group_culture">文化</string>
+    <string name="livetv_group_kids">兒童</string>
+    <string name="livetv_group_movies">電影</string>
+    <string name="livetv_group_music">音樂</string>
+    <string name="livetv_group_news">新聞</string>
+    <string name="livetv_group_series">影集</string>
+    <string name="livetv_language">內容語言</string>
+    <string name="livetv_live_body">依國家與語言開啟頻道</string>
+    <string name="livetv_live_title">直播頻道</string>
+    <string name="livetv_none">沒有符合該篩選條件的頻道。</string>
+    <string name="livetv_on_tv">此頻道正在電視上播放</string>
+    <string name="livetv_other">其他</string>
+    <string name="livetv_pick_body">這是我們依你的手機推測的，歡迎隨時變更。</string>
+    <string name="livetv_pick_title">你想看什麼？</string>
+    <string name="livetv_retry">再試一次</string>
+    <string name="livetv_same_language">其他 %1$s 頻道</string>
+    <string name="livetv_search">搜尋</string>
+    <string name="livetv_see_all">檢視全部（不篩選）</string>
+    <string name="livetv_source_body">貼上連結或前往社群 Wiki 尋找</string>
+    <string name="livetv_source_title">需要來源嗎？在此新增</string>
+    <string name="livetv_watch_here">在這支手機觀看</string>
+    <string name="livetv_wiki_body">在下方貼上連結。CloudStream 社群在 Wiki 上維護了一份清單，該清單非我們所有且未經安全性審查，請自行評估後再新增。</string>
+    <string name="livetv_wiki_open">開啟 Wiki</string>
+</resources>

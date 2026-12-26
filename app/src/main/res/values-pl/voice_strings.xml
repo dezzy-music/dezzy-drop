@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="voice_nothing_found">Nie udało się znaleźć nic dla „%1$s”. Spróbuj powiedzieć inaczej.</string>
+    <string name="voice_nothing_to_play">Nie ma jeszcze nic do odtworzenia. Poproś o utwór, wykonawcę lub playlistę.</string>
+    <string name="voice_offline">Nie udało się połączyć z YouTube Music. Sprawdź połączenie i spróbuj ponownie.</string>
+</resources>

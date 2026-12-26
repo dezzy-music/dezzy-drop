@@ -59,6 +59,13 @@ import com.mochyy.mochymusic.ui.player.flagship.ToneDeep
 import com.mochyy.mochymusic.ui.player.flagship.ToneSeamLeft
 import com.mochyy.mochymusic.ui.player.flagship.ToneSeamRight
 import com.mochyy.mochymusic.ui.player.flagship.rememberAmbientColors
+import com.mochyy.mochymusic.ui.player.pieces.LocalPlayerPieces
+import com.mochyy.mochymusic.ui.player.pieces.PieceButtons
+import com.mochyy.mochymusic.ui.player.pieces.PieceCover
+import com.mochyy.mochymusic.ui.player.pieces.PieceExtras
+import com.mochyy.mochymusic.ui.player.pieces.PieceSlot
+import com.mochyy.mochymusic.ui.player.pieces.PieceTitle
+import com.mochyy.mochymusic.ui.player.pieces.pieceSlot
 
 /** six colours of the cover (the flagship's own tones), drifting to the next song's as it changes */
 @Composable
@@ -99,22 +106,47 @@ internal fun rememberLiked(): Boolean {
 @Composable
 internal fun OpenCover(carousel: com.mochyy.mochymusic.ui.player.SongCarousel?, url: String?, modifier: Modifier) {
     val openSelector = LocalOpenPlayerSelector.current
-    val holdModifier = if (openSelector == null) modifier else modifier.pointerInput(openSelector) {
-        detectTapGestures(onLongPress = { openSelector() })
-    }
-    com.mochyy.mochymusic.ui.player.CarouselPictures(carousel = carousel, fallbackUrl = url, modifier = holdModifier) { pictureUrl, pictureModifier ->
-        if (pictureUrl != null) {
-            AsyncImage(model = pictureUrl, contentDescription = null, contentScale = ContentScale.Crop, modifier = pictureModifier)
+    val interactive = LocalStyleInteractive.current
+    val coverDoubleTap = com.mochyy.mochymusic.ui.player.rememberCoverDoubleTap()
+    // the editor finds the cover by this box
+    val framed = modifier.pieceSlot(PieceSlot.COVER)
+    // holding opens the selector, and a double tap follows the setting; with no selector only the double tap, and only while the style takes touches
+    val holdModifier = if (openSelector == null) {
+        framed.pointerInput(interactive, coverDoubleTap) {
+            whileStyleInteractive(interactive) { detectTapGestures(onDoubleTap = { coverDoubleTap(null) }) }
+        }
+    } else {
+        framed.pointerInput(openSelector, interactive, coverDoubleTap) {
+            detectTapGestures(onLongPress = { openSelector() }, onDoubleTap = { if (interactive()) coverDoubleTap(null) })
         }
     }
+    val square: @Composable () -> Unit = {
+        com.mochyy.mochymusic.ui.player.CarouselPictures(carousel = carousel, fallbackUrl = url, modifier = holdModifier) { pictureUrl, pictureModifier ->
+            if (pictureUrl != null) {
+                AsyncImage(model = pictureUrl, contentDescription = null, contentScale = ContentScale.Crop, modifier = pictureModifier)
+            } else if (LocalStyleSample.current != null) {
+                SampleCoverFill(pictureModifier)
+            }
+        }
+    }
+    // a record, a turntable or the song's loop in the cover's place, with the same hold and double tap
+    val swapped = LocalPlayerPieces.current.cover?.takeIf { it != PieceCover.SQUARE }
+    if (swapped == null) square() else PieceCoverBody(swapped, carousel, url, holdModifier, square)
 }
 
 /** the cover, as large a square as fits its room, centred */
 @Composable
 internal fun OpenSquare(modifier: Modifier = Modifier, content: @Composable BoxScope.(side: Dp) -> Unit) {
+    val turntable = LocalPlayerPieces.current.cover == PieceCover.TURNTABLE
     BoxWithConstraints(modifier, contentAlignment = Alignment.Center) {
-        val side = minOf(maxWidth, maxHeight)
-        Box(Modifier.size(side)) { content(side) }
+        if (turntable) {
+            // the turntable is taller than wide, with its arm in the corner: the stage the flagship's turntable uses
+            val stage = com.mochyy.mochymusic.ui.player.customize.turntableStageWidth(maxWidth.value, maxHeight.value, isWide = false).dp
+            Box(Modifier.width(stage).fillMaxHeight()) { content(stage) }
+        } else {
+            val side = minOf(maxWidth, maxHeight)
+            Box(Modifier.size(side)) { content(side) }
+        }
     }
 }
 
@@ -159,12 +191,18 @@ internal fun OpenTitleRow(
 ) {
     val connection = LocalPlayerConnection.current
     val liked = rememberLiked()
-    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+    // the title swapped for a centred or a bigger one; the heart stays where it is
+    val swapped = LocalPlayerPieces.current.title
+    val middle = centered || swapped == PieceTitle.CENTER
+    val size = if (swapped == PieceTitle.BIG) titleSize * 1.4f else titleSize
+    Row(Modifier.fillMaxWidth().pieceSlot(PieceSlot.TITLE), verticalAlignment = Alignment.CenterVertically) {
+        // the same room as the heart on the other side, so the words sit in the middle
+        if (swapped == PieceTitle.CENTER && !centered) Box(Modifier.size(34.dp))
         Box(Modifier.weight(1f)) {
             StyleSongs(carousel, track, StyleLyrics(null, emptyList())) { song, slotModifier ->
-                Column(slotModifier, horizontalAlignment = if (centered) Alignment.CenterHorizontally else Alignment.Start) {
-                    Text(song.track.title, color = ink, fontSize = titleSize.sp, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                    Text(song.track.artist, color = inkSoft, fontSize = (titleSize * 0.68f).sp, fontWeight = FontWeight.Medium, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Column(if (middle) slotModifier.fillMaxWidth() else slotModifier, horizontalAlignment = if (middle) Alignment.CenterHorizontally else Alignment.Start) {
+                    Text(song.track.title, color = ink, fontSize = size.sp, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(song.track.artist, color = inkSoft, fontSize = (size * 0.68f).sp, fontWeight = FontWeight.Medium, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
             }
         }
@@ -188,8 +226,11 @@ internal fun OpenTitleRow(
 /** the real seek bar (the user's own bar style) on the player, a still one on a selector card */
 @Composable
 internal fun OpenSeekBar(preview: Boolean) {
-    if (preview) com.mochyy.mochymusic.ui.player.SeekBarStill(0.4f, "1:24", "3:41")
-    else com.mochyy.mochymusic.ui.player.PlayerProgressSlider(horizontalPadding = 0.dp)
+    // the bar swapped in the editor is read by the slider itself
+    Box(Modifier.fillMaxWidth().pieceSlot(PieceSlot.BAR)) {
+        if (preview) com.mochyy.mochymusic.ui.player.SeekBarStill(0.4f, "1:24", "3:41")
+        else com.mochyy.mochymusic.ui.player.PlayerProgressSlider(horizontalPadding = 0.dp)
+    }
 }
 
 /** a plain bar in one ink, for the light looks the white seek bar can't be read on */
@@ -197,7 +238,18 @@ internal fun OpenSeekBar(preview: Boolean) {
 internal fun OpenInkBar(ink: Color, position: LivePosition, duration: Long, preview: Boolean) {
     val connection = LocalPlayerConnection.current
     val interactive = LocalStyleInteractive.current
-    Column(Modifier.fillMaxWidth()) {
+    // one of the twelve Dezzy bars picked in the settings: drawn by the real bar, in this style's ink
+    val savedBarStyle by com.mochyy.mochymusic.utils.rememberEnumPreference(
+        com.mochyy.mochymusic.constants.SeekBarStyleKey,
+        com.mochyy.mochymusic.ui.component.SeekBarStyle.DEFAULT,
+    )
+    // a bar swapped in this design's editor wins over the one in the settings, and is drawn by the real bar in this ink too
+    val swappedBar = LocalPlayerPieces.current.bar
+    val barStyle = swappedBar ?: savedBarStyle
+    val dezzy = swappedBar != null || barStyle.isDezzy
+    val barPlaying = connection?.uiState?.transportState?.collectAsState()?.value?.isPlaying ?: false
+    val barSeed = connection?.mediaMetadata?.collectAsState()?.value?.id.hashCode()
+    Column(Modifier.fillMaxWidth().pieceSlot(PieceSlot.BAR)) {
         Box(
             Modifier
                 .fillMaxWidth()
@@ -216,15 +268,30 @@ internal fun OpenInkBar(ink: Color, position: LivePosition, duration: Long, prev
                         if (interactive()) connection?.player?.seekTo((change.position.x / size.width * duration).toLong().coerceIn(0L, duration))
                     }
                 }
-                .drawBehind {
-                    val f = (if (preview) 0.4f else position.positionMs().toFloat() / duration).coerceIn(0f, 1f)
-                    val h = 4.dp.toPx()
-                    val y = (size.height - h) / 2
-                    drawRoundRect(ink.copy(alpha = 0.22f), Offset(0f, y), Size(size.width, h), androidx.compose.ui.geometry.CornerRadius(h))
-                    drawRoundRect(ink, Offset(0f, y), Size(size.width * f, h), androidx.compose.ui.geometry.CornerRadius(h))
-                    drawCircle(ink, 7.dp.toPx(), Offset(size.width * f, size.height / 2))
-                },
-        )
+                .then(
+                    if (dezzy) Modifier else Modifier.drawBehind {
+                        val f = (if (preview) 0.4f else position.positionMs().toFloat() / duration).coerceIn(0f, 1f)
+                        val h = 4.dp.toPx()
+                        val y = (size.height - h) / 2
+                        drawRoundRect(ink.copy(alpha = 0.22f), Offset(0f, y), Size(size.width, h), androidx.compose.ui.geometry.CornerRadius(h))
+                        drawRoundRect(ink, Offset(0f, y), Size(size.width * f, h), androidx.compose.ui.geometry.CornerRadius(h))
+                        drawCircle(ink, 7.dp.toPx(), Offset(size.width * f, size.height / 2))
+                    },
+                ),
+        ) {
+            if (dezzy) {
+                com.mochyy.mochymusic.ui.component.SeekBarTrack(
+                    style = barStyle,
+                    fractionProvider = { if (preview) 0.4f else if (duration <= 0L) 0f else (position.positionMs().toFloat() / duration).coerceIn(0f, 1f) },
+                    activeColor = ink,
+                    inactiveColor = ink.copy(alpha = 0.22f),
+                    modifier = Modifier.align(Alignment.Center),
+                    animateWave = barPlaying && !preview,
+                    clockRunning = !preview,
+                    seed = barSeed,
+                )
+            }
+        }
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
             if (preview) Text("1:24", color = ink.copy(alpha = 0.6f), fontSize = 11.sp)
             else PlayedTime(position, ink.copy(alpha = 0.6f), androidx.compose.ui.text.TextStyle(fontSize = 11.sp), Modifier)
@@ -245,11 +312,17 @@ internal fun OpenTransport(
     modes: Boolean = true,
 ) {
     if (com.mochyy.mochymusic.ui.utils.isTvLayout()) return
+    // Mochy's button styles swapped in: they have no shuffle or repeat, the way a design without modes already is
+    val swappedButtons = LocalPlayerPieces.current.buttons
+    if (swappedButtons != null && swappedButtons != PieceButtons.ROUND) {
+        PieceTransport(swappedButtons, ink, playFill, playInk, Modifier.pieceSlot(PieceSlot.BUTTONS))
+        return
+    }
     val connection = LocalPlayerConnection.current
     val transport = connection?.uiState?.transportState?.collectAsState()?.value
     val playing = transport?.isPlaying ?: true
     val skip = 48.dp
-    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+    Row(Modifier.fillMaxWidth().pieceSlot(PieceSlot.BUTTONS), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
         if (modes) OpenIcon(com.mochyy.mochymusic.ui.component.shuffleIcon(transport?.smartShuffle == true), if (transport?.shuffleModeEnabled == true) modeColor else ink.copy(alpha = 0.6f)) { connection?.toggleShuffle() }
         OpenIcon(R.drawable.ic_untitled_skip_previous, ink, skip, 30.dp) { connection?.seekToPrevious() }
         Box(
@@ -278,7 +351,16 @@ internal fun OpenIcon(icon: Int, tint: Color, box: Dp = 40.dp, glyph: Dp = 22.dp
 @Composable
 internal fun OpenExtrasRow(ink: Color, actions: StyleActions, lyrics: Boolean = true, output: Boolean = true) {
     if (com.mochyy.mochymusic.ui.utils.isTvLayout()) return
-    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
+    // the shortcuts swapped for Mochy's volume line, or taken away (the same things stay in the ••• menu)
+    when (LocalPlayerPieces.current.extras) {
+        PieceExtras.NONE -> return
+        PieceExtras.VOLUME -> {
+            PieceVolumeExtras(ink, actions, Modifier.pieceSlot(PieceSlot.EXTRAS))
+            return
+        }
+        else -> Unit
+    }
+    Row(Modifier.fillMaxWidth().pieceSlot(PieceSlot.EXTRAS), horizontalArrangement = Arrangement.SpaceEvenly) {
         if (lyrics) OpenIcon(R.drawable.lyrics, ink.copy(alpha = 0.75f)) { actions.onLyrics?.invoke() }
         if (output) com.mochyy.mochymusic.ui.component.DevicesButton(onClick = { actions.onOpenSheet?.invoke(SheetKind.Output) }, tint = ink.copy(alpha = 0.75f))
         OpenIcon(R.drawable.timer, ink.copy(alpha = 0.75f)) { actions.onOpenSheet?.invoke(SheetKind.SleepTimer) }

@@ -91,6 +91,21 @@ internal object MoviesPlayback {
     fun initialize() {
         CloudStreamPlayback.videoEnhancerBridge = MoviesVideoEnhancer
         com.lagradost.cloudstream3.ui.home.HomeExtensions.bridge = HomeExtensionsHost
+        // the film's share button opens Dezzy's card: title, year, length, rating and poster, never the address or the source
+        com.lagradost.cloudstream3.ui.result.ShareCardBridge.open = { context, info ->
+            com.mochyy.mochymusic.ui.player.share.item.ItemShareActivity.open(
+                context,
+                com.mochyy.mochymusic.ui.player.share.item.ShareItem(
+                    kind = com.mochyy.mochymusic.ui.player.share.item.ShareKind.MOVIE,
+                    title = info.title,
+                    subtitle = listOfNotNull(info.year, info.duration).filter { it.isNotBlank() }.joinToString(" · ").ifBlank { null },
+                    detail = info.rating?.takeIf { it.isNotBlank() },
+                    imageUrl = info.poster?.takeIf { it.startsWith("https://") },
+                    text = info.title,
+                ),
+            )
+            true
+        }
         CloudStreamPlayback.onPlaybackStarted = {
             MusicService.pauseFromVideo(includeBuffering = true)
             com.mochyy.mochymusic.cast.CastHub.filmStarted()

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pe_bg_black">Чорний</string>
+    <string name="pe_bg_blur">Розмита обкладинка</string>
+    <string name="pe_bg_canvas">Анімована обкладинка</string>
+    <string name="pe_bg_gradient">Градієнт обкладинки</string>
+    <string name="pe_buttons_round">Круглі</string>
+    <string name="pe_choice_desc">%1$s, із %2$s</string>
+    <string name="pe_cover_canvas">Анімована обкладинка</string>
+    <string name="pe_cover_disc_cover">Платівка з обкладинкою</string>
+    <string name="pe_cover_round_disc">Платівка з етикеткою-обкладинкою</string>
+    <string name="pe_cover_square">Квадрат</string>
+    <string name="pe_cover_turntable">Програвач</string>
+    <string name="pe_extras_icons">Іконки</string>
+    <string name="pe_extras_none">Немає</string>
+    <string name="pe_extras_volume">Гучність</string>
+    <string name="pe_original">Оригінал</string>
+    <string name="pe_part_desc">%1$s, торкніться для зміни</string>
+    <string name="pe_reset_all">Скинути все</string>
+    <string name="pe_slot_background">Фон</string>
+    <string name="pe_slot_buttons">Кнопки</string>
+    <string name="pe_slot_cover">Обкладинка</string>
+    <string name="pe_slot_extras">Ярлики</string>
+    <string name="pe_slot_title">Назва</string>
+    <string name="pe_tag_dezzy">Dezzy</string>
+    <string name="pe_tag_mochy">Mochy</string>
+    <string name="pe_title_big">Великий</string>
+    <string name="pe_title_center">По центру</string>
+    <string name="pe_title_left">Зліва</string>
+</resources>

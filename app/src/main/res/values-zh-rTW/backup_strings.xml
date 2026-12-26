@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="backup_auto_desc">有連線時於背景自動執行；沒有任何變更時會略過</string>
+    <string name="backup_auto_title">自動備份</string>
+    <string name="backup_connect_first">請先在上方連接雲端硬碟</string>
+    <string name="backup_connected_toast">已連線。你的備份現在會存到 %1$s。</string>
+    <string name="backup_disconnect">中斷連線</string>
+    <string name="backup_done_toast">已備份至 %1$s</string>
+    <string name="backup_downloading">正在下載… %1$d%%</string>
+    <string name="backup_downloading_downloads">正在下載已下載項目</string>
+    <string name="backup_downloads_bytes">%1$s / %2$s</string>
+    <string name="backup_downloads_notif_channel">雲端下載項目</string>
+    <string name="backup_downloads_notif_download">正在還原下載項目</string>
+    <string name="backup_downloads_notif_restart">重新啟動 Dezzy 以完成還原已下載歌曲</string>
+    <string name="backup_downloads_notif_upload">正在備份下載項目</string>
+    <string name="backup_downloads_progress">%1$d/%2$d 個檔案 · 關閉應用程式後仍會繼續</string>
+    <string name="backup_downloads_restore_offer_btn">還原下載項目</string>
+    <string name="backup_downloads_restore_offer_desc">在背景將已備份的歌曲與影片還原到這支手機。</string>
+    <string name="backup_downloads_restore_offer_title">在 WebDAV 上找到下載項目</string>
+    <string name="backup_dropbox_notice">Dropbox 備份仍在測試中。僅限前 500 人連線，且在通過審核前 Dropbox 可能會提早停止新登入。如果無法登入 Dropbox，WebDAV 沒有人數限制。</string>
+    <string name="backup_every">頻率</string>
+    <plurals name="backup_every_days">
+        <item quantity="other">每 %d 天</item>
+    </plurals>
+    <plurals name="backup_every_hours">
+        <item quantity="other">每 %d 小時</item>
+    </plurals>
+    <plurals name="backup_every_minutes">
+        <item quantity="other">每 %d 分鐘</item>
+    </plurals>
+    <plurals name="backup_every_weeks">
+        <item quantity="other">每 %d 週</item>
+    </plurals>
+    <string name="backup_finishing_sign_in">正在登入…</string>
+    <string name="backup_group_backups">備份</string>
+    <string name="backup_group_where">備份至</string>
+    <string name="backup_keep">雲端保留數量</string>
+    <plurals name="backup_keep_count">
+        <item quantity="other">%d 份備份</item>
+    </plurals>
+    <string name="backup_keep_note">每次備份後會刪除這支手機最舊的備份，只保留此數量。其他手機的備份不受影響。</string>
+    <string name="backup_last">上次備份 %1$s · %2$s</string>
+    <string name="backup_last_failed">上次自動備份未成功。%1$s</string>
+    <string name="backup_no_browser">這支手機沒有可用的瀏覽器來完成登入。</string>
+    <string name="backup_not_set_up">此版本尚未設定</string>
+    <string name="backup_now">立即備份</string>
+    <string name="backup_packing">正在打包… %1$d%%</string>
+    <string name="backup_page_subtitle">將你的播放清單、喜歡、聆聽統計、回顧、個人檔案、設定與影片存到你的個人雲端。</string>
+    <string name="backup_restore_body">選擇一份備份。你的音樂庫、統計與設定會替換為其中的內容，然後 Dezzy 會重新啟動。已下載的歌曲維持不變。</string>
+    <string name="backup_restore_empty">那裡還沒有備份。</string>
+    <string name="backup_restore_item">%1$s · %2$s</string>
+    <string name="backup_restore_loading">正在檢查你的雲端…</string>
+    <string name="backup_restore_this">還原並重新啟動</string>
+    <string name="backup_restored">已還原，Dezzy 正在重新啟動…</string>
+    <string name="backup_unpacking">正在解包… %1$d%%</string>
+    <string name="backup_uploading">正在上傳… %1$d%%</string>
+    <string name="backup_uploading_downloads">正在上傳下載項目</string>
+    <string name="backup_waiting_browser">請在瀏覽器中完成登入</string>
+    <string name="backup_webdav_connected">正在備份至 %1$s</string>
+    <string name="backup_what_data_music">音樂：播放清單、喜歡、統計、個人檔案與設定</string>
+    <string name="backup_what_data_videos">影片：訂閱、喜歡、觀看記錄、播放清單與筆記</string>
+    <string name="backup_what_downloads_sizes">歌曲 %1$s · 影片 %2$s</string>
+    <string name="backup_what_downloads_title">包含下載項目</string>
+    <string name="backup_what_downloads_webdav_only">下載項目僅能備份至 WebDAV（你的伺服器或 NAS）：免費 Dropbox 與 OneDrive 空間不足。</string>
+    <string name="backup_what_title">備份內容</string>
+    <string name="backup_wifi_charging_desc">節省行動數據與電量</string>
+    <string name="backup_wifi_charging_title">僅在 Wi-Fi 與充電時執行</string>
+    <string name="cloud_problem_bad_address">這看起來不像有效的伺服器位址。</string>
+    <string name="cloud_problem_busy">雲端暫時忙碌，請稍後再試。</string>
+    <string name="cloud_problem_denied">你在登入頁面選擇了拒絕，因此未連線。</string>
+    <string name="cloud_problem_expired">該登入連結已過期，請重新登入。</string>
+    <string name="cloud_problem_full">你的雲端空間已滿，請釋出空間後再試一次。</string>
+    <string name="cloud_problem_no_room">無法打包備份，請確認手機有足夠空間後再試一次。</string>
+    <string name="cloud_problem_not_found">在伺服器上找不到該資料夾，請檢查位址。</string>
+    <string name="cloud_problem_not_webdav">該位址的回應不符合 WebDAV 伺服器，請檢查後再試。</string>
+    <string name="cloud_problem_offline">無法連線至雲端，請檢查網路後再試。</string>
+    <string name="cloud_problem_signed_out">Dezzy 已登出該帳號，請重新登入以繼續備份。</string>
+    <string name="cloud_problem_wrong_login">伺服器拒絕了此帳號或密碼。</string>
+    <string name="integration_backup_desc">在自己的雲端安全保存音樂庫與統計</string>
+    <string name="webdav_address">伺服器位址</string>
+    <string name="webdav_address_hint">https://cloud.example.com/remote.php/dav/files/you/</string>
+    <string name="webdav_body">備份會存放在此位址的 Dezzy Backups 資料夾中。你的密碼只留在這支手機上，絕不會寫入備份。</string>
+    <string name="webdav_password_hint">你的密碼或應用程式密碼</string>
+    <string name="webdav_title">連接 WebDAV 伺服器</string>
+    <string name="webdav_username_hint">你的帳號</string>
+</resources>

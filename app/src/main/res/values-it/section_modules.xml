@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="module_movie_repo_added">Repository aggiunta a Film e TV.</string>
+    <string name="module_movie_repo_error">Impossibile aprire la repository film.</string>
+    <string name="module_section_books">Audiolibri</string>
+    <string name="module_section_movies">Film e TV</string>
+    <string name="module_section_radio">Radio</string>
+    <string name="module_section_sources">Fonti</string>
+</resources>

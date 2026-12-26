@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="radio_catalog_credit">Ponad 50 000 stacji z radio-browser.info</string>
+    <string name="radio_catalog_error">Nie udało się załadować katalogu stacji.</string>
+    <string name="radio_country">Wybierz kraj</string>
+    <string name="radio_country_label">%1$s %2$s</string>
+    <string name="radio_empty">Nie znaleziono stacji.</string>
+    <string name="radio_experience_detail">Stacje na żywo z całego świata</string>
+    <string name="radio_favorite">Ulubiona</string>
+    <string name="radio_favorites">Twoje ulubione</string>
+    <string name="radio_favorites_empty">Stuknij serce przy stacji, żeby ją zapisać.</string>
+    <string name="radio_genre_jazz">Jazz</string>
+    <string name="radio_genre_lofi">Lo-fi</string>
+    <string name="radio_history_empty">Utwory pojawią się tu, gdy stacja wyśle ich tytuły.</string>
+    <string name="radio_loading">Ładowanie stacji</string>
+    <string name="radio_offline">Brak połączenia z internetem.</string>
+    <string name="radio_on_station">w %1$s</string>
+    <string name="radio_online">Online</string>
+    <string name="radio_pause">Pauza</string>
+    <string name="radio_popular">Popularne w: %1$s</string>
+    <string name="radio_recent">Ostatnie stacje</string>
+    <string name="radio_save_song">+ Zapisz</string>
+    <string name="radio_search">Szukaj radia</string>
+    <string name="radio_search_hint">Nazwa, miasto lub gatunek</string>
+    <string name="radio_search_song">Szukaj utworu w Dezzy</string>
+    <string name="radio_see_all">Zobacz wszystkie ›</string>
+    <string name="radio_sleep">Drzemka</string>
+    <string name="radio_song_error">Nie udało się zapisać utworu. Spróbuj ponownie.</string>
+    <string name="radio_song_missing">Brak pasującego utworu w Dezzy.</string>
+    <string name="radio_song_saved">Zapisano w Polubionych</string>
+    <string name="radio_station_down">Ta stacja jest niedostępna. Spróbuj innej.</string>
+    <string name="radio_stations">Stacje</string>
+    <string name="radio_stations_for">%1$s: stacje</string>
+    <string name="radio_title">Radio</string>
+    <string name="radio_track_history">Co grało</string>
+    <string name="radio_vote_counts">%1$s ♥ · %2$s odtworzeń</string>
+</resources>

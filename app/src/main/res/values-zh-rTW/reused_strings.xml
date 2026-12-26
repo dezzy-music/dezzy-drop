@@ -598,7 +598,7 @@
     <string name="firma_greet_evening">晚安</string>
     <string name="firma_greet_morning">早安</string>
     <string name="firma_history">歷史記錄</string>
-    <string name="firma_home_add_playlist">新增播放列表</string>
+    <string name="firma_home_add_playlist">新增播放清單</string>
     <string name="firma_home_community">社群</string>
     <string name="firma_home_continue_listening">選擇你離開的地方</string>
     <string name="firma_home_dj_afternoon">午餐混合</string>
@@ -1381,7 +1381,7 @@
     <string name="recognize_today">今天</string>
     <string name="recognize_try_again">再試一遍</string>
     <string name="recognize_yesterday">昨天</string>
-    <string name="recon_party_save">儲存播放列表</string>
+    <string name="recon_party_save">儲存播放清單</string>
     <string name="recon_party_saving">節省...</string>
     <string name="recon_party_stop">停止</string>
     <string name="recon_source_party">聚會</string>

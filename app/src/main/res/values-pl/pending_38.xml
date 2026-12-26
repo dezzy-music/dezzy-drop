@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="open_map_unavailable">Mapa niedostępna</string>
+    <string name="vault_biometric">Odblokuj biometrią</string>
+    <string name="vault_biometric_enable">Zezwól na silną biometrię</string>
+    <string name="vault_password_button">Odblokuj hasłem sejfu</string>
+    <string name="vault_password_change">Zmień hasło</string>
+    <string name="vault_password_create">Utwórz hasło sejfu</string>
+    <string name="vault_password_current">Obecne hasło</string>
+    <string name="vault_password_forgot">Nie pamiętasz hasła?</string>
+    <string name="vault_password_help">Wybierz PIN lub hasło tylko dla sejfu. Użyj co najmniej 4 znaków.</string>
+    <string name="vault_password_invalid">Użyj co najmniej 4 znaków i wpisz to samo hasło dwa razy.</string>
+    <string name="vault_password_label">PIN lub hasło sejfu</string>
+    <string name="vault_password_locked">Sejf jest zablokowany. Użyj hasła albo zapisanej biometrii, jeśli jest włączona.</string>
+    <string name="vault_password_repeat">Powtórz hasło</string>
+    <string name="vault_password_save_error">Nie udało się zapisać zmiany w sejfie. Spróbuj ponownie.</string>
+    <string name="vault_password_wrong">Hasło sejfu jest nieprawidłowe.</string>
+    <string name="vault_reset_body">Hasła nie da się odzyskać. Wyczyszczenie sejfu trwale usuwa każde wideo w środku. Potem możesz ustawić nowe hasło.</string>
+    <string name="vault_reset_title">Wyczyść sejf</string>
+</resources>

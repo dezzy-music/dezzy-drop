@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="catalog_add">Dodaj katalog</string>
+    <string name="catalog_add_hint">Adres kolejnego pliku catalog.json</string>
+    <string name="catalog_add_rejected">Ten adres nie działa, jest już na liście albo osiągnięto limit katalogów.</string>
+    <string name="catalog_factory">Katalog wbudowany</string>
+    <string name="catalog_from">Katalog: %1$s</string>
+    <string name="catalog_kind_source">Źródła</string>
+    <string name="catalog_kind_theme">Motywy</string>
+    <string name="catalog_remove">Usuń</string>
+    <string name="catalog_sources_body">Sklep łączy moduły z tych katalogów GitHub bez powtórzeń. Wbudowany można wyłączyć, ale nie usunąć.</string>
+    <string name="catalog_sources_title">Źródła katalogu</string>
+    <string name="catalog_unavailable">Chwilowo niedostępny</string>
+    <string name="catalog_unavailable_short">NIEDOSTĘPNY</string>
+</resources>

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="customise_font">Carattere</string>
+    <string name="customise_font_file_help">Scegli un file .ttf o .otf fino a 32 MB.</string>
+    <string name="customise_font_follow_global">Come Globale</string>
+    <string name="customise_font_following_value">%1$s · Globale</string>
+    <string name="customise_font_import">Importa carattere</string>
+    <string name="customise_font_invalid">File non supportato. Scegli un .ttf o .otf.</string>
+    <string name="customise_font_kind_variable">Variabile</string>
+    <string name="customise_font_meta_pair">%1$s · %2$s</string>
+    <string name="customise_font_missing">Il carattere importato non è disponibile. Importane uno per riusarlo.</string>
+    <string name="customise_font_open_customizer">Apri personalizzazione caratteri</string>
+    <string name="customise_font_picker_title">Carattere %1$s</string>
+    <string name="customise_font_preview_artist_1">Dezzy Mix</string>
+    <string name="customise_font_preview_artist_2">Night Drive</string>
+    <string name="customise_font_preview_artist_3">Lo-Fi Sessions</string>
+    <string name="customise_font_preview_heading">Ciao</string>
+    <string name="customise_font_preview_subheading">Ascoltati di recente</string>
+    <string name="customise_font_preview_track_1">Midnight Echoes</string>
+    <string name="customise_font_preview_track_2">Velvet Horizon</string>
+    <string name="customise_font_preview_track_3">Soft Static</string>
+    <string name="customise_font_reset_role">Ripristina carattere %1$s</string>
+    <string name="customise_font_role_global">Globale</string>
+    <string name="customise_font_role_heading">Titolo</string>
+    <string name="customise_font_role_subheading">Sottotitolo</string>
+    <string name="customise_font_sample">In riproduzione · ABC 123</string>
+    <string name="customise_font_single_style">Solo regolare</string>
+    <string name="customise_font_storage_error">Impossibile aprire i file o salvare il carattere.</string>
+    <string name="customise_font_style_bold">Grassetto</string>
+    <string name="customise_font_style_italic">Corsivo</string>
+    <string name="customise_font_style_light">Leggero</string>
+    <string name="customise_font_summary_custom">%1$s · ruoli personalizzati</string>
+    <string name="customise_font_too_large">Il carattere supera il limite di 32 MB.</string>
+</resources>

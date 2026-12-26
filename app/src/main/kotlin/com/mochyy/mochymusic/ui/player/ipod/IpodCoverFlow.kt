@@ -121,15 +121,17 @@ fun IpodCoverFlow(
     val albums = state.albums
     val interactive = LocalStyleInteractive.current
     val openSelector = com.mochyy.mochymusic.ui.player.styles.LocalOpenPlayerSelector.current
+    val coverDoubleTap = com.mochyy.mochymusic.ui.player.rememberCoverDoubleTap()
     Box(
         modifier = Modifier
             .fillMaxSize()
             .background(look.background)
-            .pointerInput(interactive, openSelector) {
+            .pointerInput(interactive, openSelector, coverDoubleTap) {
                 whileStyleInteractive(interactive) {
-                    // a tap on either side slides that way, a tap on the front cover turns it over; holding opens the selector
+                    // a tap on either side slides that way, a tap on the front cover turns it over; holding opens the selector, a double tap follows the setting
                     detectTapGestures(
                         onLongPress = { openSelector?.invoke() },
+                        onDoubleTap = { if (!state.flipped) coverDoubleTap(null) },
                         onTap = { at ->
                             if (state.flipped) return@detectTapGestures
                             val third = size.width / 3f

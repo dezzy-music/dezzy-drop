@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="edit_home_add_cd">加回分類</string>
+    <string name="edit_home_hidden">加回</string>
+    <string name="edit_home_remove_cd">移除分類</string>
+    <string name="edit_home_reorder_cd">拖曳以重新排序</string>
+    <string name="edit_home_subtitle">拖曳調整順序，向左滑動移除</string>
+    <string name="home_section_discover_feed">探索動態</string>
+    <string name="home_section_recommendations">為你挑選</string>
+    <string name="profiles_add_backup_question">新增備援問題</string>
+    <string name="profiles_answer_hint">你的答案</string>
+    <string name="profiles_answer_wait">嘗試次數過多，請稍後再試。</string>
+    <string name="profiles_answer_wrong">答案不符。</string>
+    <string name="profiles_backup_body">如果忘記密碼，答對就能重新進入。</string>
+    <string name="profiles_backup_question_hint">只有你知道答案的問題</string>
+    <string name="profiles_backup_saved">已儲存備援問題</string>
+    <string name="profiles_backup_title">備援問題</string>
+    <string name="profiles_change_backup_question">變更備援問題</string>
+    <string name="profiles_change_passcode">變更密碼</string>
+    <string name="profiles_create_new">建立新個人檔案</string>
+    <string name="profiles_create_title">建立新的個人檔案</string>
+    <string name="profiles_delete_body">對方的音樂庫、記錄、設定、登入狀態與下載項目都會從這支手機刪除，且無法復原。</string>
+    <string name="profiles_delete_last_body">這是最後一個個人檔案。所有資料都會刪除並重新回到初始設定，且無法復原。</string>
+    <string name="profiles_delete_passcode">輸入對方密碼以刪除</string>
+    <string name="profiles_edit_home">編輯首頁</string>
+    <string name="profiles_enter_passcode">輸入密碼</string>
+    <string name="profiles_exported">已匯出個人檔案</string>
+    <string name="profiles_forgot">忘記密碼？</string>
+    <string name="profiles_locked_cd">已設定密碼</string>
+    <string name="profiles_mochy_page">Dezzy 頁面</string>
+    <string name="profiles_or">或</string>
+    <string name="profiles_passcode">密碼</string>
+    <string name="profiles_passcode_current">輸入目前密碼</string>
+    <string name="profiles_passcode_mismatch">兩次輸入不相符，請再試一次。</string>
+    <string name="profiles_passcode_new">選擇 6 位數密碼</string>
+    <string name="profiles_passcode_optional">選填，6 位數字。不需要可留白。</string>
+    <string name="profiles_passcode_removed">密碼已移除。可在「編輯個人檔案」中重新設定。</string>
+    <string name="profiles_passcode_removed_plain">密碼已移除</string>
+    <string name="profiles_passcode_repeat">再輸入一次</string>
+    <string name="profiles_passcode_saved">密碼已儲存</string>
+    <string name="profiles_remove_passcode">移除密碼</string>
+    <plurals name="profiles_seconds">
+        <item quantity="other">%1$d 秒</item>
+    </plurals>
+    <string name="profiles_set_passcode">設定密碼</string>
+    <string name="profiles_switch_to">切換至</string>
+    <string name="profiles_unnamed">未命名</string>
+    <string name="profiles_wait">嘗試次數過多，請在 %1$s 後重試。</string>
+    <string name="profiles_whos_listening">誰在聽？</string>
+    <plurals name="profiles_wrong_passcode">
+        <item quantity="other">不對喔，還有 %1$d 次機會，之後需稍候再試。</item>
+    </plurals>
+</resources>

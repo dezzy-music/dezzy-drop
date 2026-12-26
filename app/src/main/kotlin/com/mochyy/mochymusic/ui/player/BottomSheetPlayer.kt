@@ -259,6 +259,8 @@ private fun PlayerSheet(
     val morphingGlassState = remember { GlassState() }
     // The like animation: shared from the window's LocalLikeBurst so hearts fly over the whole app without duplicating overlays.
     val likeBurst = LocalLikeBurst.current ?: remember { LikeBurstState() }
+    // what a double tap on the cover does, by the setting: pause, like or nothing
+    val onCoverDoubleTap = rememberCoverDoubleTap(likeBurst)
     // the lyrics and queue pages share the header morph and the slot above the seek bar, only one is open and it grows out of the bottom card
     val transition = rememberPlayerPageTransition()
     val deck = remember { PlayerDeckState() }
@@ -496,6 +498,12 @@ private fun PlayerSheet(
             commit = moduleRegistry::setField,
         )
     }
+    // the pieces editor on the designs whose cover, title, bar, buttons, shortcuts and background can be swapped
+    val piecesEditor = remember(studio) {
+        com.mochyy.mochymusic.ui.player.pieces.PiecesEditorState(
+            active = { studio.editing && currentPlayerStyleForStudio.piecesEditable },
+        )
+    }
     // a hold opens it with a buzz rising from soft to strong, the selector arriving on the peak
     val studioContext = androidx.compose.ui.platform.LocalContext.current
     val studioScope = androidx.compose.runtime.rememberCoroutineScope()
@@ -514,13 +522,26 @@ private fun PlayerSheet(
     // "Customize player" in settings: the player opens, then shrinks into the selector
     val studioRequest by playerConnection.studioRequests.collectAsState()
     val handledStudioRequest = remember { androidx.compose.runtime.mutableLongStateOf(playerConnection.studioRequests.value) }
+    val currentSheetState by androidx.compose.runtime.rememberUpdatedState(state)
     LaunchedEffect(studioRequest) {
         if (studioRequest == handledStudioRequest.longValue) return@LaunchedEffect
         handledStudioRequest.longValue = studioRequest
         state.expandSoft()
-        androidx.compose.runtime.snapshotFlow { state.isExpanded }.first { it }
+        // read through the newest sheet state: a change of the window's insets while it opens replaces it, and the old one never reports open
+        androidx.compose.runtime.snapshotFlow { currentSheetState.isExpandedOrExpanding && currentSheetState.progress > 0.98f }.first { it }
         kotlinx.coroutines.delay(180)
         openStudio()
+    }
+    // "show me the lyrics", said to the assistant
+    val styleNow by androidx.compose.runtime.rememberUpdatedState(playerStyle)
+    val lyricsRequest by playerConnection.lyricsRequests.collectAsState()
+    val handledLyricsRequest = remember { androidx.compose.runtime.mutableLongStateOf(playerConnection.lyricsRequests.value) }
+    LaunchedEffect(lyricsRequest) {
+        if (lyricsRequest == handledLyricsRequest.longValue) return@LaunchedEffect
+        handledLyricsRequest.longValue = lyricsRequest
+        state.expandSoft()
+        androidx.compose.runtime.snapshotFlow { currentSheetState.isExpandedOrExpanding && currentSheetState.progress > 0.98f }.first { it }
+        if (styleNow != PlayerStyle.VIDEO && transition.page == PlayerPage.NONE) transition.open(PlayerPage.LYRICS)
     }
     // the equalizer page, from the options sheet or a round button: the player steps down so it's in view
     val openEqualizer: () -> Unit = {
@@ -1060,7 +1081,7 @@ private fun PlayerSheet(
                     } else Modifier,
                     onDoubleTapCover = { position ->
                         if (!studioEngaged) {
-                            likeBurst.likeFromDoubleTap(position, trackInfo.liked, playerConnection::toggleLike)
+                            onCoverDoubleTap(position)
                         }
                     },
                     // tapping the art opens the song details like the title does, not on the turntable since its record has its own taps
@@ -1139,6 +1160,7 @@ private fun PlayerSheet(
                         com.mochyy.mochymusic.ui.player.styles.LocalStyleInteractive provides styleInteractive,
                         com.mochyy.mochymusic.ui.player.styles.LocalStyleCovered provides styleCoveredNow,
                         com.mochyy.mochymusic.ui.player.styles.LocalModuleEditor provides moduleEditor,
+                        com.mochyy.mochymusic.ui.player.pieces.LocalPiecesEditor provides piecesEditor,
                         com.mochyy.mochymusic.ui.player.styles.LocalOpenPlayerSelector provides holdToStudio,
                     ) {
                         com.mochyy.mochymusic.ui.player.styles.AlternatePlayerStyle(
@@ -1228,7 +1250,7 @@ private fun PlayerSheet(
                     onSwitchLyricsSource = { showLyricsSource = true },
                     onDoubleTapCover = { position ->
                         if (!studioEngaged) {
-                            likeBurst.likeFromDoubleTap(position, trackInfo.liked, playerConnection::toggleLike)
+                            onCoverDoubleTap(position)
                         }
                     },
                     onLongPressCover = holdToStudio,
@@ -2142,6 +2164,12 @@ private fun PlayerSheet(
                     studio.settleOn(focused, restyled) {
                         studio.openSheet(com.mochyy.mochymusic.ui.player.studio.StudioSheet.DISC_LABEL)
                     }
+                } else if (playerStyles.getOrNull(focused)?.piecesEditable == true) {
+                    // the pieces editor, on the design in view: its places as tiles over the design itself
+                    val style = playerStyles[focused]
+                    if (playerStyle != style) onPlayerStyleChange(style)
+                    studio.livePage = styleIndex(style)
+                    studio.go(StudioStage.EDIT)
                 } else {
                     // the full editor, on whichever flagship is in view
                     val style = playerStyles.getOrNull(focused)?.takeIf { it.hasFullEditor } ?: PlayerStyle.FLAGSHIP
@@ -2179,6 +2207,15 @@ private fun PlayerSheet(
                 targetStyle = target,
             )
         }
+        // these two edit styles outside the flagship family, so they can't live in its block below
+        if (playerStyle == PlayerStyle.MODULE) com.mochyy.mochymusic.ui.player.studio.ModuleEditOverlay(studio, moduleEditor, morphingGlassState)
+        if (playerStyle.piecesEditable) com.mochyy.mochymusic.ui.player.pieces.PiecesEditOverlay(
+            studio, piecesEditor, playerStyle, morphingGlassState,
+            onOpenMyPlayers = {
+                studio.go(StudioStage.PLAYER)
+                styleActions.onOpenRoute(com.mochyy.mochymusic.ui.player.pieces.MyPlayersRoute)
+            },
+        )
         if (playerStyle.flagshipFamily) {
             val (showBigDiscStyles) = rememberPreference(com.mochyy.mochymusic.constants.ShowBigDiscStylesKey, defaultValue = false)
             val coverStyles = remember(showBigDiscStyles, coverStyle) {
@@ -2202,7 +2239,6 @@ private fun PlayerSheet(
                 com.mochyy.mochymusic.constants.PlayerEndTimestamp.END_TIME,
             )
             val artworkPalette = com.mochyy.mochymusic.ui.theme.ArtworkPalette.from(com.mochyy.mochymusic.LocalArtworkColor.current)
-            if (playerStyle == PlayerStyle.MODULE) com.mochyy.mochymusic.ui.player.studio.ModuleEditOverlay(studio, moduleEditor, morphingGlassState)
             if (playerStyle.hasFullEditor) StudioEditOverlay(
                 parts = studioParts,
                 glassState = morphingGlassState,

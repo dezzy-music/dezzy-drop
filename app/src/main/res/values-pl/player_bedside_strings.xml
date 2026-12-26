@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bedside_close">Zamknij odtwarzacz</string>
+    <string name="bedside_keep_awake">Nie wygaszaj ekranu</string>
+    <string name="bedside_keep_awake_caption">Telefon nie zaśnie, gdy to okno jest otwarte</string>
+    <string name="bedside_lock_ask_allow">Zezwól</string>
+    <string name="bedside_lock_ask_body">Twój telefon blokuje aplikacje na ekranie blokady, dopóki nie zezwolisz. Na następnym ekranie włącz „Pokaż na ekranie blokady”.</string>
+    <string name="bedside_lock_ask_title">Trzymać zegar na ekranie blokady?</string>
+    <string name="bedside_lock_blocked">Telefon blokuje tę funkcję</string>
+    <string name="bedside_lock_blocked_caption">Stuknij, aby włączyć „Pokaż na ekranie blokady” dla Dezzy</string>
+    <string name="bedside_lock_blocked_tag">NAPRAW</string>
+    <string name="bedside_lock_screen">Pokaż na ekranie blokady</string>
+    <string name="bedside_lock_screen_caption">Zablokuj telefon z otwartym widokiem, a pojawi się od razu po wybudzeniu</string>
+    <string name="bedside_rest_caption">Gdy go zostawisz</string>
+    <string name="bedside_saver">Wygaszacz ekranu</string>
+    <string name="bedside_saver_caption">Co jakiś czas przyciemnia i lekko przesuwa, aby chronić ekran przed wypaleniem</string>
+    <string name="bedside_sheet_title">Tryb nocny</string>
+    <string name="bedside_tint_cover">Kolor okładki</string>
+    <string name="bedside_tint_cover_caption">Wszystko przyjmuje kolor okładki utworu</string>
+    <string name="bedside_tint_off">Biały</string>
+    <string name="bedside_tint_off_caption">Kolory pozostają bez zmian</string>
+    <string name="bedside_tint_orange">Ciepły pomarańcz</string>
+    <string name="bedside_tint_orange_caption">Łagodny pomarańcz, przyjazny dla sennych oczu</string>
+    <string name="bedside_unlock_to_close">Odblokuj, aby zamknąć odtwarzacz</string>
+</resources>

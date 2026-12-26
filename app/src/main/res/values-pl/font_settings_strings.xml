@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="customise_font_custom">Własna</string>
+    <string name="customise_font_file_help">Wybierz plik .ttf lub .otf do 32 MB.</string>
+    <string name="customise_font_follow_global">Jak globalna</string>
+    <string name="customise_font_following_value">%1$s · Globalna</string>
+    <string name="customise_font_import">Importuj czcionkę</string>
+    <string name="customise_font_invalid">Ten plik nie jest obsługiwaną czcionką. Wybierz plik .ttf lub .otf.</string>
+    <string name="customise_font_kind_custom">Własna</string>
+    <string name="customise_font_kind_variable">Zmienna</string>
+    <string name="customise_font_meta_pair">%1$s · %2$s</string>
+    <string name="customise_font_missing">Zaimportowana czcionka jest niedostępna na tym urządzeniu. Zaimportuj ją ponownie, żeby znów z niej korzystać.</string>
+    <string name="customise_font_open_customizer">Otwórz edytor czcionek</string>
+    <string name="customise_font_picker_title">Czcionka: %1$s</string>
+    <string name="customise_font_preview_artist_1">Dezzy Mix</string>
+    <string name="customise_font_preview_artist_2">Nocna jazda</string>
+    <string name="customise_font_preview_artist_3">Lo-Fi Sessions</string>
+    <string name="customise_font_preview_heading">Cześć</string>
+    <string name="customise_font_preview_track_1">Północne echa</string>
+    <string name="customise_font_preview_track_2">Aksamitny horyzont</string>
+    <string name="customise_font_preview_track_3">Cichy szum</string>
+    <string name="customise_font_reset_role">Resetuj czcionkę (%1$s)</string>
+    <string name="customise_font_role_global">Globalna</string>
+    <string name="customise_font_role_heading">Nagłówek</string>
+    <string name="customise_font_role_subheading">Podtytuł</string>
+    <string name="customise_font_sample">Teraz gra · ABC 123</string>
+    <string name="customise_font_single_style">Tylko zwykła</string>
+    <string name="customise_font_storage_error">Nie udało się otworzyć wyboru plików ani zapisać ustawień czcionki.</string>
+    <string name="customise_font_style_bold">Pogrubiona</string>
+    <string name="customise_font_style_italic">Kursywa</string>
+    <string name="customise_font_summary_custom">%1$s · własne style</string>
+    <string name="customise_font_system">Systemowa</string>
+    <string name="customise_font_too_large">Czcionka przekracza limit 32 MB.</string>
+</resources>

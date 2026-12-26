@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pe_bg_black">Czarny</string>
+    <string name="pe_bg_blur">Rozmyta okładka</string>
+    <string name="pe_bg_canvas">Animowana okładka</string>
+    <string name="pe_bg_gradient">Gradient okładki</string>
+    <string name="pe_buttons_round">Okrągłe</string>
+    <string name="pe_choice_desc">%1$s, z %2$s</string>
+    <string name="pe_cover_canvas">Animowana okładka</string>
+    <string name="pe_cover_disc_cover">Płyta z nadrukowaną okładką</string>
+    <string name="pe_cover_round_disc">Płyta z okładką na etykiecie</string>
+    <string name="pe_cover_square">Kwadrat</string>
+    <string name="pe_cover_turntable">Gramofon</string>
+    <string name="pe_extras_icons">Ikony</string>
+    <string name="pe_extras_none">Brak</string>
+    <string name="pe_extras_volume">Głośność</string>
+    <string name="pe_original">Oryginał</string>
+    <string name="pe_part_desc">%1$s, stuknij, aby zmienić</string>
+    <string name="pe_reset_all">Zresetuj wszystko</string>
+    <string name="pe_slot_background">Tło</string>
+    <string name="pe_slot_buttons">Przyciski</string>
+    <string name="pe_slot_cover">Okładka</string>
+    <string name="pe_slot_extras">Skróty</string>
+    <string name="pe_slot_title">Tytuł</string>
+    <string name="pe_tag_dezzy">Dezzy</string>
+    <string name="pe_tag_mochy">Mochy</string>
+    <string name="pe_title_big">Duży</string>
+    <string name="pe_title_center">Wyśrodkowany</string>
+    <string name="pe_title_left">Do lewej</string>
+</resources>

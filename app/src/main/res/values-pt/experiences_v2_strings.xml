@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="expv2_no_book">Começa um livro e volta aqui para continuar a ouvir.</string>
+    <string name="expv2_no_past">O que ouviste há um ano aparece aqui.</string>
+    <string name="expv2_no_week">Ouve um pouco para ver a tua semana aqui.</string>
+    <string name="expv2_one_year">há 1 ano</string>
+    <string name="expv2_resume">CONTINUAR A OUVIR</string>
+    <string name="expv2_today_experience">HOJE · %1$s</string>
+    <string name="expv2_top_song">N.º 1 em %1$s: %2$s</string>
+    <string name="expv2_world_headline">O que está a tocar\nem %1$d países</string>
+    <string name="mapv2_artist_streams">%1$s · %2$s reproduções no último dia</string>
+    <string name="mapv2_checking_music">A procurar a tua música nos tops…</string>
+    <string name="mapv2_country_empty">Ainda não há top disponível para este país.</string>
+    <string name="mapv2_country_rank">%1$s · N.º %2$d</string>
+    <string name="mapv2_country_top">TOP %1$d · HOJE</string>
+    <string name="mapv2_no_matches">As tuas músicas ainda não estão nestes tops. Explora os n.º 1 do mundo.</string>
+    <string name="mapv2_number_ones">Os n.º 1</string>
+    <string name="mapv2_offline">Offline</string>
+    <string name="mapv2_preparing">A obter músicas…</string>
+    <string name="mapv2_progress">de %1$d países</string>
+    <string name="mapv2_retry">Tentar novamente</string>
+    <string name="mapv2_saved">A mostrar tops guardados. Atualizam quando voltar a haver ligação.</string>
+    <string name="mapv2_today">HOJE NO MUNDO</string>
+    <string name="mapv2_try_later">Os tops por país vão aparecer quando houver ligação.</string>
+    <string name="mapv2_unavailable">Tops indisponíveis</string>
+    <string name="mapv2_unplayable">Não foi possível encontrar algumas músicas para reprodução.</string>
+    <string name="mapv2_your_music">A tua música · %1$d</string>
+    <string name="mapv2_youtube_music">YouTube Music</string>
+</resources>

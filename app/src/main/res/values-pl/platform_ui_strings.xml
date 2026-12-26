@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="platform_artist_monthly_listeners">Miesięczni słuchacze: %1$s</string>
+    <string name="platform_audio_available">Dostępne</string>
+    <string name="platform_audio_load_failed">Nie udało się załadować urządzeń: %1$s</string>
+    <string name="platform_cast_none">Nie znaleziono urządzeń Cast</string>
+    <string name="platform_cast_play_first">Najpierw puść utwór, żeby przesyłać</string>
+    <string name="platform_cast_same_wifi">Upewnij się, że urządzenie jest w tej samej sieci Wi-Fi</string>
+    <string name="platform_cast_stop">Zatrzymaj przesyłanie</string>
+    <string name="platform_cast_target">Przesyłaj do</string>
+    <string name="platform_duration_hours_minutes">%1$d godz. %2$d min</string>
+    <string name="platform_external_speaker">Głośnik zewnętrzny</string>
+    <string name="platform_generated_empty">Nic tu nie pasuje do „%1$s”</string>
+    <string name="platform_stats_pair">%1$s · %2$s</string>
+    <string name="platform_stats_ruler_description">Wyświetlane: %1$s. Przeciągnij, żeby wybrać inne.</string>
+    <string name="platform_volume_level">Poziom głośności</string>
+</resources>

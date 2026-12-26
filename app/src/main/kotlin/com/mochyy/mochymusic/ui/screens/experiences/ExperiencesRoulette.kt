@@ -7,7 +7,6 @@
 package com.mochyy.mochymusic.ui.screens.experiences
 
 import android.content.Context
-import android.content.Intent
 import android.text.format.DateFormat
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.core.Animatable
@@ -81,6 +80,9 @@ import com.mochyy.mochymusic.LocalDatabase
 import com.mochyy.mochymusic.LocalPlayerConnection
 import com.mochyy.mochymusic.LocalSyncUtils
 import com.mochyy.mochymusic.R
+import com.mochyy.mochymusic.ui.player.share.item.ItemShare
+import com.mochyy.mochymusic.ui.player.share.item.ShareItem
+import com.mochyy.mochymusic.ui.player.share.item.ShareKind
 import com.mochyy.mochymusic.db.entities.Song
 import com.mochyy.mochymusic.extensions.toMediaItem
 import com.mochyy.mochymusic.playback.queues.ListQueue
@@ -467,9 +469,17 @@ fun ExperiencesRouletteScreen(
                     R.drawable.share,
                     stringResource(R.string.songdna_share),
                     onClick = {
-                        val send = Intent(Intent.ACTION_SEND).setType("text/plain")
-                            .putExtra(Intent.EXTRA_TEXT, "${song.title} · ${song.artistLine}\nhttps://music.youtube.com/watch?v=${song.id}")
-                        context.startActivity(Intent.createChooser(send, null))
+                        val songLink = "https://music.youtube.com/watch?v=${song.id}"
+                        ItemShare.open(
+                            ShareItem(
+                                kind = ShareKind.ROULETTE,
+                                title = song.title,
+                                subtitle = song.artistLine,
+                                imageUrl = song.song.thumbnailUrl,
+                                publicLink = songLink,
+                                text = "${song.title} · ${song.artistLine}\n$songLink",
+                            ),
+                        )
                     },
                     size = 48.dp,
                 )

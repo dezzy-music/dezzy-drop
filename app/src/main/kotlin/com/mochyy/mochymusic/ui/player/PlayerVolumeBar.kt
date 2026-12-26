@@ -95,8 +95,10 @@ internal fun PlayerVolumeBar(
     progressProvider: () -> Float = { 1f },
     /** the selector's still picture of it: it doesn't follow the volume keys */
     preview: Boolean = false,
+    /** the colour of the line, its speakers and its buttons: white on the dark players, a design with a light ground passes its own ink */
+    ink: Color = Color.White,
 ) {
-    if (LocalPlayerConnection.current == null) return
+    if (LocalPlayerConnection.current == null && !preview) return
     val visible by remember { derivedStateOf { progressProvider() > 0.98f } }
     if (!visible) return
     val cast = LocalPlayerConnection.current?.service?.castConnectionHandler
@@ -114,7 +116,7 @@ internal fun PlayerVolumeBar(
                 modifier = Modifier.padding(horizontal = VolumeRowInset),
             )
         } else {
-            VolumeRow(listening = !preview)
+            VolumeRow(listening = !preview, ink = ink)
         }
         Row(
             verticalAlignment = Alignment.CenterVertically,
@@ -127,8 +129,8 @@ internal fun PlayerVolumeBar(
                 Box(contentAlignment = Alignment.Center, modifier = Modifier.weight(1f)) {
                     PressScaleActionButton(
                         icon = action.icon,
-                        tint = if (on) Color.White else Color.White.copy(alpha = 0.85f),
-                        containerColor = if (on) Color.White.copy(alpha = 0.32f) else Color.White.copy(alpha = 0.15f),
+                        tint = if (on) ink else ink.copy(alpha = 0.85f),
+                        containerColor = if (on) ink.copy(alpha = 0.32f) else ink.copy(alpha = 0.15f),
                         onClick = { onAction(action) },
                         hasShadow = false,
                     )
@@ -193,7 +195,7 @@ internal fun RelativeCastVolumeButtons(
 
 // the volume line, quiet speaker on the left and loud on the right with its ends lined up with the seek bar's above, while held the line thickens and both speakers light up and grow a little and the quiet one turns into a muted speaker at zero
 @Composable
-private fun VolumeRow(listening: Boolean) {
+private fun VolumeRow(listening: Boolean, ink: Color = Color.White) {
     val volume = rememberMusicVolume(listening)
     val interactionSource = remember { MutableInteractionSource() }
     val dragged by interactionSource.collectIsDraggedAsState()
@@ -213,7 +215,7 @@ private fun VolumeRow(listening: Boolean) {
         Icon(
             painter = painterResource(if (volume.shown <= 0f) R.drawable.volume_off else R.drawable.volume_down),
             contentDescription = null,
-            tint = Color.White,
+            tint = ink,
             modifier = Modifier
                 .size(18.dp)
                 .speakerLight(held),
@@ -228,8 +230,8 @@ private fun VolumeRow(listening: Boolean) {
                 SeekBarTrack(
                     style = SeekBarStyle.DEFAULT,
                     fraction = volume.shown,
-                    activeColor = Color.White,
-                    inactiveColor = Color.White.copy(alpha = 0.24f),
+                    activeColor = ink,
+                    inactiveColor = ink.copy(alpha = 0.24f),
                     animateWave = false,
                     active = dragged || pressed,
                 )
@@ -242,7 +244,7 @@ private fun VolumeRow(listening: Boolean) {
         Icon(
             painter = painterResource(R.drawable.volume_up),
             contentDescription = null,
-            tint = Color.White,
+            tint = ink,
             modifier = Modifier
                 .size(18.dp)
                 .speakerLight(held),

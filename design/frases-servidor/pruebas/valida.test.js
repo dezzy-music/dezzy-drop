@@ -1,0 +1,8 @@
+import { test } from 'node:test';import a from 'node:assert/strict';import { readFileSync } from 'node:fs';
+import { frase, envio } from '../lib/valida.js';
+const A=JSON.parse(readFileSync(new URL('../public/acciones.json',import.meta.url),'utf8')).acciones,C='0123456789abcdef'.repeat(2);
+const uno=(p,x,l='es')=>envio({code:C,lang:l,phrases:[{p,a:x}]},A).frases.length;
+test('acepta frases normales',()=>{for(const[p,x,l]of[['échale más recio','volume_up'],['Échate  una de {artista}','play_artist'],["turn 'er up",'volume_up','en'],['音量を上げて','volume_up','ja'],['ارفع الصوت','volume_up','ar'],['आवाज़ बढ़ाओ','volume_up','hi'],['볼륨 올려','volume_up','ko']])a.equal(uno(p,x,l),1,p)});
+test('rechaza lo personal o raro',()=>{for(const[p,x]of[['échate una de kora','play_artist'],['borra mi lista {lista}','delete_playlist'],['la de siempre','play_this_list'],['llama al 55 1234 5678','next'],['entra a www.algo.com','next'],['correo a@b.com','next'],['<b>hola</b>','next'],['x'.repeat(81),'next'],['hola {lista}','next'],['{artista}','play_artist'],['hola','no_existe'],['hola','constructor'],['hola','__proto__'],[5,'next'],['','next'],['algo.com','next']])a.equal(uno(p,x),0,String(p))});
+test('rechaza envíos mal formados',()=>{for(const c of[null,[],{},{code:'x',lang:'es',phrases:[]},{code:C,lang:'../es',phrases:[]},{code:C,lang:'es',phrases:'x'},{code:C,lang:'es',phrases:Array(201).fill({p:'otra',a:'next'})}])a.equal(envio(c,A).ok,false)});
+test('limpia y quita repetidas',()=>{const r=envio({code:C,lang:'es',phrases:[{p:'Otra  Más',a:'next'},{p:'otra más',a:'next'},null]},A);a.deepEqual(r.frases,[{p:'otra más',a:'next'}]);a.equal(r.fuera,2)});

@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="cbg_clip_coming_soon">قريباً</string>
     <string name="cbg_source_gallery">المعرض</string>
     <string name="cbg_source_pinterest">Pinterest</string>
     <string name="cbg_pick_media">اختر صورة أو فيديو</string>
@@ -11,7 +10,6 @@
     <string name="cbg_pinterest_placeholder">https://pin.it/…</string>
     <string name="cbg_pinterest_apply">تطبيق الدبوس</string>
     <string name="cbg_pinterest_error">تعذّر تحميل صورة أو فيديو عمودي من هذا الدبوس</string>
-    <string name="cbg_clip_coming_soon_desc">قريباً ستتمكن من استخدام مقاطع عمودية قصيرة أو حلقات Canvas للأغاني هنا.</string>
     <string name="cbg_scrim_title">تعتيم الخلف خلف النص</string>
     <string name="cbg_glass_title">زجاج البطاقة</string>
     <string name="cbg_colors_title">الألوان من الخلفية</string>
@@ -25,7 +23,6 @@
     <string name="cbg_vertical_badge">عمودي فقط · 9:16</string>
     <string name="cbg_mode_image">صورتي</string>
     <string name="cbg_from">من أين نأخذها؟</string>
-    <string name="cbg_source_canvas">Canvas الأغنية</string>
     <string name="cbg_photo">صورة</string>
     <string name="cbg_video">فيديو</string>
     <string name="cbg_mood">الأجواء</string>
@@ -38,4 +35,33 @@
     <string name="cbg_mood_full">كامل</string>
     <string name="cbg_fine_tune">ضبط دقيق</string>
     <string name="cbg_fine_tune_summary">تعتيم خلف النص %1$d%%، الزجاج %2$d%%</string>
+    <string name="cbg_source_canvas">Canvas والمقاطع</string>
+    <string name="cbg_live_song">الأغنية الحالية</string>
+    <string name="cbg_live_clip">مقطع ثابت</string>
+    <string name="cbg_live_active">Canvas مفعّل</string>
+    <string name="cbg_live_nothing">شغّل أغنية وستظهر خلفيتها هنا</string>
+    <string name="cbg_live_has_canvas">لديها Canvas</string>
+    <string name="cbg_live_searching">جارٍ البحث عن Canvas…</string>
+    <string name="cbg_live_no_canvas">بلا Canvas</string>
+    <string name="cbg_live_waits_wifi">سيصل Canvas عبر Wi-Fi</string>
+    <string name="cbg_live_square">مربع</string>
+    <string name="cbg_live_vertical">عمودي</string>
+    <string name="cbg_live_fallback">إذا لم يكن للأغنية Canvas</string>
+    <string name="cbg_live_fallback_cover">غلافها المموّه</string>
+    <string name="cbg_live_no_image">لم تختر صورة بعد. سترى الغلاف المموّه في هذه الأثناء.</string>
+    <string name="cbg_live_wifi">تنزيل Canvas عبر Wi-Fi فقط</string>
+    <string name="cbg_live_wifi_desc">ما شاهدته من قبل يبقى محفوظًا على الهاتف</string>
+    <string name="cbg_live_module_title">تنقصك وحدة Canvas</string>
+    <string name="cbg_live_module_desc">سترى في هذه الأثناء الغلاف المموّه متحركًا. ثبّت وحدة لمشاهدة فيديو كل أغنية.</string>
+    <string name="cbg_live_module_open">عرض الوحدات</string>
+    <string name="cbg_clip_pick">اختيار مقطع</string>
+    <string name="cbg_clip_change">تغيير المقطع</string>
+    <string name="cbg_clip_recent">المقاطع الأخيرة</string>
+    <string name="cbg_clip_trim">قصّ من 3 إلى 15 ثانية</string>
+    <string name="cbg_clip_hint">يتكرر دون أن يظهر القطع ودائمًا بلا صوت.</string>
+    <string name="cbg_clip_preparing">جارٍ تجهيز مقطعك…</string>
+    <string name="cbg_clip_failed">تعذّر جلب هذا الفيديو</string>
+    <string name="cbg_clip_ready">أصبح الآن خلفية تطبيقك</string>
+    <string name="cbg_clip_use">استخدام كخلفية</string>
+    <string name="cbg_clip_use_desc">اختر الجزء الذي تريده وانتهى الأمر</string>
 </resources>

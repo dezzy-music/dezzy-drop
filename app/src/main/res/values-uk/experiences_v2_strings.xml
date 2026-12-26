@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="expv2_duration">%1$d год %2$d хв</string>
+    <string name="expv2_no_book">Почніть книгу й поверніться сюди для продовження.</string>
+    <string name="expv2_no_past">Тут з’явиться те, що ви слухали рік тому.</string>
+    <string name="expv2_no_week">Послухайте трохи, щоб побачити ваш тиждень тут.</string>
+    <string name="expv2_one_year">Рік тому</string>
+    <string name="expv2_resume">ПРОДОВЖИТИ СЛУХАТИ</string>
+    <string name="expv2_today_experience">СЬОГОДНІ · %1$s</string>
+    <string name="expv2_top_song">№1 у %1$s: %2$s</string>
+    <string name="expv2_world_headline">Що грає\nу %1$d країнах</string>
+    <string name="mapv2_artist_streams">%1$s · %2$s стримів за останній день</string>
+    <string name="mapv2_checking_music">Пошук вашої музики в чартах…</string>
+    <string name="mapv2_country_empty">Для цієї країни ще немає чарту.</string>
+    <string name="mapv2_country_rank">%1$s · №%2$d</string>
+    <string name="mapv2_country_top">ТОП %1$d · СЬОГОДНІ</string>
+    <string name="mapv2_no_matches">Ваших пісень ще немає в цих чартах. Відкрийте світові №1.</string>
+    <string name="mapv2_number_ones">№1 у світі</string>
+    <string name="mapv2_offline">Офлайн</string>
+    <string name="mapv2_preparing">Отримання пісень…</string>
+    <string name="mapv2_progress">із %1$d країн</string>
+    <string name="mapv2_saved">Показано збережені чарти. Оновляться, коли з’явиться мережа.</string>
+    <string name="mapv2_today">СЬОГОДНІ В СВІТІ</string>
+    <string name="mapv2_try_later">Чарти країн з’являться з мережею.</string>
+    <string name="mapv2_unavailable">Чарти недоступні</string>
+    <string name="mapv2_unplayable">Деякі пісні не вдалося знайти для відтворення.</string>
+    <string name="mapv2_your_music">Ваша музика · %1$d</string>
+    <string name="mapv2_youtube_music">YouTube Music</string>
+</resources>

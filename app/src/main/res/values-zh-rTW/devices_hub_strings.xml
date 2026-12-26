@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="devices_hub_back_here">切回這支手機</string>
+    <string name="devices_hub_bluetooth">亦可透過藍牙</string>
+    <string name="devices_hub_bluetooth_here">已連線至此手機</string>
+    <string name="devices_hub_from_other">或從另一台裝置操作</string>
+    <string name="devices_hub_here">在此播放</string>
+    <string name="devices_hub_open_detail">手機、電腦與電視，全部集中在這裡</string>
+    <string name="devices_hub_remote_off">請在選項中開啟遠端控制</string>
+    <string name="devices_hub_title">裝置</string>
+    <string name="devices_hub_tv_note">Chromecast 與 Roku 電視無需代碼，會自動出現在雷達上。</string>
+</resources>

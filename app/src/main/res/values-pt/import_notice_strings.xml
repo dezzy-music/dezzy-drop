@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="import_notice_added">
+        <item quantity="one">Adicionada %1$d nova música a “%2$s”</item>
+        <item quantity="other">Adicionadas %1$d novas músicas a “%2$s”</item>
+    </plurals>
+    <plurals name="import_notice_added_missing">
+        <item quantity="one">Adicionada %1$d nova música a “%2$s”. %3$d outra não foi encontrada no YouTube Music</item>
+        <item quantity="other">Adicionadas %1$d novas músicas a “%2$s”. %3$d outras não foram encontradas no YouTube Music</item>
+    </plurals>
+    <string name="import_notice_channel">Importação de música</string>
+    <string name="import_notice_finished">Importação concluída</string>
+    <string name="import_notice_many_added">Novas músicas adicionadas: %1$d; listas atualizadas: %2$d</string>
+    <plurals name="import_notice_many_current">
+        <item quantity="one">A tua %1$d lista importada está atualizada</item>
+        <item quantity="other">As tuas %1$d listas importadas estão atualizadas</item>
+    </plurals>
+    <string name="import_notice_many_failed">Não foi possível ressincronizar %1$s</string>
+    <string name="import_notice_matched">Correspondidas %1$d de %2$d músicas</string>
+    <plurals name="import_notice_missing">
+        <item quantity="one">Não foi possível encontrar %1$d nova música no YouTube Music</item>
+        <item quantity="other">Não foi possível encontrar %1$d novas músicas no YouTube Music</item>
+    </plurals>
+    <string name="import_notice_preview_failed">Falha ao pré-visualizar o ficheiro CSV</string>
+    <string name="import_notice_resync_failed">Não foi possível ressincronizar “%1$s”. %2$s</string>
+    <string name="import_notice_up_to_date">“%1$s” está atualizada</string>
+    <string name="media_info_copied">%1$s copiado</string>
+    <string name="update_notice_available">O Dezzy %1$s saiu</string>
+    <string name="update_notice_details">Toca para ver o que há de novo.</string>
+</resources>

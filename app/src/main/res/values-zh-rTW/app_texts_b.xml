@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="txt_b_asking_about_song">正在向 %1$s 查詢這首歌…</string>
+    <string name="txt_b_asking_license">正在此手機上請求授權…</string>
+    <string name="txt_b_asking_lyrics">正在向 %1$s 請求歌詞…</string>
+    <string name="txt_b_decoding_start">正在靜音解碼歌曲開頭…</string>
+    <string name="txt_b_empty_answer">收到空白回應</string>
+    <string name="txt_b_engine_error">引擎錯誤</string>
+    <string name="txt_b_fingerprint_failed">產生音訊指紋失敗：%1$s</string>
+    <string name="txt_b_flac_lossless">FLAC · 無損</string>
+    <string name="txt_b_kbps">%1$d Kbps</string>
+    <plurals name="txt_b_licensed">
+        <item quantity="other">已在此手機授權（Widevine %1$s，%2$d 把金鑰）</item>
+    </plurals>
+    <string name="txt_b_listenbrainz_answered">ListenBrainz 回應 %1$d</string>
+    <string name="txt_b_navidrome_not_installed">尚未安裝 Navidrome 套件。</string>
+    <string name="txt_b_navidrome_unreachable">無法連線至 Navidrome 伺服器。</string>
+    <string name="txt_b_no_lyrics_for">「%1$s」沒有歌詞</string>
+    <string name="txt_b_not_available">不適用</string>
+    <string name="txt_b_nothing_about">找不到「%1$s」的相關資訊</string>
+    <string name="txt_b_original_lossless">原音 · 無損</string>
+    <plurals name="txt_b_plain_lines">
+        <item quantity="other">%1$d 行純文字歌詞 · 「%2$s」</item>
+    </plurals>
+    <string name="txt_b_resample_failed">音訊重新取樣失敗：%1$s</string>
+    <string name="txt_b_says_about">說明了歌曲內容</string>
+    <string name="txt_b_shader_convert_failed">%1$s：無法為此 Android 版本轉換著色器</string>
+    <string name="txt_b_shader_missing">%1$s 不在模組中</string>
+    <string name="txt_b_shader_nested">%1$s：巢狀著色器輸入需要 Android 13</string>
+    <string name="txt_b_shader_too_big">%1$s 大於 %2$d KB</string>
+    <string name="txt_b_starting">正在啟動…</string>
+    <plurals name="txt_b_timed_lines">
+        <item quantity="other">%1$d 行同步歌詞 · 「%2$s」</item>
+    </plurals>
+    <string name="txt_b_written_by">作者：%1$s</string>
+</resources>

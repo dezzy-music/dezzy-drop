@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="supplemental_add_song_count">
+        <item quantity="other">新增 %1$d 首歌曲</item>
+    </plurals>
+    <string name="supplemental_add_songs_failed">無法加入那些歌曲，請再試一次。</string>
+    <string name="supplemental_adding">正在加入…</string>
+    <string name="supplemental_artist_category">%1$s %2$s</string>
+    <string name="supplemental_artist_new_releases">最新發行</string>
+    <string name="supplemental_artist_top_songs">前 %1$s 首歌曲</string>
+    <string name="supplemental_coming_soon">即將推出</string>
+    <string name="supplemental_coming_soon_detail">%1$s 仍在開發中。</string>
+    <string name="supplemental_count_albums">%1$s 張專輯</string>
+    <string name="supplemental_count_artists">%1$s 位藝人</string>
+    <string name="supplemental_count_playlists">%1$s 份播放清單</string>
+    <string name="supplemental_count_songs">%1$s 首歌曲</string>
+    <string name="supplemental_count_videos">%1$s 支影片</string>
+    <string name="supplemental_featured_playlist">精選播放清單</string>
+    <string name="supplemental_featured_songs">精選歌曲</string>
+    <string name="supplemental_install_here">在此安裝</string>
+    <string name="supplemental_install_permission">請為 Dezzy 開啟「安裝未知應用程式」，再輕觸「在此安裝」。</string>
+    <string name="supplemental_items_retry">無法載入此頁面，輕觸重試</string>
+    <string name="supplemental_kind_albums">專輯</string>
+    <string name="supplemental_kind_artists">藝人</string>
+    <string name="supplemental_kind_playlists">播放清單</string>
+    <string name="supplemental_kind_songs">歌曲</string>
+    <string name="supplemental_kind_videos">影片</string>
+    <string name="supplemental_library_search_empty">你的音樂庫是空的，在上方搜尋即可找到任何歌曲。</string>
+    <string name="supplemental_nothing_here">這裡還沒有內容可顯示</string>
+    <string name="supplemental_online_search_failed">無法線上搜尋，請檢查網路連線後再試一次。</string>
+    <string name="supplemental_playlist_recommended">推薦加入此播放清單</string>
+    <string name="supplemental_playlist_suggestions_empty">先加幾首歌，我們就會推薦更多適合的曲目。</string>
+    <string name="supplemental_playlist_suggestions_failed">目前沒有推薦，請檢查網路連線或在上方搜尋歌曲。</string>
+    <string name="supplemental_search_all_songs">搜尋所有歌曲</string>
+    <string name="supplemental_search_nothing">找不到符合「%1$s」的項目。</string>
+    <plurals name="supplemental_song_count">
+        <item quantity="other">%1$d 首歌曲</item>
+    </plurals>
+    <string name="supplemental_start_of_line">開頭</string>
+    <string name="supplemental_support_body">謝謝你試用！順帶一提，Mochy Music 永遠免費，永遠屬於你！&lt;3\n\n如果能支持開發者，無論多少對我們都非常有幫助！！&lt;3\n只要給 Mochy 的專案按個星星就非常足夠了，再次感謝！</string>
+    <string name="supplemental_support_dismiss">走開啦，不要！</string>
+    <string name="supplemental_support_donate">贊助我們！</string>
+    <string name="supplemental_support_star">給專案按星星！</string>
+    <string name="supplemental_support_title">支持 Mochy 的開發！</string>
+    <string name="supplemental_update_changes">%1$s 的更新內容</string>
+    <string name="supplemental_update_downloading">正在下載… %1$d%%</string>
+    <string name="supplemental_update_install_target">即將安裝 -</string>
+    <string name="supplemental_update_no_apk">此版本沒有 APK</string>
+    <string name="supplemental_update_open_web">開啟網頁</string>
+    <string name="supplemental_update_personal">有新版本可用，%1$s！</string>
+    <string name="supplemental_update_snooze">不用謝謝，24 小時後再提醒</string>
+</resources>

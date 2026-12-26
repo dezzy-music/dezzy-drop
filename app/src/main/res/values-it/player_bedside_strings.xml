@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bedside_close">Chiudi il lettore</string>
+    <string name="bedside_keep_awake">Mantieni schermo acceso</string>
+    <string name="bedside_keep_awake_caption">Il telefono non si spegne finché è aperto</string>
+    <string name="bedside_lock_ask_body">Il telefono blocca le app sulla schermata di blocco finché non lo consenti. Nella prossima schermata attiva \"Mostra su schermata di blocco\".</string>
+    <string name="bedside_lock_ask_later">Non ora</string>
+    <string name="bedside_lock_ask_title">Tenere l\'orologio sulla schermata di blocco?</string>
+    <string name="bedside_lock_blocked">Il telefono lo sta bloccando</string>
+    <string name="bedside_lock_blocked_caption">Tocca per attivare \"Mostra su schermata di blocco\" per Dezzy</string>
+    <string name="bedside_lock_blocked_tag">CORREGGI</string>
+    <string name="bedside_lock_screen">Mostra su schermata di blocco</string>
+    <string name="bedside_lock_screen_caption">Blocca il telefono mentre è aperto e lo ritrovi al risveglio</string>
+    <string name="bedside_rest_caption">Quando non lo tocchi</string>
+    <string name="bedside_saver">Salvaschermo</string>
+    <string name="bedside_saver_caption">Si attenua e si sposta ogni tanto per proteggere lo schermo</string>
+    <string name="bedside_sheet_title">Comodino</string>
+    <string name="bedside_tint_cover">Colore copertina</string>
+    <string name="bedside_tint_cover_caption">Tutto prende il colore della copertina del brano</string>
+    <string name="bedside_tint_off">Resta bianco</string>
+    <string name="bedside_tint_off_caption">I colori non cambiano</string>
+    <string name="bedside_tint_orange">Arancione caldo</string>
+    <string name="bedside_tint_orange_caption">Tutto diventa arancione tenue, riposante per gli occhi</string>
+    <string name="bedside_unlock_to_close">Sblocca per chiudere il lettore</string>
+</resources>

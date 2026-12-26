@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="link_download_copied">已匯入影片</string>
+    <string name="link_download_detect">從剪貼簿建議連結</string>
+    <string name="link_download_flow">影片下載</string>
+    <string name="link_download_import">匯入檔案</string>
+    <string name="link_download_import_music">匯入音樂</string>
+    <string name="link_download_import_video">匯入影片</string>
+    <string name="link_download_inspect">檢視選項</string>
+    <string name="link_download_link">公開連結</string>
+    <string name="link_download_m4a">M4A</string>
+    <string name="link_download_mp3">MP3 320</string>
+    <string name="link_download_network">無連線，恢復後會繼續下載。</string>
+    <string name="link_download_no_space">儲存空間不足</string>
+    <string name="link_download_opus">Opus</string>
+    <string name="link_download_paste">貼上連結</string>
+    <string name="link_download_photos">相片</string>
+    <string name="link_download_pick_files">選擇檔案</string>
+    <string name="link_download_pick_folder">選擇資料夾</string>
+    <string name="link_download_private">此連結為私人內容</string>
+    <string name="link_download_progress">下載：%1$d · %2$d%%</string>
+    <string name="link_download_remember">記住我的選擇</string>
+    <string name="link_download_save_song">儲存為歌曲</string>
+    <string name="link_download_scan">重新掃描</string>
+    <string name="link_download_storage">允許存取儲存空間以儲存檔案</string>
+    <string name="link_download_unsupported">此連結沒有支援的無浮水印下載方式</string>
+    <string name="link_download_waiting">等待下載中</string>
+    <string name="link_download_wallpaper">設為桌布</string>
+    <string name="link_download_wallpaper_ok">已套用桌布</string>
+    <string name="link_download_your_videos">你的影片</string>
+</resources>

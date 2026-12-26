@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="playback_logs_clip_label">Registos de reprodução</string>
+    <string name="ps_device_usb_audio">Áudio USB</string>
+    <string name="ps_device_usb_dac">DAC USB</string>
+    <string name="sheet_label_all">tudo</string>
+    <string name="sheet_label_recents">recentes</string>
+    <string name="sheet_label_results">resultados</string>
+    <string name="storage_manage_confirm_message">São eliminadas deste telemóvel mas ficam na tua biblioteca e voltam a ser transmitidas quando as reproduzires.</string>
+    <string name="storage_manage_confirm_remove_many">Remover %1$d transferências?</string>
+    <string name="storage_manage_confirm_remove_one">Remover esta transferência?</string>
+    <string name="storage_manage_empty_note">Ainda não há nada transferido. As músicas que transferires aparecem aqui.</string>
+    <string name="storage_manage_no_match">Nenhuma transferência corresponde a \"%1$s\".</string>
+    <string name="storage_manage_pick_all">Selecionar tudo</string>
+    <string name="storage_manage_remove_many">Remover %1$d músicas · %2$s</string>
+    <string name="storage_manage_remove_one">Remover 1 música · %1$s</string>
+    <string name="storage_manage_search_placeholder">Pesquisar nas tuas transferências</string>
+    <string name="storage_manage_shelf_biggest">Maiores</string>
+    <string name="storage_manage_shelf_less_listened">Menos ouvidas</string>
+    <string name="storage_manage_shelf_less_listened_sub">Transferidas há algum tempo e quase nunca ouvidas</string>
+    <string name="storage_manage_song_plural">músicas</string>
+    <string name="storage_manage_song_single">música</string>
+    <string name="storage_manage_sort_by">Ordenar por -</string>
+    <string name="storage_manage_sort_least_played">menos ouvidas</string>
+    <string name="storage_manage_sort_most_played">mais ouvidas</string>
+    <string name="storage_manage_sort_name">nome</string>
+    <string name="storage_manage_sort_recent">transferidas recentemente</string>
+    <string name="storage_manage_sort_size">tamanho</string>
+    <string name="storage_manage_unpick">Desmarcar</string>
+</resources>

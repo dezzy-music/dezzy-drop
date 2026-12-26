@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cast_roku_not_installed">O canal Dezzy não está instalado neste Roku.</string>
+    <string name="cast_roku_open_channel">O teu Roku está em modo limitado. Abre o canal Dezzy na TV para ligar.</string>
+    <string name="cast_tv_external_failed">%1$s não conseguiu reproduzir isto</string>
+    <string name="cast_tv_no_sync">Não foi possível sincronizar a letra com este vídeo</string>
+    <string name="cast_tv_no_video">Esta música não tem vídeo oficial</string>
+    <string name="cast_tv_radio_codec">A TV não consegue reproduzir esta estação, continua a tocar aqui</string>
+    <string name="cast_tv_radio_dropped">A estação parou na TV, continua a tocar aqui</string>
+    <string name="cast_tv_unsupported">A TV não consegue reproduzir este ficheiro, por isso foi saltado</string>
+</resources>

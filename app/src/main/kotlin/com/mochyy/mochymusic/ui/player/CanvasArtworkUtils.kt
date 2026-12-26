@@ -106,9 +106,7 @@ internal suspend fun findCanvas(
     if (CanvasBackend.providers.isEmpty()) return null
     val orderKeys = canvasSources(context).takeIf { it.isNotEmpty() } ?: return null
     val spotify = SlotItems.CanvasSpotify in orderKeys
-    val key = if (context.dataStore.get(KeepCanvasesKey, true)) {
-        CanvasLookupStore.keyFor(orderKeys.joinToString("-"), storefront, title, artist, album, durationSec)
-    } else null
+    val key = canvasLookupKey(context, orderKeys, storefront, title, artist, album, durationSec)
     if (key != null) CanvasLookupStore.find(context, key)?.let { return it.artwork }
     val query = TrackQuery(
         title = title,
@@ -126,6 +124,20 @@ internal suspend fun findCanvas(
     }
     if (key != null) CanvasLookupStore.keep(context, key, found)
     return found
+}
+
+private fun canvasLookupKey(context: Context, sources: List<String>, storefront: String, title: String, artist: String, album: String?, durationSec: Int?): String? =
+    if (context.dataStore.get(KeepCanvasesKey, true)) {
+        CanvasLookupStore.keyFor(sources.joinToString("-"), storefront, title, artist, album, durationSec)
+    } else null
+
+// only what the phone already has, the answer and the whole video, for when nothing may be downloaded
+internal suspend fun findKeptCanvas(context: Context, title: String, artist: String, durationSec: Int?): CanvasArtwork? {
+    val sources = canvasSources(context).takeIf { it.isNotEmpty() } ?: return null
+    val (cleanTitle, cleanArtist) = withContext(Dispatchers.Default) { normalizeCanvasSongTitle(title) to normalizeCanvasArtistName(artist) }
+    val key = canvasLookupKey(context, sources, "us", cleanTitle, cleanArtist, null, durationSec) ?: return null
+    val artwork = CanvasLookupStore.find(context, key)?.artwork ?: return null
+    return artwork.takeIf { it.preferredAnimationUrl?.let { url -> isCanvasKept(context, url) } == true }
 }
 
 internal suspend fun findCanvasCached(context: Context, mediaId: String, title: String, artist: String, durationSec: Int?): CanvasArtwork? {

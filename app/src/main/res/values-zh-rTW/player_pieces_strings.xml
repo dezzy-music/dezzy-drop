@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="player_double_tap_cover">點兩下封面</string>
+    <string name="player_double_tap_like">喜歡這首歌</string>
+    <string name="player_double_tap_like_desc">送出愛心並加入喜歡；不會取消喜歡</string>
+    <string name="player_double_tap_nothing">無動作</string>
+    <string name="player_double_tap_nothing_desc">點兩下不會有任何反應</string>
+    <string name="player_double_tap_pause">暫停或繼續</string>
+    <string name="player_double_tap_pause_desc">暫停或繼續播放音樂</string>
+</resources>

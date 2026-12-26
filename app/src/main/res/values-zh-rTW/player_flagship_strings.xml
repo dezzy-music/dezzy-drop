@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="flagship_layout_queue_repeat">含佇列與重複</string>
+    <string name="flagship_layout_queue_repeat_caption">佇列與重複放在外側，圓形播放鍵</string>
+    <string name="flagship_layout_ten">含 10 秒跳轉</string>
+    <string name="flagship_layout_ten_caption">前後快轉倒轉 10 秒，圓形播放鍵</string>
+    <string name="flagship_layout_three">上一首、播放、下一首</string>
+    <string name="flagship_layout_three_caption">三個大按鈕，極簡無干擾</string>
+    <string name="flagship_output_bluetooth">藍牙</string>
+    <string name="flagship_output_change">切換播放裝置</string>
+    <string name="flagship_output_hdmi">HDMI</string>
+    <string name="flagship_output_speaker">內建喇叭</string>
+    <string name="flagship_output_usb">USB 音訊</string>
+    <string name="flagship_previous">上一首</string>
+</resources>

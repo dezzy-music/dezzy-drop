@@ -237,7 +237,7 @@ private fun EntryContent(
     onJoin: (String) -> Unit,
     onCreate: () -> Unit,
 ) {
-    var code by rememberSaveable { mutableStateOf("") }
+    var code by rememberSaveable { mutableStateOf(com.mochyy.mochymusic.ui.player.share.item.ItemShareInbox.takeRoomCode().orEmpty().take(CodeLength)) }
     Box(Modifier.fillMaxSize()) {
         GirlBackdrop(muted = false, fadeFrom = 170.dp, fadeHeight = 250.dp)
         Column(

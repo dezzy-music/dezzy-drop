@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="player_double_tap_cover">Ketuk dua kali pada sampul</string>
+    <string name="player_double_tap_pause">Jeda atau lanjutkan</string>
+    <string name="player_double_tap_like">Sukai lagu</string>
+    <string name="player_double_tap_nothing">Tidak ada</string>
+    <string name="player_double_tap_pause_desc">Menjeda atau melanjutkan musik</string>
+    <string name="player_double_tap_like_desc">Mengirim hati dan menyukai lagu; suka tidak pernah dihapus</string>
+    <string name="player_double_tap_nothing_desc">Ketuk dua kali tidak melakukan apa-apa</string>
+</resources>

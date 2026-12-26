@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="xmix_art_transition">封面轉場</string>
+    <string name="xmix_art_transition_desc">歌曲混音時封面會逐漸淡入</string>
+    <string name="xmix_auto">自動交叉淡入淡出</string>
+    <string name="xmix_auto_desc">每首歌之間以平順的 %1$d 秒混音銜接</string>
+    <string name="xmix_back">Audio Lab</string>
+    <string name="xmix_choose_effect">選擇效果</string>
+    <string name="xmix_crossmix">CrossMix</string>
+    <string name="xmix_crossmix_desc">DJ 風格：讀取每首歌的速度、節拍、調性、能量與人聲位置，從 27 種轉場中挑選最適合的一種，避免兩段人聲重疊</string>
+    <string name="xmix_crossmix_desc_unavailable">仍在微調中，暫時無法開啟。此功能為讀取速度、節拍、調性與人聲的 DJ 風格混音</string>
+    <string name="xmix_effect_echo">回音</string>
+    <string name="xmix_effect_far_away">漸遠淡出</string>
+    <string name="xmix_effect_filter">濾波掃頻</string>
+    <string name="xmix_effect_reverb">殘響漫延</string>
+    <string name="xmix_effect_rewind">倒轉</string>
+    <string name="xmix_effect_tape_stop">磁帶停止</string>
+    <string name="xmix_fade_enable">啟用淡入淡出</string>
+    <string name="xmix_fade_enable_desc">暫停或切歌時音樂柔和淡出，播放時再淡入</string>
+    <string name="xmix_gapless">保留無縫專輯</string>
+    <string name="xmix_gapless_desc">原本連續銜接的專輯曲目會原樣播放，不加混音</string>
+    <string name="xmix_layered_effect">疊加效果</string>
+    <string name="xmix_layered_effect_desc">在淡出上方疊加 CrossMix 效果，例如回音尾韻或唱片倒轉</string>
+    <string name="xmix_manual">手動交叉淡入淡出</string>
+    <string name="xmix_manual_desc">自訂交叉淡入淡出時間</string>
+    <string name="xmix_mini_art_transition">迷你播放器封面轉場</string>
+    <string name="xmix_mini_art_transition_desc">同樣套用於迷你播放器</string>
+    <string name="xmix_off_desc">平淡無奇</string>
+    <string name="xmix_test_title">在此歌曲上測試</string>
+    <string name="xmix_transport_title">暫停、播放、下一首與上一首轉場</string>
+</resources>

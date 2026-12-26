@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="player_double_tap_cover">Doppeltippen auf das Cover</string>
+    <string name="player_double_tap_pause">Pause oder Fortsetzen</string>
+    <string name="player_double_tap_like">Song liken</string>
+    <string name="player_double_tap_nothing">Nichts</string>
+    <string name="player_double_tap_pause_desc">Pausiert die Musik oder setzt sie fort</string>
+    <string name="player_double_tap_like_desc">Sendet ein Herz und liked den Song; ein Like wird nie entfernt</string>
+    <string name="player_double_tap_nothing_desc">Doppeltippen tut nichts</string>
+</resources>

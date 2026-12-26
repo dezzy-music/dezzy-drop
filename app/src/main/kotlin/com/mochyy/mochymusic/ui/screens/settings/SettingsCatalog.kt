@@ -2,6 +2,7 @@
 
 package com.mochyy.mochymusic.ui.screens.settings
 
+import com.mochyy.mochymusic.assistant.ui.AssistantRoute
 import android.content.Context
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
@@ -48,6 +49,7 @@ internal val SettingsCategoriesCatalog: List<SettingsCategoryDef> = listOf(
     SettingsCategoryDef("behaviour", "general_settings", R.string.settings_app_behaviour, R.drawable.settings),
     SettingsCategoryDef("customisation", "customisation_settings", R.string.settings_customisation_category, R.drawable.palette),
     SettingsCategoryDef("storage", "storage_settings", R.string.storage, R.drawable.storage),
+    SettingsCategoryDef("assistant", AssistantRoute, R.string.asst_title, R.drawable.mic),
     SettingsCategoryDef("security", SecuritySettingsRoute, R.string.security_settings, R.drawable.security),
     SettingsCategoryDef("integrations", IntegrationsRoute, R.string.integrations, R.drawable.integration),
     SettingsCategoryDef("devices", DeviceIntegrationRoute, R.string.devices_hub_title, R.drawable.cast_connected),
@@ -272,6 +274,10 @@ internal val SettingsIndex = listOf(
     SettingsEntry("Music cache limit", "Storage", "storage_settings", "cache size limit space song stream"),
     SettingsEntry("Manage downloads", "Storage", "storage_settings", "downloads delete remove biggest offline space"),
     SettingsEntry("Remove all downloads", "Storage", "storage_settings", "delete clear downloads offline space"),
+
+    // Assistant
+    SettingsEntry("Assistant", "Assistant", AssistantRoute, "voice assistant alexa hands free microphone dezzy speak talk command asistente voz manos libres", R.string.asst_title),
+    SettingsEntry("Hands-free", "Assistant", AssistantRoute, "voice wake word listen microphone hands free", R.string.asst_hands_free),
 
     // Security & privacy
     SettingsEntry("Security & privacy", "Security & privacy", SecuritySettingsRoute, "security privacy lock passcode pin screenshot recording http localhost termux", R.string.security_settings),

@@ -1,0 +1,205 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rc_new_again_line2">一聽再聽。</string>
+    <string name="rc_new_artist_label">藝人</string>
+    <string name="rc_new_export_failed">無法產生檔案，請稍後再試。</string>
+    <string name="rc_new_export_saved">已儲存至相簿</string>
+    <string name="rc_new_exporting_photo">正在儲存相片…</string>
+    <string name="rc_new_exporting_receipt">正在儲存收據…</string>
+    <string name="rc_new_exporting_video">正在算繪影片… %1$d%%</string>
+    <string name="rc_new_first_play">首次播放</string>
+    <string name="rc_new_genre_label">曲風</string>
+    <string name="rc_new_hint_double_tap">點兩下暫停</string>
+    <string name="rc_new_hint_hold_share">長按分享</string>
+    <string name="rc_new_hint_tap_next">輕觸強制下一頁</string>
+    <string name="rc_new_minutes_value">%1$s 分鐘</string>
+    <plurals name="rc_new_plays_word">
+        <item quantity="other">播放次數</item>
+    </plurals>
+    <string name="rc_new_receipt_subtitle">捲動瀏覽 · 長按分享</string>
+    <string name="rc_new_receipt_title">你的收據</string>
+    <string name="rc_new_receipt_top_genres">最常聽曲風</string>
+    <string name="rc_new_share_chooser">分享你的 Dezzy 回顧</string>
+    <string name="rc_new_share_photo_sub">清晰靜態圖片</string>
+    <string name="rc_new_share_receipt">儲存收據</string>
+    <string name="rc_new_share_receipt_sub">含背景的完整收據圖片</string>
+    <string name="rc_new_share_video_sub">9:16 動態短片</string>
+    <string name="rc_new_this">這個</string>
+    <string name="rc_new_which_one">是哪一首呢…</string>
+    <string name="rc_new_you_listened_for">你聽了</string>
+    <string name="rc_new_your">你的</string>
+    <string name="rc_new_your_fav_from">你在 %1$s 的最愛</string>
+    <string name="rc_new_your_top_genre_line1">你最常聽的</string>
+    <string name="rc_new_your_top_genre_line2">曲風</string>
+    <string name="rc_new_your_top_song">你最常聽的歌</string>
+    <string name="rc_stats_artist_love">你真的很喜歡聽這位藝人</string>
+    <plurals name="rc_stats_artist_row">
+        <item quantity="other">%1$s · %2$d 次播放</item>
+    </plurals>
+    <plurals name="rc_stats_artist_summary">
+        <item quantity="other">聆聽 %1$s，共播放 %3$s 的歌曲 %2$d 次</item>
+    </plurals>
+    <string name="rc_stats_collapse_all">全部收合</string>
+    <string name="rc_stats_date_at_time">%1$s %2$s</string>
+    <string name="rc_stats_dominant_genre">主要曲風</string>
+    <string name="rc_stats_empty_hint">多播幾首歌，這裡就會自動填滿。</string>
+    <string name="rc_stats_empty_title">%1$s 還沒有播放記錄。</string>
+    <string name="rc_stats_every_day">%1$s 的每一天</string>
+    <string name="rc_stats_every_month">%1$d 年的每個月</string>
+    <string name="rc_stats_expand_all">全部展開</string>
+    <plurals name="rc_stats_fact_albums">
+        <item quantity="other">%1$d 張專輯</item>
+    </plurals>
+    <plurals name="rc_stats_fact_artists">
+        <item quantity="other">%1$d 位藝人</item>
+    </plurals>
+    <plurals name="rc_stats_fact_plays">
+        <item quantity="other">%1$d 次播放</item>
+    </plurals>
+    <plurals name="rc_stats_fact_songs">
+        <item quantity="other">%1$d 首歌曲</item>
+    </plurals>
+    <string name="rc_stats_genre_loading">正在分類曲風…</string>
+    <string name="rc_stats_genre_unavailable">暫時無法標記曲風（首次查詢需要網路連線）。</string>
+    <string name="rc_stats_habit_biggest">聽最多的一天</string>
+    <string name="rc_stats_habit_days">有聽歌的天數</string>
+    <string name="rc_stats_habit_days_average">平均每天約 %1$s</string>
+    <string name="rc_stats_habit_session">最長連續聆聽</string>
+    <string name="rc_stats_habit_streak_hint">連續聽歌天數</string>
+    <plurals name="rc_stats_habit_streak_value">
+        <item quantity="other">%1$d 天</item>
+    </plurals>
+    <string name="rc_stats_habits_title">你的聆聽習慣</string>
+    <string name="rc_stats_hour_afternoon">而且你最常在下午這時間聽歌：</string>
+    <string name="rc_stats_hour_evening">而且你最常在傍晚這時間聽歌：</string>
+    <string name="rc_stats_hour_morning">而且你最常在早上這時間聽歌：</string>
+    <string name="rc_stats_hour_night">而且你最常在晚上這時間聽歌：</string>
+    <string name="rc_stats_new_best">最佳新發現</string>
+    <string name="rc_stats_new_share">你聽的音樂中有 %1$d%% 是從未播過的新歌</string>
+    <plurals name="rc_stats_new_songs">
+        <item quantity="other">%1$d 首新歌</item>
+    </plurals>
+    <string name="rc_stats_new_title">沿途發現的新音樂</string>
+    <string name="rc_stats_often">來看看你有多常聽音樂</string>
+    <string name="rc_stats_privacy">這裡的所有資料都只來自本機使用情況，絕不會傳送到奇怪的伺服器！（僅會以藝人名稱查詢曲風。）</string>
+    <plurals name="rc_stats_repeat_times">
+        <item quantity="other">%2$s 播放了 %1$d 次</item>
+    </plurals>
+    <string name="rc_stats_repeat_title">這首你根本停不下來</string>
+    <string name="rc_stats_show_by">顯示方式</string>
+    <string name="rc_stats_song_from">%2$s 的 %1$s</string>
+    <string name="rc_stats_song_number_one">不知不覺，這首歌成了你的第 1 名</string>
+    <plurals name="rc_stats_song_row">
+        <item quantity="other">%1$s · %2$d 次播放 · %3$s</item>
+    </plurals>
+    <plurals name="rc_stats_song_summary">
+        <item quantity="other">聆聽 %1$s，共播放 %2$d 次</item>
+    </plurals>
+    <string name="rc_stats_this_month_tag">（本月）</string>
+    <string name="rc_stats_total_month">這個月，你一共聽了</string>
+    <string name="rc_stats_total_year">今年，你一共聽了</string>
+    <string name="rc_stats_totaling_hours">合計 %1$s 小時</string>
+    <string name="rc_stats_totaling_hours_time">截至目前合計 %1$s 小時！</string>
+    <string name="rc_stats_vs_less">↓ 比 %2$s 少 %1$d%%</string>
+    <string name="rc_stats_vs_less_so_far">↓ 同期比 %2$s 少 %1$d%%</string>
+    <string name="rc_stats_vs_more">↑ 比 %2$s 多 %1$d%%</string>
+    <string name="rc_stats_vs_more_so_far">↑ 同期比 %2$s 多 %1$d%%</string>
+    <string name="rc_stats_vs_same">與 %1$s 差不多</string>
+    <string name="rc_stats_vs_same_so_far">同期與 %1$s 差不多</string>
+    <string name="rc_stats_weekday_month">這個月，你最常在這天聽歌：</string>
+    <string name="rc_stats_weekday_year">今年，你最常在這天聽歌：</string>
+    <string name="rc_stats_what_month">哪個月份？</string>
+    <string name="rc_stats_what_year">哪個年份？</string>
+    <string name="rc_stats_year_recap">%1$d 年度回顧</string>
+    <string name="rc_stats_year_recap_link">"%1$d 年度回顧  &gt;"</string>
+    <string name="rc_story_hey">嘿，%1$s！</string>
+    <plurals name="rc_story_hours">
+        <item quantity="other">小時</item>
+    </plurals>
+    <string name="rc_story_journey_bye">後會有期，夥伴們！</string>
+    <string name="rc_story_journey_listening">你的音樂聆聽總時間達到了</string>
+    <string name="rc_story_journey_started">%1$s，你開始了 Dezzy 旅程，日期是</string>
+    <plurals name="rc_story_minutes">
+        <item quantity="other">分鐘</item>
+    </plurals>
+    <string name="rc_story_month_is">%1$s 是</string>
+    <string name="rc_story_more_than_second">遠超第 2 名！</string>
+    <string name="rc_story_nothing_close">沒有任何歌能追得上！</string>
+    <string name="rc_story_out_of_100" formatted="false">滿分 100%</string>
+    <string name="rc_story_receipt_counts">%1$d 次播放 · %2$d 首歌曲 · %3$d 位藝人</string>
+    <string name="rc_story_receipt_end">收據結尾</string>
+    <string name="rc_story_receipt_printed">列印於 %1$s/%2$s</string>
+    <string name="rc_story_receipt_recap">%1$s 回顧</string>
+    <string name="rc_story_receipt_top_artist">最常聽藝人</string>
+    <string name="rc_story_receipt_top_music">最常聽歌曲</string>
+    <string name="rc_story_receipt_total">總計：聆聽 %1$s</string>
+    <string name="rc_story_tap_finish">輕觸完成</string>
+    <string name="rc_story_thats_your">這就是你的\n%1$s 回顧！</string>
+    <string name="rc_story_there_you_go">準備好了</string>
+    <string name="rc_story_weekday_at_this_time">而在這個時間，</string>
+    <string name="rc_story_weekday_favourite">是你最愛聽歌的日子</string>
+    <string name="recap_not_yet_date">將於 %1$s %2$d 日（播放滿 %3$d 首歌後）解鎖</string>
+    <string name="recap_not_yet_missing">本月再播放 %1$d %2$s 後即可解鎖</string>
+    <string name="recap_not_yet_single">播放一首歌後即可解鎖</string>
+    <string name="recap_song_plural">首歌</string>
+    <string name="recap_song_singular">首歌</string>
+    <string name="recap_stamp_invalid">無效</string>
+    <string name="recap_stamp_verified">已驗證</string>
+    <string name="rw_again_and_again">一遍又一遍\n\n你都在聽\n這位藝人</string>
+    <string name="rw_album_made_year">這張專輯\n定義了你這一年</string>
+    <plurals name="rw_album_plays">
+        <item quantity="other">%1$s 次播放</item>
+    </plurals>
+    <string name="rw_became_fav">成了你的最愛</string>
+    <string name="rw_biggest_day">我聽最多歌的\n一天</string>
+    <string name="rw_brand_name">Rewrap</string>
+    <string name="rw_card_and_also">還有</string>
+    <string name="rw_card_brand">rewrap</string>
+    <string name="rw_card_greeting">嗨，我是 %1$s！</string>
+    <string name="rw_card_greeting_anon">嗨，是我！</string>
+    <string name="rw_card_minutes_listened">分鐘聆聽</string>
+    <string name="rw_card_minutes_sentence">%1$s 今年聽音樂\n的總分鐘數！</string>
+    <string name="rw_card_minutes_sentence_anon">今年聽音樂\n的總分鐘數！</string>
+    <string name="rw_card_share">匯出與分享</string>
+    <string name="rw_card_sharing">正在匯出…</string>
+    <string name="rw_card_sub">一張圖看盡年度最愛歌曲、藝人與專輯</string>
+    <string name="rw_card_times_listened">次播放</string>
+    <string name="rw_card_times_sentence">%1$s 今年聽音樂\n的總次數！</string>
+    <string name="rw_card_times_sentence_anon">今年聽音樂\n的總次數！</string>
+    <string name="rw_card_title">你的年度卡片</string>
+    <string name="rw_card_top_albums">我的最愛專輯</string>
+    <string name="rw_card_top_artists">我愛這些藝人</string>
+    <string name="rw_card_top_songs">我的最愛歌曲</string>
+    <string name="rw_card_user_yearly">%1$s | 年度回顧</string>
+    <string name="rw_card_yearly">年度</string>
+    <string name="rw_empty_history">先播幾首歌即可解鎖你的 Rewrap。</string>
+    <string name="rw_fav_genre">你最愛的曲風</string>
+    <string name="rw_first_play">首次播放：%1$s</string>
+    <string name="rw_hero_title">你的年度\nRewrap 來了</string>
+    <plurals name="rw_minutes_count">
+        <item quantity="other">%1$s 分鐘</item>
+    </plurals>
+    <string name="rw_minutes_giant">分鐘</string>
+    <string name="rw_my_minutes">我的分鐘數</string>
+    <string name="rw_outro_hint">長按分享，會有\n小驚喜喔！</string>
+    <string name="rw_outro_title">明年\n再見</string>
+    <plurals name="rw_plays_this_year">
+        <item quantity="other">今年播放 %1$s 次</item>
+    </plurals>
+    <string name="rw_rotate_prompt">請旋轉手機以檢視 Rewrap</string>
+    <string name="rw_small_part_eyebrow">而這只是</string>
+    <string name="rw_small_part_title">其中的\n一小部分</string>
+    <plurals name="rw_song_plays">
+        <item quantity="other">%1$s 次播放</item>
+    </plurals>
+    <plurals name="rw_songs_this_year">
+        <item quantity="other">今年聽的歌曲</item>
+    </plurals>
+    <string name="rw_songs_total_lead">你一共聽了</string>
+    <string name="rw_streak_fav_in">你在 %1$s 的最愛</string>
+    <string name="rw_streak_in_a_row">連續 %1$d 次</string>
+    <string name="rw_top_album">最愛專輯</string>
+    <string name="rw_top_artists">我的最愛藝人</string>
+    <string name="rw_top_song">最愛歌曲</string>
+    <string name="rw_year_stories">一年之中，可以有\n很多故事</string>
+</resources>

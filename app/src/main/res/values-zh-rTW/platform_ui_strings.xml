@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="platform_artist_monthly_listeners">每月 %1$s 位聽眾</string>
+    <string name="platform_audio_available">可用</string>
+    <string name="platform_audio_load_failed">無法載入裝置：%1$s</string>
+    <string name="platform_cast_none">找不到投放裝置</string>
+    <string name="platform_cast_play_first">請先播放歌曲再投放</string>
+    <string name="platform_cast_same_wifi">請確認裝置在同一個 Wi-Fi 網路上</string>
+    <string name="platform_cast_target">投放至</string>
+    <string name="platform_external_speaker">外接喇叭</string>
+    <string name="platform_generated_empty">這裡找不到符合「%1$s」的項目</string>
+    <string name="platform_stats_pair">%1$s · %2$s</string>
+    <string name="platform_stats_ruler_description">目前顯示 %1$s，拖曳以挑選其他項目。</string>
+    <string name="platform_volume_level">音量</string>
+</resources>

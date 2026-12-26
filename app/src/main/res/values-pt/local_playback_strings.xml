@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="local_already_on_phone">Esta música já está no teu telemóvel</string>
+    <string name="local_error_access_lost">O Dezzy já não consegue abrir este ficheiro. Adiciona a pasta novamente na Biblioteca para o trazer de volta.</string>
+    <string name="local_error_damaged">Este ficheiro parece danificado, por isso não pode ser reproduzido</string>
+    <string name="local_error_file_gone">O ficheiro desta música já não está no telemóvel. Pode ter sido movido ou eliminado.</string>
+    <string name="local_error_format">O Dezzy ainda não consegue reproduzir este tipo de ficheiro</string>
+    <string name="local_error_permission">O Dezzy precisa de permissão para ler a tua música e reproduzir esta canção</string>
+    <string name="local_import_folder_cap">Essa pasta tem mais de %1$d músicas, por isso só entraram as primeiras %1$d. Adiciona as pastas uma a uma para o resto.</string>
+    <string name="local_import_pick_folder_hint">Para tantas músicas, adiciona a pasta. O Android só mantém acesso a cerca de 500 ficheiros soltos, depois os mais antigos param de tocar.</string>
+    <plurals name="local_import_skipped_formats">
+        <item quantity="one">Ignorado %1$d ficheiro que o Dezzy ainda não consegue reproduzir (WMA, AIFF, APE, WavPack ou DSD)</item>
+        <item quantity="other">Ignorados %1$d ficheiros que o Dezzy ainda não consegue reproduzir (WMA, AIFF, APE, WavPack ou DSD)</item>
+    </plurals>
+    <plurals name="local_missing_files">
+        <item quantity="one">%1$d ficheiro de música desapareceu do telemóvel</item>
+        <item quantity="other">%1$d ficheiros de música desapareceram do telemóvel</item>
+    </plurals>
+</resources>

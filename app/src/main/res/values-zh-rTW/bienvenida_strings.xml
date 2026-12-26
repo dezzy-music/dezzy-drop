@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="intro_face_dezzy_desc">溫潤，映出音樂的色彩</string>
+    <string name="intro_face_full_hint">輕觸以全螢幕預覽</string>
+    <string name="intro_face_mochy_desc">深黑、玻璃質感與懸浮列</string>
+    <string name="intro_face_sub">同樣的應用程式，同樣的音樂，只有設計不同。兩種外觀都能搭配圖片背景。</string>
+    <string name="intro_face_swipe">滑動看看另一種外觀。</string>
+    <string name="intro_face_title">你想看到哪種樣子？</string>
+    <string name="intro_face_use_dezzy">使用 Dezzy</string>
+    <string name="intro_face_use_mochy">使用 Mochy</string>
+    <string name="intro_lang_az">亞塞拜然文</string>
+    <string name="intro_lang_de">德文</string>
+    <string name="intro_lang_phone">手機系統語言</string>
+    <string name="intro_lang_ru">俄文</string>
+    <string name="intro_lang_sub">之後隨時可以變更。</string>
+    <string name="intro_lang_title">要使用哪種語言？</string>
+    <string name="intro_look_image">你的圖片</string>
+    <string name="intro_look_image_failed">無法使用該圖片，請換一張試試。</string>
+    <string name="intro_look_sub">背景與色彩，也可以先跳過。</string>
+    <string name="intro_look_title">打造專屬風格</string>
+</resources>

@@ -142,7 +142,7 @@ fun SubSettingsScaffold(
 
     // over a wallpaper the plain text and the greyed out options need a dark (or light) veil to be read
     val wallpaper by com.mochyy.mochymusic.ui.theme.CustomBackgroundStore.config.collectAsState()
-    val veil = if (wallpaper.enabled && !wallpaper.localFilePath.isNullOrBlank()) headerFoundationColor.copy(alpha = 0.66f) else Color.Transparent
+    val veil = if (wallpaper.shows) headerFoundationColor.copy(alpha = 0.66f) else Color.Transparent
 
     Box(modifier = modifier.fillMaxSize().background(veil)) {
         Column(

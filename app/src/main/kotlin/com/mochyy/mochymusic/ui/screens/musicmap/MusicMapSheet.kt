@@ -6,7 +6,6 @@
 
 package com.mochyy.mochymusic.ui.screens.musicmap
 
-import android.content.Intent
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -29,6 +28,10 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.mochyy.mochymusic.LocalPlayerConnection
 import com.mochyy.mochymusic.R
+import com.mochyy.mochymusic.ui.player.share.item.ItemShare
+import com.mochyy.mochymusic.ui.player.share.item.ShareItem
+import com.mochyy.mochymusic.ui.player.share.item.ShareKind
+import com.mochyy.mochymusic.ui.player.share.item.ShareRow
 import com.mochyy.mochymusic.musicmap.ChartSongMatcher
 import com.mochyy.mochymusic.musicmap.ChartSource
 import com.mochyy.mochymusic.musicmap.Country
@@ -160,11 +163,18 @@ internal fun CountryPage(country: Country, bundle: CountryChartBundle, pixels: I
         ) {
             MapGlassButton(R.drawable.arrow_back, stringResource(R.string.mapv2_back), onBack)
             MapGlassButton(R.drawable.share, stringResource(R.string.mapx_share)) {
-                val share = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(
-                    Intent.EXTRA_TEXT,
-                    entries.take(10).joinToString("\n", prefix = shareTitle + "\n") { "${it.rank}. ${it.title} - ${it.artist}" },
+                ItemShare.open(
+                    ShareItem(
+                        kind = ShareKind.MUSIC_MAP,
+                        title = country.name,
+                        subtitle = shareTitle,
+                        imageUrl = entries.firstOrNull()?.artworkUrl?.ifBlank { null },
+                        rows = entries.take(5).map { ShareRow(it.title, it.artist) },
+                        open = mapOf("c" to country.code),
+                        countryCode = country.code.takeIf { it.length == 2 && it != "ZZ" },
+                        text = entries.take(10).joinToString("\n", prefix = shareTitle + "\n") { "${it.rank}. ${it.title} - ${it.artist}" },
+                    ),
                 )
-                context.startActivity(Intent.createChooser(share, null).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
             }
         }
     }

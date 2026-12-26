@@ -842,7 +842,7 @@ private fun HeroPager(
     val peek = isWideLayout() && !isLandscapeWindow() && !isSingleItem
 
     val customBgCfg by com.mochyy.mochymusic.ui.theme.CustomBackgroundStore.config.collectAsState()
-    val hasCustomBg = customBgCfg.enabled && !customBgCfg.localFilePath.isNullOrBlank()
+    val hasCustomBg = customBgCfg.shows
 
     // the hero animates nearly all the time (video, gacha drift, the switch); bounded, that only
     // ever repaints the hero instead of the whole screen and every glass surface sampling it
@@ -1171,7 +1171,7 @@ private fun BoxScope.HeroBlurBand(
 @Composable
 internal fun BoxScope.HeroScrims() {
     val customBgCfg by com.mochyy.mochymusic.ui.theme.CustomBackgroundStore.config.collectAsState()
-    val hasCustomBg = customBgCfg.enabled && !customBgCfg.localFilePath.isNullOrBlank()
+    val hasCustomBg = customBgCfg.shows
     Box(
         modifier = Modifier
             .matchParentSize()

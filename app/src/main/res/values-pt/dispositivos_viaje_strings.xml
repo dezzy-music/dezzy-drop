@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dispositivos_btn_lost">Ligação perdida. Toca para tentar novamente</string>
+    <string name="dispositivos_btn_searching">A procurar dispositivos</string>
+    <string name="dispositivos_failed">Não foi possível ligar a %1$s. De volta a %2$s.</string>
+    <string name="dispositivos_notice_text">O teu telemóvel é o comando</string>
+    <string name="dispositivos_play_on">Reproduzir em %1$s</string>
+    <string name="dispositivos_retry">Toca para tentar novamente</string>
+    <string name="dispositivos_switch_note">A música continua a partir do mesmo segundo.</string>
+</resources>

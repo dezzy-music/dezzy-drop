@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="customise_widgets">小工具</string>
+    <string name="wst_add">放到主畫面</string>
+    <string name="wst_back">返回</string>
+    <string name="wst_background">背景</string>
+    <string name="wst_bg_clear">透明</string>
+    <string name="wst_bg_cover">封面</string>
+    <string name="wst_bg_dark">深色</string>
+    <string name="wst_bg_light">淺色</string>
+    <string name="wst_continue">繼續</string>
+    <string name="wst_controls">控制項</string>
+    <string name="wst_cover">封面</string>
+    <string name="wst_disc">唱片</string>
+    <string name="wst_full_cover">滿版封面</string>
+    <string name="wst_idle_hint">點一下繼續播放 %1$s</string>
+    <string name="wst_idle_title">目前沒有播放</string>
+    <string name="wst_like">喜歡</string>
+    <string name="wst_like_button">喜歡按鈕</string>
+    <string name="wst_lyrics">歌詞</string>
+    <string name="wst_mini">迷你</string>
+    <string name="wst_open">選擇小工具</string>
+    <string name="wst_open_desc">以你喜歡的樣式把音樂放到主畫面</string>
+    <string name="wst_pause">暫停</string>
+    <string name="wst_pin_unsupported">你的手機不允許應用程式新增小工具。請長按主畫面、開啟「小工具」並選擇 Dezzy。</string>
+    <string name="wst_play">播放</string>
+    <string name="wst_polaroid">拍立得</string>
+    <string name="wst_preview_hint">這是在螢幕上看起來的樣子</string>
+    <string name="wst_progress_bar">進度條</string>
+    <string name="wst_recent">最近</string>
+    <string name="wst_recent_hint">點一下即可播放</string>
+    <string name="wst_recent_title">繼續收聽</string>
+    <string name="wst_save">儲存</string>
+    <string name="wst_shuffle">隨機播放</string>
+    <string name="wst_size_bar">長條</string>
+    <string name="wst_size_large">大型</string>
+    <string name="wst_size_square">方形</string>
+    <string name="wst_subtitle">顯示正在播放的內容</string>
+    <string name="wst_title">小工具樣式</string>
+    <string name="wst_vinyl">黑膠</string>
+</resources>

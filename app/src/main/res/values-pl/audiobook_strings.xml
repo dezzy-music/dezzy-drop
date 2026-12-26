@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ab_add_from_files">Dodaj z plików</string>
+    <string name="ab_approx_sync_notice">Przybliżona synchronizacja</string>
+    <string name="ab_chapter_of">Rozdział %1$d z %2$d · zostało %3$s</string>
+    <string name="ab_chapter_remaining">zostało %1$s</string>
+    <string name="ab_chapter_short">Rozdz. %1$d</string>
+    <string name="ab_continue_reading">Czytaj dalej</string>
+    <string name="ab_downloading">Pobieranie…</string>
+    <string name="ab_footer_page_cap_speed">s. %1$d · rozdz. %2$d · %3$s</string>
+    <string name="ab_footer_sleep_chapter">Zatrzymaj na końcu rozdziału</string>
+    <string name="ab_footer_sleep_in">Wyłącz za %1$d min</string>
+    <string name="ab_free_librivox">Za darmo na LibriVox</string>
+    <string name="ab_hours_fmt">%1$d godz.</string>
+    <string name="ab_import_error">Nie udało się otworzyć pliku</string>
+    <string name="ab_import_file">Importuj EPUB / audio</string>
+    <string name="ab_import_success">Dodano na półkę</string>
+    <string name="ab_in_english">Po angielsku</string>
+    <string name="ab_index">Spis treści</string>
+    <string name="ab_listen_and_read">Słuchaj i czytaj</string>
+    <string name="ab_listen_only">Słuchaj</string>
+    <string name="ab_mini_remaining">Rozdz. %1$d · zostało %2$s</string>
+    <string name="ab_minutes_fmt">%1$d min</string>
+    <string name="ab_narrated_by">%1$s · czyta %2$s</string>
+    <string name="ab_offline_empty">Nie udało się załadować LibriVox. Sprawdź połączenie.</string>
+    <string name="ab_podcasts_coming_soon">Wkrótce</string>
+    <string name="ab_reading_light">Światło do czytania</string>
+    <string name="ab_search_audiobooks">Szukaj audiobooków</string>
+    <string name="ab_search_podcasts">Szukaj podcastów</string>
+    <string name="ab_shelf_empty">Zaimportuj EPUB 3 z dźwiękiem albo plik .m4b/.mp3</string>
+    <string name="ab_sleep">Wyłącznik</string>
+    <string name="ab_sleep_end_chapter">Koniec rozdziału</string>
+    <string name="ab_sleep_minutes">%1$d min</string>
+    <string name="ab_stat_chapters">rozdziałów</string>
+    <string name="ab_stat_hours">łącznie</string>
+    <string name="ab_stat_pages">stron</string>
+    <string name="ab_tab_audiobooks">Audiobooki</string>
+    <string name="ab_voice_is_here">Głos jest tutaj</string>
+    <string name="ab_voice_is_here_hint">Stuknij zdanie, które właśnie słyszysz</string>
+    <string name="ab_your_shelf">Twoja półka</string>
+</resources>

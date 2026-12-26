@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="radio_viaje_all">完整清單</string>
+    <string name="radio_viaje_antenna_hint">滑動切換天線，輕觸收聽</string>
+    <string name="radio_viaje_enter">進入 %1$s</string>
+    <string name="radio_viaje_player">開啟播放器</string>
+    <string name="radio_viaje_spin_hint">拖曳旋轉地球，放開時會標記中央的國家。</string>
+    <plurals name="radio_viaje_stations">
+        <item quantity="other">%1$s 個電台</item>
+    </plurals>
+    <string name="radio_viaje_tap_country">旋轉地球並輕觸一個國家</string>
+</resources>

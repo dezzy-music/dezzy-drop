@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="playback_logs_clip_label">播放紀錄</string>
+    <string name="ps_device_usb_audio">USB 音訊</string>
+    <string name="ps_device_usb_dac">USB DAC</string>
+    <string name="sheet_label_all">全部</string>
+    <string name="sheet_label_recents">最近</string>
+    <string name="sheet_label_results">結果</string>
+    <string name="storage_manage_confirm_message">檔案會從此手機刪除，但歌曲仍會留在音樂庫，播放時會重新串流。</string>
+    <string name="storage_manage_confirm_remove_many">要移除 %1$d 個下載項目嗎？</string>
+    <string name="storage_manage_confirm_remove_one">要移除此下載項目嗎？</string>
+    <string name="storage_manage_empty_note">尚未下載任何內容，下載的歌曲會顯示在這裡。</string>
+    <string name="storage_manage_no_match">沒有符合「%1$s」的下載項目。</string>
+    <string name="storage_manage_pick_all">全選</string>
+    <string name="storage_manage_remove_many">移除 %1$d 首歌曲 · %2$s</string>
+    <string name="storage_manage_remove_one">移除 1 首歌曲 · %1$s</string>
+    <string name="storage_manage_search_placeholder">搜尋下載內容</string>
+    <string name="storage_manage_shelf_biggest">容量最大</string>
+    <string name="storage_manage_shelf_less_listened">較少收聽</string>
+    <string name="storage_manage_shelf_less_listened_sub">下載很久但很少播放</string>
+    <string name="storage_manage_song_plural">首歌曲</string>
+    <string name="storage_manage_song_single">首歌曲</string>
+    <string name="storage_manage_sort_by">排序方式 -</string>
+    <string name="storage_manage_sort_least_played">最少播放</string>
+    <string name="storage_manage_sort_most_played">最多播放</string>
+    <string name="storage_manage_sort_name">名稱</string>
+    <string name="storage_manage_sort_recent">最近下載</string>
+    <string name="storage_manage_sort_size">大小</string>
+    <string name="storage_manage_unpick">取消選取</string>
+</resources>

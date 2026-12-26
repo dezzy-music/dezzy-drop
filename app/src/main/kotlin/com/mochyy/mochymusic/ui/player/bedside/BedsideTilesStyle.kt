@@ -86,7 +86,8 @@ private fun TilesLayout(
     val rest = night.rest
     val close = remember(context, sheet) { { context.unlockThen { sheet?.collapseSoft() } } }
     val gated = remember(actions, context) { actions.unlockedFirst(context) }
-    val toggle = remember(connection) { { connection?.togglePlayPause(); Unit } }
+    val coverDoubleTap = com.mochyy.mochymusic.ui.player.rememberCoverDoubleTap()
+    val toggle = remember(coverDoubleTap) { { coverDoubleTap(null) } }
     var menuOpen by remember { mutableStateOf(false) }
     // a menu left open doesn't stay lit all night
     LaunchedEffect(rest) { snapshotFlow { rest.resting }.collect { if (it) menuOpen = false } }

@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="edit_home_add_cd">Aggiungi categoria</string>
+    <string name="edit_home_hidden">Aggiungi</string>
+    <string name="edit_home_remove_cd">Rimuovi categoria</string>
+    <string name="edit_home_reorder_cd">Trascina per riordinare</string>
+    <string name="edit_home_subtitle">Trascina per riordinare, scorri a sinistra per rimuovere</string>
+    <string name="home_section_discover_feed">Feed scoperta</string>
+    <string name="home_section_recommendations">Scelti per te</string>
+    <string name="profiles_add_backup_question">Aggiungi domanda di recupero</string>
+    <string name="profiles_answer_hint">La tua risposta</string>
+    <string name="profiles_answer_wait">Troppi tentativi. Aspetta un po\', poi riprova.</string>
+    <string name="profiles_answer_wrong">La risposta non corrisponde.</string>
+    <string name="profiles_backup_body">Se dimentichi il PIN, la risposta giusta ti fa rientrare.</string>
+    <string name="profiles_backup_question_hint">Una domanda a cui solo tu sai rispondere</string>
+    <string name="profiles_backup_saved">Domanda di recupero salvata</string>
+    <string name="profiles_backup_title">Domanda di recupero</string>
+    <string name="profiles_change_backup_question">Cambia domanda di recupero</string>
+    <string name="profiles_change_passcode">Cambia PIN</string>
+    <string name="profiles_create_new">Crea nuovo profilo</string>
+    <string name="profiles_create_title">Crea un nuovo profilo</string>
+    <string name="profiles_delete_body">Libreria, cronologia, impostazioni, accessi e download vengono eliminati da questo telefono. Non si può annullare.</string>
+    <string name="profiles_delete_last_body">Questo è l\'ultimo profilo. Tutto viene eliminato e Dezzy riparte da zero. Non si può annullare.</string>
+    <string name="profiles_delete_passcode">Inserisci il PIN per eliminare</string>
+    <string name="profiles_edit_home">Modifica home</string>
+    <string name="profiles_enter_passcode">Inserisci PIN</string>
+    <string name="profiles_exported">Profilo esportato</string>
+    <string name="profiles_forgot">Dimenticato il PIN?</string>
+    <string name="profiles_locked_cd">Ha un PIN</string>
+    <string name="profiles_mochy_page">Pagina Dezzy</string>
+    <string name="profiles_or">o</string>
+    <string name="profiles_passcode">PIN</string>
+    <string name="profiles_passcode_current">Inserisci il PIN attuale</string>
+    <string name="profiles_passcode_mismatch">Non coincidono. Riprova.</string>
+    <string name="profiles_passcode_new">Scegli un PIN di 6 cifre</string>
+    <string name="profiles_passcode_optional">Facoltativo, 6 cifre. Lascia vuoto se non lo vuoi.</string>
+    <string name="profiles_passcode_removed">PIN rimosso. Puoi impostarne uno in Modifica profilo.</string>
+    <string name="profiles_passcode_removed_plain">PIN rimosso</string>
+    <string name="profiles_passcode_repeat">Scrivilo di nuovo</string>
+    <string name="profiles_passcode_saved">PIN salvato</string>
+    <string name="profiles_remove_passcode">Rimuovi PIN</string>
+    <plurals name="profiles_seconds">
+        <item quantity="one">%1$d secondo</item>
+        <item quantity="other">%1$d secondi</item>
+    </plurals>
+    <string name="profiles_set_passcode">Imposta PIN</string>
+    <string name="profiles_switch_to">passa a</string>
+    <string name="profiles_unnamed">Senza nome</string>
+    <string name="profiles_username_hint">Come ti chiamiamo?</string>
+    <string name="profiles_wait">Troppi tentativi. Riprova tra %1$s.</string>
+    <string name="profiles_whos_listening">Chi ascolta?</string>
+    <plurals name="profiles_wrong_passcode">
+        <item quantity="one">Non è quello. %1$d tentativo rimasto prima di una pausa.</item>
+        <item quantity="other">Non è quello. %1$d tentativi rimasti prima di una pausa.</item>
+    </plurals>
+</resources>

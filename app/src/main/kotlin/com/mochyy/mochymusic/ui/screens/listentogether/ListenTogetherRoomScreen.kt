@@ -2,7 +2,6 @@
 
 package com.mochyy.mochymusic.ui.screens.listentogether
 
-import android.content.Intent
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
@@ -56,6 +55,9 @@ import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.NavController
 import com.mochyy.mochymusic.LocalPlayerConnection
 import com.mochyy.mochymusic.R
+import com.mochyy.mochymusic.ui.player.share.item.ItemShare
+import com.mochyy.mochymusic.ui.player.share.item.ShareItem
+import com.mochyy.mochymusic.ui.player.share.item.ShareKind
 import com.mochyy.mochymusic.listentogether.ChatMessagePayload
 import com.mochyy.mochymusic.listentogether.RoomRole
 import kotlinx.coroutines.delay
@@ -126,8 +128,15 @@ fun ListenTogetherRoomScreen(navController: NavController, viewModel: ListenToge
                     text = code,
                     icon = R.drawable.share,
                     onClick = {
-                        val send = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, shareText)
-                        context.startActivity(Intent.createChooser(send, null).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+                        ItemShare.open(
+                            ShareItem(
+                                kind = ShareKind.ROOM,
+                                title = context.getString(R.string.lt_title),
+                                code = code,
+                                open = mapOf("c" to code),
+                                text = shareText,
+                            ),
+                        )
                     },
                     modifier = Modifier.weight(1f).semantics { contentDescription = shareText },
                 )

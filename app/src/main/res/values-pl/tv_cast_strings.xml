@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cast_roku_not_installed">Kanał Dezzy nie jest zainstalowany na tym Roku.</string>
+    <string name="cast_roku_open_channel">Roku działa w trybie ograniczonym. Otwórz kanał Dezzy na telewizorze, żeby się połączyć.</string>
+    <string name="cast_tv_external_failed">%1$s nie mógł tego odtworzyć</string>
+    <string name="cast_tv_no_sync">Nie udało się zsynchronizować tekstu z tym wideo</string>
+    <string name="cast_tv_no_video">Ten utwór nie ma oficjalnego teledysku</string>
+    <string name="cast_tv_radio_codec">Telewizor nie odtwarza tej stacji, gra dalej tutaj</string>
+    <string name="cast_tv_radio_dropped">Stacja zatrzymała się na telewizorze, gra dalej tutaj</string>
+    <string name="cast_tv_unsupported">Telewizor nie odtwarza tego pliku, więc został pominięty</string>
+</resources>

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="artist_view_channel">Vedi canale</string>
+    <string name="channel_open_in_music">Apri in Musica</string>
+    <string name="library_downloaded_videos">Video scaricati</string>
+    <string name="library_downloaded_videos_search">Cerca video scaricati</string>
+    <string name="search_see_more_in_videos">Vedi altro in Video</string>
+    <string name="vid_import_youtube_account_done">Importato: %1$s</string>
+    <string name="vid_import_youtube_account_header">Account YouTube</string>
+    <string name="vid_import_youtube_account_history">Cronologia YouTube</string>
+    <string name="vid_import_youtube_account_importing">Importazione da YouTube…</string>
+    <string name="vid_import_youtube_account_not_signed_in">Accedi prima al tuo account YouTube in Impostazioni → Account.</string>
+    <string name="vid_import_youtube_account_subscriptions">Iscrizioni</string>
+    <string name="vid_import_youtube_account_summary">Copia iscrizioni, playlist, Mi piace, Guarda più tardi e cronologia</string>
+    <string name="vid_import_youtube_account_title">Importa dal mio account YouTube</string>
+    <string name="videos_coming_soon">In arrivo</string>
+    <string name="videos_credit_flow">Video basati su Flow di A-EDev</string>
+    <string name="videos_drawer_channels">I tuoi canali</string>
+    <string name="videos_drawer_downloads">Download</string>
+    <string name="videos_drawer_menu">Menu</string>
+    <string name="videos_drawer_settings">Impostazioni video</string>
+    <string name="videos_drawer_shorts">Shorts</string>
+    <string name="videos_drawer_subscriptions">Iscrizioni</string>
+    <string name="watch_in_videos">Guarda in Video</string>
+    <string name="watch_in_videos_not_found">Nessun video trovato per questo brano</string>
+</resources>

@@ -50,6 +50,9 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavController
 import com.mochyy.mochymusic.R
+import com.mochyy.mochymusic.ui.player.share.item.ItemShare
+import com.mochyy.mochymusic.ui.player.share.item.ShareItem
+import com.mochyy.mochymusic.ui.player.share.item.ShareKind
 import com.mochyy.mochymusic.social.FollowState
 import com.mochyy.mochymusic.ui.screens.listentogether.ltBottomInset
 import com.mochyy.mochymusic.ui.screens.listentogether.ltTopInset
@@ -218,7 +221,18 @@ fun SocialProfileScreen(navController: NavController, viewModel: SocialProfileVi
             muted = muted,
             blocked = blocked,
             onDismiss = { showMenu = false },
-            onShare = { user?.let { shareText(context, socialLink(it.npub)) } ?: shareText(context, socialLink(com.mochyy.mochymusic.p2p.crypto.Bech32.npub(key))) },
+            onShare = {
+                ItemShare.open(
+                    ShareItem(
+                        kind = ShareKind.PROFILE,
+                        title = name,
+                        subtitle = user?.username?.takeIf { it.isNotBlank() }?.let { "@$it" },
+                        imageUrl = user?.picture,
+                        open = mapOf("pk" to key),
+                        text = socialLink(user?.npub ?: com.mochyy.mochymusic.p2p.crypto.Bech32.npub(key)),
+                    ),
+                )
+            },
             onCard = { navController.navigate(SocialRoutes.cardOf(key)) },
             onMute = { viewModel.mute(!muted) },
             onRemove = { confirmRemove = true },

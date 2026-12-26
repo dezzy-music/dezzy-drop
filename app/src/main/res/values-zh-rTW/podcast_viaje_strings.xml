@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="podcast_viaje_classic">經典清單</string>
+    <string name="podcast_viaje_door_desc">門：%1$s</string>
+    <string name="podcast_viaje_doors">返回大門列表</string>
+    <string name="podcast_viaje_hint">滑動切換門扉，輕觸開啟</string>
+    <string name="podcast_viaje_terror">午夜驚魂</string>
+    <string name="podcast_viaje_terror_query">horror</string>
+    <string name="podcast_viaje_terror_sub">膽小勿入</string>
+    <string name="podcast_viaje_wall">所有門扉</string>
+    <string name="podcast_viaje_wall_hint">輕觸一扇門選擇，滑動查看更多</string>
+    <string name="podcast_viaje_word_detective">偵探</string>
+    <string name="podcast_viaje_word_onair">播音中</string>
+    <string name="podcast_viaje_word_roll">開拍</string>
+    <string name="podcast_viaje_word_scene">場次</string>
+    <string name="podcast_viaje_word_take">鏡次</string>
+    <string name="podcast_viaje_word_tape">禁止跨越</string>
+</resources>

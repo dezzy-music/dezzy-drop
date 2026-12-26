@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="playback_logs_clip_label">Log di riproduzione</string>
+    <string name="ps_device_usb_audio">Audio USB</string>
+    <string name="ps_device_usb_dac">DAC USB</string>
+    <string name="sheet_label_all">tutti</string>
+    <string name="sheet_label_recents">recenti</string>
+    <string name="sheet_label_results">risultati</string>
+    <string name="storage_manage_confirm_action">Rimuovi</string>
+    <string name="storage_manage_confirm_message">Vengono eliminati da questo telefono ma restano in libreria e tornano in streaming quando li ascolti.</string>
+    <string name="storage_manage_confirm_remove_many">Rimuovere %1$d download?</string>
+    <string name="storage_manage_confirm_remove_one">Rimuovere questo download?</string>
+    <string name="storage_manage_empty_note">Ancora nessun download. I brani scaricati appariranno qui.</string>
+    <string name="storage_manage_no_match">Nessun download corrisponde a \"%1$s\".</string>
+    <string name="storage_manage_pick_all">Seleziona tutti</string>
+    <string name="storage_manage_remove_many">Rimuovi %1$d brani · %2$s</string>
+    <string name="storage_manage_remove_one">Rimuovi 1 brano · %1$s</string>
+    <string name="storage_manage_search_placeholder">Cerca nei download</string>
+    <string name="storage_manage_shelf_biggest">Più grandi</string>
+    <string name="storage_manage_shelf_less_listened">Meno ascoltati</string>
+    <string name="storage_manage_shelf_less_listened_sub">Scaricati da un po\' e quasi mai ascoltati</string>
+    <string name="storage_manage_song_plural">brani</string>
+    <string name="storage_manage_song_single">brano</string>
+    <string name="storage_manage_sort_by">Ordina per -</string>
+    <string name="storage_manage_sort_least_played">meno ascoltati</string>
+    <string name="storage_manage_sort_most_played">più ascoltati</string>
+    <string name="storage_manage_sort_name">nome</string>
+    <string name="storage_manage_sort_recent">scaricati di recente</string>
+    <string name="storage_manage_sort_size">dimensione</string>
+    <string name="storage_manage_unpick">Deseleziona</string>
+</resources>

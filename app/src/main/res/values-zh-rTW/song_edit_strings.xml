@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_file_added">已套用你的歌詞檔案</string>
+    <string name="song_edit_album_hint">專輯名稱</string>
+    <string name="song_edit_artist">設定藝人</string>
+    <string name="song_edit_artist_new">新增「%1$s」</string>
+    <string name="song_edit_artist_pick_one">請至少選擇一位藝人。</string>
+    <string name="song_edit_cover_current">目前</string>
+    <string name="song_edit_cover_looking">正在尋找更多封面…</string>
+    <string name="song_edit_cover_pick">選擇圖片</string>
+    <string name="song_edit_eq">設定等化器預設</string>
+    <string name="song_edit_eq_desc">這首歌專屬的等化器預設</string>
+    <string name="song_edit_eq_none">與其他歌曲相同</string>
+    <string name="song_edit_failed">無法儲存變更，請再試一次。</string>
+    <string name="song_edit_lyrics">自訂歌詞</string>
+    <string name="song_edit_lyrics_add">新增歌詞</string>
+    <string name="song_edit_lyrics_add_hint">.lrc、.ttml 或 .txt 檔案</string>
+    <string name="song_edit_lyrics_keep">保留原有歌詞</string>
+    <string name="song_edit_lyrics_line">逐行同步</string>
+    <plurals name="song_edit_lyrics_lines">
+        <item quantity="other">%1$s · %2$d 行</item>
+    </plurals>
+    <string name="song_edit_lyrics_plain">純文字</string>
+    <string name="song_edit_lyrics_remove">移除此歌詞</string>
+    <string name="song_edit_lyrics_source">%1$s · %2$s</string>
+    <string name="song_edit_lyrics_source_desc">歌詞來源</string>
+    <string name="song_edit_lyrics_unreadable">無法讀取該檔案，請改用 .lrc 或 .txt 檔案。</string>
+    <string name="song_edit_lyrics_word">逐字同步</string>
+    <string name="song_edit_menu">編輯歌曲資訊</string>
+    <string name="song_edit_more">更多詳細資訊</string>
+    <string name="song_edit_name">歌名</string>
+    <string name="song_edit_name_hint">這首歌叫什麼名字？</string>
+    <string name="song_edit_need_library">須先將此歌曲加入音樂庫才能編輯。</string>
+    <string name="song_edit_offset">設定歌詞偏移</string>
+    <string name="song_edit_offset_max">+3 分鐘</string>
+    <string name="song_edit_offset_min">-2 分鐘</string>
+    <string name="song_edit_offset_reset">將歌詞偏移歸零</string>
+    <string name="song_edit_speed">設定播放速度</string>
+    <string name="song_edit_speed_hint">與此歌曲一併儲存，每次播放皆套用此速度。</string>
+    <string name="song_edit_speed_max">5×</string>
+    <string name="song_edit_speed_min">0.25×</string>
+    <string name="song_edit_speed_value">%1$s×</string>
+    <string name="song_edit_video_auto">由 Dezzy 找到</string>
+    <string name="song_edit_video_none">無影片</string>
+    <string name="song_edit_video_picked">由你挑選</string>
+    <string name="song_edit_year_hint">發行年份</string>
+    <string name="video_find">尋找影片</string>
+    <string name="video_pick_auto">讓 Dezzy 尋找</string>
+    <string name="video_pick_auto_desc">若有官方影片則優先採用</string>
+    <string name="video_pick_none">無影片</string>
+    <string name="video_pick_none_desc">這首歌僅顯示封面</string>
+    <string name="video_pick_nothing">找不到結果，請換個關鍵字試試。</string>
+    <string name="video_pick_search">搜尋 YouTube 影片</string>
+    <string name="video_pick_subtitle">影片不對？或不想顯示？</string>
+    <string name="video_pick_title">選擇影片</string>
+    <string name="video_wrong">影片不對嗎？</string>
+</resources>

@@ -153,6 +153,18 @@ class LikeBurstState {
     /** The like button's scale: 1 at rest, kicked when a heart/thumb lands. */
     internal val landing = Animatable(1f)
 
+    /** The play or pause icon that pulses where a double tap paused or resumed the song; every new one restarts it. */
+    internal var pulseId by mutableIntStateOf(0)
+    internal var pulseCenter: Offset = Offset.Zero
+    internal var pulsePlaying: Boolean = false
+
+    /** Shows the pulse at the last touch, [nowPlaying] says whether the song has just started or has just stopped. */
+    internal fun pulsePlayPause(nowPlaying: Boolean) {
+        pulseCenter = lastTouch ?: Offset(windowSize.width / 2f, windowSize.height / 2f)
+        pulsePlaying = nowPlaying
+        pulseId++
+    }
+
     /** Where the last finger went down, in window coordinates: a heart with no button to leave from starts there. */
     internal var lastTouch: Offset? = null
 
@@ -437,6 +449,7 @@ fun LikeBurstOverlay(state: LikeBurstState, modifier: Modifier = Modifier) {
                 state.windowSize = Size(it.size.width.toFloat(), it.size.height.toFloat())
             },
     ) {
+        PausePulseLayer(state, windowOffset)
         if (!hasFlights || heart == null || heartParticle == null || thumb == null || thumbParticle == null) return@Box
         for (flight in state.flights) {
             key(flight.id) {

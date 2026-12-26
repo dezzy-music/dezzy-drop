@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="builtin_module_account_region">Twojego konta</string>
+    <string name="builtin_module_account_region_description">Przeszukuje katalog kraju Twojego konta Apple</string>
+    <string name="builtin_module_apple_aac_description">Standardowy strumień stereo Apple Music</string>
+    <string name="builtin_module_apple_description">Odtwarza subskrypcję Apple Music w Dezzy w AAC 256 z pełnymi efektami Audio Lab</string>
+    <string name="builtin_module_apple_he_description">Jedna czwarta danych, na wolne lub limitowane sieci</string>
+    <string name="builtin_module_jiosaavn_description">Katalog JioSaavn w AAC do 320 kbps bez konta. Najmocniejszy w muzyce indyjskiej</string>
+    <string name="builtin_module_monochrome_description">Bezstratny FLAC dla każdego utworu w Monochrome, bez konta, z efektami Audio Lab</string>
+    <string name="builtin_module_region">Region</string>
+    <string name="builtin_module_region_description">Przeszukuje katalog %1$s. Utwory bez licencji w kraju konta mogą być odrzucone</string>
+    <string name="builtin_module_saavn_160_description">Połowa danych, nadal czysty dźwięk</string>
+    <string name="builtin_module_saavn_320_description">Najlepsza jakość JioSaavn; 160 dla utworów bez wersji 320</string>
+    <string name="builtin_module_saavn_96_description">Na wolne lub limitowane sieci</string>
+    <string name="builtin_module_spotify_description">Łączy konto Spotify dla playlist, zapisanych albumów, historii, kopiowania linków i Canvas</string>
+    <string name="builtin_module_stream">Strumień</string>
+</resources>

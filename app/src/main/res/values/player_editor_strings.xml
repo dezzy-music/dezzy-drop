@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pe_slot_cover">Cover</string>
+    <string name="pe_slot_title">Title</string>
+    <string name="pe_slot_buttons">Buttons</string>
+    <string name="pe_slot_extras">Shortcuts</string>
+    <string name="pe_slot_background">Background</string>
+    <string name="pe_cover_square">Square</string>
+    <string name="pe_cover_round_disc">Record with the cover on its label</string>
+    <string name="pe_cover_disc_cover">Record printed with the cover</string>
+    <string name="pe_cover_turntable">Turntable</string>
+    <string name="pe_cover_canvas">Animated cover</string>
+    <string name="pe_title_left">Left</string>
+    <string name="pe_title_center">Centred</string>
+    <string name="pe_title_big">Big</string>
+    <string name="pe_buttons_round">Round</string>
+    <string name="pe_extras_icons">Icons</string>
+    <string name="pe_extras_volume">Volume</string>
+    <string name="pe_extras_none">None</string>
+    <string name="pe_bg_blur">Blurred cover</string>
+    <string name="pe_bg_gradient">Cover gradient</string>
+    <string name="pe_bg_canvas">Animated cover</string>
+    <string name="pe_bg_black">Black</string>
+    <string name="pe_original">The original</string>
+    <string name="pe_tag_dezzy">Dezzy</string>
+    <string name="pe_tag_mochy">Mochy</string>
+    <string name="pe_reset_all">Reset everything</string>
+    <string name="pe_part_desc">%1$s, tap to change</string>
+    <string name="pe_choice_desc">%1$s, from %2$s</string>
+    <string name="pe_sample_title">Song title</string>
+    <string name="pe_sample_artist">Artist</string>
+    <string name="pe_kind_player">player</string>
+    <string name="pe_share">Share</string>
+    <string name="pe_save_mine">Save in My players</string>
+    <string name="pe_name_title">Name your player</string>
+    <string name="pe_name_default">My player</string>
+    <string name="pe_share_note">Only the design is shared, not the song.</string>
+    <string name="pe_my_players">My players</string>
+    <string name="pe_my_players_empty">Nothing here yet. Design a player in its editor and save it to find it here.</string>
+    <string name="pe_saved">Saved in My players</string>
+    <string name="pe_full">My players is full. Delete one to save another.</string>
+    <string name="pe_use">Use this one</string>
+    <string name="pe_used">Player changed</string>
+    <string name="pe_rename">Rename</string>
+    <string name="pe_delete">Delete</string>
+    <string name="pe_delete_ask">Delete %1$s?</string>
+    <string name="pe_received_title">A player was shared with you</string>
+    <string name="pe_received_hint">Nothing changes until you tap Use this one.</string>
+    <string name="pe_made_of">Made of</string>
+    <string name="pe_origin_item" translatable="false">%1$s · %2$s</string>
+</resources>

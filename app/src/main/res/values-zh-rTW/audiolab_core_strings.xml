@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lab_audio_effect">音效</string>
+    <string name="lab_effect_mono">單聲道</string>
+    <string name="lab_effect_reverb">殘響</string>
+    <string name="lab_effect_spatial">空間音訊</string>
+    <string name="lab_effect_stage">3D 模擬</string>
+    <string name="lab_effect_surround">環繞</string>
+    <string name="lab_fx_and_other">及其他 %1$d 項</string>
+    <string name="lab_fx_on">開</string>
+    <string name="lab_quality_apple_music">Apple Music · AAC</string>
+    <string name="lab_quality_monochrome">Monochrome · 無損</string>
+    <string name="lab_quality_youtube">YouTube · %1$s</string>
+    <string name="lab_status_all_off">全部關閉</string>
+    <string name="lab_status_off">關</string>
+    <string name="lab_transition">轉場</string>
+    <string name="lab_transition_crossmix">CrossMix</string>
+    <string name="preset_delete_body">刪除後無法復原，但目前的聲音設定會保留不變。</string>
+    <string name="preset_sheet_delete">刪除預設</string>
+    <string name="preset_sheet_edit">編輯預設</string>
+    <string name="preset_sheet_new">新增預設</string>
+    <string name="preset_sheet_taken">已有名稱相同的預設</string>
+</resources>

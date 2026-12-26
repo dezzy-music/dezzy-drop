@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="car_couldnt_load">Nie udało się załadować. Sprawdź połączenie i spróbuj ponownie.</string>
+    <string name="car_home_empty">Puść kilka utworów na telefonie, a pojawią się tutaj!</string>
+    <string name="car_list_empty">Jeszcze nic tu nie ma.</string>
+    <string name="car_lyrics_none">Brak tekstu dla tego utworu.</string>
+    <string name="car_lyrics_on_player">Na odtwarzaczu</string>
+    <string name="car_lyrics_player_off">Tekst na odtwarzaczu jest wyłączony.</string>
+    <string name="car_lyrics_player_on">tekst może teraz pokazywać się na odtwarzaczu podczas jazdy (beta!)</string>
+    <string name="car_pair_code">Kod parowania</string>
+    <string name="car_pair_connected">Połączono z %1$s</string>
+    <plurals name="car_pair_connected_more">
+        <item quantity="one">Połączono z %1$s i %2$d innym telefonem</item>
+        <item quantity="few">Połączono z %1$s i %2$d innymi telefonami</item>
+        <item quantity="many">Połączono z %1$s i %2$d innymi telefonami</item>
+        <item quantity="other">Połączono z %1$s i %2$d innego telefonu</item>
+    </plurals>
+    <string name="car_pair_getting_code">Generowanie kodu…</string>
+    <string name="car_pair_how">Jak sparować</string>
+    <string name="car_pair_status">Status</string>
+    <string name="car_pair_steps">Na drugim telefonie otwórz Dezzy i idź do Ustawienia › Integracja urządzeń › Dodaj urządzenie, a potem wpisz ten kod. Oba telefony muszą być w tym samym Wi-Fi.</string>
+    <string name="car_pair_waiting">Niepołączono. Oczekiwanie na telefon.</string>
+    <string name="car_recent_empty">Odtwarzane utwory pojawią się tutaj.</string>
+    <string name="car_recent_lists">Albumy i playlisty</string>
+    <string name="car_tab_recent">Ostatnie</string>
+</resources>

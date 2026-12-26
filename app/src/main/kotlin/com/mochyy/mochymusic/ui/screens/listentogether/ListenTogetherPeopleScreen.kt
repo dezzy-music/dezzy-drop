@@ -2,7 +2,6 @@
 
 package com.mochyy.mochymusic.ui.screens.listentogether
 
-import android.content.Intent
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
@@ -51,6 +50,9 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavController
 import com.mochyy.mochymusic.R
+import com.mochyy.mochymusic.ui.player.share.item.ItemShare
+import com.mochyy.mochymusic.ui.player.share.item.ShareItem
+import com.mochyy.mochymusic.ui.player.share.item.ShareKind
 import com.mochyy.mochymusic.listentogether.UserInfo
 import kotlin.math.PI
 import kotlin.math.cos
@@ -126,8 +128,15 @@ fun ListenTogetherPeopleScreen(navController: NavController, viewModel: ListenTo
                     R.drawable.share,
                     stringResource(R.string.lt_share_code),
                     {
-                        val send = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, shareText)
-                        context.startActivity(Intent.createChooser(send, null).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+                        ItemShare.open(
+                            ShareItem(
+                                kind = ShareKind.ROOM,
+                                title = context.getString(R.string.lt_title),
+                                code = state.roomCode,
+                                open = mapOf("c" to state.roomCode),
+                                text = shareText,
+                            ),
+                        )
                     },
                     container = Color.White,
                     tint = Color.Black,

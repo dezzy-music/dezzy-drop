@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="player_double_tap_cover">Podwójne stuknięcie w okładkę</string>
+    <string name="player_double_tap_like">Polub utwór</string>
+    <string name="player_double_tap_like_desc">Wysyła serduszko i lubi utwór; nigdy nie cofa polubienia</string>
+    <string name="player_double_tap_nothing">Nic</string>
+    <string name="player_double_tap_nothing_desc">Podwójne stuknięcie nic nie robi</string>
+    <string name="player_double_tap_pause">Wstrzymaj lub wznów</string>
+    <string name="player_double_tap_pause_desc">Wstrzymuje lub wznawia muzykę</string>
+</resources>

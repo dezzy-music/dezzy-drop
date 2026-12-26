@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="byos_import_pack">匯入 .mochypck</string>
+    <string name="byos_no_pack_body">在你加入用於串流、搜尋、封面或歌詞的 .mochypck 來源包之前，Dezzy 會以本機離線模式執行。</string>
+    <string name="byos_no_pack_title">尚未安裝來源包</string>
+    <string name="byos_offline_badge">本機離線模式</string>
+    <string name="byos_open_modules">管理模組與來源包</string>
+    <string name="cipher_byos_cleared">已清除目前來源包中的串流引擎快取。</string>
+    <string name="cipher_byos_desc">串流解密與播放器指令碼位於你安裝的 .mochypck 後端來源包中，而非 Dezzy 核心。</string>
+    <string name="cipher_byos_refresh_done">已要求目前來源包重新預熱串流引擎。</string>
+    <string name="cipher_byos_status_none">未安裝串流來源包</string>
+    <string name="cipher_byos_status_pack">由來源包管理</string>
+    <string name="module_adds_catalog">曲庫與搜尋</string>
+    <string name="module_adds_cover">封面</string>
+    <string name="modules_choose_pack_or_zip">選擇 .mochypck 或 .zip 檔案</string>
+    <plurals name="modules_pack_brings">
+        <item quantity="other">同時新增 %d 個模組</item>
+    </plurals>
+    <string name="modules_pack_community">社群來源包</string>
+    <string name="modules_pack_fingerprint">SHA-256: %1$s</string>
+    <string name="modules_pack_invalid">無法驗證該 .mochypck 檔案：%1$s</string>
+    <string name="modules_pack_module_from_store">來自模組商店</string>
+    <string name="modules_pack_module_in_pack">來源包內附</string>
+    <string name="modules_pack_preinstalled">預先安裝</string>
+    <string name="modules_pack_providers_count">內含 %1$d 個來源</string>
+    <plurals name="modules_pack_remove_modules">
+        <item quantity="other">同時移除它新增的 %d 個模組</item>
+    </plurals>
+    <string name="modules_pack_skipped">未新增 %1$s：%2$s</string>
+    <string name="modules_pack_trust_body">此 .mochypck 並非使用 Dezzy 金鑰簽署。它的程式碼會在隔離沙盒中執行，無法存取你的檔案、登入資料與金鑰，但仍看得到 Dezzy 詢問的內容（例如你搜尋的歌曲）。請只新增你信任的人提供的來源包。</string>
+    <string name="modules_pack_trust_title">要安裝社群來源包嗎？</string>
+    <string name="modules_pack_verified">已驗證的官方來源包</string>
+    <string name="pack_module_broken">新增時發生錯誤</string>
+    <string name="pack_module_have_it">你已經有這個模組了</string>
+    <string name="pack_module_not_a_module">這不是來源包可以新增的項目</string>
+    <string name="pack_module_store_failed">無法從模組商店取得</string>
+    <string name="pack_module_store_signed_out">請先登入模組商店再新增</string>
+</resources>

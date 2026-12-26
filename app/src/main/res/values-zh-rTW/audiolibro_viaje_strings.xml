@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="audiolibro_viaje_chapters">
+        <item quantity="other">%1$d 章</item>
+    </plurals>
+    <string name="audiolibro_viaje_pick">滑動選擇書籍，輕觸開啟</string>
+    <string name="audiolibro_viaje_resume">從第 %1$d 章繼續</string>
+    <string name="audiolibro_viaje_shelf">你的書架</string>
+</resources>

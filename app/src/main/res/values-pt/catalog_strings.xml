@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="catalog_add">Adicionar catálogo</string>
+    <string name="catalog_add_hint">Endereço de outro catalog.json</string>
+    <string name="catalog_add_rejected">Esse endereço não funciona, já está na lista ou atingiste o máximo de catálogos permitidos.</string>
+    <string name="catalog_factory">Catálogo integrado</string>
+    <string name="catalog_from">Catálogo: %1$s</string>
+    <string name="catalog_kind_source">Fontes</string>
+    <string name="catalog_kind_theme">Temas</string>
+    <string name="catalog_sources_body">A loja reúne os módulos destes catálogos do GitHub, sem repetir nenhum. O catálogo integrado pode ser desativado, mas não eliminado.</string>
+    <string name="catalog_sources_title">Fontes do catálogo</string>
+    <string name="catalog_unavailable">Indisponível por agora</string>
+    <string name="catalog_unavailable_short">INDISPONÍVEL</string>
+</resources>

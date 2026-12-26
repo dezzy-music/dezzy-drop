@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="atmosphere_ethereal">Queda etérea</string>
+    <string name="atmosphere_muffled">Abafado</string>
+    <string name="atmosphere_title">Atmosfera</string>
+    <string name="rebound_escaped">ESCAPASTE!</string>
+    <string name="rebound_streak">SÉRIE x%d</string>
+</resources>

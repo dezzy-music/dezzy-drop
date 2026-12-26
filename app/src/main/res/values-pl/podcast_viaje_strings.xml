@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="podcast_viaje_classic">Klasyczna lista</string>
+    <string name="podcast_viaje_door_desc">Drzwi: %1$s</string>
+    <string name="podcast_viaje_doors">Wróć do drzwi</string>
+    <string name="podcast_viaje_hint">Przesuń, żeby zmienić drzwi, stuknij, żeby otworzyć</string>
+    <string name="podcast_viaje_menu">Menu</string>
+    <string name="podcast_viaje_terror">Terror o północy</string>
+    <string name="podcast_viaje_terror_query">horror</string>
+    <string name="podcast_viaje_terror_sub">Tylko dla odważnych</string>
+    <string name="podcast_viaje_wall">Wszystkie drzwi</string>
+    <string name="podcast_viaje_wall_hint">Stuknij drzwi, żeby wybrać, przesuń po więcej</string>
+    <string name="podcast_viaje_word_detective">Detektyw</string>
+    <string name="podcast_viaje_word_onair">Na antenie</string>
+    <string name="podcast_viaje_word_roll">Rzut</string>
+    <string name="podcast_viaje_word_scene">Scena</string>
+    <string name="podcast_viaje_word_take">Ujęcie</string>
+    <string name="podcast_viaje_word_tape">Nie przekraczać</string>
+</resources>

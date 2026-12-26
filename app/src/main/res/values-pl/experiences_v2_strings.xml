@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="expv2_duration">%1$d godz. %2$d min</string>
+    <string name="expv2_no_book">Zacznij książkę i wróć tutaj, aby słuchać dalej.</string>
+    <string name="expv2_no_past">Tutaj pojawi się to, czego słuchałeś rok temu.</string>
+    <string name="expv2_no_week">Posłuchaj trochę, aby zobaczyć swój tydzień.</string>
+    <string name="expv2_one_year">1 rok temu</string>
+    <string name="expv2_resume">KONTYNUUJ SŁUCHANIE</string>
+    <string name="expv2_today_experience">DZIŚ · %1$s</string>
+    <string name="expv2_top_song">Nr 1 w %1$s: %2$s</string>
+    <string name="expv2_world_headline">Co gra\nw %1$d krajach</string>
+    <string name="mapv2_artist_streams">%1$s · %2$s odtworzeń ostatniego dnia</string>
+    <string name="mapv2_checking_music">Szukanie Twojej muzyki na listach…</string>
+    <string name="mapv2_country_empty">Brak dostępnej listy dla tego kraju.</string>
+    <string name="mapv2_country_rank">%1$s · nr %2$d</string>
+    <string name="mapv2_country_top">TOP %1$d · DZIŚ</string>
+    <string name="mapv2_no_matches">Twoich utworów jeszcze nie ma na tych listach. Odkryj światowe numery 1.</string>
+    <string name="mapv2_number_ones">Numery 1</string>
+    <string name="mapv2_offline">Offline</string>
+    <string name="mapv2_play_all">Odtwórz wszystko</string>
+    <string name="mapv2_preparing">Pobieranie utworów…</string>
+    <string name="mapv2_progress">z %1$d krajów</string>
+    <string name="mapv2_saved">Wyświetlanie zapisanych list. Zaktualizują się po powrocie połączenia.</string>
+    <string name="mapv2_today">DZIŚ NA ŚWIECIE</string>
+    <string name="mapv2_try_later">Listy krajowe pojawią się po nawiązaniu połączenia.</string>
+    <string name="mapv2_unavailable">Listy niedostępne</string>
+    <string name="mapv2_unplayable">Nie znaleziono części utworów do odtworzenia.</string>
+    <string name="mapv2_your_music">Twoja muzyka · %1$d</string>
+    <string name="mapv2_youtube_music">YouTube Music</string>
+</resources>

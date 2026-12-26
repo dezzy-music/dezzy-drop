@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="stats_viaje_best_day">Twój najlepszy dzień</string>
+    <string name="stats_viaje_best_month">Twój najlepszy miesiąc</string>
+    <plurals name="stats_viaje_days">
+        <item quantity="one">%1$s dzień</item>
+        <item quantity="few">%1$s dni</item>
+        <item quantity="many">%1$s dni</item>
+        <item quantity="other">%1$s dnia</item>
+    </plurals>
+    <string name="stats_viaje_marbles">Twoja muzyka, kulka po kulce</string>
+    <string name="stats_viaje_night">tego w nocy</string>
+    <string name="stats_viaje_open_artist">Otwórz %1$s</string>
+    <string name="stats_viaje_other_hour">Twoja druga godzina</string>
+    <string name="stats_viaje_rare">prawie nigdy</string>
+    <string name="stats_viaje_streak">najdłuższa seria</string>
+    <string name="stats_viaje_tab_days">Dni</string>
+    <string name="stats_viaje_tab_hours">Godziny</string>
+    <string name="stats_viaje_vs">niż %1$s</string>
+    <string name="stats_viaje_vs_so_far">niż %1$s do tej pory</string>
+</resources>

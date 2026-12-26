@@ -44,9 +44,10 @@ internal fun GlassPlayerStyle(actions: StyleActions, modifier: Modifier, preview
                 OpenSquare(Modifier.fillMaxSize()) { _ ->
                     OpenCover(
                         carousel, track.artwork,
-                        Modifier.fillMaxSize()
-                            .shadow(24.dp, RoundedCornerShape(28.dp), ambientColor = palette[0], spotColor = palette[0])
-                            .clip(RoundedCornerShape(28.dp)),
+                        Modifier.fillMaxSize().squareOnly {
+                            shadow(24.dp, RoundedCornerShape(28.dp), ambientColor = palette[0], spotColor = palette[0])
+                                .clip(RoundedCornerShape(28.dp))
+                        },
                     )
                 }
             },

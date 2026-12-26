@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="intro_face_dezzy_desc">Quente, com as cores da tua música</string>
+    <string name="intro_face_full_hint">Toca num para ver em ecrã inteiro</string>
+    <string name="intro_face_mochy_desc">Preto, vítreo, com uma barra flutuante</string>
+    <string name="intro_face_sub">A mesma aplicação, a mesma música. Só muda o design. Ambos os aspetos funcionam com uma imagem de fundo.</string>
+    <string name="intro_face_swipe">Desliza para ver o outro.</string>
+    <string name="intro_face_title">Como o queres ver?</string>
+    <string name="intro_face_use_dezzy">Usar Dezzy</string>
+    <string name="intro_face_use_mochy">Usar Mochy</string>
+    <string name="intro_lang_az">Azerbaijano</string>
+    <string name="intro_lang_de">Alemão</string>
+    <string name="intro_lang_phone">Idioma do telemóvel</string>
+    <string name="intro_lang_ru">Russo</string>
+    <string name="intro_lang_sub">Podes mudar quando quiseres.</string>
+    <string name="intro_lang_title">Que idioma falamos?</string>
+    <string name="intro_look_image">A tua imagem</string>
+    <string name="intro_look_image_failed">Não foi possível usar essa imagem. Tenta outra.</string>
+    <string name="intro_look_sub">Fundo e cor. Ou salta e continua.</string>
+    <string name="intro_look_title">Torna-o teu</string>
+</resources>

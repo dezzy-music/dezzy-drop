@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_np_2x2">Teraz gra 2×2</string>
+    <string name="widget_np_4x1">Teraz gra 4×1</string>
+    <string name="widget_np_4x2">Teraz gra 4×2</string>
+    <string name="widget_np_description">Karta teraz granego utworu z przyciskami wstecz, graj i dalej</string>
+    <string name="widget_np_lyrics_loading">Szukanie tekstu…</string>
+    <string name="widget_np_lyrics_not_synced">Tekst tego utworu nie jest zsynchronizowany</string>
+    <string name="widget_np_pill_description">Wąska pigułka z polubieniem, odtwarzaniem i powtarzaniem</string>
+    <string name="widget_np_preview_title_artist">Tytuł utworu - Wykonawca</string>
+    <string name="widget_np_time_zero">00:00</string>
+</resources>

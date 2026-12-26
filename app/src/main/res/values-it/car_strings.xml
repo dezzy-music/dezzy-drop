@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="car_couldnt_load">Impossibile caricare. Controlla la connessione e riprova.</string>
+    <string name="car_home_empty">Ascolta qualche brano sul telefono e le tue scelte appariranno qui!</string>
+    <string name="car_list_empty">Ancora nulla qui.</string>
+    <string name="car_lyrics_none">Nessun testo per questo brano.</string>
+    <string name="car_lyrics_on_player">Sul lettore</string>
+    <string name="car_lyrics_player_off">I testi sul lettore sono spenti.</string>
+    <string name="car_lyrics_player_on">ora i testi possono comparire sul lettore mentre guidi — è in beta!</string>
+    <string name="car_pair_code">Codice di abbinamento</string>
+    <string name="car_pair_connected">Connesso a %1$s</string>
+    <plurals name="car_pair_connected_more">
+        <item quantity="one">Connesso a %1$s e %2$d altro telefono</item>
+        <item quantity="other">Connesso a %1$s e %2$d altri telefoni</item>
+    </plurals>
+    <string name="car_pair_getting_code">Preparazione codice…</string>
+    <string name="car_pair_how">Come abbinare</string>
+    <string name="car_pair_steps">Sull\'altro telefono apri Dezzy → Impostazioni › Integrazione dispositivi › Aggiungi dispositivo, poi inserisci il codice. Entrambi sulla stessa Wi-Fi.</string>
+    <string name="car_pair_waiting">Non connesso. In attesa di un telefono.</string>
+    <string name="car_recent_empty">I brani che ascolti appariranno qui.</string>
+    <string name="car_recent_lists">Album e playlist</string>
+    <string name="car_tab_recent">Recenti</string>
+</resources>

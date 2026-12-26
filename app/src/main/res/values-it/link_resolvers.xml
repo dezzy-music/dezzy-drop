@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="link_resolvers_add">Aggiungi risolutore</string>
+    <string name="link_resolvers_custom_endpoint">Indirizzo, es. https://kurl.example.workers.dev</string>
+    <string name="link_resolvers_custom_title">Risolutore compatibile Kurl</string>
+    <string name="link_resolvers_failed">Non riuscito, riprova</string>
+    <string name="link_resolvers_kurl_public">Istanza pubblica Kurl</string>
+    <string name="link_resolvers_remove">Rimuovi</string>
+    <string name="link_resolvers_restore">Ripristina predefiniti</string>
+    <string name="link_resolvers_self_host">Ospita il tuo Kurl (GitHub)</string>
+    <string name="link_resolvers_sheet_hint">Provati dall\'alto in basso finché uno trova la traccia. Tieni premuto e trascina per riordinare.</string>
+    <string name="link_resolvers_sheet_title">Risolutori link</string>
+    <string name="link_resolvers_test">Prova</string>
+    <string name="link_resolvers_testing">Verifica…</string>
+    <string name="link_resolvers_works">Funziona</string>
+    <string name="settings_link_resolvers_desc">%1$d di %2$d attivi, provati dall\'alto in basso</string>
+    <string name="settings_link_resolvers_title">Risolutori link</string>
+    <string name="settings_share_streaming_desc">Aggiunge una riga al menu condividi. Invia il link ai risolutori scelti qui sotto.</string>
+    <string name="settings_share_streaming_title">Condividi su app di streaming</string>
+    <string name="streaming_share_another">Scegli un altro servizio</string>
+    <string name="streaming_share_approximate">Approssimativo: apre una ricerca su %1$s, non la traccia esatta</string>
+    <string name="streaming_share_chooser">Condividi link</string>
+    <string name="streaming_share_copied">Link %1$s copiato</string>
+    <string name="streaming_share_finding">Ricerca traccia…</string>
+    <string name="streaming_share_found_by">Trovato da %1$s</string>
+    <string name="streaming_share_local_file">I link streaming non sono disponibili per i file locali. Scegli una traccia online.</string>
+    <string name="streaming_share_no_resolver">Nessun risolutore attivo. Attivane uno in Impostazioni sotto Condividi su app di streaming.</string>
+    <string name="streaming_share_not_found">Impossibile trovare questa traccia su %1$s.</string>
+    <string name="streaming_share_offline">Risolutori non raggiungibili. Controlla la connessione e riprova.</string>
+    <string name="streaming_share_subtitle">Trova questa traccia su un altro servizio</string>
+    <string name="streaming_share_tile">App di streaming</string>
+    <string name="streaming_share_tile_hint">Spotify, Apple Music e altro</string>
+    <string name="streaming_share_title">Condividi su app di streaming</string>
+</resources>

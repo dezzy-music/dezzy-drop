@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="player_double_tap_cover">कवर पर डबल टैप</string>
+    <string name="player_double_tap_pause">रोकें या फिर चलाएँ</string>
+    <string name="player_double_tap_like">गाना पसंद करें</string>
+    <string name="player_double_tap_nothing">कुछ नहीं</string>
+    <string name="player_double_tap_pause_desc">संगीत को रोकता या फिर चलाता है</string>
+    <string name="player_double_tap_like_desc">दिल भेजकर गाना पसंद करता है; पसंद कभी हटाई नहीं जाती</string>
+    <string name="player_double_tap_nothing_desc">डबल टैप कुछ नहीं करता</string>
+</resources>

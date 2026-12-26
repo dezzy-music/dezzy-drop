@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="player_double_tap_cover">Doble toque en la carátula</string>
+    <string name="player_double_tap_pause">Pausar o reanudar</string>
+    <string name="player_double_tap_like">Dar me gusta</string>
+    <string name="player_double_tap_nothing">Nada</string>
+    <string name="player_double_tap_pause_desc">Pausa o reanuda la música</string>
+    <string name="player_double_tap_like_desc">Lanza un corazón y da me gusta a la canción; nunca quita un me gusta</string>
+    <string name="player_double_tap_nothing_desc">El doble toque no hace nada</string>
+</resources>

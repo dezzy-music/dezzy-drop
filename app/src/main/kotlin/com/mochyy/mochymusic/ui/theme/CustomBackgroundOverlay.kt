@@ -1,11 +1,9 @@
 package com.mochyy.mochymusic.ui.theme
 
 import android.content.Context
-import android.os.Build
 import android.os.PowerManager
 import android.os.SystemClock
 import android.provider.Settings
-import android.view.TextureView
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Spacer
@@ -28,14 +26,9 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.viewinterop.AndroidView
-import androidx.core.net.toUri
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
-import androidx.media3.common.MediaItem
-import androidx.media3.common.Player
-import androidx.media3.exoplayer.ExoPlayer
 import coil3.compose.AsyncImage
 import com.mochyy.mochymusic.LocalAppContentObscured
 import java.io.File
@@ -54,8 +47,15 @@ fun CustomBackgroundOverlay(
 
     val cfg by CustomBackgroundStore.config.collectAsState()
     val path = cfg.localFilePath
-    val there = remember(path, cfg.enabled) { cfg.enabled && !path.isNullOrBlank() && File(path).exists() }
-    if (!there || path == null) return
+    val there = remember(path, cfg.enabled, cfg.live, cfg.clip) {
+        when {
+            !cfg.shows -> false
+            cfg.live == BgLive.SONG -> true
+            cfg.live == BgLive.CLIP -> cfg.clip?.let { File(it.path).exists() } == true
+            else -> path != null && File(path).exists()
+        }
+    }
+    if (!there) return
     val obscured = LocalAppContentObscured.current
 
     var isForeground by remember { mutableStateOf(true) }
@@ -80,17 +80,16 @@ fun CustomBackgroundOverlay(
         }.getOrDefault(false)
     }
 
-    val accentColor = remember(cfg.extractedAccentArgb, cfg.useBgColors) {
-        if (cfg.useBgColors && cfg.extractedAccentArgb != null) {
-            Color(cfg.extractedAccentArgb!!)
-        } else {
-            Color(0xFFFFB38F)
-        }
+    val tint = rememberWallpaperTint(cfg)
+    val accentColor = when {
+        tint != null -> accentFrom(tint, dark = true)
+        cfg.live == BgLive.NONE && cfg.useBgColors && cfg.extractedAccentArgb != null -> Color(cfg.extractedAccentArgb!!)
+        else -> Color(0xFFFFB38F)
     }
 
     // the halo's strength, moved about 15 times a second and only read while drawing: each change repaints the app and the frosted bars over it,
     // and between two steps it moves less than one shade, so a faster clock only cost frames. it rests under the player
-    val playingNow by rememberUpdatedState(isMusicPlaying)
+    val playingNow by rememberUpdatedState(if (cfg.live == BgLive.SONG) ({ SongBackdrop.playing }) else isMusicPlaying)
     val breathing = remember { mutableFloatStateOf(0f) }
     LaunchedEffect(cfg.musicBreathing, reduceMotion, isForeground, obscured) {
         if (!cfg.musicBreathing || reduceMotion || !isForeground) {
@@ -115,40 +114,19 @@ fun CustomBackgroundOverlay(
             verticalBias = (cfg.focalY * 2f - 1f).coerceIn(-1f, 1f),
         )
 
-        if (cfg.mediaType == CustomBgMediaType.VIDEO && path.endsWith(".mp4")) {
-            val isPowerSave = powerManager?.isPowerSaveMode == true
-            val shouldPlay = isForeground && !isPowerSave
-            val exo = remember(path, cfg.trimStartMs, cfg.trimEndMs) {
-                ExoPlayer.Builder(context).build().apply {
-                    volume = 0f
-                    repeatMode = Player.REPEAT_MODE_ONE
-                    val mediaItem = MediaItem.Builder()
-                        .setUri(File(path).toUri())
-                        .setClippingConfiguration(
-                            MediaItem.ClippingConfiguration.Builder()
-                                .setStartPositionMs(cfg.trimStartMs.coerceAtLeast(0L))
-                                .setEndPositionMs(cfg.trimEndMs.coerceAtLeast(cfg.trimStartMs + 1000L))
-                                .build()
-                        )
-                        .build()
-                    setMediaItem(mediaItem)
-                    prepare()
-                }
-            }
-            LaunchedEffect(exo, shouldPlay, obscured) {
-                // under the player nobody sees it, and each of its frames repainted the whole app
-                snapshotFlow { shouldPlay && !obscured.value }.collect { if (it) exo.play() else exo.pause() }
-            }
-            DisposableEffect(exo) {
-                onDispose { exo.release() }
-            }
-            AndroidView(
-                factory = { ctx ->
-                    TextureView(ctx).also { tv -> exo.setVideoTextureView(tv) }
-                },
-                modifier = Modifier.fillMaxSize(),
-            )
-        } else {
+        val isPowerSave = powerManager?.isPowerSaveMode == true
+        val shouldPlay = isForeground && !isPowerSave
+        val clip = cfg.clip
+        // under the player nobody sees it, and each of its frames repainted the whole app
+        val running = { shouldPlay && !obscured.value }
+        if (cfg.live == BgLive.SONG) {
+            val covered by obscured
+            SongBackdropLayer(cfg, moving = shouldPlay && !covered && !reduceMotion)
+        } else if (cfg.live == BgLive.CLIP && clip != null) {
+            LoopingVideo(clip.path, clip.startMs, clip.endMs, clip.focalX, clip.focalY, running, meltLoop = true)
+        } else if (path != null && cfg.mediaType == CustomBgMediaType.VIDEO && path.endsWith(".mp4")) {
+            LoopingVideo(path, cfg.trimStartMs, cfg.trimEndMs, cfg.focalX, cfg.focalY, running)
+        } else if (path != null) {
             AsyncImage(
                 model = File(path),
                 contentDescription = null,
@@ -160,18 +138,24 @@ fun CustomBackgroundOverlay(
 
         // Local scrim behind top titles & bottom bars so text maintains 4.5:1 contrast
         val scrim = cfg.scrimStrength.coerceIn(0f, 0.85f)
-        Box(
-            modifier = Modifier
-                .fillMaxSize()
-                .background(
-                    Brush.verticalGradient(
-                        0.00f to Color.Black.copy(alpha = (scrim + 0.18f).coerceAtMost(0.9f)),
-                        0.32f to Color.Black.copy(alpha = scrim * 0.28f),
-                        0.68f to Color.Black.copy(alpha = scrim * 0.18f),
-                        1.00f to Color.Black.copy(alpha = (scrim + 0.16f).coerceAtMost(0.88f)),
-                    )
-                )
-        )
+        val palette = LocalAppPalette.current
+        val veil = if (cfg.live != BgLive.NONE && !palette.isDark) {
+            // dark letters on a light page: the picture is washed with the page's own colour instead of darkened
+            Brush.verticalGradient(
+                0.00f to palette.page.copy(alpha = (0.62f + scrim * 0.35f).coerceAtMost(0.94f)),
+                0.32f to palette.page.copy(alpha = 0.48f + scrim * 0.35f),
+                0.68f to palette.page.copy(alpha = 0.52f + scrim * 0.35f),
+                1.00f to palette.page.copy(alpha = (0.64f + scrim * 0.35f).coerceAtMost(0.94f)),
+            )
+        } else {
+            Brush.verticalGradient(
+                0.00f to Color.Black.copy(alpha = (scrim + 0.18f).coerceAtMost(0.9f)),
+                0.32f to Color.Black.copy(alpha = scrim * 0.28f),
+                0.68f to Color.Black.copy(alpha = scrim * 0.18f),
+                1.00f to Color.Black.copy(alpha = (scrim + 0.16f).coerceAtMost(0.88f)),
+            )
+        }
+        Box(Modifier.fillMaxSize().background(veil))
 
         // Subtle music-breathing halo when enabled
         if (cfg.musicBreathing) {

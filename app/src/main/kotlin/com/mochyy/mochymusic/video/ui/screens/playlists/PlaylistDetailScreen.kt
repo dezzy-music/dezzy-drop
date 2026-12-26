@@ -37,6 +37,9 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.mochyy.mochymusic.R
+import com.mochyy.mochymusic.ui.player.share.item.ItemShare
+import com.mochyy.mochymusic.ui.player.share.item.ShareItem
+import com.mochyy.mochymusic.ui.player.share.item.ShareKind
 import com.mochyy.mochymusic.video.data.model.Video
 import com.mochyy.mochymusic.video.player.queue.QueuePageSource
 import com.mochyy.mochymusic.video.ui.components.library.PlaylistDetailTopBar
@@ -208,7 +211,16 @@ fun PlaylistDetailScreen(
             onAddAll = { dialog = PlaylistDialog.AddAll },
             onShare = {
                 if (!isUserCreated) {
-                    sharePlaylist(context, viewModel.playlistId, uiState.playlistName, shareLinkOnly)
+                    val playlistLink = "https://www.youtube.com/playlist?list=${viewModel.playlistId}"
+                    ItemShare.open(
+                        ShareItem(
+                            kind = ShareKind.PLAYLIST,
+                            title = uiState.playlistName,
+                            imageUrl = "https://i.ytimg.com/vi/${displayVideos.firstOrNull()?.id ?: ""}/hqdefault.jpg".takeIf { displayVideos.isNotEmpty() },
+                            publicLink = playlistLink,
+                            text = playlistLink,
+                        ),
+                    )
                 } else {
                     scope.launch {
                         val file = viewModel.shareableFile()

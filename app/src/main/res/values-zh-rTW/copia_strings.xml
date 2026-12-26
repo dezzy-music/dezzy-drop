@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="copia_counts">%1$d 份播放清單、%2$d 首歌曲</string>
+    <string name="copia_failed">傳輸中斷。電腦重新上線後會繼續。</string>
+    <string name="copia_last">上次備份：%1$s</string>
+    <string name="copia_never">等待首次備份</string>
+    <string name="copia_now">立即複製</string>
+    <string name="copia_off">已關閉。不會複製任何資料。</string>
+    <string name="copia_running">正在複製… %1$d/%2$d</string>
+    <string name="copia_toggle_sub">將播放清單、已儲存的歌曲、專輯、藝人、記錄、電台、Podcast 與有聲書複製到電腦，之後只同步變更。絕不包含密碼或金鑰。</string>
+    <string name="copia_toggle_title">備份整個手機的音樂庫</string>
+    <string name="sigue_moved_sub">輕觸移回</string>
+    <string name="sigue_moved_title">已移至電腦</string>
+</resources>

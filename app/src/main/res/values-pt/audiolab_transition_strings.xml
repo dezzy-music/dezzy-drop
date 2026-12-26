@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="xmix_art_transition">Transição da capa</string>
+    <string name="xmix_art_transition_desc">A capa aparece gradualmente enquanto as músicas se misturam</string>
+    <string name="xmix_auto">Crossfade automático</string>
+    <string name="xmix_auto_desc">Uma mistura suave de %1$d segundos entre cada música e a seguinte</string>
+    <string name="xmix_back">Audio Lab</string>
+    <string name="xmix_choose_effect">Escolhe um efeito</string>
+    <string name="xmix_crossmix">CrossMix</string>
+    <string name="xmix_crossmix_desc">Estilo DJ: lê o andamento, as batidas, o tom, a energia e onde está a voz de cada música, depois escolhe uma de 27 transições que encaixa para duas vozes nunca se sobreporem</string>
+    <string name="xmix_crossmix_desc_unavailable">Ainda a ser afinado, por isso ainda não pode ser ligado. Misturas estilo DJ que leem andamento, batidas, tom e voz de cada música</string>
+    <string name="xmix_effect_echo">Eco</string>
+    <string name="xmix_effect_far_away">Desvanecer ao longe</string>
+    <string name="xmix_effect_filter">Varrimento de filtro</string>
+    <string name="xmix_effect_reverb">Banho de reverberação</string>
+    <string name="xmix_effect_rewind">Recuo</string>
+    <string name="xmix_effect_tape_stop">Paragem de fita</string>
+    <string name="xmix_fade_enable">Ativar fade</string>
+    <string name="xmix_fade_enable_desc">Suaviza a música ao pausar ou saltar e ao retomar a reprodução</string>
+    <string name="xmix_gapless">Manter álbuns contínuos intactos</string>
+    <string name="xmix_gapless_desc">As faixas do álbum que seguem diretamente umas às outras tocam sem mistura</string>
+    <string name="xmix_layered_effect">Efeito em camadas</string>
+    <string name="xmix_layered_effect_desc">Um efeito CrossMix por cima do fade, como uma cauda de eco ou o disco a rodar para trás</string>
+    <string name="xmix_manual">Crossfade manual</string>
+    <string name="xmix_manual_desc">Definir crossfade personalizado</string>
+    <string name="xmix_mini_art_transition">Transição da capa no minileitor</string>
+    <string name="xmix_mini_art_transition_desc">O mesmo no minileitor</string>
+    <string name="xmix_off_desc">Sem graça, sem graça, sem graça</string>
+    <string name="xmix_test_title">Testar nesta música</string>
+    <string name="xmix_transport_title">Transição de pausa, reprodução, avanço e recuo</string>
+</resources>

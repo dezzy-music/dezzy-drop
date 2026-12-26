@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="xmix_art_transition">Przejście okładki</string>
+    <string name="xmix_art_transition_desc">Okładka płynnie przenika podczas miksowania</string>
+    <string name="xmix_auto">Automatyczny crossfade</string>
+    <string name="xmix_auto_desc">Płynne %1$d-sekundowe przejście między każdym utworem</string>
+    <string name="xmix_back">Audio Lab</string>
+    <string name="xmix_choose_effect">Wybierz efekt</string>
+    <string name="xmix_crossmix">CrossMix</string>
+    <string name="xmix_crossmix_desc">Styl DJ: bada tempo, bity, tonację, energię i wokal, a potem wybiera jedno z 27 przejść, żeby dwa wokale nie śpiewały naraz</string>
+    <string name="xmix_crossmix_desc_unavailable">Jeszcze dostrajane, więc nie można jeszcze włączyć. Miksy w stylu DJ analizujące tempo, bity, tonację i wokal</string>
+    <string name="xmix_effect_echo">Echo</string>
+    <string name="xmix_effect_far_away">Oddalenie</string>
+    <string name="xmix_effect_filter">Przejście filtrem</string>
+    <string name="xmix_effect_reverb">Fala pogłosu</string>
+    <string name="xmix_effect_rewind">Przewinięcie</string>
+    <string name="xmix_effect_tape_stop">Zatrzymanie taśmy</string>
+    <string name="xmix_fade_enable">Włącz wyciszanie</string>
+    <string name="xmix_fade_enable_desc">Łagodnie ścisza przy pauzie lub pomijaniu i zgłaśnia przy odtwarzaniu</string>
+    <string name="xmix_gapless">Zachowaj albumy bez przerw</string>
+    <string name="xmix_gapless_desc">Utwory łączące się na albumie grają bez miksu</string>
+    <string name="xmix_layered_effect">Efekt warstwowy</string>
+    <string name="xmix_layered_effect_desc">Efekt CrossMix nałożony na wyciszenie, np. echo albo cofnięcie płyty</string>
+    <string name="xmix_manual">Ręczny crossfade</string>
+    <string name="xmix_manual_desc">Ustaw własny crossfade</string>
+    <string name="xmix_mini_art_transition">Przejście okładki w miniodtwarzaczu</string>
+    <string name="xmix_mini_art_transition_desc">To samo w miniodtwarzaczu</string>
+    <string name="xmix_off_desc">Nuda, nuda, nuda</string>
+    <string name="xmix_test_title">Przetestuj na tym utworze</string>
+    <string name="xmix_title">Crossfade</string>
+    <string name="xmix_transport_title">Przejście pauzy, odtwarzania, następnego i poprzedniego</string>
+</resources>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="player_double_tap_cover">نقر مزدوج على الغلاف</string>
+    <string name="player_double_tap_pause">إيقاف مؤقت أو متابعة</string>
+    <string name="player_double_tap_like">الإعجاب بالأغنية</string>
+    <string name="player_double_tap_nothing">لا شيء</string>
+    <string name="player_double_tap_pause_desc">يوقف الموسيقى مؤقتًا أو يتابع تشغيلها</string>
+    <string name="player_double_tap_like_desc">يرسل قلبًا ويعجب بالأغنية؛ ولا يزيل الإعجاب أبدًا</string>
+    <string name="player_double_tap_nothing_desc">النقر المزدوج لا يفعل شيئًا</string>
+</resources>

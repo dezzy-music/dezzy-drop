@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="intro_color_neutral">Neutralny</string>
+    <string name="intro_color_ocean">Ocean</string>
+    <string name="intro_color_song">Utwór</string>
+    <string name="intro_face_dezzy_desc">Ciepły, w kolorach Twojej muzyki</string>
+    <string name="intro_face_full_hint">Stuknij, aby zobaczyć na pełnym ekranie</string>
+    <string name="intro_face_mochy_desc">Czarny, szklany, z pływającym paskiem</string>
+    <string name="intro_face_sub">Ta sama aplikacja, ta sama muzyka. Różni się tylko wygląd. Oba działają z tłem obrazkowym.</string>
+    <string name="intro_face_swipe">Przesuń, aby zobaczyć drugi.</string>
+    <string name="intro_face_title">Jak chcesz, żeby wyglądała?</string>
+    <string name="intro_face_use_dezzy">Użyj Dezzy</string>
+    <string name="intro_face_use_mochy">Użyj Mochy</string>
+    <string name="intro_lang_az">Azerski</string>
+    <string name="intro_lang_de">Niemiecki</string>
+    <string name="intro_lang_en">Angielski</string>
+    <string name="intro_lang_es">Hiszpański</string>
+    <string name="intro_lang_phone">Język telefonu</string>
+    <string name="intro_lang_ru">Rosyjski</string>
+    <string name="intro_lang_sub">Możesz zmienić w dowolnej chwili.</string>
+    <string name="intro_lang_title">W jakim języku mamy rozmawiać?</string>
+    <string name="intro_look_image">Twoje zdjęcie</string>
+    <string name="intro_look_image_failed">Nie udało się użyć tego zdjęcia. Wybierz inne.</string>
+    <string name="intro_look_sub">Tło i kolor. Albo pomiń i idź dalej.</string>
+    <string name="intro_look_title">Dopasuj do siebie</string>
+</resources>

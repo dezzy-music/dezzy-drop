@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bedside_close">Fechar o leitor</string>
+    <string name="bedside_keep_awake">Manter o ecrã ligado</string>
+    <string name="bedside_keep_awake_caption">O telemóvel não entra em suspensão enquanto isto estiver aberto</string>
+    <string name="bedside_like">Gostar</string>
+    <string name="bedside_lock_ask_allow">Permitir</string>
+    <string name="bedside_lock_ask_body">O telemóvel mantém as aplicações fora do ecrã de bloqueio até permitires. No próximo ecrã, ativa \"Mostrar no ecrã de bloqueio\".</string>
+    <string name="bedside_lock_ask_title">Manter o relógio no ecrã de bloqueio?</string>
+    <string name="bedside_lock_blocked">O telemóvel está a bloquear isto</string>
+    <string name="bedside_lock_blocked_caption">Toca para ativar \"Mostrar no ecrã de bloqueio\" para o Dezzy</string>
+    <string name="bedside_lock_blocked_tag">CORRIGIR</string>
+    <string name="bedside_lock_screen">Mostrar no ecrã de bloqueio</string>
+    <string name="bedside_lock_screen_caption">Bloqueia o telemóvel com isto aberto e continua cá quando o ecrã acordar</string>
+    <string name="bedside_rest_caption">Quando o deixas parado</string>
+    <string name="bedside_saver">Proteção de ecrã</string>
+    <string name="bedside_saver_caption">Escurece e move-se um pouco de vez em quando para evitar marcas no ecrã</string>
+    <string name="bedside_sheet_title">Mesa de cabeceira</string>
+    <string name="bedside_tint_cover">Cor da capa</string>
+    <string name="bedside_tint_cover_caption">Tudo assume a cor da capa da música</string>
+    <string name="bedside_tint_off">Manter branco</string>
+    <string name="bedside_tint_off_caption">As cores não mudam</string>
+    <string name="bedside_tint_orange">Laranja quente</string>
+    <string name="bedside_tint_orange_caption">Tudo fica num laranja suave, confortável para olhos cansados</string>
+    <string name="bedside_unlock_to_close">Desbloqueia para fechar o leitor</string>
+</resources>

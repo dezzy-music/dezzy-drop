@@ -91,7 +91,7 @@ internal fun ClassicPlayerStyle(actions: StyleActions, modifier: Modifier, previ
                 OpenSquare(Modifier.fillMaxSize()) { _ ->
                     OpenCover(
                         carousel, track.artwork,
-                        Modifier.fillMaxSize().shadow(18.dp, RoundedCornerShape(22.dp)).clip(RoundedCornerShape(22.dp)),
+                        Modifier.fillMaxSize().squareOnly { shadow(18.dp, RoundedCornerShape(22.dp)).clip(RoundedCornerShape(22.dp)) },
                     )
                 }
             },

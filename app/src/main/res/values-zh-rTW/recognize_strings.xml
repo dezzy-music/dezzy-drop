@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="recognize_another">再辨識一首</string>
+    <string name="recognize_bubble_card_body">在其他應用程式上方顯示懸浮氣泡，需要「顯示在其他應用程式上層」權限。</string>
+    <string name="recognize_bubble_card_title">辨識時顯示氣泡</string>
+    <string name="recognize_bubble_cd_found">%2$s 的 %1$s，輕觸在 Dezzy 開啟。</string>
+    <string name="recognize_bubble_cd_listening">正在辨識音樂。拖曳移動，放至 X 上取消。</string>
+    <string name="recognize_bubble_hint">輕觸在 Dezzy 開啟</string>
+    <string name="recognize_channel_listening">正在辨識音樂</string>
+    <string name="recognize_channel_result">已辨識的歌曲</string>
+    <string name="recognize_clear_title">要刪除所有已辨識歌曲嗎？</string>
+    <string name="recognize_error_body">暫時無法查詢此歌曲，請稍後再試。</string>
+    <string name="recognize_found">找到</string>
+    <string name="recognize_genre">曲風</string>
+    <string name="recognize_history_empty">這裡還沒有內容。辨識一首歌後就會出現在這裡。</string>
+    <string name="recognize_history_no_matches">無相符結果</string>
+    <string name="recognize_history_search">搜尋已辨識的歌曲</string>
+    <string name="recognize_history_title">已辨識的歌曲</string>
+    <string name="recognize_listening_cd">正在聆聽音樂</string>
+    <string name="recognize_listening_hint">將手機靠近音樂來源</string>
+    <string name="recognize_needs_permission">Dezzy 需要麥克風權限才能聆聽</string>
+    <string name="recognize_not_found">無法辨識</string>
+    <string name="recognize_offline">無連線</string>
+    <string name="recognize_open_apple_music">開啟 Apple Music</string>
+    <string name="recognize_open_spotify">開啟 Spotify</string>
+    <string name="recognize_permission_allow">允許麥克風</string>
+    <string name="recognize_permission_body">Dezzy 會聆聽最多 20 秒來辨識歌曲，僅傳送簡短音訊指紋而非原始音訊。離線時聲音會暫存在這支手機上，待連線查詢後刪除。</string>
+    <string name="recognize_permission_denied_hint">麥克風存取已關閉，請在應用程式設定中開啟。</string>
+    <string name="recognize_permission_title">麥克風存取權</string>
+    <string name="recognize_released">發行年份</string>
+    <string name="recognize_result_missing">此結果已不存在</string>
+    <string name="recognize_search_words">以歌詞搜尋</string>
+    <string name="recognize_share_text">%1$s – %2$s</string>
+    <string name="recognize_tile_card_body">在任何應用程式中一鍵辨識音樂。</string>
+    <string name="recognize_tile_card_title">新增至快速設定</string>
+    <string name="recognize_tile_label">辨識音樂</string>
+    <string name="recognize_tip_closer">靠近喇叭一點</string>
+    <string name="recognize_tip_noise">避開周圍人聲與雜訊</string>
+    <string name="recognize_tip_volume">把音樂開大聲點</string>
+    <string name="recognize_tips_title">小撇步</string>
+</resources>

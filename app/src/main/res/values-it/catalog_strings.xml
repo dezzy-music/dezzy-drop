@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="catalog_add">Aggiungi catalogo</string>
+    <string name="catalog_add_hint">Indirizzo di un altro catalog.json</string>
+    <string name="catalog_add_rejected">Questo indirizzo non funziona, è già nella lista o hai raggiunto il limite massimo di cataloghi.</string>
+    <string name="catalog_factory">Catalogo integrato</string>
+    <string name="catalog_from">Catalogo: %1$s</string>
+    <string name="catalog_kind_source">Fonti</string>
+    <string name="catalog_kind_theme">Temi</string>
+    <string name="catalog_remove">Rimuovi</string>
+    <string name="catalog_sources_body">Lo store raccoglie i moduli da questi cataloghi GitHub, senza duplicati. Quello integrato si può disattivare ma non eliminare.</string>
+    <string name="catalog_sources_title">Fonti catalogo</string>
+    <string name="catalog_unavailable">Non disponibile al momento</string>
+    <string name="catalog_unavailable_short">NON DISPONIBILE</string>
+</resources>

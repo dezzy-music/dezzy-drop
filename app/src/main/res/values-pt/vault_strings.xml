@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vault_data_warning">Se limpares os dados do Dezzy ou desinstalares a aplicação, os vídeos no cofre perdem-se. Não são incluídos em cópias de segurança.</string>
+    <string name="vault_delete_body">É eliminado do cofre para sempre. Não pode ser recuperado.</string>
+    <string name="vault_delete_title">Eliminar este vídeo?</string>
+    <string name="vault_deleted">Vídeo eliminado do cofre.</string>
+    <string name="vault_empty_body">Guarda aqui vídeos que nenhum gestor de ficheiros, galeria ou outra aplicação consegue ver. Usa \"Mover para o cofre\" no menu de um vídeo.</string>
+    <string name="vault_empty_title">O teu cofre está vazio</string>
+    <string name="vault_locked_hint">O cofre está bloqueado. Só o Dezzy o consegue abrir, depois de o desbloqueares.</string>
+    <string name="vault_move_failed">Não foi possível mover para o cofre. O original fica onde estava.</string>
+    <string name="vault_move_supporting">Fica encriptado e removido da galeria</string>
+    <string name="vault_move_to">Mover para o cofre</string>
+    <string name="vault_moved">Vídeo movido para o cofre.</string>
+    <string name="vault_moved_count">Vídeos movidos para o cofre: %1$d.</string>
+    <string name="vault_moved_original_kept">O vídeo está no cofre, mas o original não pôde ser eliminado.</string>
+    <string name="vault_ok">OK</string>
+    <string name="vault_pin_confirm_label">Repetir o PIN</string>
+    <string name="vault_pin_create_body">O teu telemóvel não tem bloqueio de ecrã, por isso o cofre usa o próprio PIN (pelo menos 4 dígitos).</string>
+    <string name="vault_pin_create_title">Criar um PIN para o cofre</string>
+    <string name="vault_pin_enter_title">PIN do cofre</string>
+    <string name="vault_pin_label">PIN</string>
+    <string name="vault_pin_mismatch">Os PINs não coincidem ou são demasiado curtos.</string>
+    <string name="vault_pin_wrong">PIN incorreto.</string>
+    <string name="vault_play_failed">Não foi possível reproduzir este vídeo.</string>
+    <string name="vault_save_downloads_body">Os vídeos transferidos ficam encriptados e não aparecem na galeria.</string>
+    <string name="vault_save_downloads_title">Guardar transferências diretamente no cofre</string>
+    <string name="vault_take_out">Tirar do cofre</string>
+    <string name="vault_take_out_failed">Não foi possível tirar o vídeo. Fica no cofre.</string>
+    <string name="vault_taken_out">Feito: o vídeo está em Movies/Dezzy.</string>
+    <string name="vault_title">Cofre</string>
+    <string name="vault_unlock_button">Desbloquear</string>
+    <string name="vault_unlock_failed">Não foi possível desbloquear o cofre.</string>
+    <string name="vault_unlock_subtitle">Confirma que és tu para ver os teus vídeos privados.</string>
+    <string name="vault_unlock_title">Desbloquear o cofre</string>
+</resources>

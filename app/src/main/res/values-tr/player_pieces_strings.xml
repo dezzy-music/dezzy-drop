@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="player_double_tap_cover">Kapağa çift dokunma</string>
+    <string name="player_double_tap_pause">Duraklat veya sürdür</string>
+    <string name="player_double_tap_like">Şarkıyı beğen</string>
+    <string name="player_double_tap_nothing">Hiçbir şey</string>
+    <string name="player_double_tap_pause_desc">Müziği duraklatır veya sürdürür</string>
+    <string name="player_double_tap_like_desc">Kalp gönderir ve şarkıyı beğenir; beğeniyi asla kaldırmaz</string>
+    <string name="player_double_tap_nothing_desc">Çift dokunma hiçbir şey yapmaz</string>
+</resources>

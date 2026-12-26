@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="livetv_tv_close">關閉</string>
+    <string name="livetv_tv_opening">正在電視上開啟…</string>
+    <string name="livetv_tv_timeout">電視開啟此頻道逾時，已保留在手機上播放。</string>
+</resources>

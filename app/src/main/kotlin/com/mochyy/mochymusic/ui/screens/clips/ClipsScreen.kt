@@ -106,6 +106,9 @@ import com.mochyy.mochymusic.LocalDatabase
 import com.mochyy.mochymusic.LocalPlayerAwareWindowInsets
 import com.mochyy.mochymusic.LocalPlayerConnection
 import com.mochyy.mochymusic.R
+import com.mochyy.mochymusic.ui.player.share.item.ItemShare
+import com.mochyy.mochymusic.ui.player.share.item.ShareItem
+import com.mochyy.mochymusic.ui.player.share.item.ShareKind
 import com.mochyy.mochymusic.clips.ClipSong
 import com.mochyy.mochymusic.clips.ClipsCache
 import com.mochyy.mochymusic.clips.loops.LoopsVideo
@@ -765,6 +768,14 @@ internal fun openInLoops(context: Context, clip: LoopsVideo) {
 
 private fun shareClip(context: Context, clip: LoopsVideo) {
     if (clip.url.isBlank()) return
-    val send = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, clip.url)
-    runCatching { context.startActivity(Intent.createChooser(send, null)) }
+    // the clip's page on Loops is not YouTube's, so it only travels as the text, never inside Dezzy's own link
+    ItemShare.open(
+        ShareItem(
+            kind = ShareKind.CLIP,
+            title = clip.displayName.ifBlank { clip.username },
+            subtitle = clip.caption.ifBlank { null },
+            imageUrl = clip.thumbnailUrl,
+            text = clip.url,
+        ),
+    )
 }

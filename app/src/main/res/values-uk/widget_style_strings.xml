@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="customise_widgets">Віджети</string>
+    <string name="wst_add">Додати на головний екран</string>
+    <string name="wst_back">Назад</string>
+    <string name="wst_background">Фон</string>
+    <string name="wst_bg_clear">Прозорий</string>
+    <string name="wst_bg_cover">Обкладинка</string>
+    <string name="wst_bg_dark">Темний</string>
+    <string name="wst_bg_light">Світлий</string>
+    <string name="wst_continue">Продовжити</string>
+    <string name="wst_controls">Керування</string>
+    <string name="wst_cover">Обкладинка</string>
+    <string name="wst_disc">Диск</string>
+    <string name="wst_full_cover">Повна обкладинка</string>
+    <string name="wst_idle_hint">Торкніться, щоб продовжити з %1$s</string>
+    <string name="wst_idle_title">Нічого не грає</string>
+    <string name="wst_like">Вподобати</string>
+    <string name="wst_like_button">Кнопка вподобання</string>
+    <string name="wst_lyrics">Текст пісні</string>
+    <string name="wst_mini">Міні</string>
+    <string name="wst_open">Вибрати віджет</string>
+    <string name="wst_open_desc">Додайте музику на головний екран у вибраному стилі</string>
+    <string name="wst_pause">Пауза</string>
+    <string name="wst_pin_unsupported">Ваш телефон не дозволяє застосункам додавати віджети. Утримуйте головний екран і виберіть Dezzy.</string>
+    <string name="wst_play">Відтворити</string>
+    <string name="wst_polaroid">Полароїд</string>
+    <string name="wst_preview_hint">Ось так це виглядатиме на екрані</string>
+    <string name="wst_progress_bar">Смуга прогресу</string>
+    <string name="wst_recent">Нещодавні</string>
+    <string name="wst_recent_hint">Торкніться, щоб відтворити</string>
+    <string name="wst_recent_title">Слухайте далі</string>
+    <string name="wst_save">Зберегти</string>
+    <string name="wst_shuffle">Перемішати</string>
+    <string name="wst_size_bar">Панель</string>
+    <string name="wst_size_large">Великий</string>
+    <string name="wst_size_square">Квадрат</string>
+    <string name="wst_subtitle">Показує, що грає</string>
+    <string name="wst_title">Стиль віджета</string>
+    <string name="wst_vinyl">Вініл</string>
+</resources>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="car_couldnt_load">無法載入，請檢查網路後再試一次。</string>
+    <string name="car_home_empty">先在手機上播幾首歌，你的精選就會出現在這裡！</string>
+    <string name="car_list_empty">這裡還沒有內容。</string>
+    <string name="car_lyrics_none">這首歌沒有歌詞。</string>
+    <string name="car_lyrics_on_player">在播放器上顯示</string>
+    <string name="car_lyrics_player_off">播放器上的歌詞已關閉。</string>
+    <string name="car_lyrics_player_on">開車時歌詞現在可能會顯示在播放器上（目前為測試版！）</string>
+    <string name="car_pair_code">配對碼</string>
+    <string name="car_pair_connected">已連線至 %1$s</string>
+    <plurals name="car_pair_connected_more">
+        <item quantity="other">已連線至 %1$s 及另外 %2$d 支手機</item>
+    </plurals>
+    <string name="car_pair_getting_code">正在產生配對碼…</string>
+    <string name="car_pair_how">如何配對</string>
+    <string name="car_pair_steps">在另一支手機上開啟 Dezzy，前往「設定 › 裝置整合 › 新增裝置」，然後輸入這組配對碼。兩支手機需連上同一個 Wi-Fi。</string>
+    <string name="car_pair_waiting">未連線。等待手機配對中。</string>
+    <string name="car_recent_empty">你播放的歌曲會出現在這裡。</string>
+    <string name="car_recent_lists">專輯與播放清單</string>
+</resources>

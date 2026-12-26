@@ -60,7 +60,7 @@ internal fun AuroraPlayerStyle(actions: StyleActions, modifier: Modifier, previe
             landscape, insets,
             cover = {
                 OpenSquare(Modifier.fillMaxSize()) { _ ->
-                    OpenCover(carousel, track.artwork, Modifier.fillMaxSize().shadow(20.dp, RoundedCornerShape(20.dp), ambientColor = accent, spotColor = accent).clip(RoundedCornerShape(20.dp)))
+                    OpenCover(carousel, track.artwork, Modifier.fillMaxSize().squareOnly { shadow(20.dp, RoundedCornerShape(20.dp), ambientColor = accent, spotColor = accent).clip(RoundedCornerShape(20.dp)) })
                 }
             },
             controls = {

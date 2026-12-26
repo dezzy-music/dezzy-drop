@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_recommended_eyebrow">PARA TI</string>
+    <string name="home_recommended_for_user">Recomendado para %1$s</string>
+    <string name="home_recommended_for_you">Recomendado para ti</string>
+    <string name="playback_queue_moods">Humores da fila</string>
+    <string name="playback_queue_moods_desc">Mostrar etiquetas de humor e descoberta em A seguir</string>
+    <string name="profile_app_info_contributors">Informações da aplicação e colaboradores incríveis</string>
+    <string name="profile_capsule_about">Sobre a aplicação</string>
+    <string name="profile_card_usr">USR  #%1$s</string>
+    <string name="profile_come_back_later">volta mais tarde</string>
+    <string name="profile_create_social">Criar perfil social</string>
+    <string name="profile_data_privacy_hint">O Dezzy nunca guarda os teus dados online!</string>
+    <string name="profile_developer_playground">Área de\nprogramador</string>
+    <string name="profile_edit_create_social_hint">Cria o teu perfil social para usar uma capa</string>
+    <string name="profile_edit_photo_and_cover">foto e capa</string>
+    <string name="profile_edit_privacy_label">privacidade</string>
+    <string name="profile_edit_private_subtitle">Só quem te segue vê a tua música e publicações</string>
+    <string name="profile_followers_tab">Seguidores</string>
+    <string name="profile_greeting_fallback">por aí</string>
+    <string name="profile_greeting_format">%1$s, %2$s!</string>
+    <string name="profile_greeting_good_to_see_you">Bom ver-te</string>
+    <string name="profile_greeting_hello_again">Olá outra vez</string>
+    <string name="profile_greeting_hey">Olá</string>
+    <string name="profile_greeting_welcome_back">Bem-vindo de volta</string>
+    <string name="profile_join_bar_eyebrow">Vamos divertir-nos!</string>
+    <string name="profile_join_bar_title">Entra no mochy bar!</string>
+    <string name="profile_join_discord">Entra no servidor de Discord do Dezzy!</string>
+    <string name="profile_joined_at">entrou em %1$s</string>
+    <string name="profile_listening_to">A ouvir</string>
+    <string name="profile_meet_dev_contributors">conhece o programador e colaboradores :3</string>
+    <string name="profile_module_store">Loja de módulos</string>
+    <string name="profile_picture_add_cd">Adicionar foto de perfil</string>
+    <string name="profile_picture_cd">Foto de perfil</string>
+    <string name="profile_picture_label">foto de perfil</string>
+    <string name="profile_posts_empty">Ainda não publicaste nada</string>
+    <string name="profile_pull_down_cd">Puxa para baixo</string>
+    <string name="profile_recent_empty">As músicas que ouves aparecem aqui.</string>
+    <string name="profile_scratch_hint">risca!</string>
+    <string name="profile_section_mochy_stuff">coisas do Dezzy</string>
+    <string name="profile_section_what_to_do">O que queres fazer?</string>
+    <string name="profile_stats_summary">%1$d publicações · %2$d seguidores</string>
+    <string name="profile_support_project">Apoiar o\nprojeto</string>
+    <string name="profile_swipe_down_hint">desliza para baixo aqui!!</string>
+    <string name="profile_swipe_up_to_close">desliza para cima para fechar</string>
+    <string name="profile_tag">PERFIL USR#%1$s</string>
+    <string name="profile_top_artists_empty">Os artistas que mais ouves aparecem aqui.</string>
+    <string name="profile_total_listening_time">"Tempo total de\naudição"</string>
+    <string name="profile_total_listens">Total de audições</string>
+    <string name="profile_unit_hour_short">h</string>
+    <plurals name="profile_unit_hours">
+        <item quantity="one">Hora</item>
+        <item quantity="other">Horas</item>
+    </plurals>
+    <string name="profile_unit_minute_short">m</string>
+    <plurals name="profile_unit_minutes">
+        <item quantity="one">Min</item>
+        <item quantity="other">Mins</item>
+    </plurals>
+    <plurals name="profile_unit_songs">
+        <item quantity="one">Música</item>
+        <item quantity="other">Músicas</item>
+    </plurals>
+    <string name="profile_username_label">nome de utilizador</string>
+    <string name="profile_username_placeholder">nome de utilizador</string>
+    <string name="profile_version_about_app">Versão e sobre a aplicação</string>
+    <string name="profile_version_label">versão</string>
+    <string name="profile_view_full">Ver perfil completo</string>
+    <string name="profile_view_stats">"Ver estatísticas  &gt;"</string>
+    <string name="search_recommended_for_you">Recomendado para ti</string>
+    <string name="search_recommended_songs">Músicas recomendadas</string>
+    <string name="search_top_matches">Melhores correspondências</string>
+</resources>

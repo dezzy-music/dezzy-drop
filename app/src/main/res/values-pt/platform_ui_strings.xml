@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="platform_artist_monthly_listeners">%1$s ouvintes mensais</string>
+    <string name="platform_audio_available">Disponível</string>
+    <string name="platform_audio_load_failed">Falha ao carregar dispositivos: %1$s</string>
+    <string name="platform_cast_none">Nenhum dispositivo Cast encontrado</string>
+    <string name="platform_cast_play_first">Reproduz primeiro uma música para transmitir</string>
+    <string name="platform_cast_same_wifi">Confirma que o teu dispositivo está na mesma rede Wi-Fi</string>
+    <string name="platform_cast_target">Transmitir para</string>
+    <string name="platform_duration_hours_minutes">%1$dh %2$dm</string>
+    <string name="platform_duration_minutes">%1$dm</string>
+    <string name="platform_external_speaker">Altifalante externo</string>
+    <string name="platform_generated_empty">Nada corresponde a \"%1$s\"</string>
+    <string name="platform_stats_pair">%1$s · %2$s</string>
+    <string name="platform_stats_ruler_description">A mostrar %1$s. Arrasta para escolher outro.</string>
+    <string name="platform_volume_level">Nível de volume</string>
+</resources>

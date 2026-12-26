@@ -575,6 +575,10 @@ fun NavGraphBuilder.navigationBuilder(
         )
     }
 
+    composable(com.mochyy.mochymusic.ui.player.pieces.MyPlayersRoute) {
+        com.mochyy.mochymusic.ui.player.pieces.MyPlayersScreen(navController = navController)
+    }
+
     composable("roulette") {
         com.mochyy.mochymusic.ui.screens.experiences.ExperiencesRouletteScreen(navController = navController)
     }
@@ -705,6 +709,20 @@ fun NavGraphBuilder.navigationBuilder(
     settingsGridComposable(com.mochyy.mochymusic.ui.screens.settings.SecuritySettingsRoute) {
         com.mochyy.mochymusic.ui.screens.settings.SecuritySettingsScreen(navController = navController)
     }
+
+    settingsGridComposable(com.mochyy.mochymusic.assistant.ui.AssistantRoute) {
+        com.mochyy.mochymusic.assistant.ui.AssistantScreen(navController)
+    }
+    composable("assistant/voices") { com.mochyy.mochymusic.assistant.ui.VoicesScreen(navController) }
+    composable("assistant/name") { com.mochyy.mochymusic.assistant.ui.NameScreen(navController) }
+    composable("assistant/say") { com.mochyy.mochymusic.assistant.ui.WhatToSayScreen(navController) }
+    composable("assistant/missed") { com.mochyy.mochymusic.assistant.ui.MissedScreen(navController) }
+    composable("assistant/taught") { com.mochyy.mochymusic.assistant.ui.TaughtScreen(navController) }
+    composable("assistant/help") { com.mochyy.mochymusic.assistant.ui.HelpLearnScreen(navController) }
+    composable(
+        "assistant/teach?phrase={phrase}",
+        arguments = listOf(navArgument("phrase") { type = NavType.StringType; defaultValue = "" }),
+    ) { entry -> com.mochyy.mochymusic.assistant.ui.TeachScreen(navController, entry.arguments?.getString("phrase").orEmpty()) }
 
     settingsGridComposable(com.mochyy.mochymusic.ui.screens.settings.PlaybackSettingsRoute) {
         com.mochyy.mochymusic.ui.screens.settings.PlaybackSettingsScreen(navController = navController)

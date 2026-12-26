@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="recon_about_song">關於歌曲</string>
+    <string name="recon_attempt_body">第 %1$d/%2$d 次嘗試，什麼都不用做。</string>
+    <string name="recon_blocked">該應用程式不允許截取音訊</string>
+    <string name="recon_blocked_body">或是當時沒有播放聲音。若開著手機喇叭，麥克風仍可聽到。</string>
+    <string name="recon_by_words">以歌詞搜尋</string>
+    <plurals name="recon_found_in">
+        <item quantity="other">花了 %d 秒找到</item>
+    </plurals>
+    <string name="recon_go_on">在 Dezzy 繼續</string>
+    <string name="recon_go_on_from">從 %1$s 繼續</string>
+    <string name="recon_keep">繼續等待</string>
+    <string name="recon_listen_other">辨識另一首</string>
+    <string name="recon_listening_body">我正在努力辨識，聲音清晰的話只要幾秒鐘。</string>
+    <string name="recon_match_most">幾乎完全相符</string>
+    <string name="recon_match_part">部分相符</string>
+    <string name="recon_no_lyrics">找不到這首歌的歌詞</string>
+    <string name="recon_noisy_title">有雜訊，正在過濾</string>
+    <string name="recon_none_body">已聆聽 %1$d 秒並嘗試 %2$d 次。請靠近喇叭、調大音量，並避開人聲與雜訊。</string>
+    <string name="recon_none_title">這次沒辨識出來</string>
+    <string name="recon_offline_body">無網路連線，且這首歌不在你的下載項目中。</string>
+    <string name="recon_party_discard">捨棄</string>
+    <string name="recon_party_empty">還沒有播到歌。你可以鎖定螢幕，我會繼續聆聽。</string>
+    <string name="recon_party_finish">結束並儲存播放清單</string>
+    <string name="recon_party_go_on">繼續聆聽</string>
+    <string name="recon_party_hours_short">%1$d 小時</string>
+    <string name="recon_party_intro">我會記下每首響起的歌曲與時間，結束後整理成播放清單。聆聽期間會常駐通知，並會使用麥克風與少量電量。</string>
+    <string name="recon_party_list">派對 %1$s</string>
+    <plurals name="recon_party_more_hours">
+        <item quantity="other">再聆聽 %d 小時</item>
+    </plurals>
+    <string name="recon_party_not_saved">無法儲存播放清單。歌曲仍在這裡，連上網路後再試一次。</string>
+    <string name="recon_party_notice">派對模式正在聆聽</string>
+    <string name="recon_party_over">派對結束了</string>
+    <plurals name="recon_party_saved">
+        <item quantity="other">已將 %1$d 首歌曲儲存至 %2$s</item>
+    </plurals>
+    <string name="recon_party_since">自 %1$s 起聆聽 · %2$s 關閉</string>
+    <plurals name="recon_party_songs">
+        <item quantity="other">%d 首歌曲</item>
+    </plurals>
+    <string name="recon_party_start">開始派對</string>
+    <string name="recon_party_title">派對模式</string>
+    <string name="recon_party_turns_off">自動關閉倒數</string>
+    <string name="recon_party_until">於 %1$s 關閉</string>
+    <string name="recon_phone_body">不透過麥克風直接辨識，但部分應用程式不允許。</string>
+    <string name="recon_phone_title">正在其他應用程式播放</string>
+    <string name="recon_source_around">周圍環境</string>
+    <string name="recon_to_dj">傳送給 DJ</string>
+    <string name="recon_use_mic">使用麥克風</string>
+    <plurals name="recon_waiting_count">
+        <item quantity="other">我有 %d 段待辨識聲音，連線後會自動搜尋。</item>
+    </plurals>
+    <string name="recon_waiting_found">%1$s · 這是你之前待辨識的聲音</string>
+    <string name="recon_waiting_title">留待稍後</string>
+    <string name="recon_words_again">再說一次</string>
+    <string name="recon_words_body">只要幾句歌詞就行，不用完全精確。</string>
+    <string name="recon_words_example">告訴我你記得的歌詞</string>
+    <string name="recon_words_failed">無法搜尋，請檢查網路後再試一次。</string>
+    <string name="recon_words_found">是這幾首之一嗎？</string>
+    <string name="recon_words_none">用這些詞找不到任何結果</string>
+    <string name="recon_words_say">說出來</string>
+    <string name="recon_words_title">告訴我一段歌詞</string>
+    <string name="recon_words_write">打字輸入</string>
+</resources>

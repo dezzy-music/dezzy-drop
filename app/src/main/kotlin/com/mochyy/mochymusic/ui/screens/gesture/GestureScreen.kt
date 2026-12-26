@@ -431,7 +431,9 @@ private fun CustomiseSectionContent(
         CustomiseSection.FIRMA_PLAYER_BG -> com.mochyy.mochymusic.ui.firma.settings.FirmaPlayerBackgroundSection()
         CustomiseSection.FIRMA_SLIDER -> com.mochyy.mochymusic.ui.firma.settings.FirmaSliderSection()
         CustomiseSection.FIRMA_BUTTONS -> com.mochyy.mochymusic.ui.firma.settings.FirmaButtonsSection()
-        CustomiseSection.FIRMA_ARTWORK -> com.mochyy.mochymusic.ui.firma.settings.FirmaArtworkSection()
+        CustomiseSection.FIRMA_ARTWORK -> com.mochyy.mochymusic.ui.firma.settings.FirmaArtworkSection(
+            onOpenMyPlayers = { navController.navigate(com.mochyy.mochymusic.ui.player.pieces.MyPlayersRoute) },
+        )
         CustomiseSection.FIRMA_CANVAS -> com.mochyy.mochymusic.ui.firma.settings.FirmaCanvasSection()
         CustomiseSection.FIRMA_PLAYER_EXTRAS -> com.mochyy.mochymusic.ui.firma.settings.FirmaPlayerExtrasSection()
         CustomiseSection.FIRMA_VISUALIZER -> com.mochyy.mochymusic.ui.firma.settings.FirmaVisualizerSection()
@@ -522,7 +524,12 @@ private fun PlayerSection() {
         selected = playerStyle,
         onOpenEditor = {
             val hasMedia = playerConnection?.player?.currentMediaItem != null
-            if (hasMedia) {
+            // the radio, a podcast, an audiobook and the DJ bring players of their own, with no styles to choose from
+            val ownPlayer = com.mochyy.mochymusic.radio.RadioStore.station.value != null ||
+                com.mochyy.mochymusic.podcast.PodcastPlayback.current.value != null ||
+                com.mochyy.mochymusic.audiobook.AudiobookPlayback.book.value != null ||
+                playerConnection?.service?.djSession?.state?.value?.active == true
+            if (hasMedia && !ownPlayer) {
                 playerSheetState?.expandSoft()
                 playerConnection?.requestPlayerStudio()
             } else {

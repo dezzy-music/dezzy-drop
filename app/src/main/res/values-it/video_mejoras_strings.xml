@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vid_description_started_streaming">Streaming avviato</string>
+    <string name="vid_duration_minutes_seconds">%1$d min %2$d s</string>
+    <string name="vid_error_servers_unreachable">Impossibile raggiungere i server video YouTube</string>
+    <string name="vid_error_servers_unreachable_hint">La connessione funziona, ma questi server non hanno risposto. Tocca Riprova o cambia rete.</string>
+    <string name="vid_live_watching_now">Visualizzazioni attuali</string>
+    <string name="vid_live_watching_short_template">%1$s spettatori</string>
+    <string name="vid_settings_quality_sizes">Mostra dimensioni nel menu qualità</string>
+    <string name="vid_settings_quality_sizes_summary">Circa quanti dati usa ogni qualità</string>
+    <string name="vid_settings_resume_rewind_any_pause">Qualsiasi pausa</string>
+    <string name="vid_settings_resume_rewind_min_pause_summary">Riavvolge solo dopo una pausa così lunga</string>
+    <string name="vid_settings_resume_rewind_min_pause_title">Pausa minima</string>
+    <string name="vid_settings_resume_rewind_summary">Torna indietro quando riprendi un video</string>
+    <string name="vid_settings_resume_rewind_title">Riavvolgi alla ripresa</string>
+</resources>

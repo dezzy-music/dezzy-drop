@@ -53,6 +53,7 @@ val SettingsPaneRoutes = setOf(
     "gesture_settings",
     StorageRoute,
     SecuritySettingsRoute,
+    com.mochyy.mochymusic.assistant.ui.AssistantRoute,
     IntegrationsRoute,
     com.mochyy.mochymusic.ui.screens.settings.integrations.IntegrationManageRoutePattern,
     DiscordRoute,

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cloudstream_movies_credit">電影與影集基於 CloudStream</string>
+    <string name="movies_and_series">電影與影集</string>
+</resources>

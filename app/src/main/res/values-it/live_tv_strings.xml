@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="livetv_about">L\'elenco canali arriva dal progetto iptv-org. Dezzy non ospita i canali e non garantisce che funzionino tutti.</string>
+    <string name="livetv_back">Indietro</string>
+    <string name="livetv_cast">Invia alla TV</string>
+    <string name="livetv_change">Cambia</string>
+    <string name="livetv_channel_failed">Questo canale non risponde ora o non è visibile nel tuo paese.</string>
+    <string name="livetv_channel_tv_failed">Questo canale non può essere inviato alla TV. Resta sul telefono.</string>
+    <string name="livetv_continue">Continua</string>
+    <string name="livetv_country">Paese</string>
+    <string name="livetv_everything">Tutti i canali</string>
+    <string name="livetv_failed">Impossibile caricare l\'elenco. Controlla la connessione.</string>
+    <string name="livetv_from_country">In diretta dal tuo paese</string>
+    <string name="livetv_group_culture">Cultura</string>
+    <string name="livetv_group_kids">Bambini</string>
+    <string name="livetv_group_movies">Film</string>
+    <string name="livetv_group_music">Musica</string>
+    <string name="livetv_group_news">Notizie</string>
+    <string name="livetv_group_series">Serie</string>
+    <string name="livetv_language">Lingua dei contenuti</string>
+    <string name="livetv_live_body">Apri canali per paese e lingua</string>
+    <string name="livetv_live_title">Canali in diretta</string>
+    <string name="livetv_none">Nessun canale con questo filtro.</string>
+    <string name="livetv_on_tv">Questo canale è sulla TV</string>
+    <string name="livetv_other">Altro</string>
+    <string name="livetv_pick_body">L\'abbiamo dedotto dal telefono. Cambialo se vuoi.</string>
+    <string name="livetv_pick_title">Cosa vuoi guardare?</string>
+    <string name="livetv_retry">Riprova</string>
+    <string name="livetv_same_language">Anche in %1$s</string>
+    <string name="livetv_search">Cerca</string>
+    <string name="livetv_see_all">Vedi tutto senza filtri</string>
+    <string name="livetv_source_body">Incolla il link o cercane uno sul wiki della community</string>
+    <string name="livetv_source_title">Serve una fonte? Aggiungila qui</string>
+    <string name="livetv_watch_here">Guarda sul telefono</string>
+    <string name="livetv_wiki_body">Incolla il link qui sotto. La community CloudStream tiene una lista sul suo wiki. Non è nostra e nessuno ne ha verificato la sicurezza: decidi tu.</string>
+    <string name="livetv_wiki_open">Apri il wiki</string>
+</resources>

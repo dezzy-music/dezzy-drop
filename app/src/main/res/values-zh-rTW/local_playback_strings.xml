@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="local_already_on_phone">這首歌已經在你的手機上了</string>
+    <string name="local_error_access_lost">Dezzy 無法再開啟這個檔案。請從音樂庫重新加入它的資料夾。</string>
+    <string name="local_error_damaged">此檔案似乎已損毀，無法播放</string>
+    <string name="local_error_file_gone">這首歌的檔案已不在手機上，可能已被移動或刪除。</string>
+    <string name="local_error_format">Dezzy 暫時無法播放這種檔案</string>
+    <string name="local_error_permission">Dezzy 需要讀取音樂的權限才能播放這首歌</string>
+    <string name="local_import_folder_cap">該資料夾超過 %1$d 首歌曲，僅匯入前 %1$d 首。請逐一加入子資料夾以匯入其餘歌曲。</string>
+    <string name="local_import_pick_folder_hint">歌曲數量眾多時，請改用加入資料夾。Android 僅保留約 500 個單一檔案的存取權，超過後最舊的會失效。</string>
+    <plurals name="local_import_skipped_formats">
+        <item quantity="other">已略過 %1$d 個 Dezzy 暫不支援的檔案（WMA、AIFF、APE、WavPack 或 DSD）</item>
+    </plurals>
+    <plurals name="local_missing_files">
+        <item quantity="other">%1$d 首歌曲的檔案已從手機移除</item>
+    </plurals>
+</resources>

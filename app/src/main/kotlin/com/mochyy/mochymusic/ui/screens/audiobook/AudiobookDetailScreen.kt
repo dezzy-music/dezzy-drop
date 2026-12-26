@@ -26,6 +26,8 @@ import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import com.mochyy.mochymusic.ui.screens.songdna.dnaBottomPadding
 import com.mochyy.mochymusic.R
+import com.mochyy.mochymusic.ui.player.share.item.ItemShare
+import com.mochyy.mochymusic.ui.player.share.item.audiobookShareItem
 import com.mochyy.mochymusic.audiobook.*
 import com.mochyy.mochymusic.podcast.PodcastDirectory
 import com.mochyy.mochymusic.podcast.PodcastState
@@ -112,6 +114,10 @@ internal fun AudiobookDetailScreen(bookId: String, navController: NavController)
                     RadioIconButton(R.drawable.more_vert, R.string.book_more) { menu = true }
                     DropdownMenu(menu, onDismissRequest = { menu = false }) {
                         DropdownMenuItem(text = { Text(stringResource(R.string.ab_retry)) }, onClick = { menu = false; retry++ })
+                        if (selected != null) DropdownMenuItem(text = { Text(stringResource(R.string.share)) }, onClick = {
+                            menu = false
+                            ItemShare.open(audiobookShareItem(selected))
+                        })
                         if (selected != null && selected.chapters.any {
                                 AudiobookDownloads.target(context, selected.id, it.id).isFile
                             }) {

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="catalog_add">Додати каталог</string>
+    <string name="catalog_add_hint">Адреса іншого catalog.json</string>
+    <string name="catalog_add_rejected">Адреса не працює, уже є у списку або досягнуто ліміту.</string>
+    <string name="catalog_factory">Вбудований каталог</string>
+    <string name="catalog_from">Каталог: %1$s</string>
+    <string name="catalog_kind_source">Джерела</string>
+    <string name="catalog_kind_theme">Теми</string>
+    <string name="catalog_remove">Прибрати</string>
+    <string name="catalog_sources_body">Магазин об’єднує модулі з цих каталогів GitHub без дублікатів. Вбудований можна вимкнути, але не видалити.</string>
+    <string name="catalog_sources_title">Джерела каталогів</string>
+    <string name="catalog_unavailable">Тимчасово недоступно</string>
+    <string name="catalog_unavailable_short">НЕДОСТУПНО</string>
+</resources>

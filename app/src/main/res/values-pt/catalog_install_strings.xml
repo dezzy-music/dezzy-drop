@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ext_adult_left_out">As extensões com conteúdo adulto ficam de fora.</string>
+    <string name="ext_catalog_empty">Este catálogo não tem extensões para instalar.</string>
+    <string name="ext_install_all">Instalar o catálogo inteiro (%1$d)</string>
+    <string name="ext_install_failed">Não foi possível instalar nada. Verifica a tua ligação e tenta novamente.</string>
+    <string name="ext_install_some">%1$d de %2$d foram instaladas. Podes tentar o resto novamente.</string>
+    <string name="ext_installing">A instalar %1$d de %2$d</string>
+    <string name="ext_installing_body">Quando terminar, filmes e séries abrem sozinhos.</string>
+    <string name="ext_not_installed">O catálogo ainda não está instalado</string>
+    <string name="ext_paste">Colar</string>
+    <string name="ext_watch">Ver filmes e séries</string>
+    <string name="tv_channels">Canais de TV</string>
+</resources>

@@ -80,9 +80,11 @@ internal fun RadioBackdrop(
     val firma = appFace == com.mochyy.mochymusic.constants.AppFace.FIRMA
     val firmaColors = MaterialTheme.colorScheme
     val wallpaper by CustomBackgroundStore.config.collectAsState()
-    val userImage = wallpaper.enabled && !wallpaper.localFilePath.isNullOrBlank()
+    val userImage = wallpaper.shows
     val imageStyle = userImage || LocalExperienceWallpaper.current != null
-    val light = !imageStyle && MaterialTheme.colorScheme.background.luminance() > 0.5f
+    // the song or a clip over a light page is washed bright, so there the letters go dark
+    val brightImage = wallpaper.showsLive && !palette.isDark
+    val light = brightImage || !imageStyle && MaterialTheme.colorScheme.background.luminance() > 0.5f
     val coverStyle = !firma && !imageStyle && !light && !palette.pureBlack && !LookTheme.noCoverTint && LookTheme.background == null
     val page = LookTheme.background ?: if (firma) firmaColors.background else if (light) Color(0xFFF4F2F3) else Color.Black
     val foreground = LookTheme.ink ?: if (firma) firmaColors.onBackground else if (light) Color(0xFF111111) else Color.White
@@ -114,7 +116,7 @@ internal fun RadioBackdrop(
         if (userImage && expanded) {
             CustomBackgroundOverlay({ playing }, Modifier.matchParentSize().glassRoot(localGlass))
         }
-        if (imageStyle) {
+        if (imageStyle && !brightImage) {
             Box(Modifier.matchParentSize().background(Brush.verticalGradient(listOf(
                 Color.Black.copy(alpha = 0.30f), Color.Black.copy(alpha = 0.62f),
             ))))

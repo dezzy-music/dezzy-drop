@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="recon_about_song">Sobre a música</string>
+    <string name="recon_attempt_body">Tentativa %1$d de %2$d. Não tens de fazer nada.</string>
+    <string name="recon_blocked">Essa aplicação não se deixa ouvir</string>
+    <string name="recon_blocked_body">Ou nada estava a tocar. Se o altifalante estiver ligado, o microfone consegue ouvir.</string>
+    <string name="recon_by_words">Pesquisar pela letra</string>
+    <plurals name="recon_found_in">
+        <item quantity="one">Encontrei em %d segundo</item>
+        <item quantity="other">Encontrei em %d segundos</item>
+    </plurals>
+    <string name="recon_go_on">Continuar no Dezzy</string>
+    <string name="recon_go_on_from">Continuar de %1$s</string>
+    <string name="recon_keep">Continuar à espera</string>
+    <string name="recon_listen_other">Ouvir outra</string>
+    <string name="recon_listening_body">Já estou à procura. Se estiver claro, demora segundos.</string>
+    <string name="recon_match_most">quase tudo coincide</string>
+    <string name="recon_match_part">parte coincide</string>
+    <string name="recon_no_lyrics">Não encontrei a letra desta</string>
+    <string name="recon_noisy_title">Há ruído, estou a limpá-lo</string>
+    <string name="recon_none_body">Ouvi durante %1$d segundos e tentei %2$d vezes. Aproxima-te da coluna, aumenta o volume e afasta-te de vozes e ruído.</string>
+    <string name="recon_none_title">Não reconheci desta vez</string>
+    <string name="recon_offline_body">Sem ligação e não está nas tuas transferências.</string>
+    <string name="recon_party_discard">Descartar</string>
+    <string name="recon_party_empty">Nada tocou ainda. Podes bloquear o telemóvel, eu continuo a ouvir.</string>
+    <string name="recon_party_finish">Terminar e guardar lista</string>
+    <string name="recon_party_go_on">Continuar a ouvir</string>
+    <string name="recon_party_hours_short">%1$d h</string>
+    <string name="recon_party_intro">Anoto cada música que toca, com a hora, e deixo-te a lista no fim. Enquanto ouço, vês sempre um aviso. Usa o microfone e alguma bateria.</string>
+    <string name="recon_party_list">Festa %1$s</string>
+    <plurals name="recon_party_more_hours">
+        <item quantity="one">Ouvir mais %d hora</item>
+        <item quantity="other">Ouvir mais %d horas</item>
+    </plurals>
+    <string name="recon_party_not_saved">Não foi possível guardar a lista. As músicas ficam aqui, tenta novamente com internet.</string>
+    <string name="recon_party_notice">O modo festa está a ouvir</string>
+    <string name="recon_party_over">A festa acabou</string>
+    <plurals name="recon_party_saved">
+        <item quantity="one">Guardada %1$d música em %2$s</item>
+        <item quantity="other">Guardadas %1$d músicas em %2$s</item>
+    </plurals>
+    <string name="recon_party_since">A ouvir desde %1$s · desliga às %2$s</string>
+    <plurals name="recon_party_songs">
+        <item quantity="one">%d música</item>
+        <item quantity="other">%d músicas</item>
+    </plurals>
+    <string name="recon_party_start">Iniciar a festa</string>
+    <string name="recon_party_title">Modo festa</string>
+    <string name="recon_party_turns_off">Desliga-se sozinho em</string>
+    <string name="recon_party_until">desliga às %1$s</string>
+    <string name="recon_phone_body">Reconheço sem o microfone. Algumas aplicações não permitem.</string>
+    <string name="recon_phone_title">Está a tocar noutra aplicação</string>
+    <string name="recon_source_around">À volta</string>
+    <string name="recon_to_dj">Ao DJ</string>
+    <string name="recon_use_mic">Usar o microfone</string>
+    <plurals name="recon_waiting_count">
+        <item quantity="one">Tenho %d som em espera e procuro-o sozinho quando houver ligação.</item>
+        <item quantity="other">Tenho %d sons em espera e procuro-os sozinhos quando houver ligação.</item>
+    </plurals>
+    <string name="recon_waiting_found">%1$s · era um dos teus sons em espera</string>
+    <string name="recon_waiting_title">Guardado para depois</string>
+    <string name="recon_words_again">Diz outra vez</string>
+    <string name="recon_words_body">Basta algumas palavras da letra, mesmo que não sejam exatas.</string>
+    <string name="recon_words_example">diz-me as palavras de que te lembras</string>
+    <string name="recon_words_failed">Não foi possível pesquisar. Verifica a internet e tenta novamente.</string>
+    <string name="recon_words_found">É uma destas?</string>
+    <string name="recon_words_none">Não encontrei nada com essas palavras</string>
+    <string name="recon_words_say">Diz-o</string>
+    <string name="recon_words_title">Diz-me um pedaço</string>
+    <string name="recon_words_write">Escreve</string>
+</resources>

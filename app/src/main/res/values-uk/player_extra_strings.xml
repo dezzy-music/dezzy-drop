@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="playback_logs_clip_label">Журнали відтворення</string>
+    <string name="ps_device_usb_audio">USB-аудіо</string>
+    <string name="ps_device_usb_dac">USB ЦАП</string>
+    <string name="sheet_label_all">усі</string>
+    <string name="sheet_label_recents">нещодавні</string>
+    <string name="sheet_label_results">результати</string>
+    <string name="storage_manage_confirm_action">Прибрати</string>
+    <string name="storage_manage_confirm_message">Вони видаляються з цього телефону, але залишаються в бібліотеці й гратимуть через інтернет.</string>
+    <string name="storage_manage_confirm_remove_many">Прибрати завантажень: %1$d?</string>
+    <string name="storage_manage_confirm_remove_one">Прибрати це завантаження?</string>
+    <string name="storage_manage_empty_note">Ще нічого не завантажено. Тут з’являтимуться ваші завантаження.</string>
+    <string name="storage_manage_no_match">Немає завантажень для «%1$s».</string>
+    <string name="storage_manage_pick_all">Вибрати всі</string>
+    <string name="storage_manage_remove_many">Прибрати %1$d пісень · %2$s</string>
+    <string name="storage_manage_remove_one">Прибрати 1 пісню · %1$s</string>
+    <string name="storage_manage_search_placeholder">Пошук у завантаженнях</string>
+    <string name="storage_manage_shelf_biggest">Найбільші</string>
+    <string name="storage_manage_shelf_less_listened">Рідко слухаєте</string>
+    <string name="storage_manage_shelf_less_listened_sub">Завантажені давно й майже не вмикалися</string>
+    <string name="storage_manage_song_plural">пісень</string>
+    <string name="storage_manage_song_single">пісня</string>
+    <string name="storage_manage_sort_by">Сортувати —</string>
+    <string name="storage_manage_sort_least_played">найрідше слухали</string>
+    <string name="storage_manage_sort_most_played">найчастіше слухали</string>
+    <string name="storage_manage_sort_name">за назвою</string>
+    <string name="storage_manage_sort_recent">нещодавно завантажені</string>
+    <string name="storage_manage_sort_size">за розміром</string>
+    <string name="storage_manage_unpick">Скасувати вибір</string>
+</resources>

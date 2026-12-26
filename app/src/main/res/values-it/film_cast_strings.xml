@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fcast_drm">Questo film è protetto e non può essere inviato alla TV. Continua sul telefono.</string>
+    <string name="fcast_fail_audio">Dezzy non è riuscito a preparare l\'audio per la TV. Prova un\'altra fonte o continua sul telefono.</string>
+    <string name="fcast_fail_source">La TV non ha aperto questo film e anche le altre fonti sono fallite. Torna sul telefono.</string>
+    <string name="fcast_fail_video_big">Dezzy non è riuscito a preparare il video per la TV. Prova una copia più leggera o continua sul telefono.</string>
+    <string name="fcast_fail_video_format">Dezzy non è riuscito a preparare il video per la TV. Prova un\'altra fonte o continua sul telefono.</string>
+    <string name="fcast_no_address">Dezzy non raggiunge la TV su questa Wi-Fi. Continua sul telefono.</string>
+    <string name="fcast_no_link">Non c\'è un link video da inviare alla TV. Continua sul telefono.</string>
+    <string name="fcast_torrent">Questo link è un torrent e Dezzy non può inviarlo alla TV. Continua sul telefono.</string>
+    <string name="fcast_torrent_failed">Dezzy non è riuscito a caricare il torrent per la TV. Prova un\'altra fonte o continua sul telefono.</string>
+    <string name="fcast_torrent_no_seeds">Nessuno sta condividendo questo torrent ora. Prova un\'altra fonte o continua sul telefono.</string>
+    <string name="fcast_torrent_preparing">Preparazione torrent…</string>
+    <string name="fcast_torrent_status">Preparazione torrent · %1$s · %2$d peer</string>
+    <string name="fcast_trying_other">Quella fonte non ha funzionato sulla TV. Ne provo un\'altra.</string>
+    <string name="fcast_video_ended">Il video è terminato sulla TV.</string>
+    <string name="fcast_video_local_format">Dezzy non è riuscito a preparare il video per la TV. Prova ad aprirlo sul telefono o riscaricalo.</string>
+    <string name="fcast_video_lower_quality">Dezzy ha abbassato la qualità per continuare la riproduzione sulla TV.</string>
+    <string name="fcast_video_missing_start">Manca l\'inizio del download. Riscarica il video con Dezzy.</string>
+    <string name="fcast_video_none">Dezzy non ha trovato una versione leggibile dalla TV. Resta sul telefono.</string>
+    <string name="fcast_video_picture_failed">Dezzy non è riuscito a preparare il video per la TV. Prova un\'altra fonte o continua sul telefono.</string>
+    <string name="fcast_video_prepare_failed">Dezzy non è riuscito a preparare il video per la TV. Prova ad aprirlo sul telefono o riscaricalo.</string>
+    <string name="fcast_video_preparing">Preparazione video per la TV…</string>
+    <string name="fcast_video_size_failed">Dezzy non è riuscito a preparare il video per la TV. Prova una copia più leggera o continua sul telefono.</string>
+    <string name="fcast_video_slow">Il telefono ci mette un po\' a preparare il video. Dezzy salva qualche secondo in più prima di partire.</string>
+    <string name="fcast_video_sound_failed">Dezzy non è riuscito a preparare l\'audio per la TV. Prova un\'altra fonte o continua sul telefono.</string>
+</resources>

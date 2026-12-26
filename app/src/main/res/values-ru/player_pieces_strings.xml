@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="player_double_tap_cover">Двойное нажатие на обложку</string>
+    <string name="player_double_tap_pause">Пауза или продолжение</string>
+    <string name="player_double_tap_like">Поставить лайк</string>
+    <string name="player_double_tap_nothing">Ничего</string>
+    <string name="player_double_tap_pause_desc">Ставит музыку на паузу или продолжает её</string>
+    <string name="player_double_tap_like_desc">Отправляет сердечко и ставит лайк песне; лайк никогда не снимается</string>
+    <string name="player_double_tap_nothing_desc">Двойное нажатие ничего не делает</string>
+</resources>

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dj_card_end_body">Muzyka gra dalej, DJ po prostu przestaje mówić.</string>
+    <string name="dj_card_end_title">Zakończyć sesję?</string>
+    <string name="dj_card_first_body">Buduję sesje z tego, czego słuchasz, i gadam między utworami. Używasz własnych kluczy.</string>
+    <string name="dj_card_first_label">Poznaj swojego DJ-a</string>
+    <string name="dj_card_first_short">Z własnymi kluczami</string>
+    <string name="dj_card_first_title">Cześć, jestem\nTwoim DJ-em</string>
+    <string name="dj_card_follows">Następnie: %1$s.</string>
+    <string name="dj_card_join3">%1$s, %2$s i %3$s</string>
+    <string name="dj_card_keep">Kontynuuj</string>
+    <string name="dj_card_meet">Poznaj mnie</string>
+    <string name="dj_card_mood_cd">Wybierz nastrój, teraz %1$s</string>
+    <string name="dj_card_offline_body">Gram zapisaną muzykę i wracam z głosem, gdy wróci sieć.</string>
+    <string name="dj_card_offline_none">Połącz się, aby DJ zbudował sesję</string>
+    <string name="dj_card_offline_short">Zapisana muzyka gra dalej</string>
+    <string name="dj_card_offline_start">Zacznij od zapisanej muzyki</string>
+    <string name="dj_card_offline_tag">Twój DJ · %1$s · offline</string>
+    <string name="dj_card_offline_title">Brak połączenia</string>
+    <string name="dj_card_on_air">Na antenie · %1$s</string>
+    <string name="dj_card_open">Otwórz studio</string>
+    <string name="dj_card_open_cd">Twój DJ, otwórz studio</string>
+    <string name="dj_card_tagline">Twój DJ · %1$s</string>
+    <plurals name="dj_card_talk_in">
+        <item quantity="one">Odezwę się za %1$d utwór.</item>
+        <item quantity="few">Odezwę się za %1$d utwory.</item>
+        <item quantity="many">Odezwę się za %1$d utworów.</item>
+        <item quantity="other">Odezwę się za %1$d utworu.</item>
+    </plurals>
+    <string name="dj_card_today">Dziś puszczam %1$s.</string>
+    <string name="dj_card_today_none">Buduję sesję z tego, czego słuchasz.</string>
+    <string name="dj_card_today_short">Dziś: %1$s i jeszcze %2$d</string>
+    <string name="dj_card_today_short_one">Dziś: %1$s</string>
+</resources>

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="customise_widgets">Widgets</string>
+    <string name="wst_add">Colocar no ecrã inicial</string>
+    <string name="wst_back">Voltar</string>
+    <string name="wst_background">Fundo</string>
+    <string name="wst_bg_clear">Transparente</string>
+    <string name="wst_bg_cover">Capa</string>
+    <string name="wst_bg_dark">Escuro</string>
+    <string name="wst_bg_light">Claro</string>
+    <string name="wst_continue">Continuar</string>
+    <string name="wst_controls">Controlos</string>
+    <string name="wst_cover">Capa</string>
+    <string name="wst_disc">Disco</string>
+    <string name="wst_full_cover">Capa completa</string>
+    <string name="wst_idle_hint">Toca para continuar com %1$s</string>
+    <string name="wst_idle_title">Nada a reproduzir</string>
+    <string name="wst_like">Gostar</string>
+    <string name="wst_like_button">Botão de gosto</string>
+    <string name="wst_lyrics">Letras</string>
+    <string name="wst_mini">Mini</string>
+    <string name="wst_open">Escolhe um widget</string>
+    <string name="wst_open_desc">Coloca a tua música no ecrã inicial no estilo que preferes</string>
+    <string name="wst_pause">Pausar</string>
+    <string name="wst_pin_unsupported">O teu telemóvel não permite que aplicações adicionem widgets. Mantém premido o ecrã inicial, abre Widgets e escolhe o Dezzy.</string>
+    <string name="wst_play">Reproduzir</string>
+    <string name="wst_polaroid">Polaroid</string>
+    <string name="wst_preview_hint">É assim que vai ficar no ecrã</string>
+    <string name="wst_progress_bar">Barra de progresso</string>
+    <string name="wst_recent">Recentes</string>
+    <string name="wst_recent_hint">Toca num para reproduzir</string>
+    <string name="wst_recent_title">Continuar a ouvir</string>
+    <string name="wst_save">Guardar</string>
+    <string name="wst_shuffle">Baralhar</string>
+    <string name="wst_size_bar">Barra</string>
+    <string name="wst_size_large">Grande</string>
+    <string name="wst_size_square">Quadrado</string>
+    <string name="wst_subtitle">Mostra o que está a tocar</string>
+    <string name="wst_title">Estilo do widget</string>
+    <string name="wst_vinyl">Vinil</string>
+</resources>

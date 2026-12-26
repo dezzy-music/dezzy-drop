@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="expv2_no_book">開始聽一本書，下次回來就能繼續聽。</string>
+    <string name="expv2_no_past">去年此時你聽的音樂會顯示在這裡。</string>
+    <string name="expv2_no_week">多聽一些音樂，這裡就會顯示你的本週摘要。</string>
+    <string name="expv2_one_year">1 年前</string>
+    <string name="expv2_resume">繼續收聽</string>
+    <string name="expv2_today_experience">今天 · %1$s</string>
+    <string name="expv2_top_song">%1$s 冠軍：%2$s</string>
+    <string name="expv2_world_headline">%1$d 個國家/地區\n正在聽什麼</string>
+    <string name="mapv2_artist_streams">%1$s · 最近一日串流 %2$s 次</string>
+    <string name="mapv2_checking_music">正在排行榜中尋找你的音樂…</string>
+    <string name="mapv2_country_empty">此國家/地區目前沒有可用的排行榜。</string>
+    <string name="mapv2_country_rank">%1$s · 第 %2$d 名</string>
+    <string name="mapv2_country_top">TOP %1$d · 今天</string>
+    <string name="mapv2_no_matches">你的歌曲目前尚未上榜，先探索全球冠軍吧。</string>
+    <string name="mapv2_number_ones">全球冠軍</string>
+    <string name="mapv2_offline">離線</string>
+    <string name="mapv2_preparing">正在取得歌曲…</string>
+    <string name="mapv2_progress">（共 %1$d 個國家/地區）</string>
+    <string name="mapv2_saved">顯示已儲存的排行榜，連線後會自動更新。</string>
+    <string name="mapv2_today">今日全球</string>
+    <string name="mapv2_try_later">連線後就會顯示各國排行榜。</string>
+    <string name="mapv2_unavailable">無法取得排行榜</string>
+    <string name="mapv2_unplayable">找不到部分歌曲的播放來源。</string>
+    <string name="mapv2_your_music">你的音樂 · %1$d</string>
+    <string name="mapv2_youtube_music">YouTube Music</string>
+</resources>

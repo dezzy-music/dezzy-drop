@@ -40,6 +40,10 @@ import androidx.media3.common.PlaybackParameters
 import androidx.media3.common.Player
 import androidx.navigation.NavController
 import com.mochyy.mochymusic.R
+import com.mochyy.mochymusic.ui.player.share.item.ItemShare
+import com.mochyy.mochymusic.ui.player.share.item.ShareItem
+import com.mochyy.mochymusic.ui.player.share.item.ShareKind
+import com.mochyy.mochymusic.ui.player.share.item.shareableFeed
 import com.mochyy.mochymusic.playback.PlayerConnection
 import com.mochyy.mochymusic.radio.LocalRadioColors
 import com.mochyy.mochymusic.radio.RadioBackdrop
@@ -251,6 +255,21 @@ private fun PodcastPlayerContent(
                                     menu = false
                                     collapse()
                                     navController.openPodcast(active.show.feed)
+                                })
+                                DropdownMenuItem(text = { Text(stringResource(R.string.share)) }, onClick = {
+                                    menu = false
+                                    // only a feed that is surely public goes in the link; a private one has the listener's key in it
+                                    val publicFeed = shareableFeed(active.show.feed)
+                                    ItemShare.open(
+                                        ShareItem(
+                                            kind = ShareKind.PODCAST,
+                                            title = episode.title,
+                                            subtitle = active.show.title,
+                                            imageUrl = episode.image ?: active.show.image,
+                                            open = publicFeed?.let { mapOf("feed" to it) }.orEmpty(),
+                                            text = episode.title,
+                                        ),
+                                    )
                                 })
                                 DropdownMenuItem(text = {
                                     Text(stringResource(if (episode.id in library.index.queue) R.string.podcast_queue_remove else R.string.podcast_queue_add))

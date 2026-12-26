@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="module_download_source_changed">由於來源已變更，下載必須重新開始。</string>
+    <string name="module_lossless_codec">目前藍牙編碼（%1$s）</string>
+    <string name="module_lossless_codec_unknown">未知藍牙編碼</string>
+    <string name="module_lossless_required">需要有線、USB 或 LDAC 藍牙耳機</string>
+    <string name="module_nearby_permission">請允許「鄰近裝置」權限</string>
+    <string name="module_only_bitchord">此模組僅適用於 BitChord</string>
+    <string name="module_streaming_only">僅限串流</string>
+</resources>

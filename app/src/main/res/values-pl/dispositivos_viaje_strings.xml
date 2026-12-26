@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dispositivos_btn_lost">Utracono połączenie. Stuknij, aby ponowić</string>
+    <string name="dispositivos_btn_searching">Szukanie urządzeń</string>
+    <string name="dispositivos_failed">Nie udało się połączyć z %1$s. Powrót na %2$s.</string>
+    <string name="dispositivos_here">Odtwarzanie tutaj</string>
+    <string name="dispositivos_notice_text">Twój telefon jest pilotem</string>
+    <string name="dispositivos_play_on">Odtwarzaj na %1$s</string>
+    <string name="dispositivos_retry">Stuknij, aby ponowić</string>
+    <string name="dispositivos_switch_note">Utwór gra dalej od tej samej sekundy.</string>
+</resources>

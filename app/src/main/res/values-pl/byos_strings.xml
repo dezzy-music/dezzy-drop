@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="byos_import_pack">Importuj .mochypck</string>
+    <string name="byos_no_pack_body">Dezzy działa offline lokalnie, dopóki nie dodasz pakietu źródeł .mochypck do strumieniowania, wyszukiwania, okładek lub tekstów.</string>
+    <string name="byos_no_pack_title">Brak zainstalowanego pakietu źródeł</string>
+    <string name="byos_offline_badge">Lokalny tryb offline</string>
+    <string name="byos_open_modules">Zarządzaj modułami i pakietami</string>
+    <string name="cipher_byos_cleared">Wyczyszczono pamięć podręczną silnika strumieni w aktywnym pakiecie.</string>
+    <string name="cipher_byos_desc">Deszyfrowanie strumieni i skrypty odtwarzacza znajdują się w pakiecie .mochypck zamiast w rdzeniu Dezzy.</string>
+    <string name="cipher_byos_refresh_done">Zażądano rozgrzania silnika strumieni w aktywnym pakiecie.</string>
+    <string name="cipher_byos_status_none">Brak pakietu strumieni</string>
+    <string name="cipher_byos_status_pack">Zarządzane przez pakiet źródeł</string>
+    <string name="module_adds_canvas">Canvas</string>
+    <string name="module_adds_catalog">Katalog i szukanie</string>
+    <string name="module_adds_cover">Okładki</string>
+    <string name="modules_choose_pack_or_zip">Wybierz pliki .mochypck lub .zip</string>
+    <plurals name="modules_pack_brings">
+        <item quantity="one">Dodaje też %d moduł</item>
+        <item quantity="few">Dodaje też %d moduły</item>
+        <item quantity="many">Dodaje też %d modułów</item>
+        <item quantity="other">Dodaje też %d modułu</item>
+    </plurals>
+    <string name="modules_pack_community">Pakiet społeczności</string>
+    <string name="modules_pack_fingerprint">SHA-256: %1$s</string>
+    <string name="modules_pack_invalid">Nie udało się zweryfikować pliku .mochypck: %1$s</string>
+    <string name="modules_pack_module_from_store">Ze sklepu modułów</string>
+    <string name="modules_pack_module_in_pack">W pakiecie</string>
+    <string name="modules_pack_preinstalled">Preinstalowany</string>
+    <string name="modules_pack_providers_count">Zawiera dostawców: %1$d</string>
+    <plurals name="modules_pack_remove_modules">
+        <item quantity="one">Usuń też dodany moduł</item>
+        <item quantity="few">Usuń też %d dodane moduły</item>
+        <item quantity="many">Usuń też %d dodanych modułów</item>
+        <item quantity="other">Usuń też %d dodanego modułu</item>
+    </plurals>
+    <string name="modules_pack_skipped">Pominięto %1$s: %2$s</string>
+    <string name="modules_pack_trust_body">Ten plik .mochypck nie jest podpisany kluczem Dezzy. Jego kod działa w piaskownicy, z dala od plików, haseł i kluczy, ale widzi zapytania Dezzy (np. wyszukiwane utwory). Dodawaj tylko zaufane pakiety.</string>
+    <string name="modules_pack_trust_title">Zainstalować pakiet społeczności?</string>
+    <string name="modules_pack_verified">Zweryfikowany oficjalny pakiet</string>
+    <string name="pack_module_broken">Coś poszło nie tak podczas dodawania</string>
+    <string name="pack_module_have_it">Już go masz</string>
+    <string name="pack_module_not_a_module">Pakiet nie może tego dodać</string>
+    <string name="pack_module_store_failed">Nie udało się pobrać ze sklepu modułów</string>
+    <string name="pack_module_store_signed_out">Zaloguj się do sklepu modułów, aby to dodać</string>
+</resources>

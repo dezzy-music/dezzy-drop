@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="recon_about_song">Info brano</string>
+    <string name="recon_attempt_body">Tentativo %1$d di %2$d. Non devi fare nulla.</string>
+    <string name="recon_blocked">Quell\'app non lascia sentire l\'audio</string>
+    <string name="recon_blocked_body">O nulla stava suonando. Con l\'altoparlante attivo può ascoltare il microfono.</string>
+    <string name="recon_by_words">Cerca per testo</string>
+    <plurals name="recon_found_in">
+        <item quantity="one">Trovato in %d secondo</item>
+        <item quantity="other">Trovato in %d secondi</item>
+    </plurals>
+    <string name="recon_go_on">Continua su Dezzy</string>
+    <string name="recon_go_on_from">Continua da %1$s</string>
+    <string name="recon_keep">Continua ad aspettare</string>
+    <string name="recon_listen_other">Ascolta un altro</string>
+    <string name="recon_listening_body">Lo sto già cercando. Se è chiaro bastano pochi secondi.</string>
+    <string name="recon_match_most">quasi tutto corrisponde</string>
+    <string name="recon_match_part">parte corrisponde</string>
+    <string name="recon_no_lyrics">Impossibile trovare il testo</string>
+    <string name="recon_noisy_title">C\'è rumore, lo sto pulendo</string>
+    <string name="recon_none_body">Ho ascoltato per %1$d secondi e fatto %2$d tentativi. Avvicinati all\'altoparlante, alza il volume ed evita voci e rumori.</string>
+    <string name="recon_none_title">Non l\'ho riconosciuto stavolta</string>
+    <string name="recon_offline_body">Nessuna connessione e non è nei download.</string>
+    <string name="recon_party_discard">Scarta</string>
+    <string name="recon_party_empty">Non ha ancora suonato nulla. Puoi bloccare il telefono, continuo ad ascoltare.</string>
+    <string name="recon_party_finish">Termina e salva playlist</string>
+    <string name="recon_party_go_on">Continua ad ascoltare</string>
+    <string name="recon_party_hours_short">%1$d h</string>
+    <string name="recon_party_intro">Annoto ogni brano con l\'orario e ti lascio la playlist alla fine. Mentre ascolto vedrai una notifica. Usa microfono e un po\' di batteria.</string>
+    <string name="recon_party_list">Festa %1$s</string>
+    <plurals name="recon_party_more_hours">
+        <item quantity="one">Ascolta %d ora in più</item>
+        <item quantity="other">Ascolta %d ore in più</item>
+    </plurals>
+    <string name="recon_party_not_saved">Impossibile salvare la playlist. I brani ci sono ancora, riprova online.</string>
+    <string name="recon_party_notice">Modalità festa in ascolto</string>
+    <string name="recon_party_over">La festa è finita</string>
+    <string name="recon_party_save">Salva playlist</string>
+    <plurals name="recon_party_saved">
+        <item quantity="one">Salvato %1$d brano in %2$s</item>
+        <item quantity="other">Salvati %1$d brani in %2$s</item>
+    </plurals>
+    <string name="recon_party_saving">Salvataggio…</string>
+    <string name="recon_party_since">In ascolto da %1$s · si spegne alle %2$s</string>
+    <plurals name="recon_party_songs">
+        <item quantity="one">%d brano</item>
+        <item quantity="other">%d brani</item>
+    </plurals>
+    <string name="recon_party_start">Inizia la festa</string>
+    <string name="recon_party_stop">Ferma</string>
+    <string name="recon_party_title">Modalità festa</string>
+    <string name="recon_party_turns_off">Si spegne tra</string>
+    <string name="recon_party_until">si spegne alle %1$s</string>
+    <string name="recon_phone_body">Lo riconosco senza microfono. Alcune app non lo consentono.</string>
+    <string name="recon_phone_title">Suona in un\'altra app</string>
+    <string name="recon_source_around">Intorno</string>
+    <string name="recon_source_party">Festa</string>
+    <string name="recon_to_dj">Al DJ</string>
+    <string name="recon_use_mic">Usa il microfono</string>
+    <plurals name="recon_waiting_count">
+        <item quantity="one">Ho %d suono in attesa e lo cercherò quando c\'è rete.</item>
+        <item quantity="other">Ho %d suoni in attesa e li cercherò quando c\'è rete.</item>
+    </plurals>
+    <string name="recon_waiting_found">%1$s · era uno dei suoni in attesa</string>
+    <string name="recon_waiting_title">Salvati per dopo</string>
+    <string name="recon_words_again">Dillo ancora</string>
+    <string name="recon_words_body">Bastano poche parole del testo, anche non esatte.</string>
+    <string name="recon_words_example">dimmi le parole che ricordi</string>
+    <string name="recon_words_failed">Impossibile cercare. Controlla la rete e riprova.</string>
+    <string name="recon_words_found">È uno di questi?</string>
+    <string name="recon_words_none">Nulla trovato con quelle parole</string>
+    <string name="recon_words_say">Dillo</string>
+    <string name="recon_words_title">Dimmi un pezzo</string>
+    <string name="recon_words_write">Scrivilo</string>
+</resources>

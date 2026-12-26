@@ -407,3 +407,22 @@ Programado; pasan las 21 pruebas (12 del aleatorio, 9 del descargador). Falta pr
 10. **Chromecast: carátula y letra.** La página cambia al volver a una canción reciente, borra la letra anterior si la nueva no tiene y busca la carátula por su cuenta si el teléfono tarda. Página publicada en dezzy-tele y probada en navegador; falta la tele real.
 11. **Chromecast: icono de la app** como en Roku, también en radio, películas y canales. Falta la tele real.
 - [x] Versión 9.1.0 (78) publicada en dezzy-drop el 25-dic-2026 con APK firmado y `novedades.zip`. Falta probar que la 9.0.1 avise y se actualice en el teléfono.
+
+## Después de la 9.1.0 (25-dic-2026): sin publicar
+
+- [ ] Rebote: los anillos rompen entre 5 y 10 s al azar, nunca dos iguales seguidos. Falta oírlo en el teléfono.
+- [ ] Canvas y clips como fondo de la app (boceto `e125` aprobado): `SongBackdrop.kt`, `CanvasBackgroundPanel.kt`, "Usar de fondo" en Shorts, textos en los 15 idiomas. Falta verlo en el teléfono: las dos caras, claro y oscuro, Canvas cuadrado y vertical, canción sin Canvas, sin módulo, recorte del clip, y fluidez en el Poco.
+- Las cadenas nuevas `cbg_live_*` y `cbg_clip_*` también les faltan a los 38 idiomas pendientes (encargo 81).
+
+### En marcha (25-dic-2026, noche)
+
+- Página del QR para compartir: publicada (dezzy-tele.vercel.app/a/). Falta probarla con la versión nueva.
+- Asistente por voz: boceto e128 APROBADO; encargo 87 escrito; boceto e129 (Enséñale) APROBADO; servidor de frases en `design/frases-servidor` (Vercel `dezzy-frases`), con cuaderno es y en. No va en la 9.1.1. Vosk + cuaderno de frases, sin IA.
+- Aprobados e126 (editor de piezas) y e127 (compartir con imagen en 12 secciones más). Encargo 83 con un escritor; doble toque + 12 barras con otro.
+- Encargo 82 para Antigravity: italiano, portugués de Portugal, chino tradicional, polaco, ucraniano y persa.
+- Al compilar: subir la versión (después de 9.1.0 / 78) para que el APK ya salga como nueva. Falta la página `/a/` que abre los códigos QR (publicarla necesita permiso).
+
+- **APK 9.1.1 (79) generado el 25-dic-2026**, firmado con la clave de producción y con sus novedades en 15 idiomas. Falta: instalarlo en el Poco, que el usuario lo pruebe, publicarlo con su permiso y probar el actualizador desde la 9.1.0.
+
+- **APK 9.1.1 (79) generado otra vez el 26-dic-2026**, con el asistente por voz y los arreglos de "Editar" en los reproductores y de la tarjeta "Elige tu reproductor". Firma de producción comprobada. La anterior 9.1.1 (sin asistente) es la que está en el Poco.
+- [ ] **Asistente por voz** (encargo 87, `assistant/`): programado, textos en 15 idiomas, órdenes solo en español e inglés. Falta probarlo en el teléfono: micrófono, voz descargada, manos libres (memoria y batería en el Poco), Enséñale, tres fondos y las dos caras. Cuadernos de frases para los otros 13 idiomas: después.

@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="exp_chapter_short">Rozdział %1$d</string>
+    <string name="exp_continue_audiobook">Kontynuuj · Audiobook</string>
+    <string name="exp_countries_count">%1$d krajów</string>
+    <string name="exp_header_subtitle">%1$s · %2$d propozycji na dziś</string>
+    <string name="exp_min_left">zostało %1$d min</string>
+    <string name="exp_more_no1">+%1$d nr 1</string>
+    <string name="exp_soon_badge">Wkrótce</string>
+    <string name="exp_sub_audiobooks">Darmowe z LibriVox</string>
+    <string name="exp_sub_dj">Gra i opowiada</string>
+    <string name="exp_sub_dna">Skąd pochodzi</string>
+    <string name="exp_sub_dna_empty">Najpierw czegoś posłuchaj</string>
+    <string name="exp_sub_map">Co gra na świecie</string>
+    <string name="exp_sub_podcasts">Twoje programy</string>
+    <string name="exp_sub_roulette">Niech zadecyduje los</string>
+    <string name="exp_sub_time_machine">Podróż przez Twoje lata</string>
+    <string name="exp_sub_your_week_empty">Brak odtworzeń w tym tygodniu</string>
+    <string name="exp_tab_experiences">Odkrycia</string>
+    <string name="exp_title_audiobooks">Audiobooki</string>
+    <string name="exp_title_dj">DJ Dezzy</string>
+    <string name="exp_title_dna">DNA utworu</string>
+    <string name="exp_title_map">Mapa muzyki</string>
+    <string name="exp_title_roulette">Ruletka</string>
+    <string name="exp_title_time_machine">Wehikuł czasu</string>
+    <string name="map_chip_near_you">W pobliżu</string>
+    <string name="map_chip_world">Świat</string>
+    <string name="map_countries_plural">krajów</string>
+    <string name="map_country_singular">kraj</string>
+    <string name="map_loading">Ładowanie list światowych…</string>
+    <string name="map_mode_nearby">W pobliżu</string>
+    <string name="map_mode_no1">Nr 1</string>
+    <string name="map_mode_your_music">Twoja muzyka</string>
+    <string name="map_radio">Radio</string>
+    <string name="map_search_hint">Szukaj kraju lub utworu</string>
+    <string name="map_source_apple">Lista Apple Music</string>
+    <string name="map_source_apple_kworb">Lista Apple Music · Spotify przez kworb</string>
+    <string name="map_source_kworb">Spotify przez kworb</string>
+    <string name="map_source_yt">Najpopularniejsze YouTube Music</string>
+    <string name="map_streams_today">%1$s odtworzeń dziś</string>
+    <string name="map_streams_today_delta">%1$s odtworzeń dziś · %2$s</string>
+    <string name="map_top50_hours_ago">Top 50 · %1$d godz. temu</string>
+    <string name="map_top50_today">Top 50 · dzisiaj</string>
+    <string name="map_your_music_plays_in">To, czego słuchasz, gra w</string>
+    <string name="roulette_before_body">%1$s, %2$s. Przesuń, aby zobaczyć pozostałe.</string>
+    <string name="roulette_before_title">Wcześniej wylosowano</string>
+    <plurals name="roulette_count_all">
+        <item quantity="one">%d Twój utwór</item>
+        <item quantity="few">%d Twoje utwory</item>
+        <item quantity="many">%d Twoich utworów</item>
+        <item quantity="other">%d Twojego utworu</item>
+    </plurals>
+    <plurals name="roulette_count_liked">
+        <item quantity="one">%d polubiony utwór</item>
+        <item quantity="few">%d polubione utwory</item>
+        <item quantity="many">%d polubionych utworów</item>
+        <item quantity="other">%d polubionego utworu</item>
+    </plurals>
+    <plurals name="roulette_count_recent">
+        <item quantity="one">%d ostatni utwór</item>
+        <item quantity="few">%d ostatnie utwory</item>
+        <item quantity="many">%d ostatnich utworów</item>
+        <item quantity="other">%d ostatniego utworu</item>
+    </plurals>
+    <string name="roulette_empty">Posłuchaj kilku utworów, aby zakręcić ruletką</string>
+    <string name="roulette_empty_liked">Nie masz jeszcze polubionych utworów. Stuknij serduszko, aby losować tutaj</string>
+    <string name="roulette_groove">Wchodzisz w rytm</string>
+    <string name="roulette_needle_body">Przeciągnij ramię na płytę, aby sprawdzić, co zagra.</string>
+    <string name="roulette_needle_title">Opuść igłę</string>
+    <string name="roulette_never_body">Jeszcze tego nie słuchałeś. To będzie pierwszy raz.</string>
+    <string name="roulette_never_title">Zupełnie nowy</string>
+    <string name="roulette_recent">Ostatnie</string>
+    <string name="roulette_skip">Pomiń animację</string>
+    <string name="roulette_spin">Zakręć</string>
+    <string name="roulette_spin_again">Zakręć ponownie</string>
+    <plurals name="roulette_times">
+        <item quantity="one">%d raz</item>
+        <item quantity="few">%d razy</item>
+        <item quantity="many">%d razy</item>
+        <item quantity="other">%d raza</item>
+    </plurals>
+    <string name="roulette_times_body">W ciągu 30 dni. Każda płyta to jedno odtworzenie. Ostatnie: %1$s.</string>
+    <string name="roulette_you_got">Wylosowano</string>
+    <string name="where_plays_consecutive_days">dni z rzędu</string>
+    <string name="where_plays_countries_in_top">krajów w topie</string>
+    <string name="where_plays_disclaimer">Rankingi Apple Music i odtworzenia Spotify (kworb). Aktualizowane raz dziennie.</string>
+    <string name="where_plays_empty">Dziś nie ma go w topie %1$d krajów sprawdzanych przez Dezzy</string>
+    <string name="where_plays_greener_better">Zieleńszy = wyższa pozycja</string>
+    <string name="where_plays_in_country">w: %1$s</string>
+    <string name="where_plays_label">Gdzie gra</string>
+    <string name="where_plays_menu">Gdzie gra</string>
+    <string name="where_plays_on_map">Na mapie</string>
+    <string name="where_plays_rank_today">nr %1$d dziś</string>
+    <string name="where_plays_streams_today">odtworzeń dziś</string>
+</resources>

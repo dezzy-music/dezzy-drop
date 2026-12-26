@@ -2,7 +2,6 @@
 
 package com.mochyy.mochymusic.ui.menu
 
-import android.content.Intent
 import android.content.res.Configuration
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
@@ -46,6 +45,10 @@ import com.mochyy.mochymusic.LocalDatabase
 import com.mochyy.mochymusic.LocalDownloadUtil
 import com.mochyy.mochymusic.LocalPlayerConnection
 import com.mochyy.mochymusic.R
+import com.mochyy.mochymusic.ui.player.share.item.ItemShare
+import com.mochyy.mochymusic.ui.player.share.item.ShareItem
+import com.mochyy.mochymusic.ui.player.share.item.ShareKind
+import com.mochyy.mochymusic.ui.player.share.item.ShareRow
 import com.mochyy.mochymusic.backend.CatalogBackend
 import com.mochyy.mochymusic.db.entities.Playlist
 import com.mochyy.mochymusic.db.entities.PlaylistSong
@@ -564,12 +567,19 @@ fun PlaylistMenu(
                                     )
                                 },
                                 onClick = {
-                                    val intent = Intent().apply {
-                                        action = Intent.ACTION_SEND
-                                        type = "text/plain"
-                                        putExtra(Intent.EXTRA_TEXT, shareLink)
-                                    }
-                                    context.startActivity(Intent.createChooser(intent, null))
+                                    ItemShare.open(
+                                        ShareItem(
+                                            kind = ShareKind.PLAYLIST,
+                                            title = playlist.playlist.name,
+                                            imageUrl = playlist.thumbnails.firstOrNull(),
+                                            extraImages = playlist.thumbnails.drop(1).take(3),
+                                            rows = songList.orEmpty().take(5).map { song ->
+                                                ShareRow(song.song.title, song.artists.joinToString(", ") { it.name })
+                                            },
+                                            publicLink = shareLink,
+                                            text = shareLink,
+                                        ),
+                                    )
                                     onDismiss()
                                 }
                             )

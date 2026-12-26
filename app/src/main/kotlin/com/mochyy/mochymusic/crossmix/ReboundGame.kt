@@ -16,8 +16,8 @@ import kotlin.random.Random
  *
  * The moments the rings break are settled first, on the song's beats when they are known, and the ball's way is worked
  * out afterwards so that it reaches each opening at that very moment. So nothing is chased: the picture and the sound
- * read the same list, and where everything is depends only on the place of the song ([seek]). One ring at a time, with
- * at least [MIN_GAP_MS] between two.
+ * read the same list, and where everything is depends only on the place of the song ([seek]). One ring at a time, each
+ * after its own chance wait of [MIN_GAP_MS] to [MAX_GAP_MS].
  * Measures are dp from the centre and ms of the song.
  */
 internal class ReboundGame(half: Double, private val seed: Long, durationMs: Long = 0L, beatsMs: LongArray = LongArray(0)) {
@@ -45,7 +45,7 @@ internal class ReboundGame(half: Double, private val seed: Long, durationMs: Lon
     var hit = 0.0
         private set
 
-    /** 1 while the ball is shut in, 0 while it goes through a ring and once it is out */
+    /** 1 while the ball is shut in, 0 for [EFFECT_MS] after it breaks a ring and once it is out */
     var water = 1.0
         private set
     private var shift = 0.0
@@ -63,20 +63,34 @@ internal class ReboundGame(half: Double, private val seed: Long, durationMs: Lon
         val end = length * RELEASE
         val out = ArrayList<Double>()
         var last = 0.0
-        while (true) {
-            var next = last + MIN_GAP_MS + 300 + 1_500 * unit(out.size, 0)
-            if (beats.isNotEmpty()) {
-                val at = beats.binarySearch(next.toLong()).let { if (it >= 0) it else -it - 1 }
-                val near = listOf(at - 1, at).filter { it in beats.indices }.map { beats[it].toDouble() }
-                    .filter { it - last >= MIN_GAP_MS }.minByOrNull { abs(it - next) }
-                if (near != null && abs(near - next) < 450) next = near
+        var before = 0.0
+        while (end - last > MAX_GAP_MS) {
+            // what is left always has room for one more whole wait
+            val left = end - last
+            val most = min(MAX_GAP_MS, left - MIN_GAP_MS)
+            var wait = MIN_GAP_MS
+            for (draw in 0 until DRAWS) {
+                wait = onBeat(last, MIN_GAP_MS + (most - MIN_GAP_MS) * unit(out.size, draw), most, beats)
+                val rest = left - wait
+                // no two waits in a row feel the same, and the last ones aren't squeezed into being equal
+                val next = if (rest <= MAX_GAP_MS) abs(rest - wait) >= UNLIKE_MS else rest > MAX_GAP_MS + 2 * UNLIKE_MS
+                if (next && abs(wait - before) >= UNLIKE_MS) break
             }
-            if (next > end - MIN_GAP_MS) break
-            out += next
-            last = next
+            last += wait
+            before = wait
+            out += last
         }
         out += end
         return out.toDoubleArray()
+    }
+
+    /** [wait] moved to the song's nearest beat, when there is one close by */
+    private fun onBeat(last: Double, wait: Double, most: Double, beats: LongArray): Double {
+        if (beats.isEmpty()) return wait
+        val at = beats.binarySearch((last + wait).toLong()).let { if (it >= 0) it else -it - 1 }
+        val near = listOf(at - 1, at).filter { it in beats.indices }.map { beats[it] - last }
+            .filter { it in MIN_GAP_MS..most }.minByOrNull { abs(it - wait) }
+        return if (near != null && abs(near - wait) < 450) near else wait
     }
 
     /** puts everything where it is at this place of the song */
@@ -107,14 +121,14 @@ internal class ReboundGame(half: Double, private val seed: Long, durationMs: Lon
         val n = part.time(songMs)
         shift = part.shift(n)
         part.put(n)
-        water = if (songMs < startOf(broken) + part.clearMs) 0.0 else 1.0
+        water = if (broken > 0 && songMs < startOf(broken) + EFFECT_MS) 0.0 else 1.0
     }
 
-    /** the next places of the song where a ring is being gone through: where each starts, and where it ends */
+    /** the next places of the song where a ring breaks and the song is heard as it is: where each starts, and where it ends */
     fun openings(): Pair<DoubleArray, DoubleArray> {
         val first = max(0, broken - 1)
         val from = DoubleArray(total - 1 - first) { breaks[first + it] }
-        return from to DoubleArray(from.size) { from[it] + (parts[first + it + 1]?.clearMs ?: CLEAR_MS) }
+        return from to DoubleArray(from.size) { from[it] + EFFECT_MS }
     }
 
     /** from here on the ball is out */
@@ -156,9 +170,6 @@ internal class ReboundGame(half: Double, private val seed: Long, durationMs: Lon
         var spin = 0.0
         var gap = GAP
 
-        /** how long the ball takes to be through the ring before this one */
-        var clearMs = CLEAR_MS
-
         fun time(songMs: Double) = (songMs - from) / 1000 * rate
 
         fun shift(n: Double) = max(0.0, sliding - SHIFT_RATE * n)
@@ -172,7 +183,7 @@ internal class ReboundGame(half: Double, private val seed: Long, durationMs: Lon
             val startY = before?.y ?: 0.0
             val startVx = before?.vx ?: (cos(way) * speedAt(inner))
             val startVy = before?.vy ?: (sin(way) * speedAt(inner))
-            val most = ((length * 1.4 + 2.5) / STEP).toInt()
+            val most = ((length * 1.1 + 1.5) / STEP).toInt()
             var tryX = FloatArray(most + 1)
             var tryY = FloatArray(most + 1)
             var bestX = FloatArray(most + 1)
@@ -195,6 +206,8 @@ internal class ReboundGame(half: Double, private val seed: Long, durationMs: Lon
                 var improved = false
                 for (i in 1..most) {
                     val n = i * STEP
+                    // good already, and from here on it only gets later
+                    if (best <= GOOD && n > length) break
                     uy += gravity * STEP
                     px += ux * STEP
                     py += uy * STEP
@@ -278,13 +291,6 @@ internal class ReboundGame(half: Double, private val seed: Long, durationMs: Lon
                 if (room > GAP / 2 + margin) break
             }
             gap = (2 * (room - margin)).coerceIn(GAP_MIN, GAP)
-            if (before != null) {
-                // through: when the back of the ball is past the ring that broke, or it already bounced on the next
-                val old = dist(startX, startY) + BALL
-                var i = 0
-                while (i < bestN && dist(xs[i].toDouble(), ys[i].toDouble()) - BALL < old && (hits.isEmpty() || i * STEP < hits[0])) i++
-                clearMs = (i * STEP / rate * 1000).coerceIn(CLEAR_MIN_MS, CLEAR_MAX_MS)
-            }
         }
 
         fun put(n: Double) {
@@ -302,13 +308,19 @@ internal class ReboundGame(half: Double, private val seed: Long, durationMs: Lon
     private fun speedAt(r: Double) = SPEED * size * sqrt(r / outer)
 
     private fun unit(i: Int, salt: Int): Double =
-        (mix(seed + (i * 4L + salt) * GOLD) ushr 11).toDouble() / 9007199254740992.0
+        (mix(seed + (i * 64L + salt) * GOLD) ushr 11).toDouble() / 9007199254740992.0
 
     companion object {
         /** rings that exist at once on screen */
         const val WINDOW = 9
         const val BALL = 9.0
-        const val MIN_GAP_MS = 1_500.0
+        const val MIN_GAP_MS = 5_000.0
+        const val MAX_GAP_MS = 10_000.0
+
+        /** how long each broken ring is heard */
+        const val EFFECT_MS = 1_500.0
+        private const val UNLIKE_MS = 700.0
+        private const val DRAWS = 48
         private const val DEFAULT_MS = 180_000.0
         private const val STEP = 1.0 / 240
         private const val RELEASE = 0.97
@@ -316,9 +328,6 @@ internal class ReboundGame(half: Double, private val seed: Long, durationMs: Lon
 
         /** 3 %: a difference in pace nobody can see */
         private const val GOOD = 0.03
-        private const val CLEAR_MS = 190.0
-        private const val CLEAR_MIN_MS = 180.0
-        private const val CLEAR_MAX_MS = 280.0
         private const val SHIFT_RATE = 1.6
         private const val GRAVITY = 86.0
         private const val SPEED = 174.0

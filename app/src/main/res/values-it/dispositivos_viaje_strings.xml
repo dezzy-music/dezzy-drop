@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dispositivos_btn_lost">Connessione persa. Tocca per riprovare</string>
+    <string name="dispositivos_btn_searching">Ricerca dispositivi</string>
+    <string name="dispositivos_failed">Impossibile connettersi a %1$s. Torno su %2$s.</string>
+    <string name="dispositivos_here">In riproduzione qui</string>
+    <string name="dispositivos_notice_text">Il tuo telefono è il telecomando</string>
+    <string name="dispositivos_play_on">Riproduci su %1$s</string>
+    <string name="dispositivos_retry">Tocca per riprovare</string>
+    <string name="dispositivos_switch_note">Il brano continua dallo stesso secondo.</string>
+</resources>

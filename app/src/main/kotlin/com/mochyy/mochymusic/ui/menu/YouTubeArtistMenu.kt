@@ -5,7 +5,6 @@ package com.mochyy.mochymusic.ui.menu
 import com.mochyy.mochymusic.ui.component.SheetHeaderGap
 import com.mochyy.mochymusic.ui.component.SheetHeaderButton
 import com.mochyy.mochymusic.ui.component.SheetHeader
-import android.content.Intent
 import android.content.res.Configuration
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
@@ -34,6 +33,9 @@ import com.mochyy.mochymusic.module.catalog.ArtistItem
 import com.mochyy.mochymusic.LocalDatabase
 import com.mochyy.mochymusic.LocalPlayerConnection
 import com.mochyy.mochymusic.R
+import com.mochyy.mochymusic.ui.player.share.item.ItemShare
+import com.mochyy.mochymusic.ui.player.share.item.ShareItem
+import com.mochyy.mochymusic.ui.player.share.item.ShareKind
 import com.mochyy.mochymusic.db.entities.SpeedDialItem
 import com.mochyy.mochymusic.db.entities.ArtistEntity
 import com.mochyy.mochymusic.playback.queues.YouTubeQueue
@@ -159,12 +161,15 @@ fun YouTubeArtistMenu(
                             },
                             text = stringResource(R.string.share),
                             onClick = {
-                                val intent = Intent().apply {
-                                    action = Intent.ACTION_SEND
-                                    type = "text/plain"
-                                    putExtra(Intent.EXTRA_TEXT, artist.shareLink)
-                                }
-                                context.startActivity(Intent.createChooser(intent, null))
+                                ItemShare.open(
+                                    ShareItem(
+                                        kind = ShareKind.ARTIST,
+                                        title = artist.title,
+                                        imageUrl = artist.thumbnail,
+                                        publicLink = artist.shareLink.ifBlank { null },
+                                        text = artist.shareLink,
+                                    ),
+                                )
                                 onDismiss()
                             }
                         )

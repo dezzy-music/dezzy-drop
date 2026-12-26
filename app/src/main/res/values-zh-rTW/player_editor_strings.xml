@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pe_bg_black">黑色</string>
+    <string name="pe_bg_blur">模糊封面</string>
+    <string name="pe_bg_canvas">動態封面</string>
+    <string name="pe_bg_gradient">封面漸層</string>
+    <string name="pe_buttons_round">圓形</string>
+    <string name="pe_choice_desc">%1$s，來自 %2$s</string>
+    <string name="pe_cover_canvas">動態封面</string>
+    <string name="pe_cover_disc_cover">封面印製唱片</string>
+    <string name="pe_cover_round_disc">標籤封面唱片</string>
+    <string name="pe_cover_square">正方形</string>
+    <string name="pe_cover_turntable">黑膠唱盤</string>
+    <string name="pe_extras_icons">圖示</string>
+    <string name="pe_extras_none">無</string>
+    <string name="pe_extras_volume">音量</string>
+    <string name="pe_original">原始樣式</string>
+    <string name="pe_part_desc">%1$s，點一下更換</string>
+    <string name="pe_reset_all">全部重設</string>
+    <string name="pe_slot_background">背景</string>
+    <string name="pe_slot_buttons">按鈕</string>
+    <string name="pe_slot_cover">封面</string>
+    <string name="pe_slot_extras">捷徑</string>
+    <string name="pe_slot_title">標題</string>
+    <string name="pe_tag_dezzy">Dezzy</string>
+    <string name="pe_tag_mochy">Mochy</string>
+    <string name="pe_title_big">大標題</string>
+    <string name="pe_title_center">置中</string>
+    <string name="pe_title_left">靠左</string>
+</resources>

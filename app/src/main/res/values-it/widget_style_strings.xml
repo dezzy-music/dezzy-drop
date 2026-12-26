@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="customise_widgets">Widget</string>
+    <string name="wst_add">Aggiungi alla home</string>
+    <string name="wst_back">Indietro</string>
+    <string name="wst_background">Sfondo</string>
+    <string name="wst_bg_clear">Trasparente</string>
+    <string name="wst_bg_cover">Copertina</string>
+    <string name="wst_bg_dark">Scuro</string>
+    <string name="wst_bg_light">Chiaro</string>
+    <string name="wst_continue">Continua</string>
+    <string name="wst_controls">Controlli</string>
+    <string name="wst_cover">Copertina</string>
+    <string name="wst_disc">Disco</string>
+    <string name="wst_full_cover">Copertina piena</string>
+    <string name="wst_idle_hint">Tocca per continuare con %1$s</string>
+    <string name="wst_idle_title">Nulla in riproduzione</string>
+    <string name="wst_like">Mi piace</string>
+    <string name="wst_like_button">Pulsante Mi piace</string>
+    <string name="wst_lyrics">Testi</string>
+    <string name="wst_mini">Mini</string>
+    <string name="wst_open">Scegli un widget</string>
+    <string name="wst_open_desc">Metti la musica nella home nello stile che preferisci</string>
+    <string name="wst_pause">Pausa</string>
+    <string name="wst_play">Play</string>
+    <string name="wst_polaroid">Polaroid</string>
+    <string name="wst_preview_hint">Ecco come apparirà sullo schermo</string>
+    <string name="wst_progress_bar">Barra di avanzamento</string>
+    <string name="wst_recent">Recenti</string>
+    <string name="wst_recent_hint">Tocca per riprodurre</string>
+    <string name="wst_recent_title">Continua ad ascoltare</string>
+    <string name="wst_save">Salva</string>
+    <string name="wst_shuffle">Casuale</string>
+    <string name="wst_size_bar">Barra</string>
+    <string name="wst_size_large">Grande</string>
+    <string name="wst_size_square">Quadrato</string>
+    <string name="wst_subtitle">Mostra cosa stai ascoltando</string>
+    <string name="wst_title">Stile widget</string>
+    <string name="wst_vinyl">Vinile</string>
+    <string name="wst_pin_unsupported">Il telefono non permette alle app di aggiungere widget. Tieni premuto sulla home, apri Widget e scegli Dezzy.</string>
+</resources>

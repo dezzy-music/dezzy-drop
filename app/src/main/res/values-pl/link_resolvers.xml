@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="link_resolvers_add">Dodaj resolver</string>
+    <string name="link_resolvers_custom_endpoint">Adres, np. https://kurl.example.workers.dev</string>
+    <string name="link_resolvers_custom_title">Resolver zgodny z Kurl</string>
+    <string name="link_resolvers_done">Gotowe</string>
+    <string name="link_resolvers_failed">Błąd, przetestuj ponownie</string>
+    <string name="link_resolvers_kurl_public">Publiczna instancja Kurl</string>
+    <string name="link_resolvers_remove">Usuń</string>
+    <string name="link_resolvers_restore">Przywróć domyślne</string>
+    <string name="link_resolvers_self_host">Postaw własny Kurl (GitHub)</string>
+    <string name="link_resolvers_sheet_hint">Sprawdzane od góry do dołu, aż któryś znajdzie utwór. Przytrzymaj i przeciągnij, żeby zmienić kolejność.</string>
+    <string name="link_resolvers_sheet_title">Resolvery linków</string>
+    <string name="link_resolvers_test">Testuj</string>
+    <string name="link_resolvers_testing">Testowanie…</string>
+    <string name="link_resolvers_works">Działa</string>
+    <string name="settings_link_resolvers_desc">Włączono %1$d z %2$d, sprawdzane od góry do dołu</string>
+    <string name="settings_link_resolvers_title">Resolvery linków</string>
+    <string name="settings_share_streaming_desc">Dodaje wiersz w arkuszu udostępniania. Wysyła link do utworu do wybranych niżej resolverów.</string>
+    <string name="settings_share_streaming_title">Udostępniaj do aplikacji streamingowych</string>
+    <string name="streaming_share_another">Wybierz inny serwis</string>
+    <string name="streaming_share_approximate">Przybliżony wynik: otwiera wyszukiwanie w %1$s, nie dokładny utwór</string>
+    <string name="streaming_share_chooser">Udostępnij link</string>
+    <string name="streaming_share_copied">Skopiowano link z %1$s</string>
+    <string name="streaming_share_finding">Szukanie utworu…</string>
+    <string name="streaming_share_found_by">Znaleziono przez %1$s</string>
+    <string name="streaming_share_local_file">Linki streamingowe nie są dostępne dla plików lokalnych. Wybierz utwór ze źródła online.</string>
+    <string name="streaming_share_no_resolver">Żaden resolver linków nie jest włączony. Włącz go w Ustawieniach w sekcji Udostępniaj do aplikacji streamingowych.</string>
+    <string name="streaming_share_not_found">Nie udało się znaleźć tego utworu w %1$s.</string>
+    <string name="streaming_share_offline">Brak połączenia z resolverami linków. Sprawdź internet i spróbuj ponownie.</string>
+    <string name="streaming_share_subtitle">Znajdź ten utwór w innym serwisie muzycznym</string>
+    <string name="streaming_share_tile">Aplikacja streamingowa</string>
+    <string name="streaming_share_tile_hint">Spotify, Apple Music i inne</string>
+    <string name="streaming_share_title">Udostępnij do aplikacji streamingowej</string>
+</resources>

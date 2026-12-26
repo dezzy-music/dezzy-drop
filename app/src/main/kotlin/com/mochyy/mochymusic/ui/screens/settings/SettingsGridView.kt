@@ -294,6 +294,16 @@ internal fun SettingsGridContent(
                 )
             }
 
+            SettingsGridCard(
+                title = stringResource(R.string.asst_title),
+                iconRes = R.drawable.mic,
+                selected = selected == com.mochyy.mochymusic.assistant.ui.AssistantRoute,
+                transformKey = if (enableExpandTransform) settingsCardTransformKey(com.mochyy.mochymusic.assistant.ui.AssistantRoute) else null,
+                onClick = { openFromGridCard(com.mochyy.mochymusic.assistant.ui.AssistantRoute) },
+                modifier = Modifier.fillMaxWidth(),
+                artwork = { com.mochyy.mochymusic.assistant.ui.AssistantCardArtwork() },
+            )
+
             // Devices opens on its own radar, so it does not use a page container transform
             SettingsGridCard(
                 title = stringResource(R.string.devices_hub_title),

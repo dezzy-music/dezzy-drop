@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="link_download_copied">Vídeos importados</string>
+    <string name="link_download_detect">Sugerir ligações da área de transferência</string>
+    <string name="link_download_flow">Transferências de vídeo</string>
+    <string name="link_download_import">Importar ficheiros</string>
+    <string name="link_download_import_music">Importar música</string>
+    <string name="link_download_import_video">Importar vídeos</string>
+    <string name="link_download_inspect">Ver opções</string>
+    <string name="link_download_link">Ligação pública</string>
+    <string name="link_download_m4a">M4A</string>
+    <string name="link_download_mp3">MP3 320</string>
+    <string name="link_download_network">Sem ligação. A transferência é retomada quando voltar.</string>
+    <string name="link_download_no_space">Sem espaço suficiente</string>
+    <string name="link_download_opus">Opus</string>
+    <string name="link_download_paste">Colar ligação</string>
+    <string name="link_download_photos">Fotos</string>
+    <string name="link_download_pick_files">Escolher ficheiros</string>
+    <string name="link_download_pick_folder">Escolher pasta</string>
+    <string name="link_download_private">Esta ligação é privada</string>
+    <string name="link_download_progress">Transferências: %1$d · %2$d %%</string>
+    <string name="link_download_remember">Lembrar a minha escolha</string>
+    <string name="link_download_save_song">Guardar como música</string>
+    <string name="link_download_scan">Procurar novamente</string>
+    <string name="link_download_storage">Permite o acesso ao armazenamento para guardar o ficheiro</string>
+    <string name="link_download_unsupported">Não há transferência suportada e sem marca de água para esta ligação</string>
+    <string name="link_download_waiting">À espera de transferir</string>
+    <string name="link_download_wallpaper">Definir papel de parede</string>
+    <string name="link_download_wallpaper_ok">Papel de parede aplicado</string>
+    <string name="link_download_your_videos">Os teus vídeos</string>
+</resources>

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="edit_home_add_cd">Adicionar categoria de volta</string>
+    <string name="edit_home_hidden">Adicionar de volta</string>
+    <string name="edit_home_remove_cd">Remover categoria</string>
+    <string name="edit_home_reorder_cd">Arrasta para reordenar</string>
+    <string name="edit_home_subtitle">Arrasta para reordenar, desliza para a esquerda para remover</string>
+    <string name="home_section_discover_feed">Feed de descoberta</string>
+    <string name="home_section_recommendations">Escolhido para ti</string>
+    <string name="profiles_add_backup_question">Adicionar pergunta de segurança</string>
+    <string name="profiles_answer_hint">A tua resposta</string>
+    <string name="profiles_answer_wait">Demasiadas tentativas. Espera um pouco e tenta novamente.</string>
+    <string name="profiles_answer_wrong">Essa resposta não coincide.</string>
+    <string name="profiles_backup_body">Se te esqueceres da palavra-passe, a resposta certa permite-te voltar a entrar.</string>
+    <string name="profiles_backup_question_hint">Uma pergunta que só tu sabes responder</string>
+    <string name="profiles_backup_saved">Pergunta de segurança guardada</string>
+    <string name="profiles_backup_title">Pergunta de segurança</string>
+    <string name="profiles_change_backup_question">Alterar pergunta de segurança</string>
+    <string name="profiles_change_passcode">Alterar palavra-passe</string>
+    <string name="profiles_create_new">Criar novo perfil</string>
+    <string name="profiles_create_title">Criar novo perfil</string>
+    <string name="profiles_delete_body">A biblioteca, histórico, definições, inícios de sessão e transferências são eliminados deste telemóvel. Isto não pode ser desfeito.</string>
+    <string name="profiles_delete_last_body">Este é o último perfil. Tudo é eliminado e o Dezzy recomeça do zero. Isto não pode ser desfeito.</string>
+    <string name="profiles_delete_passcode">Escreve a palavra-passe para eliminar</string>
+    <string name="profiles_edit_home">Editar início</string>
+    <string name="profiles_enter_passcode">Escrever palavra-passe</string>
+    <string name="profiles_exported">Perfil exportado</string>
+    <string name="profiles_forgot">Esqueceste-te da palavra-passe?</string>
+    <string name="profiles_locked_cd">Tem palavra-passe</string>
+    <string name="profiles_mochy_page">Página do Dezzy</string>
+    <string name="profiles_or">ou</string>
+    <string name="profiles_passcode">Palavra-passe</string>
+    <string name="profiles_passcode_current">Escreve a palavra-passe atual</string>
+    <string name="profiles_passcode_mismatch">Não coincidiram. Tenta novamente.</string>
+    <string name="profiles_passcode_new">Escolhe uma palavra-passe de 6 dígitos</string>
+    <string name="profiles_passcode_optional">Opcional, 6 dígitos. Deixa em branco se não quiseres.</string>
+    <string name="profiles_passcode_removed">Palavra-passe removida. Podes definir uma nova em Editar perfil.</string>
+    <string name="profiles_passcode_removed_plain">Palavra-passe removida</string>
+    <string name="profiles_passcode_repeat">Escreve novamente</string>
+    <string name="profiles_passcode_saved">Palavra-passe guardada</string>
+    <string name="profiles_remove_passcode">Remover palavra-passe</string>
+    <plurals name="profiles_seconds">
+        <item quantity="one">%1$d segundo</item>
+        <item quantity="other">%1$d segundos</item>
+    </plurals>
+    <string name="profiles_set_passcode">Definir palavra-passe</string>
+    <string name="profiles_switch_to">mudar para</string>
+    <string name="profiles_unnamed">Sem nome ainda</string>
+    <string name="profiles_wait">Demasiadas tentativas. Tenta novamente em %1$s.</string>
+    <string name="profiles_whos_listening">Quem está a ouvir?</string>
+    <plurals name="profiles_wrong_passcode">
+        <item quantity="one">Não é essa. %1$d tentativa restante antes de uma curta espera.</item>
+        <item quantity="other">Não é essa. %1$d tentativas restantes antes de uma curta espera.</item>
+    </plurals>
+</resources>

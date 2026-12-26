@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="cbg_cancel">रद्द करें</string>
-    <string name="cbg_clip_coming_soon">जल्द आ रहा है</string>
     <string name="cbg_source_gallery">गैलरी</string>
     <string name="cbg_source_pinterest">Pinterest</string>
     <string name="cbg_pick_media">फ़ोटो या वीडियो चुनें</string>
@@ -12,7 +11,6 @@
     <string name="cbg_pinterest_placeholder">https://pin.it/…</string>
     <string name="cbg_pinterest_apply">पिन लागू करें</string>
     <string name="cbg_pinterest_error">उस पिन से ऊर्ध्वाधर तस्वीर या वीडियो लोड नहीं हो सका</string>
-    <string name="cbg_clip_coming_soon_desc">जल्द ही यहीं छोटी ऊर्ध्वाधर क्लिप या गाने के Canvas लूप इस्तेमाल कर सकेंगे।</string>
     <string name="cbg_scrim_title">टेक्स्ट के पीछे अंधेरा करें</string>
     <string name="cbg_glass_title">कार्ड ग्लास</string>
     <string name="cbg_colors_title">बैकग्राउंड से रंग</string>
@@ -26,7 +24,6 @@
     <string name="cbg_vertical_badge">सिर्फ़ ऊर्ध्वाधर · 9:16</string>
     <string name="cbg_mode_image">मेरी तस्वीर</string>
     <string name="cbg_from">इसे कहाँ से लें?</string>
-    <string name="cbg_source_canvas">गाने का Canvas</string>
     <string name="cbg_photo">फ़ोटो</string>
     <string name="cbg_video">वीडियो</string>
     <string name="cbg_mood">माहौल</string>
@@ -39,4 +36,33 @@
     <string name="cbg_mood_full">पूरा</string>
     <string name="cbg_fine_tune">बारीक समायोजन</string>
     <string name="cbg_fine_tune_summary">टेक्स्ट के पीछे गहरापन %1$d%%, काँच %2$d%%</string>
+    <string name="cbg_source_canvas">Canvas और क्लिप</string>
+    <string name="cbg_live_song">चल रहा गाना</string>
+    <string name="cbg_live_clip">एक तय क्लिप</string>
+    <string name="cbg_live_active">Canvas चालू है</string>
+    <string name="cbg_live_nothing">कोई गाना चलाएँ, उसका बैकग्राउंड यहाँ दिखेगा</string>
+    <string name="cbg_live_has_canvas">Canvas है</string>
+    <string name="cbg_live_searching">Canvas खोजा जा रहा है…</string>
+    <string name="cbg_live_no_canvas">Canvas नहीं है</string>
+    <string name="cbg_live_waits_wifi">Canvas वाई-फ़ाई पर आएगा</string>
+    <string name="cbg_live_square">चौकोर</string>
+    <string name="cbg_live_vertical">वर्टिकल</string>
+    <string name="cbg_live_fallback">अगर गाने का Canvas न हो</string>
+    <string name="cbg_live_fallback_cover">उसका धुंधला कवर</string>
+    <string name="cbg_live_no_image">आपने अभी तक कोई तस्वीर नहीं चुनी है। तब तक धुंधला कवर दिखेगा।</string>
+    <string name="cbg_live_wifi">Canvas सिर्फ़ वाई-फ़ाई पर डाउनलोड करें</string>
+    <string name="cbg_live_wifi_desc">जो आप देख चुके हैं वे फ़ोन में सेव रहते हैं</string>
+    <string name="cbg_live_module_title">Canvas मॉड्यूल नहीं है</string>
+    <string name="cbg_live_module_desc">तब तक आपको हिलता हुआ धुंधला कवर दिखेगा। हर गाने का वीडियो देखने के लिए मॉड्यूल इंस्टॉल करें।</string>
+    <string name="cbg_live_module_open">मॉड्यूल देखें</string>
+    <string name="cbg_clip_pick">क्लिप चुनें</string>
+    <string name="cbg_clip_change">क्लिप बदलें</string>
+    <string name="cbg_clip_recent">हाल की क्लिप</string>
+    <string name="cbg_clip_trim">3 से 15 सेकंड तक काटें</string>
+    <string name="cbg_clip_hint">यह बिना जोड़ दिखे दोहराई जाती है और हमेशा बिना आवाज़ के।</string>
+    <string name="cbg_clip_preparing">आपकी क्लिप तैयार हो रही है…</string>
+    <string name="cbg_clip_failed">वह वीडियो नहीं लाया जा सका</string>
+    <string name="cbg_clip_ready">अब यह आपके ऐप का बैकग्राउंड है</string>
+    <string name="cbg_clip_use">बैकग्राउंड बनाएँ</string>
+    <string name="cbg_clip_use_desc">हिस्सा चुनें और बस हो गया</string>
 </resources>

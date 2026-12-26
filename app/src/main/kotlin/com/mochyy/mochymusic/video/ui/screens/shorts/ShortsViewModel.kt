@@ -5,9 +5,10 @@ import android.content.Context
 import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import dagger.hilt.android.lifecycle.HiltViewModel
-import dagger.hilt.android.qualifiers.ApplicationContext
 import com.mochyy.mochymusic.R
+import com.mochyy.mochymusic.ui.theme.BgClip
+import com.mochyy.mochymusic.ui.theme.CustomBackgroundStore
+import com.mochyy.mochymusic.ui.theme.HorizontalMediaException
 import com.mochyy.mochymusic.video.data.comments.CommentsPager
 import com.mochyy.mochymusic.video.data.comments.VideoCommentsSource
 import com.mochyy.mochymusic.video.data.engagement.FeedInvalidationBus
@@ -37,12 +38,21 @@ import com.mochyy.mochymusic.video.data.shorts.queue.ShortsQueueLoaderFactory
 import com.mochyy.mochymusic.video.data.shorts.queue.ShortsQueueSource
 import com.mochyy.mochymusic.video.data.shorts.queue.openAtVideoId
 import com.mochyy.mochymusic.video.data.stats.VideoStatsRecorder
+import com.mochyy.mochymusic.video.data.video.downloader.transfer.RangeDownloader
+import com.mochyy.mochymusic.video.data.video.downloader.transfer.StreamRole
+import com.mochyy.mochymusic.video.data.video.downloader.transfer.TransferJob
+import com.mochyy.mochymusic.video.data.video.downloader.transfer.TransferResult
+import com.mochyy.mochymusic.video.data.video.downloader.transfer.TransferStream
+import com.mochyy.mochymusic.video.innertube.models.YouTubeClient
 import com.mochyy.mochymusic.video.innertube.models.response.PlayerResponse
 import com.mochyy.mochymusic.video.innertube.pages.VideoCommentSort
 import com.mochyy.mochymusic.video.innertube.pages.VideoDescriptionPage
 import com.mochyy.mochymusic.video.player.stream.StreamSizeEstimator
 import com.mochyy.mochymusic.video.utils.LoadErrorKind
 import com.mochyy.mochymusic.video.utils.PerformanceDispatcher
+import dagger.hilt.android.lifecycle.HiltViewModel
+import dagger.hilt.android.qualifiers.ApplicationContext
+import javax.inject.Inject
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableSharedFlow
@@ -53,7 +63,6 @@ import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
-import javax.inject.Inject
 
 @HiltViewModel
 // @Stable: without it the compiler walks this whole object graph again for every lambda (hours in a full build)
@@ -73,6 +82,7 @@ class ShortsViewModel
         private val playerPreferences: PlayerPreferences,
         private val videoStats: VideoStatsRecorder,
         private val feedback: VideoFeedbackUseCase,
+        private val downloader: RangeDownloader,
     ) : ViewModel() {
         private val _uiState = MutableStateFlow(ShortsUiState())
         val uiState: StateFlow<ShortsUiState> = _uiState.asStateFlow()
@@ -362,6 +372,52 @@ class ShortsViewModel
             comments.loadReplies(currentShort.id, comment)
         }
 
+        private val _backgroundClip = MutableStateFlow<BgClip?>(null)
+
+        /** The short brought to the phone to go behind the app, waiting for its piece to be chosen. */
+        val backgroundClip: StateFlow<BgClip?> = _backgroundClip.asStateFlow()
+        private var backgroundJob: Job? = null
+
+        /** Brings [short]'s picture, without its sound, to put it behind the app. */
+        fun useAsBackground(short: ShortVideo) {
+            if (backgroundJob?.isActive == true) return
+            backgroundJob =
+                viewModelScope.launch(PerformanceDispatcher.networkIO) {
+                    _snackbarMessage.value = ShortsMessage(context.getString(R.string.cbg_clip_preparing))
+                    val file = CustomBackgroundStore.clipDownloadFile(context)
+                    try {
+                        val mp4 =
+                            streams.downloadFormats(short.id).first
+                                .filter { !it.url.isNullOrBlank() && it.mimeType.startsWith("video/mp4") }
+                        fun side(format: PlayerResponse.StreamingData.Format) = minOf(format.width ?: 0, format.height ?: 0)
+                        // behind the app 720 is plenty, and H.264 is what every phone plays without effort
+                        val format =
+                            mp4
+                                .filter { side(it) in 1..BACKGROUND_MAX_SIDE }
+                                .maxWithOrNull(compareBy({ "avc1" in it.mimeType }, ::side, { it.bitrate }))
+                                ?: mp4.filter { side(it) > 0 }.minByOrNull(::side)
+                                ?: error("No video to download")
+                        val stream = TransferStream(StreamRole.VIDEO, format.url.orEmpty(), file, format.itag, format.contentLength ?: 0L)
+                        val result = downloader.run(TransferJob(short.id, listOf(stream), BACKGROUND_THREADS, YouTubeClient.USER_AGENT_WEB))
+                        if (result != TransferResult.Completed) error("Download ended on $result")
+                        _backgroundClip.value = CustomBackgroundStore.importClip(context, file, short.title).getOrThrow()
+                    } catch (e: CancellationException) {
+                        throw e
+                    } catch (e: Exception) {
+                        Log.e(TAG, "Error bringing the short as background", e)
+                        val message = if (e is HorizontalMediaException) R.string.cbg_horizontal_rejected else R.string.cbg_clip_failed
+                        _snackbarMessage.value = ShortsMessage(context.getString(message))
+                    } finally {
+                        file.delete()
+                    }
+                }
+        }
+
+        fun backgroundClipDone(used: Boolean) {
+            _backgroundClip.value = null
+            if (used) _snackbarMessage.value = ShortsMessage(context.getString(R.string.cbg_clip_ready))
+        }
+
         /** Opens a related chain from [short] and interleaves its first page right after the current reel. */
         fun wantMoreLikeThis(short: ShortVideo) {
             viewModelScope.launch(PerformanceDispatcher.networkIO) {
@@ -472,6 +528,9 @@ class ShortsViewModel
             /** Reels kept loaded past the one on screen, and how few remaining arm the next page. */
             private const val PREFETCH_AHEAD_REELS = 12
             private const val PREFETCH_TRIGGER_REMAINING = 6
+
+            private const val BACKGROUND_MAX_SIDE = 720
+            private const val BACKGROUND_THREADS = 2
 
             private const val COMMENTS_FETCH_TIMEOUT_MS = 10_000L
         }

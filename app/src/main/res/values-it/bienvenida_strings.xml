@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="intro_color_song">Brano</string>
+    <string name="intro_face_dezzy_desc">Caldo, con i colori della tua musica</string>
+    <string name="intro_face_full_hint">Toccane uno per vederlo a schermo intero</string>
+    <string name="intro_face_mochy_desc">Nero, effetto vetro, con barra fluttuante</string>
+    <string name="intro_face_sub">Stessa app, stessa musica. Cambia solo il design. Entrambi funzionano con sfondo immagine.</string>
+    <string name="intro_face_swipe">Scorri per vedere l\'altro.</string>
+    <string name="intro_face_title">Come vuoi vederla?</string>
+    <string name="intro_face_use_dezzy">Usa Dezzy</string>
+    <string name="intro_face_use_mochy">Usa Mochy</string>
+    <string name="intro_lang_az">Azero</string>
+    <string name="intro_lang_de">Tedesco</string>
+    <string name="intro_lang_en">Inglese</string>
+    <string name="intro_lang_es">Spagnolo</string>
+    <string name="intro_lang_phone">Lingua del telefono</string>
+    <string name="intro_lang_ru">Russo</string>
+    <string name="intro_lang_sub">Puoi cambiarla quando vuoi.</string>
+    <string name="intro_lang_title">In quale lingua ci parliamo?</string>
+    <string name="intro_look_dark">Scuro</string>
+    <string name="intro_look_image">La tua immagine</string>
+    <string name="intro_look_image_failed">Impossibile usare questa immagine. Provane un\'altra.</string>
+    <string name="intro_look_light">Chiaro</string>
+    <string name="intro_look_sub">Sfondo e colore. Oppure salta e vai avanti.</string>
+    <string name="intro_look_title">Rendila tua</string>
+</resources>

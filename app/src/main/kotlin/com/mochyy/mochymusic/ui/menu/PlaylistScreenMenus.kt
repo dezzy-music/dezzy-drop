@@ -5,7 +5,6 @@ package com.mochyy.mochymusic.ui.menu
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
-import android.content.Intent
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
@@ -41,6 +40,10 @@ import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import com.mochyy.mochymusic.LocalDatabase
 import com.mochyy.mochymusic.R
+import com.mochyy.mochymusic.ui.player.share.item.ItemShare
+import com.mochyy.mochymusic.ui.player.share.item.ShareItem
+import com.mochyy.mochymusic.ui.player.share.item.ShareKind
+import com.mochyy.mochymusic.ui.player.share.item.ShareRow
 import com.mochyy.mochymusic.db.entities.Playlist
 import com.mochyy.mochymusic.db.entities.PlaylistSong
 import com.mochyy.mochymusic.playback.AutoDownloads
@@ -365,13 +368,19 @@ fun LocalPlaylistMenu(
                                 val artists = item.song.artists.joinToString(", ") { it.name }
                                 if (artists.isNotBlank()) "${item.song.song.title} — $artists" else item.song.song.title
                             }
-                            val sendIntent: Intent = Intent().apply {
-                                action = Intent.ACTION_SEND
-                                putExtra(Intent.EXTRA_TEXT, shareText)
-                                type = "text/plain"
-                            }
-                            val shareIntent = Intent.createChooser(sendIntent, null)
-                            context.startActivity(shareIntent)
+                            ItemShare.open(
+                                ShareItem(
+                                    kind = ShareKind.PLAYLIST,
+                                    title = playlist.playlist.name,
+                                    imageUrl = playlist.thumbnails.firstOrNull(),
+                                    extraImages = playlist.thumbnails.drop(1).take(3),
+                                    rows = songs.take(5).map { item ->
+                                        ShareRow(item.song.song.title, item.song.artists.joinToString(", ") { it.name })
+                                    },
+                                    publicLink = shareUrl,
+                                    text = shareText,
+                                ),
+                            )
                             onDismiss()
                         }
                     )

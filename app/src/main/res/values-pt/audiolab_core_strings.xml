@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lab_audio_effect">Efeito de áudio</string>
+    <string name="lab_audio_quality">Qualidade de áudio</string>
+    <string name="lab_effect_mono">Mono</string>
+    <string name="lab_effect_reverb">Reverberação</string>
+    <string name="lab_effect_spatial">Espacial</string>
+    <string name="lab_effect_stage">3D Sims</string>
+    <string name="lab_effect_surround">Surround</string>
+    <string name="lab_effect_volume">Volume</string>
+    <string name="lab_fx_and_other">e mais %1$d</string>
+    <string name="lab_fx_on">LIGADO</string>
+    <string name="lab_quality_apple_music">Apple Music · AAC</string>
+    <string name="lab_quality_monochrome">Monochrome · Sem perdas</string>
+    <string name="lab_quality_youtube">YouTube · %1$s</string>
+    <string name="lab_status_all_off">TUDO DESLIGADO</string>
+    <string name="lab_status_off">DESLIGADO</string>
+    <string name="lab_transition">Transição</string>
+    <string name="lab_transition_crossmix">CrossMix</string>
+    <string name="lab_transition_manual">Manual</string>
+    <string name="preset_delete_body">Desaparece para sempre, mas o som que tens agora fica igual.</string>
+    <string name="preset_sheet_delete">Eliminar predefinição</string>
+    <string name="preset_sheet_edit">Editar predefinição</string>
+    <string name="preset_sheet_new">Nova predefinição</string>
+    <string name="preset_sheet_ok">OK</string>
+    <string name="preset_sheet_taken">Já tens uma predefinição com este nome</string>
+</resources>

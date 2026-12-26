@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="supplemental_add_song_count">
+        <item quantity="one">Aggiungi %1$d brano</item>
+        <item quantity="other">Aggiungi %1$d brani</item>
+    </plurals>
+    <string name="supplemental_add_songs_failed">Impossibile aggiungere quei brani. Riprova.</string>
+    <string name="supplemental_adding">Aggiunta…</string>
+    <string name="supplemental_artist_category">%1$s %2$s</string>
+    <string name="supplemental_artist_new_releases">Novità</string>
+    <string name="supplemental_artist_top_songs">Brani top di %1$s</string>
+    <string name="supplemental_coming_soon">In arrivo</string>
+    <string name="supplemental_coming_soon_detail">%1$s è ancora in sviluppo.</string>
+    <string name="supplemental_count_albums">%1$s album</string>
+    <string name="supplemental_count_artists">%1$s artisti</string>
+    <string name="supplemental_count_playlists">%1$s playlist</string>
+    <string name="supplemental_count_songs">%1$s brani</string>
+    <string name="supplemental_count_videos">%1$s video</string>
+    <string name="supplemental_featured_playlist">Playlist in evidenza</string>
+    <string name="supplemental_featured_songs">Brani in evidenza</string>
+    <string name="supplemental_install_here">Installa qui</string>
+    <string name="supplemental_install_permission">Consenti \"Installa app sconosciute\" per Dezzy, poi tocca di nuovo Installa qui.</string>
+    <string name="supplemental_items_retry">Impossibile caricare la pagina. Tocca per riprovare</string>
+    <string name="supplemental_kind_albums">album</string>
+    <string name="supplemental_kind_artists">artisti</string>
+    <string name="supplemental_kind_playlists">playlist</string>
+    <string name="supplemental_kind_songs">brani</string>
+    <string name="supplemental_kind_videos">video</string>
+    <string name="supplemental_library_search_empty">La libreria è vuota. Cerca sopra per trovare qualsiasi brano.</string>
+    <string name="supplemental_nothing_here">Ancora nulla da mostrare</string>
+    <string name="supplemental_online_search_failed">Impossibile cercare online. Controlla la connessione e riprova.</string>
+    <string name="supplemental_playlist_recommended">Consigliati per questa playlist</string>
+    <string name="supplemental_playlist_suggestions_empty">Aggiungi qualche brano e suggeriremo altri adatti.</string>
+    <string name="supplemental_playlist_suggestions_failed">Nessun suggerimento ora. Controlla la connessione o cerca un brano sopra.</string>
+    <string name="supplemental_search_all_songs">Cerca tutti i brani</string>
+    <string name="supplemental_search_nothing">Nessun risultato per “%1$s”.</string>
+    <plurals name="supplemental_song_count">
+        <item quantity="one">%1$d brano</item>
+        <item quantity="other">%1$d brani</item>
+    </plurals>
+    <string name="supplemental_start_of_line">INIZIO LINEA</string>
+    <string name="supplemental_support_body">grazie per averla provata! comunque, Mochy Music sarà sempre gratis e vostra per sempre! &lt;3\n\nCi sarebbe davvero utile se sostenessi lo sviluppatore, anche poco! &lt;3\nmettere una stella al repo di Mochy basta già. e grazie ancora!</string>
+    <string name="supplemental_support_dismiss">toglimi questi mendicanti, No!</string>
+    <string name="supplemental_support_donate">Donaci!</string>
+    <string name="supplemental_support_star">Metti stella al repo!</string>
+    <string name="supplemental_support_title">Sostieni lo sviluppo di Mochy!</string>
+    <string name="supplemental_update_changes">Cosa è cambiato il %1$s</string>
+    <string name="supplemental_update_downloading">Download… %1$d%%</string>
+    <string name="supplemental_update_install_target">Da installare -</string>
+    <string name="supplemental_update_no_apk">Nessun APK in questa versione</string>
+    <string name="supplemental_update_open_web">Apri il sito</string>
+    <string name="supplemental_update_personal">Aggiornamento disponibile, %1$s!</string>
+    <string name="supplemental_update_snooze">no grazie ricordamelo tra 24 ore</string>
+</resources>

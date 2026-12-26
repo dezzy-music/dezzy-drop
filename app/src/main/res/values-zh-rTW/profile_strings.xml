@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_recommended_eyebrow">為你推薦</string>
+    <string name="home_recommended_for_user">為 %1$s 推薦</string>
+    <string name="home_recommended_for_you">為你推薦</string>
+    <string name="playback_queue_moods">佇列氛圍</string>
+    <string name="playback_queue_moods_desc">在「接下來播放」顯示氛圍與探索篩選標籤</string>
+    <string name="profile_app_info_contributors">應用程式資訊與優秀貢獻者</string>
+    <string name="profile_capsule_about">關於應用程式</string>
+    <string name="profile_card_usr">USR  #%1$s</string>
+    <string name="profile_come_back_later">稍後再回來</string>
+    <string name="profile_create_social">建立你的社群檔案</string>
+    <string name="profile_data_privacy_hint">Dezzy 絕不會在線上儲存你的資料！</string>
+    <string name="profile_developer_playground">開發者\n遊樂場</string>
+    <string name="profile_discord_cd">Discord</string>
+    <string name="profile_edit_create_social_hint">建立社群檔案後即可使用封面</string>
+    <string name="profile_edit_photo_and_cover">大頭貼與封面</string>
+    <string name="profile_edit_privacy_label">隱私權</string>
+    <string name="profile_edit_private_subtitle">只有追蹤你的人能看到你的音樂與貼文</string>
+    <string name="profile_followers_tab">追蹤者</string>
+    <string name="profile_greeting_fallback">朋友</string>
+    <string name="profile_greeting_format">%1$s，%2$s！</string>
+    <string name="profile_greeting_good_to_see_you">很高興見到你</string>
+    <string name="profile_greeting_hello_again">又見面了</string>
+    <string name="profile_greeting_hey">嘿</string>
+    <string name="profile_greeting_welcome_back">歡迎回來</string>
+    <string name="profile_join_bar_eyebrow">一起來玩吧！</string>
+    <string name="profile_join_bar_title">加入 mochy bar！</string>
+    <string name="profile_join_discord">加入 Dezzy 的 Discord 伺服器！</string>
+    <string name="profile_joined_at">加入於 %1$s</string>
+    <string name="profile_listening_to">正在聽</string>
+    <string name="profile_meet_dev_contributors">認識開發者與貢獻者 :3</string>
+    <string name="profile_module_store">模組商店</string>
+    <string name="profile_picture_add_cd">新增大頭貼</string>
+    <string name="profile_picture_cd">大頭貼</string>
+    <string name="profile_picture_label">大頭貼</string>
+    <string name="profile_posts_empty">你還沒有發布任何貼文</string>
+    <string name="profile_pull_down_cd">向下拉</string>
+    <string name="profile_recent_empty">你播放的歌曲會出現在這裡。</string>
+    <string name="profile_scratch_hint">刮開！</string>
+    <string name="profile_section_mochy_stuff">dezzy 專區</string>
+    <string name="profile_section_what_to_do">你想做什麼？</string>
+    <string name="profile_stats_summary">%1$d 則貼文 · %2$d 位追蹤者</string>
+    <string name="profile_support_project">支持這個\n專案</string>
+    <string name="profile_swipe_down_hint">在這裡往下滑！！</string>
+    <string name="profile_swipe_up_to_close">往上滑以關閉</string>
+    <string name="profile_tag">個人檔案 USR#%1$s</string>
+    <string name="profile_top_artists_empty">你最常聽的藝人會出現在這裡。</string>
+    <string name="profile_total_listening_time">"總聆聽\n時間"</string>
+    <string name="profile_total_listens">總播放次數</string>
+    <string name="profile_unit_hour_short">時</string>
+    <plurals name="profile_unit_hours">
+        <item quantity="other">小時</item>
+    </plurals>
+    <string name="profile_unit_minute_short">分</string>
+    <plurals name="profile_unit_minutes">
+        <item quantity="other">分鐘</item>
+    </plurals>
+    <plurals name="profile_unit_songs">
+        <item quantity="other">首歌曲</item>
+    </plurals>
+    <string name="profile_username_label">使用者名稱</string>
+    <string name="profile_username_placeholder">使用者名稱</string>
+    <string name="profile_version_about_app">版本與關於應用程式</string>
+    <string name="profile_version_label">版本</string>
+    <string name="profile_view_full">檢視完整個人檔案</string>
+    <string name="profile_view_stats">"檢視統計  &gt;"</string>
+    <string name="search_recommended_for_you">為你推薦</string>
+    <string name="search_recommended_songs">推薦歌曲</string>
+    <string name="search_top_matches">最佳符合結果</string>
+</resources>

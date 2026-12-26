@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="car_couldnt_load">Não foi possível carregar isto. Verifica a tua ligação e tenta novamente.</string>
+    <string name="car_downloaded">Transferidas</string>
+    <string name="car_home_empty">Ouve algumas músicas no telemóvel e as tuas escolhas aparecem aqui!</string>
+    <string name="car_list_empty">Ainda não há nada aqui.</string>
+    <string name="car_lyrics_none">Sem letra para esta música.</string>
+    <string name="car_lyrics_on_player">No leitor</string>
+    <string name="car_lyrics_player_off">As letras no leitor estão desligadas.</string>
+    <string name="car_lyrics_player_on">as letras podem agora aparecer no leitor enquanto conduzes — está em beta!</string>
+    <string name="car_pair_code">Código de emparelhamento</string>
+    <string name="car_pair_connected">Ligado a %1$s</string>
+    <plurals name="car_pair_connected_more">
+        <item quantity="one">Ligado a %1$s e mais %2$d telemóvel</item>
+        <item quantity="other">Ligado a %1$s e mais %2$d telemóveis</item>
+    </plurals>
+    <string name="car_pair_getting_code">A preparar código…</string>
+    <string name="car_pair_how">Como emparelhar</string>
+    <string name="car_pair_steps">No outro telemóvel, abre o Dezzy e vai a Definições › Integração de dispositivos › Adicionar dispositivo, depois escreve este código. Ambos os telemóveis precisam do mesmo Wi-Fi.</string>
+    <string name="car_pair_waiting">Desligado. À espera de um telemóvel para emparelhar.</string>
+    <string name="car_recent_empty">As músicas que ouves aparecem aqui.</string>
+    <string name="car_recent_lists">Álbuns e listas</string>
+</resources>

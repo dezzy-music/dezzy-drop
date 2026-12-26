@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="player_double_tap_cover">Üz qabığına iki dəfə toxunuş</string>
+    <string name="player_double_tap_pause">Fasilə və ya davam</string>
+    <string name="player_double_tap_like">Mahnını bəyən</string>
+    <string name="player_double_tap_nothing">Heç nə</string>
+    <string name="player_double_tap_pause_desc">Musiqini dayandırır və ya davam etdirir</string>
+    <string name="player_double_tap_like_desc">Ürək göndərir və mahnını bəyənir; bəyənməni heç vaxt silmir</string>
+    <string name="player_double_tap_nothing_desc">İki dəfə toxunuş heç nə etmir</string>
+</resources>

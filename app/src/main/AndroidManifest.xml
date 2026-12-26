@@ -78,6 +78,13 @@
     <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
 
     <queries>
+        <!-- the assistant: the phone's own dictation and voice -->
+        <intent>
+            <action android:name="android.speech.RecognitionService" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.TTS_SERVICE" />
+        </intent>
         <intent>
             <action android:name="android.media.action.DISPLAY_AUDIO_EFFECT_CONTROL_PANEL" />
         </intent>
@@ -166,6 +173,14 @@
         <!-- the "Dispositivos" sheet over the film and video players, see-through so they stay visible behind it -->
         <activity
             android:name=".movies.FilmDevicesActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden"
+            android:theme="@style/Theme.mochy.FilmSheet" />
+
+        <!-- the share card for screens outside the main one (a TV channel, a film), see-through like the sheet above -->
+        <activity
+            android:name=".ui.player.share.item.ItemShareActivity"
             android:exported="false"
             android:excludeFromRecents="true"
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden"
@@ -270,6 +285,25 @@
                 <category android:name="android.intent.category.BROWSABLE" />
 
                 <data android:scheme="dezzy" android:host="link" />
+            </intent-filter>
+
+            <!-- a shared card: dezzy://open?k=... and https://dezzy-tele.vercel.app/a/#k=... -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+
+                <data android:scheme="dezzy" android:host="open" />
+            </intent-filter>
+
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW" />
+
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+
+                <data android:scheme="https" android:host="dezzy-tele.vercel.app" android:pathPrefix="/a/" />
             </intent-filter>
 
             <!-- Loops sign-in answer: dezzy://loops-callback?code=...&state=... -->
@@ -1464,6 +1498,12 @@
             android:name=".recognition.RecognitionForegroundService"
             android:exported="false"
             android:foregroundServiceType="microphone|mediaProjection" />
+
+        <!-- the assistant's hands-free mode: waits for its name only while music plays, always with its notification -->
+        <service
+            android:name=".assistant.ear.HandsFreeService"
+            android:exported="false"
+            android:foregroundServiceType="microphone" />
 
         <!-- the party mode: writes down every song that plays, always with its notification -->
         <service

@@ -32,6 +32,27 @@ enum class CustomBgMediaType {
     VIDEO,
 }
 
+/** what moves behind the app: the picture the user chose, the playing song, or one clip that never changes */
+@Serializable
+enum class BgLive {
+    NONE,
+    SONG,
+    CLIP,
+}
+
+/** a vertical video kept on the phone, with the piece of it that plays */
+@Serializable
+data class BgClip(
+    val path: String,
+    val title: String = "",
+    val durationMs: Long = 0L,
+    val startMs: Long = 0L,
+    val endMs: Long = 6_000L,
+    val focalX: Float = 0.5f,
+    val focalY: Float = 0.5f,
+    val accentArgb: Int? = null,
+)
+
 @Serializable
 data class CustomBackgroundConfig(
     val enabled: Boolean = false,
@@ -48,7 +69,28 @@ data class CustomBackgroundConfig(
     val useBgColors: Boolean = true,
     val musicBreathing: Boolean = false,
     val extractedAccentArgb: Int? = null,
-)
+    val live: BgLive = BgLive.NONE,
+    // the background was off before the song or the clip, so leaving them turns it off again
+    val offWithoutLive: Boolean = false,
+    // a song without canvas: its own cover, or else the user's picture
+    val coverFallback: Boolean = true,
+    val clip: BgClip? = null,
+    // the last clips used, newest first
+    val clips: List<BgClip> = emptyList(),
+) {
+    val followsSong: Boolean get() = enabled && live == BgLive.SONG
+
+    /** there is something to draw behind the app, so its pages have to let it through */
+    val shows: Boolean
+        get() = enabled && when (live) {
+            BgLive.SONG -> true
+            BgLive.CLIP -> clip != null
+            BgLive.NONE -> !localFilePath.isNullOrBlank()
+        }
+
+    /** the song or the clip is what shows, in either face */
+    val showsLive: Boolean get() = shows && live != BgLive.NONE
+}
 
 class HorizontalMediaException : IllegalArgumentException("Only vertical images and videos are accepted")
 
@@ -83,6 +125,105 @@ object CustomBackgroundStore {
         _config.value = next
         runCatching {
             configFile(context).writeText(json.encodeToString(next))
+        }
+    }
+
+    /** puts the playing song or the fixed clip behind the app; the user's picture stays saved */
+    fun goLive(context: Context, live: BgLive) = update(context) {
+        it.copy(
+            enabled = true,
+            live = live,
+            offWithoutLive = if (it.live == BgLive.NONE || !it.enabled) !it.enabled else it.offWithoutLive,
+        )
+    }
+
+    /** back to how the background was before the song or the clip */
+    fun leaveLive(context: Context) = update(context) {
+        if (it.live == BgLive.NONE) it else it.copy(enabled = it.enabled && !it.offWithoutLive, live = BgLive.NONE, offWithoutLive = false)
+    }
+
+    /** sets [clip] as the background, first among the last ones */
+    fun useClip(context: Context, clip: BgClip) {
+        update(context) { it.copy(clip = clip, clips = listOf(clip) + it.clips.filterNot { c -> c.path == clip.path }) }
+        goLive(context, BgLive.CLIP)
+    }
+
+    /** throws away a clip that was brought in and never used */
+    fun dropClip(context: Context, clip: BgClip) {
+        if (_config.value.clip?.path == clip.path || _config.value.clips.any { it.path == clip.path }) return
+        runCatching { File(clip.path).delete() }
+    }
+
+    /** a video from the phone's gallery as a clip; [useClip] is what puts it on screen */
+    suspend fun importClip(context: Context, uri: Uri): Result<BgClip> = withContext(Dispatchers.IO) {
+        runCatching {
+            val temp = clipDownloadFile(context)
+            try {
+                context.contentResolver.openInputStream(uri)?.use { input ->
+                    temp.outputStream().use { out -> input.copyTo(out) }
+                } ?: error("Cannot read selected media")
+                val name = runCatching {
+                    context.contentResolver.query(uri, arrayOf(android.provider.OpenableColumns.DISPLAY_NAME), null, null, null)
+                        ?.use { c -> if (c.moveToFirst()) c.getString(0) else null }
+                }.getOrNull().orEmpty().substringBeforeLast('.')
+                keepClip(context, temp, name)
+            } finally {
+                temp.delete()
+            }
+        }
+    }
+
+    /** the same for a video already downloaded to [file], which is moved */
+    suspend fun importClip(context: Context, file: File, title: String): Result<BgClip> = withContext(Dispatchers.IO) {
+        runCatching {
+            try {
+                keepClip(context, file, title)
+            } finally {
+                file.delete()
+            }
+        }
+    }
+
+    internal fun clipDownloadFile(context: Context): File = File(bgDir(context), "tmp_clip_${System.currentTimeMillis()}.mp4")
+
+    private fun keepClip(context: Context, temp: File, title: String): BgClip {
+        val video = readVideo(temp)
+        val dest = File(bgDir(context), "clip_${System.currentTimeMillis()}.mp4")
+        if (!temp.renameTo(dest)) temp.copyTo(dest, overwrite = true)
+        // only the last few stay on the phone, and never the one on screen
+        val now = _config.value
+        val old = now.clips.drop(MaxClips - 1).filterNot { it.path == now.clip?.path }
+        if (old.isNotEmpty()) {
+            update(context) { it.copy(clips = it.clips - old.toSet()) }
+            old.forEach { runCatching { File(it.path).delete() } }
+        }
+        return BgClip(
+            path = dest.absolutePath,
+            title = title,
+            durationMs = video.durationMs,
+            endMs = video.durationMs.coerceAtMost(8_000L).coerceAtLeast(1_000L),
+            accentArgb = video.accentArgb,
+        )
+    }
+
+    private class ReadVideo(val durationMs: Long, val accentArgb: Int?)
+
+    // its length and colour, refusing the ones that aren't upright
+    private fun readVideo(file: File): ReadVideo {
+        val retriever = MediaMetadataRetriever()
+        try {
+            retriever.setDataSource(file.absolutePath)
+            fun number(key: Int) = retriever.extractMetadata(key)?.toLongOrNull() ?: 0L
+            val turned = number(MediaMetadataRetriever.METADATA_KEY_VIDEO_ROTATION).let { it == 90L || it == 270L }
+            val w = number(MediaMetadataRetriever.METADATA_KEY_VIDEO_WIDTH)
+            val h = number(MediaMetadataRetriever.METADATA_KEY_VIDEO_HEIGHT)
+            if (w <= 0 || h <= 0 || (if (turned) h >= w else w >= h)) throw HorizontalMediaException()
+            val frame = retriever.getFrameAtTime(0L)
+            val accent = frame?.let { averageColor(it) }
+            frame?.recycle()
+            return ReadVideo(number(MediaMetadataRetriever.METADATA_KEY_DURATION), accent)
+        } finally {
+            runCatching { retriever.release() }
         }
     }
 
@@ -200,6 +341,8 @@ object CustomBackgroundStore {
         val accent = extractDominantColor(dest)
         val next = _config.value.copy(
             enabled = true,
+            live = BgLive.NONE,
+            offWithoutLive = false,
             source = source,
             mediaType = CustomBgMediaType.IMAGE,
             localFilePath = dest.absolutePath,
@@ -251,6 +394,8 @@ object CustomBackgroundStore {
         val trimEnd = dur.coerceIn(3_000L, 8_000L).let { if (dur in 1L..2_999L) dur else it }
         val next = _config.value.copy(
             enabled = true,
+            live = BgLive.NONE,
+            offWithoutLive = false,
             source = source,
             mediaType = CustomBgMediaType.VIDEO,
             localFilePath = dest.absolutePath,
@@ -297,6 +442,8 @@ object CustomBackgroundStore {
         val ab = (b / count).toInt().coerceIn(0, 255)
         return (0xFF shl 24) or (ar shl 16) or (ag shl 8) or ab
     }
+
+    private const val MaxClips = 5
 
     private fun bgDir(context: Context): File =
         File(context.filesDir, "custom_bg").apply { mkdirs() }

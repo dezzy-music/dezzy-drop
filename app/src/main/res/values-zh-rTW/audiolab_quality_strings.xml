@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="aq_desc_auto">Wi-Fi 使用高音質，行動數據使用中等</string>
+    <string name="aq_desc_high">串流平台最高音質：壓縮更少、流量較高</string>
+    <string name="aq_desc_low">最小流量串流，適合慢速網路</string>
+    <string name="aq_desc_medium">約 128 kbps，較省流量</string>
+    <string name="aq_desc_monochrome_lossless">Monochrome 提供的 FLAC：CD 音質或更高</string>
+    <string name="aq_dl_desc_high">YouTube 最高音質：約 160 kbps Opus</string>
+    <string name="aq_dl_desc_low">最小檔案，約 50–70 kbps</string>
+    <string name="aq_dl_desc_medium">約 128 kbps，節省一半空間</string>
+    <string name="aq_fmt_adaptive">自適應</string>
+    <string name="aq_fmt_high">約 160 kbps · Opus</string>
+    <string name="aq_fmt_low">約 50–70 kbps · Opus</string>
+    <string name="aq_fmt_medium">約 128 kbps · AAC</string>
+    <string name="aq_module_settings">%1$s 設定</string>
+    <string name="aq_nothing_on">尚未開啟任何來源</string>
+    <string name="aq_quality_lossless">無損</string>
+    <string name="aq_status_off_tap">已關閉，輕觸開啟</string>
+    <string name="aq_status_sign_in">登入即可播放</string>
+    <string name="aq_status_sign_in_again">請重新登入</string>
+    <string name="aq_turn_provider_on">請開啟一個來源</string>
+    <string name="aq_youtube_status_off">已關閉：其他來源沒有的歌曲會被跳過</string>
+    <string name="aq_youtube_status_off_none">已關閉，且沒有其他來源開啟，因此無法播放歌曲</string>
+    <string name="aq_youtube_status_on">播放其他來源沒有的歌曲</string>
+    <string name="aq_youtube_tier">YouTube · %1$s</string>
+</resources>

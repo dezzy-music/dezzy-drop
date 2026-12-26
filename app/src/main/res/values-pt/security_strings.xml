@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="security_allow_http">Permitir HTTP</string>
+    <string name="security_allow_http_desc">Permite aos módulos usar HTTP simples num servidor neste telemóvel, como o Termux, ou na rede local e Tailscale. Os restantes sítios mantêm-se em HTTPS.</string>
+    <string name="security_block_audio">Bloquear gravação de áudio</string>
+    <string name="security_block_audio_desc">Gravadores de ecrã e outras aplicações obtêm silêncio em vez da tua música. As legendas em direto continuam a funcionar.</string>
+    <string name="security_passcode_lock">Bloqueio por código</string>
+    <string name="security_passcode_lock_desc">Pede o código do perfil sempre que o Dezzy inicia. A música continua a tocar a partir da notificação.</string>
+    <string name="security_section_lock">Bloqueio</string>
+    <string name="security_settings">Segurança e privacidade</string>
+</resources>

@@ -1360,7 +1360,7 @@ fun HomeScreen(
                     .fillMaxSize()
             ) {
                 val customBgCfg by com.mochyy.mochymusic.ui.theme.CustomBackgroundStore.config.collectAsState()
-                val hasCustomBg = customBgCfg.enabled && !customBgCfg.localFilePath.isNullOrBlank()
+                val hasCustomBg = customBgCfg.shows
                 val backgroundColor = if (hasCustomBg) Color.Transparent else com.mochyy.mochymusic.ui.theme.AppThemeState.palette.page
                 CompositionLocalProvider(
                     com.mochyy.mochymusic.ui.component.LocalGridItemPadding provides 0.dp
@@ -1996,6 +1996,10 @@ fun HomeScreen(
                         showEditHome = true,
                     )
                     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                    com.mochyy.mochymusic.assistant.ui.AssistantMicButton(
+                        tint = com.mochyy.mochymusic.ui.theme.AppThemeState.palette.primary,
+                        modifier = Modifier.launchRise(order = 0, distance = HomeTopBarRise),
+                    )
                     Box(
                         modifier = Modifier
                             .launchRise(order = 0, distance = HomeTopBarRise)

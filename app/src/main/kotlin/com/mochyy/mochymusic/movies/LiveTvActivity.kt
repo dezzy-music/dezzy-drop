@@ -298,6 +298,22 @@ private fun LazyListScope.channels(id: String, title: Int, word: String?, list: 
                 channel.logo?.let { AsyncImage(it, null, Modifier.fillMaxSize().background(LogoGround).padding(6.dp), contentScale = ContentScale.Fit) }
             }
             Texts(channel.name, listOfNotNull(channel.groupRes?.let { stringResource(it) }, channel.quality).joinToString(" · ").ifEmpty { null })
+            Icon(
+                painterResource(R.drawable.share), stringResource(R.string.share), tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                // the card has the name, the kind and the logo only, never the channel's address or the list's
+                modifier = Modifier.size(36.dp).clip(CircleShape).clickable(role = Role.Button) {
+                    com.mochyy.mochymusic.ui.player.share.item.ItemShareActivity.open(
+                        context,
+                        com.mochyy.mochymusic.ui.player.share.item.ShareItem(
+                            kind = com.mochyy.mochymusic.ui.player.share.item.ShareKind.TV,
+                            title = channel.name,
+                            detail = channel.groupRes?.let(context::getString),
+                            imageUrl = channel.logo?.takeIf { it.startsWith("https://") && '?' !in it && '#' !in it && '@' !in it },
+                            text = channel.name,
+                        ),
+                    )
+                }.padding(8.dp),
+            )
             Icon(painterResource(R.drawable.play), null, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(20.dp))
         }
     }

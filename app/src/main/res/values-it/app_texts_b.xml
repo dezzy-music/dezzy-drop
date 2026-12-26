@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="txt_b_asking_about_song">Richiesta informazioni su questo brano a %1$s…</string>
+    <string name="txt_b_asking_license">Richiesta licenza su questo telefono…</string>
+    <string name="txt_b_asking_lyrics">Richiesta testi a %1$s…</string>
+    <string name="txt_b_decoding_start">Decodifica dell\'inizio del brano in silenzio…</string>
+    <string name="txt_b_empty_answer">Risposta vuota</string>
+    <string name="txt_b_engine_error">errore del motore</string>
+    <string name="txt_b_fingerprint_failed">Impossibile generare l\'impronta: %1$s</string>
+    <string name="txt_b_flac_lossless">FLAC · lossless</string>
+    <string name="txt_b_kbps">%1$d Kbps</string>
+    <plurals name="txt_b_licensed">
+        <item quantity="one">Licenza su questo telefono (Widevine %1$s, %2$d chiave)</item>
+        <item quantity="other">Licenza su questo telefono (Widevine %1$s, %2$d chiavi)</item>
+    </plurals>
+    <string name="txt_b_listenbrainz_answered">ListenBrainz ha risposto %1$d</string>
+    <string name="txt_b_navidrome_not_installed">Il modulo Navidrome non è installato.</string>
+    <string name="txt_b_navidrome_unreachable">Impossibile raggiungere il server Navidrome.</string>
+    <string name="txt_b_no_lyrics_for">Nessun testo per “%1$s”</string>
+    <string name="txt_b_not_available">N/D</string>
+    <string name="txt_b_nothing_about">Nulla su “%1$s”</string>
+    <string name="txt_b_original_lossless">Originale · lossless</string>
+    <plurals name="txt_b_plain_lines">
+        <item quantity="one">%1$d riga semplice · “%2$s”</item>
+        <item quantity="other">%1$d righe semplici · “%2$s”</item>
+    </plurals>
+    <string name="txt_b_resample_failed">Impossibile ricampionare l\'audio: %1$s</string>
+    <string name="txt_b_says_about">dice di cosa parla</string>
+    <string name="txt_b_shader_convert_failed">%1$s: impossibile convertire lo shader per questa versione di Android</string>
+    <string name="txt_b_shader_missing">%1$s non è nel modulo</string>
+    <string name="txt_b_shader_nested">%1$s: gli input shader nidificati richiedono Android 13</string>
+    <string name="txt_b_shader_too_big">%1$s è più grande di %2$d KB</string>
+    <string name="txt_b_starting">Avvio…</string>
+    <plurals name="txt_b_timed_lines">
+        <item quantity="one">%1$d riga sincronizzata · “%2$s”</item>
+        <item quantity="other">%1$d righe sincronizzate · “%2$s”</item>
+    </plurals>
+    <string name="txt_b_written_by">scritto da %1$s</string>
+</resources>

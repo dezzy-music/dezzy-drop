@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="local_already_on_phone">Questo brano è già sul telefono</string>
+    <string name="local_error_access_lost">Dezzy non può più aprire questo file. Aggiungi di nuovo la cartella dalla Libreria.</string>
+    <string name="local_error_damaged">Questo file sembra danneggiato e non può essere riprodotto</string>
+    <string name="local_error_file_gone">Il file di questo brano non è più sul telefono. Potrebbe essere stato spostato o eliminato.</string>
+    <string name="local_error_format">Dezzy non può ancora riprodurre questo tipo di file</string>
+    <string name="local_error_permission">Dezzy ha bisogno del permesso per leggere la musica</string>
+    <string name="local_import_folder_cap">Quella cartella ha più di %1$d brani: sono entrati solo i primi %1$d. Aggiungi le sottocartelle una alla volta per il resto.</string>
+    <string name="local_import_pick_folder_hint">Per così tanti brani, aggiungi la cartella. Android mantiene accesso a circa 500 file singoli.</string>
+    <plurals name="local_import_skipped_formats">
+        <item quantity="one">Saltato %1$d file non supportato da Dezzy (WMA, AIFF, APE, WavPack o DSD)</item>
+        <item quantity="other">Saltati %1$d file non supportati da Dezzy (WMA, AIFF, APE, WavPack o DSD)</item>
+    </plurals>
+    <plurals name="local_missing_files">
+        <item quantity="one">Il file di %1$d brano è sparito dal telefono</item>
+        <item quantity="other">I file di %1$d brani sono spariti dal telefono</item>
+    </plurals>
+    <string name="local_missing_remove">Rimuovi</string>
+</resources>

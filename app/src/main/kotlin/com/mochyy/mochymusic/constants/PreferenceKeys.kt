@@ -823,6 +823,9 @@ enum class PlayerStyle(@StringRes private val displayNameRes: Int, @StringRes pr
 
     val editable: Boolean get() = this == FLAGSHIP || this == TURNTABLE || this == POSTER || this == IPOD || isBedside
 
+    // the seven designs whose cover, title, bar, buttons, shortcuts and background can be swapped for other pieces
+    val piecesEditable: Boolean get() = this == GLASS || this == CINEMA || this == DEEZER || this == SPOTIFY || this == AURORA || this == OPEN_CLASSIC || this == OPEN_MATRIX
+
     // the two nightstand styles share their sheet, their night look and their lock screen rules
     val isBedside: Boolean get() = this == BEDSIDE || this == BEDSIDE_TILES
 
@@ -871,6 +874,12 @@ enum class PlayerStyle(@StringRes private val displayNameRes: Int, @StringRes pr
 }
 
 val PlayerStyleKey = stringPreferencesKey("playerStyle")
+
+// the pieces swapped on one design, as the short text PlayerPieces.encode writes; empty is the design as it comes
+fun playerPiecesKey(style: PlayerStyle) = stringPreferencesKey("playerPieces_${style.name}")
+
+// "My players": the designs a person saved or received, as a short list in JSON (see PlayerDesigns)
+val PlayerDesignsKey = stringPreferencesKey("playerDesigns")
 
 // the Classic player's own background, the same eight as OpenTune's player background picker; kept by name
 enum class ClassicBackgroundStyle { DEFAULT, GRADIENT, CUSTOM, BLUR, COLORING, BLUR_GRADIENT, GLOW, GLOW_ANIMATED }
@@ -1015,6 +1024,10 @@ enum class DiscLabelContent { CUSTOM, MUSIC_NAME, ARTIST_NAME, ALBUM_NAME, MUSIC
 val DiscLabelContentKey = stringPreferencesKey("discLabelContent")
 
 val SeekBarStyleKey = stringPreferencesKey("seekBarStyle")
+
+/** What a double tap on the player's cover does: pause or resume, like the song, or nothing. */
+enum class CoverDoubleTap { PAUSE, LIKE, NOTHING }
+val CoverDoubleTapKey = stringPreferencesKey("coverDoubleTap")
 
 val ButtonStyleKey = stringPreferencesKey("buttonStyle")
 

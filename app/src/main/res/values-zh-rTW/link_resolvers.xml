@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="link_resolvers_add">新增解析器</string>
+    <string name="link_resolvers_custom_endpoint">網址，例如 https://kurl.example.workers.dev</string>
+    <string name="link_resolvers_custom_title">Kurl 相容解析器</string>
+    <string name="link_resolvers_failed">失敗，請重新測試</string>
+    <string name="link_resolvers_kurl_public">公開 Kurl 站台</string>
+    <string name="link_resolvers_restore">恢復預設</string>
+    <string name="link_resolvers_self_host">自架 Kurl（GitHub）</string>
+    <string name="link_resolvers_sheet_hint">由上往下依序嘗試，直到找到曲目為止。按住並拖曳可重新排序。</string>
+    <string name="link_resolvers_sheet_title">連結解析器</string>
+    <string name="link_resolvers_testing">測試中…</string>
+    <string name="link_resolvers_works">正常運作</string>
+    <string name="settings_link_resolvers_desc">已開啟 %1$d/%2$d 個，由上往下嘗試</string>
+    <string name="settings_link_resolvers_title">連結解析器</string>
+    <string name="settings_share_streaming_desc">在分享面板新增一列，將曲目連結送至下方選擇的解析器。</string>
+    <string name="settings_share_streaming_title">分享至串流應用程式</string>
+    <string name="streaming_share_another">選擇其他服務</string>
+    <string name="streaming_share_approximate">約略結果：這會在 %1$s 開啟搜尋，而非精確曲目</string>
+    <string name="streaming_share_copied">已複製 %1$s 連結</string>
+    <string name="streaming_share_finding">正在尋找此曲目…</string>
+    <string name="streaming_share_found_by">由 %1$s 找到</string>
+    <string name="streaming_share_local_file">本機檔案無法產生串流連結，請選擇線上來源曲目。</string>
+    <string name="streaming_share_no_resolver">未開啟任何連結解析器。請在「設定 › 分享至串流應用程式」中啟用。</string>
+    <string name="streaming_share_not_found">在 %1$s 上找不到此曲目。</string>
+    <string name="streaming_share_offline">無法連線至連結解析器，請檢查網路後再試一次。</string>
+    <string name="streaming_share_subtitle">在其他音樂服務尋找這首曲目</string>
+    <string name="streaming_share_tile">串流應用程式</string>
+    <string name="streaming_share_tile_hint">Spotify、Apple Music 等</string>
+    <string name="streaming_share_title">分享至串流應用程式</string>
+</resources>

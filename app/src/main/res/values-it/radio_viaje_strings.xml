@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="radio_viaje_all">Elenco completo</string>
+    <string name="radio_viaje_antenna_hint">Scorri tra le antenne, toccane una per ascoltare</string>
+    <string name="radio_viaje_city">Esplora %1$s</string>
+    <string name="radio_viaje_enter">Entra in %1$s</string>
+    <string name="radio_viaje_map">Mappa</string>
+    <string name="radio_viaje_menu">Menu</string>
+    <string name="radio_viaje_player">Apri il lettore</string>
+    <string name="radio_viaje_spin_hint">Trascina per ruotare il pianeta. Quando lasci, si evidenzia il paese al centro.</string>
+    <plurals name="radio_viaje_stations">
+        <item quantity="one">%1$s stazione</item>
+        <item quantity="other">%1$s stazioni</item>
+    </plurals>
+    <string name="radio_viaje_tap_country">Gira il mondo e tocca un paese</string>
+</resources>

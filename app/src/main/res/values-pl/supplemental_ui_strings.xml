@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="supplemental_add_song_count">
+        <item quantity="one">Dodaj %1$d utwór</item>
+        <item quantity="few">Dodaj %1$d utwory</item>
+        <item quantity="many">Dodaj %1$d utworów</item>
+        <item quantity="other">Dodaj %1$d utworu</item>
+    </plurals>
+    <string name="supplemental_add_songs_failed">Nie udało się dodać tych utworów. Spróbuj ponownie.</string>
+    <string name="supplemental_adding">Dodawanie…</string>
+    <string name="supplemental_artist_category">%1$s %2$s</string>
+    <string name="supplemental_artist_new_releases">Nowe od nich</string>
+    <string name="supplemental_artist_top_songs">Top utwory: %1$s</string>
+    <string name="supplemental_coming_soon">Wkrótce</string>
+    <string name="supplemental_coming_soon_detail">%1$s wciąż powstaje.</string>
+    <string name="supplemental_count_albums">Albumy: %1$s</string>
+    <string name="supplemental_count_artists">Wykonawcy: %1$s</string>
+    <string name="supplemental_count_playlists">Playlisty: %1$s</string>
+    <string name="supplemental_count_songs">Utwory: %1$s</string>
+    <string name="supplemental_count_videos">Wideo: %1$s</string>
+    <string name="supplemental_featured_playlist">Polecana playlista</string>
+    <string name="supplemental_featured_songs">Polecane utwory</string>
+    <string name="supplemental_install_here">Zainstaluj tutaj</string>
+    <string name="supplemental_install_permission">Zezwól na „Instalowanie nieznanych aplikacji” dla Dezzy i stuknij ponownie.</string>
+    <string name="supplemental_items_retry">Nie udało się załadować strony. Stuknij, żeby spróbować ponownie</string>
+    <string name="supplemental_kind_albums">albumy</string>
+    <string name="supplemental_kind_artists">wykonawcy</string>
+    <string name="supplemental_kind_playlists">playlisty</string>
+    <string name="supplemental_kind_songs">utwory</string>
+    <string name="supplemental_kind_videos">wideo</string>
+    <string name="supplemental_library_search_empty">Twoja biblioteka jest pusta. Wyszukaj u góry dowolny utwór.</string>
+    <string name="supplemental_nothing_here">Nie ma tu jeszcze nic do pokazania</string>
+    <string name="supplemental_online_search_failed">Nie udało się wyszukać online. Sprawdź połączenie i spróbuj ponownie.</string>
+    <string name="supplemental_playlist_recommended">Polecane do tej playlisty</string>
+    <string name="supplemental_playlist_suggestions_empty">Najpierw dodaj kilka utworów, a zaproponujemy więcej.</string>
+    <string name="supplemental_playlist_suggestions_failed">Brak sugestii. Sprawdź połączenie lub wyszukaj utwór u góry.</string>
+    <string name="supplemental_search_all_songs">Szukaj we wszystkich utworach</string>
+    <string name="supplemental_search_nothing">Nic nie znaleziono dla „%1$s”.</string>
+    <plurals name="supplemental_song_count">
+        <item quantity="one">%1$d utwór</item>
+        <item quantity="few">%1$d utwory</item>
+        <item quantity="many">%1$d utworów</item>
+        <item quantity="other">%1$d utworu</item>
+    </plurals>
+    <string name="supplemental_start_of_line">POCZĄTEK</string>
+    <string name="supplemental_support_body">dzięki za sprawdzenie! tak przy okazji, Mochy Music zawsze będzie darmowe, na zawsze Twoje! &lt;3\n\nBardzo nam pomożesz, jeśli wesprzesz twórcę, nawet drobiazgiem!! &lt;3\ngwiazdka dla repo Mochy już wystarczy. dzięki jeszcze raz!</string>
+    <string name="supplemental_support_dismiss">spadaj z tym żebraniem, nie!</string>
+    <string name="supplemental_support_donate">Wesprzyj nas!</string>
+    <string name="supplemental_support_star">Daj gwiazdkę!</string>
+    <string name="supplemental_support_title">Wesprzyj rozwój Mochy!</string>
+    <string name="supplemental_update_changes">Co zmieniło się w %1$s</string>
+    <string name="supplemental_update_downloading">Pobieranie… %1$d%%</string>
+    <string name="supplemental_update_install_target">Do zainstalowania -</string>
+    <string name="supplemental_update_no_apk">Brak pliku APK w tym wydaniu</string>
+    <string name="supplemental_update_open_web">Otwórz stronę</string>
+    <string name="supplemental_update_personal">Dostępna aktualizacja, %1$s!</string>
+    <string name="supplemental_update_snooze">nie dzięki, przypomnij za 24 godz.</string>
+</resources>

@@ -160,7 +160,7 @@ fun DiscCoverStack(
                     if (art[0] == null) art[0] = slot.artworkUrl
                     val shownArt = art[0] ?: slot.artworkUrl
                     // the album card wants the album's cover, which isn't always the song's own picture
-                    val albumArtwork = if (style.hasAlbumCard) rememberAlbumArtwork(slot.mediaId, shownArt) else shownArt
+                    val albumArtwork = if (style.hasAlbumCard && com.mochyy.mochymusic.ui.player.styles.LocalStyleSample.current == null) rememberAlbumArtwork(slot.mediaId, shownArt) else shownArt
                     DiscCover(
                         style = style,
                         artworkUrl = shownArt,

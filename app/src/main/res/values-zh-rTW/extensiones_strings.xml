@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ext_add_link">透過連結新增</string>
+    <string name="ext_added">由你新增</string>
+    <string name="ext_added_ok">已新增。</string>
+    <string name="ext_author">作者</string>
+    <string name="ext_banner_down">%1$s 無回應</string>
+    <string name="ext_card_body">Dezzy 已為你加入，你可以隨時關閉其中任何一項。</string>
+    <string name="ext_card_title">內附擴充套件已就緒</string>
+    <string name="ext_catalog_failed">無法載入目錄。</string>
+    <string name="ext_included">內附</string>
+    <string name="ext_languages">語言</string>
+    <string name="ext_link_hint">貼上擴充套件連結</string>
+    <string name="ext_link_invalid">該連結不是有效的擴充套件。</string>
+    <string name="ext_no_response">無回應</string>
+    <string name="ext_none_body">Dezzy 本身不含任何內容。透過連結新增擴充套件後，可看到的內容取決於該套件。</string>
+    <string name="ext_none_title">尚未內附任何套件</string>
+    <string name="ext_open_stream">開啟串流</string>
+    <plurals name="ext_plugins_count">
+        <item quantity="other">%1$d 個外掛</item>
+    </plurals>
+    <string name="ext_reply_ms">回應時間 %1$d ms</string>
+    <string name="ext_responds">有回應</string>
+    <string name="ext_title">電影與影集擴充套件</string>
+    <string name="ext_turn_off">關閉</string>
+    <string name="ext_view_catalog">檢視目錄</string>
+</resources>

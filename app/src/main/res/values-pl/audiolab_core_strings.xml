@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lab_audio_effect">Efekt audio</string>
+    <string name="lab_audio_quality">Jakość dźwięku</string>
+    <string name="lab_effect_mono">Mono</string>
+    <string name="lab_effect_reverb">Pogłos</string>
+    <string name="lab_effect_spatial">Przestrzenny</string>
+    <string name="lab_effect_stage">Symulacja 3D</string>
+    <string name="lab_effect_surround">Surround</string>
+    <string name="lab_effects_and_more">%1$s i jeszcze %2$d</string>
+    <string name="lab_fx_and_other">i jeszcze %1$d</string>
+    <string name="lab_fx_on">WŁ.</string>
+    <string name="lab_quality_apple_music">Apple Music · AAC</string>
+    <string name="lab_quality_medium">Średnia</string>
+    <string name="lab_quality_monochrome">Monochrome · Bezstratna</string>
+    <string name="lab_quality_youtube">YouTube · %1$s</string>
+    <string name="lab_status_all_off">WSZYSTKO WYŁ.</string>
+    <string name="lab_status_custom">Własne</string>
+    <string name="lab_status_off">WYŁ.</string>
+    <string name="lab_transition">Przejście</string>
+    <string name="lab_transition_crossmix">CrossMix</string>
+    <string name="preset_delete_body">Zniknie na dobre, ale obecne brzmienie pozostanie bez zmian.</string>
+    <string name="preset_sheet_delete">Usuń preset</string>
+    <string name="preset_sheet_edit">Edytuj preset</string>
+    <string name="preset_sheet_new">Nowy preset</string>
+    <string name="preset_sheet_ok">OK</string>
+    <string name="preset_sheet_taken">Masz już preset o takiej nazwie</string>
+</resources>

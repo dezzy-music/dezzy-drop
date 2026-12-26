@@ -4,7 +4,6 @@
 package com.mochyy.mochymusic.ui.screens.musicmap
 
 import android.content.Context
-import android.content.Intent
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
@@ -37,6 +36,10 @@ import androidx.compose.ui.unit.sp
 import androidx.media3.common.MediaItem
 import com.mochyy.mochymusic.LocalPlayerConnection
 import com.mochyy.mochymusic.R
+import com.mochyy.mochymusic.ui.player.share.item.ItemShare
+import com.mochyy.mochymusic.ui.player.share.item.ShareItem
+import com.mochyy.mochymusic.ui.player.share.item.ShareKind
+import com.mochyy.mochymusic.ui.player.share.item.ShareRow
 import com.mochyy.mochymusic.extensions.toMediaItem
 import com.mochyy.mochymusic.models.MediaMetadata
 import com.mochyy.mochymusic.musicmap.ChartSongMatcher
@@ -200,8 +203,18 @@ internal fun BoxScope.MapSoundsLike(country: Country?, songs: List<UnifiedChartM
             }
         }
         MapPill(stringResource(R.string.mapx_share), false, Modifier.weight(1f)) {
-            val send = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, "$title\n$detail")
-            context.startActivity(Intent.createChooser(send, null).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+            ItemShare.open(
+                ShareItem(
+                    kind = ShareKind.MUSIC_MAP,
+                    title = title,
+                    subtitle = detail,
+                    imageUrl = songs.firstOrNull()?.entry?.artworkUrl?.ifBlank { null },
+                    rows = songs.take(5).map { ShareRow(it.entry.title, it.entry.artist) },
+                    open = mapOf("c" to country.code),
+                    countryCode = country.code.takeIf { it.length == 2 && it != "ZZ" },
+                    text = "$title\n$detail",
+                ),
+            )
         }
     }
 }

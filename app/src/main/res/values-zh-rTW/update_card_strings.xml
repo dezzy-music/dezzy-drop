@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="upc_cancel_download">取消下載</string>
+    <string name="upc_check_now">立即檢查</string>
+    <string name="upc_close">關閉</string>
+    <string name="upc_collapse">回到卡片</string>
+    <string name="upc_downloading">正在下載 %1$s</string>
+    <string name="upc_expand">查看所有新功能</string>
+    <string name="upc_failed_text">請檢查網路連線後再試一次。</string>
+    <string name="upc_failed_title">無法下載</string>
+    <string name="upc_install">安裝</string>
+    <string name="upc_later">稍後</string>
+    <string name="upc_mark_desc">應用程式標記</string>
+    <string name="upc_metered_note">你目前使用行動數據。除非你允許，否則僅會透過 Wi-Fi 下載更新。</string>
+    <string name="upc_new_version">新版本</string>
+    <string name="upc_no_past">找不到較舊版本</string>
+    <string name="upc_notify_open">開啟應用程式時通知我</string>
+    <string name="upc_notify_open_desc">每個版本通知一次</string>
+    <string name="upc_past_versions">較舊版本</string>
+    <string name="upc_past_versions_desc">各版本更新內容</string>
+    <string name="upc_perm_grant">允許</string>
+    <string name="upc_perm_not_now">暫不</string>
+    <string name="upc_perm_text">Android 僅會詢問一次此權限。開啟後回到這裡安裝即可。</string>
+    <string name="upc_perm_title">讓 Dezzy 自動更新</string>
+    <string name="upc_progress_of">%1$d/%2$d MB</string>
+    <string name="upc_ready_text">你的音樂與播放清單都會保留</string>
+    <string name="upc_ready_title">%1$s 已就緒</string>
+    <string name="upc_retry">再試一次</string>
+    <string name="upc_section_fixed">已修正</string>
+    <string name="upc_section_improved">已改善</string>
+    <string name="upc_section_new">新功能</string>
+    <string name="upc_see_news">查看新內容</string>
+    <string name="upc_settings_title">應用程式更新</string>
+    <string name="upc_status_available">有新版本推出：%1$s</string>
+    <string name="upc_status_latest">目前已是最新版本</string>
+    <string name="upc_status_offline">無連線</string>
+    <string name="upc_this_version">此版本新內容</string>
+    <string name="upc_try_now">立即試用</string>
+    <string name="upc_update">更新</string>
+    <string name="upc_update_size">更新 · %1$s</string>
+    <string name="upc_use_data_size">使用行動數據 · %1$s</string>
+    <string name="upc_wifi_only">僅在 Wi-Fi 下下載</string>
+    <string name="upc_wifi_only_desc">不消耗行動數據</string>
+    <string name="upc_you_have">目前版本：%1$s</string>
+    <string name="upc_you_now_have">目前已安裝</string>
+</resources>

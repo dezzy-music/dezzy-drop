@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="timemachine_ago_go">回到那一刻</string>
+    <string name="timemachine_ago_label">一年前</string>
+    <string name="timemachine_ago_now">這個月</string>
+    <string name="timemachine_ago_song">你超常聽 %2$s 的「%1$s」</string>
+    <string name="timemachine_ago_year_now">今年</string>
+    <string name="timemachine_ago_ym">%1$s又 %2$s前</string>
+    <string name="timemachine_artist_top_month">本月最愛藝人</string>
+    <string name="timemachine_artists_total">%1$d 位藝人</string>
+    <string name="timemachine_busiest">你聽最多的月份是 %1$s，共 %2$s。</string>
+    <string name="timemachine_card_cd">卡片：%1$s</string>
+    <string name="timemachine_card_month">這是我這個月的聲音</string>
+    <string name="timemachine_card_year">這是我今年的聲音</string>
+    <string name="timemachine_decade">%1$s · %2$s</string>
+    <string name="timemachine_decade_years">%1$s 年代</string>
+    <string name="timemachine_dur_h">%1$d 小時</string>
+    <string name="timemachine_empty_gap">這段期間你沒有用 Dezzy 聽任何歌。</string>
+    <string name="timemachine_empty_none">還沒有記錄，聽點歌再回來吧。</string>
+    <string name="timemachine_empty_since">Dezzy 從 %1$s 起開始記錄你的聆聽，在此之前沒有資料可顯示。</string>
+    <string name="timemachine_empty_title">這裡還沒有你的音樂</string>
+    <string name="timemachine_era_cassette">卡式錄音帶</string>
+    <string name="timemachine_era_cd">CD</string>
+    <string name="timemachine_era_line">%1$s · %2$s</string>
+    <string name="timemachine_era_mp3">MP3 播放器</string>
+    <string name="timemachine_era_speaker">智慧喇叭</string>
+    <string name="timemachine_era_vinyl">黑膠唱片</string>
+    <string name="timemachine_go_to_month">前往 %1$s %2$d 年</string>
+    <string name="timemachine_go_to_year">前往 %1$d 年</string>
+    <string name="timemachine_hits_button">發行年份 %1$d 金曲</string>
+    <string name="timemachine_hits_error">無法查詢金曲，請檢查網路連線。</string>
+    <string name="timemachine_hits_source">來自 YouTube Music</string>
+    <string name="timemachine_home_setting">首頁顯示「一年前」卡片</string>
+    <string name="timemachine_home_setting_desc">僅在有當時記錄時顯示你一年前聽的音樂</string>
+    <string name="timemachine_me">我</string>
+    <string name="timemachine_mode_month">按月</string>
+    <string name="timemachine_mode_year">全年</string>
+    <string name="timemachine_month_of_year">%1$s %2$d 年</string>
+    <plurals name="timemachine_months_ago">
+        <item quantity="other">%d 個月前</item>
+    </plurals>
+    <string name="timemachine_no_friends">目前沒有可傳送的好友。</string>
+    <string name="timemachine_nothing_to_play">沒有可播放的歌曲。</string>
+    <string name="timemachine_other_apps">其他應用程式</string>
+    <string name="timemachine_pick_friend">選擇好友</string>
+    <string name="timemachine_play_artist">播放他們的歌曲</string>
+    <string name="timemachine_play_list">播放清單</string>
+    <string name="timemachine_playlist_hits">%1$d 年金曲</string>
+    <string name="timemachine_playlist_month">播於 %1$s %2$d 年</string>
+    <plurals name="timemachine_plays">
+        <item quantity="other">%d 次播放</item>
+    </plurals>
+    <string name="timemachine_posted">已發到動態牆</string>
+    <string name="timemachine_ruler_earlier">往前看</string>
+    <string name="timemachine_ruler_later">往後看</string>
+    <string name="timemachine_ruler_month_cd">月份尺規。每一格代表一天，高度代表聆聽量。已選擇：%1$s。</string>
+    <string name="timemachine_ruler_year_cd">年份尺規。每一組代表一年，每月一格。已選擇：%1$d。</string>
+    <string name="timemachine_save_failed">無法儲存播放清單。</string>
+    <string name="timemachine_save_list">儲存清單</string>
+    <string name="timemachine_saved">已儲存播放清單：%1$s</string>
+    <string name="timemachine_share_failed">無法分享，請再試一次。</string>
+    <string name="timemachine_share_text">%1$s 在 Dezzy：%2$s。最常聽歌曲：%3$s</string>
+    <string name="timemachine_show_name">顯示我的名稱</string>
+    <string name="timemachine_show_name_desc">在卡片上加上「by %1$s」</string>
+    <string name="timemachine_song_top_month">本月最愛歌曲</string>
+    <string name="timemachine_stat_artists">位藝人</string>
+    <string name="timemachine_stat_plays">次播放</string>
+    <string name="timemachine_stat_time">音樂</string>
+    <string name="timemachine_stats_row_desc">你在另一個日期聽的音樂</string>
+    <string name="timemachine_story_also">還有：%1$s</string>
+    <string name="timemachine_story_busiest_day">聽最多的一天：%1$d 日，%2$s</string>
+    <string name="timemachine_story_card_cd">第 %1$d/%2$d 張卡片</string>
+    <string name="timemachine_story_close">關閉限時動態</string>
+    <string name="timemachine_story_final">這就是你當時在聽的音樂</string>
+    <plurals name="timemachine_story_hours_min">
+        <item quantity="other">小時 %1$d 分的音樂。</item>
+    </plurals>
+    <plurals name="timemachine_story_hours_only">
+        <item quantity="other">小時的音樂。</item>
+    </plurals>
+    <string name="timemachine_story_intro">當時聽起來像</string>
+    <string name="timemachine_story_listened">你聽了</string>
+    <plurals name="timemachine_story_minutes_only">
+        <item quantity="other">分鐘的音樂。</item>
+    </plurals>
+    <string name="timemachine_story_rank">這是你開始使用以來聽音樂第 %1$d 多的月份。</string>
+    <string name="timemachine_story_rank_first">這是你開始使用以來聽音樂最多的月份！</string>
+    <string name="timemachine_story_see_list">查看清單</string>
+    <plurals name="timemachine_times">
+        <item quantity="other">%d 次</item>
+    </plurals>
+    <string name="timemachine_to_friend">傳給好友</string>
+    <string name="timemachine_to_wall">發到動態牆</string>
+    <string name="timemachine_totals">%1$s · %2$s</string>
+    <string name="timemachine_travel_month">前往 %1$s %2$d 年</string>
+    <string name="timemachine_traveling_to">正在前往</string>
+    <string name="timemachine_unit_h">小時</string>
+    <plurals name="timemachine_unit_months">
+        <item quantity="other">%d 個月</item>
+    </plurals>
+    <plurals name="timemachine_unit_years">
+        <item quantity="other">%d 年</item>
+    </plurals>
+    <plurals name="timemachine_years_ago">
+        <item quantity="other">%d 年前</item>
+    </plurals>
+</resources>

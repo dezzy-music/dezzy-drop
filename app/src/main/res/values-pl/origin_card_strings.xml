@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="origin_card_liked_empty_hint">Polubione utwory w Dezzy pojawią się tutaj</string>
+    <string name="origin_card_local_empty_hint">Pobrane utwory w Dezzy pojawią się tutaj</string>
+    <string name="origin_card_queue_empty">Nic w kolejce</string>
+    <string name="origin_card_queue_empty_hint">Puść coś w Dezzy</string>
+</resources>

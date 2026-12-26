@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="origin_card_liked_empty_hint">你在 Dezzy 按讚的歌曲會出現在這裡</string>
+    <string name="origin_card_local_empty_hint">你在 Dezzy 下載的歌曲會出現在這裡</string>
+    <string name="origin_card_queue_empty">佇列為空</string>
+    <string name="origin_card_queue_empty_hint">在 Dezzy 播放點音樂吧</string>
+</resources>

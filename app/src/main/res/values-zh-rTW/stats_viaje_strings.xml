@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="stats_viaje_best_day">你最棒的一天</string>
+    <string name="stats_viaje_best_month">你最棒的一個月</string>
+    <plurals name="stats_viaje_days">
+        <item quantity="other">%1$s 天</item>
+    </plurals>
+    <string name="stats_viaje_marbles">你的音樂，一顆顆玻璃彈珠</string>
+    <string name="stats_viaje_night">在夜晚聆聽</string>
+    <string name="stats_viaje_open_artist">開啟 %1$s</string>
+    <string name="stats_viaje_other_hour">你的另一個時段</string>
+    <string name="stats_viaje_rare">幾乎沒有</string>
+    <string name="stats_viaje_streak">最長連續天數</string>
+    <string name="stats_viaje_tab_days">天</string>
+    <string name="stats_viaje_vs">比 %1$s</string>
+    <string name="stats_viaje_vs_so_far">截至目前比 %1$s</string>
+</resources>

@@ -14,6 +14,7 @@ import androidx.compose.material.icons.filled.ClosedCaption
 import androidx.compose.material.icons.filled.Download
 import androidx.compose.material.icons.filled.HighQuality
 import androidx.compose.material.icons.filled.Speed
+import androidx.compose.material.icons.filled.Wallpaper
 import androidx.compose.material.icons.rounded.Block
 import androidx.compose.material.icons.rounded.NotInterested
 import androidx.compose.material.icons.rounded.ThumbUp
@@ -70,7 +71,7 @@ private val HeaderContentPadding = PaddingValues(start = 20.dp, end = 8.dp, top 
 private val LoadingPadding = 32.dp
 private val EmptyPadding = PaddingValues(horizontal = 20.dp, vertical = 16.dp)
 private const val HEADER_DIVIDER_ALPHA = 0.4f
-private const val THIS_SHORT_ROWS = 4
+private const val THIS_SHORT_ROWS = 5
 private const val VIDEO_ROWS = 2
 
 /**
@@ -89,6 +90,7 @@ internal fun ShortsSettingsSheet(
     onNotInterested: () -> Unit,
     onBlockChannel: () -> Unit,
     onDownload: () -> Unit,
+    onUseAsBackground: () -> Unit,
     onDismiss: () -> Unit,
     expandedHeight: Dp? = null,
     onSheetProgressChange: (Float) -> Unit = {},
@@ -205,6 +207,7 @@ internal fun ShortsSettingsSheet(
                             sheetState.dismiss(onBlockChannel)
                         },
                         onDownload = { sheetState.dismiss(onDownload) },
+                        onUseAsBackground = { sheetState.dismiss(onUseAsBackground) },
                         onQuality = ::openQuality,
                         onSpeed = { state.page = ShortsSettingsPage.Speed },
                         onAudio = ::openAudio,
@@ -280,6 +283,7 @@ private fun ShortsSettingsMainPage(
     onNotInterested: () -> Unit,
     onBlockChannel: () -> Unit,
     onDownload: () -> Unit,
+    onUseAsBackground: () -> Unit,
     onQuality: () -> Unit,
     onSpeed: () -> Unit,
     onAudio: () -> Unit,
@@ -313,6 +317,13 @@ private fun ShortsSettingsMainPage(
             title = stringResource(R.string.vid_download_video),
             shape = flowRowGroupShape(3, THIS_SHORT_ROWS),
             onClick = onDownload,
+        )
+        FlowNavRow(
+            leadingIcon = Icons.Filled.Wallpaper,
+            title = stringResource(R.string.cbg_clip_use),
+            supportingText = stringResource(R.string.cbg_clip_use_desc),
+            shape = flowRowGroupShape(4, THIS_SHORT_ROWS),
+            onClick = onUseAsBackground,
         )
     }
 

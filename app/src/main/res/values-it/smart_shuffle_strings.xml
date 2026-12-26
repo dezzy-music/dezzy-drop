@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="smart_shuffle_add">Aggiungi alla lista</string>
+    <string name="smart_shuffle_added">Aggiunto a %1$s</string>
+    <string name="smart_shuffle_amount">Brani nuovi</string>
+    <string name="smart_shuffle_amount_text">1 ogni %1$d dei tuoi</string>
+    <string name="smart_shuffle_few">Pochi</string>
+    <string name="smart_shuffle_for_list">Per questa lista</string>
+    <string name="smart_shuffle_mixing">Mix con la tua lista</string>
+    <string name="smart_shuffle_normal_text">Mischia solo i tuoi brani.</string>
+    <string name="smart_shuffle_off_text">Brani nell\'ordine della lista.</string>
+    <string name="smart_shuffle_offline">Serve internet. Torna da solo quando sei connesso.</string>
+    <string name="smart_shuffle_on_toast">Casuale smart attivo</string>
+    <string name="smart_shuffle_remove">Non suggerire per questa lista</string>
+    <string name="smart_shuffle_removed">Non verrà più suggerito per questa lista</string>
+    <string name="smart_shuffle_smart">Smart</string>
+    <string name="smart_shuffle_smart_text">Mischia i tuoi con nuovi brani adatti.</string>
+</resources>
